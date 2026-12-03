@@ -1,0 +1,12 @@
+model:
+  source: local
+  small_backend: onnx
+  onnx_device: cpu
+  vlm:
+    engine: llama-cpp
+llm_aided:
+  features:
+    title_leveling: false
+    cross_page_table_cell_merge: false
+update_check:
+  enabled: false

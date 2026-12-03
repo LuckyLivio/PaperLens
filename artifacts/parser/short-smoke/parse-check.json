@@ -1,0 +1,47 @@
+{
+  "document_id": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+  "parser": {
+    "name": "MinerU",
+    "version": "4.3.0",
+    "tier": "standard",
+    "backend": "onnx + llama.cpp",
+    "device": "cpu",
+    "model_source": "local",
+    "archive": "raw.zip",
+    "pages": [
+      1,
+      5
+    ],
+    "source_schema": "docvortex.middle",
+    "source_schema_version": "2.0",
+    "producer": {
+      "name": "mineru",
+      "version": "4.3.0"
+    },
+    "seconds": 83.771
+  },
+  "block_counts": {
+    "formula": 16,
+    "heading": 3,
+    "image": 1,
+    "page_footnote": 4,
+    "table": 1,
+    "text": 16
+  },
+  "paragraphs": 14,
+  "source_text_location": {
+    "block_id": "b0005-0009",
+    "page_index": 5,
+    "bbox": [
+      0.508,
+      0.787,
+      0.909,
+      0.835
+    ],
+    "coordinate_space": "pdf-rotated-normalized-top-left"
+  },
+  "source_text_excerpt": "tem. Table 2 shows the correlation analysis results on the DUC 2003 single document very short summary data. We found",
+  "source_token_overlap": 1.0,
+  "blocks_with_enough_text": 16,
+  "blocks_with_overlap_70_percent": 16
+}

@@ -1,0 +1,46 @@
+{
+  "document_id": "1ceb489c312c037ff7f77a4766d3f1ab1a27104157a5852e5a96760454c48f66",
+  "parser": {
+    "name": "MinerU",
+    "version": "4.3.0",
+    "tier": "standard",
+    "backend": "onnx + llama.cpp",
+    "device": "cpu",
+    "model_source": "local",
+    "archive": "raw.zip",
+    "pages": [
+      2,
+      3
+    ],
+    "source_schema": "docvortex.middle",
+    "source_schema_version": "2.0",
+    "producer": {
+      "name": "mineru",
+      "version": "4.3.0"
+    },
+    "seconds": 18.385
+  },
+  "block_counts": {
+    "formula": 1,
+    "heading": 9,
+    "image": 1,
+    "page_number": 2,
+    "text": 16
+  },
+  "paragraphs": 15,
+  "source_text_location": {
+    "block_id": "b0003-0011",
+    "page_index": 3,
+    "bbox": [
+      0.508,
+      0.531,
+      0.886,
+      0.628
+    ],
+    "coordinate_space": "pdf-rotated-normalized-top-left"
+  },
+  "source_text_excerpt": "Stage 2 improves difficult cases while preserving core abilities. We mix diverse high-quality samples from Stage 1 with manually annotated",
+  "source_token_overlap": 1.0,
+  "blocks_with_enough_text": 15,
+  "blocks_with_overlap_70_percent": 15
+}
