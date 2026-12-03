@@ -1,0 +1,8 @@
+{
+  "checked_at_utc": "2026-12-03T16:26:31.411670+00:00",
+  "questions": 196,
+  "predictions": 980,
+  "max_metric_difference": 0.0,
+  "source_prediction_sha256": "bb0d65853065bf0aa804dc7821ce339d67de46cf1f9e2e45ee8d22667a06ea6f",
+  "official_paper_ids_disjoint": true
+}
