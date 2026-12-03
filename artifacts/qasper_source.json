@@ -1,0 +1,46 @@
+{
+  "source": "https://qasper-dataset.s3.us-west-2.amazonaws.com",
+  "release": "0.3",
+  "license_metadata": "CC BY 4.0",
+  "hub_metadata": "https://huggingface.co/datasets/allenai/qasper/tree/fdc9d8214fbab5dd782958601db4d678e6934a54",
+  "sha256": {
+    "qasper-train-dev-v0.3.tgz": "a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a",
+    "qasper-train-v0.3.json": "9458bfe76074a8fa8d1685af02bcc73537aa6d338ad20591dfaff1946bc88bf4",
+    "qasper-dev-v0.3.json": "2ae7ee62a65b1c4225791c70de80c2aad4e8998cf1fd4f09a53103db4f21af93",
+    "qasper-test-and-evaluator-v0.3.tgz": "72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72",
+    "qasper-test-v0.3.json": "6e29ad410e6e39aa1936017fb965b30a20eb2e7751997f55b97c9d281aa884e5"
+  },
+  "probe": {
+    "paper_id": "1909.00694",
+    "title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+    "paper_fields": [
+      "title",
+      "abstract",
+      "full_text",
+      "qas",
+      "figures_and_tables"
+    ],
+    "section_fields": [
+      "section_name",
+      "paragraphs"
+    ],
+    "question_fields": [
+      "question",
+      "question_id",
+      "nlp_background",
+      "topic_background",
+      "paper_read",
+      "search_query",
+      "question_writer",
+      "answers"
+    ],
+    "annotation_fields": [
+      "unanswerable",
+      "extractive_spans",
+      "yes_no",
+      "free_form_answer",
+      "evidence",
+      "highlighted_evidence"
+    ]
+  }
+}

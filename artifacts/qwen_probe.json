@@ -1,0 +1,40 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "capability": [
+    12,
+    0
+  ],
+  "arch_list": [
+    "sm_61",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "cuda_tensor_check": 14,
+  "dtype": "torch.bfloat16",
+  "pooling": "last non-padding, left padding",
+  "shape": [
+    3,
+    1024
+  ],
+  "norms": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "cosine_related_unrelated": [
+    0.5089948177337646,
+    0.16967865824699402
+  ],
+  "train_paper_id": "1909.00694",
+  "train_question_id": "753990d0b621d390ed58f20c4d9e4f065f0dc672",
+  "load_seconds": 3.093345799999952,
+  "encode_seconds": 11.14744399999995,
+  "gpu_peak_allocated": 1299450368
+}
