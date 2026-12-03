@@ -42,3 +42,6 @@ artifacts/browser*/evidence*.json
 artifacts/browser*/evidence*.md
 artifacts/browser*/table*.csv
 artifacts/parser/native-smoke/
+artifacts/acceptance/bleu-evidence.*
+artifacts/acceptance/bleu-table.csv
+artifacts/parser/*-help.txt

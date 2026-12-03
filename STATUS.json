@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "phase": "06",
+  "state": "done",
+  "updated_at_iso": "2026-12-03T16:41:07.1650285+00:00",
+  "last_success": "最终验收通过。冻结指标逐题复算一致，BLEU 浏览器端到端与稳定配置缓存复验完成，最终报告和本地证据已就绪。",
+  "evidence_paths": [
+    "FINAL_REPORT.md",
+    "artifacts/metrics.json",
+    "artifacts/prediction_audit.json",
+    "artifacts/browser-resumed/steps.json",
+    "artifacts/browser-cache/steps.json",
+    "artifacts/acceptance/api-restart.json",
+    "artifacts/logs/final-artifact-audit.log",
+    "artifacts/logs/combined-test.log"
+  ],
+  "next_action": "按 README 启动或停止本地服务。学生个人补采与课堂演示入口见 annotations/README.md 和 DEMO.md。",
+  "blockers": [],
+  "phases": {
+    "02": {
+      "evidence_paths": [
+        "artifacts/train_paperrank.json",
+        "artifacts/train_ablated.json",
+        "artifacts/model/model.json",
+        "artifacts/checkpoint_reload.json",
+        "artifacts/experiment_lock.json"
+      ],
+      "state": "done",
+      "updated_at_iso": "2026-12-04T00:22:55.0469758+08:00",
+      "blockers": []
+    },
+    "04": {
+      "evidence_paths": [
+        "docs/PARSER.md",
+        "artifacts/parser/full-basic/parse-check.json",
+        "artifacts/parser/short-smoke/parse-check.json",
+        "artifacts/parser/geometry/parse-check.json"
+      ],
+      "blockers": [],
+      "state": "done",
+      "updated_at_iso": "2026-12-04T00:34:44.5246199+08:00"
+    },
+    "00": {
+      "evidence_paths": [
+        "artifacts/qasper_source.json",
+        "artifacts/qwen_probe.json",
+        "artifacts/qwen_source.json",
+        "artifacts/parser/smoke/parser.log",
+        "artifacts/parser/smoke/document.json",
+        "requirements-rank.lock.txt",
+        "requirements-parser.lock.txt"
+      ],
+      "state": "done",
+      "updated_at_iso": "2026-12-04T00:13:16.6415428+08:00",
+      "blockers": []
+    },
+    "05": {
+      "evidence_paths": [
+        "artifacts/browser/steps.json",
+        "artifacts/browser-resumed/steps.json",
+        "artifacts/browser-resumed/evidence.png",
+        "artifacts/acceptance/api-live.json",
+        "artifacts/acceptance/api-restart.json",
+        "artifacts/logs/service-restart.log"
+      ],
+      "blockers": [],
+      "updated_at_iso": "2026-12-04T00:39:00.0237851+08:00",
+      "state": "done"
+    },
+    "01": {
+      "updated_at_iso": "2026-12-04T00:14:49.423186+08:00",
+      "blockers": [],
+      "state": "done",
+      "evidence_paths": [
+        "artifacts/data_manifest.json",
+        "artifacts/data_stats.json",
+        "artifacts/feature_schema.json",
+        "artifacts/alignment_examples.json",
+        "artifacts/logs/rank-formal-prepare.log",
+        "benchmarks/protocol.md"
+      ]
+    },
+    "06": {
+      "updated_at_iso": "2026-12-03T16:41:07.1650285+00:00",
+      "evidence_paths": [
+        "FINAL_REPORT.md",
+        "artifacts/metrics.json",
+        "artifacts/prediction_audit.json",
+        "artifacts/browser-resumed/steps.json",
+        "artifacts/browser-cache/steps.json",
+        "artifacts/acceptance/api-restart.json",
+        "artifacts/logs/final-artifact-audit.log",
+        "artifacts/logs/combined-test.log"
+      ],
+      "blockers": [],
+      "state": "done"
+    },
+    "03": {
+      "evidence_paths": [
+        "artifacts/metrics.json",
+        "artifacts/test_predictions.jsonl",
+        "artifacts/formal_test_started.json",
+        "artifacts/logs/rank-formal-test.log",
+        "artifacts/error_cases.jsonl"
+      ],
+      "updated_at_iso": "2026-12-04T00:26:45.6054363+08:00",
+      "blockers": [],
+      "state": "done"
+    }
+  }
+}

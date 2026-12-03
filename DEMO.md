@@ -12,7 +12,9 @@
 
 打开 ACL Anthology 的 BLEU 论文，说明本地 MinerU 已解析 PDF。切换 PaperRank，输入下面的问题。选择证据，放大、翻页或旋转，核对页码与原文。打开公式和表格，展示 LaTeX、数值列图和 CSV。导出证据 JSON 或 Markdown，并指出其中的页码和来源块。
 
-> How does BLEU prevent very short translations from receiving an artificially high score?
+> What scores does BLEU report for a human translator when using two versus four reference translations?
+
+本例根据已核对的原文段落选定，用于演示而非泛化测试。首条证据在 PDF 第 5 页。四条参考译文得分 0.3468，两条得分 0.2571。
 
 ## 2:40–3:00　贡献与范围
 

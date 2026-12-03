@@ -1,0 +1,62 @@
+# PaperLens 最终验收报告
+
+2026 年 12 月 4 日（北京时间） · Windows RTX 5080 Laptop GPU 实机
+
+**Phase 00–06 的软件与机器学习验收已通过，满足课程的硬性训练要求。** 学生自采、人工证据核验和现场讲演留待本人完成。
+
+在 D:\Projects\PaperLens 运行 `.\start.ps1`，打开 [本地工作台](http://127.0.0.1:8765)。运行 `.\test.ps1` 复查代码与构建，运行 `.\stop.ps1` 停止服务。环境重建见 [README](README.md)，实测运行与停止见 [服务日志](artifacts/logs/service-restart.log)。
+
+## 真实训练与测试
+
+| QASPER v0.3 | 论文 | 合格问题 | 候选段落 | 人工相关题段对 |
+|---|---:|---:|---:|---:|
+| 训练 | 120 | 325 | 6,845 | 568 |
+| 验证 | 40 | 109 | 2,057 | 243 |
+| 测试 | 60 | 196 | 3,030 | 421 |
+
+从训练集生成 4,544 个三元组。冻结 Qwen3-Embedding-0.6B 在 RTX 5080 上运行。PaperRank 在 CPU 训练 6→16→8→1 的 257 参数排序头，使用 `mean(softplus(s_neg − s_pos))` 和 AdamW。首次梯度 L2 范数为 0.03361，首次权重更新 L2 范数为 0.01446。20 轮训练损失从 0.6899 降至 0.4656，第 19 轮验证 MRR 达 0.4741。两种训练头都通过独立进程重载核验。原始数据按官方论文划分，冻结子集的跨划分重叠检查为零。
+
+| 冻结测试方法 | MRR | Hit@5 | Recall@5 |
+|---|---:|---:|---:|
+| BM25 | 0.3478 | 0.5816 | 0.4151 |
+| Qwen 余弦 | 0.4988 | 0.7551 | 0.5635 |
+| 固定融合 | 0.4597 | 0.6990 | 0.5176 |
+| 语义／词法结构消融 | 0.4994 | 0.7296 | 0.5084 |
+| 完整 PaperRank | 0.4095 | 0.6173 | 0.4374 |
+
+一次冻结流程比较全部五种方法，候选与并列处理规则一致。980 条逐题预测复算的汇总差值为零。完整模型高于 BM25，当前数据未支持结构特征带来泛化提升。工作台沿用验证集选出的消融头为默认，也可切换到完整 PaperRank。[数据统计](artifacts/data_stats.json) · [训练曲线](artifacts/training_curves.png) · [权重重载](artifacts/checkpoint_reload.json) · [正式指标](artifacts/metrics.json) · [预测复算](artifacts/prediction_audit.json) · [实验说明](EVALUATION.md)
+
+## 功能验收
+
+| 项目 | 状态 | 可查证结果 |
+|---|---|---|
+| 环境与构建 | PASS | 两个 Python 环境 `pip check` 通过，CUDA 实际张量运算确认 SM120。排序和 API 共 7 项、解析 5 项、前端 5 项单测通过。前端生产构建通过。[环境](artifacts/logs/acceptance-environment.log) · [测试](artifacts/logs/combined-test.log) |
+| 新 PDF 冷导入 | PASS | 实际上传 ACL Anthology 的 BLEU，MinerU 4.3.0 Standard CPU 解析 8 页、71 段、139 个来源块，有 11 个公式块和 3 张结构化表格。并发冷跑耗时 871.8 秒。解析配置指纹稳定后重建同一文献缓存耗时 122.9 秒。[导入原始记录](artifacts/browser/steps.json) · [解析和框核验](artifacts/acceptance/bleu-geometry/parse-check.json) |
+| 真实权重与原文定位 | PASS | 浏览器加载正式 `paperrank.pt` 并核验哈希，Qwen CUDA 编码、CPU 排序，实际高亮对应第 5 页来源框。通过翻页、缩放、旋转和裁剪验证；BLEU 的 56 个可比对文本框均达到至少 70% 的原文词集合覆盖。[浏览器记录](artifacts/browser-resumed/steps.json) · [定位截图](artifacts/browser-resumed/evidence.png) |
+| 公式、表格及导出 | PASS | 浏览器实测公式排版和复制、真实数值列图、CSV、JSON、Markdown。来源页与块 ID 可核对。表格允许手动校正；无单元格结构时可从原文录入。[公式](artifacts/browser-resumed/formulas.png) · [表格](artifacts/browser-resumed/table.png) · [API 验证](artifacts/acceptance/api-live.json) |
+| 重启与缓存 | PASS | 仅本项目服务实际停止，确认端口关闭后重启。稳定配置下文献直接 Ready，重复上传命中，解析 JSON 的 SHA-256 和最后写入时间均不变。浏览器重启复验 6 项通过。[启停日志](artifacts/logs/service-restart.log) · [重启复验](artifacts/browser-cache/steps.json) |
+| 本地推理与文件边界 | PASS | 仅监听 127.0.0.1，模型使用本地目录，Python 应用进程的 loopback 审计探针通过，实际浏览器运行记录的页面外部请求为 0。系统级断网验证为 NOT RUN，本次采用项目进程内验证。[离线探针](artifacts/offline_guard.json) · [边界检查](artifacts/logs/final-boundaries.log) |
+| 自采与讲演 | NOT RUN | 已交付可编辑标注模板和原文出处核验入口，未登记本人自采。真人三分钟讲演待本人完成。[标注](annotations/README.md) · [演示](DEMO.md) |
+
+首次浏览器流程已真实完成解析，随后遇到 Windows 的 PDF worker 响应 MIME 错误，原始失败保留。修复构建并实跑后，通过 11 项操作。ROUGE 全篇 Standard CPU 运行在 VLM 阶段长时间停滞，保留原日志，随后用 MinerU Basic CPU 实测完成全部 8 页。局部 Standard 将 ROUGE 一张表识别为图片，并合并相邻图注，需用原 PDF 核验。工作台默认 Standard，需缩短高密度文档等待时可用 `.\start.ps1 -Tier basic`。[解析复现与限制](docs/PARSER.md)
+
+BLEU 首个独立问题询问简短译文惩罚。完整 PaperRank 的首条来源定位正确，但该段未直接回答问题。重启后的补充演示围绕已核对的段落设问，首条定位第 5 页并找回四条、两条参考译文情况下的人类译者评分 0.3468、0.2571。此示例验证交互和出处，排序性能仍以冻结 QASPER 为准。[重启截图](artifacts/browser-cache/restart-cache.png)
+
+## 课程标准核对
+
+| 老师要求 | 交付证据 |
+|---|---|
+| 程序设计 | 官方数据、可复验标签、六维特征、排序目标、AdamW、验证早停和正式测试。[架构](ARCHITECTURE.md) |
+| 程序运行 | 真实公开 PDF、训练权重、页码和高亮。[浏览器验收](artifacts/browser-resumed/steps.json) |
+| 工作量 | 样本规模、梯度、曲线、基线、消融、错误分析和可复算预测。[实验](EVALUATION.md) |
+| 模型前沿性 | 实际使用公开的 Qwen3-Embedding-0.6B 和 MinerU 模型，版本及哈希可查。结构增益未在本次测试中成立。[模型卡](MODEL_CARD.md) |
+| 算法 | 实际训练的 257 参数完整头与共享训练协议的结构消融，检查点可重载。 |
+| 软件 | 集成原文、检索、缓存、公式、表格和导出。 |
+| 软硬件 | 本机 GPU 提供计算资源，未将其计作新增软硬件设计。 |
+| 公开数据 | Ai2 QASPER 和 ACL Anthology 的公开论文，保留来源与许可。 |
+| 公开与自采 | 公开数据已验收，人工自采待补。提供模板和核验命令。 |
+| 讲演 | 交付三分钟脚本与实测截图，课堂讲演由本人完成。 |
+
+项目实现包括训练数据协议、特征、轻量排序头、证据映射与工作台集成。复用 Ai2 数据、Qwen 编码器、MinerU 解析器、PDF.js 和 KaTeX。开发过程使用 Codex 辅助，原始启动套件和模型来源留在项目内。[AI 辅助说明](AI_ASSISTANCE.md)
+
+本地工作台实现提交为 `edaf9a8`。最终提交和工作树检查见 [Git 验收日志](artifacts/logs/final-git.log)。
