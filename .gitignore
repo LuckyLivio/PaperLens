@@ -28,3 +28,9 @@ artifacts/parser/**/*.png
 artifacts/parser/*/document.json
 artifacts/parser/*.log
 artifacts/parser/*/*.log
+artifacts/browser/*.png
+artifacts/browser-cache/*.png
+artifacts/browser/*/*.png
+artifacts/browser-cache/*/*.png
+artifacts/parser/hardware-info.json
+.browser-temp/

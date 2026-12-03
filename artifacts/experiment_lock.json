@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-03T16:16:31+00:00",
+  "smoke": false,
+  "model_json_sha256": "96010c601c0543c825aeabb5a367598bc8f60f34422795423f5d0e7c80cf4c4a",
+  "manifest_sha256": "9d69c095bd20507514aa50c2259795f01e917d9e2f5aeb6880c206ebc4b6951c",
+  "protocol_sha256": "4e10ea1d3514d30b4a660413951bdb02cf5b2a6e3dc0d2772d229848b74e1696",
+  "weights_sha256": {
+    "paperrank": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "ablated": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10"
+  },
+  "code_sha256": {
+    "experiment.py": "935eed81a66e59567216ce1b267387b03d8cd12fad8abcb322148d85b6020d33",
+    "qasper.py": "fb0c058e6e566a2495bd874190e1a7564aa611d2e0d9622635c91d795c66f146",
+    "features.py": "e0bd76b52f53d6448e63c25cb0dd0fd67876c409a814bd1484b8d93e5a96bbae",
+    "encoders.py": "ecb2582a4180e462f43ad3159ab52033c177bb5b9bc5d6a224949a8ecf22e52b",
+    "model.py": "9cc153901bb9544adf4c74769bbd3703e508efb755c017fb018b38986b5bdfc1",
+    "runtime.py": "f518d7302e37a5d73e3689999f0fcb158d5be6a95a9ea0a565d16133ab992092"
+  },
+  "validation_default_method": "ablated",
+  "formal_test_previously_evaluated": false
+}

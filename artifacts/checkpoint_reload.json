@@ -1,0 +1,26 @@
+{
+  "verified_utc": "2026-12-03T16:21:32+00:00",
+  "verification_pid": 2052,
+  "training_pid": 33496,
+  "fixture_question_id": "612c3675b6c55b60ae6d24265ed8e20f62cb117e",
+  "methods": {
+    "paperrank": {
+      "sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+      "scores": [
+        -3.150651216506958,
+        -1.754936933517456,
+        -1.6259547472000122
+      ],
+      "exact_match": true
+    },
+    "ablated": {
+      "sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+      "scores": [
+        0.3587947189807892,
+        0.3131674528121948,
+        0.38571199774742126
+      ],
+      "exact_match": true
+    }
+  }
+}

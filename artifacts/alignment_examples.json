@@ -1,0 +1,45 @@
+[
+  {
+    "paper_id": "2001.08051",
+    "paper_title": "TLT-school: a Corpus of Non Native Children Speech",
+    "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+    "query": "Are any of the utterances ungrammatical?",
+    "candidate_id": "2001.08051/s004/p001",
+    "section": [
+      "Data Acquisition",
+      "Written Data"
+    ],
+    "source_paragraph_prefix": "It is worth mentioning that the collected texts contain a large quantity of errors of several types: orthographic, syntactic, code-switched words (i.e. words no",
+    "source_paragraph_sha256": "d73764c94fcf65c6e93ccbf552ab61a97f47c1b23032aec0dd267e0d465def40",
+    "annotation_evidence_sha256": "d73764c94fcf65c6e93ccbf552ab61a97f47c1b23032aec0dd267e0d465def40",
+    "match_status": "exact"
+  },
+  {
+    "paper_id": "1908.06379",
+    "paper_title": "Concurrent Parsing of Constituency and Dependency",
+    "question_id": "42be49b883eba268e3dbc5c3ff4631442657dcbb",
+    "query": "How is dependency parsing empirically verified?",
+    "candidate_id": "1908.06379/s001/p003",
+    "section": [
+      "Introduction"
+    ],
+    "source_paragraph_prefix": "Multitask learning (MTL) is a natural solution in neural models for multiple inputs and multiple outputs, which is adopted in this work to decode constituent an",
+    "source_paragraph_sha256": "c1a22546d513f3502c163fb4d3ec7c8faa2e86957787a4ed0eee3285faf93618",
+    "annotation_evidence_sha256": "c1a22546d513f3502c163fb4d3ec7c8faa2e86957787a4ed0eee3285faf93618",
+    "match_status": "exact"
+  },
+  {
+    "paper_id": "1704.05572",
+    "paper_title": "Answering Complex Questions Using Open Information Extraction",
+    "question_id": "2fffff59e57b8dbcaefb437a6b3434fc137f813b",
+    "query": "What corpus was the source of the OpenIE extractions?",
+    "candidate_id": "1704.05572/s004/p000",
+    "section": [
+      "Tuple KB"
+    ],
+    "source_paragraph_prefix": "We use the text corpora (S) from BIBREF6 aristo2016:combining to build our tuple KB. For each test set, we use the corresponding training questions $Q_\\mathit {",
+    "source_paragraph_sha256": "5dec7c4f84d66bf73bd0085f0dada419f5f8da0ec0eaad6e70ec1857bdf590cb",
+    "annotation_evidence_sha256": "5dec7c4f84d66bf73bd0085f0dada419f5f8da0ec0eaad6e70ec1857bdf590cb",
+    "match_status": "exact"
+  }
+]

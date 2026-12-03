@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "features": [
+    "query_paragraph_cosine",
+    "bm25_minmax",
+    "query_section_title_cosine",
+    "relative_paragraph_position",
+    "train_standardized_log1p_token_count",
+    "same_section_neighbor_cosine_mean"
+  ],
+  "length_stats": {
+    "mean": 4.018273973308253,
+    "std": 0.8552092659442003
+  },
+  "started_utc": "2026-12-03T16:14:13+00:00",
+  "manifest_sha256": "9d69c095bd20507514aa50c2259795f01e917d9e2f5aeb6880c206ebc4b6951c",
+  "protocol_sha256": "4e10ea1d3514d30b4a660413951bdb02cf5b2a6e3dc0d2772d229848b74e1696",
+  "semantic_method": "qwen",
+  "embedding_config": {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "model_dir": "E:\\PaperLensCache\\models\\Qwen3-Embedding-0.6B-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "max_tokens": 512,
+    "batch_size": 32,
+    "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+    "pooling": "last token with left padding then L2 normalize in FP32",
+    "training_device": "cuda",
+    "forward_dtype": "torch.bfloat16"
+  },
+  "encoder_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+  "weights_sha256": {
+    "paperrank": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "ablated": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10"
+  },
+  "default_method": "ablated",
+  "training": {
+    "paperrank": {
+      "inputs": 6,
+      "parameters": 257,
+      "best_epoch": 19,
+      "best_validation_mrr": 0.4741386031824836
+    },
+    "ablated": {
+      "inputs": 2,
+      "parameters": 193,
+      "best_epoch": 5,
+      "best_validation_mrr": 0.5031371919652476
+    }
+  }
+}

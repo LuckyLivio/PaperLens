@@ -1,0 +1,26 @@
+{
+  "seed": 17,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 128,
+  "max_epochs": 20,
+  "patience": 4,
+  "optimizer": "AdamW",
+  "loss": "mean(softplus(s_neg - s_pos))",
+  "head_device": "cpu",
+  "early_stop_metric": "validation MRR",
+  "semantic_method": "qwen",
+  "embedding_config": {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "model_dir": "E:\\PaperLensCache\\models\\Qwen3-Embedding-0.6B-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "max_tokens": 512,
+    "batch_size": 32,
+    "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+    "pooling": "last token with left padding then L2 normalize in FP32",
+    "training_device": "cuda",
+    "forward_dtype": "torch.bfloat16"
+  },
+  "manifest_sha256": "9d69c095bd20507514aa50c2259795f01e917d9e2f5aeb6880c206ebc4b6951c",
+  "protocol_sha256": "4e10ea1d3514d30b4a660413951bdb02cf5b2a6e3dc0d2772d229848b74e1696"
+}

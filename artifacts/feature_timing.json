@@ -1,0 +1,23 @@
+{
+  "train": {
+    "load_seconds": 2.5446219000000383,
+    "lookup_seconds": 0.0888363000017307,
+    "inference_seconds": 55.77089810000007,
+    "cache_hits": 9811,
+    "cache_misses": 7807,
+    "feature_wall_seconds": 82.36219419999998,
+    "questions": 325,
+    "papers": 120
+  },
+  "validation": {
+    "load_seconds": 0.0,
+    "lookup_seconds": 0.01800350000371509,
+    "inference_seconds": 17.11078160000011,
+    "cache_hits": 3170,
+    "cache_misses": 2144,
+    "feature_wall_seconds": 17.786775800000214,
+    "questions": 109,
+    "papers": 40
+  },
+  "device": "cuda"
+}

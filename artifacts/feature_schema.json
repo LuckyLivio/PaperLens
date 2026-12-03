@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "ordered_features": [
+    "query_paragraph_cosine",
+    "bm25_minmax",
+    "query_section_title_cosine",
+    "relative_paragraph_position",
+    "train_standardized_log1p_token_count",
+    "same_section_neighbor_cosine_mean"
+  ],
+  "document_order": "candidate order in data_manifest; for PDFs, parsed block order",
+  "normalization_fit": "training paragraphs only",
+  "scoring_tie_break": "paragraph_id ascending",
+  "protocol_sha256": "4e10ea1d3514d30b4a660413951bdb02cf5b2a6e3dc0d2772d229848b74e1696"
+}
