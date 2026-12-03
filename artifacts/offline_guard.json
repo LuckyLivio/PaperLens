@@ -1,0 +1,7 @@
+{
+  "synthetic_egress_audit_events_denied": [
+    "socket.getaddrinfo",
+    "socket.connect"
+  ],
+  "loopback_health": "ok"
+}

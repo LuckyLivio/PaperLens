@@ -1,0 +1,318 @@
+import { createHash } from 'node:crypto';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium, expect } from '@playwright/test';
+
+const project = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const origin = new URL(process.env.PAPERLENS_E2E_URL || 'http://127.0.0.1:8765');
+const pdf = process.env.PAPERLENS_E2E_PDF;
+const question = process.env.PAPERLENS_E2E_QUESTION;
+const ranker = process.env.PAPERLENS_E2E_METHOD || 'paperrank';
+const cacheOnly = process.env.PAPERLENS_E2E_CACHE_CHECK === '1';
+const resume = process.env.PAPERLENS_E2E_RESUME === '1';
+const rankGate = process.env.PAPERLENS_E2E_RANK_GATE;
+const expectedText = (process.env.PAPERLENS_E2E_EXPECT_TEXT || '').split('|').map(text => text.trim()).filter(Boolean);
+if (origin.hostname !== '127.0.0.1' || origin.protocol !== 'http:' || !pdf || !question) {
+  throw new Error('Set PAPERLENS_E2E_PDF and PAPERLENS_E2E_QUESTION for a real PDF at the loopback app.');
+}
+
+const mode = cacheOnly ? 'restart-cache' : resume ? 'resume-upload' : 'fresh-upload';
+const output = resolve(project, 'artifacts', cacheOnly ? 'browser-cache' : resume ? 'browser-resumed' : 'browser');
+const temporary = resolve(process.env.PAPERLENS_BROWSER_TEMP || join(project, '.browser-temp'));
+await Promise.all([mkdir(output, { recursive: true }), mkdir(temporary, { recursive: true })]);
+Object.assign(process.env, { TEMP: temporary, TMP: temporary, TMPDIR: temporary });
+
+const time = () => new Date().toISOString();
+const log = { started_at: time(), mode, pdf_sha256: createHash('sha256').update(await readFile(pdf)).digest('hex'), ranker, steps: [], external_requests: [], console_errors: [] };
+const wait = { timeout: 120_000 };
+const analysisWait = { timeout: Number(process.env.PAPERLENS_E2E_PARSE_TIMEOUT || 540_000) };
+let browser;
+let page;
+
+async function step(name, callback, recordResult = true) {
+  const start = performance.now();
+  const started = { name, status: 'running', at: time() };
+  log.steps.push(started);
+  await saveLog();
+  console.log(`[${started.at}] ${name}`);
+  try {
+    const result = await callback();
+    Object.assign(started, { status: 'pass', seconds: (performance.now() - start) / 1000 });
+    if (recordResult && result !== undefined) started.result = result;
+    return result;
+  } catch (error) {
+    Object.assign(started, { status: 'fail', seconds: (performance.now() - start) / 1000, error: String(error) });
+    throw error;
+  } finally {
+    await saveLog();
+  }
+}
+
+function saveLog() {
+  return writeFile(join(output, 'steps.json'), JSON.stringify(log, null, 2) + '\n');
+}
+
+async function screenshot(name) {
+  await page.screenshot({ path: join(output, name), animations: 'disabled' });
+}
+
+async function canvasReady() {
+  await expect(page.getByTestId('pdf-page').locator('canvas')).toBeVisible(wait);
+  await expect(page.locator('.pdf-scroll')).toHaveAttribute('aria-busy', 'false', wait);
+  await expect(page.locator('.pdf-scroll [role=alert]')).toHaveCount(0);
+}
+
+async function triggerDownload(button, filename) {
+  const pending = page.waitForEvent('download', wait);
+  await button.click();
+  const download = await pending;
+  await download.saveAs(join(output, filename));
+  const content = await readFile(join(output, filename), 'utf8');
+  expect(content.trim().length).toBeGreaterThan(10);
+  return content;
+}
+
+function boxAtAngle(rect, rotation) {
+  const [left, top, right, bottom] = rect;
+  return rotation === 90 ? [1 - bottom, left, 1 - top, right] : rect;
+}
+
+async function verifyHighlight(source, rotation = 0) {
+  const overlay = page.getByTestId('pdf-highlight').filter({
+    visible: true,
+  }).and(page.locator(`[data-block-id=${JSON.stringify(source.block_id)}]`)).first();
+  await expect(overlay).toBeVisible(wait);
+  const actual = await overlay.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    const paper = element.parentElement.getBoundingClientRect();
+    return [
+      (box.left - paper.left) / paper.width, (box.top - paper.top) / paper.height,
+      (box.right - paper.left) / paper.width, (box.bottom - paper.top) / paper.height,
+    ];
+  });
+  boxAtAngle(source.bbox, rotation).forEach((expected, index) => expect(actual[index]).toBeCloseTo(expected, 2));
+  return actual;
+}
+
+try {
+  const channel = process.env.PAPERLENS_BROWSER_CHANNEL || 'msedge';
+  browser = await chromium.launch({ channel, headless: true });
+  log.browser = { channel, version: browser.version() };
+  const context = await browser.newContext({
+    viewport: { width: 1920, height: 1080 },
+    acceptDownloads: true,
+    permissions: ['clipboard-read', 'clipboard-write'],
+    serviceWorkers: 'block',
+  });
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin === origin.origin || url.protocol === 'data:' || url.protocol === 'blob:') return route.continue();
+    log.external_requests.push(url.origin);
+    return route.abort();
+  });
+  page = await context.newPage();
+  page.on('pageerror', error => log.console_errors.push(String(error)));
+  page.on('console', message => {
+    if (message.type() === 'error') log.console_errors.push(message.text());
+  });
+
+  await step('Connect to local workbench', async () => {
+    await page.goto(origin.href);
+    await expect(page.getByText('Local workspace', { exact: true })).toBeVisible(wait);
+    await expect(page.locator('#method')).toContainText(/PaperRank/i);
+  });
+
+  const documentStep = cacheOnly ? 'Recover cached document after restart'
+    : resume ? 'Resume the previously uploaded PDF'
+    : 'Upload a fresh public PDF and wait for local parsing';
+  const doc = await step(documentStep, async () => {
+    const list = await (await context.request.get(new URL('/api/documents', origin).href)).json();
+    let item = list.documents.find(document => document.id === log.pdf_sha256);
+    if (cacheOnly || resume) {
+      expect(item, 'The library is missing the previous upload').toBeDefined();
+      if (cacheOnly) expect(item.state).toBe('ready');
+      await page.locator('.document-list').getByRole('button', { name: new RegExp(escapeRegExp(item.name)) }).click();
+    } else {
+      expect(item, 'Fresh upload already exists in the library').toBeUndefined();
+      const pending = page.waitForResponse(response => response.url().endsWith('/api/documents') && response.request().method() === 'POST', wait);
+      await page.getByLabel('Select PDF file').setInputFiles(pdf);
+      const response = await pending;
+      expect(response.ok(), await response.text()).toBeTruthy();
+      item = await response.json();
+      expect(item.id).toBe(log.pdf_sha256);
+    }
+    await expect(page.locator('.document-entry.active')).toContainText(/Ready|Failed/, analysisWait);
+    await expect(page.locator('.document-entry.active')).toContainText('Ready');
+    const detailUrl = new URL(`/api/documents/${item.id}`, origin).href;
+    const detail = await (await context.request.get(detailUrl)).json();
+    expect(detail.state).toBe('ready');
+    expect(detail.paragraphs.length).toBeGreaterThan(0);
+    expect(detail.pages.length).toBeGreaterThan(1);
+    log.document = { id: detail.id, pages: detail.pages.length, paragraphs: detail.paragraphs.length, parser: detail.parser };
+    return detail;
+  }, false);
+
+  await step('Render PDF with visible text and navigate pages', async () => {
+    await canvasReady();
+    const nonWhite = await page.getByTestId('pdf-page').locator('canvas').evaluate(canvas => {
+      const context = canvas.getContext('2d');
+      if (!context || !canvas.width || !canvas.height) return false;
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      return pixels.some((value, index) => index % 4 === 0 && value < 150);
+    });
+    expect(nonWhite).toBe(true);
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(page.getByLabel('Page number', { exact: true })).toHaveValue('2');
+    await canvasReady();
+    await page.getByRole('button', { name: 'Previous page' }).click();
+    await expect(page.getByLabel('Page number', { exact: true })).toHaveValue('1');
+    await canvasReady();
+  });
+
+  if (rankGate) {
+    await step('Wait for formal experiment completion and local PaperRank availability', async () => {
+      await expect.poll(async () => {
+        if (!(await access(rankGate).then(() => true, () => false))) return false;
+        const url = new URL('/api/health', origin).href;
+        const health = await (await context.request.get(url)).json();
+        return health.methods.some(method => method.id === ranker && method.available);
+      }, { timeout: 3_600_000, intervals: [5000] }).toBe(true);
+      await page.reload();
+      await expect(page.getByText('Local workspace', { exact: true })).toBeVisible(wait);
+    });
+  }
+
+  const response = await step('Run PaperRank search in the workbench', async () => {
+    await page.getByLabel('Ranking method').selectOption(ranker);
+    await page.getByLabel('Question', { exact: true }).fill(question);
+    const pending = page.waitForResponse(response => response.url().endsWith('/search') && response.request().method() === 'POST', wait);
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    const network = await pending;
+    expect(network.ok(), await network.text()).toBeTruthy();
+    const result = await network.json();
+    expect(result.method).toBe(ranker);
+    if (ranker === 'paperrank') {
+      expect(result.model?.weights_sha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(result.model?.weights_loaded).toContain('paperrank');
+    }
+    expect(result.results.length).toBeGreaterThan(0);
+    await expect(page.getByTestId('evidence-result')).toHaveCount(result.results.length, wait);
+    log.search = { query: result.query, method: result.method, timing_ms: result.timing_ms, model: result.model, top_ids: result.results.map(passage => passage.paragraph_id) };
+    if (expectedText.length) {
+      const matchIndex = result.results.findIndex(passage => expectedText.every(text => passage.text.includes(text)));
+      log.search.text_check = {
+        phrases: expectedText,
+        first_matching_rank: matchIndex < 0 ? null : matchIndex + 1,
+      };
+    }
+    return result;
+  }, false);
+
+  await step('Click a passage and verify its source overlay through zoom and rotation', async () => {
+    const index = response.results.findIndex(passage => passage.sources[0]?.bbox);
+    expect(index).toBeGreaterThanOrEqual(0);
+    const passage = response.results[index];
+    const source = passage.sources[0];
+    await page.getByTestId('evidence-result').nth(index).click();
+    await expect(page.getByLabel('Page number', { exact: true })).toHaveValue(String(source.page_index + 1), wait);
+    await canvasReady();
+    const initial = await verifyHighlight(source);
+    const paper = page.getByTestId('pdf-page');
+    const initialSize = await paper.boundingBox();
+    await screenshot('evidence.png');
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    await expect(page.getByLabel('Zoom level')).toHaveText('115%');
+    await canvasReady();
+    await expect.poll(async () => (await paper.boundingBox()).width / initialSize.width).toBeCloseTo(1.15, 2);
+    const zoom = await verifyHighlight(source);
+    await page.getByRole('button', { name: 'Rotate clockwise' }).click();
+    await canvasReady();
+    await expect.poll(async () => {
+      const rotatedSize = await paper.boundingBox();
+      return rotatedSize.height / rotatedSize.width;
+    }).toBeCloseTo(initialSize.width / initialSize.height, 2);
+    const rotated = await verifyHighlight(source, 90);
+    await screenshot('rotated-highlight.png');
+    return { paragraph_id: passage.paragraph_id, source, normalized_overlay: { initial, zoom, rotated } };
+  });
+
+  for (let quarterTurn = 0; quarterTurn < 3; quarterTurn++) {
+    await page.getByRole('button', { name: 'Rotate clockwise' }).click();
+  }
+  await page.getByRole('button', { name: 'Fit width' }).click();
+  await canvasReady();
+
+  if (!cacheOnly) {
+    await step('Download Markdown and JSON with original sources', async () => {
+      const json = JSON.parse(await triggerDownload(page.getByRole('button', { name: 'JSON', exact: true }), 'evidence.json'));
+      const markdown = await triggerDownload(page.getByRole('button', { name: 'Markdown', exact: true }), 'evidence.md');
+      expect(JSON.stringify(json)).toContain(response.results[0].paragraph_id);
+      expect(markdown).toContain(question);
+      return { json: 'evidence.json', markdown: 'evidence.md' };
+    });
+
+    await step('Verify extracted formula renders and links to original page', async () => {
+      await page.getByRole('button', { name: /^Formulas/ }).click();
+      const rendered = page.locator('.extract-card').filter({ has: page.locator('.katex') }).first();
+      await expect(rendered).toBeVisible();
+      await rendered.getByRole('button', { name: 'Copy LaTeX' }).click();
+      await expect(rendered.getByText('Copied LaTeX')).toBeVisible();
+      await rendered.getByRole('button', { name: /^Page / }).click();
+      await canvasReady();
+      await screenshot('formulas.png');
+      return { formula_count: await page.locator('.extract-card').count() };
+    });
+
+    await step('Inspect an extracted table, chart its data and download CSV', async () => {
+      await page.getByRole('button', { name: /^Tables/ }).click();
+      const card = page.locator('.table-card').filter({ has: page.locator('select:enabled') }).first();
+      await expect(card).toBeVisible();
+      await card.getByRole('button', { name: /^Page / }).click();
+      await canvasReady();
+      const column = card.getByLabel('Chart column', { exact: true });
+      await column.selectOption({ index: 1 });
+      await expect(card.getByRole('figure', { name: /^Bar chart/ })).toBeVisible();
+      await card.getByRole('button', { name: 'Edit cells', exact: true }).click();
+      await expect(card.getByLabel('Row 1, column 1', { exact: true })).toBeVisible();
+      await card.getByRole('button', { name: 'Done editing', exact: true }).click();
+      const csv = await triggerDownload(card.getByRole('button', { name: 'CSV', exact: true }), 'table.csv');
+      await screenshot('table.png');
+      return { tables: await page.locator('.table-card').count(), csv_chars: csv.length };
+    });
+
+    await step('Reimport the same PDF and reuse the ready document', async () => {
+      const pending = page.waitForResponse(response => response.url().endsWith('/api/documents') && response.request().method() === 'POST', wait);
+      await page.getByLabel('Select PDF file').setInputFiles(pdf);
+      const upload = await pending;
+      expect(upload.ok()).toBeTruthy();
+      const item = await upload.json();
+      expect(item.id).toBe(doc.id);
+      expect(item.state).toBe('ready');
+      const list = await (await context.request.get(new URL('/api/documents', origin).href)).json();
+      expect(list.documents.filter(document => document.id === item.id)).toHaveLength(1);
+    });
+  } else {
+    await screenshot('restart-cache.png');
+  }
+
+  await step('Verify workbench requested no external origin and emitted no browser errors', () => {
+    expect(log.external_requests).toEqual([]);
+    expect(log.console_errors).toEqual([]);
+  });
+  log.status = 'pass';
+} catch (error) {
+  log.status = 'fail';
+  log.error = error instanceof Error ? error.stack : String(error);
+  console.error(log.error);
+  if (page) await screenshot('failure.png').catch(() => undefined);
+  process.exitCode = 1;
+} finally {
+  log.finished_at = time();
+  await saveLog();
+  await browser?.close();
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}

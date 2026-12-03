@@ -1,0 +1,79 @@
+import type { DocumentDetail, DocumentSummary, Health, SearchResponse } from './types.ts';
+
+async function request(path: string, init?: RequestInit) {
+  const response = await fetch(`/api${path}`, init);
+  if (!response.ok) {
+    const error: unknown = await response.json().catch(() => null);
+    const detail = typeof error === 'object' && error !== null && 'detail' in error ? error.detail : null;
+    throw new Error(typeof detail === 'string' ? detail : `Local server returned ${response.status}.`);
+  }
+  return response;
+}
+
+function jsonPost(body: unknown, signal?: AbortSignal): RequestInit {
+  return {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  };
+}
+
+const documentPath = (id: string) => `/documents/${encodeURIComponent(id)}`;
+
+export const api = {
+  async health(): Promise<Health> {
+    return (await request('/health')).json();
+  },
+  async documents(): Promise<DocumentSummary[]> {
+    const body = await (await request('/documents')).json();
+    return body.documents;
+  },
+  async detail(id: string, signal?: AbortSignal): Promise<DocumentDetail> {
+    return (await request(documentPath(id), { signal })).json();
+  },
+  async upload(file: File): Promise<DocumentSummary> {
+    const data = new FormData();
+    data.set('file', file);
+    return (await request('/documents', { method: 'POST', body: data })).json();
+  },
+  async retry(id: string): Promise<DocumentSummary> {
+    return (await request(`${documentPath(id)}/retry`, { method: 'POST' })).json();
+  },
+  async search(id: string, query: string, method: string, signal: AbortSignal): Promise<SearchResponse> {
+    return (await request(`${documentPath(id)}/search`, jsonPost({ query, method, limit: 5 }, signal))).json();
+  },
+  async exportEvidence(id: string, format: 'md' | 'json', result: SearchResponse) {
+    const body = {
+      query: result.query,
+      method: result.method,
+      results: result.results.map(({ paragraph_id, score }) => ({ paragraph_id, score })),
+    };
+    const response = await request(`${documentPath(id)}/export/${format}`, jsonPost(body));
+    await save(response, `paperlens-evidence.${format}`);
+  },
+  async exportTable(id: string, block: string, rows?: string[][]) {
+    const url = `${documentPath(id)}/tables/${encodeURIComponent(block)}/csv`;
+    await save(await request(url, jsonPost({ rows })), 'paperlens-table.csv');
+  },
+  pdf(id: string) {
+    return `/api${documentPath(id)}/pdf`;
+  },
+};
+
+async function save(response: Response, fallback: string) {
+  const disposition = response.headers.get('Content-Disposition') ?? '';
+  const filename = /filename="?([\w.-]+)"?/.exec(disposition)?.[1] ?? fallback;
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function errorMessage(error: unknown) {
+  return error instanceof Error ? error.message : 'The local request failed.';
+}

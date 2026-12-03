@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "sha256": "",
+      "source_url": "",
+      "license": "",
+      "questions": [
+        {
+          "question": "",
+          "reviewer": "",
+          "evidence": [
+            {"paragraph_id": "", "page_number": null, "exact_quote": ""}
+          ]
+        }
+      ]
+    }
+  ]
+}

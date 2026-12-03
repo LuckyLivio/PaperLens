@@ -34,3 +34,11 @@ artifacts/browser/*/*.png
 artifacts/browser-cache/*/*.png
 artifacts/parser/hardware-info.json
 .browser-temp/
+artifacts/alignment.jsonl
+artifacts/train_triplets.jsonl
+artifacts/acceptance/**/original-locator.png
+artifacts/browser-resumed/*.png
+artifacts/browser*/evidence*.json
+artifacts/browser*/evidence*.md
+artifacts/browser*/table*.csv
+artifacts/parser/native-smoke/

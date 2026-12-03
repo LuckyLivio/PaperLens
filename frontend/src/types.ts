@@ -1,0 +1,94 @@
+export type Rect = [number, number, number, number];
+
+export interface Location {
+  block_id: string;
+  page_index: number;
+  bbox: Rect | null;
+  coordinate_space: string | null;
+}
+
+export interface Paragraph {
+  paragraph_id: string;
+  section_id: string;
+  section_path: string[];
+  text: string;
+  sources: Location[];
+}
+
+export interface DocumentBlock {
+  block_id: string;
+  type: string;
+  text?: string;
+  latex?: string;
+  table_html?: string;
+  table_rows?: TableCell[][];
+  caption?: string | string[];
+  location: Location;
+  section_path: string[];
+}
+
+export interface DocumentPage {
+  page_index: number;
+  width: number;
+  height: number;
+  rotation: number;
+}
+
+export interface ParsedDocument {
+  pages: DocumentPage[];
+  paragraphs: Paragraph[];
+  blocks: DocumentBlock[];
+}
+
+export interface TableCell {
+  text: string;
+  header: boolean;
+  rowspan: number;
+  colspan: number;
+}
+
+export interface Evidence extends Paragraph {
+  score: number;
+}
+
+export interface ParserInfo {
+  name?: string;
+  version?: string;
+  tier?: string;
+  backend?: string;
+  device?: string;
+  seconds?: number;
+  pages?: number;
+}
+
+export interface DocumentSummary {
+  id: string;
+  name: string;
+  state: 'queued' | 'parsing' | 'ready' | 'failed';
+  parser?: ParserInfo;
+  error?: string;
+  created_at?: string;
+}
+
+export type DocumentDetail = DocumentSummary & Partial<ParsedDocument>;
+
+export interface SearchMethod {
+  id: string;
+  label: string;
+  available: boolean;
+}
+
+export interface Health {
+  status: string;
+  methods: SearchMethod[];
+  default_method: string;
+  model?: unknown;
+}
+
+export interface SearchResponse {
+  query: string;
+  method: string;
+  results: Evidence[];
+  model?: unknown;
+  timing_ms?: number | Record<string, number>;
+}
