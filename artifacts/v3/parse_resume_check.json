@@ -1,0 +1,45 @@
+{
+  "paper_id": "1809.09795",
+  "sha256": "ae4f048cb0732757810f58195dc071c59e13dd4075af01c4423182d389ff94e9",
+  "previous_complete_pages_reused": 4,
+  "missing_pages_reparsed": 2,
+  "old_eval_parse_untouched": true,
+  "archive_hashes_unchanged": {
+    "document.json": "2ced57b51b16e20bb19ddcd806df0e258c79edff76d945c870fcee5db98b0c16",
+    "raw.zip": "9b369e7792689b268d235f7c974237481fb6473ba7744effe0148d6b9ab410a4"
+  },
+  "assembled_pages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "same_paragraphs": true,
+  "chunks": [
+    {
+      "pages_zero_based": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "path": "E:\\PaperLensCache\\pdf-domain-v3\\resume-probe\\parsed\\ae4f048cb0732757810f58195dc071c59e13dd4075af01c4423182d389ff94e9-7c45ac3aa0a7567bb5\\pages-001-004",
+      "status": "complete",
+      "cache_hit": true,
+      "seconds": 11.696
+    },
+    {
+      "pages_zero_based": [
+        4,
+        5
+      ],
+      "path": "E:\\PaperLensCache\\pdf-domain-v3\\resume-probe\\parsed\\ae4f048cb0732757810f58195dc071c59e13dd4075af01c4423182d389ff94e9-7c45ac3aa0a7567bb5\\pages-005-006",
+      "status": "complete",
+      "returncode": 0,
+      "seconds": 6.987,
+      "cache_hit": false
+    }
+  ]
+}

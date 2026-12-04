@@ -1,0 +1,51 @@
+{
+  "train_pdf_candidate_example": {
+    "paper_id": "2001.08051",
+    "qid": "2159062595f24ec29826d517429e1b809ba068b3",
+    "same_qasper_candidates": 60
+  },
+  "namespace_training": {
+    "dtype": "torch.bfloat16",
+    "max_tokens": 512,
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "pooling": "last_leftpad_norm_fp32_v1",
+    "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+  },
+  "namespace_serving": {
+    "dtype": "torch.bfloat16",
+    "max_tokens": 512,
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "pooling": "last_leftpad_norm_fp32_v1",
+    "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+  },
+  "dtype": "float32",
+  "dimension": 1024,
+  "training_clip": 7,
+  "checkpoint_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+  "query_instruction_exact": true,
+  "tokenizer_padding_side": "left",
+  "max_tokens": 512,
+  "question_vector_max_abs_diff": 0.0,
+  "paragraph_vector_max_abs_diff": 0.0,
+  "p_norm_max_error": 1.1920928955078125e-07,
+  "enabled_scalar_max_abs_diff": 0.0,
+  "projection_interaction_max_abs_diff": 0.0,
+  "used_scalars": [
+    "qwen_cosine",
+    "bm25_minmax",
+    "query_term_coverage",
+    "query_paragraph_jaccard",
+    "qwen_relative_rank",
+    "qwen_gap_to_best",
+    "query_idf_coverage"
+  ],
+  "model_eval_mode": true,
+  "alpha": 0.08,
+  "original_and_v3_result_rows_equal": true,
+  "training_order_and_serving_equal": true,
+  "alpha_zero_qwen_equal": true,
+  "installed_qwen_weight_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+  "qwen_weight_matches_source": true
+}

@@ -1,0 +1,194 @@
+{
+  "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997.pdf": {
+    "document_sha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+    "parse_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+    "parser_tier": "standard",
+    "metrics": {
+      "rule_version": "reading-body-v1",
+      "merge_target_tokens": 246,
+      "token_limit": 512,
+      "maximum_context_tokens": 48,
+      "raw": {
+        "count": 71,
+        "mean": 67.49295774647888,
+        "p50": 64,
+        "p95": 173,
+        "at_most_32": 28
+      },
+      "reconstructed": {
+        "count": 70,
+        "mean": 67.62857142857143,
+        "p50": 64,
+        "p95": 173,
+        "at_most_32": 28
+      },
+      "context": {
+        "count": 70,
+        "mean": 92.88571428571429,
+        "p50": 81,
+        "p95": 193,
+        "at_most_32": 6
+      },
+      "excluded_counts": {
+        "first_page_affiliation": 1
+      },
+      "operations": {}
+    },
+    "cpu_reconstruction_ms": 30.70750000188127,
+    "cross_boundary_sources": [
+      {
+        "paragraph_id": "p0002-0010",
+        "operations": [],
+        "source_ids": [
+          "b0002-0010",
+          "b0003-0002"
+        ],
+        "page_indices": [
+          2,
+          3
+        ]
+      },
+      {
+        "paragraph_id": "p0005-0015",
+        "operations": [],
+        "source_ids": [
+          "b0005-0015",
+          "b0006-0000"
+        ],
+        "page_indices": [
+          5,
+          6
+        ]
+      }
+    ],
+    "excluded_ids": [
+      {
+        "paragraph_id": "p0000-0002",
+        "reason": "first_page_affiliation"
+      }
+    ]
+  },
+  "rouge-acl.pdf": {
+    "document_sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+    "parse_sha256": "e4fb9cb5a06286cd9506905bca955ad2e5162c65db8b91da2f28417967225ffb",
+    "parser_tier": "basic",
+    "metrics": {
+      "rule_version": "reading-body-v1",
+      "merge_target_tokens": 246,
+      "token_limit": 512,
+      "maximum_context_tokens": 48,
+      "raw": {
+        "count": 61,
+        "mean": 134.4262295081967,
+        "p50": 95,
+        "p95": 290,
+        "at_most_32": 9
+      },
+      "reconstructed": {
+        "count": 62,
+        "mean": 131.41935483870967,
+        "p50": 107,
+        "p95": 352,
+        "at_most_32": 9
+      },
+      "context": {
+        "count": 62,
+        "mean": 162.11290322580646,
+        "p50": 129,
+        "p95": 398,
+        "at_most_32": 1
+      },
+      "excluded_counts": {
+        "first_page_affiliation": 1
+      },
+      "operations": {
+        "new_join_links": 1,
+        "budget_split_paragraphs": 1,
+        "budget_added_candidates": 3
+      }
+    },
+    "cpu_reconstruction_ms": 51.942500002041925,
+    "cross_boundary_sources": [
+      {
+        "paragraph_id": "p0000-0012",
+        "operations": [],
+        "source_ids": [
+          "b0000-0012",
+          "b0001-0000"
+        ],
+        "page_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "paragraph_id": "p0001-0016",
+        "operations": [],
+        "source_ids": [
+          "b0001-0016",
+          "b0002-0000"
+        ],
+        "page_indices": [
+          1,
+          2
+        ]
+      },
+      {
+        "paragraph_id": "p0002-0025",
+        "operations": [],
+        "source_ids": [
+          "b0002-0025",
+          "b0003-0000"
+        ],
+        "page_indices": [
+          2,
+          3
+        ]
+      },
+      {
+        "paragraph_id": "p0003-0015",
+        "operations": [],
+        "source_ids": [
+          "b0003-0015",
+          "b0004-0000"
+        ],
+        "page_indices": [
+          3,
+          4
+        ]
+      },
+      {
+        "paragraph_id": "p0005-0009",
+        "operations": [],
+        "source_ids": [
+          "b0005-0009",
+          "b0006-0003"
+        ],
+        "page_indices": [
+          5,
+          6
+        ]
+      },
+      {
+        "paragraph_id": "r-p0006-0010",
+        "operations": [
+          "join_next_page"
+        ],
+        "source_ids": [
+          "b0006-0010",
+          "b0007-0000"
+        ],
+        "page_indices": [
+          6,
+          7
+        ]
+      }
+    ],
+    "excluded_ids": [
+      {
+        "paragraph_id": "p0000-0001",
+        "reason": "first_page_affiliation"
+      }
+    ]
+  }
+}

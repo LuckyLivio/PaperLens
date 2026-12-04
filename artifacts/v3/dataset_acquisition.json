@@ -1,0 +1,522 @@
+{
+  "candidate_counts": {
+    "dev": 157,
+    "holdout": 45
+  },
+  "attempts_in_order": [
+    {
+      "split": "dev",
+      "paper_id": "1911.02821",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "2020.acl-main.315",
+        "landing_url": "https://aclanthology.org/2020.acl-main.315/",
+        "pdf_url": "https://aclanthology.org/2020.acl-main.315.pdf",
+        "year": 2020,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "li-etal-2020-enhancing",
+        "doi": "10.18653/v1/2020.acl-main.315"
+      },
+      "status": "version_not_confirmed",
+      "pages": 7,
+      "abstract_status": "unmapped",
+      "body_anchors": [
+        {
+          "id": "1911.02821/s003/p005",
+          "mapping_status": "unmapped",
+          "coverage": 0.0
+        },
+        {
+          "id": "1911.02821/s006/p000",
+          "mapping_status": "unmapped",
+          "coverage": 0.0
+        },
+        {
+          "id": "1911.02821/s001/p003",
+          "mapping_status": "unmapped",
+          "coverage": 0.0
+        },
+        {
+          "id": "1911.02821/s003/p000",
+          "mapping_status": "unmapped",
+          "coverage": 0.0
+        },
+        {
+          "id": "1911.02821/s001/p000",
+          "mapping_status": "unmapped",
+          "coverage": 0.0
+        },
+        {
+          "id": "1911.02821/s005/p000",
+          "mapping_status": "unmapped",
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "paper_id": "1809.09795",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "W18-6202",
+        "landing_url": "https://aclanthology.org/W18-6202/",
+        "pdf_url": "https://aclanthology.org/W18-6202.pdf",
+        "year": 2018,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "ilic-etal-2018-deep",
+        "doi": "10.18653/v1/W18-6202"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1810.09774",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "W19-4810",
+        "landing_url": "https://aclanthology.org/W19-4810/",
+        "pdf_url": "https://aclanthology.org/W19-4810.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "talman-chatzikyriakidis-2019-testing",
+        "doi": "10.18653/v1/W19-4810"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "2002.12328",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "2020.findings-emnlp.17",
+        "landing_url": "https://aclanthology.org/2020.findings-emnlp.17/",
+        "pdf_url": "https://aclanthology.org/2020.findings-emnlp.17.pdf",
+        "year": 2020,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "peng-etal-2020-shot",
+        "doi": "10.18653/v1/2020.findings-emnlp.17"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1909.09986",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "W19-8645",
+        "landing_url": "https://aclanthology.org/W19-8645/",
+        "pdf_url": "https://aclanthology.org/W19-8645.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "moryossef-etal-2019-improving",
+        "doi": "10.18653/v1/W19-8645"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1910.11769",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "D19-1656",
+        "landing_url": "https://aclanthology.org/D19-1656/",
+        "pdf_url": "https://aclanthology.org/D19-1656.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "liu-etal-2019-dens",
+        "doi": "10.18653/v1/D19-1656"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1906.04571",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "P19-1161",
+        "landing_url": "https://aclanthology.org/P19-1161/",
+        "pdf_url": "https://aclanthology.org/P19-1161.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "zmigrod-etal-2019-counterfactual",
+        "doi": "10.18653/v1/P19-1161"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "2001.06286",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "2020.findings-emnlp.292",
+        "landing_url": "https://aclanthology.org/2020.findings-emnlp.292/",
+        "pdf_url": "https://aclanthology.org/2020.findings-emnlp.292.pdf",
+        "year": 2020,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "delobelle-etal-2020-robbert",
+        "doi": "10.18653/v1/2020.findings-emnlp.292"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1901.02262",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "P19-1220",
+        "landing_url": "https://aclanthology.org/P19-1220/",
+        "pdf_url": "https://aclanthology.org/P19-1220.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "nishida-etal-2019-multi",
+        "doi": "10.18653/v1/P19-1220"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1808.03986",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "D18-1434",
+        "landing_url": "https://aclanthology.org/D18-1434/",
+        "pdf_url": "https://aclanthology.org/D18-1434.pdf",
+        "year": 2018,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "patro-etal-2018-multimodal",
+        "doi": "10.18653/v1/D18-1434"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1909.01638",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "D19-1449",
+        "landing_url": "https://aclanthology.org/D19-1449/",
+        "pdf_url": "https://aclanthology.org/D19-1449.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "vulic-etal-2019-really",
+        "doi": "10.18653/v1/D19-1449"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1910.11204",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "D19-1057",
+        "landing_url": "https://aclanthology.org/D19-1057/",
+        "pdf_url": "https://aclanthology.org/D19-1057.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "zhang-etal-2019-syntax",
+        "doi": "10.18653/v1/D19-1057"
+      },
+      "status": "after_target"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1805.12032",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "P18-2029",
+        "landing_url": "https://aclanthology.org/P18-2029/",
+        "pdf_url": "https://aclanthology.org/P18-2029.pdf",
+        "year": 2018,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "glenski-etal-2018-identifying",
+        "doi": "10.18653/v1/P18-2029"
+      },
+      "status": "after_target"
+    },
+    {
+      "split": "dev",
+      "paper_id": "1908.10449",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "2020.acl-main.211",
+        "landing_url": "https://aclanthology.org/2020.acl-main.211/",
+        "pdf_url": "https://aclanthology.org/2020.acl-main.211.pdf",
+        "year": 2020,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "yuan-etal-2020-interactive-machine",
+        "doi": "10.18653/v1/2020.acl-main.211"
+      },
+      "status": "after_target"
+    },
+    {
+      "split": "dev",
+      "paper_id": "2001.07209",
+      "official_qasper_split": "train",
+      "source": {
+        "anthology_id": "D19-1472",
+        "landing_url": "https://aclanthology.org/D19-1472/",
+        "pdf_url": "https://aclanthology.org/D19-1472.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "xie-etal-2019-text",
+        "doi": "10.18653/v1/D19-1472"
+      },
+      "status": "after_target"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1606.07947",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "D16-1139",
+        "landing_url": "https://aclanthology.org/D16-1139/",
+        "pdf_url": "https://aclanthology.org/D16-1139.pdf",
+        "year": 2016,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "kim-rush-2016-sequence",
+        "doi": "10.18653/v1/D16-1139"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1909.00091",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "D19-1579",
+        "landing_url": "https://aclanthology.org/D19-1579/",
+        "pdf_url": "https://aclanthology.org/D19-1579.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "chang-mckeown-2019-automatically",
+        "doi": "10.18653/v1/D19-1579"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1906.04236",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "P19-1643",
+        "landing_url": "https://aclanthology.org/P19-1643/",
+        "pdf_url": "https://aclanthology.org/P19-1643.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "ignat-etal-2019-identifying",
+        "doi": "10.18653/v1/P19-1643"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1910.12203",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "D19-5316",
+        "landing_url": "https://aclanthology.org/D19-5316/",
+        "pdf_url": "https://aclanthology.org/D19-5316.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "vaibhav-etal-2019-sentence",
+        "doi": "10.18653/v1/D19-5316"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1808.07231",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "D18-1302",
+        "landing_url": "https://aclanthology.org/D18-1302/",
+        "pdf_url": "https://aclanthology.org/D18-1302.pdf",
+        "year": 2018,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "park-etal-2018-reducing",
+        "doi": "10.18653/v1/D18-1302"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1909.00871",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "D19-1530",
+        "landing_url": "https://aclanthology.org/D19-1530/",
+        "pdf_url": "https://aclanthology.org/D19-1530.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "hall-maudslay-etal-2019-name",
+        "doi": "10.18653/v1/D19-1530"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1910.01160",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "D19-5004",
+        "landing_url": "https://aclanthology.org/D19-5004/",
+        "pdf_url": "https://aclanthology.org/D19-5004.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "levi-etal-2019-identifying",
+        "doi": "10.18653/v1/D19-5004"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1602.03483",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "N16-1162",
+        "landing_url": "https://aclanthology.org/N16-1162/",
+        "pdf_url": "https://aclanthology.org/N16-1162.pdf",
+        "year": 2016,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "hill-etal-2016-learning",
+        "doi": "10.18653/v1/N16-1162"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1906.01010",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "P19-2003",
+        "landing_url": "https://aclanthology.org/P19-2003/",
+        "pdf_url": "https://aclanthology.org/P19-2003.pdf",
+        "year": 2019,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "jagfeld-2019-computational",
+        "doi": "10.18653/v1/P19-2003"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1605.04278",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "P16-1070",
+        "landing_url": "https://aclanthology.org/P16-1070/",
+        "pdf_url": "https://aclanthology.org/P16-1070.pdf",
+        "year": 2016,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "berzak-etal-2016-universal",
+        "doi": "10.18653/v1/P16-1070"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1611.04234",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "E17-2113",
+        "landing_url": "https://aclanthology.org/E17-2113/",
+        "pdf_url": "https://aclanthology.org/E17-2113.pdf",
+        "year": 2017,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "he-sun-2017-f",
+        "doi": null
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1805.11598",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "P18-2106",
+        "landing_url": "https://aclanthology.org/P18-2106/",
+        "pdf_url": "https://aclanthology.org/P18-2106.pdf",
+        "year": 2018,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "mulcaire-etal-2018-polyglot",
+        "doi": "10.18653/v1/P18-2106"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1708.05521",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "W17-5232",
+        "landing_url": "https://aclanthology.org/W17-5232/",
+        "pdf_url": "https://aclanthology.org/W17-5232.pdf",
+        "year": 2017,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "marrese-taylor-matsuo-2017-emoatt",
+        "doi": "10.18653/v1/W17-5232"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "2003.07568",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "2021.nlp4convai-1.10",
+        "landing_url": "https://aclanthology.org/2021.nlp4convai-1.10/",
+        "pdf_url": "https://aclanthology.org/2021.nlp4convai-1.10.pdf",
+        "year": 2021,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "lin-etal-2021-xpersona",
+        "doi": "10.18653/v1/2021.nlp4convai-1.10"
+      },
+      "status": "accepted"
+    },
+    {
+      "split": "holdout",
+      "paper_id": "1610.06510",
+      "official_qasper_split": "test",
+      "source": {
+        "anthology_id": "W17-4102",
+        "landing_url": "https://aclanthology.org/W17-4102/",
+        "pdf_url": "https://aclanthology.org/W17-4102.pdf",
+        "year": 2017,
+        "license": "CC BY 4.0",
+        "license_source": "https://aclanthology.org/faq/copyright/",
+        "citation_key": "kunchukuttan-bhattacharyya-2017-learning",
+        "doi": "10.18653/v1/W17-4102"
+      },
+      "status": "after_target"
+    }
+  ]
+}

@@ -1,51 +1,24 @@
 {
   "schema_version": 1,
-  "phase": "07",
+  "phase": "08",
   "state": "done",
-  "updated_at_iso": "2026-12-04T00:39:59.8317450+00:00",
-  "last_success": "均匀 V2-B 在 1,113 道新留出题上提升 MRR 0.06596，逐题复算和配对区间通过。完成 23 项单测、真实 PDF 与工作台浏览器回归，稳定默认保持 ablated。",
+  "updated_at_iso": "2026-12-04T01:07:13.2950663+00:00",
+  "last_success": "14 篇 62 题冻结留出成绩已复算，较原始 Qwen MRR@30 +0.0770，同重建输入的排序差区间跨零。39 项自动化测试、两个各 13 项的浏览器回归与正式端口复验全部通过。",
   "evidence_paths": [
-    "PHASE07_REPORT.md",
-    "DIAGNOSIS_V2.md",
-    "PAPERRANK_V2_ARCHITECTURE.md",
-    "EVALUATION_V2.md",
-    "artifacts/v2/selection_lock.json",
-    "artifacts/v2/confirmation_lock.json",
-    "artifacts/v2/bootstrap.json",
-    "artifacts/v2/test_predictions.jsonl",
-    "artifacts/v2/release_audit.json",
-    "artifacts/v2/pdf/summary.json",
-    "artifacts/v2/production_check.json"
+    "PHASE08_REPORT.md",
+    "FINAL_REPORT.md",
+    "PDF_DOMAIN_DIAGNOSIS.md",
+    "PDF_RECONSTRUCTION_ARCHITECTURE.md",
+    "PDF_BENCHMARK_DATASET.md",
+    "EVALUATION_PDF_V3.md",
+    "artifacts/v3/evaluation_summary.json",
+    "artifacts/v3/metric_audit.json",
+    "artifacts/v3/release_audit.json",
+    "artifacts/v3/production_check.json"
   ],
-  "next_action": "两个 V2 作为实验选项已可在本地工作台使用，默认替换待更广的 PDF 验证。",
+  "next_action": "保留 ablated 默认及新适配实验选项，进入 PaperLens 定版准备。",
   "blockers": [],
   "phases": {
-    "06": {
-      "updated_at_iso": "2026-12-04T00:41:07.1650285+08:00",
-      "evidence_paths": [
-        "FINAL_REPORT.md",
-        "artifacts/metrics.json",
-        "artifacts/prediction_audit.json",
-        "artifacts/browser-resumed/steps.json",
-        "artifacts/browser-cache/steps.json",
-        "artifacts/acceptance/api-restart.json",
-        "artifacts/logs/final-artifact-audit.log",
-        "artifacts/logs/combined-test.log"
-      ],
-      "blockers": [],
-      "state": "done"
-    },
-    "04": {
-      "evidence_paths": [
-        "docs/PARSER.md",
-        "artifacts/parser/full-basic/parse-check.json",
-        "artifacts/parser/short-smoke/parse-check.json",
-        "artifacts/parser/geometry/parse-check.json"
-      ],
-      "blockers": [],
-      "state": "done",
-      "updated_at_iso": "2026-12-04T00:34:44.5246199+08:00"
-    },
     "05": {
       "evidence_paths": [
         "artifacts/browser/steps.json",
@@ -59,35 +32,22 @@
       "updated_at_iso": "2026-12-04T00:39:00.0237851+08:00",
       "state": "done"
     },
-    "03": {
-      "evidence_paths": [
-        "artifacts/metrics.json",
-        "artifacts/test_predictions.jsonl",
-        "artifacts/formal_test_started.json",
-        "artifacts/logs/rank-formal-test.log",
-        "artifacts/error_cases.jsonl"
-      ],
-      "updated_at_iso": "2026-12-04T00:26:45.6054363+08:00",
-      "blockers": [],
-      "state": "done"
-    },
-    "07": {
-      "blockers": [],
-      "updated_at_iso": "2026-12-04T00:39:59.8317450+00:00",
+    "08": {
       "state": "done",
+      "blockers": [],
       "evidence_paths": [
-        "PHASE07_REPORT.md",
-        "DIAGNOSIS_V2.md",
-        "PAPERRANK_V2_ARCHITECTURE.md",
-        "EVALUATION_V2.md",
-        "artifacts/v2/selection_lock.json",
-        "artifacts/v2/confirmation_lock.json",
-        "artifacts/v2/bootstrap.json",
-        "artifacts/v2/test_predictions.jsonl",
-        "artifacts/v2/release_audit.json",
-        "artifacts/v2/pdf/summary.json",
-        "artifacts/v2/production_check.json"
-      ]
+        "PHASE08_REPORT.md",
+        "FINAL_REPORT.md",
+        "PDF_DOMAIN_DIAGNOSIS.md",
+        "PDF_RECONSTRUCTION_ARCHITECTURE.md",
+        "PDF_BENCHMARK_DATASET.md",
+        "EVALUATION_PDF_V3.md",
+        "artifacts/v3/evaluation_summary.json",
+        "artifacts/v3/metric_audit.json",
+        "artifacts/v3/release_audit.json",
+        "artifacts/v3/production_check.json"
+      ],
+      "updated_at_iso": "2026-12-04T01:07:13.2950663+00:00"
     },
     "00": {
       "evidence_paths": [
@@ -102,6 +62,24 @@
       "state": "done",
       "updated_at_iso": "2026-12-04T00:13:16.6415428+08:00",
       "blockers": []
+    },
+    "07": {
+      "blockers": [],
+      "updated_at_iso": "2026-12-04T08:39:59.831745+08:00",
+      "state": "done",
+      "evidence_paths": [
+        "PHASE07_REPORT.md",
+        "DIAGNOSIS_V2.md",
+        "PAPERRANK_V2_ARCHITECTURE.md",
+        "EVALUATION_V2.md",
+        "artifacts/v2/selection_lock.json",
+        "artifacts/v2/confirmation_lock.json",
+        "artifacts/v2/bootstrap.json",
+        "artifacts/v2/test_predictions.jsonl",
+        "artifacts/v2/release_audit.json",
+        "artifacts/v2/pdf/summary.json",
+        "artifacts/v2/production_check.json"
+      ]
     },
     "01": {
       "updated_at_iso": "2026-12-04T00:14:49.423186+08:00",
@@ -127,6 +105,44 @@
       "state": "done",
       "updated_at_iso": "2026-12-04T00:22:55.0469758+08:00",
       "blockers": []
+    },
+    "06": {
+      "updated_at_iso": "2026-12-04T00:41:07.1650285+08:00",
+      "evidence_paths": [
+        "FINAL_REPORT.md",
+        "artifacts/metrics.json",
+        "artifacts/prediction_audit.json",
+        "artifacts/browser-resumed/steps.json",
+        "artifacts/browser-cache/steps.json",
+        "artifacts/acceptance/api-restart.json",
+        "artifacts/logs/final-artifact-audit.log",
+        "artifacts/logs/combined-test.log"
+      ],
+      "blockers": [],
+      "state": "done"
+    },
+    "03": {
+      "evidence_paths": [
+        "artifacts/metrics.json",
+        "artifacts/test_predictions.jsonl",
+        "artifacts/formal_test_started.json",
+        "artifacts/logs/rank-formal-test.log",
+        "artifacts/error_cases.jsonl"
+      ],
+      "updated_at_iso": "2026-12-04T00:26:45.6054363+08:00",
+      "blockers": [],
+      "state": "done"
+    },
+    "04": {
+      "evidence_paths": [
+        "docs/PARSER.md",
+        "artifacts/parser/full-basic/parse-check.json",
+        "artifacts/parser/short-smoke/parse-check.json",
+        "artifacts/parser/geometry/parse-check.json"
+      ],
+      "blockers": [],
+      "state": "done",
+      "updated_at_iso": "2026-12-04T00:34:44.5246199+08:00"
     }
   }
 }

@@ -1,0 +1,38 @@
+{
+  "profile": "reconstructed",
+  "alpha": 0.08,
+  "metrics": {
+    "mrr_at_30": 0.38586309523809526,
+    "hit_at_1": 0.3,
+    "hit_at_3": 0.45,
+    "hit_at_5": 0.5,
+    "recall_at_10": 0.4309523809523809,
+    "recall_at_30": 0.48142857142857143,
+    "rank_ms": 0.8725000001504668,
+    "multi_complete_at_30": 0.3333333333333333,
+    "multi_answerable": 12,
+    "conditional_questions": 22,
+    "conditional_mrr_at_30": 0.701569264069264
+  },
+  "method": "paperrank-v2-pdf",
+  "recall_and_hit_guard_passed": true,
+  "question_ids_used_for_selection": "dev",
+  "weights": "frozen phase07 uniform V2-B",
+  "frozen_utc": "2026-12-04T00:56:14+00:00",
+  "protocol_sha256": "c9baf2ec1cacb653b951fa710d801480a8e17d9830a31a056447581036295f24",
+  "code_sha256": {
+    "benchmark.py": "8a883bb4bce5ac08fabc637a432c716b7c3910eddd1033b25ab8c7b1bdde13d4",
+    "ranking.py": "bbc3ae0dd06f2341aff456b12c59993263bc39b2ddf22c4fcfa9cad53d436bcc",
+    "matching.py": "be3e4f877b9125b9ee2266a59e0ac4e2afef5a026412aa38e4e154e189313b14",
+    "reconstruct.py": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494"
+  },
+  "frozen_weight_sha256": {
+    "challenger.json": "006a41748063d66804410c9437db2d3d8ba535d109953f27f4b1342aa0bc1868",
+    "selected.json": "29c7ccb4954a399355ee07651e6a239992ef6eb17c2b2a59ad73c52d21da1ccf",
+    "b_alpha8.pt": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+    "selected_random_only.pt": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090"
+  },
+  "phase07_inventory_sha256": "8cb356b65ed7772d2497ec7a01023d0e5216318d417a4951604035be4839ea81",
+  "manifest_sha256": "4a1855914cf1b2963dbab6c98e8ce4798edb9e18406ab3bae14fb6348e43b9a3",
+  "dev_metrics_sha256": "ca9708542bee8e535154bc823d30201adba8edf473405a9e58c1153fe9371f87"
+}

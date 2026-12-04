@@ -1,0 +1,13 @@
+{
+  "left": "selected",
+  "right": "raw_ablated",
+  "papers": 14,
+  "questions": 62,
+  "mrr_delta": 0.11921747159650385,
+  "ci95": [
+    0.04019725859075163,
+    0.20426197461773113
+  ],
+  "replicates": 10000,
+  "cluster_key": "paper_id"
+}

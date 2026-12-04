@@ -13,6 +13,8 @@ export interface Paragraph {
   section_path: string[];
   text: string;
   sources: Location[];
+  original_parts?: { block_id: string | null; text: string; source: Location | null }[];
+  reconstruction_rules?: string[];
 }
 
 export interface DocumentBlock {
@@ -99,4 +101,28 @@ export interface SearchResponse {
   candidate_count?: number;
   model?: unknown;
   timing_ms?: number | Record<string, number>;
+  reconstruction?: {
+    mode: 'raw' | 'reconstructed' | 'context';
+    raw_count: number;
+    candidate_count: number;
+  };
+}
+
+export interface EvaluationRow {
+  id: string;
+  method: string;
+  mrr: number;
+}
+
+export interface EvaluationSummary {
+  documents: number;
+  questions: number;
+  rows: EvaluationRow[];
+  development?: { documents: number; questions: number };
+  contrasts?: { label: string; delta: number; ci95: [number, number] }[];
+}
+
+export interface Evaluations {
+  qasper: EvaluationSummary | null;
+  pdf: EvaluationSummary | null;
 }

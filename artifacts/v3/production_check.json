@@ -1,0 +1,26 @@
+{
+  "default": "ablated",
+  "normal_port": 8765,
+  "api_evaluations_keys": [
+    "qasper",
+    "pdf"
+  ],
+  "raw": {
+    "mode": "raw",
+    "raw_count": 71,
+    "candidate_count": 71
+  },
+  "adapted": {
+    "mode": "reconstructed",
+    "raw_count": 71,
+    "candidate_count": 70
+  },
+  "profile_qwen_equal": true,
+  "first_result": "p0004-0023",
+  "source_export_equal": true,
+  "timing_ms": {
+    "raw": 1304.62,
+    "selected": 3010.86,
+    "same_qwen": 4.16
+  }
+}

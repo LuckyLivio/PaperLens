@@ -8,3 +8,7 @@
 ## Phase 07
 
 真实训练、留出评分和工作台回归均已完成。均匀版在 QASPER 的独立增益有统计支持，有限的真实 PDF 回归表现混合，暂不替换默认。所有失败和弱结果保留在 DIAGNOSIS_V2.md、EVALUATION_V2.md 和阶段独立日志中。
+
+## Phase 08
+
+本期已完成独立 PDF 层面留出、断点复验和同一候选池对比。黄金证据的源版本不完全一致，部分自动定位无法确认，已保守纳入失败分母。重建 V2-B 相对相同输入 Qwen 的区间跨零，保留原默认。参见 PDF_DOMAIN_DIAGNOSIS.md、EVALUATION_PDF_V3.md。

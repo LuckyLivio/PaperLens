@@ -160,6 +160,8 @@ h1, h2, h3, p, figure { margin: 0; }
 .search-section textarea { width: 100%; min-height: 82px; resize: vertical; max-height: 250px; margin-bottom: 7px; border: 1px solid #ccd4e5; border-radius: 6px; padding: 10px; color: var(--ink); background: #fff; }
 .search-section textarea:disabled { background: #f7f8fb; }
 .search-section textarea::placeholder { color: #69768e; }
+.search-section .reconstruction-option { display: flex; align-items: center; gap: 7px; width: fit-content; margin: 4px 0 0; }
+.reconstruction-option input { accent-color: var(--accent); margin: 0; }
 .search-actions { display: flex; align-items: stretch; gap: 7px; }
 select { display: block; min-width: 0; padding: 7px 9px; border: 1px solid #cdd5e5; border-radius: 6px; color: #3b4663; background: white; font-size: 12px; }
 .search-actions select { flex: 1; }
@@ -183,6 +185,13 @@ select { display: block; min-width: 0; padding: 7px 9px; border: 1px solid #cdd5
 .rank-views { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .rank-views button[aria-pressed="true"] { background: #eef1ff; border-color: #99a7dc; }
 .rank-comparison { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.candidate-profile { margin: 6px 0 8px; color: var(--muted); font-size: 11px; }
+.source-page-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.original-fragments { color: var(--muted); font-size: 11px; margin: 0 2px 9px; }
+.original-fragments summary { width: fit-content; cursor: pointer; }
+.fragment-rules { margin: 6px 0; }
+.original-fragment { padding: 6px 0 6px 9px; border-left: 1px solid var(--line); }
+.original-fragment p { overflow-wrap: anywhere; margin: 2px 0; }
 .evidence-card { display: grid; gap: 8px; width: 100%; padding: 10px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 6px; color: #343d55; background: #fff; text-align: left; }
 .evidence-card:not(:disabled):hover, .evidence-card.active { border-color: #99a7dc; background: #f6f7ff; }
 .evidence-meta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; align-items: start; font-size: 11px; }
@@ -195,6 +204,14 @@ select { display: block; min-width: 0; padding: 7px 9px; border: 1px solid #cdd5
 .model-details { margin-top: 11px; padding: 8px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .model-details summary { cursor: pointer; }
 .model-details pre { max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; padding: 7px; background: #f6f7fb; border: 1px solid var(--line); border-radius: 4px; }
+.experiments section { margin-top: 16px; }
+.experiments h2 { margin-bottom: 3px; font-size: 14px; line-height: 1.3; }
+.benchmark-size, .benchmark-note { color: var(--muted); font-size: 11px; margin: 4px 0; }
+.benchmark-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 7px; }
+.benchmark-table th, .benchmark-table td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.benchmark-table th { text-align: left; }
+.benchmark-table tbody th { font-weight: 500; }
+.benchmark-table th:last-child, .benchmark-table td { text-align: right; font-variant-numeric: tabular-nums; }
 
 .content-section > p { font-size: 13px; }
 .extract-list { display: grid; gap: 10px; margin-top: 13px; }

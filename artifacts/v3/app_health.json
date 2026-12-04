@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "methods": [
+    {
+      "id": "bm25",
+      "label": "BM25",
+      "available": true
+    },
+    {
+      "id": "qwen",
+      "label": "Qwen",
+      "available": true
+    },
+    {
+      "id": "paperrank",
+      "label": "PaperRank",
+      "available": true
+    },
+    {
+      "id": "fusion",
+      "label": "固定融合",
+      "available": true
+    },
+    {
+      "id": "ablated",
+      "label": "学习式语义／词法",
+      "available": true
+    },
+    {
+      "id": "paperrank-v2",
+      "label": "PaperRank V2 (experimental)",
+      "available": true
+    },
+    {
+      "id": "paperrank-v2-uniform",
+      "label": "PaperRank V2 (uniform, experimental)",
+      "available": true
+    },
+    {
+      "id": "paperrank-v2-pdf",
+      "label": "PaperRank V2 (PDF, experimental)",
+      "available": true
+    }
+  ],
+  "model": {
+    "available_methods": [
+      "bm25",
+      "qwen",
+      "fusion",
+      "ablated",
+      "paperrank",
+      "paperrank-v2",
+      "paperrank-v2-uniform",
+      "paperrank-v2-pdf"
+    ],
+    "default_method": "ablated",
+    "semantic_method": "qwen",
+    "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "embedding_device": null,
+    "ranking_device": "cpu",
+    "model_path": "D:\\Projects\\PaperLens\\artifacts\\model\\paperrank.pt",
+    "semantic_backend": "Qwen/Qwen3-Embedding-0.6B",
+    "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "weights_loaded": [],
+    "v2": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+      "weights_loaded": false
+    },
+    "v2_uniform": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "weights_loaded": false
+    },
+    "v2_pdf": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "weights_loaded": false,
+      "profile": "reconstructed"
+    }
+  },
+  "default_method": "ablated",
+  "parser_tier": "standard"
+}

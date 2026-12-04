@@ -17,12 +17,15 @@ const cacheOnly = process.env.PAPERLENS_E2E_CACHE_CHECK === '1';
 const resume = process.env.PAPERLENS_E2E_RESUME === '1';
 const rankGate = process.env.PAPERLENS_E2E_RANK_GATE;
 const expectedText = (process.env.PAPERLENS_E2E_EXPECT_TEXT || '').split('|').map(text => text.trim()).filter(Boolean);
+const phase08Tag = process.env.PAPERLENS_E2E_PHASE08_TAG;
+const crossPageTarget = process.env.PAPERLENS_E2E_PHASE08_CROSS_PAGE;
 if (origin.hostname !== '127.0.0.1' || origin.protocol !== 'http:' || !pdf || !question) {
   throw new Error('Set PAPERLENS_E2E_PDF and PAPERLENS_E2E_QUESTION for a real PDF at the loopback app.');
 }
+if (phase08Tag && !/^[a-zA-Z0-9-]+$/.test(phase08Tag)) throw new Error('Invalid Phase 08 output tag.');
 
 const mode = cacheOnly ? 'restart-cache' : resume ? 'resume-upload' : 'fresh-upload';
-const output = isV2
+const output = phase08Tag ? resolve(project, 'artifacts', 'v3', 'browser', phase08Tag) : isV2
   ? resolve(project, 'artifacts', 'v2', 'browser', uniform ? `${mode}-uniform` : mode)
   : resolve(project, 'artifacts', cacheOnly ? 'browser-cache' : resume ? 'browser-resumed' : 'browser');
 const temporary = resolve(process.env.PAPERLENS_BROWSER_TEMP || join(project, '.browser-temp'));
@@ -310,21 +313,28 @@ try {
       return { formula_count: await page.locator('.extract-card').count() };
     });
 
-    await step('Inspect an extracted table, chart its data and download CSV', async () => {
+    const tableStep = crossPageTarget ? 'Inspect an extracted table and download CSV'
+      : 'Inspect an extracted table, chart its data and download CSV';
+    await step(tableStep, async () => {
       await page.getByRole('button', { name: /^Tables/ }).click();
-      const card = page.locator('.table-card').filter({ has: page.locator('select:enabled') }).first();
+      const locator = crossPageTarget ? page.getByRole('button', { name: 'CSV', exact: true })
+        : page.locator('select:enabled');
+      const card = page.locator('.table-card').filter({ has: locator }).first();
       await expect(card).toBeVisible();
       await card.getByRole('button', { name: /^Page / }).click();
       await canvasReady();
       const column = card.getByLabel('Chart column', { exact: true });
-      await column.selectOption({ index: 1 });
-      await expect(card.getByRole('figure', { name: /^Bar chart/ })).toBeVisible();
+      const chartable = await column.isEnabled();
+      if (chartable) {
+        await column.selectOption({ index: 1 });
+        await expect(card.getByRole('figure', { name: /^Bar chart/ })).toBeVisible();
+      }
       await card.getByRole('button', { name: 'Edit cells', exact: true }).click();
       await expect(card.getByLabel('Row 1, column 1', { exact: true })).toBeVisible();
       await card.getByRole('button', { name: 'Done editing', exact: true }).click();
       const csv = await triggerDownload(card.getByRole('button', { name: 'CSV', exact: true }), 'table.csv');
       await screenshot('table.png');
-      return { tables: await page.locator('.table-card').count(), csv_chars: csv.length };
+      return { tables: await page.locator('.table-card').count(), csv_chars: csv.length, chart_rendered: chartable };
     });
 
     await step('Reimport the same PDF and reuse the ready document', async () => {
@@ -340,6 +350,115 @@ try {
     });
   } else {
     await screenshot('restart-cache.png');
+  }
+
+  if (phase08Tag) {
+    await step('Switch from original PDF segments to reconstructed passages', async () => {
+      await page.getByRole('button', { name: 'Evidence', exact: true }).click();
+      await expect(page.getByTestId('candidate-profile')).toContainText('Original PDF segments');
+      const option = page.getByLabel('Reconstruct PDF paragraphs', { exact: true });
+      await expect(option).not.toBeChecked();
+      await option.check();
+      await page.getByLabel('Ranking method').selectOption('paperrank-v2-uniform');
+      const pending = page.waitForResponse(response => response.url().endsWith('/search') && response.request().method() === 'POST', wait);
+      await page.getByRole('button', { name: 'Search', exact: true }).click();
+      const search = await pending;
+      expect(search.ok(), await search.text()).toBeTruthy();
+      const assessment = await search.json();
+      expect(assessment.reconstruction.mode).toBe('reconstructed');
+      expect(assessment.reconstruction.raw_count).toBe(doc.paragraphs.length);
+      expect(assessment.model.v2_uniform.weights_loaded).toBe(true);
+      expect(assessment.candidate_count).toBe(assessment.reconstruction.candidate_count);
+      expect(assessment.qwen_results.length).toBe(assessment.results.length);
+      await expect(page.getByTestId('candidate-profile')).toContainText('Reconstructed passages', wait);
+      await expect(page.getByTestId('evidence-result')).toHaveCount(assessment.results.length, wait);
+      const original = new Map([
+        ...doc.blocks.map(block => [block.block_id, block.location]),
+        ...doc.paragraphs.flatMap(paragraph => paragraph.sources.map(source => [source.block_id, source])),
+      ]);
+      for (const hit of [...assessment.results, ...assessment.qwen_results]) {
+        expect(hit.original_parts.length).toBeGreaterThan(0);
+        for (const source of hit.sources) expect(source).toEqual(original.get(source.block_id));
+      }
+      for (const hit of assessment.results) {
+        expect(hit.comparison.qwen_cosine + hit.comparison.residual).toBeCloseTo(hit.score, 6);
+      }
+      const display = page.getByTestId('evidence-result');
+      const index = assessment.results.findIndex(hit => crossPageTarget
+        ? hit.paragraph_id === crossPageTarget : hit.sources.some(source => source.bbox));
+      expect(index).toBeGreaterThanOrEqual(0);
+      const matched = assessment.results[index];
+      const evidenceButton = display.nth(index);
+      await evidenceButton.click();
+      await canvasReady();
+      const fragments = evidenceButton.locator('..').locator('.original-fragments');
+      await fragments.locator('summary').click();
+      const part = matched.original_parts.findIndex(item => item.source?.bbox);
+      expect(part).toBeGreaterThanOrEqual(0);
+      const source = matched.original_parts[part].source;
+      await fragments.locator('.original-fragment').nth(part).getByRole('button', { name: /^Page / }).click();
+      await expect(page.getByLabel('Page number', { exact: true })).toHaveValue(String(source.page_index + 1), wait);
+      await canvasReady();
+      await verifyHighlight(source);
+      await screenshot('reconstructed.png');
+      const pageOverlays = [];
+      if (crossPageTarget) {
+        const sourcesByPage = new Map(matched.sources.filter(item => item.bbox).map(item => [item.page_index, item]));
+        expect(sourcesByPage.size).toBeGreaterThan(1);
+        const pageLinks = evidenceButton.locator('..').locator('.source-page-links');
+        for (const [pageIndex, location] of sourcesByPage) {
+          await pageLinks.getByRole('button', { name: `Page ${pageIndex + 1}`, exact: true }).click();
+          await expect(page.getByLabel('Page number', { exact: true })).toHaveValue(String(pageIndex + 1), wait);
+          await canvasReady();
+          pageOverlays.push({ page_index: pageIndex, source: location, overlay: await verifyHighlight(location) });
+          await screenshot(`cross-page-${pageIndex + 1}.png`);
+        }
+      }
+      const exported = JSON.parse(await triggerDownload(page.getByRole('button', { name: 'JSON', exact: true }), 'reconstructed-evidence.json'));
+      expect(exported.profile).toBe('reconstructed');
+      expect(exported.results[index].sources).toEqual(matched.sources);
+      expect(exported.results[index].original_parts).toEqual(matched.original_parts);
+      return {
+        mode: assessment.reconstruction.mode, model: assessment.method, timing_ms: assessment.timing_ms,
+        original_candidates: doc.paragraphs.length, new_candidates: assessment.candidate_count,
+        original_parts: matched.original_parts, verified_source: source, page_overlays: pageOverlays,
+      };
+    });
+
+    await step('Use the frozen PDF policy and inspect separate benchmark results', async () => {
+      const health = await (await context.request.get(new URL('/api/health', origin).href)).json();
+      expect(health.default_method).toBe('ablated');
+      const policy = health.model.v2_pdf;
+      expect(policy).toBeDefined();
+      await page.getByLabel('Ranking method').selectOption('paperrank-v2-pdf');
+      await expect(page.getByLabel('Reconstruct PDF paragraphs', { exact: true })).toBeDisabled();
+      const pending = page.waitForResponse(response => response.url().endsWith('/search') && response.request().method() === 'POST', wait);
+      await page.getByRole('button', { name: 'Search', exact: true }).click();
+      const network = await pending;
+      expect(network.ok(), await network.text()).toBeTruthy();
+      const selected = await network.json();
+      expect(selected.reconstruction.mode).toBe(policy.profile);
+      expect(selected.model.v2_pdf.weights_loaded).toBe(true);
+      expect(selected.model.v2_pdf.weights_sha256).toBe(policy.weights_sha256);
+      for (const hit of selected.results) {
+        expect(Math.abs(hit.comparison.residual)).toBeLessThanOrEqual(policy.alpha + 1e-6);
+        expect(hit.comparison.qwen_cosine + hit.comparison.residual).toBeCloseTo(hit.score, 6);
+      }
+      if (!policy.alpha) {
+        expect(selected.results.map(hit => hit.paragraph_id)).toEqual(selected.qwen_results.map(hit => hit.paragraph_id));
+      }
+      await page.getByRole('button', { name: 'Experiments', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Phase 07 · QASPER structured text' })).toBeVisible(wait);
+      await expect(page.getByRole('heading', { name: 'Phase 08 · Real PDF holdout' })).toBeVisible(wait);
+      const qasper = page.getByRole('region', { name: 'QASPER structured text evaluation' });
+      const pdfBenchmark = page.getByRole('region', { name: 'Real PDF holdout evaluation' });
+      await expect(qasper.getByRole('table')).toBeVisible();
+      await expect(qasper).toContainText('1,113 questions');
+      await expect(pdfBenchmark.getByRole('table')).toBeVisible();
+      await expect(pdfBenchmark).toContainText('paper-clustered 95% CI');
+      await screenshot('experiments.png');
+      return { model: selected.model.v2_pdf, profile: selected.reconstruction, timing_ms: selected.timing_ms };
+    });
   }
 
   await step('Verify workbench requested no external origin and emitted no browser errors', () => {

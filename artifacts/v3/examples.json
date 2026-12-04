@@ -1,0 +1,2420 @@
+{
+  "success": {
+    "paper_id": "1805.11598",
+    "qid": "e3bafa432cd3e1225170ff04de2fdf1ede38c6ef",
+    "question": "what languages are explored in this paper?",
+    "gold": [
+      {
+        "id": "1805.11598/s002/p000",
+        "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task BIBREF0 , on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. Each predicate takes as arguments other words in the same sentence, their relationship marked by labeled dependency arcs. Sentences may contain no predicates.",
+        "qas_alignment": "unique",
+        "qas_candidate_ids": [
+          "1805.11598/s002/p000"
+        ],
+        "mapping_status": "matched",
+        "coverage": 0.9411764705882353,
+        "precision": 0.8648648648648649,
+        "locations": [
+          {
+            "page_index": 1,
+            "pdf_text_block_index": 11,
+            "bbox": [
+              0.1209522719261208,
+              0.339562958738759,
+              0.48762134981618993,
+              0.4973652132166931
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left",
+            "matched_text": "we evaluate our system on the semantic role portion of the conll 2009 shared task on all seven languages namely chinese czech english german japanese and spanish for each language certain tokens in each sentence in the dataset are marked as each predicate takes as arguments other words in the same sentence their relationship marked by labeled dependency arcs sentences may contain no predicates"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "raw": [
+        {
+          "id": "1805.11598/s002/p000",
+          "original_mapping_status": "matched",
+          "text_coverage": 0.9846153846153847,
+          "single_paragraph_coverage": 0.9846153846153847,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 0.9846153846153847,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0001-0003",
+              "matched_shingles": 64,
+              "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+              "sources": [
+                {
+                  "block_id": "b0001-0003",
+                  "page_index": 1,
+                  "bbox": [
+                    0.115,
+                    0.337,
+                    0.491,
+                    0.5
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reconstructed": [
+        {
+          "id": "1805.11598/s002/p000",
+          "original_mapping_status": "matched",
+          "text_coverage": 0.9846153846153847,
+          "single_paragraph_coverage": 0.9846153846153847,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 0.9846153846153847,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0001-0003",
+              "matched_shingles": 64,
+              "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+              "sources": [
+                {
+                  "block_id": "b0001-0003",
+                  "page_index": 1,
+                  "bbox": [
+                    0.115,
+                    0.337,
+                    0.491,
+                    0.5
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "context": [
+        {
+          "id": "1805.11598/s002/p000",
+          "original_mapping_status": "matched",
+          "text_coverage": 0.9846153846153847,
+          "single_paragraph_coverage": 0.9846153846153847,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 0.9846153846153847,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0001-0003",
+              "matched_shingles": 64,
+              "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+              "sources": [
+                {
+                  "block_id": "b0001-0003",
+                  "page_index": 1,
+                  "bbox": [
+                    0.115,
+                    0.337,
+                    0.491,
+                    0.5
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "methods": {
+      "raw_qwen": {
+        "mrr_at_30": 0.08333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "recall_at_10": 0.0,
+        "recall_at_30": 1.0,
+        "first_rank": 12,
+        "gold_positions": {
+          "1805.11598/s002/p000": 12
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 27,
+        "returned_tokens": 3009,
+        "top": [
+          {
+            "id": "p0005-0001",
+            "text": "We thank Luke Zettlemoyer, Luheng He, and the anonymous reviewers for helpful comments and feedback. This research was supported in part by the Defense Advanced Research Projects Agency (DARPA) Information Innovation Office (I2O) under the Low Resource Languages for Emergent Incidents (LORELEI) prog",
+            "sources": [
+              {
+                "block_id": "b0005-0001",
+                "page_index": 5,
+                "bbox": [
+                  0.115,
+                  0.102,
+                  0.492,
+                  0.263
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.48278045654296875
+          },
+          {
+            "id": "p0003-0006",
+            "text": "Future work on language pairs that do not include English could provide further insights. Catalan and Spanish, for example, are closely related and use the same argument label set (both being drawn from the AnCora corpus) which would allow for sharing output representations as well as input tokens a",
+            "sources": [
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.093,
+                  0.887,
+                  0.206
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4791771173477173
+          },
+          {
+            "id": "p0003-0007",
+            "text": "Polyglot English results. For each language pair, we also evaluated the simple polyglot model on the English test set from the CoNLL 2009 shared task (Table 4). English SRL consistently benefits from polyglot training, with an increase of 0.25–0.7 absolute $F _ { 1 }$ points, depending on the langua",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.215,
+                  0.888,
+                  0.426
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46010416746139526
+          }
+        ],
+        "rank_ms": 0.01630000042496249
+      },
+      "raw_uniform": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1805.11598/s002/p000": 1
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 27,
+        "returned_tokens": 2936,
+        "top": [
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5207095742225647
+          },
+          {
+            "id": "p0000-0006",
+            "text": "Ammar et al. (2016a) found that using training data from multiple languages annotated with Universal Dependencies (Nivre et al., 2016), and represented using multilingual word vectors, outperformed monolingual training. Inspired by this, we apply the idea of training one model on multi-ple languages",
+            "sources": [
+              {
+                "block_id": "b0000-0006",
+                "page_index": 0,
+                "bbox": [
+                  0.115,
+                  0.75,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0000-0009",
+                "page_index": 0,
+                "bbox": [
+                  0.51,
+                  0.494,
+                  0.887,
+                  0.576
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.47987422347068787
+          },
+          {
+            "id": "p0001-0004",
+            "text": "Despite the consistency of this format, there are significant differences between the training sets across languages.1 English uses PropBank role labels (Palmer et al., 2005). Catalan, Chinese, English, German, and Spanish include (but are not limited to) labels such as “arg0-agt” (for “agent”) or “",
+            "sources": [
+              {
+                "block_id": "b0001-0004",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.503,
+                  0.492,
+                  0.729
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46120813488960266
+          }
+        ],
+        "rank_ms": 0.676199997542426
+      },
+      "raw_hard": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1805.11598/s002/p000": 1
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 26,
+        "returned_tokens": 2981,
+        "top": [
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5236214399337769
+          },
+          {
+            "id": "p0001-0004",
+            "text": "Despite the consistency of this format, there are significant differences between the training sets across languages.1 English uses PropBank role labels (Palmer et al., 2005). Catalan, Chinese, English, German, and Spanish include (but are not limited to) labels such as “arg0-agt” (for “agent”) or “",
+            "sources": [
+              {
+                "block_id": "b0001-0004",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.503,
+                  0.492,
+                  0.729
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.49713659286499023
+          },
+          {
+            "id": "p0001-0008",
+            "text": "Our basic model adapts the span-based dependency SRL model of He et al. (2017). This adaptation treats the dependent arguments as argument spans of length 1. Additionally, BIO consistency constraints are removed from the original model— each token is tagged simply with the argument label or an empty",
+            "sources": [
+              {
+                "block_id": "b0001-0008",
+                "page_index": 1,
+                "bbox": [
+                  0.51,
+                  0.201,
+                  0.888,
+                  0.33
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4239066243171692
+          }
+        ],
+        "rank_ms": 0.4955000040354207
+      },
+      "raw_ablated": {
+        "mrr_at_30": 0.1111111111111111,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 9,
+        "gold_positions": {
+          "1805.11598/s002/p000": 9
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 25,
+        "returned_tokens": 2943,
+        "top": [
+          {
+            "id": "p0005-0001",
+            "text": "We thank Luke Zettlemoyer, Luheng He, and the anonymous reviewers for helpful comments and feedback. This research was supported in part by the Defense Advanced Research Projects Agency (DARPA) Information Innovation Office (I2O) under the Low Resource Languages for Emergent Incidents (LORELEI) prog",
+            "sources": [
+              {
+                "block_id": "b0005-0001",
+                "page_index": 5,
+                "bbox": [
+                  0.115,
+                  0.102,
+                  0.492,
+                  0.263
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.3472021222114563
+          },
+          {
+            "id": "p0002-0012",
+            "text": "This third variant takes inspiration from the “frustratingly easy” architecture of Daume III (2007) for domain adaptation. In addition to processing every example with a shared biLSTM as in previous models, we add language-specific biL-STMs that are trained only on the examples belonging to one lang",
+            "sources": [
+              {
+                "block_id": "b0002-0012",
+                "page_index": 2,
+                "bbox": [
+                  0.51,
+                  0.289,
+                  0.888,
+                  0.516
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.33997711539268494
+          },
+          {
+            "id": "p0003-0003",
+            "text": "Label-wise results. Table 3 gives the $F _ { 1 }$ scores for individual label categories in the Catalan and Spanish datasets, as an illustration of the larger trend. In both languages, we find a small but consistent improvement in the most common label categories (e.g., $\\mathtt { a r g } _ { 1 }$ a",
+            "sources": [
+              {
+                "block_id": "b0003-0003",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.507,
+                  0.492,
+                  0.765
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.3356759250164032
+          }
+        ],
+        "rank_ms": 0.13040000339969993
+      },
+      "raw_bm25": {
+        "mrr_at_30": 0.08333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "recall_at_10": 0.0,
+        "recall_at_30": 1.0,
+        "first_rank": 12,
+        "gold_positions": {
+          "1805.11598/s002/p000": 12
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 27,
+        "returned_tokens": 3069,
+        "top": [
+          {
+            "id": "p0004-0012",
+            "text": "In this work, we have explored a straightforward method for polyglot training in SRL: use multi-lingual word vectors and combine training data across languages. This allows sharing without crosslingual alignments, shared annotation, or parallel data. We demonstrate that a polyglot model can outperfo",
+            "sources": [
+              {
+                "block_id": "b0004-0012",
+                "page_index": 4,
+                "bbox": [
+                  0.51,
+                  0.782,
+                  0.888,
+                  0.912
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 1.0
+          },
+          {
+            "id": "p0003-0003",
+            "text": "Label-wise results. Table 3 gives the $F _ { 1 }$ scores for individual label categories in the Catalan and Spanish datasets, as an illustration of the larger trend. In both languages, we find a small but consistent improvement in the most common label categories (e.g., $\\mathtt { a r g } _ { 1 }$ a",
+            "sources": [
+              {
+                "block_id": "b0003-0003",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.507,
+                  0.492,
+                  0.765
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5228604078292847
+          },
+          {
+            "id": "p0002-0012",
+            "text": "This third variant takes inspiration from the “frustratingly easy” architecture of Daume III (2007) for domain adaptation. In addition to processing every example with a shared biLSTM as in previous models, we add language-specific biL-STMs that are trained only on the examples belonging to one lang",
+            "sources": [
+              {
+                "block_id": "b0002-0012",
+                "page_index": 2,
+                "bbox": [
+                  0.51,
+                  0.289,
+                  0.888,
+                  0.516
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4776512086391449
+          }
+        ],
+        "rank_ms": 0.05520000559045002
+      },
+      "reconstructed_qwen": {
+        "mrr_at_30": 0.08333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "recall_at_10": 0.0,
+        "recall_at_30": 1.0,
+        "first_rank": 12,
+        "gold_positions": {
+          "1805.11598/s002/p000": 12
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 27,
+        "returned_tokens": 3009,
+        "top": [
+          {
+            "id": "p0005-0001",
+            "text": "We thank Luke Zettlemoyer, Luheng He, and the anonymous reviewers for helpful comments and feedback. This research was supported in part by the Defense Advanced Research Projects Agency (DARPA) Information Innovation Office (I2O) under the Low Resource Languages for Emergent Incidents (LORELEI) prog",
+            "sources": [
+              {
+                "block_id": "b0005-0001",
+                "page_index": 5,
+                "bbox": [
+                  0.115,
+                  0.102,
+                  0.492,
+                  0.263
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.48278045654296875
+          },
+          {
+            "id": "p0003-0006",
+            "text": "Future work on language pairs that do not include English could provide further insights. Catalan and Spanish, for example, are closely related and use the same argument label set (both being drawn from the AnCora corpus) which would allow for sharing output representations as well as input tokens a",
+            "sources": [
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.093,
+                  0.887,
+                  0.206
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4791771173477173
+          },
+          {
+            "id": "p0003-0007",
+            "text": "Polyglot English results. For each language pair, we also evaluated the simple polyglot model on the English test set from the CoNLL 2009 shared task (Table 4). English SRL consistently benefits from polyglot training, with an increase of 0.25–0.7 absolute $F _ { 1 }$ points, depending on the langua",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.215,
+                  0.888,
+                  0.426
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46010416746139526
+          }
+        ],
+        "rank_ms": 0.015500001609325409
+      },
+      "reconstructed_uniform": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1805.11598/s002/p000": 1
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 26,
+        "returned_tokens": 2868,
+        "top": [
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5207029581069946
+          },
+          {
+            "id": "p0000-0006",
+            "text": "Ammar et al. (2016a) found that using training data from multiple languages annotated with Universal Dependencies (Nivre et al., 2016), and represented using multilingual word vectors, outperformed monolingual training. Inspired by this, we apply the idea of training one model on multi-ple languages",
+            "sources": [
+              {
+                "block_id": "b0000-0006",
+                "page_index": 0,
+                "bbox": [
+                  0.115,
+                  0.75,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0000-0009",
+                "page_index": 0,
+                "bbox": [
+                  0.51,
+                  0.494,
+                  0.887,
+                  0.576
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.47971394658088684
+          },
+          {
+            "id": "p0001-0004",
+            "text": "Despite the consistency of this format, there are significant differences between the training sets across languages.1 English uses PropBank role labels (Palmer et al., 2005). Catalan, Chinese, English, German, and Spanish include (but are not limited to) labels such as “arg0-agt” (for “agent”) or “",
+            "sources": [
+              {
+                "block_id": "b0001-0004",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.503,
+                  0.492,
+                  0.729
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4622056186199188
+          }
+        ],
+        "rank_ms": 0.446999998530373
+      },
+      "reconstructed_alpha_0.08": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1805.11598/s002/p000": 1
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 26,
+        "returned_tokens": 2868,
+        "top": [
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5207029581069946,
+            "qwen_cosine": 0.44366973638534546,
+            "residual": 0.07703322172164917
+          },
+          {
+            "id": "p0000-0006",
+            "text": "Ammar et al. (2016a) found that using training data from multiple languages annotated with Universal Dependencies (Nivre et al., 2016), and represented using multilingual word vectors, outperformed monolingual training. Inspired by this, we apply the idea of training one model on multi-ple languages",
+            "sources": [
+              {
+                "block_id": "b0000-0006",
+                "page_index": 0,
+                "bbox": [
+                  0.115,
+                  0.75,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0000-0009",
+                "page_index": 0,
+                "bbox": [
+                  0.51,
+                  0.494,
+                  0.887,
+                  0.576
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.47971394658088684,
+            "qwen_cosine": 0.4494873881340027,
+            "residual": 0.030226562172174454
+          },
+          {
+            "id": "p0001-0004",
+            "text": "Despite the consistency of this format, there are significant differences between the training sets across languages.1 English uses PropBank role labels (Palmer et al., 2005). Catalan, Chinese, English, German, and Spanish include (but are not limited to) labels such as “arg0-agt” (for “agent”) or “",
+            "sources": [
+              {
+                "block_id": "b0001-0004",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.503,
+                  0.492,
+                  0.729
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4622056186199188,
+            "qwen_cosine": 0.4348248839378357,
+            "residual": 0.027380725368857384
+          }
+        ],
+        "rank_ms": 0.45029999455437064
+      },
+      "context_qwen": {
+        "mrr_at_30": 0.3333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 3,
+        "gold_positions": {
+          "1805.11598/s002/p000": 3
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 22,
+        "returned_tokens": 3042,
+        "top": [
+          {
+            "id": "p0005-0001",
+            "text": "We thank Luke Zettlemoyer, Luheng He, and the anonymous reviewers for helpful comments and feedback. This research was supported in part by the Defense Advanced Research Projects Agency (DARPA) Information Innovation Office (I2O) under the Low Resource Languages for Emergent Incidents (LORELEI) prog",
+            "sources": [
+              {
+                "block_id": "b0005-0001",
+                "page_index": 5,
+                "bbox": [
+                  0.115,
+                  0.102,
+                  0.492,
+                  0.263
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.48278045654296875
+          },
+          {
+            "id": "p0003-0006",
+            "text": "Future work on language pairs that do not include English could provide further insights. Catalan and Spanish, for example, are closely related and use the same argument label set (both being drawn from the AnCora corpus) which would allow for sharing output representations as well as input tokens a",
+            "sources": [
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.093,
+                  0.887,
+                  0.206
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46812009811401367
+          },
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46395188570022583
+          }
+        ],
+        "rank_ms": 0.015000005078036338
+      },
+      "context_uniform": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1805.11598/s002/p000": 1
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 22,
+        "returned_tokens": 3031,
+        "top": [
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5407395958900452
+          },
+          {
+            "id": "p0000-0006",
+            "text": "Ammar et al. (2016a) found that using training data from multiple languages annotated with Universal Dependencies (Nivre et al., 2016), and represented using multilingual word vectors, outperformed monolingual training. Inspired by this, we apply the idea of training one model on multi-ple languages",
+            "sources": [
+              {
+                "block_id": "b0000-0006",
+                "page_index": 0,
+                "bbox": [
+                  0.115,
+                  0.75,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0000-0009",
+                "page_index": 0,
+                "bbox": [
+                  0.51,
+                  0.494,
+                  0.887,
+                  0.576
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5244624614715576
+          },
+          {
+            "id": "p0001-0004",
+            "text": "Despite the consistency of this format, there are significant differences between the training sets across languages.1 English uses PropBank role labels (Palmer et al., 2005). Catalan, Chinese, English, German, and Spanish include (but are not limited to) labels such as “arg0-agt” (for “agent”) or “",
+            "sources": [
+              {
+                "block_id": "b0001-0004",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.503,
+                  0.492,
+                  0.729
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.48997175693511963
+          }
+        ],
+        "rank_ms": 0.47479999921051785
+      },
+      "selected": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1805.11598/s002/p000": 1
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 26,
+        "returned_tokens": 2868,
+        "top": [
+          {
+            "id": "p0001-0003",
+            "text": "We evaluate our system on the semantic role labeling portion of the CoNLL-2009 shared task (Hajič et al., 2009), on all seven languages, namely Catalan, Chinese, Czech, English, German, Japanese and Spanish. For each language, certain tokens in each sentence in the dataset are marked as predicates. ",
+            "sources": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.337,
+                  0.491,
+                  0.5
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5207029581069946,
+            "qwen_cosine": 0.44366973638534546,
+            "residual": 0.07703322172164917
+          },
+          {
+            "id": "p0000-0006",
+            "text": "Ammar et al. (2016a) found that using training data from multiple languages annotated with Universal Dependencies (Nivre et al., 2016), and represented using multilingual word vectors, outperformed monolingual training. Inspired by this, we apply the idea of training one model on multi-ple languages",
+            "sources": [
+              {
+                "block_id": "b0000-0006",
+                "page_index": 0,
+                "bbox": [
+                  0.115,
+                  0.75,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0000-0009",
+                "page_index": 0,
+                "bbox": [
+                  0.51,
+                  0.494,
+                  0.887,
+                  0.576
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.47971394658088684,
+            "qwen_cosine": 0.4494873881340027,
+            "residual": 0.030226562172174454
+          },
+          {
+            "id": "p0001-0004",
+            "text": "Despite the consistency of this format, there are significant differences between the training sets across languages.1 English uses PropBank role labels (Palmer et al., 2005). Catalan, Chinese, English, German, and Spanish include (but are not limited to) labels such as “arg0-agt” (for “agent”) or “",
+            "sources": [
+              {
+                "block_id": "b0001-0004",
+                "page_index": 1,
+                "bbox": [
+                  0.115,
+                  0.503,
+                  0.492,
+                  0.729
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4622056186199188,
+            "qwen_cosine": 0.4348248839378357,
+            "residual": 0.027380725368857384
+          }
+        ],
+        "rank_ms": 0.45029999455437064
+      },
+      "selected_qwen": {
+        "mrr_at_30": 0.08333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "recall_at_10": 0.0,
+        "recall_at_30": 1.0,
+        "first_rank": 12,
+        "gold_positions": {
+          "1805.11598/s002/p000": 12
+        },
+        "multi_complete_at_30": null,
+        "returned_count": 27,
+        "returned_tokens": 3009,
+        "top": [
+          {
+            "id": "p0005-0001",
+            "text": "We thank Luke Zettlemoyer, Luheng He, and the anonymous reviewers for helpful comments and feedback. This research was supported in part by the Defense Advanced Research Projects Agency (DARPA) Information Innovation Office (I2O) under the Low Resource Languages for Emergent Incidents (LORELEI) prog",
+            "sources": [
+              {
+                "block_id": "b0005-0001",
+                "page_index": 5,
+                "bbox": [
+                  0.115,
+                  0.102,
+                  0.492,
+                  0.263
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.48278045654296875
+          },
+          {
+            "id": "p0003-0006",
+            "text": "Future work on language pairs that do not include English could provide further insights. Catalan and Spanish, for example, are closely related and use the same argument label set (both being drawn from the AnCora corpus) which would allow for sharing output representations as well as input tokens a",
+            "sources": [
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.093,
+                  0.887,
+                  0.206
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4791771173477173
+          },
+          {
+            "id": "p0003-0007",
+            "text": "Polyglot English results. For each language pair, we also evaluated the simple polyglot model on the English test set from the CoNLL 2009 shared task (Table 4). English SRL consistently benefits from polyglot training, with an increase of 0.25–0.7 absolute $F _ { 1 }$ points, depending on the langua",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.51,
+                  0.215,
+                  0.888,
+                  0.426
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46010416746139526
+          }
+        ],
+        "rank_ms": 0.015500001609325409
+      }
+    },
+    "raw_diagnostic": null,
+    "selection_profile": "reconstructed"
+  },
+  "regression": {
+    "paper_id": "1910.12203",
+    "qid": "66dfcdab1db6a8fcdf392157a478b4cca0d87961",
+    "question": "What out of domain scenarios did they evaluate on?",
+    "gold": [
+      {
+        "id": "1910.12203/s010/p001",
+        "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performance of our classifier on an out of domain dataset. We don't use SLN for training purposes because it just contains 360 examples which is too little for training our model and we want to have an unseen test set. The best performing model on SLN is used to evaluate the performance on RPN.",
+        "qas_alignment": "unique",
+        "qas_candidate_ids": [
+          "1910.12203/s010/p001"
+        ],
+        "mapping_status": "matched",
+        "coverage": 1.0,
+        "precision": 1.0,
+        "locations": [
+          {
+            "page_index": 3,
+            "pdf_text_block_index": 8,
+            "bbox": [
+              0.12095229755925406,
+              0.4984915387117116,
+              0.48762140108245644,
+              0.704692766737091
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left",
+            "matched_text": "2 way classification b w satire and trusted articles we use the satirical and trusted news articles from lun train for training and from lun test as the development set we evaluate our model on the entire sln dataset this is done to emulate a real world scenario where we want to see the performance of our classifier on an out of domain dataset we don t use sln for training purposes because it just contains 360 examples which is too little for training our model and we want to have an unseen test set the best performing model on sln is used to evaluate the performance on rpn"
+          }
+        ]
+      },
+      {
+        "id": "1910.12203/s010/p002",
+        "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+        "qas_alignment": "unique",
+        "qas_candidate_ids": [
+          "1910.12203/s010/p002"
+        ],
+        "mapping_status": "matched",
+        "coverage": 1.0,
+        "precision": 1.0,
+        "locations": [
+          {
+            "page_index": 3,
+            "pdf_text_block_index": 9,
+            "bbox": [
+              0.12095229755925406,
+              0.7247813213242212,
+              0.4876270916380413,
+              0.8022316411336738
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left",
+            "matched_text": "4 way classification b w satire propaganda hoax and trusted articles we split the lun train into a 80 20 split to create our training and development set we use the lun test as our out of domain test set"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "raw": [
+        {
+          "id": "1910.12203/s010/p001",
+          "original_mapping_status": "matched",
+          "text_coverage": 0.9805825242718447,
+          "single_paragraph_coverage": 0.9805825242718447,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 0.9805825242718447,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0003-0007",
+              "matched_shingles": 101,
+              "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+              "sources": [
+                {
+                  "block_id": "b0003-0007",
+                  "page_index": 3,
+                  "bbox": [
+                    0.114,
+                    0.496,
+                    0.492,
+                    0.707
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1910.12203/s010/p002",
+          "original_mapping_status": "matched",
+          "text_coverage": 1.0,
+          "single_paragraph_coverage": 1.0,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 1.0,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0003-0008",
+              "matched_shingles": 36,
+              "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+              "sources": [
+                {
+                  "block_id": "b0003-0008",
+                  "page_index": 3,
+                  "bbox": [
+                    0.114,
+                    0.723,
+                    0.492,
+                    0.804
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reconstructed": [
+        {
+          "id": "1910.12203/s010/p001",
+          "original_mapping_status": "matched",
+          "text_coverage": 0.9805825242718447,
+          "single_paragraph_coverage": 0.9805825242718447,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 0.9805825242718447,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0003-0007",
+              "matched_shingles": 101,
+              "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+              "sources": [
+                {
+                  "block_id": "b0003-0007",
+                  "page_index": 3,
+                  "bbox": [
+                    0.114,
+                    0.496,
+                    0.492,
+                    0.707
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1910.12203/s010/p002",
+          "original_mapping_status": "matched",
+          "text_coverage": 1.0,
+          "single_paragraph_coverage": 1.0,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 1.0,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0003-0008",
+              "matched_shingles": 36,
+              "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+              "sources": [
+                {
+                  "block_id": "b0003-0008",
+                  "page_index": 3,
+                  "bbox": [
+                    0.114,
+                    0.723,
+                    0.492,
+                    0.804
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "context": [
+        {
+          "id": "1910.12203/s010/p001",
+          "original_mapping_status": "matched",
+          "text_coverage": 0.9805825242718447,
+          "single_paragraph_coverage": 0.9805825242718447,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 0.9805825242718447,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0003-0007",
+              "matched_shingles": 101,
+              "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+              "sources": [
+                {
+                  "block_id": "b0003-0007",
+                  "page_index": 3,
+                  "bbox": [
+                    0.114,
+                    0.496,
+                    0.492,
+                    0.707
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1910.12203/s010/p002",
+          "original_mapping_status": "matched",
+          "text_coverage": 1.0,
+          "single_paragraph_coverage": 1.0,
+          "candidate_available": true,
+          "single_paragraph_recovered": true,
+          "verified_box_coverage": 1.0,
+          "localized": true,
+          "candidate_examples": [
+            {
+              "id": "p0003-0008",
+              "matched_shingles": 36,
+              "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+              "sources": [
+                {
+                  "block_id": "b0003-0008",
+                  "page_index": 3,
+                  "bbox": [
+                    0.114,
+                    0.723,
+                    0.492,
+                    0.804
+                  ],
+                  "coordinate_space": "pdf-rotated-normalized-top-left"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "methods": {
+      "raw_qwen": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 4,
+          "1910.12203/s010/p002": 1
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 30,
+        "returned_tokens": 2953,
+        "top": [
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46972787380218506
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4467839002609253
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.43129634857177734
+          }
+        ],
+        "rank_ms": 0.01679999695625156
+      },
+      "raw_uniform": {
+        "mrr_at_30": 0.3333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 3,
+        "gold_positions": {
+          "1910.12203/s010/p001": 3,
+          "1910.12203/s010/p002": 4
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 30,
+        "returned_tokens": 2953,
+        "top": [
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5063244700431824
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4912854731082916
+          },
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.45403891801834106
+          }
+        ],
+        "rank_ms": 0.508999997691717
+      },
+      "raw_hard": {
+        "mrr_at_30": 0.5,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 2,
+        "gold_positions": {
+          "1910.12203/s010/p001": 6,
+          "1910.12203/s010/p002": 2
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 30,
+        "returned_tokens": 2953,
+        "top": [
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5267165899276733
+          },
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.38975560665130615
+          },
+          {
+            "id": "p0003-0014",
+            "text": "To further understand the working of our proposed model, we closely inspect the attention maps generated by the GAT model for satirical and trusted news articles for the SLN dataset. From Figure 3, we can see that the attention map generated for the trusted news article only focuses on two specific ",
+            "sources": [
+              {
+                "block_id": "b0003-0014",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.733,
+                  0.889,
+                  0.912
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.3714880347251892
+          }
+        ],
+        "rank_ms": 0.45790000149281695
+      },
+      "raw_ablated": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 3,
+          "1910.12203/s010/p002": 1
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 30,
+        "returned_tokens": 2953,
+        "top": [
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.3393821716308594
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.33248770236968994
+          },
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.31306055188179016
+          }
+        ],
+        "rank_ms": 0.14660000306321308
+      },
+      "raw_bm25": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 1,
+          "1910.12203/s010/p002": 3
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 30,
+        "returned_tokens": 2953,
+        "top": [
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 1.0
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.6619194149971008
+          },
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.6457050442695618
+          }
+        ],
+        "rank_ms": 0.06420000136131421
+      },
+      "reconstructed_qwen": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 4,
+          "1910.12203/s010/p002": 1
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 27,
+        "returned_tokens": 2914,
+        "top": [
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46972787380218506
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4467839002609253
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.43129634857177734
+          }
+        ],
+        "rank_ms": 0.015900004655122757
+      },
+      "reconstructed_uniform": {
+        "mrr_at_30": 0.3333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 3,
+        "gold_positions": {
+          "1910.12203/s010/p001": 3,
+          "1910.12203/s010/p002": 4
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 27,
+        "returned_tokens": 2914,
+        "top": [
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5063033699989319
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.49136680364608765
+          },
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.45408928394317627
+          }
+        ],
+        "rank_ms": 0.5236000069999136
+      },
+      "reconstructed_alpha_0.08": {
+        "mrr_at_30": 0.3333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 3,
+        "gold_positions": {
+          "1910.12203/s010/p001": 3,
+          "1910.12203/s010/p002": 4
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 27,
+        "returned_tokens": 2914,
+        "top": [
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5063033699989319,
+            "qwen_cosine": 0.4467839002609253,
+            "residual": 0.05951948091387749
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.49136680364608765,
+            "qwen_cosine": 0.43129634857177734,
+            "residual": 0.0600704550743103
+          },
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.45408928394317627,
+            "qwen_cosine": 0.40411344170570374,
+            "residual": 0.04997583106160164
+          }
+        ],
+        "rank_ms": 0.527900003362447
+      },
+      "context_qwen": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 2,
+          "1910.12203/s010/p002": 1
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 24,
+        "returned_tokens": 3056,
+        "top": [
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5244582891464233
+          },
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.515831470489502
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4381179213523865
+          }
+        ],
+        "rank_ms": 0.017300000763498247
+      },
+      "context_uniform": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 1,
+          "1910.12203/s010/p002": 2
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 24,
+        "returned_tokens": 3056,
+        "top": [
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5901451110839844
+          },
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5002527236938477
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.488960862159729
+          }
+        ],
+        "rank_ms": 0.592199998209253
+      },
+      "selected": {
+        "mrr_at_30": 0.3333333333333333,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 3,
+        "gold_positions": {
+          "1910.12203/s010/p001": 3,
+          "1910.12203/s010/p002": 4
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 27,
+        "returned_tokens": 2914,
+        "top": [
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.5063033699989319,
+            "qwen_cosine": 0.4467839002609253,
+            "residual": 0.05951948091387749
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.49136680364608765,
+            "qwen_cosine": 0.43129634857177734,
+            "residual": 0.0600704550743103
+          },
+          {
+            "id": "p0003-0007",
+            "text": "2-way classification b/w satire and trusted articles: We use the satirical and trusted news articles from LUN-train for training, and from LUN-test as the development set. We evaluate our model on the entire SLN dataset. This is done to emulate a real-world scenario where we want to see the performa",
+            "sources": [
+              {
+                "block_id": "b0003-0007",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.496,
+                  0.492,
+                  0.707
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.45408928394317627,
+            "qwen_cosine": 0.40411344170570374,
+            "residual": 0.04997583106160164
+          }
+        ],
+        "rank_ms": 0.527900003362447
+      },
+      "selected_qwen": {
+        "mrr_at_30": 1.0,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "recall_at_10": 1.0,
+        "recall_at_30": 1.0,
+        "first_rank": 1,
+        "gold_positions": {
+          "1910.12203/s010/p001": 4,
+          "1910.12203/s010/p002": 1
+        },
+        "multi_complete_at_30": 1,
+        "returned_count": 27,
+        "returned_tokens": 2914,
+        "top": [
+          {
+            "id": "p0003-0008",
+            "text": "4-way classification b/w satire, propaganda, hoax and trusted articles: We split the LUN-train into a 80:20 split to create our training and development set. We use the LUN-test as our out of domain test set.",
+            "sources": [
+              {
+                "block_id": "b0003-0008",
+                "page_index": 3,
+                "bbox": [
+                  0.114,
+                  0.723,
+                  0.492,
+                  0.804
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.46972787380218506
+          },
+          {
+            "id": "p0003-0010",
+            "text": "Table 2 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we",
+            "sources": [
+              {
+                "block_id": "b0003-0010",
+                "page_index": 3,
+                "bbox": [
+                  0.115,
+                  0.846,
+                  0.492,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0013",
+                "page_index": 3,
+                "bbox": [
+                  0.509,
+                  0.442,
+                  0.888,
+                  0.732
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.4467839002609253
+          },
+          {
+            "id": "p0002-0020",
+            "text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+            "sources": [
+              {
+                "block_id": "b0002-0020",
+                "page_index": 2,
+                "bbox": [
+                  0.511,
+                  0.878,
+                  0.887,
+                  0.911
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              },
+              {
+                "block_id": "b0003-0006",
+                "page_index": 3,
+                "bbox": [
+                  0.116,
+                  0.463,
+                  0.234,
+                  0.48
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ],
+            "score": 0.43129634857177734
+          }
+        ],
+        "rank_ms": 0.015900004655122757
+      }
+    },
+    "raw_diagnostic": "E6",
+    "selection_profile": "reconstructed"
+  },
+  "raw_reasons": {
+    "no_checked_failure": 35,
+    "E5": 2,
+    "E6": 11,
+    "E8": 11,
+    "E2": 3
+  }
+}

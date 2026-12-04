@@ -1,0 +1,51 @@
+{
+  "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "training_index_sha256": "78413b595e76c72439f6bc8cd9f630dbba1b580c73d9ceaf6a299ca4a266d1e8",
+  "training_paper_count": 823,
+  "training": {
+    "count": 44208,
+    "p10_p25_p50_p75_p90_p95_p99": {
+      "p10": 19.0,
+      "p25": 43.0,
+      "p50": 86.0,
+      "p75": 141.0,
+      "p90": 202.0,
+      "p95": 246.0,
+      "p99": 360.0
+    },
+    "at_most_32": 8057,
+    "over_512": 76
+  },
+  "historical_pdf": {
+    "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997.pdf": {
+      "source_sha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+      "count": 71,
+      "p10_p25_p50_p75_p90_p95_p99": {
+        "p10": 11.0,
+        "p25": 22.0,
+        "p50": 64.0,
+        "p75": 98.5,
+        "p90": 140.0,
+        "p95": 171.5,
+        "p99": 198.89999999999998
+      },
+      "at_most_32": 28,
+      "over_512": 0
+    },
+    "rouge-acl.pdf": {
+      "source_sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+      "count": 61,
+      "p10_p25_p50_p75_p90_p95_p99": {
+        "p10": 31.0,
+        "p25": 55.0,
+        "p50": 95.0,
+        "p75": 152.0,
+        "p90": 241.0,
+        "p95": 290.0,
+        "p99": 807.9999999999986
+      },
+      "at_most_32": 9,
+      "over_512": 1
+    }
+  }
+}

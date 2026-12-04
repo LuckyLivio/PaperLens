@@ -5,10 +5,12 @@ import asyncio
 import csv
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import io
 import json
 import logging
+import math
 import os
 from pathlib import Path
 import re
@@ -17,6 +19,7 @@ import subprocess
 import tempfile
 import threading
 import time
+from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -25,6 +28,7 @@ from fastapi.staticfiles import StaticFiles
 import pymupdf
 from pydantic import BaseModel, ConfigDict, Field
 
+from .pdf_domain.ranking import METHOD as PDF_METHOD
 from .rank_v2.runtime import ExperimentalRanker, METHOD as V2_METHOD, UNIFORM_METHOD
 
 
@@ -34,11 +38,15 @@ PDF_LIMIT = 48 * 1024 * 1024
 MAX_PAGES = 150
 HEX_ID = re.compile(r"^[0-9a-f]{64}$")
 QWEN_REVISION = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+RECONSTRUCTED_PROFILES = ("reconstructed", "context")
+QASPER_RESULTS = ROOT / "artifacts" / "v2" / "test_metrics.json"
+PDF_RESULTS = ROOT / "artifacts" / "v3" / "evaluation_summary.json"
 LABELS = {
     "bm25": "BM25", "qwen": "Qwen", "tfidf": "TF-IDF", "fusion": "固定融合",
     "ablated": "学习式语义／词法", "paperrank": "PaperRank",
     V2_METHOD: "PaperRank V2 (experimental)",
     UNIFORM_METHOD: "PaperRank V2 (uniform, experimental)",
+    PDF_METHOD: "PaperRank V2 (PDF, experimental)",
 }
 
 
@@ -46,6 +54,7 @@ class Search(BaseModel):
     query: str = Field(min_length=1, max_length=512)
     method: str = "paperrank"
     limit: int = Field(default=10, ge=1, le=30)
+    reconstruction: bool = False
 
 
 class RankComparison(BaseModel):
@@ -67,6 +76,7 @@ class EvidenceExport(BaseModel):
     query: str = Field(max_length=512)
     method: str = Field(max_length=32)
     results: list[ExportHit] = Field(max_length=30)
+    profile: Literal["raw", "reconstructed", "context"] = "raw"
 
 
 class TableExport(BaseModel):
@@ -85,13 +95,15 @@ def download(value, content_type, filename):
 
 
 class Library:
-    def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir):
+    def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir,
+                 pdf_selection=ROOT / "artifacts" / "v3" / "selection.json"):
         self.directory = directory
         self.tier = tier
         self.parser_python = parser_python
         self.model_dir = model_dir
         self.embeddings = embeddings
         self.cache_root = cache_root
+        self.pdf_selection = pdf_selection
         self.directory.mkdir(parents=True, exist_ok=True)
         self.pdf_dir = self.directory / "pdf"
         self.pdf_dir.mkdir(exist_ok=True)
@@ -305,15 +317,80 @@ class Library:
             if details is not None:
                 info["available_methods"].append(method)
                 info[key] = details
+        if "v2_uniform" in info:
+            try:
+                policy = self.pdf_policy()
+                if policy and policy["checkpoint_sha256"] != info["v2_uniform"]["weights_sha256"]:
+                    raise ValueError("The experimental PDF policy uses a different V2 checkpoint")
+            except (OSError, ValueError, KeyError, TypeError):
+                LOG.exception("Could not inspect the experimental PDF policy")
+            else:
+                if policy is not None:
+                    info["available_methods"].append(PDF_METHOD)
+                    info["v2_pdf"] = info["v2_uniform"] | {
+                        "alpha": policy["alpha"], "profile": policy["profile"],
+                    }
         return info
 
-    def rank(self, query, method, limit, paragraphs):
+    def pdf_policy(self):
+        try:
+            policy = json.loads(self.pdf_selection.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return None
+        if not isinstance(policy, dict):
+            raise ValueError("Invalid experimental PDF policy")
+        alpha = policy.get("alpha")
+        assets = policy.get("frozen_weight_sha256")
+        weights = assets.get("selected_random_only.pt") if isinstance(assets, dict) else None
+        if (not isinstance(weights, str) or not HEX_ID.fullmatch(weights)
+                or type(alpha) not in (int, float) or not math.isfinite(alpha) or not 0 <= alpha <= .08
+                or policy.get("profile") not in RECONSTRUCTED_PROFILES):
+            raise ValueError("Invalid experimental PDF policy")
+        source_hashes = policy.get("code_sha256", {})
+        for name in ("ranking.py", "reconstruct.py"):
+            code = ROOT / "paperlens" / "pdf_domain" / name
+            if hashlib.sha256(code.read_bytes()).hexdigest() != source_hashes.get(name):
+                raise ValueError("The experimental PDF policy uses different runtime code")
+        return policy | {"checkpoint_sha256": weights}
+
+    @lru_cache(maxsize=8)
+    def reconstructed(self, doc_id, _revision, profile):
+        from .pdf_domain.ranking import token_counter
+        from .pdf_domain.reconstruct import reconstruct_document
+
+        return reconstruct_document(
+            self.result(doc_id), count_tokens=token_counter(self.ranker()),
+            max_tokens=512, context_tokens=48 if profile == "context" else 0,
+        )["paragraphs"]
+
+    def candidate_set(self, document, profile):
+        if profile == "raw":
+            return document["paragraphs"]
+        path = self.document_json(document["id"])
+        stat = path.stat()
+        return self.reconstructed(document["id"], (stat.st_mtime_ns, stat.st_size), profile)
+
+    def rank(self, query, method, limit, paragraphs, policy=None):
         from paperlens.ranking import Paragraph
         candidates = [
             Paragraph(p["paragraph_id"], p["text"], tuple(p["section_path"]), p["section_id"])
             for p in paragraphs
         ]
         ranker = self.ranker()
+        if method == PDF_METHOD:
+            from .pdf_domain.ranking import compare_pdf
+
+            experimental = self.experimental[UNIFORM_METHOD][1]
+            frozen = experimental.selection(ranker.model_info())
+            if frozen is None or frozen["sha256"] != policy["checkpoint_sha256"]:
+                raise ValueError("The experimental PDF policy uses a different V2 checkpoint")
+            retrieval_texts = None
+            if policy["profile"] == "context":
+                retrieval_texts = [p.get("context_text") or p["text"] for p in paragraphs]
+            return compare_pdf(
+                ranker, experimental, query, candidates,
+                retrieval_texts=retrieval_texts, alpha=policy["alpha"], limit=limit,
+            )
         if method in self.experimental:
             return self.experimental[method][1].compare(ranker, query, candidates, limit)
         return {"results": [
@@ -381,9 +458,68 @@ def model_methods(info):
     if not isinstance(available, list):
         available = ["bm25"]
     available = {method for method in available if isinstance(method, str)} | {"bm25"}
-    order = ("bm25", "qwen", "tfidf", "paperrank", "fusion", "ablated", V2_METHOD, UNIFORM_METHOD)
+    order = ("bm25", "qwen", "tfidf", "paperrank", "fusion", "ablated", V2_METHOD, UNIFORM_METHOD, PDF_METHOD)
     return [{"id": method, "label": LABELS[method], "available": method in available}
             for method in order if method in available or method == "paperrank"]
+
+
+def evaluation_rows(metrics, names, score_name):
+    if not isinstance(metrics, dict):
+        return []
+    rows = []
+    for method, metric in metrics.items():
+        if not isinstance(metric, dict) or type(metric.get(score_name)) not in (int, float):
+            continue
+        value = metric[score_name]
+        if 0 <= value <= 1:
+            rows.append({"id": method, "method": names.get(method, method.replace("_", " ")), "mrr": value})
+    return rows
+
+
+def pdf_contrasts(summary):
+    rows = []
+    for key, label in (("full_vs_raw_qwen", "Selected pipeline vs raw Qwen"),
+                       ("reranking_same_input", "Selected V2 vs same-input Qwen")):
+        contrast = summary.get("contrasts", {}).get(key)
+        if not isinstance(contrast, dict):
+            continue
+        delta, interval = contrast.get("mrr_delta"), contrast.get("ci95")
+        if (isinstance(interval, list) and len(interval) == 2
+                and all(type(x) in (int, float) and math.isfinite(x) for x in [delta, *interval])):
+            rows.append({"label": label, "delta": delta, "ci95": interval})
+    return rows
+
+
+def evaluation_summary():
+    result = {"qasper": None, "pdf": None}
+    try:
+        qasper = json.loads(QASPER_RESULTS.read_text(encoding="utf-8"))
+        labels = {"bm25": "BM25", "qwen": "Qwen", "paperrank": "PaperRank V1",
+                  "ablated": "V1 ablated", "v2_selected": "V2-B hard", "selected_random_only": "V2-B uniform"}
+        metrics = {key: qasper["methods"][key] for key in labels if key in qasper["methods"]}
+        result["qasper"] = {"documents": qasper["papers"], "questions": qasper["questions"],
+                            "rows": evaluation_rows(metrics, labels, "mrr")}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    try:
+        pdf = json.loads(PDF_RESULTS.read_text(encoding="utf-8"))
+        holdout = pdf["splits"]["holdout"]
+        dev = pdf["splits"]["dev"]
+        labels = {"raw_bm25": "Raw · BM25", "raw_qwen": "Raw · Qwen", "raw_ablated": "Raw · V1 ablated",
+                  "raw_uniform": "Raw · V2-B uniform", "raw_hard": "Raw · V2-B hard",
+                  "reconstructed_qwen": "Rebuilt · Qwen", "reconstructed_uniform": "Rebuilt · V2-B uniform",
+                  "context_qwen": "Context · Qwen", "context_uniform": "Context · V2-B uniform",
+                  "selected": "Frozen PDF adaptation"}
+        result["pdf"] = {
+            "documents": holdout["papers"], "questions": holdout["answerable_questions"],
+            "rows": evaluation_rows({key: holdout["metrics"][key] for key in labels if key in holdout["metrics"]},
+                                    labels, "mrr_at_30"),
+            "development": {"documents": dev["papers"], "questions": dev["answerable_questions"]},
+            "contrasts": pdf_contrasts(pdf),
+        }
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return result
 
 
 def create_app(library_options=None, serve_ui=True):
@@ -397,6 +533,8 @@ def create_app(library_options=None, serve_ui=True):
                 ROOT / ".venv-parser" / "Scripts" / "python.exe"))),
             "model_dir": Path(os.environ.get("PAPERLENS_MODEL_DIR", str(ROOT / "artifacts" / "model"))),
             "v2_model_dir": Path(os.environ.get("PAPERLENS_V2_MODEL_DIR", str(ROOT / "artifacts" / "v2" / "models"))),
+            "pdf_selection": Path(os.environ.get("PAPERLENS_PDF_SELECTION", str(
+                ROOT / "artifacts" / "v3" / "selection.json"))),
             "embeddings": Path(os.environ.get("PAPERLENS_EMBEDDING_DIR", str(
                 cache / "models" / f"Qwen3-Embedding-0.6B-{QWEN_REVISION}"))),
             "cache_root": cache,
@@ -474,6 +612,10 @@ def create_app(library_options=None, serve_ui=True):
         return {"status": "ok", "methods": model_methods(info), "model": info,
                 "default_method": info.get("default_method", "bm25"), "parser_tier": lib().tier}
 
+    @app.get("/api/evaluations")
+    async def evaluations():
+        return await asyncio.to_thread(evaluation_summary)
+
     @app.get("/api/documents")
     async def documents():
         return {"documents": [lib().summary(row) for row in lib().rows()]}
@@ -510,12 +652,17 @@ def create_app(library_options=None, serve_ui=True):
         if not query or body.method not in LABELS:
             raise HTTPException(422, "请输入英文问题并选择检索方法")
         result = ready(doc_id)
-        paragraphs = {p["paragraph_id"]: p for p in result["paragraphs"]}
         async with lib().compute_lock:
             started = time.perf_counter()
             try:
+                policy = lib().pdf_policy() if body.method == PDF_METHOD else None
+                if body.method == PDF_METHOD and policy is None:
+                    raise ValueError("The experimental PDF policy is unavailable")
+                profile = policy["profile"] if policy else "reconstructed" if body.reconstruction else "raw"
+                candidates = await asyncio.to_thread(lib().candidate_set, result, profile)
+                paragraphs = {p["paragraph_id"]: p for p in candidates}
                 hits = await asyncio.to_thread(lib().rank, query, body.method, body.limit,
-                                               list(paragraphs.values()))
+                                               candidates, policy)
                 info = await asyncio.to_thread(lib().model_info)
             except Exception as error:
                 LOG.exception("Rank failed for %s with %s", doc_id, body.method)
@@ -526,6 +673,8 @@ def create_app(library_options=None, serve_ui=True):
         return {
             "query": query, "method": body.method, "model": info,
             "timing_ms": round((time.perf_counter() - started) * 1000, 2),
+            "reconstruction": {"mode": profile, "raw_count": len(result["paragraphs"]),
+                               "candidate_count": len(candidates)},
             **hits,
         }
 
@@ -533,7 +682,12 @@ def create_app(library_options=None, serve_ui=True):
     async def evidence_export(doc_id: str, fmt: str, body: EvidenceExport):
         result = ready(doc_id)
         summary = lib().summary(lib().row(doc_id))
-        paragraphs = {p["paragraph_id"]: p for p in result["paragraphs"]}
+        async with lib().compute_lock:
+            try:
+                candidates = await asyncio.to_thread(lib().candidate_set, result, body.profile)
+            except (OSError, ValueError, RuntimeError) as error:
+                raise HTTPException(503, "当前无法恢复检索候选段落。") from error
+        paragraphs = {p["paragraph_id"]: p for p in candidates}
         if any(hit.paragraph_id not in paragraphs for hit in body.results):
             raise HTTPException(422, "导出结果包含无效的证据段落")
         hits = [
@@ -541,11 +695,12 @@ def create_app(library_options=None, serve_ui=True):
             for entry in body.results
         ]
         if fmt == "json":
-            payload = {"document": summary, "query": body.query, "method": body.method, "results": hits}
+            payload = {"document": summary, "query": body.query, "method": body.method,
+                       "profile": body.profile, "results": hits}
             return download(json.dumps(payload, ensure_ascii=False, indent=2), "application/json", "evidence.json")
         if fmt == "md":
             lines = [f"# {markdown_escape(summary['name'])}", "", markdown_escape(body.query),
-                     "", f"**检索方法** {markdown_escape(body.method)}", ""]
+                     "", f"**检索方法** {markdown_escape(body.method)} · {body.profile}", ""]
             for hit in hits:
                 paths = " / ".join(hit["section_path"])
                 pages = ", ".join(str(i + 1) for i in sorted({s["page_index"] for s in hit["sources"]}))
@@ -557,6 +712,9 @@ def create_app(library_options=None, serve_ui=True):
                         f" · 余弦 {comparison['qwen_cosine']:.5f} · 残差 {comparison['residual']:+.5f}", "",
                     ]
                 lines += [markdown_escape(hit["text"]), ""]
+                if hit.get("reconstruction_rules"):
+                    rules = ", ".join(hit["reconstruction_rules"])
+                    lines += [f"**重建规则** {markdown_escape(rules)}", ""]
                 lines += [
                     f"- 第 {s['page_index'] + 1} 页，块 {markdown_escape(s['block_id'])}"
                     + (f"，页面框 {s['bbox']}" if s.get("bbox") is not None else "，页级定位")

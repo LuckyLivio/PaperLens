@@ -1,0 +1,23 @@
+{
+  "base_commit": "e939453bb314bfc7ad772990b7b97470b32e6e9e",
+  "files": {
+    "artifacts/model/paperrank.pt": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "artifacts/model/ablated.pt": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+    "artifacts/model/model.json": "96010c601c0543c825aeabb5a367598bc8f60f34422795423f5d0e7c80cf4c4a",
+    "artifacts/v2/models/selected.json": "29c7ccb4954a399355ee07651e6a239992ef6eb17c2b2a59ad73c52d21da1ccf",
+    "artifacts/v2/models/challenger.json": "006a41748063d66804410c9437db2d3d8ba535d109953f27f4b1342aa0bc1868",
+    "artifacts/v2/models/b_alpha8.pt": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+    "artifacts/v2/models/selected_random_only.pt": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "artifacts/v2/data_manifest.json": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+    "artifacts/v2/selection_lock.json": "3090bba6fb0a8c3746055009a4419b462e6a337ecc130205ca134123f15562ae",
+    "artifacts/v2/confirmation_lock.json": "9f8dfe4c7973d64768270554bedfc34f738ca156339cdd6b04efd16ff1399837",
+    "artifacts/v2/test_metrics.json": "ebf0d673cae36b91b85a58f810d19cefde72e1c14bc67ed6e6f7c060bb7539b4",
+    "artifacts/v2/test_predictions.jsonl": "b04a77342e7073f3a5e32cf679884a6e4921e04d9c8f6e9f08817ebbfd12d999",
+    "artifacts/v2/bootstrap.json": "e749e88511e2f7395018a2ff6a5bddf61ce6656bad15a84005b72c070d28827a",
+    "artifacts/v2/pdf/summary.json": "c8d286b2abe46575da58ef1e61f75dcb191ff183436bd47a1ef5316422445bfc",
+    "artifacts/v2/pdf/standard.json": "9028b9b93cd548e02ed65587d6f61d3675e333d72595db4fcc014cadb413bc62",
+    "artifacts/v2/pdf/basic.json": "a6d8c31242df0958463c088d385d2a031bf3bf65da9e3559d1dacfcae1f532b1",
+    "benchmarks/pdf_regression_v2.json": "ca805667c850a79c0b70a98180c9dd72effe1bee8759426961d9fd054c910913",
+    "artifacts/qwen_source.json": "099b05c6b6f50d302ef8381293bdaf0da46c65eeff476ac83f0da64ca9ca22f1"
+  }
+}

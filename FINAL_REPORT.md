@@ -60,3 +60,9 @@ BLEU 首个独立问题询问简短译文惩罚。完整 PaperRank 的首条来�
 项目实现包括训练数据协议、特征、轻量排序头、证据映射与工作台集成。复用 Ai2 数据、Qwen 编码器、MinerU 解析器、PDF.js 和 KaTeX。开发过程使用 Codex 辅助，原始启动套件和模型来源留在项目内。[AI 辅助说明](AI_ASSISTANCE.md)
 
 本地工作台实现提交为 `edaf9a8`。最终提交和工作树检查见 [Git 验收日志](artifacts/logs/final-git.log)。
+
+## Phase 07 与 Phase 08 定版准备
+
+Phase 07 在结构化 QASPER 的 1,113 道独立测试题上，冻结均匀 V2-B 的 MRR 由 Qwen 的 0.54520 提至 0.61116，绝对提升 0.06596、相对 12.10%。Phase 08 对 24 篇真实 PDF 做来源核验、MinerU 分页解析和开发／留出。14 篇 PDF 留出的 62 道可答题上，重建 + V2-B 的 MRR@30 为 0.3856，原始 Qwen 为 0.3086。同重建方式下的 V2-B 相对 Qwen 增益区间跨零，默认仍为 `ablated`。Phase 08 留出支持 PDF 管线范围内的结论；其中论文此前已用于 QASPER 结构化评估。工作台提供原始与重建输入切换、证据溯源及两个独立实验面板。
+
+`83159c0` 稳定版本和 `e939453` Phase 07 提交均保留。新增 Phase 08 验收详见 [阶段报告](PHASE08_REPORT.md)、[真实 PDF 评估](EVALUATION_PDF_V3.md) 和 [运行截图](artifacts/v3/browser/bleu-v3/experiments.png)。

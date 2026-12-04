@@ -1,0 +1,29 @@
+{
+  "audited_utc": "2026-12-04T00:59:01+00:00",
+  "manifest_sha256": "4a1855914cf1b2963dbab6c98e8ce4798edb9e18406ab3bae14fb6348e43b9a3",
+  "parse_index_sha256": "ff5ac6483e9f7a32155893ddd68aab493ca346afe2ba137397f424da1863e3bb",
+  "splits": {
+    "dev": {
+      "complete_pdfs": 10,
+      "complete_pages": 96,
+      "completed_raw_archives": 27,
+      "normalized_blocks": 1743,
+      "normalized_paragraphs": 516,
+      "valid_source_boxes": 607,
+      "page_only_sources": 0,
+      "paper_runtime_median_seconds": 41.6345,
+      "paper_runtime_sum_seconds": 418.29
+    },
+    "holdout": {
+      "complete_pdfs": 14,
+      "complete_pages": 115,
+      "completed_raw_archives": 35,
+      "normalized_blocks": 1999,
+      "normalized_paragraphs": 629,
+      "valid_source_boxes": 732,
+      "page_only_sources": 0,
+      "paper_runtime_median_seconds": 27.552,
+      "paper_runtime_sum_seconds": 437.8
+    }
+  }
+}

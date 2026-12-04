@@ -1,6 +1,7 @@
 """API geometry, persistent library, and local request checks with synthetic fixtures."""
 import hashlib
 import io
+import json
 from pathlib import Path
 import sys
 import time
@@ -9,6 +10,7 @@ from fastapi.testclient import TestClient
 import pymupdf
 
 from paperlens.app import create_app, csv_cell, export_rows
+from paperlens.parsing import COORDINATE_SPACE
 from paperlens.rank_v2.runtime import METHOD as V2_METHOD, UNIFORM_METHOD, comparison_rows
 
 
@@ -89,3 +91,55 @@ def test_comparison_discloses_both_ranks_with_score_components():
     assert compared["results"][0]["comparison"] == {
         "qwen_rank": 2, "v2_rank": 1, "qwen_cosine": 0.6, "residual": 0.03,
     }
+
+
+def test_reconstructed_api_preserves_both_source_pages_in_search_and_export(tmp_path, monkeypatch):
+    from paperlens.pdf_domain import ranking
+
+    monkeypatch.setattr(ranking, "token_counter", lambda _stable: lambda text: len(text.split()))
+    paragraphs, blocks = [], []
+    with pymupdf.open() as pdf:
+        fragments = (
+            ("The evidence for efficiency comes from examining", 720),
+            ("every trial using the same latency threshold.", 88),
+        )
+        for page_index, (text, y) in enumerate(fragments):
+            page = pdf.new_page()
+            page.insert_text((60, y), text)
+            l, t, r, b = page.get_text("blocks")[0][:4]
+            block_id = f"block-{page_index}"
+            source = {"block_id": block_id, "page_index": page_index, "coordinate_space": COORDINATE_SPACE,
+                      "bbox": [l / page.rect.width, t / page.rect.height, r / page.rect.width, b / page.rect.height]}
+            paragraphs.append({"paragraph_id": f"p{page_index}", "text": text, "section_id": "s1",
+                               "section_path": ["Results"], "sources": [source]})
+            blocks.append({"block_id": block_id, "type": "text", "text": text, "location": source})
+        data = pdf.tobytes()
+    digest = hashlib.sha256(data).hexdigest()
+    with client(tmp_path) as api:
+        library = api.app.state.library
+        cached = library.document_json(digest)
+        cached.parent.mkdir(parents=True)
+        cached.write_text(json.dumps({
+            "id": digest, "paragraphs": paragraphs, "blocks": blocks, "parser": {"name": "Synthetic fixture"},
+        }), encoding="utf-8")
+        response = api.post("/api/documents", files={"file": ("test.pdf", data, "application/pdf")})
+        assert response.status_code == 201
+        path = f"/api/documents/{digest}"
+        deadline = time.monotonic() + 5
+        while api.get(path).json()["state"] != "ready" and time.monotonic() < deadline:
+            time.sleep(.05)
+        query = {"query": "What threshold is the evidence based on?", "method": "bm25"}
+        raw = api.post(f"{path}/search", json=query).json()
+        rebuilt = api.post(f"{path}/search", json=query | {"reconstruction": True}).json()
+        assert raw["reconstruction"] == {"mode": "raw", "raw_count": 2, "candidate_count": 2}
+        assert rebuilt["reconstruction"] == {"mode": "reconstructed", "raw_count": 2, "candidate_count": 1}
+        hit = rebuilt["results"][0]
+        assert hit["sources"] == [paragraph["sources"][0] for paragraph in paragraphs]
+        assert [part["text"] for part in hit["original_parts"]] == [text for text, _ in fragments]
+        export = query | {"results": [{"paragraph_id": hit["paragraph_id"], "score": hit["score"]}]}
+        assert api.post(f"{path}/export/json", json=export).status_code == 422
+        exported = api.post(f"{path}/export/json", json=export | {"profile": "reconstructed"}).json()
+        assert exported["results"][0]["sources"] == hit["sources"]
+        assert exported["results"][0]["original_parts"] == hit["original_parts"]
+        unmodified = api.get(path).json()
+        assert unmodified["paragraphs"] == paragraphs and unmodified["blocks"] == blocks

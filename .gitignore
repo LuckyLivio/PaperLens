@@ -58,3 +58,10 @@ artifacts/v2/diagnosis_ranks_train.json
 artifacts/v2/browser/**/*.png
 artifacts/v2/browser/**/evidence.*
 artifacts/v2/browser/**/table.csv
+artifacts/v3/logs/
+artifacts/v3/browser/**/*.png
+artifacts/v3/browser/**/evidence.*
+artifacts/v3/browser/**/table.csv
+artifacts/v3/*_predictions.jsonl
+artifacts/v3/browser/**/*evidence.json
+artifacts/v3/diagnosis_candidates.jsonl

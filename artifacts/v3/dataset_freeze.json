@@ -1,0 +1,34 @@
+{
+  "manifest_sha256": "4a1855914cf1b2963dbab6c98e8ce4798edb9e18406ab3bae14fb6348e43b9a3",
+  "stats": {
+    "dev": {
+      "papers": 10,
+      "pages": 96,
+      "question_status": {
+        "answerable": 40,
+        "visual_only": 3,
+        "unanswerable": 1
+      },
+      "gold_mapping_status": {
+        "matched": 51,
+        "unmapped": 29,
+        "short_unverifiable": 3
+      },
+      "previously_scored_structured_in_v2": 0
+    },
+    "holdout": {
+      "papers": 14,
+      "pages": 115,
+      "question_status": {
+        "answerable": 62,
+        "unanswerable": 3
+      },
+      "gold_mapping_status": {
+        "short_unverifiable": 22,
+        "matched": 95,
+        "unmapped": 34
+      },
+      "previously_scored_structured_in_v2": 13
+    }
+  }
+}

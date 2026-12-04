@@ -1,4 +1,4 @@
-import type { DocumentDetail, DocumentSummary, Health, SearchResponse } from './types.ts';
+import type { DocumentDetail, DocumentSummary, Evaluations, Health, SearchResponse } from './types.ts';
 
 async function request(path: string, init?: RequestInit) {
   const response = await fetch(`/api${path}`, init);
@@ -25,6 +25,9 @@ export const api = {
   async health(): Promise<Health> {
     return (await request('/health')).json();
   },
+  async evaluations(signal: AbortSignal): Promise<Evaluations> {
+    return (await request('/evaluations', { signal })).json();
+  },
   async documents(): Promise<DocumentSummary[]> {
     const body = await (await request('/documents')).json();
     return body.documents;
@@ -40,13 +43,14 @@ export const api = {
   async retry(id: string): Promise<DocumentSummary> {
     return (await request(`${documentPath(id)}/retry`, { method: 'POST' })).json();
   },
-  async search(id: string, query: string, method: string, signal: AbortSignal): Promise<SearchResponse> {
-    return (await request(`${documentPath(id)}/search`, jsonPost({ query, method, limit: 5 }, signal))).json();
+  async search(id: string, query: string, method: string, reconstruction: boolean, signal: AbortSignal): Promise<SearchResponse> {
+    return (await request(`${documentPath(id)}/search`, jsonPost({ query, method, reconstruction, limit: 5 }, signal))).json();
   },
   async exportEvidence(id: string, format: 'md' | 'json', result: SearchResponse) {
     const body = {
       query: result.query,
       method: result.method,
+      profile: result.reconstruction?.mode ?? 'raw',
       results: result.results.map(({ paragraph_id, score, comparison }) => ({ paragraph_id, score, comparison })),
     };
     const response = await request(`${documentPath(id)}/export/${format}`, jsonPost(body));

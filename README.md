@@ -50,3 +50,7 @@ Pop-Location
 ## Phase 07 对比检索
 
 工作台保留原有默认检索设置。在方法菜单选择 PaperRank V2 或 PaperRank V2（uniform）的实验选项，运行检索后可切换 Qwen 基线与 V2，查看两种模型排序、余弦分、残差和来源框。训练与配置、留出结果以及真实 PDF 的范围见 [Phase 07 报告](PHASE07_REPORT.md)。
+
+## Phase 08 PDF 重建和对比
+
+在证据检索栏点击 `Reconstruct PDF paragraphs` 可切换原始正文与重建候选。在同一输入上可比较 `Qwen`、原 V2 和 `PaperRank V2 (PDF, experimental)`。点击来源页进入原文，跨页证据每页都有保留的独立框。`Experiments` 面板分别展示结构化 QASPER 与真实 PDF 指标。默认继续使用 V1 `ablated`。[Phase 08 验收](PHASE08_REPORT.md)

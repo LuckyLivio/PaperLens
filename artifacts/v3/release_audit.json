@@ -1,0 +1,13 @@
+{
+  "stable_files_verified": 18,
+  "phase07_commit": "e939453bb314bfc7ad772990b7b97470b32e6e9e",
+  "independent_pdf_papers": 14,
+  "holdout_answerable_questions": 62,
+  "baseline_questions_reproduced": 7,
+  "pdf_pages_parsed": 211,
+  "browser_suites_passed": 2,
+  "browser_checks_passed": 26,
+  "default_method": "ablated",
+  "normal_port_api_score_and_source_parity": true,
+  "report_links_checked": true
+}

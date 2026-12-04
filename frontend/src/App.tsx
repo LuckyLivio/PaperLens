@@ -5,12 +5,14 @@ import {
 } from 'lucide-react';
 import { api, errorMessage } from './api.ts';
 import { FormulaList, TableList } from './ExtractedContent.tsx';
+import { ExperimentPanel } from './ExperimentPanel.tsx';
 import { PdfViewer } from './PdfViewer.tsx';
 import type { DocumentDetail, DocumentSummary, Health, Location, SearchResponse } from './types.ts';
 
 const stateLabels = { ready: 'Ready', queued: 'Queued', parsing: 'Parsing', failed: 'Failed' };
 const selectionKey = 'paperlens.lastDocument';
-type Tab = 'evidence' | 'formulas' | 'tables';
+const pdfMethod = 'paperrank-v2-pdf';
+type Tab = 'evidence' | 'formulas' | 'tables' | 'experiments';
 
 function StatusPill({ state }: { state: DocumentSummary['state'] }) {
   return <span className={`status-pill ${state}`}>
@@ -32,6 +34,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>('evidence');
   const [query, setQuery] = useState('');
   const [method, setMethod] = useState('');
+  const [reconstruct, setReconstruct] = useState(false);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState('');
   const [result, setResult] = useState<SearchResponse>();
@@ -183,7 +186,7 @@ export function App() {
     setResult(undefined);
     setRankingView('v2');
     try {
-      const response = await api.search(selected.id, query.trim(), method, controller.signal);
+      const response = await api.search(selected.id, query.trim(), method, reconstruct || method === pdfMethod, controller.signal);
       if (!controller.signal.aborted) setResult(response);
     } catch (error) {
       if (!controller.signal.aborted) setSearchError(errorMessage(error));
@@ -215,7 +218,8 @@ export function App() {
   const visibleResults = (showingQwen ? result?.qwen_results : result?.results) ?? [];
   const displayedMethod = showingQwen ? 'qwen' : result?.method;
   const activeMethodLabel = health?.methods.find(item => item.id === displayedMethod)?.label ?? displayedMethod;
-  const v2View = result?.method === 'paperrank-v2-uniform' ? 'PaperRank V2 uniform' : 'PaperRank V2';
+  const v2View = result?.method === 'paperrank-v2-uniform' ? 'PaperRank V2 uniform'
+    : result?.method === pdfMethod ? 'PaperRank V2 PDF' : 'PaperRank V2';
   const canSearch = selected?.state === 'ready' && Boolean(method);
 
   return <div className="app-shell">
@@ -287,6 +291,7 @@ export function App() {
           <button aria-pressed={tab === 'evidence'} onClick={() => setTab('evidence')}>Evidence</button>
           <button aria-pressed={tab === 'formulas'} onClick={() => setTab('formulas')}>Formulas{formulas.length > 0 && <span>{formulas.length}</span>}</button>
           <button aria-pressed={tab === 'tables'} onClick={() => setTab('tables')}>Tables{tables.length > 0 && <span>{tables.length}</span>}</button>
+          <button aria-pressed={tab === 'experiments'} onClick={() => setTab('experiments')}>Experiments</button>
         </div>
         <div className="inspection-scroll">
           {detailError && <p className="notice error" role="alert">{detailError}</p>}
@@ -318,6 +323,12 @@ export function App() {
                     {searching ? <LoaderCircle className="spinner" size={15} /> : <Search size={15} />} {searching ? 'Searching…' : 'Search'}
                   </button>
                 </div>
+                <label className="reconstruction-option">
+                  <input type="checkbox" checked={reconstruct || method === pdfMethod}
+                    disabled={!canSearch || searching || method === pdfMethod}
+                    onChange={event => { setReconstruct(event.target.checked); setResult(undefined); setHighlights([]); }} />
+                  <span>Reconstruct PDF paragraphs</span>
+                </label>
               </form>
               {!method && selected?.state === 'ready' && <p className="notice">No ranking method is available.</p>}
               {searchError && <p className="notice error" role="alert">{searchError}</p>}
@@ -325,6 +336,14 @@ export function App() {
             {result && <section className="evidence-section">
               <div className="results-heading"><h2>{visibleResults.length} {visibleResults.length === 1 ? 'passage' : 'passages'}</h2><span>{activeMethodLabel}</span></div>
               <p className="results-question">{result.query}</p>
+              {result.reconstruction && (
+                <p className="candidate-profile" data-testid="candidate-profile">
+                  {result.reconstruction.mode === 'raw' ? 'Original PDF segments' :
+                    result.reconstruction.mode === 'context' ? 'Reconstructed passages with context' : 'Reconstructed passages'}
+                  {' · '}{result.reconstruction.candidate_count} candidates
+                  {result.reconstruction.mode !== 'raw' && ` · ${result.reconstruction.raw_count} original`}
+                </p>
+              )}
               {result.qwen_results && <div className="rank-views" role="group" aria-label="Compare rankings">
                 <button className="button compact" aria-pressed={!showingQwen} onClick={() => setRankingView('v2')}>{v2View}</button>
                 <button className="button compact" aria-pressed={showingQwen} onClick={() => setRankingView('qwen')}>Qwen baseline</button>
@@ -332,21 +351,53 @@ export function App() {
               {visibleResults.map((passage, index) => {
                 const sourcePages = [...new Set(passage.sources.map(source => source.page_index + 1))];
                 const comparison = passage.comparison;
-                return <button key={passage.paragraph_id} className={`evidence-card${selectedEvidence === passage.paragraph_id ? ' active' : ''}`}
+                return <div key={passage.paragraph_id} className="evidence-item">
+                  <button className={`evidence-card${selectedEvidence === passage.paragraph_id ? ' active' : ''}`}
                   aria-pressed={selectedEvidence === passage.paragraph_id} onClick={() => locate(passage.sources, passage.paragraph_id)}
                   disabled={!sourcePages.length} data-testid="evidence-result" data-paragraph-id={passage.paragraph_id}>
                   <span className="evidence-meta">
                     <span className="result-index">{String(index + 1).padStart(2, '0')}</span>
                     <b>{passage.section_path?.join(' › ') || 'Paper text'}</b>
-                    <span className="ranking-score" title="Ranking score">{passage.score.toFixed(3)}</span>
+                    <span className="ranking-score" title={showingQwen ? 'Qwen cosine' : 'Final ranking score'}>{passage.score.toFixed(3)}</span>
                   </span>
                   {comparison && <span className="rank-comparison" data-testid="ranking-comparison">
                     <span>Qwen #{comparison.qwen_rank} → V2 #{comparison.v2_rank}</span>
-                    <span>Cosine {comparison.qwen_cosine.toFixed(5)} · Residual {comparison.residual >= 0 ? '+' : ''}{comparison.residual.toFixed(5)}</span>
+                    <span>Cosine {comparison.qwen_cosine.toFixed(5)} · Residual {comparison.residual >= 0 ? '+' : ''}{comparison.residual.toFixed(5)}
+                      {showingQwen ? ` · V2 final ${(comparison.qwen_cosine + comparison.residual).toFixed(5)}`
+                        : ` · Final ${passage.score.toFixed(5)}`}
+                    </span>
                   </span>}
                   <span className="evidence-text">{passage.text}</span>
                   <span className="evidence-source">{sourcePages.length ? <>{sourcePages.length > 1 ? 'Pages' : 'Page'} {sourcePages.join(', ')} <ArrowUpRight size={13} /></> : 'Source unavailable'}</span>
-                </button>;
+                  </button>
+                  {sourcePages.length > 1 && <div className="source-page-links" aria-label="Source pages">
+                    {sourcePages.map(sourcePage =>
+                      <button type="button" key={sourcePage} className="text-button"
+                        onClick={() => {
+                          setHighlights([...passage.sources]);
+                          setPage(sourcePage - 1);
+                          setSelectedEvidence(passage.paragraph_id);
+                        }}>Page {sourcePage} <ArrowUpRight size={11} /></button>
+                    )}
+                  </div>}
+                  {Boolean(passage.original_parts?.length) && (
+                    <details className="original-fragments">
+                      <summary>Original PDF fragments ({passage.original_parts!.length})</summary>
+                      {Boolean(passage.reconstruction_rules?.length) && (
+                        <p className="fragment-rules">{passage.reconstruction_rules!.map(rule => rule.replaceAll('_', ' ')).join(' · ')}</p>
+                      )}
+                      {passage.original_parts!.map((part, i) => (
+                        <div className="original-fragment" key={`${part.block_id}-${i}`}>
+                          {part.source && <button type="button" className="text-button"
+                            onClick={() => { if (part.source) locate([part.source], passage.paragraph_id); }}>
+                            Page {part.source.page_index + 1} <ArrowUpRight size={11} />
+                          </button>}
+                          <p>{part.text}</p>
+                        </div>
+                      ))}
+                    </details>
+                  )}
+                </div>;
               })}
               {visibleResults.length ? <div className="export-actions">
                 <button className="button compact" onClick={() => { void exportEvidence('md'); }}><Download size={14} /> Markdown</button>
@@ -375,6 +426,7 @@ export function App() {
               ? <TableList key={selectedId} documentId={selectedId} tables={tables} onLocate={locate} />
               : <p className="muted">Extracted tables appear after a paper is parsed.</p>}
           </section>}
+          {tab === 'experiments' && <ExperimentPanel />}
         </div>
       </aside>
     </div>

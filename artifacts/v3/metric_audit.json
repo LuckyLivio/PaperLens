@@ -1,0 +1,21 @@
+{
+  "dev": {
+    "questions": 40,
+    "records": 680,
+    "scores_max_abs_difference": 0.0,
+    "predictions_sha256": "a1aa9720050596ec20f482d056d080b97c1879b18f98205d2bff2ee723d4a04d"
+  },
+  "holdout": {
+    "questions": 62,
+    "records": 744,
+    "scores_max_abs_difference": 0.0,
+    "predictions_sha256": "a730b3d0726a9be76cef0e0a4b71f3e038c2adf41fab4981ef3bdf8f075da942",
+    "raw_diagnostic_counts": {
+      "no_checked_failure": 35,
+      "E5": 2,
+      "E6": 11,
+      "E8": 11,
+      "E2": 3
+    }
+  }
+}
