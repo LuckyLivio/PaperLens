@@ -122,10 +122,30 @@ export interface Health {
   model?: unknown;
 }
 
+export interface AnswerItem {
+  text: string;
+  quote: string;
+  rank: number;
+  paragraph_id: string;
+  start: number;
+  end: number;
+  sources: Location[];
+  section_path: string[];
+}
+
+export interface PassageAnswer {
+  version: string;
+  status: 'extracts' | 'insufficient';
+  reason?: string;
+  items: AnswerItem[];
+}
+
 export interface SearchResponse {
   query: string;
   method: string;
   results: Evidence[];
+  answer?: PassageAnswer;
+  stages_ms?: { retrieval?: number; answer?: number; cache_lookup?: number };
   qwen_results?: Evidence[];
   candidate_count?: number;
   shortlist_count?: number;

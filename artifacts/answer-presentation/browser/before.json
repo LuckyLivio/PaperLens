@@ -1,0 +1,723 @@
+{
+  "A2": {
+    "doc": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "query": "What are the three main components of SAM?",
+    "elapsed_ms": 30,
+    "payload": {
+      "query": "What are the three main components of SAM?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "rank": 1,
+    "row": {
+      "paragraph_id": "p0004-0003",
+      "section_id": "b0004-0002",
+      "section_path": [
+        "3. Segment Anything Model"
+      ],
+      "text": "We next describe the Segment Anything Model (SAM) for promptable segmentation. SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder. We build on Transformer vision models [14, 33, 20, 62] with specific tradeoffs for (amortized) real-time performance. We describe these components at a high-level here, with details in §A.",
+      "sources": [
+        {
+          "block_id": "b0004-0003",
+          "page_index": 4,
+          "bbox": [
+            0.076,
+            0.316,
+            0.472,
+            0.424
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 95,
+      "original_paragraph_ids": [
+        "p0004-0003"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0003",
+          "text": "We next describe the Segment Anything Model (SAM) for promptable segmentation. SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder. We build on Transformer vision models [14, 33, 20, 62] with specific tradeoffs for (amortized) real-time performance. We describe these components at a high-level here, with details in §A.",
+          "source": {
+            "block_id": "b0004-0003",
+            "page_index": 4,
+            "bbox": [
+              0.076,
+              0.316,
+              0.472,
+              0.424
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0004",
+      "context_text": "We next describe the Segment Anything Model (SAM) for promptable segmentation. SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder. We build on Transformer vision models [14, 33, 20, 62] with specific tradeoffs for (amortized) real-time performance. We describe these components at a high-level here, with details in §A.",
+      "context_token_count": 95,
+      "context_paragraph_ids": [],
+      "score": 7,
+      "retrieval": {
+        "bm25_rank": 1,
+        "semantic_rank": 1,
+        "rrf_score": 0.03278688524590164,
+        "fusion_rank": 1,
+        "reranker_score": 7,
+        "final_rank": 1
+      }
+    },
+    "rendered_text": "We next describe the Segment Anything Model (SAM) for promptable segmentation. SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder. We build on Transformer vision models [14, 33, 20, 62] with specific tradeoffs for (amortized) real-time performance. We describe these components at a high-level here, with details in §A.",
+    "matches_api": true,
+    "key_text": "image encoder",
+    "beforeSelecting": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "paragraph_y": [
+        488.015625,
+        619.046875
+      ],
+      "key_y": [
+        526.453125,
+        541.453125
+      ],
+      "visible_window": [
+        98,
+        768
+      ],
+      "key_visible": true
+    },
+    "afterSelecting": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "paragraph_y": [
+        488.015625,
+        619.046875
+      ],
+      "key_y": [
+        526.453125,
+        541.453125
+      ],
+      "visible_window": [
+        98,
+        768
+      ],
+      "key_visible": true
+    },
+    "highlight_blocks": [
+      "b0004-0003"
+    ],
+    "response_order": [
+      {
+        "rank": 1,
+        "id": "p0004-0003",
+        "page": [
+          5
+        ],
+        "score": 7
+      },
+      {
+        "rank": 2,
+        "id": "p0001-0002",
+        "page": [
+          2
+        ],
+        "score": 3.4375
+      },
+      {
+        "rank": 3,
+        "id": "p0008-0012",
+        "page": [
+          9,
+          9
+        ],
+        "score": 3.0625
+      },
+      {
+        "rank": 4,
+        "id": "p0009-0005",
+        "page": [
+          10
+        ],
+        "score": 2.9375
+      },
+      {
+        "rank": 5,
+        "id": "p0001-0006",
+        "page": [
+          2
+        ],
+        "score": 2.9375
+      },
+      {
+        "rank": 6,
+        "id": "p0001-0003",
+        "page": [
+          2
+        ],
+        "score": 2.25
+      },
+      {
+        "rank": 7,
+        "id": "p0021-0011",
+        "page": [
+          22,
+          23
+        ],
+        "score": 2
+      },
+      {
+        "rank": 8,
+        "id": "p0007-0007",
+        "page": [
+          8
+        ],
+        "score": 1.625
+      },
+      {
+        "rank": 9,
+        "id": "p0009-0015",
+        "page": [
+          10
+        ],
+        "score": 1.5
+      },
+      {
+        "rank": 10,
+        "id": "p0011-0007",
+        "page": [
+          12
+        ],
+        "score": 1.375
+      },
+      {
+        "rank": 11,
+        "id": "p0018-0003",
+        "page": [
+          19
+        ],
+        "score": 1.25
+      },
+      {
+        "rank": 12,
+        "id": "p0009-0006",
+        "page": [
+          10
+        ],
+        "score": 1
+      },
+      {
+        "rank": 13,
+        "id": "p0018-0010",
+        "page": [
+          19
+        ],
+        "score": 0.8125
+      },
+      {
+        "rank": 14,
+        "id": "p0000-0000",
+        "page": [
+          1
+        ],
+        "score": 0.5
+      },
+      {
+        "rank": 15,
+        "id": "p0011-0008",
+        "page": [
+          12
+        ],
+        "score": 0.125
+      },
+      {
+        "rank": 16,
+        "id": "p0001-0007",
+        "page": [
+          2
+        ],
+        "score": 0
+      },
+      {
+        "rank": 17,
+        "id": "p0020-0011",
+        "page": [
+          21
+        ],
+        "score": -0.125
+      },
+      {
+        "rank": 18,
+        "id": "p0010-0006",
+        "page": [
+          11,
+          11
+        ],
+        "score": -0.125
+      },
+      {
+        "rank": 19,
+        "id": "p0020-0005",
+        "page": [
+          21
+        ],
+        "score": -0.75
+      },
+      {
+        "rank": 20,
+        "id": "p0023-0017",
+        "page": [
+          24,
+          24
+        ],
+        "score": -1
+      },
+      {
+        "rank": 21,
+        "id": "p0010-0012",
+        "page": [
+          11
+        ],
+        "score": -1.25
+      },
+      {
+        "rank": 22,
+        "id": "p0017-0008",
+        "page": [
+          18
+        ],
+        "score": -1.75
+      },
+      {
+        "rank": 23,
+        "id": "p0000-0016",
+        "page": [
+          1
+        ],
+        "score": -2.3125
+      },
+      {
+        "rank": 24,
+        "id": "p0005-0000",
+        "page": [
+          6
+        ],
+        "score": -2.875
+      },
+      {
+        "rank": 25,
+        "id": "p0020-0004",
+        "page": [
+          21
+        ],
+        "score": -3.0625
+      },
+      {
+        "rank": 26,
+        "id": "p0023-0019",
+        "page": [
+          24
+        ],
+        "score": -3.4375
+      },
+      {
+        "rank": 27,
+        "id": "p0021-0009",
+        "page": [
+          22
+        ],
+        "score": -4.625
+      },
+      {
+        "rank": 28,
+        "id": "p0028-0017",
+        "page": [
+          29
+        ],
+        "score": -6.75
+      },
+      {
+        "rank": 29,
+        "id": "p0017-0006",
+        "page": [
+          18,
+          18
+        ],
+        "score": -8.15625
+      },
+      {
+        "rank": 30,
+        "id": "p0000-0018",
+        "page": [
+          1
+        ],
+        "score": -8.40625
+      }
+    ]
+  },
+  "A3": {
+    "doc": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "query": "How does SAM handle ambiguous segmentation prompts?",
+    "elapsed_ms": 29,
+    "payload": {
+      "query": "How does SAM handle ambiguous segmentation prompts?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "rank": 1,
+    "row": {
+      "paragraph_id": "p0001-0002",
+      "section_id": "b0000-0011",
+      "section_path": [
+        "1. Introduction"
+      ],
+      "text": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model architecture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow interactive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two information sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (and its cost amortized) with different prompts. Given an image embedding, the prompt encoder and mask decoder predict a mask from a prompt in ∼50ms in a web browser. We focus on point, box, and mask prompts, and also present initial results with free-form text prompts. To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+      "sources": [
+        {
+          "block_id": "b0001-0002",
+          "page_index": 1,
+          "bbox": [
+            0.076,
+            0.585,
+            0.474,
+            0.904
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 241,
+      "original_paragraph_ids": [
+        "p0001-0002"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0002",
+          "text": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model architecture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow interactive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two information sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (and its cost amortized) with different prompts. Given an image embedding, the prompt encoder and mask decoder predict a mask from a prompt in ∼50ms in a web browser. We focus on point, box, and mask prompts, and also present initial results with free-form text prompts. To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+          "source": {
+            "block_id": "b0001-0002",
+            "page_index": 1,
+            "bbox": [
+              0.076,
+              0.585,
+              0.474,
+              0.904
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0001",
+      "next_paragraph_id": "p0001-0003",
+      "context_text": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model architecture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow interactive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two information sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (and its cost amortized) with different prompts. Given an image embedding, the prompt encoder and mask decoder predict a mask from a prompt in ∼50ms in a web browser. We focus on point, box, and mask prompts, and also present initial results with free-form text prompts. To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+      "context_token_count": 241,
+      "context_paragraph_ids": [],
+      "score": 8.125,
+      "retrieval": {
+        "bm25_rank": 2,
+        "semantic_rank": 6,
+        "rrf_score": 0.03128054740957967,
+        "fusion_rank": 3,
+        "reranker_score": 8.125,
+        "final_rank": 1
+      }
+    },
+    "rendered_text": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model architecture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow interactive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two information sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (and its cost amortized) with different prompts. Given an image embedding, the prompt encoder and mask decoder predict a mask from a prompt in ∼50ms in a web browser. We focus on point, box, and mask prompts, and also present initial results with free-form text prompts. To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+    "matches_api": true,
+    "key_text": "multiple masks",
+    "beforeSelecting": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "paragraph_y": [
+        488.015625,
+        862.390625
+      ],
+      "key_y": [
+        807.234375,
+        822.234375
+      ],
+      "visible_window": [
+        98,
+        768
+      ],
+      "key_visible": false
+    },
+    "afterSelecting": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "paragraph_y": [
+        360.015625,
+        734.390625
+      ],
+      "key_y": [
+        679.234375,
+        694.234375
+      ],
+      "visible_window": [
+        98,
+        768
+      ],
+      "key_visible": true
+    },
+    "highlight_blocks": [
+      "b0001-0002"
+    ],
+    "response_order": [
+      {
+        "rank": 1,
+        "id": "p0001-0002",
+        "page": [
+          2
+        ],
+        "score": 8.125
+      },
+      {
+        "rank": 2,
+        "id": "p0007-0006",
+        "page": [
+          8
+        ],
+        "score": 7.75
+      },
+      {
+        "rank": 3,
+        "id": "p0010-0011",
+        "page": [
+          11
+        ],
+        "score": 7.75
+      },
+      {
+        "rank": 4,
+        "id": "p0018-0010",
+        "page": [
+          19
+        ],
+        "score": 7.375
+      },
+      {
+        "rank": 5,
+        "id": "p0003-0002",
+        "page": [
+          4
+        ],
+        "score": 6.25
+      },
+      {
+        "rank": 6,
+        "id": "p0010-0006",
+        "page": [
+          11,
+          11
+        ],
+        "score": 6.125
+      },
+      {
+        "rank": 7,
+        "id": "p0001-0001",
+        "page": [
+          2
+        ],
+        "score": 5.875
+      },
+      {
+        "rank": 8,
+        "id": "p0003-0003",
+        "page": [
+          4
+        ],
+        "score": 5.3125
+      },
+      {
+        "rank": 9,
+        "id": "p0004-0007",
+        "page": [
+          5,
+          5
+        ],
+        "score": 4.75
+      },
+      {
+        "rank": 10,
+        "id": "p0022-0003",
+        "page": [
+          23
+        ],
+        "score": 4.6875
+      },
+      {
+        "rank": 11,
+        "id": "p0021-0003",
+        "page": [
+          22
+        ],
+        "score": 4.625
+      },
+      {
+        "rank": 12,
+        "id": "p0011-0008",
+        "page": [
+          12
+        ],
+        "score": 4.5625
+      },
+      {
+        "rank": 13,
+        "id": "p0004-0003",
+        "page": [
+          5
+        ],
+        "score": 4.5
+      },
+      {
+        "rank": 14,
+        "id": "p0004-0010",
+        "page": [
+          5
+        ],
+        "score": 4.375
+      },
+      {
+        "rank": 15,
+        "id": "p0007-0004",
+        "page": [
+          8,
+          8
+        ],
+        "score": 4.3125
+      },
+      {
+        "rank": 16,
+        "id": "p0009-0015",
+        "page": [
+          10
+        ],
+        "score": 4.25
+      },
+      {
+        "rank": 17,
+        "id": "p0018-0003",
+        "page": [
+          19
+        ],
+        "score": 4.0625
+      },
+      {
+        "rank": 18,
+        "id": "p0016-0004",
+        "page": [
+          17
+        ],
+        "score": 3.9375
+      },
+      {
+        "rank": 19,
+        "id": "p0001-0006",
+        "page": [
+          2
+        ],
+        "score": 3.75
+      },
+      {
+        "rank": 20,
+        "id": "p0011-0009",
+        "page": [
+          12
+        ],
+        "score": 3.75
+      },
+      {
+        "rank": 21,
+        "id": "p0011-0007",
+        "page": [
+          12
+        ],
+        "score": 3.5625
+      },
+      {
+        "rank": 22,
+        "id": "p0022-0004",
+        "page": [
+          23
+        ],
+        "score": 2.5625
+      },
+      {
+        "rank": 23,
+        "id": "p0018-0008",
+        "page": [
+          19
+        ],
+        "score": 2.125
+      },
+      {
+        "rank": 24,
+        "id": "p0009-0013",
+        "page": [
+          10
+        ],
+        "score": 1.625
+      },
+      {
+        "rank": 25,
+        "id": "p0007-0002",
+        "page": [
+          8
+        ],
+        "score": 0.5
+      },
+      {
+        "rank": 26,
+        "id": "p0020-0005",
+        "page": [
+          21
+        ],
+        "score": 0.375
+      },
+      {
+        "rank": 27,
+        "id": "p0020-0011",
+        "page": [
+          21
+        ],
+        "score": 0
+      },
+      {
+        "rank": 28,
+        "id": "p0003-0009",
+        "page": [
+          4
+        ],
+        "score": 0
+      },
+      {
+        "rank": 29,
+        "id": "p0003-0005",
+        "page": [
+          4,
+          4
+        ],
+        "score": -0.125
+      },
+      {
+        "rank": 30,
+        "id": "p0028-0019",
+        "page": [
+          29
+        ],
+        "score": -1.8125
+      }
+    ]
+  }
+}

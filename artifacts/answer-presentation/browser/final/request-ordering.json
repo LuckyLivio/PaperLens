@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "IME editing and resubmission preserve only the latest real response",
+    "changing reading mode discards the old response",
+    "changing assembly discards the old response",
+    "changing paper discards the old response and question"
+  ],
+  "requests": [
+    "What are the three main components of SAM?",
+    "How does SAM handle ambiguous segmentation prompts?",
+    "What are the three main components of SAM?",
+    "What are the three main components of SAM?",
+    "What are the three main components of SAM?"
+  ]
+}

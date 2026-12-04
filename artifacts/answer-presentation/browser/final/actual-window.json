@@ -1,0 +1,43 @@
+{
+  "actual": {
+    "dpi": 96,
+    "title": "PaperLens · Evidence Workbench",
+    "width": 1920,
+    "height": 911,
+    "process": "chrome"
+  },
+  "results": [
+    {
+      "id": "A2",
+      "viewport": {
+        "width": 1920,
+        "height": 911
+      },
+      "version": "extract-v2",
+      "items": [
+        "an image encoder",
+        "a flexible prompt encoder",
+        "a fast mask decoder"
+      ],
+      "firstScreen": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "A3",
+      "viewport": {
+        "width": 1920,
+        "height": 911
+      },
+      "version": "extract-v2",
+      "items": [
+        "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example."
+      ],
+      "firstScreen": [
+        true
+      ]
+    }
+  ]
+}

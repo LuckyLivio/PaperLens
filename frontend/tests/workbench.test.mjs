@@ -1,8 +1,28 @@
 import { deepEqual, equal, ok, throws } from 'node:assert/strict';
 import { test } from 'node:test';
 import { rotatedRect } from '../src/location.ts';
+import { quoteRange } from '../src/answerText.ts';
 import { chartColumns, differenceValues, flattenTable, parseManualRows, parseNumericCell } from '../src/tableData.ts';
 import { preferenceKey, readPreferences } from '../src/workspace.ts';
+
+test('the cited occurrence includes the original units, condition and negation after a supplementary character', () => {
+  const quote = 'If 𝛼 exceeds 0.7 ms, the trial does not converge.';
+  const prefix = `𝛽: ${quote}\nSecond run: `;
+  const text = prefix + quote;
+  const start = Array.from(prefix).length;
+  const end = start + Array.from(quote).length;
+  const range = quoteRange(text, {start, end, quote});
+  deepEqual(range, {start: prefix.length, end: text.length});
+  equal(text.slice(range.start, range.end), quote);
+  equal(quoteRange(text, {start, end, quote: quote.replace('not ', '')}), null);
+});
+
+test('unverifiable or invalid offsets do not produce a highlight', () => {
+  const text = 'One result followed by another.';
+  for (const [start,end,quote] of [[1,4,'One'],[0,100,text],[0,0,''],[-1,3,'One'],[.5,3,'One']]) {
+    equal(quoteRange(text, {start, end, quote}), null);
+  }
+});
 
 test('linked evidence requires a current explicit choice while other saved preferences survive migration', t => {
   const doc = 'a'.repeat(64);

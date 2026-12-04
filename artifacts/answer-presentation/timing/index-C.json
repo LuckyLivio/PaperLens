@@ -1,0 +1,11 @@
+{
+  "verified_utc": "2026-12-04T05:57:28.124358+00:00",
+  "scope": "Controlled post-ready observation; first pass uses a fresh SQLite vector cache. Uses the Quick path's body/heading vectors and BM25, without encoding a query.",
+  "paragraphs": 94,
+  "encoder_device": "cuda",
+  "model_load_seconds": 5.1924,
+  "empty_cache_index_seconds": 2.2937,
+  "warm_in_memory_index_seconds": 0.0037,
+  "encoded_distinct_texts_and_headings": 128,
+  "vector_inference_seconds": 2.2607
+}

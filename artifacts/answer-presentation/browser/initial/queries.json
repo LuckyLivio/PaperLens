@@ -1,0 +1,5662 @@
+[
+  {
+    "id": "A1",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "A1-quick-off",
+    "method": "ablated",
+    "question": "How many images and segmentation masks are included in SA-1B?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+        "quote": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+        "rank": 1,
+        "paragraph_id": "p0005-0006",
+        "source_pages": [
+          6
+        ],
+        "locations": [
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0006",
+                "bbox": [
+                  0.49799,
+                  0.22099,
+                  0.89499,
+                  0.35799
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0006",
+                "page_index": 5,
+                "bbox": [
+                  0.498,
+                  0.221,
+                  0.895,
+                  0.358
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:37.144Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_document_switch": 0,
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 8705,
+    "click_to_ranked_dom_ms": 8693,
+    "actual_request": {
+      "query": "How many images and segmentation masks are included in SA-1B?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 8652.87,
+      "stages_ms": {
+        "retrieval": 6527.63,
+        "answer": 2.05,
+        "cache_lookup": 0,
+        "prepare": 2120.66
+      }
+    },
+    "answer_timing": 2.05,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0005-0006",
+      "text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine. We compare SA-1B with existing datasets and analyze mask quality and properties. We are releasing SA-1B to aid future development of foundation models for computer vision. We note that SA-1B will be released under a favorable license agreement for certain research uses and with protections for researchers.",
+      "page": [
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A1",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "A1-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "How many images and segmentation masks are included in SA-1B?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+        "quote": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+        "rank": 3,
+        "paragraph_id": "p0005-0006",
+        "source_pages": [
+          6
+        ],
+        "locations": [
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0006",
+                "bbox": [
+                  0.49799,
+                  0.22099,
+                  0.89499,
+                  0.35799
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0006",
+                "page_index": 5,
+                "bbox": [
+                  0.498,
+                  0.221,
+                  0.895,
+                  0.358
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:46.702Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 2633,
+    "click_to_ranked_dom_ms": 2627,
+    "actual_request": {
+      "query": "How many images and segmentation masks are included in SA-1B?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 2594.85,
+      "stages_ms": {
+        "retrieval": 1559.85,
+        "answer": 169.41,
+        "cache_lookup": 0,
+        "prepare": 862.8
+      }
+    },
+    "answer_timing": 169.41,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0004",
+      "text": "Dataset (§5). Our final dataset, SA-1B, includes more than 1B masks from 11M licensed and privacy-preserving images (see Fig. 2). SA-1B, collected fully automatically using the final stage of our data engine, has 400× more masks than any existing segmentation dataset [66, 44, 117, 60], and as we verify extensively, the masks are of high quality and diversity. Beyond its use in training SAM to be robust and general, we hope SA-1B becomes a valuable resource for research aiming to build new foundation models.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A1",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "A1-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "How many images and segmentation masks are included in SA-1B?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+        "quote": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+        "rank": 3,
+        "paragraph_id": "p0005-0006",
+        "source_pages": [
+          6
+        ],
+        "locations": [
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0006",
+                "bbox": [
+                  0.49799,
+                  0.22099,
+                  0.89499,
+                  0.35799
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0006",
+                "page_index": 5,
+                "bbox": [
+                  0.498,
+                  0.221,
+                  0.895,
+                  0.358
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:49.622Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 1076,
+    "click_to_ranked_dom_ms": 1069,
+    "actual_request": {
+      "query": "How many images and segmentation masks are included in SA-1B?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 1040.65,
+      "stages_ms": {
+        "retrieval": 596.65,
+        "answer": 168.51,
+        "cache_lookup": 0,
+        "prepare": 272.85
+      }
+    },
+    "answer_timing": 168.51,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Our dataset, SA-1B, consists of 11M diverse, highresolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0004",
+      "text": "Dataset (§5). Our final dataset, SA-1B, includes more than 1B masks from 11M licensed and privacy-preserving images (see Fig. 2). SA-1B, collected fully automatically using the final stage of our data engine, has 400× more masks than any existing segmentation dataset [66, 44, 117, 60], and as we verify extensively, the masks are of high quality and diversity. Beyond its use in training SAM to be robust and general, we hope SA-1B becomes a valuable resource for research aiming to build new foundation models.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A2",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "A2-quick-off",
+    "method": "ablated",
+    "question": "What are the three main components of SAM?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "an image encoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 2,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "a flexible prompt encoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 2,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "a fast mask decoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 2,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:51.015Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 73,
+    "click_to_ranked_dom_ms": 65,
+    "actual_request": {
+      "query": "What are the three main components of SAM?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 16.46,
+      "stages_ms": {
+        "retrieval": 12.06,
+        "answer": 1.25,
+        "cache_lookup": 0,
+        "prepare": 0.97
+      }
+    },
+    "answer_timing": 1.25,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          348,
+          365
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          371,
+          388
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          394,
+          411
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "an image encoder\na flexible prompt encoder\na fast mask decoder",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0011-0008",
+      "text": "Limitations. While SAM performs well in general, it is not perfect. It can miss fine structures, hallucinates small disconnected components at times, and does not produce boundaries as crisply as more computationally intensive methods that “zoom-in”, e.g. [18]. In general, we expect dedicated interactive segmentation methods to outperform SAM when many points are provided, e.g. [67]. Unlike these methods, SAM is designed for generality and breadth of use rather than high IoU interactive segmentation. Moreover, SAM can process prompts in real-time, but nevertheless SAM’s overall performance is not real-time when using a heavy image encoder. Our foray into the text-to-mask task is exploratory and not entirely robust, although we believe it can be improved with more effort. While SAM can perform many tasks, it is unclear how to design simple prompts that implement semantic and panoptic segmentation. Finally, there are domain-specific tools, such as [7], that we expect to outperform SAM in their respective domains.",
+      "page": [
+        12
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A2",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "A2-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "What are the three main components of SAM?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "an image encoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "a flexible prompt encoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "a fast mask decoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:51.629Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 538,
+    "click_to_ranked_dom_ms": 530,
+    "actual_request": {
+      "query": "What are the three main components of SAM?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 497.84,
+      "stages_ms": {
+        "retrieval": 342.96,
+        "answer": 147.99,
+        "cache_lookup": 0,
+        "prepare": 2.87
+      }
+    },
+    "answer_timing": 147.99,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          348,
+          365
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          371,
+          388
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          394,
+          411
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "an image encoder\na flexible prompt encoder\na fast mask decoder",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0003",
+      "text": "We next describe the Segment Anything Model (SAM) for promptable segmentation. SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder. We build on Transformer vision models [14, 33, 20, 62] with specific tradeoffs for (amortized) real-time performance. We describe these components at a high-level here, with details in §A.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A2",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "A2-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "What are the three main components of SAM?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "an image encoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "a flexible prompt encoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "a fast mask decoder",
+        "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0004-0003",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0003",
+                "bbox": [
+                  0.07598,
+                  0.316,
+                  0.47197,
+                  0.42398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0003",
+                "page_index": 4,
+                "bbox": [
+                  0.076,
+                  0.316,
+                  0.472,
+                  0.424
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:52.665Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 534,
+    "click_to_ranked_dom_ms": 527,
+    "actual_request": {
+      "query": "What are the three main components of SAM?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 494.96,
+      "stages_ms": {
+        "retrieval": 342.8,
+        "answer": 146.63,
+        "cache_lookup": 0,
+        "prepare": 3.3
+      }
+    },
+    "answer_timing": 146.63,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          348,
+          365
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          371,
+          388
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          394,
+          411
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "an image encoder\na flexible prompt encoder\na fast mask decoder",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0003",
+      "text": "We next describe the Segment Anything Model (SAM) for promptable segmentation. SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder. We build on Transformer vision models [14, 33, 20, 62] with specific tradeoffs for (amortized) real-time performance. We describe these components at a high-level here, with details in §A.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A3",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "A3-quick-off",
+    "method": "ablated",
+    "question": "How does SAM handle ambiguous segmentation prompts?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+        "quote": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+        "rank": 6,
+        "paragraph_id": "p0001-0002",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0002",
+                "bbox": [
+                  0.07598,
+                  0.585,
+                  0.47397,
+                  0.90399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0002",
+                "page_index": 1,
+                "bbox": [
+                  0.076,
+                  0.585,
+                  0.474,
+                  0.904
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:53.642Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 58,
+    "click_to_ranked_dom_ms": 50,
+    "actual_request": {
+      "query": "How does SAM handle ambiguous segmentation prompts?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 25.65,
+      "stages_ms": {
+        "retrieval": 13.42,
+        "answer": 8.74,
+        "cache_lookup": 0,
+        "prepare": 1.13
+      }
+    },
+    "answer_timing": 8.74,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0006",
+      "text": "Experiments (§7). We extensively evaluate SAM. First, using a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single foreground point, often only slightly below that of the manually annotated ground truth. Second, we find consistently strong quantitative and qualitative results on a variety of downstream tasks under a zero-shot transfer protocol using prompt engineering, including edge detection, object proposal generation, instance segmentation, and a preliminary exploration of text-to-mask prediction. These results suggest that SAM can be used out-of-the-box with prompt engineering to solve a variety of tasks involving object and image distributions beyond SAM’s training data. Nevertheless, room for improvement remains, as we discuss in §8.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A3",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "A3-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "How does SAM handle ambiguous segmentation prompts?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+        "quote": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+        "rank": 1,
+        "paragraph_id": "p0001-0002",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0002",
+                "bbox": [
+                  0.07598,
+                  0.585,
+                  0.47397,
+                  0.90399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0002",
+                "page_index": 1,
+                "bbox": [
+                  0.076,
+                  0.585,
+                  0.474,
+                  0.904
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:53.975Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 568,
+    "click_to_ranked_dom_ms": 561,
+    "actual_request": {
+      "query": "How does SAM handle ambiguous segmentation prompts?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 526.96,
+      "stages_ms": {
+        "retrieval": 370.63,
+        "answer": 151.19,
+        "cache_lookup": 0,
+        "prepare": 2.33
+      }
+    },
+    "answer_timing": 151.19,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0002",
+      "text": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model architecture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow interactive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two information sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (and its cost amortized) with different prompts. Given an image embedding, the prompt encoder and mask decoder predict a mask from a prompt in ∼50ms in a web browser. We focus on point, box, and mask prompts, and also present initial results with free-form text prompts. To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A3",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "A3-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "How does SAM handle ambiguous segmentation prompts?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+        "quote": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+        "rank": 1,
+        "paragraph_id": "p0001-0002",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0002",
+                "bbox": [
+                  0.07598,
+                  0.585,
+                  0.47397,
+                  0.90399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0002",
+                "page_index": 1,
+                "bbox": [
+                  0.076,
+                  0.585,
+                  0.474,
+                  0.904
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:54.852Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 578,
+    "click_to_ranked_dom_ms": 571,
+    "actual_request": {
+      "query": "How does SAM handle ambiguous segmentation prompts?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 535.34,
+      "stages_ms": {
+        "retrieval": 377.38,
+        "answer": 151.26,
+        "cache_lookup": 0,
+        "prepare": 4.49
+      }
+    },
+    "answer_timing": 151.26,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0002",
+      "text": "Model (§3). The promptable segmentation task and the goal of real-world use impose constraints on the model architecture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow interactive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two information sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (and its cost amortized) with different prompts. Given an image embedding, the prompt encoder and mask decoder predict a mask from a prompt in ∼50ms in a web browser. We focus on point, box, and mask prompts, and also present initial results with free-form text prompts. To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A4",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "A4-quick-off",
+    "method": "ablated",
+    "question": "What are the three stages of the data collection engine?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "assisted-manual",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 4,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "semi-automatic",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 4,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "fully automatic",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 4,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:55.686Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 92,
+    "click_to_ranked_dom_ms": 85,
+    "actual_request": {
+      "query": "What are the three stages of the data collection engine?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 53.8,
+      "stages_ms": {
+        "retrieval": 49.35,
+        "answer": 0.99,
+        "cache_lookup": 0,
+        "prepare": 1.35
+      }
+    },
+    "answer_timing": 0.99,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          348,
+          365
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          371,
+          388
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          394,
+          411
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "assisted-manual\nsemi-automatic\nfully automatic",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0024-0001",
+      "text": "In §F.1 we provide a Dataset Card for SA-1B, following [39], in a list of questions and answers. Next, we provide a Data Annotation Card in §F.2 for the first two stages of our data engine described in §4, following CrowdWork-Sheets [30], again as a list of questions and answers. We provide a Model Card following [75] in Table 9.",
+      "page": [
+        25
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A4",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "A4-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "What are the three stages of the data collection engine?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "assisted-manual",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 2,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "semi-automatic",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 2,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "fully automatic",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 2,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:56.218Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 482,
+    "click_to_ranked_dom_ms": 475,
+    "actual_request": {
+      "query": "What are the three stages of the data collection engine?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 444.32,
+      "stages_ms": {
+        "retrieval": 296.16,
+        "answer": 142.12,
+        "cache_lookup": 0,
+        "prepare": 3.67
+      }
+    },
+    "answer_timing": 142.12,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          348,
+          365
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          371,
+          388
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          394,
+          411
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "assisted-manual\nsemi-automatic\nfully automatic",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0012",
+      "text": "As segmentation masks are not abundant on the internet, we built a data engine to enable the collection of our 1.1B mask dataset, SA-1B. The data engine has three stages: (1) a model-assisted manual annotation stage, (2) a semi-automatic stage with a mix of automatically predicted masks and model-assisted annotation, and (3) a fully automatic stage in which our model generates masks without annotator input. We go into details of each next.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A4",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "A4-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "What are the three stages of the data collection engine?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "assisted-manual",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 2,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "semi-automatic",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 2,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      },
+      {
+        "text": "fully automatic",
+        "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+        "rank": 2,
+        "paragraph_id": "p0001-0003",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0003",
+                "bbox": [
+                  0.498,
+                  0.09199,
+                  0.896,
+                  0.36597
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0003",
+                "page_index": 1,
+                "bbox": [
+                  0.498,
+                  0.092,
+                  0.896,
+                  0.366
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:57.086Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 741,
+    "click_to_ranked_dom_ms": 735,
+    "actual_request": {
+      "query": "What are the three stages of the data collection engine?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 705.32,
+      "stages_ms": {
+        "retrieval": 556.1,
+        "answer": 142.7,
+        "cache_lookup": 0.05,
+        "prepare": 4.03
+      }
+    },
+    "answer_timing": 142.7,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          348,
+          365
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          371,
+          388
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      },
+      {
+        "fully_visible": true,
+        "visible_rects": 1,
+        "total_rects": 1,
+        "y": [
+          394,
+          411
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "assisted-manual\nsemi-automatic\nfully automatic",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0012",
+      "text": "As segmentation masks are not abundant on the internet, we built a data engine to enable the collection of our 1.1B mask dataset, SA-1B. The data engine has three stages: (1) a model-assisted manual annotation stage, (2) a semi-automatic stage with a mix of automatically predicted masks and model-assisted annotation, and (3) a fully automatic stage in which our model generates masks without annotator input. We go into details of each next.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A5",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "A5-quick-off",
+    "method": "ablated",
+    "question": "Which losses are combined to supervise mask prediction?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We supervise mask prediction with a linear combination of focal loss [65] and dice loss [73] in a 20:1 ratio of focal loss to dice loss, following [20, 14].",
+        "quote": "We supervise mask prediction with a linear combination of focal loss [65] and dice loss [73] in a 20:1 ratio of focal loss to dice loss, following [20, 14].",
+        "rank": 1,
+        "paragraph_id": "p0016-0005",
+        "source_pages": [
+          17
+        ],
+        "locations": [
+          {
+            "page": 17,
+            "boxes": [
+              {
+                "block_id": "b0016-0005",
+                "bbox": [
+                  0.07598,
+                  0.77999,
+                  0.47197,
+                  0.90298
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0016-0005",
+                "page_index": 16,
+                "bbox": [
+                  0.076,
+                  0.78,
+                  0.472,
+                  0.903
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:58.240Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 76,
+    "click_to_ranked_dom_ms": 68,
+    "actual_request": {
+      "query": "Which losses are combined to supervise mask prediction?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 46.02,
+      "stages_ms": {
+        "retrieval": 40.45,
+        "answer": 2.27,
+        "cache_lookup": 0,
+        "prepare": 1.1
+      }
+    },
+    "answer_timing": 2.27,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We supervise mask prediction with a linear combination of focal loss [65] and dice loss [73] in a 20:1 ratio of focal loss to dice loss, following [20, 14].",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0016-0005",
+      "text": "Losses. We supervise mask prediction with a linear combination of focal loss [65] and dice loss [73] in a 20:1 ratio of focal loss to dice loss, following [20, 14]. Unlike [20, 14], we observe that auxiliary deep supervision after each decoder layer is unhelpful. The IoU prediction head is trained with mean-square-error loss between the IoU prediction and the predicted mask’s IoU with the ground truth mask. It is added to the mask loss with a constant scaling factor of 1.0. Training algorithm. Following recent approaches [92, 37], we simulate an interactive segmentation setup during training. First, with equal probability either a foreground point or bounding box is selected randomly for the target mask. Points are sampled uniformly from the ground truth mask. Boxes are taken as the ground truth mask’s bounding box, with random noise added in each coordinate with standard deviation equal to 10% of the box sidelength, to a maximum of 20 pixels. This noise profile is a reasonable compromise between applications like instance segmentation, which produce a tight box around the target object, and interactive segmentation, where a user may draw a loose box.",
+      "page": [
+        17,
+        17
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A5",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "A5-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "Which losses are combined to supervise mask prediction?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+        "quote": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.498,
+                  0.40498,
+                  0.895,
+                  0.51297
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.498,
+                  0.405,
+                  0.895,
+                  0.513
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:58.587Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 545,
+    "click_to_ranked_dom_ms": 539,
+    "actual_request": {
+      "query": "Which losses are combined to supervise mask prediction?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 507.15,
+      "stages_ms": {
+        "retrieval": 348.33,
+        "answer": 154.03,
+        "cache_lookup": 0,
+        "prepare": 2.58
+      }
+    },
+    "answer_timing": 154.03,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Losses and training. We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14]. We train for the promptable segmentation task using a mixture of geometric prompts (for text prompts see §7.5). Following [92, 37], we simulate an interactive setup by randomly sampling prompts in 11 rounds per mask, allowing SAM to integrate seamlessly into our data engine.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "A5",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "A5-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "Which losses are combined to supervise mask prediction?",
+    "document": "2304.02643v1.pdf",
+    "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+        "quote": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.498,
+                  0.40498,
+                  0.895,
+                  0.51297
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.498,
+                  0.405,
+                  0.895,
+                  0.513
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:57:59.338Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 547,
+    "click_to_ranked_dom_ms": 541,
+    "actual_request": {
+      "query": "Which losses are combined to supervise mask prediction?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 511.03,
+      "stages_ms": {
+        "retrieval": 350.39,
+        "answer": 153.11,
+        "cache_lookup": 0,
+        "prepare": 4.59
+      }
+    },
+    "answer_timing": 153.11,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Losses and training. We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14]. We train for the promptable segmentation task using a mixture of geometric prompts (for text prompts see §7.5). Following [92, 37], we simulate an interactive setup by randomly sampling prompts in 11 rounds per mask, allowing SAM to integrate seamlessly into our data engine.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B1",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "B1-quick-off",
+    "method": "ablated",
+    "question": "Which component is replaced to make SAM lightweight?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+        "quote": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+        "rank": 4,
+        "paragraph_id": "p0007-0011",
+        "source_pages": [
+          8
+        ],
+        "locations": [
+          {
+            "page": 8,
+            "boxes": [
+              {
+                "block_id": "b0007-0011",
+                "bbox": [
+                  0.11199,
+                  0.62999,
+                  0.88699,
+                  0.78399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0007-0011",
+                "page_index": 7,
+                "bbox": [
+                  0.112,
+                  0.63,
+                  0.887,
+                  0.784
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:00.127Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_document_switch": 0,
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 134,
+    "click_to_ranked_dom_ms": 128,
+    "actual_request": {
+      "query": "Which component is replaced to make SAM lightweight?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 103.11,
+      "stages_ms": {
+        "retrieval": 95.01,
+        "answer": 3.47,
+        "cache_lookup": 0,
+        "prepare": 2.44
+      }
+    },
+    "answer_timing": 3.47,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0002-0005",
+      "text": "Project goal. The goal of this project is to generate a mobile-friendly SAM (MobileSAM) that achieves satisfactory performance in a lightweight manner and is much faster than the original SAM. The prompt-guided mask decoder in the original SAM has less than 4M parameters and is thus considered lightweight. Given an image embedding processed by the encoder, as shown in their public demo, SAM can work in resource-constrained devices since the mask decoder is lightweight. However, the default image encoder in the original SAM is based on ViT-H with more than 600M parameters, which is very heavyweight and makes the whole SAM pipeline incompatible with mobile devices. Therefore, the key to obtaining a mobile-friendly SAM lies in replacing the heavyweight image encoder with a lightweight one, which also automatically keeps all its functions and characteristics of the original SAM. In the following, we elaborate on our proposed method for achieving this project goal.",
+      "page": [
+        3
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B1",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "B1-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "Which component is replaced to make SAM lightweight?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+        "quote": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+        "rank": 1,
+        "paragraph_id": "p0000-0012",
+        "source_pages": [
+          1
+        ],
+        "locations": [
+          {
+            "page": 1,
+            "boxes": [
+              {
+                "block_id": "b0000-0012",
+                "bbox": [
+                  0.171,
+                  0.41498,
+                  0.82798,
+                  0.65197
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0000-0012",
+                "page_index": 0,
+                "bbox": [
+                  0.171,
+                  0.415,
+                  0.828,
+                  0.652
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:00.769Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 757,
+    "click_to_ranked_dom_ms": 752,
+    "actual_request": {
+      "query": "Which component is replaced to make SAM lightweight?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 724.74,
+      "stages_ms": {
+        "retrieval": 551.66,
+        "answer": 149.7,
+        "cache_lookup": 0,
+        "prepare": 21.04
+      }
+    },
+    "answer_timing": 149.7,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0000-0012",
+      "text": "Segment Anything Model (SAM) has attracted significant attention due to its impressive zero-shot transfer performance and high versatility for numerous vision applications (like image editing with fine-grained control). Many of such applications need to be run on resource-constraint edge devices, like mobile phones. In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one. A naive way to train such a new SAM as in the original SAM paper leads to unsatisfactory performance, especially when limited training sources are available. We find that this is mainly caused by the coupled optimization of the image encoder and mask decoder, motivated by which we propose decoupled distillation. Concretely, we distill the knowledge from the heavy image encoder (ViT-H in the original SAM) to a lightweight image encoder, which can be automatically compatible with the mask decoder in the original SAM. The training can be completed on a single GPU within less than one day, and the resulting lightweight SAM is termed MobileSAM which is more than 60 times smaller yet performs on par with the original SAM. For inference speed, With a single GPU, MobileSAM runs around 10ms per image: 8ms on the image encoder and 4ms on the mask decoder. With superior performance, our MobileSAM is around 5 times faster than the concurrent FastSAM and 7 times smaller, making it more suitable for mobile applications. Moreover, we show that MobileSAM can run relatively smoothly on CPU. The code for our project is provided at MobileSAM), with a demo showing that MobileSAM can run relatively smoothly on CPU.",
+      "page": [
+        1
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B1",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "B1-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "Which component is replaced to make SAM lightweight?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+        "quote": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+        "rank": 1,
+        "paragraph_id": "p0000-0012",
+        "source_pages": [
+          1
+        ],
+        "locations": [
+          {
+            "page": 1,
+            "boxes": [
+              {
+                "block_id": "b0000-0012",
+                "bbox": [
+                  0.171,
+                  0.41498,
+                  0.82798,
+                  0.65197
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0000-0012",
+                "page_index": 0,
+                "bbox": [
+                  0.171,
+                  0.415,
+                  0.828,
+                  0.652
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:01.724Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 849,
+    "click_to_ranked_dom_ms": 843,
+    "actual_request": {
+      "query": "Which component is replaced to make SAM lightweight?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 807.98,
+      "stages_ms": {
+        "retrieval": 608.6,
+        "answer": 150.85,
+        "cache_lookup": 0,
+        "prepare": 45.38
+      }
+    },
+    "answer_timing": 150.85,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0000-0012",
+      "text": "Segment Anything Model (SAM) has attracted significant attention due to its impressive zero-shot transfer performance and high versatility for numerous vision applications (like image editing with fine-grained control). Many of such applications need to be run on resource-constraint edge devices, like mobile phones. In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one. A naive way to train such a new SAM as in the original SAM paper leads to unsatisfactory performance, especially when limited training sources are available. We find that this is mainly caused by the coupled optimization of the image encoder and mask decoder, motivated by which we propose decoupled distillation. Concretely, we distill the knowledge from the heavy image encoder (ViT-H in the original SAM) to a lightweight image encoder, which can be automatically compatible with the mask decoder in the original SAM. The training can be completed on a single GPU within less than one day, and the resulting lightweight SAM is termed MobileSAM which is more than 60 times smaller yet performs on par with the original SAM. For inference speed, With a single GPU, MobileSAM runs around 10ms per image: 8ms on the image encoder and 4ms on the mask decoder. With superior performance, our MobileSAM is around 5 times faster than the concurrent FastSAM and 7 times smaller, making it more suitable for mobile applications. Moreover, we show that MobileSAM can run relatively smoothly on CPU. The code for our project is provided at MobileSAM), with a demo showing that MobileSAM can run relatively smoothly on CPU.",
+      "page": [
+        1
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B2",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "B2-quick-off",
+    "method": "ablated",
+    "question": "Why is mask decoder fine-tuning optional in MobileSAM?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the inference with MobileSAM, a single image takes runs only around 10ms: 8ms on the image encoder and 4ms on the mask decoder.",
+        "quote": "For the inference with MobileSAM, a single image takes runs only around 10ms: 8ms on the image encoder and 4ms on the mask decoder.",
+        "rank": 1,
+        "paragraph_id": "p0001-0007",
+        "source_pages": [
+          2
+        ],
+        "locations": [
+          {
+            "page": 2,
+            "boxes": [
+              {
+                "block_id": "b0001-0007",
+                "bbox": [
+                  0.11099,
+                  0.606,
+                  0.88798,
+                  0.70499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0001-0007",
+                "page_index": 1,
+                "bbox": [
+                  0.111,
+                  0.606,
+                  0.888,
+                  0.705
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:02.781Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 89,
+    "click_to_ranked_dom_ms": 84,
+    "actual_request": {
+      "query": "Why is mask decoder fine-tuning optional in MobileSAM?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 37.36,
+      "stages_ms": {
+        "retrieval": 31.6,
+        "answer": 1.46,
+        "cache_lookup": 0,
+        "prepare": 0.94
+      }
+    },
+    "answer_timing": 1.46,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the inference with MobileSAM, a single image takes runs only around 10ms: 8ms on the image encoder and 4ms on the mask decoder.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0007",
+      "text": "By turning the problem of seeking a new SAM pipeline into a decoupled distillation, our approach has the advantage of being simple, and effective, while being reproducible at a low cost (on a single GPU with less than a day). The resulting MobileSAM reduces the encoder parameters by 100 times and total parameters by 60 times yet. Surprisingly, such a lightweight MobileSAM performs on par with the original heavyweight SAMs, which constitutes a significant step for pushing SAM for mobile applications. For the inference with MobileSAM, a single image takes runs only around 10ms: 8ms on the image encoder and 4ms on the mask decoder. It is worth highlighting that our MobileSAM is around 5 times faster and 7 times smaller than the concurrent FastSAM Zhao et al. [2023], while achieving superior performance.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B2",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "B2-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "Why is mask decoder fine-tuning optional in MobileSAM?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity.",
+        "quote": "The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity.",
+        "rank": 3,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5,
+          6
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.815,
+                  0.88699,
+                  0.91499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          },
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0000",
+                "bbox": [
+                  0.11199,
+                  0.09199,
+                  0.88498,
+                  0.12199
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0000",
+                "page_index": 5,
+                "bbox": [
+                  0.112,
+                  0.092,
+                  0.885,
+                  0.122
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:03.248Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 717,
+    "click_to_ranked_dom_ms": 711,
+    "actual_request": {
+      "query": "Why is mask decoder fine-tuning optional in MobileSAM?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 684.11,
+      "stages_ms": {
+        "retrieval": 527.48,
+        "answer": 151.54,
+        "cache_lookup": 0,
+        "prepare": 2.42
+      }
+    },
+    "answer_timing": 151.54,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0003-0005",
+      "text": "On the necessity of mask decoder finetuning. Unlike the semi-coupled distillation, the above decoupled distillation yields a lightweight image encoder that might not align well with the original frozen mask decoder. Empirically, we find that this is not true because the generated image encoding from the student image encoder can be sufficiently close to that of the original teacher encoder, which renders finetuning on the combined decoder in the second stage optional.",
+      "page": [
+        4
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B2",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "B2-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "Why is mask decoder fine-tuning optional in MobileSAM?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity.",
+        "quote": "The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity.",
+        "rank": 3,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5,
+          6
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.815,
+                  0.88699,
+                  0.91499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          },
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0000",
+                "bbox": [
+                  0.11199,
+                  0.09199,
+                  0.88498,
+                  0.12199
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0000",
+                "page_index": 5,
+                "bbox": [
+                  0.112,
+                  0.092,
+                  0.885,
+                  0.122
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:04.379Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 713,
+    "click_to_ranked_dom_ms": 708,
+    "actual_request": {
+      "query": "Why is mask decoder fine-tuning optional in MobileSAM?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 679.37,
+      "stages_ms": {
+        "retrieval": 522.68,
+        "answer": 151.09,
+        "cache_lookup": 0,
+        "prepare": 2.95
+      }
+    },
+    "answer_timing": 151.09,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0003-0005",
+      "text": "On the necessity of mask decoder finetuning. Unlike the semi-coupled distillation, the above decoupled distillation yields a lightweight image encoder that might not align well with the original frozen mask decoder. Empirically, we find that this is not true because the generated image encoding from the student image encoder can be sufficiently close to that of the original teacher encoder, which renders finetuning on the combined decoder in the second stage optional.",
+      "page": [
+        4
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B3",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "B3-quick-off",
+    "method": "ablated",
+    "question": "What loss is used to distill the image embeddings?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+        "quote": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+        "rank": 1,
+        "paragraph_id": "p0003-0002",
+        "source_pages": [
+          4
+        ],
+        "locations": [
+          {
+            "page": 4,
+            "boxes": [
+              {
+                "block_id": "b0003-0002",
+                "bbox": [
+                  0.11099,
+                  0.32,
+                  0.88796,
+                  0.57198
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0003-0002",
+                "page_index": 3,
+                "bbox": [
+                  0.111,
+                  0.32,
+                  0.888,
+                  0.572
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:05.561Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 40,
+    "click_to_ranked_dom_ms": 33,
+    "actual_request": {
+      "query": "What loss is used to distill the image embeddings?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 9.18,
+      "stages_ms": {
+        "retrieval": 3.87,
+        "answer": 1.78,
+        "cache_lookup": 0,
+        "prepare": 1.08
+      }
+    },
+    "answer_timing": 1.78,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 5,
+        "total_rects": 5,
+        "y": [
+          348,
+          449
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0003-0002",
+      "text": "From semi-coupled to decoupled distillation. When performing a KD from the original SAM to that with a smaller image encoder, the difficulty mainly lies in a coupled optimization of the image encoder and combined decoder. Intuitively, the optimization of the image encoder depends on the quality of the image decoder, and vice versa. When the two modules in the SAM are both in a bad state, it is more challenging to train them both to a good state. Inspired by the divide-and-conquer algorithm Zhang et al. [2022c], we propose to divide the KD task into two sub-tasks: image encoder distillation and mask decoder finetuning. Concretely, we first perform the KD on the image encoder by transferring the knowledge from ViT-H to a smaller encoder. Since the mask decoder in the original SAM is already lightweight, we plan to keep its architecture. This brings a benefit of a readily used combined decoder for finetuning instead of training it from scratch. To alleviate the optimization issue of coupled distillation, a straightforward way is to optimize the image encoder with a copied and frozen mask decoder (see Figure 2 right). The freezing operation can help prevent the quality of the mask decoder from being deteriorated by a poor image encoder. We call this distillation semi-coupled because the optimization of the image encoder is still not fully decoupled from the mask decoder. Empirically, we find that this optimization is still challenging because the choice of a prompt is random, which makes the mask decoder variable and thus increases the optimization difficulty. Therefore, we propose to distill the small image encoder directly from the ViT-H in the original SAM without resorting to the combined decoder, which is termed decoupled distillation (see Figure 3). Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+      "page": [
+        4
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B3",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "B3-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "What loss is used to distill the image embeddings?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+        "quote": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+        "rank": 2,
+        "paragraph_id": "p0003-0002",
+        "source_pages": [
+          4
+        ],
+        "locations": [
+          {
+            "page": 4,
+            "boxes": [
+              {
+                "block_id": "b0003-0002",
+                "bbox": [
+                  0.11099,
+                  0.32,
+                  0.88796,
+                  0.57198
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0003-0002",
+                "page_index": 3,
+                "bbox": [
+                  0.111,
+                  0.32,
+                  0.888,
+                  0.572
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:05.880Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 673,
+    "click_to_ranked_dom_ms": 668,
+    "actual_request": {
+      "query": "What loss is used to distill the image embeddings?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 639.84,
+      "stages_ms": {
+        "retrieval": 479.91,
+        "answer": 153.54,
+        "cache_lookup": 0,
+        "prepare": 2.64
+      }
+    },
+    "answer_timing": 153.54,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 5,
+        "total_rects": 5,
+        "y": [
+          348,
+          449
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B3",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "B3-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "What loss is used to distill the image embeddings?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+        "quote": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+        "rank": 2,
+        "paragraph_id": "p0003-0002",
+        "source_pages": [
+          4
+        ],
+        "locations": [
+          {
+            "page": 4,
+            "boxes": [
+              {
+                "block_id": "b0003-0002",
+                "bbox": [
+                  0.11099,
+                  0.32,
+                  0.88796,
+                  0.57198
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0003-0002",
+                "page_index": 3,
+                "bbox": [
+                  0.111,
+                  0.32,
+                  0.888,
+                  0.572
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:06.755Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 678,
+    "click_to_ranked_dom_ms": 670,
+    "actual_request": {
+      "query": "What loss is used to distill the image embeddings?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 635.46,
+      "stages_ms": {
+        "retrieval": 476.57,
+        "answer": 153.49,
+        "cache_lookup": 0,
+        "prepare": 3.16
+      }
+    },
+    "answer_timing": 153.49,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 5,
+        "total_rects": 5,
+        "y": [
+          348,
+          449
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].MobileSAM -4",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B4",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "B4-quick-off",
+    "method": "ablated",
+    "question": "How do the authors avoid repeatedly computing teacher image embeddings?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:07.667Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 42,
+    "click_to_ranked_dom_ms": 35,
+    "actual_request": {
+      "query": "How do the authors avoid repeatedly computing teacher image embeddings?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 9.85,
+      "stages_ms": {
+        "retrieval": 3.99,
+        "answer": 1.77,
+        "cache_lookup": 0,
+        "prepare": 1.96
+      }
+    },
+    "answer_timing": 1.77,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "insufficient",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          320,
+          363
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Key answer\n\n找到相关段落，尚不能据此完整回答。",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0003-0005",
+      "text": "On the necessity of mask decoder finetuning. Unlike the semi-coupled distillation, the above decoupled distillation yields a lightweight image encoder that might not align well with the original frozen mask decoder. Empirically, we find that this is not true because the generated image encoding from the student image encoder can be sufficiently close to that of the original teacher encoder, which renders finetuning on the combined decoder in the second stage optional.",
+      "page": [
+        4
+      ]
+    },
+    "ranked_count": 30,
+    "fallback_location": {
+      "page": 4,
+      "boxes": [
+        {
+          "block_id": "b0003-0005",
+          "bbox": [
+            0.11099,
+            0.856,
+            0.88699,
+            0.91499
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "block_id": "b0003-0005",
+          "page_index": 3,
+          "bbox": [
+            0.111,
+            0.856,
+            0.887,
+            0.915
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B4",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "B4-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "How do the authors avoid repeatedly computing teacher image embeddings?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+        "quote": "To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.815,
+                  0.88699,
+                  0.91499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:07.978Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 721,
+    "click_to_ranked_dom_ms": 716,
+    "actual_request": {
+      "query": "How do the authors avoid repeatedly computing teacher image embeddings?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 690.41,
+      "stages_ms": {
+        "retrieval": 539.19,
+        "answer": 146.43,
+        "cache_lookup": 0,
+        "prepare": 2.54
+      }
+    },
+    "answer_timing": 146.43,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B4",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "B4-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "How do the authors avoid repeatedly computing teacher image embeddings?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+        "quote": "To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.815,
+                  0.88699,
+                  0.91499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:08.934Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 727,
+    "click_to_ranked_dom_ms": 721,
+    "actual_request": {
+      "query": "How do the authors avoid repeatedly computing teacher image embeddings?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 689.24,
+      "stages_ms": {
+        "retrieval": 534.61,
+        "answer": 148.42,
+        "cache_lookup": 0,
+        "prepare": 3.21
+      }
+    },
+    "answer_timing": 148.42,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B5",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "B5-quick-off",
+    "method": "ablated",
+    "question": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+        "quote": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.81499,
+                  0.88696,
+                  0.91497
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:09.927Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 84,
+    "click_to_ranked_dom_ms": 76,
+    "actual_request": {
+      "query": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 42.62,
+      "stages_ms": {
+        "retrieval": 35.11,
+        "answer": 3.98,
+        "cache_lookup": 0,
+        "prepare": 1.37
+      }
+    },
+    "answer_timing": 3.98,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B5",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "B5-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+        "quote": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.81499,
+                  0.88696,
+                  0.91497
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:10.227Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 760,
+    "click_to_ranked_dom_ms": 754,
+    "actual_request": {
+      "query": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 726.78,
+      "stages_ms": {
+        "retrieval": 548.5,
+        "answer": 171.9,
+        "cache_lookup": 0,
+        "prepare": 2.56
+      }
+    },
+    "answer_timing": 171.9,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "B5",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "B5-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+    "document": "2306.14289v2.pdf",
+    "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+        "quote": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+        "rank": 1,
+        "paragraph_id": "p0004-0010",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0010",
+                "bbox": [
+                  0.11099,
+                  0.81499,
+                  0.88696,
+                  0.91497
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0010",
+                "page_index": 4,
+                "bbox": [
+                  0.111,
+                  0.815,
+                  0.887,
+                  0.915
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:11.170Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 757,
+    "click_to_ranked_dom_ms": 750,
+    "actual_request": {
+      "query": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 723.14,
+      "stages_ms": {
+        "retrieval": 545.22,
+        "answer": 170.71,
+        "cache_lookup": 0,
+        "prepare": 4.68
+      }
+    },
+    "answer_timing": 170.71,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0010",
+      "text": "Training and evaluation details. For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU. We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once. With a single GPU, we can obtain our MobileSAM in less than a day. Training our MobileSAM with more GPUs for a longer time is expected to yield better performance. The initial investigation of performing mask decoder finetuning further improves the performance of MobileSAM, however, we omit this step in this version of our paper for simplicity. For quantitative evaluation of the distilled SAM, we compute the mIoU between the masks predicted by the original SAM and our MobileSAM.",
+      "page": [
+        5,
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C1",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "C1-quick-off",
+    "method": "ablated",
+    "question": "How many images are in the LVD-142M pretraining dataset?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+        "quote": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+        "rank": 2,
+        "paragraph_id": "p0007-0007",
+        "source_pages": [
+          8
+        ],
+        "locations": [
+          {
+            "page": 8,
+            "boxes": [
+              {
+                "block_id": "b0007-0007",
+                "bbox": [
+                  0.11199,
+                  0.721,
+                  0.88598,
+                  0.81399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0007-0007",
+                "page_index": 7,
+                "bbox": [
+                  0.112,
+                  0.721,
+                  0.886,
+                  0.814
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:12.160Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_document_switch": 0,
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 152,
+    "click_to_ranked_dom_ms": 145,
+    "actual_request": {
+      "query": "How many images are in the LVD-142M pretraining dataset?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 122.29,
+      "stages_ms": {
+        "retrieval": 111.86,
+        "answer": 0.91,
+        "cache_lookup": 0,
+        "prepare": 6.41
+      }
+    },
+    "answer_timing": 0.91,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0028-0003",
+      "text": "Our selection of datasets for building LVD-142M is detailed in Tab. 15. This collection is intended to provide images covering well various downstream vision tasks both for image-level and dense recognition.",
+      "page": [
+        29
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C1",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "C1-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "How many images are in the LVD-142M pretraining dataset?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+        "quote": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+        "rank": 2,
+        "paragraph_id": "p0007-0007",
+        "source_pages": [
+          8
+        ],
+        "locations": [
+          {
+            "page": 8,
+            "boxes": [
+              {
+                "block_id": "b0007-0007",
+                "bbox": [
+                  0.11199,
+                  0.721,
+                  0.88598,
+                  0.81399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0007-0007",
+                "page_index": 7,
+                "bbox": [
+                  0.112,
+                  0.721,
+                  0.886,
+                  0.814
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:12.868Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 610,
+    "click_to_ranked_dom_ms": 604,
+    "actual_request": {
+      "query": "How many images are in the LVD-142M pretraining dataset?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 577.57,
+      "stages_ms": {
+        "retrieval": 385.45,
+        "answer": 145.42,
+        "cache_lookup": 0,
+        "prepare": 44.46
+      }
+    },
+    "answer_timing": 145.42,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0015",
+      "text": "Regarding pretraining data, we have built an automatic pipeline to filter and rebalance datasets from an extensive collection of uncurated images. This pipeline is inspired by pipelines used in NLP (Wenzek et al., 2020), where data similarities are used instead of external metadata and do not require manual annotation. A major difficulty when dealing with images in the wild is to rebalance concepts and avoid overfitting on a few dominant modes. In this work, a naive clustering approach works reasonably well to resolve this issue. We gathered a small but diverse corpus of 142M images to validate our approach.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C1",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "C1-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "How many images are in the LVD-142M pretraining dataset?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+        "quote": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+        "rank": 2,
+        "paragraph_id": "p0007-0007",
+        "source_pages": [
+          8
+        ],
+        "locations": [
+          {
+            "page": 8,
+            "boxes": [
+              {
+                "block_id": "b0007-0007",
+                "bbox": [
+                  0.11199,
+                  0.721,
+                  0.88598,
+                  0.81399
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0007-0007",
+                "page_index": 7,
+                "bbox": [
+                  0.112,
+                  0.721,
+                  0.886,
+                  0.814
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:13.703Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 721,
+    "click_to_ranked_dom_ms": 715,
+    "actual_request": {
+      "query": "How many images are in the LVD-142M pretraining dataset?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 682.68,
+      "stages_ms": {
+        "retrieval": 385.37,
+        "answer": 147.3,
+        "cache_lookup": 0,
+        "prepare": 147.84
+      }
+    },
+    "answer_timing": 147.3,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For the uncurated dataset, we randomly sample 142 million images from the same data source as LVD-142M.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0001-0015",
+      "text": "Regarding pretraining data, we have built an automatic pipeline to filter and rebalance datasets from an extensive collection of uncurated images. This pipeline is inspired by pipelines used in NLP (Wenzek et al., 2020), where data similarities are used instead of external metadata and do not require manual annotation. A major difficulty when dealing with images in the wild is to rebalance concepts and avoid overfitting on a few dominant modes. In this work, a naive clustering approach works reasonably well to resolve this issue. We gathered a small but diverse corpus of 142M images to validate our approach.",
+      "page": [
+        2
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C2",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "C2-quick-off",
+    "method": "ablated",
+    "question": "How are the smaller DINOv2 models obtained from the largest model?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+        "quote": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+        "rank": 8,
+        "paragraph_id": "p0006-0004",
+        "source_pages": [
+          7
+        ],
+        "locations": [
+          {
+            "page": 7,
+            "boxes": [
+              {
+                "block_id": "b0006-0004",
+                "bbox": [
+                  0.11099,
+                  0.54598,
+                  0.88696,
+                  0.71398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0006-0004",
+                "page_index": 6,
+                "bbox": [
+                  0.111,
+                  0.546,
+                  0.887,
+                  0.714
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:14.675Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 51,
+    "click_to_ranked_dom_ms": 44,
+    "actual_request": {
+      "query": "How are the smaller DINOv2 models obtained from the largest model?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 10.98,
+      "stages_ms": {
+        "retrieval": 6.82,
+        "answer": 0.96,
+        "cache_lookup": 0,
+        "prepare": 0.98
+      }
+    },
+    "answer_timing": 0.96,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0005-0009",
+      "text": "We consider several improvements to train models at a larger scale. We train models on A100 GPUs using PyTorch 2.0. The code and pretrained models are made available under Apache 2.0 license 1. The details of our models are in the appendix, Table 17. With the same hardware, compared to the iBOT implementation, the DINOv2 code runs around 2× faster using only 1/3 of the memory.",
+      "page": [
+        6
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C2",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "C2-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "How are the smaller DINOv2 models obtained from the largest model?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+        "quote": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+        "rank": 2,
+        "paragraph_id": "p0006-0004",
+        "source_pages": [
+          7
+        ],
+        "locations": [
+          {
+            "page": 7,
+            "boxes": [
+              {
+                "block_id": "b0006-0004",
+                "bbox": [
+                  0.11099,
+                  0.54598,
+                  0.88696,
+                  0.71398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0006-0004",
+                "page_index": 6,
+                "bbox": [
+                  0.111,
+                  0.546,
+                  0.887,
+                  0.714
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:14.993Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 675,
+    "click_to_ranked_dom_ms": 667,
+    "actual_request": {
+      "query": "How are the smaller DINOv2 models obtained from the largest model?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 640.15,
+      "stages_ms": {
+        "retrieval": 470.3,
+        "answer": 164.01,
+        "cache_lookup": 0,
+        "prepare": 2.48
+      }
+    },
+    "answer_timing": 164.01,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0020-0004",
+      "text": "In this work, we present DINOv2, a new series of image encoders pretrained on large curated data with no supervision. This is the first SSL work on image data that leads to visual features that close the performance gap with (weakly) supervised alternatives across a wide range of benchmarks and without the need for finetuning. We can attribute the strong performance of the DINOv2 family of models to several factors: i) an improved training recipe with better hyperparameters and regularization (Table 1), ii) a larger model scale with improved results regardless of the data used for training (Fig. 4), iii) a larger dataset (Fig. 4) and iv) the distillation process that makes smaller models benefit from the performance of the strongest ViT-g model (Fig. 5). A few properties emerge from these models, such as an understanding of object parts and scene geometry regardless of the image domains. We expect that more of these properties will emerge at larger scales of models and data, akin to instruction emergence in large language models, and plan to continue scaling along these axes. This paper also demonstrates that these visual features are compatible with classifiers as simple as linear layers - meaning the underlying information is readily available. In future work, we plan to leverage this ability to train a a language-enabled AI system that can process visual features as if they were word tokens, and extract the required information to ground the system.",
+      "page": [
+        21
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C2",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "C2-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "How are the smaller DINOv2 models obtained from the largest model?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+        "quote": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+        "rank": 2,
+        "paragraph_id": "p0006-0004",
+        "source_pages": [
+          7
+        ],
+        "locations": [
+          {
+            "page": 7,
+            "boxes": [
+              {
+                "block_id": "b0006-0004",
+                "bbox": [
+                  0.11099,
+                  0.54598,
+                  0.88696,
+                  0.71398
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0006-0004",
+                "page_index": 6,
+                "bbox": [
+                  0.111,
+                  0.546,
+                  0.887,
+                  0.714
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:15.853Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 672,
+    "click_to_ranked_dom_ms": 666,
+    "actual_request": {
+      "query": "How are the smaller DINOv2 models obtained from the largest model?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 635.74,
+      "stages_ms": {
+        "retrieval": 467.57,
+        "answer": 162.43,
+        "cache_lookup": 0,
+        "prepare": 3.16
+      }
+    },
+    "answer_timing": 162.43,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0020-0004",
+      "text": "In this work, we present DINOv2, a new series of image encoders pretrained on large curated data with no supervision. This is the first SSL work on image data that leads to visual features that close the performance gap with (weakly) supervised alternatives across a wide range of benchmarks and without the need for finetuning. We can attribute the strong performance of the DINOv2 family of models to several factors: i) an improved training recipe with better hyperparameters and regularization (Table 1), ii) a larger model scale with improved results regardless of the data used for training (Fig. 4), iii) a larger dataset (Fig. 4) and iv) the distillation process that makes smaller models benefit from the performance of the strongest ViT-g model (Fig. 5). A few properties emerge from these models, such as an understanding of object parts and scene geometry regardless of the image domains. We expect that more of these properties will emerge at larger scales of models and data, akin to instruction emergence in large language models, and plan to continue scaling along these axes. This paper also demonstrates that these visual features are compatible with classifiers as simple as linear layers - meaning the underlying information is readily available. In future work, we plan to leverage this ability to train a a language-enabled AI system that can process visual features as if they were word tokens, and extract the required information to ground the system.",
+      "page": [
+        21
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C3",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "C3-quick-off",
+    "method": "ablated",
+    "question": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:16.735Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 76,
+    "click_to_ranked_dom_ms": 70,
+    "actual_request": {
+      "query": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 46.67,
+      "stages_ms": {
+        "retrieval": 37.64,
+        "answer": 5.29,
+        "cache_lookup": 0,
+        "prepare": 0.94
+      }
+    },
+    "answer_timing": 5.29,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "insufficient",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          320,
+          363
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "Key answer\n\n找到相关段落，尚不能据此完整回答。",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0028-0009",
+      "text": "Self-deduplication. To deduplicate our uncurated data source of 1.3B images, we compute and use the embeddings generated by Pizzi et al. (2022) and retrieve the k = 64 nearest neighbors of each image (using cosine similarity). Considering only neighbors with a similarity >0.6, we extract the connected components of the associated k-NN graph thanks to a scalable disjoint set data structure implementation. We then only keep one representative for each component of duplicate images. This results in a self-deduplicated data source of 1.1B images.",
+      "page": [
+        29
+      ]
+    },
+    "ranked_count": 30,
+    "fallback_location": {
+      "page": 29,
+      "boxes": [
+        {
+          "block_id": "b0028-0009",
+          "bbox": [
+            0.11099,
+            0.37899,
+            0.88599,
+            0.47098
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "block_id": "b0028-0009",
+          "page_index": 28,
+          "bbox": [
+            0.111,
+            0.379,
+            0.886,
+            0.471
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C3",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "C3-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images.",
+        "quote": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images.",
+        "rank": 1,
+        "paragraph_id": "p0004-0002",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0002",
+                "bbox": [
+                  0.11199,
+                  0.178,
+                  0.88499,
+                  0.22499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0002",
+                "page_index": 4,
+                "bbox": [
+                  0.112,
+                  0.178,
+                  0.885,
+                  0.225
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:16.989Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 647,
+    "click_to_ranked_dom_ms": 636,
+    "actual_request": {
+      "query": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 601.32,
+      "stages_ms": {
+        "retrieval": 448.97,
+        "answer": 146.68,
+        "cache_lookup": 0,
+        "prepare": 2.56
+      }
+    },
+    "answer_timing": 146.68,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0002",
+      "text": "Deduplication. We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images. This reduces redundancy and increases diversity among images. We also remove near-duplicates of images contained in the test or validation set of any benchmark used in this work.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C3",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "C3-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images.",
+        "quote": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images.",
+        "rank": 1,
+        "paragraph_id": "p0004-0002",
+        "source_pages": [
+          5
+        ],
+        "locations": [
+          {
+            "page": 5,
+            "boxes": [
+              {
+                "block_id": "b0004-0002",
+                "bbox": [
+                  0.11199,
+                  0.178,
+                  0.88499,
+                  0.22499
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0004-0002",
+                "page_index": 4,
+                "bbox": [
+                  0.112,
+                  0.178,
+                  0.885,
+                  0.225
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:17.844Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 657,
+    "click_to_ranked_dom_ms": 651,
+    "actual_request": {
+      "query": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 619.82,
+      "stages_ms": {
+        "retrieval": 454.29,
+        "answer": 158.9,
+        "cache_lookup": 0,
+        "prepare": 3.25
+      }
+    },
+    "answer_timing": 158.9,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0004-0002",
+      "text": "Deduplication. We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images. This reduces redundancy and increases diversity among images. We also remove near-duplicates of images contained in the test or validation set of any benchmark used in this work.",
+      "page": [
+        5
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C4",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "C4-quick-off",
+    "method": "ablated",
+    "question": "What is the purpose of the KoLeo regularizer?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of the first global crop, for all samples within a GPU without cross-communication for this step.",
+        "quote": "We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of the first global crop, for all samples within a GPU without cross-communication for this step.",
+        "rank": 1,
+        "paragraph_id": "p0028-0016",
+        "source_pages": [
+          29
+        ],
+        "locations": [
+          {
+            "page": 29,
+            "boxes": [
+              {
+                "block_id": "b0028-0016",
+                "bbox": [
+                  0.11199,
+                  0.895,
+                  0.88598,
+                  0.926
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0028-0016",
+                "page_index": 28,
+                "bbox": [
+                  0.112,
+                  0.895,
+                  0.886,
+                  0.926
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:18.742Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 71,
+    "click_to_ranked_dom_ms": 64,
+    "actual_request": {
+      "query": "What is the purpose of the KoLeo regularizer?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 40.31,
+      "stages_ms": {
+        "retrieval": 35.57,
+        "answer": 0.69,
+        "cache_lookup": 0,
+        "prepare": 0.97
+      }
+    },
+    "answer_timing": 0.69,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of the first global crop, for all samples within a GPU without cross-communication for this step.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0028-0016",
+      "text": "KoLeo regularization. We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of the first global crop, for all samples within a GPU without cross-communication for this step.",
+      "page": [
+        29
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C4",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "C4-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "What is the purpose of the KoLeo regularizer?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+        "quote": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+        "rank": 2,
+        "paragraph_id": "p0005-0004",
+        "source_pages": [
+          6
+        ],
+        "locations": [
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0004",
+                "bbox": [
+                  0.15299,
+                  0.32,
+                  0.88598,
+                  0.37999
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0004",
+                "page_index": 5,
+                "bbox": [
+                  0.153,
+                  0.32,
+                  0.886,
+                  0.38
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:19.138Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 559,
+    "click_to_ranked_dom_ms": 553,
+    "actual_request": {
+      "query": "What is the purpose of the KoLeo regularizer?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 522.34,
+      "stages_ms": {
+        "retrieval": 369.92,
+        "answer": 146.06,
+        "cache_lookup": 0,
+        "prepare": 2.33
+      }
+    },
+    "answer_timing": 146.06,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0028-0016",
+      "text": "KoLeo regularization. We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of the first global crop, for all samples within a GPU without cross-communication for this step.",
+      "page": [
+        29
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C4",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "C4-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "What is the purpose of the KoLeo regularizer?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+        "quote": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+        "rank": 2,
+        "paragraph_id": "ca-group-p0005-0002",
+        "source_pages": [
+          6
+        ],
+        "locations": [
+          {
+            "page": 6,
+            "boxes": [
+              {
+                "block_id": "b0005-0004",
+                "bbox": [
+                  0.15299,
+                  0.32,
+                  0.88598,
+                  0.37999
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0005-0004",
+                "page_index": 5,
+                "bbox": [
+                  0.153,
+                  0.32,
+                  0.886,
+                  0.38
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:19.931Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 614,
+    "click_to_ranked_dom_ms": 607,
+    "actual_request": {
+      "query": "What is the purpose of the KoLeo regularizer?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 571.18,
+      "stages_ms": {
+        "retrieval": 398.96,
+        "answer": 163.65,
+        "cache_lookup": 0,
+        "prepare": 4.51
+      }
+    },
+    "answer_timing": 163.65,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 4,
+        "total_rects": 4,
+        "y": [
+          348,
+          428
+        ],
+        "clip_y": [
+          98,
+          1080
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0028-0016",
+      "text": "KoLeo regularization. We apply the KoLeo regularizer with a weight of 0.1 between the class tokens of the first global crop, for all samples within a GPU without cross-communication for this step.",
+      "page": [
+        29
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C5",
+    "mode": "Quick",
+    "assembly": false,
+    "run_id": "C5-quick-off",
+    "method": "ablated",
+    "question": "Which two dense prediction tasks are used to evaluate the learned features?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We probe the quality of patch-level features extracted from our network on several dense downstream tasks.",
+        "quote": "We probe the quality of patch-level features extracted from our network on several dense downstream tasks.",
+        "rank": 1,
+        "paragraph_id": "p0014-0004",
+        "source_pages": [
+          15
+        ],
+        "locations": [
+          {
+            "page": 15,
+            "boxes": [
+              {
+                "block_id": "b0014-0004",
+                "bbox": [
+                  0.11199,
+                  0.445,
+                  0.88499,
+                  0.49099
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0014-0004",
+                "page_index": 14,
+                "bbox": [
+                  0.112,
+                  0.445,
+                  0.885,
+                  0.491
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:20.827Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 76,
+    "click_to_ranked_dom_ms": 68,
+    "actual_request": {
+      "query": "Which two dense prediction tasks are used to evaluate the learned features?",
+      "method": "ablated",
+      "reconstruction": false,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 44.72,
+      "stages_ms": {
+        "retrieval": 37.73,
+        "answer": 1.91,
+        "cache_lookup": 0,
+        "prepare": 1.48
+      }
+    },
+    "answer_timing": 1.91,
+    "config_label": "PaperRank V1 ablated (default) · Linked evidence off",
+    "actual_method": "ablated",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 2,
+        "total_rects": 2,
+        "y": [
+          348,
+          386
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We probe the quality of patch-level features extracted from our network on several dense downstream tasks.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0014-0004",
+      "text": "We probe the quality of patch-level features extracted from our network on several dense downstream tasks. We consider semantic image segmentation and monocular depth estimation in several settings and we conduct evaluations on multiple datasets for each.",
+      "page": [
+        15
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C5",
+    "mode": "Precision",
+    "assembly": false,
+    "run_id": "C5-precision-off",
+    "method": "paperrank-hybrid",
+    "question": "Which two dense prediction tasks are used to evaluate the learned features?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.",
+        "quote": "We show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.",
+        "rank": 2,
+        "paragraph_id": "p0015-0007",
+        "source_pages": [
+          16
+        ],
+        "locations": [
+          {
+            "page": 16,
+            "boxes": [
+              {
+                "block_id": "b0015-0007",
+                "bbox": [
+                  0.11099,
+                  0.67799,
+                  0.88696,
+                  0.84698
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0015-0007",
+                "page_index": 15,
+                "bbox": [
+                  0.111,
+                  0.678,
+                  0.887,
+                  0.847
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:21.136Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 622,
+    "click_to_ranked_dom_ms": 616,
+    "actual_request": {
+      "query": "Which two dense prediction tasks are used to evaluate the learned features?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 591.14,
+      "stages_ms": {
+        "retrieval": 440.03,
+        "answer": 145.35,
+        "cache_lookup": 0,
+        "prepare": 2.34
+      }
+    },
+    "answer_timing": 145.35,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0014-0004",
+      "text": "We probe the quality of patch-level features extracted from our network on several dense downstream tasks. We consider semantic image segmentation and monocular depth estimation in several settings and we conduct evaluations on multiple datasets for each.",
+      "page": [
+        15
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  },
+  {
+    "id": "C5",
+    "mode": "Precision",
+    "assembly": true,
+    "run_id": "C5-precision-on",
+    "method": "paperrank-hybrid",
+    "question": "Which two dense prediction tasks are used to evaluate the learned features?",
+    "document": "2304.07193v2.pdf",
+    "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+    "reference_sha256": "a09a486c4cb0d471434e3dfb634fa6c34575c47c3a09da6c61f9894edbba7d6c",
+    "items": [
+      {
+        "text": "We show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.",
+        "quote": "We show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.",
+        "rank": 2,
+        "paragraph_id": "p0015-0007",
+        "source_pages": [
+          16
+        ],
+        "locations": [
+          {
+            "page": 16,
+            "boxes": [
+              {
+                "block_id": "b0015-0007",
+                "bbox": [
+                  0.11099,
+                  0.67799,
+                  0.88696,
+                  0.84698
+                ]
+              }
+            ],
+            "expected": [
+              {
+                "block_id": "b0015-0007",
+                "page_index": 15,
+                "bbox": [
+                  0.111,
+                  0.678,
+                  0.887,
+                  0.847
+                ],
+                "coordinate_space": "pdf-rotated-normalized-top-left"
+              }
+            ]
+          }
+        ],
+        "context_quote_verified": true
+      }
+    ],
+    "errors": [],
+    "started_utc": "2026-12-04T05:58:21.953Z",
+    "content_result": "pending independent comparison with frozen PDF reference",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "old_answer_after_mode_or_assembly_switch": 0,
+    "elapsed_ms": 621,
+    "click_to_ranked_dom_ms": 614,
+    "actual_request": {
+      "query": "Which two dense prediction tasks are used to evaluate the learned features?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": true,
+      "limit": 30
+    },
+    "response_timing": {
+      "cache_hit": false,
+      "timing_ms": 587.91,
+      "stages_ms": {
+        "retrieval": 435.99,
+        "answer": 144.46,
+        "cache_lookup": 0,
+        "prepare": 3.28
+      }
+    },
+    "answer_timing": 144.46,
+    "config_label": "PaperRank Hybrid · Answer-aware · Linked evidence on",
+    "actual_method": "paperrank-hybrid",
+    "answer_status": "extracts",
+    "first_screen": [
+      {
+        "fully_visible": true,
+        "visible_rects": 3,
+        "total_rects": 3,
+        "y": [
+          348,
+          407
+        ],
+        "clip_y": [
+          98,
+          768
+        ]
+      }
+    ],
+    "answer_fully_first_screen": true,
+    "answer_text": "We show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.",
+    "evidence_first": {
+      "rank": 1,
+      "id": "p0014-0004",
+      "text": "We probe the quality of patch-level features extracted from our network on several dense downstream tasks. We consider semantic image segmentation and monocular depth estimation in several settings and we conduct evaluations on multiple datasets for each.",
+      "page": [
+        15
+      ]
+    },
+    "ranked_count": 30,
+    "console_errors": [],
+    "function_result": "pass"
+  }
+]

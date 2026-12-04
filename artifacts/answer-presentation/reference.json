@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "frozen_utc": "2026-12-04T05:55:25.269448+00:00",
+  "scope": "Known development regression, AI-assisted direct inspection of the original PDF text layer. Not new held-out data or personally verified student annotations.",
+  "pdf_text_normalization": "Unicode NFKC, remove soft hyphens, join hyphenated wrap before lower case, collapse whitespace. Offsets are half-open within the resulting PyMuPDF block. PDF pages are one-based; bbox is the original text block in unscaled top-left PDF points.",
+  "documents": {
+    "A": {
+      "title": "Segment Anything",
+      "filename": "2304.02643v1.pdf",
+      "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+      "sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+      "pages": 30
+    },
+    "B": {
+      "title": "MobileSAM",
+      "filename": "2306.14289v2.pdf",
+      "document_id": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+      "sha256": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d",
+      "pages": 10
+    },
+    "C": {
+      "title": "DINOv2",
+      "filename": "2304.07193v2.pdf",
+      "document_id": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+      "sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+      "pages": 32
+    }
+  },
+  "questions": [
+    {
+      "id": "A1",
+      "document": "A",
+      "question": "How many images and segmentation masks are included in SA-1B?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "11 million images in SA-1B"
+        },
+        {
+          "id": 2,
+          "requirement": "1.1 billion segmentation masks in SA-1B (1,129 million also valid)"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 3,
+          "pdf_block": 1,
+          "bbox_pt": [
+            50.112,
+            662.502,
+            545.116,
+            708.42
+          ],
+          "quote": "SA-1B contains 11M diverse, high-resolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks.",
+          "span_in_normalized_block": [
+            87,
+            213
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        },
+        {
+          "page": 7,
+          "pdf_block": 0,
+          "bbox_pt": [
+            107.111,
+            74.625,
+            173.193,
+            98.602
+          ],
+          "quote": "SA-1B 11M images 1129M (1.1B) masks",
+          "span_in_normalized_block": [
+            0,
+            35
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "The less precise “over one billion” alone establishes the order of magnitude but does not recover the requested reported mask count."
+    },
+    {
+      "id": "A2",
+      "document": "A",
+      "question": "What are the three main components of SAM?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Image encoder"
+        },
+        {
+          "id": 2,
+          "requirement": "Prompt encoder"
+        },
+        {
+          "id": 3,
+          "requirement": "Mask decoder"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 5,
+          "pdf_block": 15,
+          "bbox_pt": [
+            50.112,
+            251.954,
+            286.365,
+            333.648
+          ],
+          "quote": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+          "span_in_normalized_block": [
+            79,
+            197
+          ],
+          "supports": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "qualification": "Task, model and data describe the project, not the three components of SAM."
+    },
+    {
+      "id": "A3",
+      "document": "A",
+      "question": "How does SAM handle ambiguous segmentation prompts?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "For one and the same prompt, predict multiple candidate masks / plausible segmentations"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 2,
+          "pdf_block": 2,
+          "bbox_pt": [
+            50.112,
+            464.251,
+            286.366,
+            713.407
+          ],
+          "quote": "To make SAM ambiguity-aware, we design it to predict multiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+          "span_in_normalized_block": [
+            1024,
+            1193
+          ],
+          "supports": [
+            1
+          ]
+        },
+        {
+          "page": 5,
+          "pdf_block": 19,
+          "bbox_pt": [
+            50.112,
+            631.622,
+            286.365,
+            713.407
+          ],
+          "quote": "To address this, we modify the model to predict multiple output masks for a single prompt (see Fig. 3).",
+          "span_in_normalized_block": [
+            112,
+            215
+          ],
+          "supports": [
+            1
+          ]
+        }
+      ],
+      "qualification": "The number three, mask scoring and the shirt/person example are explanatory, not required."
+    },
+    {
+      "id": "A4",
+      "document": "A",
+      "question": "What are the three stages of the data collection engine?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Model-assisted manual annotation first"
+        },
+        {
+          "id": 2,
+          "requirement": "Semi-automatic annotation second"
+        },
+        {
+          "id": 3,
+          "requirement": "Fully automatic annotation last"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 2,
+          "pdf_block": 3,
+          "bbox_pt": [
+            308.862,
+            74.317,
+            545.116,
+            287.608
+          ],
+          "quote": "Our data engine has three stages: assisted-manual, semi-automatic, and fully automatic.",
+          "span_in_normalized_block": [
+            485,
+            572
+          ],
+          "supports": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "page": 5,
+          "pdf_block": 24,
+          "bbox_pt": [
+            308.862,
+            436.851,
+            545.115,
+            530.5
+          ],
+          "quote": "The data engine has three stages: (1) a model-assisted manual annotation stage, (2) a semi-automatic stage with a mix of automatically predicted masks and model-assisted annotation, and (3) a fully automatic stage in which our model generates masks without annotator input.",
+          "span_in_normalized_block": [
+            137,
+            410
+          ],
+          "supports": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "qualification": ""
+    },
+    {
+      "id": "A5",
+      "document": "A",
+      "question": "Which losses are combined to supervise mask prediction?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Focal loss contributes to mask supervision"
+        },
+        {
+          "id": 2,
+          "requirement": "Dice loss is combined with focal loss"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 5,
+          "pdf_block": 22,
+          "bbox_pt": [
+            308.862,
+            322.046,
+            545.116,
+            403.831
+          ],
+          "quote": "We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+          "span_in_normalized_block": [
+            21,
+            129
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "The question does not require the weighting of the two terms."
+    },
+    {
+      "id": "B1",
+      "document": "B",
+      "question": "Which component is replaced to make SAM lightweight?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "The original heavyweight image encoder is the replaced component"
+        },
+        {
+          "id": 2,
+          "requirement": "It is replaced with a lightweight image encoder"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 1,
+          "pdf_block": 6,
+          "bbox_pt": [
+            107.397,
+            330.501,
+            505.383,
+            515.057
+          ],
+          "quote": "In this work, we aim to make SAM mobile-friendly by replacing the heavyweight image encoder with a lightweight one.",
+          "span_in_normalized_block": [
+            318,
+            433
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        },
+        {
+          "page": 1,
+          "pdf_block": 6,
+          "bbox_pt": [
+            107.397,
+            330.501,
+            505.383,
+            515.057
+          ],
+          "quote": "Concretely, we distill the knowledge from the heavy image encoder (ViT-H in the original SAM) to a lightweight image encoder, which can be automatically compatible with the mask decoder in the original SAM.",
+          "span_in_normalized_block": [
+            748,
+            954
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "A clearly stated heavy-to-light image encoder substitution is sufficient without variant names."
+    },
+    {
+      "id": "B2",
+      "document": "B",
+      "question": "Why is mask decoder fine-tuning optional in MobileSAM?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Distillation makes student image representations sufficiently close to those of the original teacher"
+        },
+        {
+          "id": 2,
+          "requirement": "This preserves compatibility/alignment with the existing mask decoder, so it can operate without fine-tuning"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 4,
+          "pdf_block": 46,
+          "bbox_pt": [
+            71.751,
+            679.68,
+            541.743,
+            722.402
+          ],
+          "quote": "Empirically, we find that this is not true because the generated image encoding from the student image encoder can be sufficiently close to that of the original teacher encoder, which renders finetuning on the combined decoder in the second stage optional.",
+          "span_in_normalized_block": [
+            216,
+            472
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        },
+        {
+          "page": 2,
+          "pdf_block": 17,
+          "bbox_pt": [
+            71.691,
+            290.448,
+            541.742,
+            474.941
+          ],
+          "quote": "It is worth highlighting that the alignment optimization is optional because the fact that the lightweight image encoder is distilled from the default image encoder guarantees its inherent alignment with the default mask decoder.",
+          "span_in_normalized_block": [
+            1050,
+            1279
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "Simply calling the decoder small or declaring tuning optional does not give the reason."
+    },
+    {
+      "id": "B3",
+      "document": "B",
+      "question": "What loss is used to distill the image embeddings?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Mean squared error (MSE) applied to the image embeddings for distillation"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 4,
+          "pdf_block": 28,
+          "bbox_pt": [
+            71.671,
+            255.277,
+            541.742,
+            450.727
+          ],
+          "quote": "Another advantage of performing distillation on the image embedding is that we can adopt a simple MSE loss instead of using a combination of focal loss Lin et al. [2017] and dice loss Milletari et al. [2016] for making the mask prediction as in Kirillov et al. [2023].",
+          "span_in_normalized_block": [
+            1782,
+            2050
+          ],
+          "supports": [
+            1
+          ]
+        }
+      ],
+      "qualification": "Focal and Dice supervise mask prediction and are contrasted with the embedding loss."
+    },
+    {
+      "id": "B4",
+      "document": "B",
+      "question": "How do the authors avoid repeatedly computing teacher image embeddings?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Precompute and save/cache the teacher image embeddings"
+        },
+        {
+          "id": 2,
+          "requirement": "Reuse the saved embeddings, requiring the teacher forward pass only once"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 5,
+          "pdf_block": 12,
+          "bbox_pt": [
+            71.253,
+            646.96,
+            540.004,
+            722.4
+          ],
+          "quote": "We observe that more computation is spent on the forward process on the teacher image encoder considering that it is significantly more heavy than our adopted student image encoder (see above). To make the distillation faster, we follow the practice in Wu et al. [2022] to save the image embeddings beforehand so that we only need to run the forward process once.",
+          "span_in_normalized_block": [
+            191,
+            554
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "An explicit statement of caching/reuse of precomputed teacher embeddings satisfies the one-pass mechanism."
+    },
+    {
+      "id": "B5",
+      "document": "B",
+      "question": "What fraction of SA-1B is used to train the lightweight encoder, and for how many epochs?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Main lightweight encoder training used 1% of SA-1B"
+        },
+        {
+          "id": 2,
+          "requirement": "That configuration trained for eight epochs"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 5,
+          "pdf_block": 12,
+          "bbox_pt": [
+            71.253,
+            646.96,
+            540.004,
+            722.4
+          ],
+          "quote": "For the decoupled KD on the image encoder, we train the lightweight encoder with 1% of the SA-1B dataset Kirillov et al. [2023] for 8 epochs on a single GPU.",
+          "span_in_normalized_block": [
+            33,
+            190
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "Page 5 preliminary evaluation separately used 0.1% for 55k iterations; it is not the requested training configuration."
+    },
+    {
+      "id": "C1",
+      "document": "C",
+      "question": "How many images are in the LVD-142M pretraining dataset?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "LVD-142M contains 142 million images"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 9,
+          "pdf_block": 27,
+          "bbox_pt": [
+            72.0,
+            151.263,
+            540.123,
+            185.136
+          ],
+          "quote": "ImageNet-22k (14M images) and LVD-142M (142M images).",
+          "span_in_normalized_block": [
+            134,
+            187
+          ],
+          "supports": [
+            1
+          ]
+        }
+      ],
+      "qualification": "A separate random sample of 142 million images from the same source is a comparison and not itself evidence of the LVD-142M count."
+    },
+    {
+      "id": "C2",
+      "document": "C",
+      "question": "How are the smaller DINOv2 models obtained from the largest model?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Student models are knowledge-distilled from the largest model serving as teacher (ViT-g)"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 7,
+          "pdf_block": 4,
+          "bbox_pt": [
+            72.0,
+            433.901,
+            540.232,
+            563.415
+          ],
+          "quote": "For smaller models, we distill them from our largest model, the ViT-g, instead of training them from scratch.",
+          "span_in_normalized_block": [
+            153,
+            262
+          ],
+          "supports": [
+            1
+          ]
+        }
+      ],
+      "qualification": "Naming the teacher is helpful but not essential if the direction and distillation are explicit."
+    },
+    {
+      "id": "C3",
+      "document": "C",
+      "question": "How does data processing prevent near-duplicate evaluation images from entering the training data?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Detect image near-duplicates against the evaluation benchmark images"
+        },
+        {
+          "id": 2,
+          "requirement": "Remove the matching images from the pretraining corpus (test or validation examples are protected)"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 5,
+          "pdf_block": 2,
+          "bbox_pt": [
+            72.0,
+            142.634,
+            540.232,
+            176.507
+          ],
+          "quote": "We apply the copy detection pipeline of Pizzi et al. (2022) to the uncurated data and remove near-duplicate images. This reduces redundancy and increases diversity among images. We also remove near-duplicates of images contained in the test or validation set of any benchmark used in this work.",
+          "span_in_normalized_block": [
+            15,
+            309
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "Deduplicating the training corpus only internally does not establish comparison with evaluation data."
+    },
+    {
+      "id": "C4",
+      "document": "C",
+      "question": "What is the purpose of the KoLeo regularizer?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Encourage the features/embeddings to be spread more uniformly within a batch"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 6,
+          "pdf_block": 4,
+          "bbox_pt": [
+            95.135,
+            254.423,
+            540.192,
+            301.285
+          ],
+          "quote": "The KoLeo regularizer derives from the Kozachenko-Leonenko differential entropy estimator (see Beirlant et al. (1997); Delattre & Fournier (2017)) and encourages a uniform span of the features within a batch.",
+          "span_in_normalized_block": [
+            49,
+            257
+          ],
+          "supports": [
+            1
+          ]
+        }
+      ],
+      "qualification": "An explicit equivalent spreading of neighboring samples within a batch is sufficient; merely stating that retrieval is better omits the mechanism."
+    },
+    {
+      "id": "C5",
+      "document": "C",
+      "question": "Which two dense prediction tasks are used to evaluate the learned features?",
+      "verification": "verified_from_original_pdf",
+      "points": [
+        {
+          "id": 1,
+          "requirement": "Semantic image segmentation"
+        },
+        {
+          "id": 2,
+          "requirement": "Monocular depth estimation"
+        }
+      ],
+      "proofs": [
+        {
+          "page": 15,
+          "pdf_block": 9,
+          "bbox_pt": [
+            72.0,
+            353.395,
+            540.232,
+            387.267
+          ],
+          "quote": "We consider semantic image segmentation and monocular depth estimation in several settings and we conduct evaluations on multiple datasets for each.",
+          "span_in_normalized_block": [
+            107,
+            255
+          ],
+          "supports": [
+            1,
+            2
+          ]
+        }
+      ],
+      "qualification": "The two tasks concern patch-level dense evaluation; generic depth or segmentation missing the task specifics counts as partial when ambiguous."
+    }
+  ]
+}

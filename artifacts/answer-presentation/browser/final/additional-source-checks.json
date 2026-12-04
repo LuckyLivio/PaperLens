@@ -1,0 +1,73 @@
+[
+  {
+    "doc": "A",
+    "question": "Which losses supervise mask prediction, and how large is the SA-1B dataset?",
+    "version": "extract-v2",
+    "status": "extracts",
+    "answer": "Key answer\nExtracted from the paper\nLosses and training. We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].[1]\nAs segmentation masks are not abundant on the internet, we built a data engine to enable the collection of our 1.1B mask dataset, SA-1B.[2]\n[1] Original excerpt\nLosses and training. We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].\n2304.02643v1.pdf\np. 5\nFull context 3. Segment Anything Model · #2\n[2] Original excerpt\nAs segmentation masks are not abundant on the internet, we built a data engine to enable the collection of our 1.1B mask dataset, SA-1B.\n2304.02643v1.pdf\np. 5\nFull context 4. Segment Anything Data Engine · #5",
+    "items": [
+      {
+        "text": "Losses and training. We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+        "quote": "Losses and training. We supervise mask prediction with the linear combination of focal loss [65] and dice loss [73] used in [14].",
+        "rank": 2,
+        "paragraph_id": "p0004-0010",
+        "start": 0,
+        "end": 129,
+        "sources": [
+          {
+            "block_id": "b0004-0010",
+            "page_index": 4,
+            "bbox": [
+              0.498,
+              0.405,
+              0.895,
+              0.513
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        ],
+        "section_path": [
+          "3. Segment Anything Model"
+        ]
+      },
+      {
+        "text": "As segmentation masks are not abundant on the internet, we built a data engine to enable the collection of our 1.1B mask dataset, SA-1B.",
+        "quote": "As segmentation masks are not abundant on the internet, we built a data engine to enable the collection of our 1.1B mask dataset, SA-1B.",
+        "rank": 5,
+        "paragraph_id": "p0004-0012",
+        "start": 0,
+        "end": 136,
+        "sources": [
+          {
+            "block_id": "b0004-0012",
+            "page_index": 4,
+            "bbox": [
+              0.498,
+              0.55,
+              0.895,
+              0.672
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        ],
+        "section_path": [
+          "4. Segment Anything Data Engine"
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "page": 5,
+        "block_ids": [
+          "b0004-0010"
+        ]
+      },
+      {
+        "page": 5,
+        "block_ids": [
+          "b0004-0012"
+        ]
+      }
+    ]
+  }
+]

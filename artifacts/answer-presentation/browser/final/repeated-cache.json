@@ -1,0 +1,32 @@
+[
+  {
+    "round": 1,
+    "click_to_cards_ms": 41,
+    "overall_ms": 52,
+    "hit": true,
+    "server_ms": 3.82,
+    "stages_ms": {
+      "retrieval": 0,
+      "answer": 0,
+      "cache_lookup": 0.01,
+      "prepare": 3.81
+    },
+    "text": "Key answer\nOriginal excerpt\nWe show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.\n2304.07193v2.pdf\np. 16\nFull context 7.5 Qualitative Results · #2",
+    "version": "extract-v2"
+  },
+  {
+    "round": 2,
+    "click_to_cards_ms": 37,
+    "overall_ms": 45,
+    "hit": true,
+    "server_ms": 3.8,
+    "stages_ms": {
+      "retrieval": 0,
+      "answer": 0,
+      "cache_lookup": 0.01,
+      "prepare": 3.79
+    },
+    "text": "Key answer\nOriginal excerpt\nWe show some qualitative results for our dense prediction evaluations: segmentation on ADE20K in Fig. 7 and depth estimation on NYUd, KITTI and SUN RGB-D in Fig. 7.\n2304.07193v2.pdf\np. 16\nFull context 7.5 Qualitative Results · #2",
+    "version": "extract-v2"
+  }
+]

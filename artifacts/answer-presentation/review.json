@@ -1,0 +1,974 @@
+{
+  "method": "AI-assisted semantic comparison of the actually rendered key-answer items with the independently frozen original PDFs. Each required point is checked for the correct entities, relations, quantities and conditions. Alternative source passages can support a point. Unselected later sentences and expandable lower results do not earn key-answer credit. This is a development regression and is not a human blind review or student self-collected annotation.",
+  "runs": [
+    {
+      "run_id": "A1-quick-off",
+      "answer_sha256": "ab548023da67380193fd813b271d37bc6fa7d0fe5ba57e2bd634f601896c9f61",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "句子以 SA-1B 为主语，明确把 11M 归于图像。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同一句把 1.1B 归于分割掩码，单位和对象均对应。"
+        }
+      ]
+    },
+    {
+      "run_id": "A1-precision-off",
+      "answer_sha256": "db9f8e7882344d555850987d63722f88dd3a4e9846f13c9fd8e477a1aed8ddf9",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "句子以 SA-1B 为主语，明确把 11M 归于图像。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同一句把 1.1B 归于分割掩码，单位和对象均对应。"
+        }
+      ]
+    },
+    {
+      "run_id": "A1-precision-on",
+      "answer_sha256": "b1726381afb823039557dc48057ec27eb469f6e3471c798af4805d8796c1a59c",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "句子以 SA-1B 为主语，明确把 11M 归于图像。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同一句把 1.1B 归于分割掩码，单位和对象均对应。"
+        }
+      ]
+    },
+    {
+      "run_id": "A2-quick-off",
+      "answer_sha256": "daa74ec41553d8c93a5026b4f256a31506597f8237e8282564567eea18434ccc",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "条目 1 命名 image encoder，来源句列出 SAM 的三个组件。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            2
+          ],
+          "reason": "条目 2 命名 prompt encoder，flexible 是原文限定。"
+        },
+        {
+          "id": 3,
+          "status": "supported",
+          "answer_items": [
+            3
+          ],
+          "reason": "条目 3 命名 mask decoder，fast 是原文限定。"
+        }
+      ]
+    },
+    {
+      "run_id": "A2-precision-off",
+      "answer_sha256": "178e67942b0682719ef80e50cda7592f14bb53b85ded31574b24220dca331468",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "条目 1 命名 image encoder，来源句列出 SAM 的三个组件。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            2
+          ],
+          "reason": "条目 2 命名 prompt encoder，flexible 是原文限定。"
+        },
+        {
+          "id": 3,
+          "status": "supported",
+          "answer_items": [
+            3
+          ],
+          "reason": "条目 3 命名 mask decoder，fast 是原文限定。"
+        }
+      ]
+    },
+    {
+      "run_id": "A2-precision-on",
+      "answer_sha256": "ad4aab83980c56da63cffacd6ad88e3ee02179cb4e7973b034e19354375aafb7",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "条目 1 命名 image encoder，来源句列出 SAM 的三个组件。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            2
+          ],
+          "reason": "条目 2 命名 prompt encoder，flexible 是原文限定。"
+        },
+        {
+          "id": 3,
+          "status": "supported",
+          "answer_items": [
+            3
+          ],
+          "reason": "条目 3 命名 mask decoder，fast 是原文限定。"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-quick-off",
+      "answer_sha256": "083213756d04d1bf3d92a65d8c12bad3f7dcdb9d82e82a35a96fff3c109c6411",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "直接说明同一个提示产生多个掩码，并给出衬衫和整人的两种解释。"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-precision-off",
+      "answer_sha256": "8f88ac884af2bfff7f172b0da5f74854d3beff8669a8d8c5d035bc8f99a4959b",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "直接说明同一个提示产生多个掩码，并给出衬衫和整人的两种解释。"
+        }
+      ]
+    },
+    {
+      "run_id": "A3-precision-on",
+      "answer_sha256": "de6f361c1e424f7ae9e1496f8ed6137ecc918686cc468601438fe02786d9aba1",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "直接说明同一个提示产生多个掩码，并给出衬衫和整人的两种解释。"
+        }
+      ]
+    },
+    {
+      "run_id": "A4-quick-off",
+      "answer_sha256": "6389bd71f4e3a886f05fc01ba94fe11e17153c37afb7b534ed3ec912839ed0e7",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "有序列举以 assisted-manual 开始，来源句指明它们是数据引擎的阶段。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            2
+          ],
+          "reason": "第二个条目是 semi-automatic。"
+        },
+        {
+          "id": 3,
+          "status": "supported",
+          "answer_items": [
+            3
+          ],
+          "reason": "最后一个条目是 fully automatic。"
+        }
+      ]
+    },
+    {
+      "run_id": "A4-precision-off",
+      "answer_sha256": "a1db4e8f8e007fb18b8ae975c5b3aceee333d8cb3299e58c60270aa034b0def2",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "有序列举以 assisted-manual 开始，来源句指明它们是数据引擎的阶段。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            2
+          ],
+          "reason": "第二个条目是 semi-automatic。"
+        },
+        {
+          "id": 3,
+          "status": "supported",
+          "answer_items": [
+            3
+          ],
+          "reason": "最后一个条目是 fully automatic。"
+        }
+      ]
+    },
+    {
+      "run_id": "A4-precision-on",
+      "answer_sha256": "8e88b0d36cc3292811d26dbadd76e4edf2a43b9d3da82eba799ddc969edc9939",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "有序列举以 assisted-manual 开始，来源句指明它们是数据引擎的阶段。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            2
+          ],
+          "reason": "第二个条目是 semi-automatic。"
+        },
+        {
+          "id": 3,
+          "status": "supported",
+          "answer_items": [
+            3
+          ],
+          "reason": "最后一个条目是 fully automatic。"
+        }
+      ]
+    },
+    {
+      "run_id": "A5-quick-off",
+      "answer_sha256": "b30aa40da75faa54bb298d9c37a4eba357abd2542c00cddecb43684e476bc70b",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句说明 focal loss 用于监督掩码预测。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同句明确它与 Dice loss 线性组合。"
+        }
+      ]
+    },
+    {
+      "run_id": "A5-precision-off",
+      "answer_sha256": "c9f811f81106b0284677ca6a05fc72cdb6bfaa0bb57f6af96e638eabbc298ff0",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句说明 focal loss 用于监督掩码预测。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同句明确它与 Dice loss 线性组合。"
+        }
+      ]
+    },
+    {
+      "run_id": "A5-precision-on",
+      "answer_sha256": "3dee60ba4216df75efa61a99a9f999a3ca1055226dc0c2b0bf970b2500516012",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句说明 focal loss 用于监督掩码预测。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同句明确它与 Dice loss 线性组合。"
+        }
+      ]
+    },
+    {
+      "run_id": "B1-quick-off",
+      "answer_sha256": "a43f2a5826de2a48f97cadfef83e0178df8d34731e0defafbef46c55e6ad4d5d",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "指出替换的是原有重量级图像编码器。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "替代物明确为轻量图像编码器。"
+        }
+      ]
+    },
+    {
+      "run_id": "B1-precision-off",
+      "answer_sha256": "879c4d97f212b6e06e9e816651edf40f7590891036954c760876227836b6e635",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "指出替换的是原有重量级图像编码器。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "替代物明确为轻量图像编码器。"
+        }
+      ]
+    },
+    {
+      "run_id": "B1-precision-on",
+      "answer_sha256": "6599de414c749250380350cb9d2bfa97c96353c736c14c98676815f97ad060ae",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "指出替换的是原有重量级图像编码器。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "替代物明确为轻量图像编码器。"
+        }
+      ]
+    },
+    {
+      "run_id": "B2-quick-off",
+      "answer_sha256": "0e0329b9cf6cc30204120f4482538a25e3dd8dc02dee7efdc824cc13a4dd1f70",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "耗时数字没有说明学生和教师的图像嵌入接近。"
+        },
+        {
+          "id": 2,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "编码器和解码器各自耗时不能说明原解码器为何可以直接复用。"
+        }
+      ],
+      "shortfall": "只讲推理耗时，漏掉学生嵌入与教师嵌入对齐。"
+    },
+    {
+      "run_id": "B2-precision-off",
+      "answer_sha256": "dc62f2262e004c33552ecf8e781f1e5f1a6276051c30aa8ba638301a94f3d1ea",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句谈作者为了简便略过微调，没有说明学生嵌入与教师嵌入的关系。"
+        },
+        {
+          "id": 2,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句说明微调可以提升表现，未解释原解码器与新编码器为何兼容。原检索第 1 位上下文含正确技术依据；答案区取第 3 位。"
+        }
+      ],
+      "shortfall": "回答了作者为何省略微调，未说明为何能复用原解码器。首条上下文本有技术原因。"
+    },
+    {
+      "run_id": "B2-precision-on",
+      "answer_sha256": "96ea9b2ad39a7fcc9f130276336a0cce4082cff65e016c850661755718135fac",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句谈作者为了简便略过微调，没有说明学生嵌入与教师嵌入的关系。"
+        },
+        {
+          "id": 2,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句说明微调可以提升表现，未解释原解码器与新编码器为何兼容。原检索第 1 位上下文含正确技术依据；答案区取第 3 位。"
+        }
+      ],
+      "shortfall": "回答了作者为何省略微调，未说明为何能复用原解码器。首条上下文本有技术原因。"
+    },
+    {
+      "run_id": "B3-quick-off",
+      "answer_sha256": "1fc89807361b3edbe96d8f69931082b819b6a17f3cffab6a5b57e25284fc26bb",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "The page 4 sentence explicitly assigns MSE to distilling the image embeddings and contrasts it with focal and Dice losses for mask prediction. The final quotation matches the original sentence through its period."
+        }
+      ]
+    },
+    {
+      "run_id": "B3-precision-off",
+      "answer_sha256": "06f9fd71e83b23799d2614c86082a97aec76217af8432f2b1104e108294fb4f8",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "The page 4 sentence explicitly assigns MSE to distilling the image embeddings and contrasts it with focal and Dice losses for mask prediction. The final quotation matches the original sentence through its period."
+        }
+      ]
+    },
+    {
+      "run_id": "B3-precision-on",
+      "answer_sha256": "d646bb34afc9b7383dfc94b492c48782817926d9c44dec6f755c2472f376265d",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "The page 4 sentence explicitly assigns MSE to distilling the image embeddings and contrasts it with focal and Dice losses for mask prediction. The final quotation matches the original sentence through its period."
+        }
+      ]
+    },
+    {
+      "run_id": "B4-quick-off",
+      "answer_sha256": "70de009d1787dfe42ca836a792416e59b64a628bc3c7e5281339beec902c71ff",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [],
+          "reason": "页面诚实显示证据不足，未给出预计算/保存。"
+        },
+        {
+          "id": 2,
+          "status": "missing",
+          "answer_items": [],
+          "reason": "没有返回教师前向只需一次的要点。"
+        }
+      ],
+      "shortfall": "显示不足提示，未提预存教师嵌入及只需一次前向。"
+    },
+    {
+      "run_id": "B4-precision-off",
+      "answer_sha256": "ebca7d2b1e63b223f5f25927ced621c905f78075ab000c89ae45e71741de9890",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "说明事先保存图像嵌入，结合问题与同一原文上下文，确指教师编码器的输出。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确因此只需执行一次前向。"
+        }
+      ]
+    },
+    {
+      "run_id": "B4-precision-on",
+      "answer_sha256": "680f32245e827a10f79f234e2544505e7fb26ffb9bb23519be1a16fe5383f1ff",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "说明事先保存图像嵌入，结合问题与同一原文上下文，确指教师编码器的输出。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确因此只需执行一次前向。"
+        }
+      ]
+    },
+    {
+      "run_id": "B5-quick-off",
+      "answer_sha256": "692126d1b3456b6175de4259eed4317d834c50285e6d59b72b1d1aab130397a2",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "主训练配置的句子把 1% 与 SA-1B 及轻量编码器直接关联。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同一句给出 8 epochs，未混入先导配置。"
+        }
+      ]
+    },
+    {
+      "run_id": "B5-precision-off",
+      "answer_sha256": "4bdafc27c865fda252a3f1577499936643b1ff91503aa71555b0745c0f6aaa63",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "主训练配置的句子把 1% 与 SA-1B 及轻量编码器直接关联。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同一句给出 8 epochs，未混入先导配置。"
+        }
+      ]
+    },
+    {
+      "run_id": "B5-precision-on",
+      "answer_sha256": "03d71d91c8b48180498a823e44426314646ddb9984c0f3b5a38ca0888e5b33a0",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "主训练配置的句子把 1% 与 SA-1B 及轻量编码器直接关联。"
+        },
+        {
+          "id": 2,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "同一句给出 8 epochs，未混入先导配置。"
+        }
+      ]
+    },
+    {
+      "run_id": "C1-quick-off",
+      "answer_sha256": "d28678580b88bd176f6efc853b081d89396ab0f7a8817f253468347a17c09fc9",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "incorrect",
+          "answer_items": [
+            1
+          ],
+          "reason": "142 million 属于从同一来源随机抽取的未整理对照集。引文没有把该数量归给 LVD-142M，数值相同不能代表证据支持。"
+        }
+      ],
+      "shortfall": "142M 属于同源随机对照集，未说明 LVD-142M 自身图像数量。"
+    },
+    {
+      "run_id": "C1-precision-off",
+      "answer_sha256": "fe1627e27d1869cad94e2d78296f5ea0205a3fc595669a013f3e5743b370c391",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "incorrect",
+          "answer_items": [
+            1
+          ],
+          "reason": "142 million 属于从同一来源随机抽取的未整理对照集。引文没有把该数量归给 LVD-142M，数值相同不能代表证据支持。"
+        }
+      ],
+      "shortfall": "142M 属于同源随机对照集，未说明 LVD-142M 自身图像数量。"
+    },
+    {
+      "run_id": "C1-precision-on",
+      "answer_sha256": "cfb0b084f5234106a0f6932b6408bda8a0bb5241b8e92fa2bbeb224df43a7fcc",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "incorrect",
+          "answer_items": [
+            1
+          ],
+          "reason": "142 million 属于从同一来源随机抽取的未整理对照集。引文没有把该数量归给 LVD-142M，数值相同不能代表证据支持。"
+        }
+      ],
+      "shortfall": "142M 属于同源随机对照集，未说明 LVD-142M 自身图像数量。"
+    },
+    {
+      "run_id": "C2-quick-off",
+      "answer_sha256": "743c2507ef88977f8bf9f5fc304bb7288451ff27bc9dd830e9edee2ca6d1cdee",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确说明从最大的 ViT-g 向较小模型蒸馏，方向、对象、方法均正确。"
+        }
+      ]
+    },
+    {
+      "run_id": "C2-precision-off",
+      "answer_sha256": "24e79b49b5286cc63ba2a50db216c58f9eae472c7e85cc9df100facd8889051c",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确说明从最大的 ViT-g 向较小模型蒸馏，方向、对象、方法均正确。"
+        }
+      ]
+    },
+    {
+      "run_id": "C2-precision-on",
+      "answer_sha256": "c70b497c27cec41f23ba1abdd6f97747ba82cbf8ebad949b34b4ac1a121de5a8",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确说明从最大的 ViT-g 向较小模型蒸馏，方向、对象、方法均正确。"
+        }
+      ]
+    },
+    {
+      "run_id": "C3-quick-off",
+      "answer_sha256": "031334668e0d2e03eb2caa7898420ff4e331834e0b8842f0d25560e49c87a020",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [],
+          "reason": "答案区显示证据不足，未说明与评测集比较。"
+        },
+        {
+          "id": 2,
+          "status": "missing",
+          "answer_items": [],
+          "reason": "未提供从训练数据中移除匹配样本的证据。"
+        }
+      ],
+      "shortfall": "显示不足提示，未给出与评测图像交叉去重的证据。"
+    },
+    {
+      "run_id": "C3-precision-off",
+      "answer_sha256": "1b6a125cda4fe43db8aaccb102e01867b619d64c17448e473aac165dddee3f9b",
+      "content_result": "partial",
+      "points": [
+        {
+          "id": 1,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句给出复制检测，但没有说明检测对象包含各基准的验证集或测试集。"
+        },
+        {
+          "id": 2,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确从未整理数据中移除近重复图，却没说移除的是与评测图像近重复的训练样本。同一原始第 1 位段落的后一句补上关键限定。"
+        }
+      ],
+      "shortfall": "只提一般去重，漏掉与验证集或测试集比较的条件。"
+    },
+    {
+      "run_id": "C3-precision-on",
+      "answer_sha256": "f7efae6eb62576b2b56e0982fa2349c4af0fd581bfaabfb5ff0968dbe91f6812",
+      "content_result": "partial",
+      "points": [
+        {
+          "id": 1,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "摘句给出复制检测，但没有说明检测对象包含各基准的验证集或测试集。"
+        },
+        {
+          "id": 2,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "明确从未整理数据中移除近重复图，却没说移除的是与评测图像近重复的训练样本。同一原始第 1 位段落的后一句补上关键限定。"
+        }
+      ],
+      "shortfall": "只提一般去重，漏掉与验证集或测试集比较的条件。"
+    },
+    {
+      "run_id": "C4-quick-off",
+      "answer_sha256": "1754150b9beaa2dc7105efe45109157a87c72ab47475b1bc22406aa2805ea184",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "给出了 0.1 权重、类标记和单 GPU 配置，没有说明促进批内特征均匀分布的目的。"
+        }
+      ],
+      "shortfall": "给出权重和 GPU 配置，未解释批内特征分布。"
+    },
+    {
+      "run_id": "C4-precision-off",
+      "answer_sha256": "69ec0279769ccca6b8c4aaf8d92b98576c4ae149c04e926dbe8622685e4b43be",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "直接说明 KoLeo 鼓励批次内特征均匀分布。"
+        }
+      ]
+    },
+    {
+      "run_id": "C4-precision-on",
+      "answer_sha256": "5afe40910244649d73f11cc880fc3326c35a0755a6609c477569c7c80056b340",
+      "content_result": "complete",
+      "points": [
+        {
+          "id": 1,
+          "status": "supported",
+          "answer_items": [
+            1
+          ],
+          "reason": "直接说明 KoLeo 鼓励批次内特征均匀分布。"
+        }
+      ]
+    },
+    {
+      "run_id": "C5-quick-off",
+      "answer_sha256": "4be122fb6bc8bdbc59e6bc0de7eb2eca8b9cd073773bc5e9360fe67e46f92097",
+      "content_result": "unanswered",
+      "points": [
+        {
+          "id": 1,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "只说 several dense downstream tasks，未命名语义分割。"
+        },
+        {
+          "id": 2,
+          "status": "missing",
+          "answer_items": [
+            1
+          ],
+          "reason": "同样未命名单目深度估计；原始第 1 位段落的后一句才列出任务。"
+        }
+      ],
+      "shortfall": "仅说有若干稠密任务，未列出两个任务名。"
+    },
+    {
+      "run_id": "C5-precision-off",
+      "answer_sha256": "12b04ccafd7950a5f125619880788148aaed655dd7a035ea5671458dad4b2520",
+      "content_result": "partial",
+      "points": [
+        {
+          "id": 1,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "定性结果指出 ADE20K 上的分割，但没有交代任务明确为 semantic segmentation。"
+        },
+        {
+          "id": 2,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "指出 depth estimation，但未注明单目。原始第 1 位段落含两个完整名称，而答案区取第 2 位。"
+        }
+      ],
+      "shortfall": "说到分割和深度估计，未明确语义分割和单目深度估计。"
+    },
+    {
+      "run_id": "C5-precision-on",
+      "answer_sha256": "81b0c59c235fdeecd3aca83e87ee768e618cef4dc7f1845a6b34855e221f8731",
+      "content_result": "partial",
+      "points": [
+        {
+          "id": 1,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "定性结果指出 ADE20K 上的分割，但没有交代任务明确为 semantic segmentation。"
+        },
+        {
+          "id": 2,
+          "status": "partial",
+          "answer_items": [
+            1
+          ],
+          "reason": "指出 depth estimation，但未注明单目。原始第 1 位段落含两个完整名称，而答案区取第 2 位。"
+        }
+      ],
+      "shortfall": "说到分割和深度估计，未明确语义分割和单目深度估计。"
+    }
+  ]
+}

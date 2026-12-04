@@ -33,6 +33,7 @@ import pymupdf
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
+from . import answer_presentation
 from .manual_annotations import (
     AnnotationDraft, AnnotationError, AnnotationStore, EvidenceRegion, evaluate_annotation, preview,
 )
@@ -786,12 +787,16 @@ class Library:
                            list_marker_sha256=file_hash(ROOT / "paperlens/pdf_domain/list_markers.py"),
                            assembly_max_tokens=512, assembly_sha256=file_hash(ROOT / "paperlens/pdf_domain/assembly.py"),
                            assembly_ranking_sha256=file_hash(ROOT / "paperlens/pdf_domain/context_ranking.py"))
+        serving["answer_version"] = answer_presentation.VERSION
         key = (doc_id, query, limit, json.dumps(serving, sort_keys=True))
+        lookup_started = time.perf_counter()
         cached = key in self.query_cache
+        retrieval_ms = answer_ms = 0.
         if cached:
             self.query_cache.move_to_end(key)
             payload = self.query_cache[key]
         else:
+            rank_started = time.perf_counter()
             by_id = {p["paragraph_id"]: p for p in candidates}
             if assembly and method in HYBRID_METHODS:
                 from .pdf_domain.context_ranking import rank_context_hybrid
@@ -804,18 +809,45 @@ class Library:
             for field in ("results", "qwen_results"):
                 if field in hits:
                     hits[field] = [by_id[hit["paragraph_id"]] | hit for hit in hits[field]]
+            retrieval_ms = (time.perf_counter() - rank_started) * 1000
+            answer_started = time.perf_counter()
+            try:
+                rows = hits["results"][:answer_presentation.MAX_PASSAGES]
+                block_text = {}
+                if any(len(h.get("sources", [])) > 1 and not h.get("original_parts") for h in rows):
+                    block_text = self.answer_blocks(doc_id, row["profile"], serving["document_json_sha256"])
+                answer = answer_presentation.extract(
+                    query, rows, scorer=self.reranker().score if method in HYBRID_METHODS else None,
+                    block_text=block_text,
+                )
+            except Exception:
+                logging.getLogger(__name__).exception("Answer extraction failed for document %s", doc_id)
+                answer = {"version": answer_presentation.VERSION, "status": "insufficient", "items": [],
+                          "reason": "extraction_error"}
+            answer_ms = (time.perf_counter() - answer_started) * 1000
             payload = {
                 "query": query, "method": method, "model": self.model_info(), "serving": serving,
+                "answer": answer,
                 "reconstruction": {"mode": profile, "raw_count": raw_count,
                                    "candidate_count": len(candidates)},
                 **hits,
             }
             if assembly:
                 payload["reconstruction"].update(assembly=stage, base_count=len(base))
-            self.query_cache[key] = payload
-            if len(self.query_cache) > 32:
-                self.query_cache.popitem(last=False)
-        return payload | {"cache_hit": cached, "timing_ms": round((time.perf_counter() - started) * 1000, 2)}
+            if answer.get("reason") != "extraction_error":
+                self.query_cache[key] = payload
+                if len(self.query_cache) > 32:
+                    self.query_cache.popitem(last=False)
+        end = time.perf_counter()
+        return payload | {"cache_hit": cached, "timing_ms": round((end - started) * 1000, 2),
+                          "stages_ms": {"retrieval": round(retrieval_ms, 2), "answer": round(answer_ms, 2),
+                                        "cache_lookup": round(((end - lookup_started) if cached else
+                                                               (rank_started - lookup_started)) * 1000, 2),
+                                        "prepare": round((lookup_started - started) * 1000, 2)}}
+
+    @lru_cache(maxsize=8)
+    def answer_blocks(self, doc_id, profile, document_hash):
+        return {b["block_id"]: b.get("text") or "" for b in self.result(doc_id, profile).get("blocks", [])}
 
     def rank(self, query, method, limit, paragraphs, policy=None):
         from paperlens.ranking import Paragraph

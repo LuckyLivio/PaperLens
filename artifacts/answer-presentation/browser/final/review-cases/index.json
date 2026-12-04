@@ -1,0 +1,172 @@
+[
+  {
+    "run_id": "B2-quick-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "B2-quick-off-answer.png",
+      "source_screens": [
+        "B2-quick-off-item-1-p2.png"
+      ]
+    },
+    "own_full_capture": "B2-quick-off-answer.png"
+  },
+  {
+    "run_id": "B2-precision-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "B2-precision-off-answer.png",
+      "source_screens": [
+        "B2-precision-off-item-1-p5.png",
+        "B2-precision-off-item-1-p6.png"
+      ]
+    },
+    "own_full_capture": "B2-precision-off-answer.png"
+  },
+  {
+    "run_id": "B2-precision-on",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "B2-precision-off-answer.png",
+      "source_screens": [
+        "B2-precision-off-item-1-p5.png",
+        "B2-precision-off-item-1-p6.png"
+      ]
+    },
+    "own_full_capture": "B2-precision-on-answer.png"
+  },
+  {
+    "run_id": "B4-quick-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "B4-quick-off-answer.png",
+      "source_screens": [
+        "B4-quick-off-fallback.png"
+      ]
+    },
+    "own_full_capture": "B4-quick-off-answer.png"
+  },
+  {
+    "run_id": "C1-quick-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C1-quick-off-answer.png",
+      "source_screens": [
+        "C1-quick-off-item-1-p8.png"
+      ]
+    },
+    "own_full_capture": "C1-quick-off-answer.png"
+  },
+  {
+    "run_id": "C1-precision-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C1-quick-off-answer.png",
+      "source_screens": [
+        "C1-quick-off-item-1-p8.png"
+      ]
+    },
+    "own_full_capture": "C1-precision-off-answer.png"
+  },
+  {
+    "run_id": "C1-precision-on",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C1-quick-off-answer.png",
+      "source_screens": [
+        "C1-quick-off-item-1-p8.png"
+      ]
+    },
+    "own_full_capture": "C1-precision-on-answer.png"
+  },
+  {
+    "run_id": "C3-quick-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C3-quick-off-answer.png",
+      "source_screens": [
+        "C3-quick-off-fallback.png"
+      ]
+    },
+    "own_full_capture": "C3-quick-off-answer.png"
+  },
+  {
+    "run_id": "C3-precision-off",
+    "content_result": "partial",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C3-precision-off-answer.png",
+      "source_screens": [
+        "C3-precision-off-item-1-p5.png"
+      ]
+    },
+    "own_full_capture": "C3-precision-off-answer.png"
+  },
+  {
+    "run_id": "C3-precision-on",
+    "content_result": "partial",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C3-precision-off-answer.png",
+      "source_screens": [
+        "C3-precision-off-item-1-p5.png"
+      ]
+    },
+    "own_full_capture": "C3-precision-on-answer.png"
+  },
+  {
+    "run_id": "C4-quick-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C4-quick-off-answer.png",
+      "source_screens": [
+        "C4-quick-off-item-1-p29.png"
+      ]
+    },
+    "own_full_capture": "C4-quick-off-answer.png"
+  },
+  {
+    "run_id": "C5-quick-off",
+    "content_result": "unanswered",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C5-quick-off-answer.png",
+      "source_screens": [
+        "C5-quick-off-item-1-p15.png"
+      ]
+    },
+    "own_full_capture": "C5-quick-off-answer.png"
+  },
+  {
+    "run_id": "C5-precision-off",
+    "content_result": "partial",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C5-precision-off-answer.png",
+      "source_screens": [
+        "C5-precision-off-item-1-p16.png"
+      ]
+    },
+    "own_full_capture": "C5-precision-off-answer.png"
+  },
+  {
+    "run_id": "C5-precision-on",
+    "content_result": "partial",
+    "function_result": "pass",
+    "representative": {
+      "answer": "C5-precision-off-answer.png",
+      "source_screens": [
+        "C5-precision-off-item-1-p16.png"
+      ]
+    },
+    "own_full_capture": "C5-precision-on-answer.png"
+  }
+]

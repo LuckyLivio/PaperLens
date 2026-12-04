@@ -1,0 +1,9 @@
+# Version the original baseline, the first matrix and the final acceptance.
+# Local replays and intermediate copies remain available without staging them.
+/browser/*
+!/browser/before.json
+!/browser/before-*.png
+!/browser/initial/
+/browser/initial/*
+!/browser/initial/queries.json
+!/browser/final/

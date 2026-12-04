@@ -4,6 +4,7 @@ import {
   LoaderCircle, Moon, PanelLeft, PanelRight, RefreshCw, Search, Settings2, Sun,
 } from 'lucide-react';
 import { api, errorMessage } from './api.ts';
+import { AnswerPanel, MarkedPassage } from './AnswerPanel.tsx';
 import { AnnotationPanel, type AnnotationRegion } from './AnnotationPanel.tsx';
 import { FormulaList, RenderedFormula, TableList } from './ExtractedContent.tsx';
 import { LibraryPanel, StatusPill } from './LibraryPanel.tsx';
@@ -72,7 +73,22 @@ export function App() {
   const [exportStatus, setExportStatus] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const searchController = useRef<AbortController | undefined>(undefined);
+  const inspectionScroll = useRef<HTMLDivElement>(null);
   const latestListRequest = useRef(0);
+
+  const clearSearch = useCallback(() => {
+    searchController.current?.abort();
+    setSearching(false);
+    setResult(undefined);
+    setSelectedEvidence('');
+    setHighlights([]);
+    setSearchError('');
+    setExportStatus('');
+    setComparisonResults([]);
+    setComparisonNotice('');
+    setComparisonProgress('');
+    setRankingView('main');
+  }, []);
 
   const selected = documents.find(item => item.id === selectedId);
   const loaded = detail?.id === selectedId ? detail : undefined;
@@ -169,7 +185,7 @@ export function App() {
   }, [selectedId, selected?.state]);
 
   useEffect(() => {
-    searchController.current?.abort();
+    clearSearch();
     if (selectedId) {
       window.localStorage.setItem(selectionKey, selectedId);
       setPreferences(current => ({...current, recent: [selectedId, ...current.recent.filter(id => id !== selectedId)].slice(0, 12)}));
@@ -181,19 +197,11 @@ export function App() {
     setPage(0);
     setTab('evidence');
     setDetail(undefined);
-    setResult(undefined);
     setQuery('');
-    setSelectedEvidence('');
-    setHighlights([]);
-    setSearching(false);
-    setSearchError('');
-    setExportStatus('');
-    setComparisonResults([]);
-    setComparisonNotice('');
-    setComparisonProgress('');
     setAnnotationRegion(undefined);
     setSelectingRegion(false);
-  }, [selectedId]);
+    return () => searchController.current?.abort();
+  }, [selectedId, clearSearch]);
 
   function synchronizeDocument(item: DocumentSummary) {
     latestListRequest.current++;
@@ -298,6 +306,7 @@ export function App() {
 
   async function search() {
     if (!selected || selected.state !== 'ready' || searching || !query.trim() || !method) return;
+    searchController.current?.abort();
     const controller = new AbortController();
     searchController.current = controller;
     setSearching(true);
@@ -306,6 +315,7 @@ export function App() {
     setSelectedEvidence('');
     setHighlights([]);
     setResult(undefined);
+    setShowHistory(false);
     setRankingView('main');
     setVisibleCount(5);
     setComparisonResults([]);
@@ -363,8 +373,7 @@ export function App() {
   }
 
   function resetPreferences() {
-    searchController.current?.abort();
-    setSearching(false);
+    clearSearch();
     setPreferences(defaultPreferences);
     setMethod(health?.default_method ?? '');
     setReconstruct(false);
@@ -373,14 +382,6 @@ export function App() {
     setCompareMode(false);
     setQueryHistory([]);
     setQuery('');
-    setResult(undefined);
-    setComparisonResults([]);
-    setComparisonNotice('');
-    setComparisonProgress('');
-    setSearchError('');
-    setExportStatus('');
-    setSelectedEvidence('');
-    setHighlights([]);
   }
 
   const chooseFile = () => inputRef.current?.click();
@@ -395,8 +396,24 @@ export function App() {
     ? health.model.hybrid_notice : '';
   const rankedResults = (showingQwen ? result?.qwen_results : displayedResult?.results) ?? [];
   const visibleResults = rankedResults.slice(0, visibleCount);
+  const answer = showingQwen ? undefined : displayedResult?.answer;
+  useEffect(() => {
+    // A long question or expanded settings can push the new answer below the
+    // visible pane. Keep the editor in reach when the answer already fits.
+    const pane = inspectionScroll.current;
+    const panel = pane?.querySelector('.answer-panel');
+    if (!pane || !panel) return;
+    const bounds = pane.getBoundingClientRect();
+    const start = panel.getBoundingClientRect().top - bounds.top - 8;
+    const bottom = (panel.querySelector('.answer-list') ?? panel).getBoundingClientRect().bottom;
+    if (start < 0 || bottom > bounds.bottom - 12) {
+      pane.scrollTop += Math.min(start, Math.max(0, bottom - bounds.bottom + 12));
+    }
+  }, [displayedResult, showingQwen]);
   function changeRankingView(view: string) {
     setRankingView(view);
+    setSelectedEvidence('');
+    setHighlights([]);
     setVisibleCount(5);
     setExportStatus('');
   }
@@ -406,11 +423,9 @@ export function App() {
   const canSearch = selected?.state === 'ready' && Boolean(method);
   const quickMethod = health?.default_method;
   function chooseReadingMode(next: string) {
+    clearSearch();
     setMethod(next);
     setCompareMode(false);
-    setResult(undefined);
-    setHighlights([]);
-    setSearchError('');
   }
   const leftMax = Math.max(184, Math.min(380, windowWidth - 450 - Math.min(preferences.rightWidth, Math.round(windowWidth * .32))));
   const leftWidth = bounded(preferences.leftWidth, 184, leftMax);
@@ -488,7 +503,7 @@ export function App() {
           <button aria-pressed={tab === 'tables'} onClick={() => setTab('tables')}>Tables{tables.length > 0 && <span>{tables.length}</span>}</button>
           <button aria-pressed={tab === 'annotations'} onClick={() => setTab('annotations')}>Annotations</button>
         </div>
-        <div className="inspection-scroll">
+        <div className="inspection-scroll" ref={inspectionScroll}>
           {detailError && <p className="notice error" role="alert">{detailError}</p>}
           {selected?.state === 'failed' && <section className="parse-state">
             <h3>Parsing failed</h3>
@@ -510,8 +525,9 @@ export function App() {
                   {!!queryHistory.length && <button className="text-button" onClick={() => setQueryHistory([])}>Clear</button>}
                 </div>
                 {!queryHistory.length && <p>No recent searches.</p>}
-                {queryHistory.map((entry, index) => <button key={`${entry.method}-${index}`} disabled={searching}
+                {queryHistory.map((entry, index) => <button key={`${entry.method}-${index}`}
                   onClick={() => {
+                    clearSearch();
                     setQuery(entry.query);
                     if (health?.methods.some(item => item.id === entry.method && item.available)) setMethod(entry.method);
                     setReconstruct(entry.reconstruction);
@@ -522,11 +538,10 @@ export function App() {
                 </button>)}
               </div>}
               <form onSubmit={event => { event.preventDefault(); void search(); }}>
-                <label htmlFor="question">Question</label>
-                <textarea id="question" value={query} maxLength={500} rows={3} placeholder="What datasets were used in the experiments?"
-                  disabled={!canSearch || searching} onChange={event => setQuery(event.target.value)}
+                <textarea id="question" aria-label="Question" value={query} maxLength={500} rows={2} placeholder="Ask a question about this paper…"
+                  disabled={!canSearch} onChange={event => { clearSearch(); setQuery(event.target.value); }}
                   onKeyDown={event => {
-                    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                    if (event.key === 'Enter' && !event.nativeEvent.isComposing && (event.ctrlKey || event.metaKey)) {
                       event.preventDefault();
                       void search();
                     }
@@ -534,10 +549,10 @@ export function App() {
                 <div className="reading-actions">
                   <div role="group" aria-label="Reading mode" className="reading-modes">
                     <button type="button" aria-pressed={method === quickMethod}
-                      disabled={searching || !health?.methods.some(item => item.id === quickMethod && item.available)}
+                      disabled={!health?.methods.some(item => item.id === quickMethod && item.available)}
                       title="Search with the stable local ranking model" onClick={() => quickMethod && chooseReadingMode(quickMethod)}>Quick</button>
                     <button type="button" aria-pressed={method === 'paperrank-hybrid'}
-                      disabled={searching || !health?.methods.some(item => item.id === 'paperrank-hybrid' && item.available)}
+                      disabled={!health?.methods.some(item => item.id === 'paperrank-hybrid' && item.available)}
                       title="Rerank candidate evidence using the local cross-encoder" onClick={() => chooseReadingMode('paperrank-hybrid')}>Precision</button>
                   </div>
                   <button className="button primary" type="submit" disabled={!canSearch || !query.trim() || searching}>
@@ -554,13 +569,13 @@ export function App() {
                 </button>
                 <div id="ranking-settings" className="ranking-settings" hidden={!advanced}>
                   <label className="reconstruction-option">
-                    <input type="checkbox" checked={assembly} disabled={!canSearch || searching}
-                      onChange={event => { setAssembly(event.target.checked); setResult(undefined); setHighlights([]); }} />
+                    <input type="checkbox" checked={assembly} disabled={!canSearch}
+                      onChange={event => { clearSearch(); setAssembly(event.target.checked); }} />
                     <span>Assemble linked evidence <small>(experimental)</small></span>
                   </label>
                   <label htmlFor="method">Ranking method</label>
-                  <select id="method" value={method} disabled={!health?.methods.length || searching}
-                    onChange={event => { setMethod(event.target.value); setResult(undefined); setHighlights([]); }}>
+                  <select id="method" value={method} disabled={!health?.methods.length}
+                    onChange={event => { clearSearch(); setMethod(event.target.value); }}>
                     {!method && <option value="">Unavailable</option>}
                     {methodGroups.map(([group, options]) => options.length > 0 && <optgroup key={group} label={group}>
                       {options.map(option => <option key={option.id} value={option.id} disabled={!option.available}>
@@ -570,8 +585,8 @@ export function App() {
                   </select>
                   <label className="reconstruction-option">
                     <input type="checkbox" checked={assembly || reconstruct || usesReconstructedInput(method)}
-                      disabled={!canSearch || searching || assembly || usesReconstructedInput(method)}
-                      onChange={event => { setReconstruct(event.target.checked); setResult(undefined); setHighlights([]); }} />
+                      disabled={!canSearch || assembly || usesReconstructedInput(method)}
+                      onChange={event => { clearSearch(); setReconstruct(event.target.checked); }} />
                     <span>Reconstruct PDF paragraphs</span>
                   </label>
                   <label className="reconstruction-option">
@@ -588,9 +603,10 @@ export function App() {
               {!method && selected?.state === 'ready' && <p className="notice">No ranking method is available.</p>}
               {searchError && <p className="notice error" role="alert">{searchError}</p>}
             </div>
+            {result && !showingQwen && <AnswerPanel key={`${selectedId}-${displayedMethod}-${result.query}`}
+              answer={answer} passages={rankedResults} documentName={selected?.name ?? ''} onLocate={locate} />}
             {result && <section className="evidence-section">
               <div className="results-heading"><h2>{visibleResults.length} of {rankedResults.length} passages</h2><span>{activeMethodLabel}</span></div>
-              <p className="results-question">{result.query}</p>
               {advanced && displayedResult?.reconstruction && (
                 <p className="candidate-profile" data-testid="candidate-profile">
                   {displayedResult.reconstruction.mode === 'raw' ? 'Original PDF segments' :
@@ -635,7 +651,8 @@ export function App() {
                     <span>BM25 #{passage.retrieval.bm25_rank} · {displayedMethod === 'paperrank-hybrid' ? 'PaperRank V2-B' : 'Qwen'} #{passage.retrieval.semantic_rank}</span>
                     <span>Fusion #{passage.retrieval.fusion_rank} → Final #{passage.retrieval.final_rank} · Yes−no logit {passage.retrieval.reranker_score.toFixed(3)}</span>
                   </span>}
-                  <span className="evidence-text">{passage.text}</span>
+                  <span className="evidence-text"><MarkedPassage text={passage.text}
+                    items={answer?.items.filter(item => item.paragraph_id === passage.paragraph_id) ?? []} /></span>
                   <span className="evidence-source">{sourcePages.length ? <>{sourcePages.length > 1 ? 'Pages' : 'Page'} {sourcePages.join(', ')} <ArrowUpRight size={13} /></> : 'Source unavailable'}
                     {Boolean(passage.assembly_group_id) && <small> · {blockCount} source {blockCount === 1 ? 'block' : 'blocks'}</small>}
                   </span>
@@ -710,6 +727,7 @@ export function App() {
 }
 
 function SearchDetails({ result, model, sharedQwen }: { result?: SearchResponse; model: unknown; sharedQwen: boolean }) {
+  const milliseconds = (value?: number) => value == null ? undefined : `${value.toFixed(2)} ms`;
   const serving = result?.serving;
   const populated = typeof result?.cache_hit === 'boolean' || serving;
   const values: [string, string | number | undefined | null][] = [
@@ -726,7 +744,10 @@ function SearchDetails({ result, model, sharedQwen }: { result?: SearchResponse;
     ['Features', serving?.feature_count],
     ['Residual α', serving?.residual_alpha],
     ['Result cache', typeof result?.cache_hit === 'boolean' ? (result.cache_hit ? 'Hit' : 'Miss') : undefined],
-    ['Request time', typeof result?.timing_ms === 'number' ? `${result.timing_ms.toFixed(2)} ms` : undefined],
+    ['Request time', milliseconds(typeof result?.timing_ms === 'number' ? result.timing_ms : undefined)],
+    ['Retrieval and reranking', milliseconds(result?.stages_ms?.retrieval)],
+    ['Answer extraction', milliseconds(result?.stages_ms?.answer)],
+    ['Cache lookup', milliseconds(result?.stages_ms?.cache_lookup)],
   ];
   return <details className="model-details">
     <summary>Model details</summary>
