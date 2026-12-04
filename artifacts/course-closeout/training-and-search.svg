@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="414" viewBox="0 0 1160 414" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">PaperRank 怎样学会排序，工作台怎样用它找到原文</title>
+  <desc id="desc">上行是训练：从 QASPER 构造正负段落，冻结 Qwen 向量，只更新 PaperRank 残差头，按验证 MRR 保存权重。下行是 Precision 搜索：解析 PDF，编码问题和段落，用同一权重和 BM25 选出 30 个候选，本地交叉编码器重排并抽取可定位的英文原句。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#48658d"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif; fill: #1c3048; }
+      .stage { font-size: 19px; font-weight: 700; }
+      .name { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 15px; }
+      .lane { fill: #49617e; font-size: 15px; }
+      .box { fill: #f6f8fb; stroke: #aabacb; }
+      .learned { fill: #eaf0fd; stroke: #5d79ad; }
+      .arrow { fill: none; stroke: #48658d; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1160" height="414" fill="white"/>
+  <text class="stage" x="24" y="42">训练</text>
+  <text class="lane" x="89" y="42">目标是让能回答问题的段落排在同篇干扰段落之前</text>
+  <g stroke-width="1.4">
+    <rect class="box" x="24" y="62" width="243" height="100" rx="4"/>
+    <rect class="box" x="300" y="62" width="247" height="100" rx="4"/>
+    <rect class="learned" x="580" y="62" width="267" height="100" rx="4"/>
+    <rect class="learned" x="880" y="62" width="256" height="100" rx="4"/>
+    <rect class="box" x="24" y="271" width="243" height="111" rx="4"/>
+    <rect class="box" x="300" y="271" width="247" height="111" rx="4"/>
+    <rect class="learned" x="580" y="271" width="267" height="111" rx="4"/>
+    <rect class="box" x="880" y="271" width="256" height="111" rx="4"/>
+  </g>
+  <g class="arrow">
+    <path d="M270 112 H294"/><path d="M550 112 H574"/><path d="M850 112 H874"/>
+    <path d="M270 322 H294"/><path d="M550 322 H574"/><path d="M850 322 H874"/>
+    <path d="M1008 162 V208 H713 V265" stroke-dasharray="6 4"/>
+  </g>
+  <text class="name" x="39" y="94">QASPER 证据标注</text>
+  <text class="detail" x="39" y="120">问题、正段落、同篇负段落</text>
+  <text class="detail" x="39" y="143">25,934 个训练三元组</text>
+  <text class="name" x="315" y="94">冻结 Qwen3-Embedding</text>
+  <text class="detail" x="315" y="120">问题与段落各 1,024 维</text>
+  <text class="detail" x="315" y="143">另计算 7 个检索特征</text>
+  <text class="name" x="595" y="94">训练 PaperRank V2-B</text>
+  <text class="detail" x="595" y="120">共享投影 → 向量交互 → 残差</text>
+  <text class="detail" x="595" y="143">成对损失 · AdamW · 39,489 参数</text>
+  <text class="name" x="895" y="94">按验证 MRR 保存权重</text>
+  <text class="detail" x="895" y="120">均匀负采样，种子 17，第 1 轮</text>
+  <text class="detail" x="895" y="143">冻结后再做独立测试</text>
+  <text class="lane" x="746" y="199">载入同一份训练权重</text>
+  <text class="stage" x="24" y="250">搜索</text>
+  <text class="lane" x="89" y="250">工作台 Precision，证据组装关闭</text>
+  <text class="name" x="39" y="304">学生输入 PDF 与问题</text>
+  <text class="detail" x="39" y="331">MinerU 解析，项目重建段落</text>
+  <text class="detail" x="39" y="354">保留原文、页码和来源框</text>
+  <text class="name" x="315" y="304">编码问题与段落</text>
+  <text class="detail" x="315" y="331">复用 Qwen 向量和检索特征</text>
+  <text class="detail" x="315" y="354">同时计算 BM25 词汇排名</text>
+  <text class="name" x="595" y="304">PaperRank 提供语义排名</text>
+  <text class="detail" x="595" y="331">按余弦分 + 学得的残差排序</text>
+  <text class="detail" x="595" y="354">与 BM25 融合，最多取 30 段</text>
+  <text class="name" x="895" y="304">重排与定位</text>
+  <text class="detail" x="895" y="331">本地 Qwen3-Reranker 重排</text>
+  <text class="detail" x="895" y="354">抽取英文原句，点击页码回原文</text>
+</svg>

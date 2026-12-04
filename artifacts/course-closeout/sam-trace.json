@@ -1,0 +1,159 @@
+{
+  "utc": "2026-12-04T06:21:10.768Z",
+  "git_baseline": "8282f9c",
+  "browser": {
+    "engine": "Microsoft Edge via Playwright",
+    "url": "http://127.0.0.1:8765/",
+    "selected": "PaperRank Hybrid · Answer-aware · Linked evidence off",
+    "request": {
+      "query": "What are the three main components of SAM?",
+      "method": "paperrank-hybrid",
+      "reconstruction": true,
+      "assembly": false,
+      "limit": 30
+    },
+    "document": "2304.02643v1.pdf",
+    "document_sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "config_cases": "known SAM classroom demonstration; already part of the 15-question reading regression",
+    "fresh_server_cache_hit": false,
+    "elapsed_ms": 9216,
+    "answer_stage": "extract-v2",
+    "functional": "pass",
+    "console_errors": []
+  },
+  "trained_model": {
+    "checkpoint": "artifacts/v2/models/selected_random_only.pt",
+    "manifest": "artifacts/v2/models/challenger.json",
+    "sha256_disk_manifest_and_serving": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "weights_loaded_before_uncached_query": false,
+    "weights_loaded_after_uncached_query": true,
+    "default": "ablated",
+    "semantic_method": "paperrank-v2-uniform",
+    "config": {
+      "variant": "b",
+      "alpha": 0.08,
+      "width": 64,
+      "projection": 32,
+      "dropout": 0.18,
+      "structure": false,
+      "residual": true
+    },
+    "encoder_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "reranker_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "reranker": "Qwen/Qwen3-Reranker-0.6B"
+  },
+  "pipeline": {
+    "candidates": {
+      "mode": "reconstructed",
+      "raw_count": 261,
+      "candidate_count": 258
+    },
+    "candidate_sha256": "40d3111b296dca68b8ce6d9d7549bd129fdea0a4a95941d08f58ba774aacb2d5",
+    "rrf_k": 60,
+    "candidate_budget": 30,
+    "paragraph_id": "p0004-0003",
+    "section": [
+      "3. Segment Anything Model"
+    ],
+    "matched_uniform_comparison": {
+      "qwen_rank": 2,
+      "v2_rank": 1,
+      "qwen_cosine": 0.48933595418930054,
+      "residual": 0.07391591370105743,
+      "v2_score": 0.5632518529891968
+    },
+    "hybrid_trace": {
+      "bm25_rank": 1,
+      "semantic_rank": 1,
+      "rrf_score": 0.03278688524590164,
+      "fusion_rank": 1,
+      "reranker_score": 7,
+      "final_rank": 1
+    },
+    "matched_control_trace": {
+      "bm25_rank": 1,
+      "semantic_rank": 2,
+      "rrf_score": 0.03252247488101534,
+      "fusion_rank": 1,
+      "reranker_score": 7.0,
+      "final_rank": 1
+    },
+    "control": "qwen-hybrid",
+    "shortlist_intersection": 25,
+    "in_trained_shortlist_only": [
+      "p0000-0000",
+      "p0017-0008",
+      "p0005-0000",
+      "p0021-0009",
+      "p0000-0018"
+    ],
+    "in_control_shortlist_only": [
+      "p0006-0009",
+      "p0009-0016",
+      "p0022-0003",
+      "p0026-0007",
+      "p0026-0025"
+    ]
+  },
+  "reading": {
+    "first_screen": true,
+    "items": [
+      "an image encoder",
+      "a flexible prompt encoder",
+      "a fast mask decoder"
+    ],
+    "quoted_sentence": "SAM has three components, illustrated in Fig. 4: an image encoder, a flexible prompt encoder, and a fast mask decoder.",
+    "real_pdf_highlight_text_confirmed": true,
+    "source_page": 5,
+    "clicked_source_links": 3,
+    "location_checks": {
+      "page": 5,
+      "boxes": [
+        {
+          "block_id": "b0004-0003",
+          "bbox": [
+            0.07598,
+            0.316,
+            0.47197,
+            0.42398
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "block_id": "b0004-0003",
+          "page_index": 4,
+          "bbox": [
+            0.076,
+            0.316,
+            0.472,
+            0.424
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    "screenshot": "sam-source.png"
+  },
+  "replay": {
+    "shell": "PowerShell at project root",
+    "browser_commands": [
+      "$env:PAPERLENS_E2E_RUN = 'classroom-replay'",
+      "$env:PAPERLENS_E2E_CASES = 'A2-precision-off'",
+      "node frontend/tests/answer-presentation.e2e.mjs"
+    ],
+    "trace_check": "For the same document, question, reconstructed candidates and limit=30, POST the recorded request to /api/documents/{document_sha256}/search with method paperrank-v2-uniform, then qwen-hybrid. Match paragraph_id and candidate_sha256. Cold-run observations used a graceful restart with zero queued or parsing tasks.",
+    "sources": [
+      "paperlens/app.py::Library.rank",
+      "paperlens/ranking/hybrid.py::search_hybrid",
+      "paperlens/ranking/hybrid.py::fuse_ranks",
+      "paperlens/ranking/hybrid.py::rerank_rows",
+      "paperlens/rank_v2/runtime.py::ExperimentalRanker.load_model",
+      "paperlens/rank_v2/runtime.py::ExperimentalRanker.compare"
+    ]
+  }
+}
