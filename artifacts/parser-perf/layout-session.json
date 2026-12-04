@@ -1,0 +1,237 @@
+{
+  "process": 30300,
+  "interpreter": "D:\\Projects\\PaperLens\\.venv-parser\\Scripts\\python.exe",
+  "model": "PP-DocLayoutV2",
+  "onnxruntime": "1.24.4",
+  "device_requested": "gpu",
+  "document_sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+  "page": 1,
+  "input_render_size": [
+    980,
+    1268
+  ],
+  "providers": [
+    "DmlExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "selected": "OnnxSelection(device='gpu', adapter=GpuAdapter(kind='unknown', kind_source='d3d12', unified_memory=None, index=0, luid='00000000:0001679d', name='NVIDIA GeForce RTX 5080 Laptop GPU', vendor_id=4318, device_id=11353, preference=0, dedicated_memory_bytes=16780361728), reason='configured_gpu', backend='dml')",
+  "session_init_s": 7.4275,
+  "predict_seconds": [
+    8.1836,
+    0.1348
+  ],
+  "box_counts": [
+    17,
+    17
+  ],
+  "ort_profile_kernel_event_counts": {
+    "DmlExecutionProvider": 2834,
+    "CPUExecutionProvider": 354
+  },
+  "profile_filename": "layout-gpu_2026-12-04_13-16-58.json",
+  "profile_sha256": "fa5a44cf4b71143a37d6df53c44c5eb49d41544bb677b100eca4f79056f0e820",
+  "raw_profile_directory": ".local/parser-perf/environment",
+  "inputs": "Current upload, page 1 rendered at 1.6x with PyMuPDF; no parsed result used. Same image predicted twice in one new PPDocLayoutV2LayoutModelONNX session.",
+  "event_definition": "Number of trace events with cat=Node and args.provider, counted across both predictions. These are kernel event counts, not GPU time share.",
+  "timing_note": "Separately instrumented model check under the original busy workload. Not a per-page whole-parser benchmark.",
+  "hardware_info": {
+    "cpu": {
+      "command": ".venv-parser/Scripts/mineru-kit.exe hardware info --json",
+      "source_sha256": "120cf2710f25f194d8f446ecba430cba9fea5190e44603d488f8caca2f653334",
+      "mineru": "4.3.0",
+      "python": {
+        "version": "3.12.10",
+        "executable": "D:\\Projects\\PaperLens\\.venv-parser\\Scripts\\python.exe"
+      },
+      "effective": {
+        "model.small_backend": {
+          "value": "onnx",
+          "source": "env"
+        },
+        "model.onnx_device": {
+          "value": "cpu",
+          "source": "env"
+        },
+        "model.vlm.engine": {
+          "value": "llama-cpp",
+          "source": "env"
+        }
+      },
+      "runtime_status": {
+        "selection": {
+          "status": "ok",
+          "error": null
+        },
+        "torch": {
+          "status": "not_installed",
+          "error": null
+        },
+        "onnx": {
+          "status": "timeout",
+          "error": "Probe exceeded 15 seconds"
+        },
+        "llama-cpp": {
+          "status": "timeout",
+          "error": "Probe exceeded 15 seconds"
+        },
+        "dxgi": {
+          "status": "timeout",
+          "error": "Probe exceeded 15 seconds"
+        }
+      },
+      "onnx": null,
+      "warnings": [
+        "onnx: Probe exceeded 15 seconds",
+        "llama-cpp: Probe exceeded 15 seconds",
+        "dxgi: Probe exceeded 15 seconds"
+      ]
+    },
+    "gpu": {
+      "command": ".venv-parser/Scripts/mineru-kit.exe hardware info --json",
+      "source_sha256": "4b8057ec316d3f71ad0e937e6e8d2f0dafd214ac1ddde2a47108c1f58679225a",
+      "mineru": "4.3.0",
+      "python": {
+        "version": "3.12.10",
+        "executable": "D:\\Projects\\PaperLens\\.venv-parser\\Scripts\\python.exe"
+      },
+      "effective": {
+        "model.small_backend": {
+          "value": "onnx",
+          "source": "env"
+        },
+        "model.onnx_device": {
+          "value": "gpu",
+          "source": "env"
+        },
+        "model.vlm.engine": {
+          "value": "llama-cpp",
+          "source": "env"
+        }
+      },
+      "runtime_status": {
+        "selection": {
+          "status": "ok",
+          "error": null
+        },
+        "torch": {
+          "status": "not_installed",
+          "error": null
+        },
+        "onnx": {
+          "status": "ok",
+          "error": null
+        },
+        "llama-cpp": {
+          "status": "timeout",
+          "error": "Probe exceeded 15 seconds"
+        },
+        "dxgi": {
+          "status": "timeout",
+          "error": "Probe exceeded 15 seconds"
+        }
+      },
+      "onnx": {
+        "version": "1.24.4",
+        "module_path": "D:\\Projects\\PaperLens\\.venv-parser\\Lib\\site-packages\\onnxruntime\\__init__.py",
+        "providers": [
+          "DmlExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "backend": "dml",
+        "adapters": [
+          {
+            "kind": "unknown",
+            "kind_source": "d3d12",
+            "unified_memory": null,
+            "index": 0,
+            "luid": "00000000:0001679d",
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "vendor_id": 4318,
+            "device_id": 11353,
+            "preference": 0,
+            "dedicated_memory_bytes": 16780361728
+          },
+          {
+            "kind": "unknown",
+            "kind_source": "d3d12",
+            "unified_memory": null,
+            "index": 1,
+            "luid": "00000000:00019cb4",
+            "name": "Intel(R) Graphics",
+            "vendor_id": 32902,
+            "device_id": 32103,
+            "preference": 1,
+            "dedicated_memory_bytes": 134217728
+          },
+          {
+            "kind": "unknown",
+            "kind_source": "d3d12",
+            "unified_memory": null,
+            "index": 2,
+            "luid": "00000000:00025f3a",
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "vendor_id": 4318,
+            "device_id": 11353,
+            "preference": 3,
+            "dedicated_memory_bytes": 16780361728
+          },
+          {
+            "kind": "unknown",
+            "kind_source": "d3d12",
+            "unified_memory": null,
+            "index": 3,
+            "luid": "00000000:00021d27",
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "vendor_id": 4318,
+            "device_id": 11353,
+            "preference": 4,
+            "dedicated_memory_bytes": 16780361728
+          }
+        ],
+        "selected_adapter": {
+          "kind": "unknown",
+          "kind_source": "d3d12",
+          "unified_memory": null,
+          "index": 0,
+          "luid": "00000000:0001679d",
+          "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+          "vendor_id": 4318,
+          "device_id": 11353,
+          "preference": 0,
+          "dedicated_memory_bytes": 16780361728
+        },
+        "selected_device": {
+          "device": "gpu",
+          "adapter": {
+            "kind": "unknown",
+            "kind_source": "d3d12",
+            "unified_memory": null,
+            "index": 0,
+            "luid": "00000000:0001679d",
+            "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "vendor_id": 4318,
+            "device_id": 11353,
+            "preference": 0,
+            "dedicated_memory_bytes": 16780361728
+          },
+          "reason": "configured_gpu",
+          "backend": "dml"
+        }
+      },
+      "warnings": [
+        "llama-cpp: Probe exceeded 15 seconds",
+        "dxgi: Probe exceeded 15 seconds"
+      ]
+    }
+  },
+  "source_model_sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac",
+  "model_runtime_log": [
+    "2026-12-04 13:16:58.960 +08:00 | INFO     | mineru.model.runtime.device_state:resolve_runtime_device:68 - Runtime device selected: backend=onnx, mode=gpu, reason=configured_gpu",
+    "2026-12-04 13:17:05.810 +08:00 | INFO     | mineru.model.runtime.onnx:ort_session:216 - ONNX session ready: kind=layout, providers=['DmlExecutionProvider', 'CPUExecutionProvider'], gpu=GpuAdapter(kind='unknown', kind_source='d3d12', unified_memory=None, index=0, luid='00000000:0001679d', name='NVIDIA GeForce RTX 5080 Laptop GPU', vendor_id=4318, device_id=11353, preference=0, dedicated_memory_bytes=16780361728), metacommands=True, init_s=6.850"
+  ],
+  "official_references": [
+    "https://opendatalab.github.io/MinerU/usage/tiers/",
+    "https://opendatalab.github.io/MinerU/faq/"
+  ],
+  "dependency_changes": []
+}

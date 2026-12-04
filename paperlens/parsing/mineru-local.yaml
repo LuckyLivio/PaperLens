@@ -1,7 +1,7 @@
 model:
   source: local
   small_backend: onnx
-  onnx_device: cpu
+  onnx_device: auto
   vlm:
     engine: llama-cpp
 llm_aided:

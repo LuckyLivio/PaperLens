@@ -1,0 +1,16 @@
+{
+  "verified_utc": "2026-12-04T05:25:59.417539+00:00",
+  "official_url": "http://127.0.0.1:8765",
+  "runtime": {
+    "version": "1.0.0",
+    "status": "ok",
+    "parser_tier": "standard",
+    "parser_device_requested": "gpu"
+  },
+  "server_pid_after_restart": 32000,
+  "library_rows_ready": 5,
+  "other_rows_same_profile_and_state": 4,
+  "current_pdf_complete_and_parse_log_unchanged_after_restart": true,
+  "old_raw_archive_preserved": true,
+  "unexpected_traceback": false
+}

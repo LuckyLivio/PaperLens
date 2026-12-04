@@ -1,0 +1,275 @@
+{
+  "method": "Windows PDH GPU Engine / Utilization Percentage and GPU Process Memory / Dedicated Usage, sampled at ~1 s intervals for the in-process worker PID from the actual production parser log. Stage labels are the most recent emitted progress line at each observation. Values are sampled, not the hardware allocation peak. Missing counters mean no available sample.",
+  "pid": 34196,
+  "process_module": "paperlens.parsing.mineru_worker",
+  "adapter_luid": "00000000:0001679d",
+  "adapter_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "sampled_high_dedicated_mib": 3290.26,
+  "sampled_high_3d_percent": 82.725,
+  "samples": [
+    {
+      "utc": "2026-12-04T05:21:52.1823417Z",
+      "last_reported_phase": "model initialization",
+      "dedicated_bytes": 1262649344,
+      "highest_active_engine_percent": {
+        "3d": 0.203,
+        "copy": 0.61
+      }
+    },
+    {
+      "utc": "2026-12-04T05:21:53.2146352Z",
+      "last_reported_phase": "model initialization",
+      "dedicated_bytes": 1973469184,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:21:54.2255306Z",
+      "last_reported_phase": "model initialization",
+      "dedicated_bytes": 2254118912,
+      "highest_active_engine_percent": {
+        "3d": 0.189,
+        "copy": 0.539
+      }
+    },
+    {
+      "utc": "2026-12-04T05:21:55.2519007Z",
+      "last_reported_phase": "model initialization",
+      "dedicated_bytes": 2254118912,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:21:56.2617200Z",
+      "last_reported_phase": "Layout Predict",
+      "dedicated_bytes": 3037630464,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:21:57.2766008Z",
+      "last_reported_phase": "Layout Predict",
+      "dedicated_bytes": 3089403904,
+      "highest_active_engine_percent": {
+        "3d": 21.82,
+        "copy": 0.171
+      }
+    },
+    {
+      "utc": "2026-12-04T05:21:58.3009405Z",
+      "last_reported_phase": "Layout Predict",
+      "dedicated_bytes": 3089403904,
+      "highest_active_engine_percent": {
+        "3d": 21.486
+      }
+    },
+    {
+      "utc": "2026-12-04T05:21:59.3265028Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3119349760,
+      "highest_active_engine_percent": {
+        "3d": 8.673,
+        "copy": 0.055
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:00.3373970Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3133259776,
+      "highest_active_engine_percent": {
+        "3d": 45.085,
+        "copy": 0.015
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:01.3530169Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3275239424,
+      "highest_active_engine_percent": {
+        "3d": 65.814,
+        "copy": 0.012
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:02.3777196Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3306901504,
+      "highest_active_engine_percent": {
+        "3d": 54.462,
+        "copy": 0.04
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:03.4008288Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3317440512,
+      "highest_active_engine_percent": {
+        "3d": 82.725,
+        "copy": 0.074
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:04.4182278Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3317448704,
+      "highest_active_engine_percent": {
+        "3d": 49.438,
+        "copy": 0.074
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:05.4324214Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3317448704,
+      "highest_active_engine_percent": {
+        "3d": 51.845,
+        "copy": 0.042
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:06.4454337Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3331944448,
+      "highest_active_engine_percent": {
+        "3d": 55.203,
+        "copy": 0.099
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:07.4647938Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3331944448,
+      "highest_active_engine_percent": {
+        "3d": 54.184,
+        "copy": 0.028
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:08.4778248Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3331944448,
+      "highest_active_engine_percent": {
+        "3d": 53.43,
+        "copy": 0.031
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:09.4917361Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3331944448,
+      "highest_active_engine_percent": {
+        "3d": 57.485,
+        "copy": 0.053
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:10.5092671Z",
+      "last_reported_phase": "VLM Predict",
+      "dedicated_bytes": 3331944448,
+      "highest_active_engine_percent": {
+        "3d": 46.23,
+        "copy": 0.054
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:11.5221956Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3331944448,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:12.5374987Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3331952640,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:13.5519621Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3331952640,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:14.5790798Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3331952640,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:15.5950924Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3340357632,
+      "highest_active_engine_percent": {
+        "copy": 0.025
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:16.6074250Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {
+        "copy": 0.011
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:17.6194089Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:18.6418690Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:19.6554247Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:20.6839625Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:21.6989598Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:22.7132820Z",
+      "last_reported_phase": "OCR-det",
+      "dedicated_bytes": 3384594432,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:23.7279061Z",
+      "last_reported_phase": "OCR-rec Predict",
+      "dedicated_bytes": 3450089472,
+      "highest_active_engine_percent": {
+        "3d": 0.178,
+        "copy": 0.008
+      }
+    },
+    {
+      "utc": "2026-12-04T05:22:24.7517788Z",
+      "last_reported_phase": "OCR-rec Predict",
+      "dedicated_bytes": 3450089472,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:25.7664622Z",
+      "last_reported_phase": "OCR-rec Predict",
+      "dedicated_bytes": 1270505472,
+      "highest_active_engine_percent": {}
+    },
+    {
+      "utc": "2026-12-04T05:22:26.7967462Z",
+      "last_reported_phase": "Completed 30 pages, 261 paragraphs, 577 source blocks in 38.626s",
+      "dedicated_bytes": null,
+      "highest_active_engine_percent": {}
+    }
+  ]
+}

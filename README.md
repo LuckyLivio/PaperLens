@@ -14,7 +14,7 @@ PaperLens 是本地运行的英文论文证据检索工作台。导入学术 PDF
 
 启动地址为 [本地工作台](http://127.0.0.1:8765/)。把 PDF 拖入左侧文献库，或点击 **Import PDF**。出现 **Ready** 后，在 **Evidence** 输入英文问题。点击结果定位原文。已准备本机演示缓存时，可以先打开标有 **Cached** 的公开 BLEU 示例。示例复用解析结果，检索按钮仍在本机执行模型。相同 PDF 与解析配置会复用缓存。
 
-默认使用 MinerU Standard CPU 档位。可用 `-Tier basic` 选择已验证的较快 MinerU 档位，或用 `-Tier native` 仅提取 PDF 内嵌文本与位置。使用 `-Library` 时应指定项目下的独立文献库。停止服务会结束当前解析子进程。等候或中断的任务在应用重启后重新入队。PDF 上限为 48 MiB 和 150 页。
+Windows 工作台默认使用 MinerU Standard，向独立解析器请求 GPU。本机实测布局与 OCR 识别使用 RTX 5080 DirectML，Standard 视觉语言模型使用同卡的 Vulkan 后端，OCR 检测仍走 CPU。文献详情显示该次解析观察到的实际设备。显式回退可用 `.\start.ps1 -ParserDevice cpu`。可用 `-Tier basic` 选择小模型档，或用 `-Tier native` 提取 PDF 内嵌文本与位置。停止服务会结束当前解析子进程；重启后恢复未完成任务并保留同档完整结果及其原设备记录。PDF 上限为 48 MiB 和 150 页。[同篇实测与回归](docs/PARSER_PERFORMANCE.md)
 
 ## 工作台快速导航
 

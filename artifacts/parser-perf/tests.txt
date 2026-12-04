@@ -1,0 +1,7 @@
+.\test.ps1
+75 passed, 6 warnings in 9.65s
+Ran 5 tests in 0.085s
+OK
+ℹ pass 7
+ℹ fail 0
+✓ built in 373ms

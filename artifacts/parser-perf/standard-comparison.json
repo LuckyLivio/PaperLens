@@ -1,0 +1,560 @@
+{
+  "document_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+  "same_input_bytes": 15644599,
+  "clock": "seconds per uncached parser invocation; excludes queue, API and post-ready ranking",
+  "runs": {
+    "original_cpu": {
+      "pid": 35740,
+      "tier": "standard",
+      "pages_1_based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "paragraphs": 261,
+      "source_blocks": 577,
+      "parse_seconds": 534.118,
+      "mean_seconds_per_page": 17.8039,
+      "mineru_infer_seconds": 526.912072,
+      "tqdm_ocr_det_last": [
+        "552",
+        "552",
+        "00:11"
+      ],
+      "runtime": {
+        "requested_device": "cpu",
+        "onnx_selection": {
+          "device": "cpu",
+          "reason": "configured_cpu"
+        },
+        "onnx_sessions": [
+          {
+            "kind": "ocr_det",
+            "providers": [
+              "CPUExecutionProvider"
+            ],
+            "device": "cpu",
+            "adapter": null,
+            "init_seconds": 0.046,
+            "reason": "configured_cpu"
+          },
+          {
+            "kind": "ocr_rec",
+            "providers": [
+              "CPUExecutionProvider"
+            ],
+            "device": "cpu",
+            "adapter": null,
+            "init_seconds": 0.071,
+            "reason": "configured_cpu"
+          },
+          {
+            "kind": "layout",
+            "providers": [
+              "CPUExecutionProvider"
+            ],
+            "device": "cpu",
+            "adapter": null,
+            "init_seconds": 0.95,
+            "reason": "configured_cpu"
+          }
+        ],
+        "vlm": {
+          "policy": "cpu",
+          "policy_reason": "onnx_configured_cpu",
+          "backend": null,
+          "native_device": null,
+          "adapter": null,
+          "reason": null,
+          "offloaded_layers": null,
+          "total_layers": null,
+          "projector_backend": null,
+          "projector_file": null,
+          "init_seconds": 2.97,
+          "device": "unreported"
+        },
+        "progress": [
+          {
+            "stage": "Layout Predict",
+            "completed": 30,
+            "total": 30,
+            "unit": "pages",
+            "elapsed_seconds": 20
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 9,
+            "total": 9,
+            "unit": "items",
+            "elapsed_seconds": 406
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 12,
+            "total": 12,
+            "unit": "items",
+            "elapsed_seconds": 80
+          },
+          {
+            "stage": "OCR-rec Predict",
+            "completed": 1,
+            "total": 1,
+            "unit": "items",
+            "elapsed_seconds": 0
+          }
+        ]
+      },
+      "observed_native_lines": [],
+      "log_sha256": "001c3c5477734dba0e75b75e8ffbd8f87e76a897fa284a28b21f3591276951c5",
+      "normalized_output_sha256": "c37cd41c8425addc3b97cee69560e0e4546b5fdd5c8f06bf86224f6113a5eae5"
+    },
+    "representative_gpu": {
+      "pid": 33404,
+      "tier": "standard",
+      "pages_1_based": [
+        1,
+        7,
+        16
+      ],
+      "paragraphs": 29,
+      "source_blocks": 55,
+      "parse_seconds": 46.31,
+      "mean_seconds_per_page": 15.4367,
+      "mineru_infer_seconds": 25.067803,
+      "tqdm_ocr_det_last": [
+        "46",
+        "46",
+        "00:02"
+      ],
+      "runtime": {
+        "requested_device": "gpu",
+        "onnx_selection": {
+          "device": "gpu",
+          "reason": "configured_gpu"
+        },
+        "onnx_sessions": [
+          {
+            "kind": "ocr_det",
+            "providers": [
+              "CPUExecutionProvider"
+            ],
+            "device": "cpu",
+            "adapter": null,
+            "init_seconds": 0.041,
+            "reason": "Windows OCR detection CPU path"
+          },
+          {
+            "kind": "ocr_rec",
+            "providers": [
+              "DmlExecutionProvider",
+              "CPUExecutionProvider"
+            ],
+            "device": "gpu",
+            "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "init_seconds": 0.465,
+            "reason": "configured_gpu"
+          },
+          {
+            "kind": "layout",
+            "providers": [
+              "DmlExecutionProvider",
+              "CPUExecutionProvider"
+            ],
+            "device": "gpu",
+            "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "init_seconds": 5.161,
+            "reason": "configured_gpu"
+          }
+        ],
+        "vlm": {
+          "policy": "gpu",
+          "policy_reason": "onnx_configured_gpu",
+          "backend": "Vulkan",
+          "native_device": "Vulkan0",
+          "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+          "reason": null,
+          "offloaded_layers": 25,
+          "total_layers": 25,
+          "projector_backend": "Vulkan0",
+          "projector_file": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+          "init_seconds": 7.61,
+          "device": "gpu"
+        },
+        "progress": [
+          {
+            "stage": "Layout Predict",
+            "completed": 3,
+            "total": 3,
+            "unit": "pages",
+            "elapsed_seconds": 1
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 1,
+            "total": 1,
+            "unit": "items",
+            "elapsed_seconds": 13
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 4,
+            "total": 4,
+            "unit": "items",
+            "elapsed_seconds": 2
+          }
+        ]
+      },
+      "observed_native_lines": [
+        "0.00.363.401 I mineru-llama-cpp: selected Vulkan0 (NVIDIA GeForce RTX 5080 Laptop GPU), backend=Vulkan",
+        "0.01.637.546 I load_tensors: offloaded 25/25 layers to GPU",
+        "0.01.972.622 I load_tensors: offloaded 25/25 layers to GPU",
+        "0.07.283.607 I mtmd_backends: using Vulkan0 backend"
+      ],
+      "log_sha256": "47ca0923baff5c429716f334591f6c604683823295b66eac5b397921b2c88995",
+      "normalized_output_sha256": "b111862f8823eac7e561deea8df8617ec66e5fd0d77cdffee975e442ff15be3a"
+    },
+    "independent_gpu": {
+      "pid": 37604,
+      "tier": "standard",
+      "pages_1_based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "paragraphs": 261,
+      "source_blocks": 577,
+      "parse_seconds": 46.302,
+      "mean_seconds_per_page": 1.5434,
+      "mineru_infer_seconds": 37.659132,
+      "tqdm_ocr_det_last": [
+        "552",
+        "552",
+        "00:10"
+      ],
+      "runtime": {
+        "requested_device": "gpu",
+        "onnx_selection": {
+          "device": "gpu",
+          "reason": "configured_gpu"
+        },
+        "onnx_sessions": [
+          {
+            "kind": "ocr_det",
+            "providers": [
+              "CPUExecutionProvider"
+            ],
+            "device": "cpu",
+            "adapter": null,
+            "init_seconds": 0.028,
+            "reason": "Windows OCR detection CPU path"
+          },
+          {
+            "kind": "ocr_rec",
+            "providers": [
+              "DmlExecutionProvider",
+              "CPUExecutionProvider"
+            ],
+            "device": "gpu",
+            "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "init_seconds": 0.311,
+            "reason": "configured_gpu"
+          },
+          {
+            "kind": "layout",
+            "providers": [
+              "DmlExecutionProvider",
+              "CPUExecutionProvider"
+            ],
+            "device": "gpu",
+            "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "init_seconds": 1.019,
+            "reason": "configured_gpu"
+          }
+        ],
+        "vlm": {
+          "policy": "gpu",
+          "policy_reason": "onnx_configured_gpu",
+          "backend": "Vulkan",
+          "native_device": "Vulkan0",
+          "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+          "reason": null,
+          "offloaded_layers": 25,
+          "total_layers": 25,
+          "projector_backend": "Vulkan0",
+          "projector_file": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+          "init_seconds": 2.91,
+          "device": "gpu"
+        },
+        "progress": [
+          {
+            "stage": "Layout Predict",
+            "completed": 30,
+            "total": 30,
+            "unit": "pages",
+            "elapsed_seconds": 2
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 9,
+            "total": 9,
+            "unit": "items",
+            "elapsed_seconds": 16
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 12,
+            "total": 12,
+            "unit": "items",
+            "elapsed_seconds": 0
+          },
+          {
+            "stage": "OCR-rec Predict",
+            "completed": 1,
+            "total": 1,
+            "unit": "items",
+            "elapsed_seconds": 0
+          }
+        ]
+      },
+      "observed_native_lines": [
+        "0.00.157.953 I mineru-llama-cpp: selected Vulkan0 (NVIDIA GeForce RTX 5080 Laptop GPU), backend=Vulkan",
+        "0.00.623.212 I load_tensors: offloaded 25/25 layers to GPU",
+        "0.00.860.649 I load_tensors: offloaded 25/25 layers to GPU",
+        "0.02.776.966 I mtmd_backends: using Vulkan0 backend"
+      ],
+      "log_sha256": "47dfe0a308e3e2379ac84ba2c33820c24b758f450ac789ab4eb1e02d547d6726",
+      "normalized_output_sha256": "2ba5399f47bf3f31c9933fe8c24a66787213101d49efb64b0d65ef317360f637"
+    },
+    "production_gpu": {
+      "pid": 34196,
+      "tier": "standard",
+      "pages_1_based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "paragraphs": 261,
+      "source_blocks": 577,
+      "parse_seconds": 38.626,
+      "mean_seconds_per_page": 1.2875,
+      "mineru_infer_seconds": 30.49322,
+      "tqdm_ocr_det_last": [
+        "552",
+        "552",
+        "00:10"
+      ],
+      "runtime": {
+        "requested_device": "gpu",
+        "onnx_selection": {
+          "device": "gpu",
+          "reason": "configured_gpu"
+        },
+        "onnx_sessions": [
+          {
+            "kind": "ocr_det",
+            "providers": [
+              "CPUExecutionProvider"
+            ],
+            "device": "cpu",
+            "adapter": null,
+            "init_seconds": 0.025,
+            "reason": "Windows OCR detection CPU path"
+          },
+          {
+            "kind": "ocr_rec",
+            "providers": [
+              "DmlExecutionProvider",
+              "CPUExecutionProvider"
+            ],
+            "device": "gpu",
+            "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "init_seconds": 0.304,
+            "reason": "configured_gpu"
+          },
+          {
+            "kind": "layout",
+            "providers": [
+              "DmlExecutionProvider",
+              "CPUExecutionProvider"
+            ],
+            "device": "gpu",
+            "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+            "init_seconds": 0.953,
+            "reason": "configured_gpu"
+          }
+        ],
+        "vlm": {
+          "policy": "gpu",
+          "policy_reason": "onnx_configured_gpu",
+          "backend": "Vulkan",
+          "native_device": "Vulkan0",
+          "adapter": "NVIDIA GeForce RTX 5080 Laptop GPU",
+          "reason": null,
+          "offloaded_layers": null,
+          "total_layers": null,
+          "projector_backend": null,
+          "projector_file": "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf",
+          "init_seconds": 2.89,
+          "device": "gpu"
+        },
+        "progress": [
+          {
+            "stage": "Layout Predict",
+            "completed": 30,
+            "total": 30,
+            "unit": "pages",
+            "elapsed_seconds": 2
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 9,
+            "total": 9,
+            "unit": "items",
+            "elapsed_seconds": 10
+          },
+          {
+            "stage": "VLM Predict",
+            "completed": 12,
+            "total": 12,
+            "unit": "items",
+            "elapsed_seconds": 0
+          },
+          {
+            "stage": "OCR-rec Predict",
+            "completed": 1,
+            "total": 1,
+            "unit": "items",
+            "elapsed_seconds": 0
+          }
+        ]
+      },
+      "observed_native_lines": [
+        "0.00.169.748 I mineru-llama-cpp: selected Vulkan0 (NVIDIA GeForce RTX 5080 Laptop GPU), backend=Vulkan"
+      ],
+      "log_sha256": "d682917bbfa1154f8d8425e5684ecc90accfe2859057695080f922cc762e0180",
+      "normalized_output_sha256": "4255edc94f7a698604c147476ebc6fce5c0b5d04ec504a9e2f59d6b6c6af2c9a"
+    }
+  },
+  "observed_cpu_over_gpu_ratio": {
+    "independent_gpu": 11.536,
+    "production_gpu": 13.828
+  },
+  "hardware_info_idle": {
+    "python": {
+      "version": "3.12.10",
+      "executable": "D:\\Projects\\PaperLens\\.venv-parser\\Scripts\\python.exe"
+    },
+    "mineru": {
+      "version": "4.3.0",
+      "module_path": "D:\\Projects\\PaperLens\\.venv-parser\\Lib\\site-packages\\mineru\\__init__.py"
+    },
+    "runtime_probes": {
+      "selection": "ok",
+      "torch": "not_installed",
+      "onnx": "ok",
+      "llama-cpp": "ok",
+      "dxgi": "ok"
+    },
+    "effective_settings": {
+      "model.small_backend": {
+        "value": "onnx",
+        "source": "env"
+      },
+      "model.onnx_device": {
+        "value": "gpu",
+        "source": "env"
+      },
+      "model.vlm.engine": {
+        "value": "llama-cpp",
+        "source": "env"
+      }
+    },
+    "remote_vlm": {
+      "enabled": false,
+      "source": "default"
+    },
+    "reported_warnings": []
+  },
+  "unaffected_other_library_rows": 4
+}

@@ -165,14 +165,15 @@ def _native_middle(source: Path, selected: list[int]) -> dict:
 def _run_mineru(
     source: Path, output: Path, pages: str, tier: str, device: str, home: Path, log,
 ) -> tuple[dict, dict]:
-    cli = Path(sys.executable).with_name("mineru-kit.exe" if os.name == "nt" else "mineru-kit")
     temporary = output / "raw.pending.zip"
     temporary.unlink(missing_ok=True)
     args = [
-        str(cli), "parse", str(source), "-o", str(temporary),
+        sys.executable, "-m", "paperlens.parsing.mineru_worker", "parse", str(source), "-o", str(temporary),
         "--format", "zip", "--tier", tier, "--pages", pages,
     ]
     environment = mineru_environment(home, device)
+    log.flush()
+    log_offset = os.fstat(log.fileno()).st_size
     log.write(f"$ {subprocess.list2cmdline(args)}\n")
     log.write(f"Local models {environment['MINERU_HOME']}; requested ONNX device {device}\n")
     log.flush()
@@ -182,12 +183,14 @@ def _run_mineru(
     archive = output / "raw.zip"
     temporary.replace(archive)
     raw = _middle_from_zip(archive)
+    from .device_report import parser_device_report
+
     metadata = {
         "name": "MinerU",
         "version": importlib.metadata.version("mineru"),
         "tier": tier,
         "backend": "onnx + llama.cpp" if tier == "standard" else "onnx",
-        "device": "cpu" if device == "cpu" else "gpu requested; see parser.log for per-model devices",
+        **parser_device_report(output / "parser.log", log_offset, tier, device),
         "model_source": "local",
         "archive": archive.name,
     }
@@ -240,7 +243,8 @@ def main() -> int:
     cli.add_argument("output", type=Path)
     cli.add_argument("--pages", default="all")
     cli.add_argument("--tier", choices=("standard", "basic", "native"), default="standard")
-    cli.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
+    cli.add_argument("--device", choices=("auto", "cpu", "gpu"),
+                     default=os.environ.get("PAPERLENS_PARSER_DEVICE", "gpu" if os.name == "nt" else "auto"))
     args = cli.parse_args()
     try:
         result = run(args.source, args.output, args.pages, args.tier, args.device)

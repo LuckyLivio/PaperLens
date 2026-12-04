@@ -1,6 +1,6 @@
 # 本地 PDF 解析与原文定位
 
-PaperLens 在 Windows 的独立 Python 3.12 环境运行 MinerU 4.3.0 基础包。已验收配置为 Standard，ONNX 小模型与 llama.cpp Q8_0 视觉语言模型均在 CPU 上执行。运行过程启用本地模型来源，并关闭版本查询、遥测和辅助 LLM 处理。后台服务可以同一时间持有 Qwen 的 CUDA 推理模型，CPU 解析无需再分配显存。
+PaperLens 在 Windows 的独立 Python 3.12 环境运行 MinerU 4.3.0 基础包。生产 Standard 对新任务默认请求 GPU。本机使用 ONNX DirectML 运行布局和 OCR 识别，使用 llama.cpp Vulkan 运行 Q8_0 视觉语言模型。原始 PDF 渲染和 Windows OCR 检测仍使用 CPU。CLI 和后台服务都从该解析进程的原生日志读取各模型实际设备。保留本地权重、断网推理和单队列执行。[当前设备与性能实测](PARSER_PERFORMANCE.md)
 
 ## 安装及核验
 
@@ -24,7 +24,7 @@ $mineruKit = '.\.venv-parser\Scripts\mineru-kit.exe'
 $env:PAPERLENS_PARSER_HOME = $parserCache
 $env:MINERU_HOME = "$parserCache\mineru"
 $env:MINERU_CONFIG = (Resolve-Path 'paperlens\parsing\mineru-local.yaml').Path
-$env:MINERU_MODEL_ONNX_DEVICE = 'cpu'
+$env:MINERU_MODEL_ONNX_DEVICE = 'gpu'
 $env:MINERU_UPDATE_CHECK_ENABLED = 'false'
 $env:HF_HOME = "$parserCache\hf"
 $env:HF_HUB_DISABLE_TELEMETRY = '1'
@@ -34,6 +34,7 @@ $env:MODELSCOPE_CACHE = "$parserCache\modelscope"
 $env:MINERU_MODEL_SOURCE = 'local'
 $env:HF_HUB_OFFLINE = '1'
 & $mineruKit models verify --tier standard --small-backend onnx --vlm-engine llama-cpp
+& $mineruKit hardware info --json
 & $parserPython scripts\record_parser_models.py $parserCache artifacts\parser
 ```
 

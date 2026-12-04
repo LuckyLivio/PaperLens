@@ -168,9 +168,13 @@ class Library:
     def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir,
                  pdf_selection=ROOT / "artifacts" / "v3" / "selection.json",
                  hybrid_selection=HYBRID_SELECTION,
-                 assembly_selection=ROOT / "artifacts" / "v5" / "selection.json"):
+                 assembly_selection=ROOT / "artifacts" / "v5" / "selection.json", parser_device=None):
         self.directory = directory
         self.tier = tier
+        self.parser_device = parser_device or os.environ.get(
+            "PAPERLENS_PARSER_DEVICE", "gpu" if os.name == "nt" else "auto")
+        if self.parser_device not in {"auto", "cpu", "gpu"}:
+            raise ValueError("PAPERLENS_PARSER_DEVICE must be auto, cpu or gpu")
         self.parser_python = parser_python
         self.model_dir = model_dir
         self.embeddings = embeddings
@@ -208,24 +212,23 @@ class Library:
                                      ("cached", "INTEGER NOT NULL DEFAULT 0")):
                 if name not in columns:
                     db.execute(f"ALTER TABLE documents ADD COLUMN {name} {definition}")
-            db.execute("""UPDATE documents SET state='queued', profile=?, error=NULL
-                WHERE sample=0 AND (profile<>? OR state='parsing')""", (self.profile, self.profile))
+            db.execute("""UPDATE documents SET state='queued', profile=?, error=NULL, cached=0
+                WHERE sample=0 AND state IN ('queued', 'parsing')""", (self.profile,))
             for row in db.execute("SELECT id, profile, sample FROM documents WHERE state='ready'").fetchall():
-                try:
-                    if self.result(row["id"], row["profile"]).get("id") == row["id"]:
-                        continue
-                except HTTPException:
-                    pass
+                if self.usable_parse(row["id"], row["profile"], sample=bool(row["sample"])):
+                    continue
                 if row["sample"]:
                     db.execute("UPDATE documents SET state='failed', error=? WHERE id=?",
                                ("已缓存示例缺少解析文件，请从示例入口重新打开。", row["id"]))
                 else:
-                    db.execute("UPDATE documents SET state='queued' WHERE id=?", (row["id"],))
+                    db.execute("UPDATE documents SET state='queued', profile=?, error=NULL, cached=0 WHERE id=?",
+                               (self.profile, row["id"]))
             for row in db.execute("SELECT id FROM documents WHERE state='queued'"):
                 self.queue.put_nowait(row["id"])
 
     def _profile(self):
-        markers = {"tier": self.tier, "pages": "all", "parser_python": str(self.parser_python)}
+        markers = {"tier": self.tier, "pages": "all", "parser_python": str(self.parser_python),
+                   "requested_device": "cpu" if self.tier == "native" else self.parser_device}
         parser_files = sorted((ROOT / "paperlens" / "parsing").iterdir())
         parser_home = Path(os.environ.get("PAPERLENS_PARSER_HOME", self.cache_root / "parser"))
         parser_files.append(parser_home / f"models-{self.tier}.json")
@@ -233,7 +236,7 @@ class Library:
             if path.suffix not in {".py", ".yaml", ".json"} or not path.is_file():
                 continue
             markers[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-        for name in ("mineru", "mineru_kit", "pymupdf"):
+        for name in ("mineru", "docvortex", "mineru_llama_cpp", "onnxruntime_directml", "pymupdf"):
             pkgs = self.parser_python.parent.parent / "Lib" / "site-packages"
             markers[name] = sorted(path.name for path in pkgs.glob(f"{name}-*.dist-info"))
         return hashlib.sha256(json.dumps(markers, sort_keys=True).encode()).hexdigest()[:24]
@@ -300,9 +303,39 @@ class Library:
         except (OSError, ValueError) as error:
             raise HTTPException(409, "解析缓存无法读取，请重启服务恢复任务") from error
 
+    def usable_parse(self, doc_id, profile, *, sample=False):
+        """Reuse complete same-tier outputs while keeping their original device and provenance."""
+        try:
+            doc = self.result(doc_id, profile)
+            parser = doc["parser"]
+            if (doc["id"] != doc_id or not isinstance(parser, dict)
+                    or not isinstance(doc["paragraphs"], list) or not isinstance(doc["blocks"], list)):
+                return False
+            if sample:
+                return True
+            if "pages" not in parser:
+                # Custom adapters may lack a full MinerU/PyMuPDF manifest. Never
+                # migrate those across profiles or accept an incomplete built-in result.
+                return (profile == self.profile and "source" not in doc
+                        and parser.get("name") not in {"MinerU", "PyMuPDF"})
+            count = doc["source"]["page_count"]
+            if not (parser["tier"] == self.tier and count == len(doc["pages"]) and count > 0
+                    and parser["pages"] == list(range(count)) and doc["source"]["sha256"] == doc_id):
+                return False
+            if parser.get("archive"):
+                archive = self.output_dir(doc_id, profile) / "raw.zip"
+                return archive.is_file() and archive.stat().st_size > 0
+            return True
+        except (HTTPException, KeyError, TypeError, ValueError, OSError):
+            return False
+
     def update(self, doc_id, state, error=None, *, cached=False):
         with self.connect() as db:
-            db.execute("UPDATE documents SET state=?, error=?, cached=? WHERE id=?", (state, error, cached, doc_id))
+            if state == "queued":
+                db.execute("UPDATE documents SET state=?, profile=?, error=?, cached=? WHERE id=?",
+                           (state, self.profile, error, cached, doc_id))
+            else:
+                db.execute("UPDATE documents SET state=?, error=?, cached=? WHERE id=?", (state, error, cached, doc_id))
 
     def rename(self, doc_id, raw_name):
         name = raw_name.strip()
@@ -419,14 +452,9 @@ class Library:
                 self.queue.task_done()
 
     async def parse(self, doc_id):
-        if self.document_json(doc_id).is_file():
-            try:
-                if self.result(doc_id)["id"] == doc_id:
-                    self.update(doc_id, "ready", cached=True)
-                    return
-            except (KeyError, HTTPException):
-                pass
-        self.update(doc_id, "parsing")
+        if self.usable_parse(doc_id, self.profile):
+            self.update(doc_id, "ready", cached=True)
+            return
         output_dir = self.output_dir(doc_id)
         output_dir.mkdir(parents=True, exist_ok=True)
         env = os.environ.copy()
@@ -438,12 +466,13 @@ class Library:
         })
         command = [
             str(self.parser_python), "-m", "paperlens.parsing", str(self.pdf_path(doc_id)),
-            str(output_dir), "--tier", self.tier,
+            str(output_dir), "--tier", self.tier, "--device", self.parser_device,
         ]
         with (output_dir / "worker.log").open("ab") as log:
-            log.write(f"{utc_now()} {subprocess.list2cmdline(command)}\n".encode())
-            log.flush()
             async with self.compute_lock:
+                self.update(doc_id, "parsing")
+                log.write(f"{utc_now()} {subprocess.list2cmdline(command)}\n".encode())
+                log.flush()
                 child = await asyncio.create_subprocess_exec(
                     *command, stdout=log, stderr=log, cwd=ROOT, env=env,
                     creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
@@ -466,8 +495,11 @@ class Library:
                         raise
                     self.update(doc_id, "failed", "本地解析超时，详见 worker.log。")
                     return
-        if code or self.result(doc_id)["id"] != doc_id:
-            self.update(doc_id, "failed", f"本地解析进程退出（{code}）。详见 worker.log。")
+        if code:
+            self.update(doc_id, "failed", f"本地解析进程退出（{code}）。模型运行信息见 parser.log，进程信息见 worker.log。")
+            return
+        if not self.usable_parse(doc_id, self.profile):
+            self.update(doc_id, "failed", "解析进程已结束，但原文标识、页数或输出文件不完整。请检查 parser.log 后重试。")
             return
         self.update(doc_id, "ready")
 
@@ -1041,7 +1073,8 @@ def create_app(library_options=None, serve_ui=True):
             LOG.exception("Could not inspect rank checkpoints")
             info = {"error": "无法读取排序检查点"}
         return {"status": "ok", "version": __version__, "methods": model_methods(info), "model": info,
-                "default_method": info.get("default_method", "bm25"), "parser_tier": lib().tier}
+                "default_method": info.get("default_method", "bm25"), "parser_tier": lib().tier,
+                "parser_device_requested": lib().parser_device}
 
     @app.get("/api/evaluations")
     async def evaluations():

@@ -1,0 +1,20 @@
+{
+  "CPU_standard_vs_production_GPU": {
+    "reference_blocks": 577,
+    "compared_blocks": 577,
+    "matched_block_ids": 577,
+    "exact_block_records": 576,
+    "exact_text_fields": 577,
+    "exact_boxes": 576,
+    "max_abs_normalized_box_difference": 0.001
+  },
+  "separate_GPU_vs_production_GPU": {
+    "reference_blocks": 577,
+    "compared_blocks": 577,
+    "matched_block_ids": 577,
+    "exact_block_records": 577,
+    "exact_text_fields": 577,
+    "exact_boxes": 577,
+    "max_abs_normalized_box_difference": 0.0
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "capture_utc": "2026-12-04T05:20:13.971304+00:00",
+  "upload_bytes": 15644599,
+  "upload_sha256_equals_document_id": true,
+  "created_utc": "2026-12-04T05:05:15.040082+00:00",
+  "worker_log_utc": "2026-12-04T05:11:06.905494+00:00",
+  "queue_to_worker_seconds": 351.865,
+  "earlier_jobs_completed_while_waiting": [
+    {
+      "pages": 32,
+      "seconds": 329.928,
+      "finished_utc": "2026-12-04T05:10:38.615096+00:00"
+    },
+    {
+      "pages": 10,
+      "seconds": 28.027,
+      "finished_utc": "2026-12-04T05:11:06.854200+00:00"
+    }
+  ],
+  "parser_env": "D:\\Projects\\PaperLens\\.venv-parser\\Scripts\\python.exe",
+  "service_env": "D:\\Projects\\PaperLens\\.venv-rank\\Scripts\\python.exe",
+  "launcher_pid": 18468,
+  "actual_inference_pid": 35740,
+  "retrieval_process_pid": 19548,
+  "cpu_time_observation": {
+    "wall_seconds": 153.187,
+    "inference_process_cpu_seconds": 3130.188
+  },
+  "gpu_memory_before": {
+    "retrieval_process_dedicated_bytes": 3430469632,
+    "current_parser_process_counter_present": false
+  },
+  "flags": [
+    "--tier",
+    "standard",
+    "--pages",
+    "all"
+  ],
+  "source_log_evidence": [
+    "2026-12-04 13:11:11.844 +08:00 | INFO     | mineru.model.runtime.onnx_device:resolve_onnx_device:195 - ONNX device selected: OnnxSelection(device='cpu', adapter=None, reason='configured_cpu', backend=None)",
+    "2026-12-04 13:11:11.844 +08:00 | INFO     | mineru.model.runtime.device_state:resolve_runtime_device:68 - Runtime device selected: backend=onnx, mode=cpu, reason=configured_cpu",
+    "2026-12-04 13:11:11.981 +08:00 | INFO     | mineru.model.runtime.onnx:ort_session:216 - ONNX session ready: kind=ocr_det, providers=['CPUExecutionProvider'], gpu=None, metacommands=None, init_s=0.046",
+    "2026-12-04 13:11:12.081 +08:00 | INFO     | mineru.model.runtime.onnx:ort_session:216 - ONNX session ready: kind=ocr_rec, providers=['CPUExecutionProvider'], gpu=None, metacommands=None, init_s=0.071",
+    "2026-12-04 13:11:13.049 +08:00 | INFO     | mineru.model.runtime.onnx:ort_session:216 - ONNX session ready: kind=layout, providers=['CPUExecutionProvider'], gpu=None, metacommands=None, init_s=0.950",
+    "2026-12-04 13:11:13.068 +08:00 | INFO     | mineru.model.vlm.selector:get_vlm_engine:61 - Using llama-cpp-engine as the inference engine for VLM.",
+    "2026-12-04 13:11:13.074 +08:00 | INFO     | mineru.model.runtime.llama_device:resolve_llama_device:61 - llama.cpp device policy: cpu (onnx_configured_cpu)",
+    "2026-12-04 13:11:16.039 +08:00 | INFO     | mineru.model.vlm.runtime:_create_model:440 - get llama-cpp-engine predictor cost: 2.97s",
+    "2026-12-04 13:11:16.039 +08:00 | INFO     | mineru.backend.analysis.pdf.window:_log_processing_window_plan:108 - Hybrid processing-window run. page_count=30, window_size=64, total_windows=1",
+    "2026-12-04 13:11:18.450 +08:00 | INFO     | mineru.backend.analysis.pdf.window:_log_processing_window:116 - Hybrid processing window 1/1: pages 1-30/30 (30 pages)"
+  ],
+  "worker_page_window": 30,
+  "upload_blocking_vector_index": false,
+  "stage_progress": [
+    {
+      "stage": "Layout Predict",
+      "processed": 30,
+      "size": 30,
+      "elapsed_log": "00:20"
+    },
+    {
+      "stage": "VLM Predict",
+      "processed": 9,
+      "size": 9,
+      "elapsed_log": "06:46"
+    },
+    {
+      "stage": "VLM Predict",
+      "processed": 12,
+      "size": 12,
+      "elapsed_log": "01:20"
+    },
+    {
+      "stage": "OCR-rec Predict",
+      "processed": 1,
+      "size": 1,
+      "elapsed_log": "00:00"
+    }
+  ],
+  "completed_metrics": {
+    "pages": 30,
+    "processed": 30,
+    "seconds": 534.118,
+    "per_page_seconds": 17.804,
+    "paragraphs": 261,
+    "blocks": 577
+  }
+}

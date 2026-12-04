@@ -3,7 +3,8 @@ param(
     [ValidateRange(1024,65535)][int]$Port = 8765,
     [ValidateSet('standard','basic','native')][string]$Tier = 'standard',
     [string]$Library = '',
-    [switch]$BackendOnly
+    [switch]$BackendOnly,
+    [ValidateSet('gpu','auto','cpu')][string]$ParserDevice = $(if ($env:PAPERLENS_PARSER_DEVICE) { $env:PAPERLENS_PARSER_DEVICE } else { 'gpu' })
 )
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
@@ -34,6 +35,7 @@ $temp = Join-Path $cache 'temp'
 New-Item -ItemType Directory -Force -Path $temp | Out-Null
 $settings = @{
     PAPERLENS_TIER = $Tier
+    PAPERLENS_PARSER_DEVICE = $ParserDevice
     PAPERLENS_CACHE = $cache
     PAPERLENS_PARSER_HOME = Join-Path $cache 'parser'
     PAPERLENS_SOCKET_GUARD = '1'

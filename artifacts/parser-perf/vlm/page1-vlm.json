@@ -1,0 +1,57 @@
+{
+  "process": 31828,
+  "python": "D:\\Projects\\PaperLens\\.venv-parser\\Scripts\\python.exe",
+  "mineru": "4.3.0",
+  "mineru_llama_cpp": "0.2.3",
+  "tier_component": "Isolated Standard VLM, page 1, same cached GGUF, 16-token decode cap; no model inference cache.",
+  "doc_id": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+  "page": 1,
+  "raster_size": [
+    612,
+    792
+  ],
+  "policy": {
+    "device": "gpu",
+    "reason": "onnx_configured_gpu",
+    "environment": []
+  },
+  "directml_setting": "gpu",
+  "vulkan_visible": "0",
+  "engine_init_seconds": 7.471,
+  "inference_seconds": 15.946,
+  "slot_context": 2048,
+  "sample": {
+    "prompt_n": 640,
+    "prompt_ms": 15869.824,
+    "prompt_per_second": 40.32810949888291,
+    "predicted_n": 16,
+    "predicted_ms": 31.062,
+    "predicted_per_second": 482.9051574270813
+  },
+  "text_sha256": "69d1df1e927cb9b2d3371d81a04ef74bc19121d3e7be4b70384f572c33cc9e16",
+  "text_chars": 44,
+  "tokens_evaluated": 640,
+  "tokens_predicted": 16,
+  "capture": "Small one-page visual forward and short decode, not a whole-document benchmark. Model, image and returned text remained local.",
+  "sources": [
+    "https://opendatalab.github.io/MinerU/usage/tiers/",
+    "https://opendatalab.github.io/MinerU/faq/",
+    "https://github.com/opendatalab/mineru-llama-cpp/blob/v0.2.3/src/cpp/engine_core.cpp",
+    "https://github.com/opendatalab/mineru-llama-cpp/blob/v0.2.3/tools/diagnose_metal.py"
+  ],
+  "visible_devices_before_filter": [
+    "Vulkan0: NVIDIA GeForce RTX 5080 Laptop GPU",
+    "Vulkan1: Intel(R) Graphics"
+  ],
+  "document_content_exported": false,
+  "native_log_evidence": [
+    "2026-12-04 13:16:38.006 +08:00 | INFO     | mineru.model.runtime.onnx_device:resolve_onnx_device:195 - ONNX device selected: OnnxSelection(device='gpu', adapter=GpuAdapter(kind='unknown', kind_source='d3d12', unified_memory=None, index=0, luid='00000000:0001679d', name='NVIDIA GeForce RTX 5080 Laptop GPU', vendor_id=4318, device_id=11353, preference=0, dedicated_memory_bytes=16780361728), reason='configured_gpu', backend='dml')",
+    "2026-12-04 13:16:38.006 +08:00 | INFO     | mineru.model.runtime.device_state:resolve_runtime_device:68 - Runtime device selected: backend=onnx, mode=gpu, reason=configured_gpu",
+    "2026-12-04 13:16:38.006 +08:00 | INFO     | mineru.model.runtime.llama_device:resolve_llama_device:61 - llama.cpp device policy: gpu (onnx_configured_gpu)",
+    "0.00.338.630 I mineru-llama-cpp: selected Vulkan0 (NVIDIA GeForce RTX 5080 Laptop GPU), backend=Vulkan",
+    "0.07.303.514 I srv    load_model: loaded multimodal model, 'E:\\PaperLensCache\\parser\\mineru\\models\\MinerU2.5-Pro-2605-1.2B-GGUF\\mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf'",
+    "0.23.385.414 I slot print_timing: id  0 | task 0 | prompt eval time =   15869.82 ms /   640 tokens (   24.80 ms per token,    40.33 tokens per second)",
+    "0.23.385.421 I slot print_timing: id  0 | task 0 |       total time =   15900.89 ms /   656 tokens"
+  ],
+  "diagnostic_scope": "INFO confirms the in-process native RTX Vulkan device during actual image-token evaluation and decode. The production Standard job requires its own separate layer-offload and projector record."
+}

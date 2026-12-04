@@ -6,7 +6,7 @@ flowchart LR
     UI <--> A["FastAPI · 127.0.0.1"]
     A <--> S["SQLite 任务与 PDF 库"]
     A --> X["隔离解析环境 · 单任务队列"]
-    X --> M["MinerU 4.3.0 Standard · CPU ONNX + llama.cpp"]
+    X --> M["MinerU 4.3.0 Standard · ONNX DirectML/CPU + llama.cpp Vulkan"]
     M --> D["原始 ZIP 与带来源的段落索引"]
     D --> R["原始段落或可切换重建候选"]
     R --> Q["冻结 Qwen3-Embedding-0.6B · 本地 CUDA"]
