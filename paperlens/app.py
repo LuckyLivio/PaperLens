@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 from collections import OrderedDict
 import csv
 from contextlib import asynccontextmanager, contextmanager, suppress
@@ -22,10 +23,10 @@ import subprocess
 import tempfile
 import threading
 import time
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 import pymupdf
@@ -42,6 +43,7 @@ from .rank_v2.runtime import ExperimentalRanker, METHOD as V2_METHOD, UNIFORM_ME
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger("uvicorn.error")
 PDF_LIMIT = 48 * 1024 * 1024
+PREVIEW_CHUNK_LIMIT = 1024 * 1024
 MAX_PAGES = 150
 HEX_ID = re.compile(r"^[0-9a-f]{64}$")
 QWEN_REVISION = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
@@ -117,6 +119,17 @@ def pdf_source_stat(path):
     except FileNotFoundError:
         return None
     return info if info.st_size > 0 and S_ISREG(info.st_mode) else None
+
+
+def preview_chunk(path, offset, length):
+    if length == 0:
+        return ""
+    with path.open("rb") as file:
+        file.seek(offset)
+        data = file.read(length)
+    if len(data) != length:
+        raise OSError("The original PDF changed while reading the preview chunk")
+    return base64.b64encode(data).decode("ascii")
 
 
 def utc_now():
@@ -898,8 +911,7 @@ def create_app(library_options=None, serve_ui=True):
         lib().queue.put_nowait(doc_id)
         return lib().summary(lib().row(doc_id))
 
-    @app.api_route("/api/documents/{doc_id}/pdf", methods=["GET", "HEAD"])
-    async def pdf(doc_id: str):
+    def original_pdf(doc_id):
         row = lib().row(doc_id)
         path = lib().pdf_path(doc_id)
         headers = {"Cache-Control": "private, no-store"}
@@ -913,8 +925,27 @@ def create_app(library_options=None, serve_ui=True):
             raise HTTPException(409 if pending else 404,
                                 "正在等待原始 PDF 文件。" if pending else "原始 PDF 文件缺失或为空。",
                                 headers=headers)
+        return row, path, info, headers
+
+    @app.api_route("/api/documents/{doc_id}/pdf", methods=["GET", "HEAD"])
+    async def pdf(doc_id: str):
+        row, path, info, headers = original_pdf(doc_id)
         return FileResponse(path, media_type="application/pdf", headers=headers, stat_result=info,
                             filename=row["name"], content_disposition_type="inline")
+
+    @app.get("/api/documents/{doc_id}/preview-data")
+    async def preview_data(doc_id: str, offset: Annotated[int, Query(ge=0, le=PDF_LIMIT)] = 0,
+                           length: Annotated[int, Query(ge=0, le=PREVIEW_CHUNK_LIMIT)] = 262_144):
+        _, path, info, headers = original_pdf(doc_id)
+        size = info.st_size
+        if offset > size:
+            headers["Content-Range"] = f"bytes */{size}"
+            raise HTTPException(416, "预览位置超出原始 PDF 范围。", headers=headers)
+        try:
+            data = await asyncio.to_thread(preview_chunk, path, offset, min(length, size - offset))
+        except OSError as error:
+            raise HTTPException(503, "原始 PDF 暂时无法读取。", headers=headers) from error
+        return JSONResponse({"offset": offset, "size": size, "data": data}, headers=headers)
 
     @app.post("/api/documents/{doc_id}/search")
     async def search(doc_id: str, body: Search):

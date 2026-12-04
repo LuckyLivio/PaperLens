@@ -27,3 +27,13 @@ node tests/pdf-preview.e2e.mjs missing
 `test.ps1` 通过 57 项自动化测试及前端生产构建。实机 Edge 的四组工作流通过 13 项检查，记录中没有意外浏览器错误及外部请求。原件 HEAD 200 返回 PDF 类型、文件长度和 Range 能力，完整 GET 200 的正文与原件哈希一致，首尾范围返回 206，越界范围返回 416。浏览器验证了第 1 页到第 2 页的画布变化、115% 缩放、真实 MinerU 检测框，以及默认 `ablated.pt` 检索后点击第 3 条结果定位第 1 页原文。这次检索命中 5 条，实际执行推理并返回 `cache_hit: false`。[实机日志](../.local/pdf-preview-hotfix/live-steps.json) · [原文高亮](../.local/pdf-preview-hotfix/live-highlight.png)
 
 独立 BLEU 浏览器回归额外通过 13 项。8765 已通过 `stop.ps1` 和 `start.ps1` 重启，运行 Standard 解析配置并保留 `ablated` 默认。候选发布标签 `v1.0.0-rc.1` 保留在 `ae5fe28`。[BLEU 回归](../artifacts/v3/browser/pdf-preview-hotfix-bleu/steps.json)
+
+## 持续 204 的现场复现与修复
+
+第二次报告后，在用户原本打开的 Chrome 标签复现了错误。针对 Depth Anything V2 的两次重试，Chrome DevTools 均记录 HEAD 200，但后续 GET 204、无响应头、无磁盘缓存或 Service Worker 命中。同一时段、含同一唯一 `previewRetry` 参数的后端 GET 记录为 200 和 206。第一次修复的重试仍依赖相同的原始 PDF 加载方式，因此在该会话中会再次失败。这组证据定位了浏览器与服务日志之间的响应差异，未确定具体改写环节。
+
+新阅读器通过应用自己的 `/preview-data` 请求按需读取原文件。此接口为同源 JSON（Base64），单请求上限 1 MiB。客户端核对返回区间、文件长度及初始 PDF 头后，将字节交给 PDF.js。翻页继续按需读取。原始 `/pdf` 保留原有 `application/pdf` 与 Range 能力，预览无需由浏览器直接加载该地址。待保存、文件缺失、主动重载及切换文献时的取消机制继续适用。
+
+使用原文献库重启 8765 后，在之前报错的 Chrome 标签中实测打开 30 页 Depth Anything V2，翻到第 2 页并缩放至 115%。该标签的文献数据请求均为 JSON 200。独立 Edge 测试中，将原生 PDF GET 及带 Range 的重试持续设为 204，现有文献和新上传到空库的公开 `qasper-naacl.pdf` 都能绘制、翻页和缩放。测试注入与真实 Chrome 现场记录分别对待。真实检索与原文高亮、文件等待和缺失回退也通过。共 58 项自动化测试、21 项专项浏览器检查和生产构建通过。[本次实机业务测试](../.local/pdf-preview-transport/e2e/live-steps.json) · [持续 204 回归](../.local/pdf-preview-transport/e2e/persistent-steps.json) · [实际上传](../.local/pdf-preview-transport-upload-8785/artifacts/upload-steps.json)
+
+ROUGE 的 13 项工作台回归全部通过，包含真实跨页高亮、旋转、缩放和导出。[跨页回归](../artifacts/v3/browser/preview-transport-rouge/steps.json)

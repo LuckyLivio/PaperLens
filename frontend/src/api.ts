@@ -75,20 +75,24 @@ export const api = {
     const url = `${documentPath(id)}/tables/${encodeURIComponent(block)}/csv`;
     await save(await request(url, jsonPost({ rows })), 'paperlens-table.csv');
   },
-  pdf(id: string) {
-    return `/api${documentPath(id)}/pdf`;
-  },
-  async checkPdf(url: string, signal: AbortSignal): Promise<boolean> {
-    const response = await fetch(url, { method: 'HEAD', cache: 'no-store', signal });
-    if (response.status === 409 && response.headers.get('X-PaperLens-PDF-State') === 'pending') return false;
+  async previewData(id: string, offset: number, length: number, signal: AbortSignal) {
+    const url = `/api${documentPath(id)}/preview-data?offset=${offset}&length=${length}`;
+    const response = await fetch(url, { cache: 'no-store', signal });
+    if (response.status === 409 && response.headers.get('X-PaperLens-PDF-State') === 'pending') return undefined;
     if (response.status !== 200) {
-      throw Object.assign(new Error(`Checking the original PDF returned HTTP ${response.status}.`), { status: response.status });
+      throw Object.assign(new Error(`Loading preview data returned HTTP ${response.status}.`), { status: response.status });
     }
-    const size = Number(response.headers.get('Content-Length'));
-    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/pdf' || !Number.isSafeInteger(size) || size <= 0) {
-      throw new Error('The preview did not receive a nonempty PDF. Reload the preview to try again.');
+    const body = await response.json();
+    if (body.offset !== offset || !Number.isSafeInteger(body.size) || body.size <= offset || typeof body.data !== 'string') {
+      throw new Error('The local service returned invalid PDF preview data.');
     }
-    return true;
+    const decoded = atob(body.data);
+    if (decoded.length !== Math.min(length, body.size - offset)) {
+      throw new Error('The local service returned incomplete PDF preview data.');
+    }
+    const data = new Uint8Array(decoded.length);
+    for (let index = 0; index < data.length; index++) data[index] = decoded.charCodeAt(index);
+    return { size: body.size as number, data };
   },
 };
 

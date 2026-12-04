@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import {
-  AnnotationMode, getDocument, GlobalWorkerOptions,
+  AnnotationMode, getDocument, GlobalWorkerOptions, PDFDataRangeTransport,
   type PDFDocumentProxy, type RenderTask,
 } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -51,6 +51,37 @@ type ActiveProps = Omit<Props, 'document' | 'onUpload' | 'uploading'> & {
 
 const BOX_CATEGORIES = { text: 'Text', formula: 'Formulas', table: 'Tables', figure: 'Figures', other: 'Other' };
 type BoxCategory = keyof typeof BOX_CATEGORIES;
+const PDF_CHUNK_SIZE = 256 * 1024;
+const MAX_PREVIEW_CHUNK = 1024 * 1024;
+
+class PreviewTransport extends PDFDataRangeTransport {
+  constructor(private id: string, size: number, initial: Uint8Array, private controller: AbortController,
+    private reportFailure: (error: unknown) => void) {
+    super(size, initial, true);
+  }
+
+  override requestDataRange(begin: number, end: number) {
+    void this.readRange(begin, end).then(bytes => {
+      if (!this.controller.signal.aborted) this.onDataRange(begin, bytes);
+    }).catch(error => {
+      if (!this.controller.signal.aborted) this.reportFailure(error);
+    });
+  }
+
+  private async readRange(begin: number, end: number) {
+    const bytes = new Uint8Array(end - begin);
+    for (let offset = begin; offset < end; offset += MAX_PREVIEW_CHUNK) {
+      const chunk = await api.previewData(this.id, offset, Math.min(MAX_PREVIEW_CHUNK, end - offset), this.controller.signal);
+      if (!chunk || chunk.size !== this.length) throw new Error('The original PDF changed while it was being read. Reload the preview.');
+      bytes.set(chunk.data, offset - begin);
+    }
+    return bytes;
+  }
+
+  override abort() {
+    this.controller.abort();
+  }
+}
 
 function boxCategory(type: string): BoxCategory {
   if (type === 'formula' || type === 'equation') return 'formula';
@@ -70,7 +101,7 @@ function pdfStatus(reason: unknown) {
 
 function pdfErrorMessage(reason: unknown) {
   switch (pdfStatus(reason)) {
-    case 204: return 'The preview received an empty response. Reload the PDF to try again.';
+    case 204: return 'The local preview data response was empty. Reload the PDF to try again.';
     case 404: return 'The original PDF is missing from the local library. Restore the original file, then reload the preview.';
     case 503: return 'The local service cannot read the original PDF right now. Reload the preview to try again.';
     default: return errorMessage(reason);
@@ -97,9 +128,8 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const firstHighlight = useRef<HTMLDivElement>(null);
   const selectionStart = useRef<{x: number; y: number; pointer: number} | null>(null);
-  const retriedEmpty = useRef(false);
 
-  const loadAgain = useCallback(() => {
+  const reload = () => {
     setPdf(undefined);
     setDimensions(undefined);
     setDrawnPage(undefined);
@@ -107,46 +137,53 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
     setBusy(true);
     setError('');
     setRequest(value => value + 1);
-  }, []);
-
-  const reload = useCallback(() => {
-    retriedEmpty.current = false;
-    loadAgain();
-  }, [loadAgain]);
+  };
 
   const handlePdfError = useCallback((reason: unknown) => {
-    if (pdfStatus(reason) === 204 && !retriedEmpty.current) {
-      retriedEmpty.current = true;
-      loadAgain();
-      return;
-    }
     setBusy(false);
-    if (pdfStatus(reason) === 409) {
-      setWaiting(true);
-      return;
-    }
     setError(pdfErrorMessage(reason));
-  }, [loadAgain]);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    const url = api.pdf(id) + (request ? `?previewRetry=${Date.now()}-${request}` : '');
     let source: ReturnType<typeof getDocument> | undefined;
     let timer: number | undefined;
-    const load = async () => {
-      const available = await api.checkPdf(url, controller.signal);
+    function close() {
+      controller.abort();
+      window.clearTimeout(timer);
+      const task = source;
+      source = undefined;
+      void task?.destroy().catch(() => undefined);
+    }
+    function fail(reason: unknown) {
       if (controller.signal.aborted) return;
-      if (!available) {
+      setWaiting(false);
+      setPdf(undefined);
+      handlePdfError(reason);
+      close();
+    }
+    const load = async () => {
+      const initial = await api.previewData(id, 0, PDF_CHUNK_SIZE, controller.signal);
+      if (controller.signal.aborted) return;
+      if (!initial) {
         setWaiting(true);
         setBusy(false);
         timer = window.setTimeout(open, 1500);
         return;
       }
+      if (String.fromCharCode(...initial.data.subarray(0, 5)) !== '%PDF-') {
+        throw new Error('The original file does not start with a PDF header.');
+      }
       setWaiting(false);
       setBusy(true);
+      const payload = initial.size === initial.data.length ? { data: initial.data } : {
+        range: new PreviewTransport(id, initial.size, initial.data, controller, fail),
+        disableAutoFetch: true,
+        disableStream: true,
+        rangeChunkSize: PDF_CHUNK_SIZE,
+      };
       source = getDocument({
-        url,
-        httpHeaders: { 'Cache-Control': 'no-cache' },
+        ...payload,
         enableXfa: false,
         useWasm: false,
         cMapUrl: '/pdf-assets/cmaps/',
@@ -157,19 +194,10 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
       if (!controller.signal.aborted) setPdf(result);
     };
     function open() {
-      void load().catch(reason => {
-        if (!controller.signal.aborted) {
-          setWaiting(false);
-          handlePdfError(reason);
-        }
-      });
+      void load().catch(fail);
     }
     open();
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-      void source?.destroy().catch(() => undefined);
-    };
+    return close;
   }, [id, request, handlePdfError]);
 
   useEffect(() => {

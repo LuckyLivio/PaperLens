@@ -1,9 +1,11 @@
 """API geometry, persistent library, and local request checks with synthetic fixtures."""
 import asyncio
+import base64
 import hashlib
 import io
 import json
 from pathlib import Path
+import random
 import sys
 from threading import Event
 import time
@@ -47,6 +49,7 @@ def test_request_boundaries(tmp_path):
         assert corrupt.status_code == 415
         assert not list((tmp_path / "pdf").glob("*.tmp"))
         assert api.get("/api/documents/not-an-id/pdf").status_code == 404
+        assert api.get("/api/documents/not-an-id/preview-data").status_code == 404
 
 
 def test_native_queue_and_restart(tmp_path):
@@ -138,6 +141,9 @@ def test_original_pdf_is_available_during_queue_parse_and_failure(tmp_path, monk
         assert head.headers["content-length"] == str(len(data))
         assert head.headers["accept-ranges"] == "bytes"
         assert "no-store" in head.headers["cache-control"]
+        metadata = api.get(f"{document_url}/preview-data", params={"length": 0})
+        assert metadata.status_code == 200
+        assert metadata.json() == {"offset": 0, "size": len(data), "data": ""}
 
         api.portal.call(allow_parsing.set)
         assert parsing.wait(5)
@@ -151,12 +157,19 @@ def test_original_pdf_is_available_during_queue_parse_and_failure(tmp_path, monk
         assert tail.status_code == 206 and tail.content == data[-16:]
         assert tail.headers["content-range"] == f"bytes {len(data) - 16}-{len(data) - 1}/{len(data)}"
         assert api.get(url, headers={"Range": f"bytes={len(data)}-"}).status_code == 416
+        wrapped = api.get(f"{document_url}/preview-data", params={"offset": 7, "length": 16})
+        assert wrapped.status_code == 200
+        assert wrapped.headers["content-type"] == "application/json"
+        assert "content-disposition" not in wrapped.headers
+        assert "no-store" in wrapped.headers["cache-control"]
+        assert wrapped.json() == {"offset": 7, "size": len(data), "data": base64.b64encode(data[7:23]).decode()}
 
         api.portal.call(allow_failure.set)
         assert failed.wait(5)
         assert api.get(document_url).json()["state"] == "failed"
         original = api.get(url)
         assert original.status_code == 200 and original.content == data
+        assert base64.b64decode(api.get(f"{document_url}/preview-data").json()["data"]) == data
 
 
 @pytest.mark.parametrize(("parse_state", "status", "pdf_state"), [
@@ -196,6 +209,35 @@ def test_unavailable_original_pdf_returns_explicit_state(tmp_path, monkeypatch, 
         assert head.status_code == status and head.content == b""
         assert head.headers["x-paperlens-pdf-state"] == pdf_state
         assert "no-store" in head.headers["cache-control"]
+        wrapped = api.get(f"/api/documents/{doc_id}/preview-data")
+        assert wrapped.status_code == status
+        assert wrapped.headers["x-paperlens-pdf-state"] == pdf_state
+        assert "no-store" in wrapped.headers["cache-control"]
+
+
+def test_preview_reads_bounded_exact_pdf_chunks(tmp_path, monkeypatch):
+    from paperlens.app import Library
+
+    async def held_parse(_library, _doc_id):
+        await asyncio.Future()
+
+    monkeypatch.setattr(Library, "parse", held_parse)
+    with pymupdf.open(stream=fixture_pdf()) as pdf:
+        pdf.embfile_add("fixture.bin", random.Random(0).randbytes(2 * 1024 * 1024))
+        data = pdf.tobytes()
+    doc_id = hashlib.sha256(data).hexdigest()
+    endpoint = f"/api/documents/{doc_id}/preview-data"
+    with client(tmp_path) as api:
+        assert api.post("/api/documents", files={"file": ("large.pdf", data, "application/pdf")}).status_code == 201
+        assert base64.b64decode(api.get(endpoint).json()["data"]) == data[:262_144]
+        chunk_size = 1024 * 1024
+        chunks = [api.get(endpoint, params={"offset": offset, "length": chunk_size})
+                  for offset in range(0, len(data), chunk_size)]
+        assert all(response.status_code == 200 and response.json()["size"] == len(data) for response in chunks)
+        assert b"".join(base64.b64decode(response.json()["data"]) for response in chunks) == data
+        assert api.get(endpoint, params={"offset": len(data) + 1}).status_code == 416
+        assert api.get(endpoint, params={"offset": -1}).status_code == 422
+        assert api.get(endpoint, params={"length": chunk_size + 1}).status_code == 422
 
 
 def test_table_export_preserves_spans_and_missing():
