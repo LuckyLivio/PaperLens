@@ -1,0 +1,80 @@
+{
+  "manifest_sha256": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+  "validation_untouched_by_v1_paper_count": 236,
+  "splits": {
+    "train": {
+      "source_papers": 888,
+      "target_papers": 888,
+      "papers": 823,
+      "paragraphs": 44208,
+      "eligible_questions": 2098,
+      "scanned_and_rejected_papers": {
+        "no_usable_question": 64,
+        "fewer_than_two_candidates": 1
+      },
+      "overlap_excluded_papers": 0,
+      "qasper_questions": 2495,
+      "evidence_matched_exact": 3528,
+      "gold_pairs": 3588,
+      "candidate_pairs": 115090,
+      "accepted": 2098,
+      "mixed_text_visual_questions": 181,
+      "evidence_unmatched": 146,
+      "unanswerable_annotations": 227,
+      "excluded_visual_only": 113,
+      "evidence_matched_whitespace_nfkc": 142,
+      "excluded_unanswerable": 217,
+      "excluded_no_aligned_text": 67,
+      "evidence_ambiguous": 6
+    },
+    "validation": {
+      "source_papers": 281,
+      "target_papers": 281,
+      "papers": 276,
+      "paragraphs": 13145,
+      "eligible_questions": 888,
+      "scanned_and_rejected_papers": {
+        "no_usable_question": 5
+      },
+      "overlap_excluded_papers": 0,
+      "qasper_questions": 998,
+      "unanswerable_annotations": 156,
+      "excluded_visual_only": 32,
+      "evidence_matched_exact": 2337,
+      "gold_pairs": 1779,
+      "candidate_pairs": 41861,
+      "accepted": 888,
+      "mixed_text_visual_questions": 129,
+      "evidence_unmatched": 129,
+      "excluded_unanswerable": 56,
+      "evidence_matched_whitespace_nfkc": 77,
+      "excluded_no_aligned_text": 22,
+      "evidence_ambiguous": 12
+    },
+    "test": {
+      "source_papers": 416,
+      "eligible_before_historical_exclusion": 408,
+      "scanned_and_rejected_papers": {
+        "no_usable_question": 8
+      },
+      "overlap_excluded_papers": 0,
+      "excluded_historical_papers": 60,
+      "papers": 348,
+      "paragraphs": 16885,
+      "eligible_questions": 1113,
+      "qasper_questions": 1222,
+      "evidence_matched_exact": 4237,
+      "gold_pairs": 2797,
+      "candidate_pairs": 53504,
+      "accepted": 1113,
+      "unanswerable_annotations": 297,
+      "excluded_unanswerable": 63,
+      "evidence_matched_whitespace_nfkc": 189,
+      "excluded_visual_only": 28,
+      "mixed_text_visual_questions": 182,
+      "evidence_unmatched": 192,
+      "excluded_no_aligned_text": 18,
+      "evidence_ambiguous": 10
+    }
+  }
+}

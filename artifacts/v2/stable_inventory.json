@@ -1,0 +1,17 @@
+{
+  "base_commit": "83159c0b887d7292e81044c657e5c3df2597bdb6",
+  "protected_files": {
+    "artifacts/model/paperrank.pt": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "artifacts/model/ablated.pt": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+    "artifacts/model/model.json": "96010c601c0543c825aeabb5a367598bc8f60f34422795423f5d0e7c80cf4c4a",
+    "artifacts/data_manifest.json": "9d69c095bd20507514aa50c2259795f01e917d9e2f5aeb6880c206ebc4b6951c",
+    "artifacts/metrics.json": "f705de0547b5622af1c7294eefb9ef5ba9d602b277e839d589ad4d0a09f963bf",
+    "artifacts/test_predictions.jsonl": "bb0d65853065bf0aa804dc7821ce339d67de46cf1f9e2e45ee8d22667a06ea6f",
+    "artifacts/experiment_lock.json": "b0a3190d8f9bbf6b79dc68eec5915247a5a8d52213ac47d7dff2938183e59fdb",
+    "artifacts/train_paperrank.json": "67bc1369687931ff75b6c31b970af46013d0229d55a1a650e46740903ee803c7",
+    "artifacts/train_ablated.json": "1e994e0157fceff075d43b8c130e45240f1f389f8b557fc71b6da4eec5e5f216",
+    "artifacts/train_triplets.jsonl": "60be12786c4eefc4dc4cfc2281057a578554ff181e97752ccadd07894a9f13a3",
+    "artifacts/alignment.jsonl": "755ef8d3277083ca5cb57a10aee97f97e1f386c84c7d3f372725c46978442487",
+    "artifacts/error_cases.jsonl": "54493f32d77ae70ab787aca537ff5a6712c9ca7197f2332fa8c18c64acc06fea"
+  }
+}

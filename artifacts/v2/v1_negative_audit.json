@@ -1,0 +1,202 @@
+{
+  "counts": {
+    "candidate_negative_is_aligned_gold": 0,
+    "positive_not_aligned_gold": 0,
+    "ambiguous_evidence_candidate": 2,
+    "triplets": 4544,
+    "sample_bm25": 1136,
+    "sample_semantic": 1136,
+    "sample_random": 2272,
+    "same_section_candidate": 411,
+    "candidate_contains_annotated_extractive_phrase": 17
+  },
+  "phrase_proxy_examples": [
+    {
+      "paper_id": "2003.03612",
+      "question_id": "41fd359b8c1402b31b6f5efd660143d1414783a0",
+      "positive_id": "2003.03612/s009/p003",
+      "candidate_negative_id": "2003.03612/s009/p004",
+      "negative_sampling": "random",
+      "question": "How was performance of previously proposed rules at very large scale?",
+      "answer_phrase": " close to random,",
+      "candidate_text": "Perhaps the oldest suggestion to explain binomial orderings is that if there are two words A and B, and A is monosyllabic and B is disyllabic, then A comes before B BIBREF0. Within r/politics, we gathered an estimate of number of syllables for each word as given by a variation on the CMU Pronouncing Dictionary BIBREF27 (Tables TABREF16 and TABREF17). In a weak sense, Jespersen was correct that monosyllabic words come before disyllabic words more often than not; and more generally, shorter words come before longer words more often than not. However, as predictors, these principles are close to random guessing.",
+      "matched_positive_text": "Basic Features. We first use predictors based on rules that have previously been proposed in the literature: word length, number of phonemes, number of syllables, alphabetical order, and frequency. We collect all binomials but make predictions only on binomials appearing at least 30 times total, stratified by subreddit. However, none of these features appear to be particularly predictive across the board (Table TABREF15). A simple linear regression model predicts close to random, which bolsters the evidence that these classical rules for frozen binomials are not predictive for general binomials."
+    },
+    {
+      "paper_id": "1709.00947",
+      "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+      "positive_id": "1709.00947/s007/p002",
+      "candidate_negative_id": "1709.00947/s007/p011",
+      "negative_sampling": "random",
+      "question": "What intrinsic evaluation metrics are used?",
+      "answer_phrase": "Class Distinction Test",
+      "candidate_text": "For the Class Distinction test, we pair each element of each of the gold standard classes, with all the other elements from other classes (removing duplicate pairs since ordering does not matter), and we generate pairs of words which are supposed belong to different classes. For Word Equivalence test, we manually collected equivalente pairs, focusing on abbreviations that are popular in Twitters (e.g. “qt\" INLINEFORM0 “quanto\" or “lx\" INLINEFORM1 “lisboa\" and on frequent acronyms (e.g. “slb\" INLINEFORM2 “benfica\"). In total, we compiled 48 equivalence pairs.",
+      "matched_positive_text": "Class Distinction Test: this is the reciprocal of the previous Class Membership test. Embeddings of elements of different classes should be different, since words of different classes ere expected to be found in significantly different contexts."
+    },
+    {
+      "paper_id": "1709.00947",
+      "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+      "positive_id": "1709.00947/s007/p003",
+      "candidate_negative_id": "1709.00947/s009/p000",
+      "negative_sampling": "random",
+      "question": "What intrinsic evaluation metrics are used?",
+      "answer_phrase": "Class Distinction Test",
+      "candidate_text": "Table TABREF30 presents results for the three different tests described in Section SECREF4 . The first (expected) result is that the coverage metrics increase with the size of the vocabulary being embedded, i.e., INLINEFORM0 . Because the Word Equivalence test set was specifically created for evaluating Twitter-based embedding, when embedding INLINEFORM1 = 32768 words we achieve almost 90% test coverage. On the other hand, for the Class Distinction test set - which was created by doing the cross product of the test cases of each class in Class Membership test set - we obtain very low coverage figures. This indicates that it is not always possible to re-use previously compiled gold-standard data, and that it will be important to compile gold-standard data directly from Twitter content if we want to perform a more precise evaluation.",
+      "matched_positive_text": "Word Equivalence Test: embeddings corresponding to synonyms, antonyms, abbreviations (e.g. “porque\" abbreviated by “pq\") and partial references (e.g. “slb and benfica\") should be almost equal, since both alternatives are supposed to be used be interchangeable in all contexts (either maintaining or inverting the meaning)."
+    },
+    {
+      "paper_id": "1709.00947",
+      "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+      "positive_id": "1709.00947/s007/p004",
+      "candidate_negative_id": "1709.00947/s009/p003",
+      "negative_sampling": "random",
+      "question": "What intrinsic evaluation metrics are used?",
+      "answer_phrase": "Class Distinction Test",
+      "candidate_text": "On the other hand, the Class Distinction test shows a different trend for larger values of INLINEFORM0 = 32768 but the coverage for other values of INLINEFORM1 is so low that becomes difficult to hypothesize about the reduced values of True Negatives (TN) percentage obtained for the largest INLINEFORM2 . It would be necessary to confirm this behavior with even larger values of INLINEFORM3 . One might hypothesize that the ability to distinguish between classes requires larger thresholds when INLINEFORM4 is large. Also, we can speculate about the need of increasing the number of dimensions to be able to encapsulate different semantic information for so many words.",
+      "matched_positive_text": "Therefore, in our tests, two words are considered:"
+    },
+    {
+      "paper_id": "1709.00947",
+      "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+      "positive_id": "1709.00947/s007/p007",
+      "candidate_negative_id": "1709.00947/s007/p011",
+      "negative_sampling": "random",
+      "question": "What intrinsic evaluation metrics are used?",
+      "answer_phrase": "Class Distinction Test",
+      "candidate_text": "For the Class Distinction test, we pair each element of each of the gold standard classes, with all the other elements from other classes (removing duplicate pairs since ordering does not matter), and we generate pairs of words which are supposed belong to different classes. For Word Equivalence test, we manually collected equivalente pairs, focusing on abbreviations that are popular in Twitters (e.g. “qt\" INLINEFORM0 “quanto\" or “lx\" INLINEFORM1 “lisboa\" and on frequent acronyms (e.g. “slb\" INLINEFORM2 “benfica\"). In total, we compiled 48 equivalence pairs.",
+      "matched_positive_text": "equivalent if the cosine of the embeddings is higher that 0.85 (or 0.95)."
+    },
+    {
+      "paper_id": "1901.03438",
+      "question_id": "675d7c48541b6368df135f71f9fc13a398f0c8c6",
+      "positive_id": "1901.03438/s001/p002",
+      "candidate_negative_id": "1901.03438/s008/p008",
+      "negative_sampling": "semantic",
+      "question": "Which models are best for learning long-distance movement?",
+      "answer_phrase": "the transformer models",
+      "candidate_text": "Comparing within-feature performance of the three encoders to their overall performance, we find they have differing strengths and weaknesses. BERT stands out over other models in Deep Embed, which includes challenging sentences with doubly-embedded, as well as in several features involving extraction (i.e. long-distance dependencies) such as VP+Extract and Info-Struc. The transformer models show evidence of learning long-distance dependencies better than the CoLA baseline. They outperform the CoLA baseline by an especially wide margin on Bind:Refl, which all involves establishing a dependency between a reflexive and its antecedent (Bo tries to love himself). They also have a large advantage in dislocation, in which expressions are separated from their dependents (Bo practiced on the train an important presentation). The advantage of BERT and GPT may be due in part to their use of the transformer architecture. Unlike the BiLSTM used by the CoLA baseline, the transformer uses a self-attention mechanism that associates all pairs of words regardless of distance.",
+      "matched_positive_text": "We identify many specific syntactic features that make sentences harder to classify, and many that have little effect. For instance, sentences involving unusual or marked argument structures are no harder than the average sentence, while sentences with long distance dependencies are hard to learn. We also find features of sentences that accentuate or minimize the differences between models. Specifically, the transformer models seem to learn long-distance dependencies much better than the recurrent model, yet have no advantage on sentences with morphological violations."
+    },
+    {
+      "paper_id": "1710.00341",
+      "question_id": "89b9e298993dbedd3637189c3f37c0c4791041a1",
+      "positive_id": "1710.00341/s001/p002",
+      "candidate_negative_id": "1710.00341/s004/p001",
+      "negative_sampling": "semantic",
+      "question": "What data is used to build the task-specific embeddings?",
+      "answer_phrase": "embedding of the claim",
+      "candidate_text": "We further use as features the embeddings of the claim, of the best-scoring snippet, and of the best-scoring sentence triplet from a Web page. We calculate these embeddings (i) as the average of the embeddings of the words in the text, and also (ii) using LSTM encodings, which we train for the task as part of a deep neural network (NN). We also use a task-specific embedding of the claim together with all the above evidence about it, which comes from the last hidden layer of the NN.",
+      "matched_positive_text": "The system starts with a claim to verify. First, we automatically convert the claim into a query, which we execute against a search engine in order to obtain a list of potentially relevant documents. Then, we take both the snippets and the most relevant sentences in the full text of these Web documents, and we compare them to the claim. The features we use are dense representations of the claim, of the snippets and of related sentences from the Web pages, which we automatically train for the task using Long Short-Term Memory networks (LSTMs). We also use the final hidden layer of the neural network as a task-specific embedding of the claim, together with the Web evidence. We feed all these representations as features, together with pairwise similarities, into a Support Vector Machine (SVM) classifier using an RBF kernel to classify the claim as True or False."
+    },
+    {
+      "paper_id": "1906.09777",
+      "question_id": "2cfcc5864a30259fd35f1cc035fab956802c1c5b",
+      "positive_id": "1906.09777/s013/p000",
+      "candidate_negative_id": "1906.09777/s013/p001",
+      "negative_sampling": "random",
+      "question": "What datasets or tasks do they conduct experiments on?",
+      "answer_phrase": "WMT 2016 English-German dataset",
+      "candidate_text": "In Table 3 , we select two baseline models. The Base-line BIBREF36 is first model in WMT 2016 English-German dataset. For the other baseline, we use the basic Transformer architecture BIBREF2 . The BLEU score is $34.5$ for the basic architecture. We carry out two tensorized Transformer structures, namely core-1 and core-2 respectively. When tensorized Transformer core-1 and core-2 are used, the BLEU scores are $34.10$ and $34.91$ , which achieves better performance over Transformer. As for the reported model parameter size, our model uses less parameters.",
+      "matched_positive_text": "The goal is to map an input sequence $s=(x_1,x_2,\\ldots ,x_n)$ representing a phrase in one language, to an output sequence $y=(y_1,y_2,\\ldots , y_m)$ representing the same phrase in a different language. In this task, we have trained the Transformer model BIBREF2 on WMT 2016 English-German dataset BIBREF36 . Sentences were tokenized using the SentencePiece . For our experiments, we have replaced each of the attention layers with Multi-linear attention. For evaluation we used beam search with a beam size of 5 and length penalty $\\alpha $ = $0.6$ . In this section, we only compared the results with Transformer BIBREF2 . Our results are summarized in Table 3 . $*$ indicates that the result is our own implementation."
+    },
+    {
+      "paper_id": "1911.00523",
+      "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+      "positive_id": "1911.00523/s004/p001",
+      "candidate_negative_id": "1911.00523/s000/p000",
+      "negative_sampling": "bm25",
+      "question": "What are their proposed features?",
+      "answer_phrase": "Non-contextual properties of a word",
+      "candidate_text": "Explanations are central to everyday life, and are a topic of growing interest in the AI community. To investigate the process of providing natural language explanations, we leverage the dynamics of the /r/ChangeMyView subreddit to build a dataset with 36K naturally occurring explanations of why an argument is persuasive. We propose a novel word-level prediction task to investigate how explanations selectively reuse, or echo, information from what is being explained (henceforth, explanandum). We develop features to capture the properties of a word in the explanandum, and show that our proposed features not only have relatively strong predictive power on the echoing of a word in an explanation, but also enhance neural methods of generating explanations. In particular, while the non-contextual properties of a word itself are more valuable for stopwords, the interaction between the constituent parts of an explanandum is crucial in predicting the echoing of content words. We also find intriguing patterns of a word being echoed. For example, although nouns are generally less likely to be echoed, subjects and objects can, depending on their source, be more likely to be echoed in the explanations.",
+      "matched_positive_text": "Our prediction task is thus a straightforward binary classification task at the word level. We develop the following five groups of features to capture properties of how a word is used in the explanandum (see Table TABREF18 for the full list):"
+    },
+    {
+      "paper_id": "1911.00523",
+      "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+      "positive_id": "1911.00523/s004/p003",
+      "candidate_negative_id": "1911.00523/s000/p000",
+      "negative_sampling": "bm25",
+      "question": "What are their proposed features?",
+      "answer_phrase": "Non-contextual properties of a word",
+      "candidate_text": "Explanations are central to everyday life, and are a topic of growing interest in the AI community. To investigate the process of providing natural language explanations, we leverage the dynamics of the /r/ChangeMyView subreddit to build a dataset with 36K naturally occurring explanations of why an argument is persuasive. We propose a novel word-level prediction task to investigate how explanations selectively reuse, or echo, information from what is being explained (henceforth, explanandum). We develop features to capture the properties of a word in the explanandum, and show that our proposed features not only have relatively strong predictive power on the echoing of a word in an explanation, but also enhance neural methods of generating explanations. In particular, while the non-contextual properties of a word itself are more valuable for stopwords, the interaction between the constituent parts of an explanandum is crucial in predicting the echoing of content words. We also find intriguing patterns of a word being echoed. For example, although nouns are generally less likely to be echoed, subjects and objects can, depending on their source, be more likely to be echoed in the explanations.",
+      "matched_positive_text": "Non-contextual properties of a word. These features are derived directly from the word and capture the general tendency of a word being echoed in explanations."
+    },
+    {
+      "paper_id": "1911.00523",
+      "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+      "positive_id": "1911.00523/s004/p004",
+      "candidate_negative_id": "1911.00523/s000/p000",
+      "negative_sampling": "bm25",
+      "question": "What are their proposed features?",
+      "answer_phrase": "Non-contextual properties of a word",
+      "candidate_text": "Explanations are central to everyday life, and are a topic of growing interest in the AI community. To investigate the process of providing natural language explanations, we leverage the dynamics of the /r/ChangeMyView subreddit to build a dataset with 36K naturally occurring explanations of why an argument is persuasive. We propose a novel word-level prediction task to investigate how explanations selectively reuse, or echo, information from what is being explained (henceforth, explanandum). We develop features to capture the properties of a word in the explanandum, and show that our proposed features not only have relatively strong predictive power on the echoing of a word in an explanation, but also enhance neural methods of generating explanations. In particular, while the non-contextual properties of a word itself are more valuable for stopwords, the interaction between the constituent parts of an explanandum is crucial in predicting the echoing of content words. We also find intriguing patterns of a word being echoed. For example, although nouns are generally less likely to be echoed, subjects and objects can, depending on their source, be more likely to be echoed in the explanations.",
+      "matched_positive_text": "Word usage in an OP or PC (two groups). These features capture how a word is used in an OP or PC. As a result, for each feature, we have two values for the OP and PC respectively."
+    },
+    {
+      "paper_id": "1911.00523",
+      "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+      "positive_id": "1911.00523/s004/p005",
+      "candidate_negative_id": "1911.00523/s000/p000",
+      "negative_sampling": "bm25",
+      "question": "What are their proposed features?",
+      "answer_phrase": "Non-contextual properties of a word",
+      "candidate_text": "Explanations are central to everyday life, and are a topic of growing interest in the AI community. To investigate the process of providing natural language explanations, we leverage the dynamics of the /r/ChangeMyView subreddit to build a dataset with 36K naturally occurring explanations of why an argument is persuasive. We propose a novel word-level prediction task to investigate how explanations selectively reuse, or echo, information from what is being explained (henceforth, explanandum). We develop features to capture the properties of a word in the explanandum, and show that our proposed features not only have relatively strong predictive power on the echoing of a word in an explanation, but also enhance neural methods of generating explanations. In particular, while the non-contextual properties of a word itself are more valuable for stopwords, the interaction between the constituent parts of an explanandum is crucial in predicting the echoing of content words. We also find intriguing patterns of a word being echoed. For example, although nouns are generally less likely to be echoed, subjects and objects can, depending on their source, be more likely to be echoed in the explanations.",
+      "matched_positive_text": "How a word connects an OP and PC. These features look at the difference between word usage in the OP and PC. We expect this group to be the most important in our task."
+    },
+    {
+      "paper_id": "1911.00523",
+      "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+      "positive_id": "1911.00523/s004/p006",
+      "candidate_negative_id": "1911.00523/s000/p000",
+      "negative_sampling": "bm25",
+      "question": "What are their proposed features?",
+      "answer_phrase": "Non-contextual properties of a word",
+      "candidate_text": "Explanations are central to everyday life, and are a topic of growing interest in the AI community. To investigate the process of providing natural language explanations, we leverage the dynamics of the /r/ChangeMyView subreddit to build a dataset with 36K naturally occurring explanations of why an argument is persuasive. We propose a novel word-level prediction task to investigate how explanations selectively reuse, or echo, information from what is being explained (henceforth, explanandum). We develop features to capture the properties of a word in the explanandum, and show that our proposed features not only have relatively strong predictive power on the echoing of a word in an explanation, but also enhance neural methods of generating explanations. In particular, while the non-contextual properties of a word itself are more valuable for stopwords, the interaction between the constituent parts of an explanandum is crucial in predicting the echoing of content words. We also find intriguing patterns of a word being echoed. For example, although nouns are generally less likely to be echoed, subjects and objects can, depending on their source, be more likely to be echoed in the explanations.",
+      "matched_positive_text": "General OP/PC properties. These features capture the general properties of a conversation. They can be used to characterize the background distribution of echoing."
+    },
+    {
+      "paper_id": "1911.00523",
+      "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+      "positive_id": "1911.00523/s004/p007",
+      "candidate_negative_id": "1911.00523/s000/p000",
+      "negative_sampling": "bm25",
+      "question": "What are their proposed features?",
+      "answer_phrase": "Non-contextual properties of a word",
+      "candidate_text": "Explanations are central to everyday life, and are a topic of growing interest in the AI community. To investigate the process of providing natural language explanations, we leverage the dynamics of the /r/ChangeMyView subreddit to build a dataset with 36K naturally occurring explanations of why an argument is persuasive. We propose a novel word-level prediction task to investigate how explanations selectively reuse, or echo, information from what is being explained (henceforth, explanandum). We develop features to capture the properties of a word in the explanandum, and show that our proposed features not only have relatively strong predictive power on the echoing of a word in an explanation, but also enhance neural methods of generating explanations. In particular, while the non-contextual properties of a word itself are more valuable for stopwords, the interaction between the constituent parts of an explanandum is crucial in predicting the echoing of content words. We also find intriguing patterns of a word being echoed. For example, although nouns are generally less likely to be echoed, subjects and objects can, depending on their source, be more likely to be echoed in the explanations.",
+      "matched_positive_text": "Table TABREF18 further shows the intuition for including each feature, and condensed $t$-test results after Bonferroni correction. Specifically, we test whether the words that were echoed in explanations have different feature values from those that were not echoed. In addition to considering all words, we also separately consider stopwords and content words in light of Figure FIGREF8. Here, we highlight a few observations:"
+    },
+    {
+      "paper_id": "1811.09786",
+      "question_id": "b984612ceac5b4cf5efd841af2afddd244ee497a",
+      "positive_id": "1811.09786/s010/p009",
+      "candidate_negative_id": "1811.09786/s012/p000",
+      "negative_sampling": "bm25",
+      "question": "Does their model have more parameters than other models?",
+      "answer_phrase": "approximately equal parameterization",
+      "candidate_text": "We proposed Recurrently Controlled Recurrent Networks (RCRN), a new recurrent architecture and encoder for a myriad of NLP tasks. RCRN operates in a novel controller-listener architecture which uses RNNs to learn the gating functions of another RNN. We apply RCRN to a potpourri of NLP tasks and achieve promising/highly competitive results on all tasks and 26 benchmark datasets. Overall findings suggest that our controller-listener architecture is more effective than stacking RNN layers. Moreover, RCRN remains equally (or slightly more) efficient compared to stacked RNNs of approximately equal parameterization. There are several potential interesting directions for further investigating RCRNs. Firstly, investigating RCRNs controlling other RCRNs and secondly, investigating RCRNs in other domains where recurrent models are also prevalent for sequence modeling. The source code of our model can be found at https://github.com/vanzytay/NIPS2018_RCRN.",
+      "matched_positive_text": "Across all 26 datasets, RCRN outperforms not only standard BiLSTMs but also 3L-BiLSTMs which have approximately equal parameterization. 3L-BiLSTMs were overall better than BiLSTMs but lose out on a minority of datasets. RCRN outperforms a wide range of competitive baselines such as DiSAN, Bi-SRUs, BCN and LSTM-CNN, etc. We achieve (close to) state-of-the-art performance on SST, TREC question classification and 16 Amazon review datasets."
+    },
+    {
+      "paper_id": "1908.06083",
+      "question_id": "c84590ba32df470a7c5343d8b99e541b217f10cf",
+      "positive_id": "1908.06083/s002/p001",
+      "candidate_negative_id": "1908.06083/s015/p002",
+      "negative_sampling": "semantic",
+      "question": "What datasets are used?",
+      "answer_phrase": "The Wikipedia Toxic Comments dataset",
+      "candidate_text": "For each partition (train, validation, test), the final task has a ratio of 9:1 safe to offensive examples, mimicking the division of the Wikipedia Toxic Comments dataset used for training our baseline models. Dataset statistics for the final task can be found in Table TABREF21. We refer to these tasks – with both safe and offensive examples – as the adversarial and standard tasks.",
+      "matched_positive_text": "To this end, various datasets have been created to benchmark progress in the field. In hate speech detection, recently BIBREF5 compiled and released a dataset of over 24,000 tweets labeled as containing hate speech, offensive language, or neither. The TRAC shared task on Aggression Identification, a dataset of over 15,000 Facebook comments labeled with varying levels of aggression, was released as part of a competition BIBREF14. In order to benchmark toxic comment detection, The Wikipedia Toxic Comments dataset (which we study in this work) was collected and extracted from Wikipedia Talk pages and featured in a Kaggle competition BIBREF12, BIBREF15. Each of these benchmarks examine only single-turn utterances, outside of the context in which the language appeared. In this work we recommend that future systems should move beyond classification of singular utterances and use contextual information to help identify offensive language."
+    },
+    {
+      "paper_id": "1908.04917",
+      "question_id": "8a7bd9579d2783bfa81e055a7a6ebc3935da9d20",
+      "positive_id": "1908.04917/s010/p000",
+      "candidate_negative_id": "1908.04917/s011/p001",
+      "negative_sampling": "random",
+      "question": "What was the previous state of the art model for this task?",
+      "answer_phrase": "CSSMCM-w/o video",
+      "candidate_text": "Table TABREF41 shows some generated sentences from different methods. CSSMCM-w/o video architecture is not included due to its relatively lower performance. These are sentences other methods fail to predict but CSSMCM succeeds. The phrase \"UTF8gbsn实惠\" (which means affordable) in the first example sentence, has a tone of 2, 4 and its corresponding pinyin are shi, hui. WAS predicts it as \"UTF8gbsn事会\" (which means opportunity). Although the pinyin prediction is correct, the tone is wrong. LipCH-Net-seq predicts \"UTF8gbsn实惠\" as \"UTF8gbsn吃贵\" (not a word), which have the same finals \"ui\" and the corresponding mouth shapes are the same. It's the same in the second example. \"UTF8gbsn前, 天, 年\" have the same finals and mouth shapes, but the tone is different.",
+      "matched_positive_text": "WAS: The architecture used in BIBREF3 without the audio input. The decoder output Chinese character at each timestep. Others keep unchanged to the original implementation."
+    }
+  ]
+}

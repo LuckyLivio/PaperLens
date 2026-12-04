@@ -1,0 +1,11 @@
+{
+  "split": "validation",
+  "manifest_sha256": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+  "paper_count": 276,
+  "question_count": 888,
+  "independent_v1_feature_parity_max_abs_error": 0.0,
+  "a_zero_init_score_parity_max_abs_error": 0.0,
+  "b_zero_init_score_parity_max_abs_error": 0.0,
+  "rankings_match_all_questions": true,
+  "raw_qwen_mrr": 0.4790686317428419
+}

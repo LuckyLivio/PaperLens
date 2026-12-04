@@ -1,0 +1,52 @@
+{
+  "frozen_utc": "2026-12-04T00:31:44+00:00",
+  "source_primary_selection_sha256": "3090bba6fb0a8c3746055009a4419b462e6a337ecc130205ca134123f15562ae",
+  "manifest_sha256": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+  "protocol_sha256": "44835c8882fff5f4ad18beb657d2ccd13f6fa1ac78d7c5e8fbc1aee6a29de674",
+  "confirmation_code_sha256": "1029fa78f8a7c383750c00ed93c3ea2ab997f28364fb4b0eab266ad15297dd5c",
+  "validation_trigger": {
+    "matched_random_mrr": 0.543625378976267,
+    "hard_primary_mrr": 0.5088500597265926,
+    "paired_arm_mrr_difference": 0.034775319249674363,
+    "qwen_mrr": 0.4790686317428419
+  },
+  "checkpoint": {
+    "name": "selected_random_only",
+    "checkpoint": "selected_random_only.pt",
+    "sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "config": {
+      "variant": "b",
+      "alpha": 0.08,
+      "width": 64,
+      "projection": 32,
+      "dropout": 0.18,
+      "structure": false,
+      "residual": true
+    },
+    "seed": 17,
+    "parameters": 39489,
+    "train_device": "cuda",
+    "strategy": "random",
+    "papers": 823,
+    "triplets": 25934,
+    "best_epoch": 1,
+    "first_step": {
+      "gradient_l2": 0.010798840783536434,
+      "output_update_l2": 0.005656654015183449
+    },
+    "validation": {
+      "mrr": 0.543625378976267,
+      "recall@1": 0.24700044798729007,
+      "recall@3": 0.4932090013649611,
+      "recall@5": 0.614604891394752,
+      "recall@10": 0.7610164074753858
+    }
+  },
+  "additional_seeds": [
+    23,
+    41
+  ],
+  "seed_primary": 17,
+  "random_pairs_sha256": "ed9e226630da6369eca6cc81ed09e80e3986e95a83245cae44905dc127eafaec",
+  "test_previously_opened": false
+}

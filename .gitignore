@@ -45,3 +45,13 @@ artifacts/parser/native-smoke/
 artifacts/acceptance/bleu-evidence.*
 artifacts/acceptance/bleu-table.csv
 artifacts/parser/*-help.txt
+artifacts/v2/train/
+artifacts/v2/validation/
+artifacts/v2/test/
+artifacts/v2/logs/
+artifacts/v2/models/*.pt
+artifacts/v2/**/*.npy
+artifacts/v2/**/*.npz
+artifacts/v2/triplets_*.jsonl
+artifacts/v2/*_predictions.jsonl
+artifacts/v2/diagnosis_ranks_train.json

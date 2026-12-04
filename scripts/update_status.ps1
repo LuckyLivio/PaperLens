@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidatePattern('^0[0-6]$')][string]$Phase,
+    [Parameter(Mandatory)][ValidatePattern('^0[0-7]$')][string]$Phase,
     [Parameter(Mandatory)][ValidateSet('running','blocked','partial','done')][string]$State,
     [Parameter(Mandatory)][string]$LastSuccess,
     [Parameter(Mandatory)][string]$NextAction,
