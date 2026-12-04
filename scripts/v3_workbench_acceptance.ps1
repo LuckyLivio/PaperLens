@@ -2,7 +2,8 @@
 param(
     [ValidateRange(1024,65535)][int]$Port = 8769,
     [ValidatePattern('^[A-Za-z0-9-]+$')][string]$Tag = (Get-Date -Format 'yyyyMMdd-HHmmss'),
-    [ValidateSet('standard','basic')][string]$Tier = 'standard'
+    [ValidateSet('standard','basic')][string]$Tier = 'standard',
+    [ValidateSet('phase08','annotations')][string]$Suite = 'phase08'
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -19,8 +20,12 @@ $question = if ($Tier -eq 'standard') {
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
     throw "The isolated port $Port is already in use."
 }
-if (Test-Path -LiteralPath (Join-Path $repo "artifacts\v3\browser\$Tag")) {
+$evidenceDirectory = if ($Suite -eq 'annotations') { "artifacts\release\after\$Tag" } else { "artifacts\v3\browser\$Tag" }
+if (Test-Path -LiteralPath (Join-Path $repo $evidenceDirectory)) {
     throw "Browser evidence already exists for $Tag."
+}
+if ($Suite -eq 'annotations' -and $Tier -ne 'standard') {
+    throw 'The annotation fixture uses the public BLEU PDF and its Standard parse.'
 }
 $settings = @{
     PAPERLENS_CACHE = $cache
@@ -71,12 +76,17 @@ try {
             break
         } catch { Start-Sleep -Milliseconds 250 }
     }
-    if (-not ($health.methods | Where-Object { $_.id -eq 'paperrank-v2-pdf' -and $_.available })) {
-        throw "The frozen PDF policy is unavailable. See $stderr."
+    $requiredMethod = if ($Suite -eq 'annotations') { 'bm25' } else { 'paperrank-v2-pdf' }
+    if (-not ($health.methods | Where-Object { $_.id -eq $requiredMethod -and $_.available })) {
+        throw "The local method $requiredMethod is unavailable. See $stderr."
     }
     Push-Location frontend
     try {
-        npm.cmd run test:e2e
+        if ($Suite -eq 'annotations') {
+            node tests/manual-annotations.e2e.mjs
+        } else {
+            npm.cmd run test:e2e
+        }
         exit $LASTEXITCODE
     } finally { Pop-Location }
 } finally {

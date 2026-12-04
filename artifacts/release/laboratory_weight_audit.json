@@ -1,0 +1,152 @@
+{
+  "checked_utc": "2026-12-04T01:38:58.459616+00:00",
+  "device": "cpu",
+  "checkpoints": [
+    {
+      "id": "uniform",
+      "file": "selected_random_only.pt",
+      "sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "config": {
+        "variant": "b",
+        "alpha": 0.08,
+        "width": 64,
+        "projection": 32,
+        "dropout": 0.18,
+        "structure": false,
+        "residual": true
+      },
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "recorded_parameters": 39489,
+      "verified_parameters": 39489,
+      "verification": "verified",
+      "tensors": [
+        {
+          "name": "projection.weight",
+          "shape": [
+            32,
+            1024
+          ],
+          "parameters": 32768
+        },
+        {
+          "name": "hidden.0.weight",
+          "shape": [
+            64,
+            71
+          ],
+          "parameters": 4544
+        },
+        {
+          "name": "hidden.0.bias",
+          "shape": [
+            64
+          ],
+          "parameters": 64
+        },
+        {
+          "name": "hidden.3.weight",
+          "shape": [
+            32,
+            64
+          ],
+          "parameters": 2048
+        },
+        {
+          "name": "hidden.3.bias",
+          "shape": [
+            32
+          ],
+          "parameters": 32
+        },
+        {
+          "name": "output.weight",
+          "shape": [
+            1,
+            32
+          ],
+          "parameters": 32
+        },
+        {
+          "name": "output.bias",
+          "shape": [
+            1
+          ],
+          "parameters": 1
+        }
+      ]
+    },
+    {
+      "id": "hard",
+      "file": "b_alpha8.pt",
+      "sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+      "config": {
+        "variant": "b",
+        "alpha": 0.08,
+        "width": 64,
+        "projection": 32,
+        "dropout": 0.18,
+        "structure": false,
+        "residual": true
+      },
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "recorded_parameters": 39489,
+      "verified_parameters": 39489,
+      "verification": "verified",
+      "tensors": [
+        {
+          "name": "projection.weight",
+          "shape": [
+            32,
+            1024
+          ],
+          "parameters": 32768
+        },
+        {
+          "name": "hidden.0.weight",
+          "shape": [
+            64,
+            71
+          ],
+          "parameters": 4544
+        },
+        {
+          "name": "hidden.0.bias",
+          "shape": [
+            64
+          ],
+          "parameters": 64
+        },
+        {
+          "name": "hidden.3.weight",
+          "shape": [
+            32,
+            64
+          ],
+          "parameters": 2048
+        },
+        {
+          "name": "hidden.3.bias",
+          "shape": [
+            32
+          ],
+          "parameters": 32
+        },
+        {
+          "name": "output.weight",
+          "shape": [
+            1,
+            32
+          ],
+          "parameters": 32
+        },
+        {
+          "name": "output.bias",
+          "shape": [
+            1
+          ],
+          "parameters": 1
+        }
+      ]
+    }
+  ]
+}

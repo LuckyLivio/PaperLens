@@ -1,7 +1,7 @@
 import { deepEqual, equal, ok, throws } from 'node:assert/strict';
 import { test } from 'node:test';
 import { rotatedRect } from '../src/location.ts';
-import { chartColumns, flattenTable, parseManualRows, parseNumericCell } from '../src/tableData.ts';
+import { chartColumns, differenceValues, flattenTable, parseManualRows, parseNumericCell } from '../src/tableData.ts';
 
 const location = {
   block_id: 'fixture',
@@ -60,4 +60,9 @@ test('manual table entry preserves units and empty cells for verification', () =
   deepEqual(chartColumns(rows)[0].values, [29, null, null]);
   throws(() => parseManualRows('\t\n\n'), /at least one cell/);
   throws(() => parseManualRows('x\t'.repeat(128)), /128 columns/);
+});
+
+test('numeric column differences keep missing pairs missing and preserve signs', () => {
+  deepEqual(differenceValues([10, 8, 3, null, 0], [7, 11, null, 2]), [3, -3, null, null, null]);
+  deepEqual(differenceValues([Number.MAX_VALUE], [-Number.MAX_VALUE]), [null]);
 });

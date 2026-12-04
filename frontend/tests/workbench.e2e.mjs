@@ -447,15 +447,15 @@ try {
       if (!policy.alpha) {
         expect(selected.results.map(hit => hit.paragraph_id)).toEqual(selected.qwen_results.map(hit => hit.paragraph_id));
       }
-      await page.getByRole('button', { name: 'Experiments', exact: true }).click();
-      await expect(page.getByRole('heading', { name: 'Phase 07 · QASPER structured text' })).toBeVisible(wait);
-      await expect(page.getByRole('heading', { name: 'Phase 08 · Real PDF holdout' })).toBeVisible(wait);
-      const qasper = page.getByRole('region', { name: 'QASPER structured text evaluation' });
-      const pdfBenchmark = page.getByRole('region', { name: 'Real PDF holdout evaluation' });
-      await expect(qasper.getByRole('table')).toBeVisible();
+      await page.getByRole('button', { name: 'Model laboratory', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'QASPER evaluation' })).toBeVisible(wait);
+      await expect(page.getByRole('heading', { name: 'Real PDF evaluation' })).toBeVisible(wait);
+      const qasper = page.getByRole('region', { name: 'QASPER holdout', exact: true });
+      const pdfBenchmark = page.getByRole('region', { name: 'Real PDF holdout', exact: true });
+      await expect(qasper.getByRole('table').filter({ hasText: 'MRR' }).first()).toBeVisible();
       await expect(qasper).toContainText('1,113 questions');
-      await expect(pdfBenchmark.getByRole('table')).toBeVisible();
-      await expect(pdfBenchmark).toContainText('paper-clustered 95% CI');
+      await expect(pdfBenchmark.getByRole('table').filter({ hasText: 'MRR@30' })).toBeVisible();
+      await expect(pdfBenchmark).toContainText(/paper-clustered 95% CI/i);
       await screenshot('experiments.png');
       return { model: selected.model.v2_pdf, profile: selected.reconstruction, timing_ms: selected.timing_ms };
     });

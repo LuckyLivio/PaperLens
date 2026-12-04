@@ -1,23 +1,17 @@
 # 三分钟现场演示
 
-## 0:00–0:45　问题与数据
+开始前在项目根目录运行 `.\start.ps1`，打开本地工作台。左栏公开样本 **BLEU** 显示 **Cached** 时，可以直接打开。它使用已实测的 MinerU Standard 解析结果，课堂检索仍由本机计算，模型第一次加载请预留数秒。关闭检测框后可展示更清晰的证据高亮。
 
-打开工作台，用一句话说明目标。英文论文篇幅长，PaperLens 把检索结果和原文出处放在同一界面。展示 QASPER 按论文划分为 120、40、60 篇，解释问题、段落和人工证据如何对齐，以及如何选择候选负例。
+| 时间 | 操作与讲解 |
+|---|---|
+| 0:00–0:25 | 点击 **Open public sample**。说明 PaperLens 在同篇英文 PDF 内找证据。打开 **Show detected boxes**，在目录内切到第 5 页，展示正文、公式和表格在原文中的位置。 |
+| 0:25–1:15 | 在 **Evidence** 选 V2-B 困难采样实验版并输入下方问题。等待实时排序。打开 **Qwen baseline** 与 V2 结果，查看同一候选的原始余弦、学习残差和最终排序分。 |
+| 1:15–1:40 | 点击包含 `multiplicative brevity penalty` 的实测证据，确认第 5 页位置。按需切换重建观察原始片段，或调整缩放。 |
+| 1:40–2:10 | 打开 **Formulas** 并定位一条公式。打开 **Tables** 的第一张数值表，选择 `S1` 列生成图，再选择 `S2` 做列差；`Missing` 是原表未给出有效数值的单元格。可用 **CSV** 导出。 |
+| 2:10–3:00 | 打开 **Model laboratory**，沿解析、段落重建、冻结编码和残差排序讲解。在训练视图选择均匀版，指明实际网络 39,489 个参数，展示损失和验证曲线。QASPER 的 MRR `0.54520 → 0.61116`，相对 `+12.10%`。随后给出真实 PDF 组合结果 `0.3086 → 0.3856`，指出同输入排序收益的区间跨零，当前默认仍是 V1 消融。 |
 
-## 0:45–1:30　训练与对照
+> How does BLEU prevent very short translations from receiving an artificially high score?
 
-展示损失和验证曲线。说明语义相似度、BM25、章节标题、位置、长度和邻段相似度六个输入，257 参数的网络如何共享评分、使用 pairwise softplus 和 AdamW 更新。用对比图报告实际测试 MRR、Hit@5 和 Recall@5，说明当前结果和局限。固定默认检索方法由验证集决定。
+这是选定的成功案例。已归档的同候选浏览器运行中，困难 V2-B 将第 5 页包含 `multiplicative brevity penalty` 的证据由 Qwen 第 9 位排至第 1 位。最终分由实测余弦和残差给出。示例用于展示检索机制，整体表现见两套冻结评估。另一个真实 PDF 反例在冷启动验收中保留。 [原论文](https://aclanthology.org/P02-1040/) · [成功案例记录](artifacts/release/before/bleu-steps.json) · [冷启动反例](artifacts/release/after/cold-search-steps.json)
 
-## 1:30–2:40　真实 PDF
-
-打开 ACL Anthology 的 BLEU 论文，说明本地 MinerU 已解析 PDF。切换 PaperRank，输入下面的问题。选择证据，放大、翻页或旋转，核对页码与原文。打开公式和表格，展示 LaTeX、数值列图和 CSV。导出证据 JSON 或 Markdown，并指出其中的页码和来源块。
-
-> What scores does BLEU report for a human translator when using two versus four reference translations?
-
-本例根据已核对的原文段落选定，用于演示而非泛化测试。首条证据在 PDF 第 5 页。四条参考译文得分 0.3468，两条得分 0.2571。
-
-## 2:40–3:00　贡献与范围
-
-说明自主完成的部分是数据协议、训练方案、轻量排序头与 PDF 工作台集成。冻结语义模型和文档解析器来自公开项目。讲解 QASPER 的适用范围及人工补采计划。现场讲演与证据相关性复核由本人完成。
-
-论文来源 [Papineni 等，BLEU](https://aclanthology.org/P02-1040/)。运行证据和截图在 [最终验收](FINAL_REPORT.md) 中。
+若机器没有预解析缓存，手动导入公开 BLEU PDF。对该文献选定解析档位后，等到 **Ready** 再开始现场计时。 [公开示例 PDF](https://aclanthology.org/P02-1040.pdf)

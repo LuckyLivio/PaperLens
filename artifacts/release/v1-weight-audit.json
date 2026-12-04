@@ -1,0 +1,12 @@
+{
+  "ablated": {
+    "input_width": 2,
+    "parameters": 193,
+    "sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10"
+  },
+  "paperrank": {
+    "input_width": 6,
+    "parameters": 257,
+    "sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67"
+  }
+}

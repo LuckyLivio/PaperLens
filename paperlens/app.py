@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import asyncio
+from collections import OrderedDict
 import csv
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import asynccontextmanager, contextmanager, suppress
 from datetime import datetime, timezone
 from functools import lru_cache
 import hashlib
@@ -14,6 +15,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -28,6 +30,10 @@ from fastapi.staticfiles import StaticFiles
 import pymupdf
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import __version__
+from .manual_annotations import (
+    AnnotationDraft, AnnotationError, AnnotationStore, EvidenceRegion, evaluate_annotation, preview,
+)
 from .pdf_domain.ranking import METHOD as PDF_METHOD
 from .rank_v2.runtime import ExperimentalRanker, METHOD as V2_METHOD, UNIFORM_METHOD
 
@@ -52,7 +58,7 @@ LABELS = {
 
 class Search(BaseModel):
     query: str = Field(min_length=1, max_length=512)
-    method: str = "paperrank"
+    method: str | None = None
     limit: int = Field(default=10, ge=1, le=30)
     reconstruction: bool = False
 
@@ -81,6 +87,27 @@ class EvidenceExport(BaseModel):
 
 class TableExport(BaseModel):
     rows: list[list[str]] | None = None
+
+
+class RenameDocument(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+
+
+class AnnotationEvaluation(BaseModel):
+    method: str | None = None
+    reconstruction: bool = False
+    limit: int = Field(default=10, ge=1, le=30)
+
+
+@lru_cache(maxsize=40)
+def fingerprint(path, _mtime, _size):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def file_hash(path):
+    stat = path.stat()
+    return fingerprint(path, stat.st_mtime_ns, stat.st_size)
 
 
 def utc_now():
@@ -116,23 +143,35 @@ class Library:
         }
         self.rank_lock = threading.Lock()
         self.compute_lock = asyncio.Lock()
+        self.query_cache = OrderedDict()
         self.queue = asyncio.Queue()
         self.stopping = False
         self.profile = self._profile()
+        self.annotations = AnnotationStore(self.directory)
         with self.connect() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS documents (
                 id TEXT PRIMARY KEY, name TEXT NOT NULL, state TEXT NOT NULL,
-                created_at TEXT NOT NULL, profile TEXT NOT NULL, error TEXT
+                created_at TEXT NOT NULL, profile TEXT NOT NULL, error TEXT,
+                last_opened_at TEXT, sample INTEGER NOT NULL DEFAULT 0, cached INTEGER NOT NULL DEFAULT 0
             )""")
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(documents)")}
+            for name, definition in (("last_opened_at", "TEXT"), ("sample", "INTEGER NOT NULL DEFAULT 0"),
+                                     ("cached", "INTEGER NOT NULL DEFAULT 0")):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE documents ADD COLUMN {name} {definition}")
             db.execute("""UPDATE documents SET state='queued', profile=?, error=NULL
-                WHERE profile<>? OR state='parsing'""", (self.profile, self.profile))
-            for row in db.execute("SELECT id FROM documents WHERE state='ready'").fetchall():
+                WHERE sample=0 AND (profile<>? OR state='parsing')""", (self.profile, self.profile))
+            for row in db.execute("SELECT id, profile, sample FROM documents WHERE state='ready'").fetchall():
                 try:
-                    if self.result(row["id"]).get("id") == row["id"]:
+                    if self.result(row["id"], row["profile"]).get("id") == row["id"]:
                         continue
                 except HTTPException:
                     pass
-                db.execute("UPDATE documents SET state='queued' WHERE id=?", (row["id"],))
+                if row["sample"]:
+                    db.execute("UPDATE documents SET state='failed', error=? WHERE id=?",
+                               ("已缓存示例缺少解析文件，请从示例入口重新打开。", row["id"]))
+                else:
+                    db.execute("UPDATE documents SET state='queued' WHERE id=?", (row["id"],))
             for row in db.execute("SELECT id FROM documents WHERE state='queued'"):
                 self.queue.put_nowait(row["id"])
 
@@ -163,11 +202,11 @@ class Library:
     def pdf_path(self, doc_id):
         return self.pdf_dir / f"{doc_id}.pdf"
 
-    def output_dir(self, doc_id):
-        return self.directory / "parsed" / f"{doc_id}-{self.profile}"
+    def output_dir(self, doc_id, profile=None):
+        return self.directory / "parsed" / f"{doc_id}-{profile or self.profile}"
 
-    def document_json(self, doc_id):
-        return self.output_dir(doc_id) / "document.json"
+    def document_json(self, doc_id, profile=None):
+        return self.output_dir(doc_id, profile) / "document.json"
 
     def row(self, doc_id):
         if not HEX_ID.fullmatch(doc_id):
@@ -183,20 +222,98 @@ class Library:
             return list(db.execute("SELECT * FROM documents ORDER BY created_at DESC"))
 
     def summary(self, row):
-        summary = {name: row[name] for name in ("id", "name", "state", "created_at", "error")}
+        summary = {name: row[name] for name in ("id", "name", "state", "created_at", "error", "last_opened_at")}
+        summary.update(sample=bool(row["sample"]), cached=bool(row["cached"]))
         if row["state"] == "ready":
-            summary["parser"] = self.result(row["id"])["parser"]
+            path = self.document_json(row["id"], row["profile"])
+            try:
+                stat = path.stat()
+            except OSError as error:
+                raise HTTPException(409, "解析缓存缺失，请重启服务恢复任务。") from error
+            summary.update(self.parse_summary(row["id"], row["profile"], stat.st_mtime_ns, stat.st_size))
         return summary
 
-    def result(self, doc_id):
+    @lru_cache(maxsize=128)
+    def parse_summary(self, doc_id, profile, _mtime, _size):
+        doc = self.result(doc_id, profile)
+        formula_count = table_count = image_count = 0
+        for block in doc.get("blocks", []):
+            kind = block["type"]
+            formula_count += kind == "formula"
+            table_count += kind == "table"
+            image_count += kind in {"image", "chart"}
+        return dict(parser=doc["parser"], page_count=len(doc.get("pages", [])), formula_count=formula_count,
+                    table_count=table_count, image_count=image_count, elapsed_seconds=doc["parser"].get("seconds"))
+
+    def result(self, doc_id, profile=None):
         try:
-            return json.loads(self.document_json(doc_id).read_text(encoding="utf-8"))
+            return json.loads(self.document_json(doc_id, profile).read_text(encoding="utf-8"))
         except (OSError, ValueError) as error:
             raise HTTPException(409, "解析缓存无法读取，请重启服务恢复任务") from error
 
-    def update(self, doc_id, state, error=None):
+    def update(self, doc_id, state, error=None, *, cached=False):
         with self.connect() as db:
-            db.execute("UPDATE documents SET state=?, error=? WHERE id=?", (state, error, doc_id))
+            db.execute("UPDATE documents SET state=?, error=?, cached=? WHERE id=?", (state, error, cached, doc_id))
+
+    def rename(self, doc_id, raw_name):
+        name = raw_name.strip()
+        if not name or any(not c.isprintable() or c in '/\\' for c in name):
+            raise HTTPException(422, "请输入不含路径符号的文献名称。")
+        if not name.lower().endswith(".pdf"):
+            name += ".pdf"
+        if len(name) > 200:
+            raise HTTPException(422, "文献名称最多 200 个字符。")
+        self.row(doc_id)
+        with self.connect() as db:
+            db.execute("UPDATE documents SET name=? WHERE id=?", (name, doc_id))
+        return self.summary(self.row(doc_id))
+
+    def opened(self, doc_id):
+        self.row(doc_id)
+        with self.connect() as db:
+            db.execute("UPDATE documents SET last_opened_at=? WHERE id=?", (utc_now(), doc_id))
+        return self.summary(self.row(doc_id))
+
+    def remove(self, doc_id):
+        row = self.row(doc_id)
+        if row["state"] in {"queued", "parsing"}:
+            raise HTTPException(409, "请等待当前解析任务结束后移除文献。")
+        with self.connect() as db:
+            db.execute("DELETE FROM documents WHERE id=?", (doc_id,))
+
+    def sample_files(self):
+        spec = json.loads((ROOT / "benchmarks" / "pdf_regression_v2.json").read_text(encoding="utf-8"))["documents"][0]
+        pdf = self.cache_root / "parser" / "papers" / spec["filename"]
+        parsed = ROOT / spec["parse_directory"] / "document.json"
+        return spec, pdf, parsed
+
+    def sample_info(self):
+        spec, pdf, parsed = self.sample_files()
+        return {"available": pdf.is_file() and parsed.is_file(),
+                "name": "BLEU: a Method for Automatic Evaluation of Machine Translation",
+                "source_url": spec["source"]}
+
+    def open_sample(self):
+        spec, pdf, parsed = self.sample_files()
+        doc_id = spec["sha256"]
+        try:
+            if file_hash(pdf) != doc_id or file_hash(parsed) != spec["parser_document_sha256"]:
+                raise ValueError("Public example did not match its frozen manifest")
+        except (OSError, ValueError) as error:
+            raise HTTPException(409, "已缓存的公开示例不可用。可从来源手动下载 PDF 并导入。") from error
+        profile = "cached-sample-" + spec["parser_document_sha256"][:16]
+        with self.connect() as db:
+            existing = db.execute("SELECT * FROM documents WHERE id=?", (doc_id,)).fetchone()
+            if existing is not None and existing["state"] in {"queued", "parsing", "ready"}:
+                return self.summary(existing) | {"cache_hit": existing["state"] == "ready"}
+            self.output_dir(doc_id, profile).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(pdf, self.pdf_path(doc_id))
+            shutil.copyfile(parsed, self.document_json(doc_id, profile))
+            db.execute("""INSERT INTO documents (id, name, state, created_at, profile, sample, cached)
+                VALUES (?, ?, 'ready', ?, ?, 1, 1)
+                ON CONFLICT(id) DO UPDATE SET state='ready', profile=excluded.profile, sample=1, cached=1, error=NULL""",
+                (doc_id, spec["filename"], utc_now(), profile))
+        return self.summary(self.row(doc_id)) | {"cache_hit": True}
 
     async def upload(self, file):
         name = str(file.filename or "").replace("\\", "/").rsplit("/", 1)[-1]
@@ -222,9 +339,12 @@ class Library:
             with self.connect() as db:
                 existing = db.execute("SELECT * FROM documents WHERE id=?", (doc_id,)).fetchone()
                 if existing is not None:
-                    return self.summary(existing) | {"cache_hit": existing["state"] == "ready"}
+                    reused = existing["state"] == "ready"
+                    if reused:
+                        db.execute("UPDATE documents SET cached=1 WHERE id=?", (doc_id,))
+                    return self.summary(existing) | {"cache_hit": reused, "cached": reused}
                 os.replace(temp, self.pdf_path(doc_id))
-                db.execute("INSERT INTO documents VALUES (?, ?, ?, ?, ?, ?)",
+                db.execute("INSERT INTO documents (id, name, state, created_at, profile, error) VALUES (?, ?, ?, ?, ?, ?)",
                            (doc_id, name, "queued", utc_now(), self.profile, None))
             self.queue.put_nowait(doc_id)
             return self.summary(self.row(doc_id)) | {"cache_hit": False}
@@ -251,7 +371,7 @@ class Library:
         if self.document_json(doc_id).is_file():
             try:
                 if self.result(doc_id)["id"] == doc_id:
-                    self.update(doc_id, "ready")
+                    self.update(doc_id, "ready", cached=True)
                     return
             except (KeyError, HTTPException):
                 pass
@@ -279,7 +399,7 @@ class Library:
                 )
                 try:
                     code = await asyncio.wait_for(child.wait(), timeout=3600)
-                except asyncio.TimeoutError:
+                except (asyncio.TimeoutError, asyncio.CancelledError) as error:
                     if child.returncode is None:
                         if os.name == "nt":
                             taskkill = Path(os.environ["SystemRoot"]) / "System32" / "taskkill.exe"
@@ -291,6 +411,8 @@ class Library:
                         else:
                             child.terminate()
                         await child.wait()
+                    if isinstance(error, asyncio.CancelledError):
+                        raise
                     self.update(doc_id, "failed", "本地解析超时，详见 worker.log。")
                     return
         if code or self.result(doc_id)["id"] != doc_id:
@@ -306,7 +428,18 @@ class Library:
             return self.rank_instance
 
     def model_info(self):
-        info = self.ranker().model_info()
+        from .ranking.runtime import CHECKPOINTS
+
+        ranker = self.ranker()
+        info = ranker.model_info()
+        meta = ranker._metadata() or {}
+        if info.get("semantic_method") == "qwen" and not self.qwen_ready():
+            info["embedding_notice"] = "Local Qwen model files are missing. Check the model setup in README or use BM25."
+        info["embedding_available"] = self.qwen_ready()
+        info["stable_checkpoints"] = {
+            method: {"name": filename, "weights_sha256": meta["weights_sha256"][method], "features": width}
+            for method, (filename, width) in CHECKPOINTS.items() if method in meta.get("weights_sha256", {})
+        }
         for method, (key, experimental) in self.experimental.items():
             try:
                 details = experimental.model_info(info)
@@ -331,6 +464,10 @@ class Library:
                         "alpha": policy["alpha"], "profile": policy["profile"],
                     }
         return info
+
+    def qwen_ready(self):
+        return bool(self.embeddings and all((self.embeddings / name).is_file()
+                                          for name in ("config.json", "tokenizer.json", "model.safetensors")))
 
     def pdf_policy(self):
         try:
@@ -359,16 +496,84 @@ class Library:
         from .pdf_domain.reconstruct import reconstruct_document
 
         return reconstruct_document(
-            self.result(doc_id), count_tokens=token_counter(self.ranker()),
+            self.result(doc_id, _revision[0]), count_tokens=token_counter(self.ranker()),
             max_tokens=512, context_tokens=48 if profile == "context" else 0,
         )["paragraphs"]
 
-    def candidate_set(self, document, profile):
+    def candidate_set(self, document, profile, parser_profile=None):
         if profile == "raw":
             return document["paragraphs"]
-        path = self.document_json(document["id"])
+        parser_profile = parser_profile or self.profile
+        path = self.document_json(document["id"], parser_profile)
         stat = path.stat()
-        return self.reconstructed(document["id"], (stat.st_mtime_ns, stat.st_size), profile)
+        return self.reconstructed(document["id"], (parser_profile, stat.st_mtime_ns, stat.st_size), profile)
+
+    def serving_config(self, method, policy):
+        from .ranking.runtime import CHECKPOINTS
+
+        ranker = self.ranker()
+        stable = ranker.model_info()
+        meta = ranker._metadata() or {}
+        current = {"method": method, "embedding_revision": stable["embedding_revision"] if
+                   method != "bm25" and stable.get("embedding_revision") else None}
+        if method in CHECKPOINTS:
+            name, width = CHECKPOINTS[method]
+            checkpoint = self.model_dir / name
+            expected = meta.get("weights_sha256", {}).get(method)
+            current.update(checkpoint=name, feature_count=width, feature_pipeline="v1", weights_sha256=expected)
+        elif method in self.experimental or method == PDF_METHOD:
+            experimental = self.experimental[UNIFORM_METHOD if policy else method][1]
+            spec = experimental.selection(stable)
+            if spec is None:
+                raise ValueError("Missing V2 configuration")
+            checkpoint = experimental.directory / spec["checkpoint"]
+            expected = spec["sha256"]
+            current.update(checkpoint=checkpoint.name, weights_sha256=expected, feature_pipeline="v2",
+                           residual_alpha=policy["alpha"] if policy else spec["config"]["alpha"],
+                           network=spec["config"])
+        else:
+            current.update(feature_pipeline={"qwen": "cosine", "bm25": "bm25"}.get(method, "v1"))
+            return current
+        if not expected or file_hash(checkpoint) != expected or policy and expected != policy["checkpoint_sha256"]:
+            raise ValueError("The selected checkpoint does not match its manifest")
+        return current
+
+    def search_arguments(self, row, method, reconstruction):
+        policy = self.pdf_policy() if method == PDF_METHOD else None
+        if method == PDF_METHOD and policy is None:
+            raise ValueError("The experimental PDF policy is unavailable")
+        profile = policy["profile"] if policy else "reconstructed" if reconstruction else "raw"
+        serving = self.serving_config(method, policy) | {"candidate_profile": profile, "parser_profile": row["profile"]}
+        return policy, profile, serving
+
+    def search(self, row, query, method, limit, reconstruction):
+        started = time.perf_counter()
+        policy, profile, serving = self.search_arguments(row, method, reconstruction)
+        doc_id = row["id"]
+        stat = self.document_json(doc_id, row["profile"]).stat()
+        key = (doc_id, stat.st_mtime_ns, stat.st_size, query, limit, json.dumps(serving, sort_keys=True))
+        cached = key in self.query_cache
+        if cached:
+            self.query_cache.move_to_end(key)
+            payload = self.query_cache[key]
+        else:
+            result = self.result(doc_id, row["profile"])
+            candidates = self.candidate_set(result, profile, row["profile"])
+            by_id = {p["paragraph_id"]: p for p in candidates}
+            hits = self.rank(query, method, limit, candidates, policy)
+            for field in ("results", "qwen_results"):
+                if field in hits:
+                    hits[field] = [by_id[hit["paragraph_id"]] | hit for hit in hits[field]]
+            payload = {
+                "query": query, "method": method, "model": self.model_info(), "serving": serving,
+                "reconstruction": {"mode": profile, "raw_count": len(result["paragraphs"]),
+                                   "candidate_count": len(candidates)},
+                **hits,
+            }
+            self.query_cache[key] = payload
+            if len(self.query_cache) > 32:
+                self.query_cache.popitem(last=False)
+        return payload | {"cache_hit": cached, "timing_ms": round((time.perf_counter() - started) * 1000, 2)}
 
     def rank(self, query, method, limit, paragraphs, policy=None):
         from paperlens.ranking import Paragraph
@@ -401,7 +606,8 @@ class Library:
 
 def validate_pdf(path):
     try:
-        with pymupdf.open(path, filetype="pdf") as doc:
+        # PDF library constructor errors must not retain the upload handle on Windows.
+        with pymupdf.open(stream=path.read_bytes(), filetype="pdf") as doc:
             if not doc.is_pdf or doc.needs_pass or doc.page_count < 1:
                 raise HTTPException(415, "无法读取 PDF，或文件设置了密码")
             if doc.page_count > MAX_PAGES:
@@ -547,10 +753,11 @@ def create_app(library_options=None, serve_ui=True):
             yield
         finally:
             library.stopping = True
-            library.queue.put_nowait(None)
-            await task
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
 
-    app = FastAPI(title="PaperLens local API", lifespan=lifespan,
+    app = FastAPI(title="PaperLens local API", version=__version__, lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.middleware("http")
@@ -567,7 +774,7 @@ def create_app(library_options=None, serve_ui=True):
                 origin and origin != f"{request.url.scheme}://{request.url.netloc}"
             ):
                 return JSONResponse({"detail": "仅允许同源写入"}, status_code=403)
-        if request.method == "POST":
+        if request.method in {"POST", "PATCH"}:
             is_pdf = request.url.path == "/api/documents"
             if "transfer-encoding" in request.headers or "content-length" not in request.headers:
                 return JSONResponse({"detail": "请提供请求长度"}, status_code=411)
@@ -592,15 +799,22 @@ def create_app(library_options=None, serve_ui=True):
     def lib():
         return app.state.library
 
-    def ready(doc_id):
+    def ready_row(doc_id):
         row = lib().row(doc_id)
         if row["state"] != "ready":
             raise HTTPException(409, "文献等待本地解析")
-        return lib().result(doc_id)
+        return row
+
+    def ready(doc_id):
+        return lib().result(doc_id, ready_row(doc_id)["profile"])
 
     @app.exception_handler(422)
     async def invalid_input(_request, _error):
         return JSONResponse({"detail": "请求参数无效，请检查输入"}, status_code=422)
+
+    @app.exception_handler(AnnotationError)
+    async def annotation_error(_request, error):
+        return JSONResponse({"detail": str(error)}, status_code=error.status_code)
 
     @app.get("/api/health")
     async def health():
@@ -609,12 +823,30 @@ def create_app(library_options=None, serve_ui=True):
         except Exception:
             LOG.exception("Could not inspect rank checkpoints")
             info = {"error": "无法读取排序检查点"}
-        return {"status": "ok", "methods": model_methods(info), "model": info,
+        return {"status": "ok", "version": __version__, "methods": model_methods(info), "model": info,
                 "default_method": info.get("default_method", "bm25"), "parser_tier": lib().tier}
 
     @app.get("/api/evaluations")
     async def evaluations():
         return await asyncio.to_thread(evaluation_summary)
+
+    @app.get("/api/laboratory")
+    async def laboratory():
+        from .laboratory import laboratory_payload
+
+        try:
+            return await asyncio.to_thread(laboratory_payload, ROOT)
+        except (OSError, ValueError, KeyError) as error:
+            LOG.exception("Could not load archived laboratory evidence")
+            raise HTTPException(503, "本地实验资料不完整。请检查发布文档中的冻结产物清单。") from error
+
+    @app.get("/api/sample")
+    async def sample_info():
+        return lib().sample_info()
+
+    @app.post("/api/sample")
+    async def sample():
+        return lib().open_sample()
 
     @app.get("/api/documents")
     async def documents():
@@ -628,14 +860,29 @@ def create_app(library_options=None, serve_ui=True):
     async def detail(doc_id: str):
         summary = lib().summary(lib().row(doc_id))
         if summary["state"] == "ready":
-            return lib().result(doc_id) | summary
+            return ready(doc_id) | summary
         return summary
+
+    @app.post("/api/documents/{doc_id}/open")
+    async def opened(doc_id: str):
+        return lib().opened(doc_id)
+
+    @app.patch("/api/documents/{doc_id}")
+    async def rename(doc_id: str, body: RenameDocument):
+        return lib().rename(doc_id, body.name)
+
+    @app.delete("/api/documents/{doc_id}", status_code=204)
+    async def remove(doc_id: str):
+        lib().remove(doc_id)
+        return Response(status_code=204)
 
     @app.post("/api/documents/{doc_id}/retry")
     async def retry(doc_id: str):
         row = lib().row(doc_id)
         if row["state"] != "failed":
             raise HTTPException(409, "仅失败任务可以重试")
+        if row["sample"]:
+            return lib().open_sample()
         lib().update(doc_id, "queued")
         lib().queue.put_nowait(doc_id)
         return lib().summary(lib().row(doc_id))
@@ -649,34 +896,61 @@ def create_app(library_options=None, serve_ui=True):
     @app.post("/api/documents/{doc_id}/search")
     async def search(doc_id: str, body: Search):
         query = body.query.strip()
-        if not query or body.method not in LABELS:
+        method = body.method if body.method is not None else lib().ranker().model_info()["default_method"]
+        if not query or method not in LABELS:
             raise HTTPException(422, "请输入英文问题并选择检索方法")
-        result = ready(doc_id)
+        row = ready_row(doc_id)
+        if (method != "bm25" or body.reconstruction) and lib().ranker().model_info().get("semantic_method") == "qwen" \
+                and not lib().qwen_ready():
+            raise HTTPException(503, "本地 Qwen 模型文件不完整。请按 README 准备权重，或使用原始段落与 BM25。")
         async with lib().compute_lock:
-            started = time.perf_counter()
             try:
-                policy = lib().pdf_policy() if body.method == PDF_METHOD else None
-                if body.method == PDF_METHOD and policy is None:
-                    raise ValueError("The experimental PDF policy is unavailable")
-                profile = policy["profile"] if policy else "reconstructed" if body.reconstruction else "raw"
-                candidates = await asyncio.to_thread(lib().candidate_set, result, profile)
-                paragraphs = {p["paragraph_id"]: p for p in candidates}
-                hits = await asyncio.to_thread(lib().rank, query, body.method, body.limit,
-                                               candidates, policy)
-                info = await asyncio.to_thread(lib().model_info)
+                return await asyncio.to_thread(lib().search, row, query, method, body.limit, body.reconstruction)
             except Exception as error:
-                LOG.exception("Rank failed for %s with %s", doc_id, body.method)
+                LOG.exception("Rank failed for %s with %s", doc_id, method)
                 raise HTTPException(503, "所选检索方法当前不可用。可切换到 BM25，或查看本地服务日志。") from error
-        for field in ("results", "qwen_results"):
-            if field in hits:
-                hits[field] = [paragraphs[hit["paragraph_id"]] | hit for hit in hits[field]]
-        return {
-            "query": query, "method": body.method, "model": info,
-            "timing_ms": round((time.perf_counter() - started) * 1000, 2),
-            "reconstruction": {"mode": profile, "raw_count": len(result["paragraphs"]),
-                               "candidate_count": len(candidates)},
-            **hits,
-        }
+
+    @app.get("/api/documents/{doc_id}/annotations")
+    async def annotations(doc_id: str):
+        ready_row(doc_id)
+        return {"annotations": await asyncio.to_thread(lib().annotations.list, doc_id)}
+
+    @app.post("/api/documents/{doc_id}/annotations/preview")
+    async def annotation_preview(doc_id: str, body: EvidenceRegion):
+        ready_row(doc_id)
+        return await asyncio.to_thread(preview, lib().pdf_path(doc_id), body)
+
+    @app.post("/api/documents/{doc_id}/annotations")
+    async def save_annotation(doc_id: str, body: AnnotationDraft):
+        ready_row(doc_id)
+        return await asyncio.to_thread(lib().annotations.save, doc_id, lib().pdf_path(doc_id), body)
+
+    @app.delete("/api/documents/{doc_id}/annotations/{annotation_id}", status_code=204)
+    async def delete_annotation(doc_id: str, annotation_id: str):
+        ready_row(doc_id)
+        await asyncio.to_thread(lib().annotations.delete, doc_id, annotation_id)
+        return Response(status_code=204)
+
+    @app.post("/api/documents/{doc_id}/annotations/{annotation_id}/evaluate")
+    async def evaluate_note(doc_id: str, annotation_id: str, body: AnnotationEvaluation):
+        row = ready_row(doc_id)
+        note = await asyncio.to_thread(lib().annotations.get, doc_id, annotation_id)
+        method = body.method if body.method is not None else lib().ranker().model_info()["default_method"]
+        if method not in LABELS:
+            raise HTTPException(422, "请选择检索方法")
+        async with lib().compute_lock:
+            try:
+                result = await asyncio.to_thread(lib().search, row, note["question"], method,
+                                                 body.limit, body.reconstruction)
+                profile = result["reconstruction"]["mode"]
+                candidates = await asyncio.to_thread(lib().candidate_set, ready(doc_id), profile, row["profile"])
+                measured = await asyncio.to_thread(evaluate_annotation, note, candidates, result["results"],
+                                                   limit=body.limit)
+            except (OSError, ValueError, KeyError, RuntimeError) as error:
+                LOG.exception("Could not evaluate local annotation %s", annotation_id)
+                raise HTTPException(503, "当前无法使用所选方法评估标注。") from error
+        return measured | {"method": method, "profile": profile, "timing_ms": result["timing_ms"],
+                           "results": result["results"]}
 
     @app.post("/api/documents/{doc_id}/export/{fmt}")
     async def evidence_export(doc_id: str, fmt: str, body: EvidenceExport):
@@ -684,7 +958,8 @@ def create_app(library_options=None, serve_ui=True):
         summary = lib().summary(lib().row(doc_id))
         async with lib().compute_lock:
             try:
-                candidates = await asyncio.to_thread(lib().candidate_set, result, body.profile)
+                candidates = await asyncio.to_thread(lib().candidate_set, result, body.profile,
+                                                     ready_row(doc_id)["profile"])
             except (OSError, ValueError, RuntimeError) as error:
                 raise HTTPException(503, "当前无法恢复检索候选段落。") from error
         paragraphs = {p["paragraph_id"]: p for p in candidates}

@@ -1,0 +1,134 @@
+[
+  {
+    "path": "artifacts/release/browser/workbench-ui-d/workbench-light-1920.png",
+    "sha256": "43762e3224fc6ceaadf03f1685bdcaa22113ac7003bde9b7a9430946d469f2f2",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/browser/workbench-ui-d/workbench-dark-1920.png",
+    "sha256": "3ee7091a11f24be2e0a9c86e4d3e72e85769ad3615364b8166d062df91676fb4",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/browser/workbench-ui-d/workbench-light-1366.png",
+    "sha256": "fdf3b89eabe6cd2d8c05c0d82c68922bdb4bcb51d0ba2544917035ee325d14de",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "path": "artifacts/release/browser/workbench-ui-d/workbench-dark-1366.png",
+    "sha256": "a8fd8ffaa36abdcdef0a0cfe79970a5bbccbe85b2a6f9d99697a1fb1e470c723",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "path": "artifacts/release/browser/workbench-ui-d/compact-dark-390.png",
+    "sha256": "80e2c312a69b464fcb8e671a86ef30bc1298b2d6e733e4cf31702fa8eb64b53e",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "path": "artifacts/release/browser/workbench-ui-d/serving-details.png",
+    "sha256": "f3fd90ecf14f059741b99f5b47a6ff4603c48e3ea493951ede152c4719320b13",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/cross-page-7.png",
+    "sha256": "fa2d59465e47fbbbe9c9d26936d5e92199c1a7326a409ef48d0ed00f5ad47047",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/cross-page-8.png",
+    "sha256": "157e2c82b050e8ab35141397d4f5dab453d54a8e147cb1a39ced85d8ccfe84ec",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/evidence.png",
+    "sha256": "40dff6c8097d4a2611381a5647e937620c91c0410c238d0a2fbfb5396d538abb",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/experiments.png",
+    "sha256": "edeb37f624f686ccf10d775685d538556c6ab8227d1ee7c687c504ecc76f8fa2",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/formulas.png",
+    "sha256": "c3fd123ff8e48d5161e39d88846953f85d3512b2bd8d63ea1e6b8b34423a3578",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/invalid-pdf-1366.png",
+    "sha256": "f7b2e7ebcf834164d275134092cd47d72be7721333ead94d6abc1fba425719c1",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "path": "artifacts/release/before/qwen-baseline.png",
+    "sha256": "75ee7440a580ea8b057078e62ef85ec25b0d823b33126e60527a3255267e074c",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/reconstructed.png",
+    "sha256": "7223d106fd56165676ec716c79037fb951caf33e0a03a229c00107d5caa815a2",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/restart-1366.png",
+    "sha256": "d6a28bf2a6680ecc9d2d06ed829c80872089660ce94263c0ae76929b594f60a6",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "path": "artifacts/release/before/rotated-highlight.png",
+    "sha256": "3a662a47abf29dcc04b0feed62645e7a7886dd44e8320f11642ac46733732e34",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/before/table.png",
+    "sha256": "c53aa65f94f03cad8c76aa50a394df2f8eff3e038b0fe0af15acddae6392adf8",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/after/cold-ready.png",
+    "sha256": "b3b5182acb36258c0067f8803701ab67a97e81c9cefcf56c4ec622ce671e7ff7",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/after/cold-parsing.png",
+    "sha256": "4e205ec4504754a760812270cb1291e12d3cd949a60999befc377098814776ca",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/after/cold-v2-coverage.png",
+    "sha256": "6224d835e783000cb3191702a37229f6246b0678a14df1cc99dd0f6697007fa5",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/after/annotations-bleu/source-annotation.png",
+    "sha256": "6f2c292f2d12c069c8437bc2c49fbbafed3b005f3c83b501be6ca465eae55d1c",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "path": "artifacts/release/after/laboratory-label-fix/architecture.png",
+    "sha256": "477a7cab3db9c2f504ce87d0b48f7570ad869b6384689fcdfafc9c25fa3843ee",
+    "width": 1920,
+    "height": 1080
+  }
+]

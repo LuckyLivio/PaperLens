@@ -1,0 +1,40 @@
+.human-annotations > label,
+.saved-annotations label,
+.annotation-preview label {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.human-annotations textarea,
+.saved-annotations select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.human-annotations textarea { resize: vertical; }
+.annotation-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; margin: 6px 0; }
+.annotation-preview,
+.annotation-source { padding: 6px 8px; margin: 7px 0; border-left: 2px solid var(--line); }
+.annotation-source .annotation-actions { justify-content: space-between; }
+.saved-annotations,
+.annotation-evaluation { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+.saved-annotations h2,
+.annotation-evaluation h2 { font-size: 14px; margin-bottom: 6px; }
+.annotation-note { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.annotation-note h3 { font-size: 13px; font-weight: 590; margin: 0; }
+.annotation-evaluation p,
+.annotation-evaluation dl,
+.annotation-evidence-eval { font-size: 12px; margin: 5px 0; }
+.annotation-evaluation dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; }
+.annotation-evaluation dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.annotation-evidence-eval { display: flex; justify-content: space-between; }
+.annotation-results { margin-top: 8px; font-size: 12px; }
+.annotation-results summary { cursor: pointer; font-weight: 600; }
+.annotation-results ol { padding-inline-start: 20px; }
+.annotation-results li { margin: 6px 0; }

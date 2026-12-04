@@ -40,6 +40,9 @@ def test_request_boundaries(tmp_path):
         assert api.post("/api/documents", headers={"Content-Length": str(50 * 1024 * 1024)}).status_code == 413
         invalid = api.post("/api/documents", files={"file": ("text.pdf", b"plain text", "application/pdf")})
         assert invalid.status_code == 415
+        corrupt = api.post("/api/documents", files={"file": ("corrupt.pdf", b"%PDF-not-a-document", "application/pdf")})
+        assert corrupt.status_code == 415
+        assert not list((tmp_path / "pdf").glob("*.tmp"))
         assert api.get("/api/documents/not-an-id/pdf").status_code == 404
 
 
@@ -65,9 +68,23 @@ def test_native_queue_and_restart(tmp_path):
         assert partial.status_code == 206
         assert partial.content == data[:8]
     with client(tmp_path) as api:
-        assert api.get(path).json()["state"] == "ready"
+        restored = api.get(path).json()
+        assert restored["state"] == "ready"
+        assert restored["page_count"] == 1 and restored["table_count"] == 0
         hit = api.post("/api/documents", files={"file": ("new-name.pdf", data, "application/pdf")})
         assert hit.json()["cache_hit"]
+        assert api.post(f"{path}/open", content=b"").json()["last_opened_at"]
+        assert api.patch(path, json={"name": "Paper, revised"}).json()["name"] == "Paper, revised.pdf"
+        assert api.patch(path, json={"name": "../unrelated"}).status_code == 422
+        query = {"query": "What does the fixture contain?", "method": "bm25"}
+        first = api.post(f"{path}/search", json=query).json()
+        repeated = api.post(f"{path}/search", json=query).json()
+        assert first["serving"]["method"] == "bm25" and first["results"] == repeated["results"]
+        assert not first["cache_hit"] and repeated["cache_hit"]
+        assert not api.post(f"{path}/search", json=query | {"limit": 1}).json()["cache_hit"]
+        assert api.delete(path).status_code == 204
+        assert api.get(path).status_code == 404
+        assert (tmp_path / "pdf" / f"{digest}.pdf").read_bytes() == data
 
 
 def test_table_export_preserves_spans_and_missing():
@@ -77,6 +94,35 @@ def test_table_export_preserves_spans_and_missing():
     ]) == [["Dataset", "Scores", ""], ["", "100%", ""]]
     assert csv_cell("=1+1") == "'=1+1"
     assert csv_cell("-2.5") == "-2.5"
+
+
+def test_public_sample_validates_archived_hash_and_retains_original_profile(tmp_path, monkeypatch):
+    from paperlens.app import Library
+
+    pdf = tmp_path / "declared-sample.pdf"
+    data = fixture_pdf()
+    pdf.write_bytes(data)
+    doc_id = hashlib.sha256(data).hexdigest()
+    parsed = tmp_path / "archived.json"
+    parsed.write_text(json.dumps({
+        "id": doc_id, "parser": {"name": "Synthetic test fixture", "tier": "standard"},
+        "paragraphs": [], "blocks": [], "pages": [{"page_index": 0}],
+    }), encoding="utf-8")
+    spec = {"filename": pdf.name, "sha256": doc_id, "source": "https://example.test/",
+            "parser_document_sha256": hashlib.sha256(parsed.read_bytes()).hexdigest()}
+    monkeypatch.setattr(Library, "sample_files", lambda _lib: (spec, pdf, parsed))
+    with client(tmp_path / "library") as api:
+        assert api.get("/api/sample").json()["available"]
+        response = api.post("/api/sample", content=b"")
+        assert response.status_code == 200
+        assert response.json()["sample"] and response.json()["cache_hit"]
+        assert response.json()["parser"]["tier"] == "standard"
+    with client(tmp_path / "library") as api:
+        loaded = api.get(f"/api/documents/{doc_id}").json()
+        assert loaded["state"] == "ready" and loaded["page_count"] == 1
+        assert loaded["parser"]["tier"] == "standard"
+        parsed.write_text("changed fixture", encoding="utf-8")
+        assert api.post("/api/sample", content=b"").status_code == 409
 
 
 def test_comparison_discloses_both_ranks_with_score_components():

@@ -1,28 +1,40 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
-  ArrowRight, ArrowUpRight, AudioLines, BookOpen, ChevronRight, Download, FileText,
-  ListTree, LoaderCircle, RefreshCw, Search, Upload,
+  ArrowRight, ArrowUpRight, AudioLines, BookOpen, Download, FlaskConical, History,
+  LoaderCircle, Moon, PanelLeft, PanelRight, RefreshCw, Search, Settings2, Sun,
 } from 'lucide-react';
 import { api, errorMessage } from './api.ts';
+import { AnnotationPanel, type AnnotationRegion } from './AnnotationPanel.tsx';
 import { FormulaList, TableList } from './ExtractedContent.tsx';
-import { ExperimentPanel } from './ExperimentPanel.tsx';
+import { LibraryPanel, StatusPill } from './LibraryPanel.tsx';
+import { ModelLaboratory } from './ModelLaboratory.tsx';
 import { PdfViewer } from './PdfViewer.tsx';
-import type { DocumentDetail, DocumentSummary, Health, Location, SearchResponse } from './types.ts';
+import { PaneHandle } from './WorkbenchChrome.tsx';
+import { bounded, defaultPreferences, methodGroup, methodLabel, methodOptionLabel, pdfMethod, preferenceKey, readPreferences } from './workspace.ts';
+import type { DocumentDetail, DocumentSummary, Health, Location, SampleInfo, SearchResponse } from './types.ts';
 
-const stateLabels = { ready: 'Ready', queued: 'Queued', parsing: 'Parsing', failed: 'Failed' };
 const selectionKey = 'paperlens.lastDocument';
-const pdfMethod = 'paperrank-v2-pdf';
-type Tab = 'evidence' | 'formulas' | 'tables' | 'experiments';
+const historyKey = 'paperlens.search-history.v1';
+type Tab = 'evidence' | 'formulas' | 'tables' | 'annotations';
+type QueryHistory = { query: string; method: string; reconstruction: boolean };
 
-function StatusPill({ state }: { state: DocumentSummary['state'] }) {
-  return <span className={`status-pill ${state}`}>
-    {state === 'parsing' ? <LoaderCircle size={11} className="spinner" /> : <i />}
-    {stateLabels[state]}
-  </span>;
+function readHistory(): QueryHistory[] {
+  try {
+    const value: unknown = JSON.parse(window.localStorage.getItem(historyKey) ?? '[]');
+    if (!Array.isArray(value)) return [];
+    return value.filter((item): item is QueryHistory => typeof item?.query === 'string'
+      && typeof item?.method === 'string' && typeof item?.reconstruction === 'boolean').slice(0, 20);
+  } catch {
+    return [];
+  }
 }
 
 export function App() {
+  const [preferences, setPreferences] = useState(readPreferences);
   const [health, setHealth] = useState<Health>();
+  const [sample, setSample] = useState<SampleInfo>();
+  const [notification, setNotification] = useState('');
+  const [libraryAction, setLibraryAction] = useState(false);
   const [connectionError, setConnectionError] = useState('');
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [selectedId, setSelectedId] = useState(() => window.localStorage.getItem(selectionKey) ?? '');
@@ -32,13 +44,24 @@ export function App() {
   const [detailError, setDetailError] = useState('');
   const [page, setPage] = useState(0);
   const [tab, setTab] = useState<Tab>('evidence');
+  const [workspaceView, setWorkspaceView] = useState<'reader' | 'laboratory'>('reader');
+  const [compactView, setCompactView] = useState<'library' | 'reader' | 'tools'>('reader');
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [selectingRegion, setSelectingRegion] = useState(false);
+  const [annotationRegion, setAnnotationRegion] = useState<AnnotationRegion>();
   const [query, setQuery] = useState('');
-  const [method, setMethod] = useState('');
-  const [reconstruct, setReconstruct] = useState(false);
+  const [method, setMethod] = useState(preferences.method);
+  const [reconstruct, setReconstruct] = useState(preferences.reconstruction);
+  const [queryHistory, setQueryHistory] = useState(readHistory);
+  const [showHistory, setShowHistory] = useState(false);
+  const [compareMode, setCompareMode] = useState(preferences.compare);
+  const [comparisonResults, setComparisonResults] = useState<SearchResponse[]>([]);
+  const [comparisonNotice, setComparisonNotice] = useState('');
+  const [comparisonProgress, setComparisonProgress] = useState('');
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState('');
   const [result, setResult] = useState<SearchResponse>();
-  const [rankingView, setRankingView] = useState<'v2' | 'qwen'>('v2');
+  const [rankingView, setRankingView] = useState('main');
   const [selectedEvidence, setSelectedEvidence] = useState('');
   const [highlights, setHighlights] = useState<Location[]>([]);
   const [exportStatus, setExportStatus] = useState('');
@@ -51,6 +74,19 @@ export function App() {
   const parsing = documents.some(item => item.state === 'queued' || item.state === 'parsing');
   const formulas = loaded?.blocks?.filter(block => block.type === 'formula' || block.type === 'equation' || Boolean(block.latex)) ?? [];
   const tables = loaded?.blocks?.filter(block => block.type === 'table') ?? [];
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = preferences.theme;
+    window.localStorage.setItem(preferenceKey, JSON.stringify({...preferences, method, reconstruction: reconstruct, compare: compareMode}));
+  }, [preferences, method, reconstruct, compareMode]);
+  useEffect(() => {
+    window.localStorage.setItem(historyKey, JSON.stringify(queryHistory));
+  }, [queryHistory]);
+  useEffect(() => {
+    const resize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
 
   const sections = useMemo(() => {
     const items = new Map<string, { name: string; sources: Location[] }>();
@@ -95,6 +131,9 @@ export function App() {
 
   useEffect(() => { void connect(); }, [connect]);
   useEffect(() => {
+    api.sample().then(setSample).catch(() => undefined);
+  }, []);
+  useEffect(() => {
     if (!parsing) return;
     let stopped = false;
     let timer = 0;
@@ -110,11 +149,15 @@ export function App() {
   }, [parsing, refreshDocuments]);
 
   useEffect(() => {
-    if (!selectedId) return;
-    window.localStorage.setItem(selectionKey, selectedId);
+    if (!selectedId) {
+      window.localStorage.removeItem(selectionKey);
+      return;
+    }
     const controller = new AbortController();
     setDetailError('');
-    api.detail(selectedId, controller.signal).then(setDetail).catch(error => {
+    api.detail(selectedId, controller.signal).then(doc => {
+      if (!controller.signal.aborted) setDetail(doc);
+    }).catch(error => {
       if (!controller.signal.aborted) setDetailError(errorMessage(error));
     });
     return () => controller.abort();
@@ -122,6 +165,14 @@ export function App() {
 
   useEffect(() => {
     searchController.current?.abort();
+    if (selectedId) {
+      window.localStorage.setItem(selectionKey, selectedId);
+      setPreferences(current => ({...current, recent: [selectedId, ...current.recent.filter(id => id !== selectedId)].slice(0, 12)}));
+      api.opened(selectedId).then(opened => {
+        setDocuments(current => current.map(item => item.id === selectedId
+          ? {...item, last_opened_at: opened.last_opened_at} : item));
+      }).catch(() => undefined);
+    }
     setPage(0);
     setTab('evidence');
     setDetail(undefined);
@@ -132,24 +183,33 @@ export function App() {
     setSearching(false);
     setSearchError('');
     setExportStatus('');
+    setComparisonResults([]);
+    setComparisonNotice('');
+    setComparisonProgress('');
+    setAnnotationRegion(undefined);
+    setSelectingRegion(false);
   }, [selectedId]);
 
   function synchronizeDocument(item: DocumentSummary) {
     latestListRequest.current++;
     setDocuments(current => [item, ...current.filter(existing => existing.id !== item.id)]);
     setSelectedId(item.id);
+    setCompactView('reader');
   }
 
   async function upload(file: File) {
     if (uploading) return;
     setUploadError('');
+    setNotification('');
     if (!/\.pdf$/i.test(file.name)) {
       setUploadError('Choose a PDF file.');
       return;
     }
     setUploading(true);
     try {
-      synchronizeDocument(await api.upload(file));
+      const uploaded = await api.upload(file);
+      synchronizeDocument(uploaded);
+      if (uploaded.cache_hit) setNotification('Opened using the local cache.');
     } catch (error) {
       setUploadError(errorMessage(error));
     } finally {
@@ -158,12 +218,68 @@ export function App() {
   }
 
   async function retry() {
-    if (!selected) return;
-    setDetailError('');
+    if (!selected || libraryAction) return;
+    setLibraryAction(true);
+    setUploadError('');
     try {
       synchronizeDocument(await api.retry(selected.id));
     } catch (error) {
-      setDetailError(errorMessage(error));
+      setUploadError(errorMessage(error));
+    } finally {
+      setLibraryAction(false);
+    }
+  }
+
+  async function loadSample() {
+    setLibraryAction(true);
+    setUploadError('');
+    setNotification('');
+    try {
+      const loadedSample = await api.loadSample();
+      synchronizeDocument(loadedSample);
+      setNotification(loadedSample.cache_hit ? 'Opened the cached public sample.' : 'Opened the public sample.');
+    } catch (error) {
+      setUploadError(errorMessage(error));
+    } finally {
+      setLibraryAction(false);
+    }
+  }
+
+  async function rename(id: string, name: string) {
+    setLibraryAction(true);
+    setUploadError('');
+    setNotification('');
+    try {
+      const renamed = await api.rename(id, name);
+      latestListRequest.current++;
+      setDocuments(current => current.map(item => item.id === id ? renamed : item));
+      setNotification('Document name updated.');
+      return true;
+    } catch (error) {
+      setUploadError(errorMessage(error));
+      return false;
+    } finally {
+      setLibraryAction(false);
+    }
+  }
+
+  async function remove(id: string) {
+    setLibraryAction(true);
+    setUploadError('');
+    setNotification('');
+    try {
+      await api.remove(id);
+      setDocuments(current => current.filter(item => item.id !== id));
+      setPreferences(current => ({...current, recent: current.recent.filter(item => item !== id)}));
+      setSelectedId(current => current === id ? '' : current);
+      await refreshDocuments();
+      setNotification('Paper removed from the library.');
+      return true;
+    } catch (error) {
+      setUploadError(errorMessage(error));
+      return false;
+    } finally {
+      setLibraryAction(false);
     }
   }
 
@@ -172,6 +288,7 @@ export function App() {
     setPage(sources[0].page_index);
     setHighlights([...sources]);
     setSelectedEvidence(key ?? '');
+    setCompactView('reader');
   }
 
   async function search() {
@@ -184,14 +301,43 @@ export function App() {
     setSelectedEvidence('');
     setHighlights([]);
     setResult(undefined);
-    setRankingView('v2');
+    setRankingView('main');
+    setComparisonResults([]);
+    setComparisonNotice('');
+    const question = query.trim();
+    const useReconstructed = reconstruct || method === pdfMethod;
+    const entry = { query: question, method, reconstruction: useReconstructed };
+    setQueryHistory(current => [entry, ...current.filter(item => item.query !== question || item.method !== method
+      || item.reconstruction !== useReconstructed)].slice(0, 20));
     try {
-      const response = await api.search(selected.id, query.trim(), method, reconstruct || method === pdfMethod, controller.signal);
-      if (!controller.signal.aborted) setResult(response);
+      const response = await api.search(selected.id, question, method, useReconstructed, controller.signal);
+      if (controller.signal.aborted) return;
+      setResult(response);
+      if (compareMode) {
+        const contenders = (health?.methods ?? [])
+          .filter(item => item.available && item.id !== method && !(item.id === 'qwen' && response.qwen_results))
+          .map(item => item.id);
+        const failures: string[] = [];
+        for (const candidate of contenders) {
+          setComparisonProgress(`Running ${methodLabel(candidate)}…`);
+          try {
+            const compared = await api.search(selected.id, question, candidate, useReconstructed, controller.signal);
+            if (controller.signal.aborted) return;
+            setComparisonResults(current => [...current, compared]);
+          } catch {
+            if (controller.signal.aborted) return;
+            failures.push(methodLabel(candidate));
+          }
+        }
+        if (failures.length) setComparisonNotice(`Unavailable for this query: ${failures.join(', ')}`);
+      }
     } catch (error) {
       if (!controller.signal.aborted) setSearchError(errorMessage(error));
     } finally {
-      if (!controller.signal.aborted) setSearching(false);
+      if (!controller.signal.aborted) {
+        setSearching(false);
+        setComparisonProgress('');
+      }
     }
   }
 
@@ -200,8 +346,8 @@ export function App() {
     setExportStatus('Exporting…');
     try {
       await api.exportEvidence(selected.id, format, {
-        ...result,
-        method: showingQwen ? 'qwen' : result.method,
+        ...displayedResult!,
+        method: displayedMethod!,
         results: visibleResults,
       });
       setExportStatus('Evidence exported');
@@ -210,95 +356,118 @@ export function App() {
     }
   }
 
+  function resetPreferences() {
+    searchController.current?.abort();
+    setSearching(false);
+    setPreferences(defaultPreferences);
+    setMethod(health?.default_method ?? '');
+    setReconstruct(false);
+    setCompareMode(false);
+    setQueryHistory([]);
+    setQuery('');
+    setResult(undefined);
+    setComparisonResults([]);
+    setComparisonNotice('');
+    setComparisonProgress('');
+    setSearchError('');
+    setExportStatus('');
+    setSelectedEvidence('');
+    setHighlights([]);
+  }
+
   const chooseFile = () => inputRef.current?.click();
-  const model = result?.model ?? health?.model;
-  const parser = selected?.parser ?? loaded?.parser;
-  const parserName = [parser?.name, parser?.version].filter(Boolean).join(' ');
+  const displayedResult = comparisonResults.find(item => item.method === rankingView) ?? result;
+  const model = displayedResult?.model ?? health?.model;
+  const localEmbeddingNotice = typeof health?.model === 'object' && health.model !== null
+    && 'embedding_notice' in health.model && typeof health.model.embedding_notice === 'string'
+    ? health.model.embedding_notice : '';
   const showingQwen = Boolean(result?.qwen_results && rankingView === 'qwen');
-  const visibleResults = (showingQwen ? result?.qwen_results : result?.results) ?? [];
-  const displayedMethod = showingQwen ? 'qwen' : result?.method;
-  const activeMethodLabel = health?.methods.find(item => item.id === displayedMethod)?.label ?? displayedMethod;
-  const v2View = result?.method === 'paperrank-v2-uniform' ? 'PaperRank V2 uniform'
-    : result?.method === pdfMethod ? 'PaperRank V2 PDF' : 'PaperRank V2';
+  const visibleResults = (showingQwen ? result?.qwen_results : displayedResult?.results) ?? [];
+  const displayedMethod = showingQwen ? 'qwen' : displayedResult?.method;
+  const activeMethodLabel = displayedMethod ? methodLabel(displayedMethod, health?.methods.find(item => item.id === displayedMethod)?.label) : '';
   const canSearch = selected?.state === 'ready' && Boolean(method);
+  const leftMax = Math.max(184, Math.min(380, windowWidth - 450 - Math.min(preferences.rightWidth, Math.round(windowWidth * .32))));
+  const leftWidth = bounded(preferences.leftWidth, 184, leftMax);
+  const rightMax = Math.max(304, Math.min(680, windowWidth - leftWidth - 450));
+  const rightWidth = bounded(preferences.rightWidth, 304, rightMax);
+  const paneStyles = {'--library-width': `${leftWidth}px`, '--inspection-width': `${rightWidth}px`} as CSSProperties;
+  const methodGroups = ['Baselines', 'Learned ranking', 'PDF policy'].map(group =>
+    [group, health?.methods.filter(option => methodGroup(option.id) === group) ?? []] as const);
+
+  // Merge live details for installations that still serve the basic document list shape.
+  const librarySelected = selected && {
+    ...selected,
+    parser: selected.parser ?? loaded?.parser,
+    page_count: selected.page_count ?? loaded?.pages?.length,
+    formula_count: selected.formula_count ?? (loaded?.blocks ? formulas.length : null),
+    table_count: selected.table_count ?? (loaded?.blocks ? tables.length : null),
+  };
 
   return <div className="app-shell">
     <header className="topbar">
       <div className="brand"><span className="brand-emblem"><BookOpen size={19} strokeWidth={1.9} /></span><span>PaperLens</span></div>
-      <div className="topbar-divider" />
-      <span className="workspace-label">Evidence workbench</span>
+      <nav className="workspace-nav" aria-label="Workspace">
+        <button aria-pressed={workspaceView === 'reader'} onClick={() => setWorkspaceView('reader')}><BookOpen size={15} /> <span>Workbench</span></button>
+        <button aria-pressed={workspaceView === 'laboratory'} onClick={() => setWorkspaceView('laboratory')}><FlaskConical size={15} /> <span>Model laboratory</span></button>
+      </nav>
       <span className={`local-indicator${connectionError ? ' disconnected' : ''}`}><i />{connectionError ? 'Local server unavailable' : health ? 'Local workspace' : 'Connecting locally'}</span>
+      <button className="icon-button theme-toggle" aria-label={preferences.theme === 'light' ? 'Use dark theme' : 'Use light theme'}
+        title={preferences.theme === 'light' ? 'Use dark theme' : 'Use light theme'}
+        onClick={() => setPreferences(current => ({ ...current, theme: current.theme === 'light' ? 'dark' : 'light' }))}>
+        {preferences.theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+      </button>
+      <details className="workspace-settings"><summary className="icon-button" aria-label="Workspace settings" title="Workspace settings"><Settings2 size={17} /></summary>
+        <button className="button compact" onClick={event => {
+          resetPreferences();
+          event.currentTarget.closest('details')?.removeAttribute('open');
+        }}>Reset workspace preferences</button>
+      </details>
     </header>
 
-    <div className="workspace">
-      <aside className="library" aria-label="Library"
-        onDragOver={event => { if (event.dataTransfer.types.includes('Files')) event.preventDefault(); }}
-        onDrop={event => {
-          event.preventDefault();
-          const file = event.dataTransfer.files[0];
-          if (file) void upload(file);
-        }}>
-        <div className="library-head">
-          <h2>Library</h2>
-          <span className="count">{documents.length}</span>
-        </div>
-        <input type="file" accept=".pdf,application/pdf" aria-label="Select PDF file" ref={inputRef}
-          className="visually-hidden" onChange={event => {
-            const file = event.target.files?.[0];
-            if (file) void upload(file);
-            event.target.value = '';
-          }} />
-        <button className="button upload-library" onClick={chooseFile} disabled={uploading}>
-          {uploading ? <LoaderCircle size={15} className="spinner" /> : <Upload size={15} />} {uploading ? 'Importing…' : 'Import PDF'}
-        </button>
-        {uploadError && <p className="notice error" role="alert">{uploadError}</p>}
-        {!documents.length && <p className="library-placeholder">Imported papers appear here.</p>}
-        <nav className="document-list" aria-label="Imported papers">
-          {documents.map(item => <button className={`document-entry${item.id === selectedId ? ' active' : ''}`}
-            key={item.id} title={item.name} aria-current={item.id === selectedId ? true : undefined} onClick={() => setSelectedId(item.id)}>
-            <FileText size={17} />
-            <span className="document-entry-main"><b>{item.name}</b><StatusPill state={item.state} /></span>
-            <ChevronRight size={14} className="entry-caret" />
-          </button>)}
-        </nav>
-        {selected?.state === 'ready' && !!sections.length && (
-          <div className="outline">
-            <h2><ListTree size={15} /> Outline</h2>
-            <nav aria-label="Paper outline">
-              {sections.map(([id, section]) => <button key={id} title={section.name} onClick={() => locate(section.sources)}>
-                <span>{section.name}</span><span>{section.sources[0].page_index + 1}</span>
-              </button>)}
-            </nav>
-          </div>
-        )}
-        {connectionError && <div className="library-error">
-          <p className="notice error" role="alert">{connectionError}</p>
-          <button className="button compact" onClick={() => { void connect(); }}><RefreshCw size={13} /> Reconnect</button>
-        </div>}
-        {parserName && <div className="parser-info">
-          <b>{parserName}</b>
-          <span>{[parser?.tier, parser?.backend, parser?.device].filter(Boolean).join(' · ')}</span>
-          {typeof parser?.seconds === 'number' && <span>{parser.seconds.toFixed(1)} s{typeof parser.pages === 'number' ? ` · ${parser.pages} pages` : ''}</span>}
-        </div>}
-      </aside>
+    <nav className="compact-nav" aria-label="Workbench panes" hidden={workspaceView !== 'reader'}>
+      <button aria-pressed={compactView === 'library'} onClick={() => setCompactView('library')}><PanelLeft size={15} /> Library</button>
+      <button aria-pressed={compactView === 'reader'} onClick={() => setCompactView('reader')}><BookOpen size={15} /> Reader</button>
+      <button aria-pressed={compactView === 'tools'} onClick={() => setCompactView('tools')}><PanelRight size={15} /> Research tools</button>
+    </nav>
+
+    {workspaceView === 'laboratory' && <main className="laboratory-workspace"><ModelLaboratory onOpenDemo={sample?.available
+      ? () => { setWorkspaceView('reader'); void loadSample(); } : undefined} /></main>}
+    <div className="workspace" style={paneStyles} data-active-pane={compactView} hidden={workspaceView !== 'reader'}>
+      <LibraryPanel documents={documents} selected={librarySelected} recent={preferences.recent}
+        sample={sample} sections={sections} blocks={loaded?.blocks ?? []} uploading={uploading} uploadError={uploadError}
+        notification={notification} connectionError={connectionError} actionPending={libraryAction}
+        inputRef={inputRef} onUpload={file => {void upload(file);}}
+        onSelect={id => { setSelectedId(id); setCompactView('reader'); setNotification(''); }}
+        onSample={() => {void loadSample();}} onRename={rename} onRemove={remove}
+        onRetry={() => {void retry();}} onReconnect={() => {void connect();}} onLocate={locate} />
+
+      <PaneHandle side="left" width={leftWidth} max={leftMax}
+        onResize={width => setPreferences(current => ({ ...current, leftWidth: width }))} />
 
       <main className="reader" aria-label="PDF reader">
-        <PdfViewer document={selected} page={page} onPage={setPage} highlights={highlights} onUpload={chooseFile} uploading={uploading} />
+        <PdfViewer document={selected} page={page} onPage={setPage} highlights={highlights} blocks={loaded?.blocks ?? []}
+          showBoxes={preferences.showBoxes} onToggleBoxes={() => setPreferences(current => ({ ...current, showBoxes: !current.showBoxes }))}
+          onUpload={chooseFile} uploading={uploading} selectingRegion={selectingRegion}
+          onCancelSelection={() => { setSelectingRegion(false); setCompactView('tools'); }}
+          onRegionSelected={region => { setAnnotationRegion(region); setSelectingRegion(false); setCompactView('tools'); }} />
       </main>
+
+      <PaneHandle side="right" width={rightWidth} max={rightMax}
+        onResize={width => setPreferences(current => ({ ...current, rightWidth: width }))} />
 
       <aside className="inspection" aria-label="Research tools">
         <div className="inspection-tabs" aria-label="Research tools">
           <button aria-pressed={tab === 'evidence'} onClick={() => setTab('evidence')}>Evidence</button>
           <button aria-pressed={tab === 'formulas'} onClick={() => setTab('formulas')}>Formulas{formulas.length > 0 && <span>{formulas.length}</span>}</button>
           <button aria-pressed={tab === 'tables'} onClick={() => setTab('tables')}>Tables{tables.length > 0 && <span>{tables.length}</span>}</button>
-          <button aria-pressed={tab === 'experiments'} onClick={() => setTab('experiments')}>Experiments</button>
+          <button aria-pressed={tab === 'annotations'} onClick={() => setTab('annotations')}>Annotations</button>
         </div>
         <div className="inspection-scroll">
           {detailError && <p className="notice error" role="alert">{detailError}</p>}
           {selected?.state === 'failed' && <section className="parse-state">
             <h3>Parsing failed</h3>
             <p className="notice error" role="alert">{selected.error ?? loaded?.error ?? 'The parser returned an error.'}</p>
-            <button className="button" onClick={retry}><RefreshCw size={14} /> Retry parsing</button>
+            <button className="button" disabled={libraryAction} onClick={retry}><RefreshCw size={14} /> Retry parsing</button>
           </section>}
           {(selected?.state === 'queued' || selected?.state === 'parsing') && <section className="parse-state" role="status">
             <StatusPill state={selected.state} />
@@ -306,18 +475,45 @@ export function App() {
           </section>}
           {tab === 'evidence' && <>
             <div className="search-section">
-              <h1>Find evidence</h1>
-              <p>Ask a question about this paper and open the matching passages in the PDF.</p>
+              <div className="section-heading"><h1>Find evidence</h1>
+                <button className="icon-button" title="Search history" aria-label="Search history" aria-pressed={showHistory}
+                  onClick={() => setShowHistory(value => !value)}><History size={17} /></button>
+              </div>
+              {showHistory && <div className="query-history">
+                <div className="results-heading"><b>Recent questions</b>
+                  {!!queryHistory.length && <button className="text-button" onClick={() => setQueryHistory([])}>Clear</button>}
+                </div>
+                {!queryHistory.length && <p>No recent searches.</p>}
+                {queryHistory.map((entry, index) => <button key={`${entry.method}-${index}`} disabled={searching}
+                  onClick={() => {
+                    setQuery(entry.query);
+                    if (health?.methods.some(item => item.id === entry.method && item.available)) setMethod(entry.method);
+                    setReconstruct(entry.reconstruction);
+                    setShowHistory(false);
+                  }}>
+                  <span>{entry.query}</span><small>{methodLabel(entry.method)}</small>
+                </button>)}
+              </div>}
               <form onSubmit={event => { event.preventDefault(); void search(); }}>
                 <label htmlFor="question">Question</label>
                 <textarea id="question" value={query} maxLength={500} rows={3} placeholder="What datasets were used in the experiments?"
-                  disabled={!canSearch || searching} onChange={event => setQuery(event.target.value)} />
+                  disabled={!canSearch || searching} onChange={event => setQuery(event.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                      event.preventDefault();
+                      void search();
+                    }
+                  }} />
                 <label htmlFor="method">Ranking method</label>
                 <div className="search-actions">
                   <select id="method" value={method} disabled={!health?.methods.length || searching}
                     onChange={event => setMethod(event.target.value)}>
                     {!method && <option value="">Unavailable</option>}
-                    {health?.methods.map(option => <option key={option.id} value={option.id} disabled={!option.available}>{option.label}</option>)}
+                    {methodGroups.map(([group, options]) => options.length > 0 && <optgroup key={group} label={group}>
+                      {options.map(option => <option key={option.id} value={option.id} disabled={!option.available}>
+                        {methodOptionLabel(option.id, option.id === health?.default_method, option.label)}
+                      </option>)}
+                    </optgroup>)}
                   </select>
                   <button className="button primary" type="submit" disabled={!canSearch || !query.trim() || searching}>
                     {searching ? <LoaderCircle className="spinner" size={15} /> : <Search size={15} />} {searching ? 'Searching…' : 'Search'}
@@ -329,25 +525,38 @@ export function App() {
                     onChange={event => { setReconstruct(event.target.checked); setResult(undefined); setHighlights([]); }} />
                   <span>Reconstruct PDF paragraphs</span>
                 </label>
+                <label className="reconstruction-option">
+                  <input type="checkbox" checked={compareMode} disabled={!canSearch || searching}
+                    onChange={event => setCompareMode(event.target.checked)} />
+                  <span>Compare available models</span>
+                </label>
               </form>
+              {comparisonProgress && <p className="small muted" role="status">{comparisonProgress}</p>}
+              {comparisonNotice && <p className="notice">{comparisonNotice}</p>}
+              {localEmbeddingNotice && <p className="notice">{localEmbeddingNotice}</p>}
               {!method && selected?.state === 'ready' && <p className="notice">No ranking method is available.</p>}
               {searchError && <p className="notice error" role="alert">{searchError}</p>}
             </div>
             {result && <section className="evidence-section">
               <div className="results-heading"><h2>{visibleResults.length} {visibleResults.length === 1 ? 'passage' : 'passages'}</h2><span>{activeMethodLabel}</span></div>
               <p className="results-question">{result.query}</p>
-              {result.reconstruction && (
+              {displayedResult?.reconstruction && (
                 <p className="candidate-profile" data-testid="candidate-profile">
-                  {result.reconstruction.mode === 'raw' ? 'Original PDF segments' :
-                    result.reconstruction.mode === 'context' ? 'Reconstructed passages with context' : 'Reconstructed passages'}
-                  {' · '}{result.reconstruction.candidate_count} candidates
-                  {result.reconstruction.mode !== 'raw' && ` · ${result.reconstruction.raw_count} original`}
+                  {displayedResult.reconstruction.mode === 'raw' ? 'Original PDF segments' :
+                    displayedResult.reconstruction.mode === 'context' ? 'Reconstructed passages with context' : 'Reconstructed passages'}
+                  {' · '}{displayedResult.reconstruction.candidate_count} candidates
+                  {displayedResult.reconstruction.mode !== 'raw' && ` · ${displayedResult.reconstruction.raw_count} original`}
+                  {displayedResult.cache_hit === true && ' · Cached result'}
                 </p>
               )}
-              {result.qwen_results && <div className="rank-views" role="group" aria-label="Compare rankings">
-                <button className="button compact" aria-pressed={!showingQwen} onClick={() => setRankingView('v2')}>{v2View}</button>
-                <button className="button compact" aria-pressed={showingQwen} onClick={() => setRankingView('qwen')}>Qwen baseline</button>
+              {(result.qwen_results || comparisonResults.length > 0) && <div className="rank-views" role="group" aria-label="Compare rankings">
+                <button className="button compact" aria-pressed={rankingView === 'main'} onClick={() => setRankingView('main')}>{methodLabel(result.method)}</button>
+                {result.qwen_results && <button className="button compact" aria-pressed={showingQwen} onClick={() => setRankingView('qwen')}>Qwen baseline</button>}
+                {comparisonResults.map(item => <button className="button compact" key={item.method}
+                  aria-pressed={rankingView === item.method} onClick={() => setRankingView(item.method)}>{methodLabel(item.method)}</button>)}
               </div>}
+              {comparisonResults.some(item => item.reconstruction?.mode !== result.reconstruction?.mode)
+                && <p className="small muted comparison-note">Some methods use different candidate profiles. See the profile above each ranking.</p>}
               {visibleResults.map((passage, index) => {
                 const sourcePages = [...new Set(passage.sources.map(source => source.page_index + 1))];
                 const comparison = passage.comparison;
@@ -410,14 +619,12 @@ export function App() {
               <p>{selected ? 'Search to see ranked passages and page references.' : 'Import a paper to start searching.'}</p>
               {!selected && <button className="text-button" onClick={chooseFile}>Select a PDF <ArrowRight size={13} /></button>}
             </div>}
-            {model !== undefined && model !== null && <details className="model-details">
-              <summary>Model details</summary><pre>{typeof model === 'string' ? model : JSON.stringify(model, null, 2)}</pre>
-            </details>}
+            {(displayedResult?.serving || model != null) && <SearchDetails result={displayedResult} model={model} sharedQwen={showingQwen} />}
           </>}
           {tab === 'formulas' && <section className="content-section">
             <h1>Formulas</h1>
             {selected?.state === 'ready' && loaded
-              ? <FormulaList formulas={formulas} onLocate={locate} />
+              ? <FormulaList key={selectedId} formulas={formulas} blocks={loaded.blocks ?? []} onLocate={locate} />
               : <p className="muted">Formula extraction appears after a paper is parsed.</p>}
           </section>}
           {tab === 'tables' && <section className="content-section">
@@ -426,9 +633,39 @@ export function App() {
               ? <TableList key={selectedId} documentId={selectedId} tables={tables} onLocate={locate} />
               : <p className="muted">Extracted tables appear after a paper is parsed.</p>}
           </section>}
-          {tab === 'experiments' && <ExperimentPanel />}
+          {tab === 'annotations' && <AnnotationPanel key={selectedId} document={selected} methods={health?.methods ?? []}
+            method={method} reconstruction={reconstruct || method === pdfMethod} region={annotationRegion}
+            onRequestSelection={() => { setAnnotationRegion(undefined); setSelectingRegion(true); setCompactView('reader'); }}
+            onLocate={locate} evidenceSources={highlights.filter(source => source.bbox)} />}
         </div>
       </aside>
     </div>
   </div>;
+}
+
+function SearchDetails({ result, model, sharedQwen }: { result?: SearchResponse; model: unknown; sharedQwen: boolean }) {
+  const serving = result?.serving;
+  const populated = typeof result?.cache_hit === 'boolean' || serving;
+  const values: [string, string | number | undefined | null][] = [
+    [sharedQwen ? 'Shared request method' : 'Method', serving?.method && methodOptionLabel(serving.method, false)],
+    ['Checkpoint', serving?.checkpoint],
+    ['Checkpoint SHA-256', serving?.weights_sha256],
+    ['Embedding revision', serving?.embedding_revision],
+    ['Feature pipeline', serving?.feature_pipeline],
+    ['Candidate profile', serving?.candidate_profile],
+    ['Parser profile', serving?.parser_profile],
+    ['Features', serving?.feature_count],
+    ['Residual α', serving?.residual_alpha],
+    ['Result cache', typeof result?.cache_hit === 'boolean' ? (result.cache_hit ? 'Hit' : 'Miss') : undefined],
+    ['Request time', typeof result?.timing_ms === 'number' ? `${result.timing_ms.toFixed(2)} ms` : undefined],
+  ];
+  return <details className="model-details">
+    <summary>Model details</summary>
+    {populated && <dl className="serving-details" data-testid="serving-details">
+      {values.filter(([, value]) => value != null).map(([label, value]) =>
+        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>}
+    {serving?.network && <details><summary>Network configuration</summary><pre>{JSON.stringify(serving.network, null, 2)}</pre></details>}
+    {model != null && <details><summary>Model metadata</summary><pre>{typeof model === 'string' ? model : JSON.stringify(model, null, 2)}</pre></details>}
+  </details>;
 }

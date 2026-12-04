@@ -1,0 +1,18 @@
+{
+  "port": 8765,
+  "parser_tier": "standard",
+  "default": "ablated",
+  "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "available_methods": [
+    "bm25",
+    "qwen",
+    "paperrank",
+    "fusion",
+    "ablated",
+    "paperrank-v2",
+    "paperrank-v2-uniform",
+    "paperrank-v2-pdf"
+  ],
+  "cached_sample": true,
+  "version_tested": "1.0.0-rc.1"
+}

@@ -68,3 +68,12 @@ export function chartColumns(rows: string[][]) {
     }];
   });
 }
+
+export function differenceValues(left: (number | null)[], right: (number | null)[]) {
+  return left.map((base, index) => {
+    const other = right[index];
+    if (base === null || other == null) return null;
+    const difference = base - other;
+    return Number.isFinite(difference) ? difference : null;
+  });
+}

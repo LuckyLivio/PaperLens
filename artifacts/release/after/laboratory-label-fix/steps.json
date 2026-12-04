@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "name": "Open the independent Laboratory route and verify checkpoint data",
+      "status": "pass"
+    },
+    {
+      "name": "Switch to a recorded seed and show the measured epoch charts",
+      "status": "pass"
+    },
+    {
+      "name": "Verify independent QASPER and qualified PDF results remain distinct",
+      "status": "pass"
+    },
+    {
+      "name": "Check dark appearance and return to the reader",
+      "status": "pass"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "started_utc": "2026-12-04T01:44:54.177Z",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "checkpoint_hashes": [
+    "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81"
+  ],
+  "status": "pass",
+  "completed_utc": "2026-12-04T01:44:55.459Z"
+}

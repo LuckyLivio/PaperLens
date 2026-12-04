@@ -1,0 +1,426 @@
+{
+  "started_at": "2026-12-04T02:02:02.361Z",
+  "mode": "fresh-upload",
+  "pdf_sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+  "ranker": "paperrank-v2",
+  "steps": [
+    {
+      "name": "Connect to local workbench",
+      "status": "pass",
+      "at": "2026-12-04T02:02:03.214Z",
+      "seconds": 0.24753600000000006
+    },
+    {
+      "name": "Upload a fresh public PDF and wait for local parsing",
+      "status": "pass",
+      "at": "2026-12-04T02:02:03.462Z",
+      "seconds": 1.3801510999999997
+    },
+    {
+      "name": "Render PDF with visible text and navigate pages",
+      "status": "pass",
+      "at": "2026-12-04T02:02:04.843Z",
+      "seconds": 0.09857469999999967
+    },
+    {
+      "name": "Run PaperRank search in the workbench",
+      "status": "pass",
+      "at": "2026-12-04T02:02:04.942Z",
+      "seconds": 1.6758630000000003
+    },
+    {
+      "name": "Compare Qwen and V2 with shared scores and original sources",
+      "status": "pass",
+      "at": "2026-12-04T02:02:06.619Z",
+      "seconds": 0.1546984000000002,
+      "result": {
+        "first_qwen": "p0007-0000",
+        "first_v2": "p0007-0000",
+        "candidate_count": 61
+      }
+    },
+    {
+      "name": "Click a passage and verify its source overlay through zoom and rotation",
+      "status": "pass",
+      "at": "2026-12-04T02:02:06.774Z",
+      "seconds": 0.2424867000000004,
+      "result": {
+        "paragraph_id": "p0007-0000",
+        "source": {
+          "block_id": "b0007-0000",
+          "page_index": 7,
+          "bbox": [
+            0.09,
+            0.066,
+            0.489,
+            0.203
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        "normalized_overlay": {
+          "initial": [
+            0.08999191810344828,
+            0.06599797868080319,
+            0.48898168103448275,
+            0.20299002688735912
+          ],
+          "zoom": [
+            0.08999016116941529,
+            0.06599510840276915,
+            0.48898988005997,
+            0.20299299423786427
+          ],
+          "rotated": [
+            0.7969921289355323,
+            0.0899854381784485,
+            0.933986131934033,
+            0.48897934868943604
+          ]
+        }
+      }
+    },
+    {
+      "name": "Download Markdown and JSON with original sources",
+      "status": "pass",
+      "at": "2026-12-04T02:02:07.119Z",
+      "seconds": 0.2303748999999998,
+      "result": {
+        "json": "evidence.json",
+        "markdown": "evidence.md"
+      }
+    },
+    {
+      "name": "Verify extracted formula renders and links to original page",
+      "status": "pass",
+      "at": "2026-12-04T02:02:07.350Z",
+      "seconds": 0.38728299999999943,
+      "result": {
+        "formula_count": 122
+      }
+    },
+    {
+      "name": "Inspect an extracted table and download CSV",
+      "status": "pass",
+      "at": "2026-12-04T02:02:07.738Z",
+      "seconds": 0.35835279999999964,
+      "result": {
+        "tables": 1,
+        "csv_chars": 711,
+        "chart_rendered": false
+      }
+    },
+    {
+      "name": "Reimport the same PDF and reuse the ready document",
+      "status": "pass",
+      "at": "2026-12-04T02:02:08.097Z",
+      "seconds": 0.019134500000000117
+    },
+    {
+      "name": "Switch from original PDF segments to reconstructed passages",
+      "status": "pass",
+      "at": "2026-12-04T02:02:08.116Z",
+      "seconds": 3.7554821,
+      "result": {
+        "mode": "reconstructed",
+        "model": "paperrank-v2-uniform",
+        "timing_ms": 3259.79,
+        "original_candidates": 61,
+        "new_candidates": 62,
+        "original_parts": [
+          {
+            "block_id": "b0006-0010",
+            "text": "In summary, we showed that the ROUGE package could be used effectively in automatic evaluation of summaries. In a separate study (Lin and Och, 2004),",
+            "source": {
+              "block_id": "b0006-0010",
+              "page_index": 6,
+              "bbox": [
+                0.508,
+                0.882,
+                0.91,
+                0.927
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            }
+          },
+          {
+            "block_id": "b0007-0000",
+            "text": "ROUGE-L, W, and S were also shown to be very effective in automatic evaluation of machine translation. The stability and reliability of ROUGE at different sample sizes was reported by the author in (Lin, 2004). However, how to achieve high correlation with human judgments in multi-document summarization tasks as ROUGE already did in single document summarization tasks is still an open research topic.",
+            "source": {
+              "block_id": "b0007-0000",
+              "page_index": 7,
+              "bbox": [
+                0.09,
+                0.066,
+                0.489,
+                0.203
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            }
+          }
+        ],
+        "verified_source": {
+          "block_id": "b0006-0010",
+          "page_index": 6,
+          "bbox": [
+            0.508,
+            0.882,
+            0.91,
+            0.927
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        "page_overlays": [
+          {
+            "page_index": 6,
+            "source": {
+              "block_id": "b0006-0010",
+              "page_index": 6,
+              "bbox": [
+                0.508,
+                0.882,
+                0.91,
+                0.927
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            },
+            "overlay": [
+              0.5079876077586207,
+              0.8819911900993498,
+              0.9099811422413793,
+              0.9269846112774356
+            ]
+          },
+          {
+            "page_index": 7,
+            "source": {
+              "block_id": "b0007-0000",
+              "page_index": 7,
+              "bbox": [
+                0.09,
+                0.066,
+                0.489,
+                0.203
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            },
+            "overlay": [
+              0.08999191810344828,
+              0.06599797868080319,
+              0.48898168103448275,
+              0.20299002688735912
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Use the frozen PDF policy and inspect separate benchmark results",
+      "status": "pass",
+      "at": "2026-12-04T02:02:11.872Z",
+      "seconds": 0.18051130000000012,
+      "result": {
+        "model": {
+          "experimental": true,
+          "variant": "b",
+          "alpha": 0.08,
+          "structure": false,
+          "candidate_policy": "same-paper/full",
+          "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "weights_loaded": true,
+          "profile": "reconstructed"
+        },
+        "profile": {
+          "mode": "reconstructed",
+          "raw_count": 61,
+          "candidate_count": 62
+        },
+        "timing_ms": 7.27
+      }
+    },
+    {
+      "name": "Verify workbench requested no external origin and emitted no browser errors",
+      "status": "pass",
+      "at": "2026-12-04T02:02:12.053Z",
+      "seconds": 0.0006702000000004773
+    }
+  ],
+  "external_requests": [],
+  "console_errors": [],
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "document": {
+    "id": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+    "pages": 8,
+    "paragraphs": 61,
+    "parser": {
+      "name": "MinerU",
+      "version": "4.3.0",
+      "tier": "basic",
+      "backend": "onnx",
+      "device": "cpu",
+      "model_source": "local",
+      "archive": "raw.zip",
+      "models": {
+        "repositories": [
+          {
+            "repository": "opendatalab/MinerU-4_models_onnx",
+            "revision": "de70e917d417d8bdee7b985f9431d52b35efcd23",
+            "assets": {
+              "Layout/PP-DocLayoutV2/inference.onnx": {
+                "bytes": 213963712,
+                "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+              },
+              "Layout/PP-DocLayoutV2/inference.yml": {
+                "bytes": 1482,
+                "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx": {
+                "bytes": 591263297,
+                "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml": {
+                "bytes": 2244564,
+                "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx": {
+                "bytes": 21159378,
+                "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml": {
+                "bytes": 150752,
+                "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx": {
+                "bytes": 1780590,
+                "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml": {
+                "bytes": 1068,
+                "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx": {
+                "bytes": 4769171,
+                "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml": {
+                "bytes": 711,
+                "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+              },
+              "Table/PP-LCNet_x1_0_table_cls.onnx": {
+                "bytes": 6776877,
+                "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+              },
+              "Table/slanet-plus.onnx": {
+                "bytes": 7758650,
+                "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+              },
+              "Table/unet.onnx": {
+                "bytes": 8335007,
+                "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+              }
+            }
+          }
+        ]
+      },
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_schema": "docvortex.middle",
+      "source_schema_version": "2.0",
+      "producer": {
+        "name": "mineru",
+        "version": "4.3.0"
+      },
+      "seconds": 225.532
+    }
+  },
+  "search": {
+    "query": "What did Lin and Och find about using ROUGE-L, W, and S for automatic evaluation of machine translation?",
+    "method": "paperrank-v2",
+    "timing_ms": 1634.3,
+    "model": {
+      "available_methods": [
+        "bm25",
+        "qwen",
+        "fusion",
+        "ablated",
+        "paperrank",
+        "paperrank-v2",
+        "paperrank-v2-uniform",
+        "paperrank-v2-pdf"
+      ],
+      "default_method": "ablated",
+      "semantic_method": "qwen",
+      "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+      "embedding_device": "cuda",
+      "ranking_device": "cpu",
+      "model_path": "D:\\Projects\\PaperLens\\artifacts\\model\\paperrank.pt",
+      "semantic_backend": "Qwen/Qwen3-Embedding-0.6B",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_loaded": [],
+      "embedding_available": true,
+      "stable_checkpoints": {
+        "paperrank": {
+          "name": "paperrank.pt",
+          "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+          "features": 6
+        },
+        "ablated": {
+          "name": "ablated.pt",
+          "weights_sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+          "features": 2
+        }
+      },
+      "v2": {
+        "experimental": true,
+        "variant": "b",
+        "alpha": 0.08,
+        "structure": false,
+        "candidate_policy": "same-paper/full",
+        "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "weights_sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+        "weights_loaded": true
+      },
+      "v2_uniform": {
+        "experimental": true,
+        "variant": "b",
+        "alpha": 0.08,
+        "structure": false,
+        "candidate_policy": "same-paper/full",
+        "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+        "weights_loaded": false
+      },
+      "v2_pdf": {
+        "experimental": true,
+        "variant": "b",
+        "alpha": 0.08,
+        "structure": false,
+        "candidate_policy": "same-paper/full",
+        "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+        "weights_loaded": false,
+        "profile": "reconstructed"
+      }
+    },
+    "top_ids": [
+      "p0007-0000",
+      "p0004-0011",
+      "p0000-0012",
+      "p0001-0004",
+      "p0002-0005"
+    ]
+  },
+  "status": "pass",
+  "finished_at": "2026-12-04T02:02:12.054Z"
+}

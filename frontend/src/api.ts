@@ -1,4 +1,4 @@
-import type { DocumentDetail, DocumentSummary, Evaluations, Health, SearchResponse } from './types.ts';
+import type { DocumentDetail, DocumentSummary, Evaluations, Health, SampleInfo, SearchResponse } from './types.ts';
 
 async function request(path: string, init?: RequestInit) {
   const response = await fetch(`/api${path}`, init);
@@ -42,6 +42,21 @@ export const api = {
   },
   async retry(id: string): Promise<DocumentSummary> {
     return (await request(`${documentPath(id)}/retry`, { method: 'POST' })).json();
+  },
+  async opened(id: string): Promise<DocumentSummary> {
+    return (await request(`${documentPath(id)}/open`, { method: 'POST', body: '' })).json();
+  },
+  async rename(id: string, name: string): Promise<DocumentSummary> {
+    return (await request(documentPath(id), { ...jsonPost({ name }), method: 'PATCH' })).json();
+  },
+  async remove(id: string) {
+    await request(documentPath(id), { method: 'DELETE' });
+  },
+  async sample(): Promise<SampleInfo> {
+    return (await request('/sample')).json();
+  },
+  async loadSample(): Promise<DocumentSummary> {
+    return (await request('/sample', { method: 'POST', body: '' })).json();
   },
   async search(id: string, query: string, method: string, reconstruction: boolean, signal: AbortSignal): Promise<SearchResponse> {
     return (await request(`${documentPath(id)}/search`, jsonPost({ query, method, reconstruction, limit: 5 }, signal))).json();

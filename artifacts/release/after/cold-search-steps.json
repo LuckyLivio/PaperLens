@@ -1,0 +1,161 @@
+{
+  "mode": "search",
+  "pdf_sha256": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+  "steps": [
+    {
+      "name": "Display the cold-parsed public PDF",
+      "status": "pass",
+      "ms": 331
+    },
+    {
+      "name": "Compare same-candidate real Qwen and V2-B scores and locate evidence",
+      "status": "pass",
+      "result": {
+        "question": "How does the coverage mechanism discourage repeating the same content?",
+        "first_ms": 7002.1,
+        "cache_ms": 0.77,
+        "device": "cuda",
+        "serving": {
+          "method": "paperrank-v2-uniform",
+          "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "checkpoint": "selected_random_only.pt",
+          "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "feature_pipeline": "v2",
+          "residual_alpha": 0.08,
+          "network": {
+            "variant": "b",
+            "alpha": 0.08,
+            "width": 64,
+            "projection": 32,
+            "dropout": 0.18,
+            "structure": false,
+            "residual": true
+          },
+          "candidate_profile": "raw",
+          "parser_profile": "f08cb4ac6882ad3034036caf"
+        },
+        "selected": {
+          "paragraph_id": "p0003-0009",
+          "section_id": "b0003-0002",
+          "section_path": [
+            "2.3 Coverage mechanism"
+          ],
+          "text": "We find it necessary (see section 5) to additionally define a coverage loss to penalize repeatedly attending to the same locations:",
+          "sources": [
+            {
+              "block_id": "b0003-0009",
+              "page_index": 3,
+              "bbox": [
+                0.115,
+                0.724,
+                0.49,
+                0.773
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            }
+          ],
+          "score": 0.6010391116142273,
+          "comparison": {
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          }
+        },
+        "v2": [
+          {
+            "id": "p0005-0008",
+            "score": 0.6136490106582642,
+            "qwen_rank": 2,
+            "v2_rank": 1,
+            "qwen_cosine": 0.5710736513137817,
+            "residual": 0.04257538169622421
+          },
+          {
+            "id": "p0003-0009",
+            "score": 0.6010391116142273,
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          },
+          {
+            "id": "p0003-0008",
+            "score": 0.5608009099960327,
+            "qwen_rank": 7,
+            "v2_rank": 3,
+            "qwen_cosine": 0.49409350752830505,
+            "residual": 0.06670740246772766
+          },
+          {
+            "id": "p0003-0003",
+            "score": 0.550548255443573,
+            "qwen_rank": 3,
+            "v2_rank": 4,
+            "qwen_cosine": 0.5572680830955505,
+            "residual": -0.006719802040606737
+          },
+          {
+            "id": "p0004-0003",
+            "score": 0.5282132625579834,
+            "qwen_rank": 4,
+            "v2_rank": 5,
+            "qwen_cosine": 0.5159448981285095,
+            "residual": 0.01226839143782854
+          }
+        ],
+        "qwen": [
+          {
+            "id": "p0003-0009",
+            "score": 0.6580714583396912,
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          },
+          {
+            "id": "p0005-0008",
+            "score": 0.5710736513137817,
+            "qwen_rank": 2,
+            "v2_rank": 1,
+            "qwen_cosine": 0.5710736513137817,
+            "residual": 0.04257538169622421
+          },
+          {
+            "id": "p0003-0003",
+            "score": 0.5572680830955505,
+            "qwen_rank": 3,
+            "v2_rank": 4,
+            "qwen_cosine": 0.5572680830955505,
+            "residual": -0.006719802040606737
+          },
+          {
+            "id": "p0004-0003",
+            "score": 0.5159448981285095,
+            "qwen_rank": 4,
+            "v2_rank": 5,
+            "qwen_cosine": 0.5159448981285095,
+            "residual": 0.01226839143782854
+          },
+          {
+            "id": "p0004-0005",
+            "score": 0.5123554468154907,
+            "qwen_rank": 5,
+            "v2_rank": 7,
+            "qwen_cosine": 0.5123554468154907,
+            "residual": -0.011595083400607109
+          }
+        ]
+      },
+      "ms": 7286
+    },
+    {
+      "name": "No unexpected browser errors or external requests",
+      "status": "pass",
+      "ms": 0
+    }
+  ],
+  "console_errors": [],
+  "expected_errors": [],
+  "external_requests": []
+}

@@ -1,0 +1,156 @@
+{
+  "origin": "http://127.0.0.1:8771",
+  "pdf_id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+  "steps": [
+    {
+      "name": "Open an empty library and a genuine cached public sample",
+      "started_utc": "2026-12-04T01:51:06.145Z",
+      "details": {
+        "pages": 8,
+        "formulas": 11,
+        "tables": 3,
+        "name": "bleu-acl.pdf",
+        "parser": "MinerU"
+      },
+      "status": "pass",
+      "seconds": 0.6358539000000001
+    },
+    {
+      "name": "Filter and reopen a recent document using the library controls",
+      "started_utc": "2026-12-04T01:51:06.782Z",
+      "status": "pass",
+      "seconds": 0.044392699999999875
+    },
+    {
+      "name": "Check desktop pane resizing and real extracted boxes",
+      "started_utc": "2026-12-04T01:51:06.827Z",
+      "details": {
+        "visible_page_1_boxes": 16,
+        "left_width_delta": 35,
+        "right_width_delta": 16
+      },
+      "status": "pass",
+      "seconds": 0.16002829999999996
+    },
+    {
+      "name": "Navigate detected text and figures directly from the sidebar",
+      "started_utc": "2026-12-04T01:51:06.987Z",
+      "details": {
+        "figures": 7,
+        "first_figure_page": 3
+      },
+      "status": "pass",
+      "seconds": 0.16173170000000003
+    },
+    {
+      "name": "Run a real BM25 search and open one source passage",
+      "started_utc": "2026-12-04T01:51:07.150Z",
+      "details": {
+        "query": "What scores does BLEU report for a human translator when using two versus four reference translations?",
+        "method": "bm25",
+        "result_ids": [
+          "p0004-0023",
+          "p0006-0009",
+          "p0002-0005",
+          "p0000-0010",
+          "p0005-0005"
+        ]
+      },
+      "status": "pass",
+      "seconds": 0.11154899999999998
+    },
+    {
+      "name": "Compare real methods with separate candidate profile descriptions",
+      "started_utc": "2026-12-04T01:51:07.262Z",
+      "details": {
+        "bm25": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 0.47
+        },
+        "qwen": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 1632.3
+        },
+        "paperrank": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 11.34
+        },
+        "paperrank-v2": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 15.19
+        },
+        "paperrank-v2-pdf": {
+          "candidate_profile": {
+            "mode": "reconstructed",
+            "raw_count": 71,
+            "candidate_count": 70
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 3058.21
+        }
+      },
+      "status": "pass",
+      "seconds": 5.0792476
+    },
+    {
+      "name": "Capture real light and dark workbench states at 1920 and 1366",
+      "started_utc": "2026-12-04T01:51:12.342Z",
+      "status": "pass",
+      "seconds": 0.7751634999999997
+    },
+    {
+      "name": "Use a compact viewport and retain access to library, reader and tools",
+      "started_utc": "2026-12-04T01:51:13.118Z",
+      "status": "pass",
+      "seconds": 0.1333146999999999
+    },
+    {
+      "name": "Filter real formula categories and inspect source context",
+      "started_utc": "2026-12-04T01:51:13.252Z",
+      "status": "pass",
+      "seconds": 0.1848132000000005
+    },
+    {
+      "name": "Use actual table metrics, matching units, difference and line chart",
+      "started_utc": "2026-12-04T01:51:13.438Z",
+      "status": "pass",
+      "seconds": 0.20447209999999996
+    },
+    {
+      "name": "Rename a paper, reimport its bytes by drop and remove its library entry",
+      "started_utc": "2026-12-04T01:51:13.643Z",
+      "status": "pass",
+      "seconds": 0.765304900000001
+    },
+    {
+      "name": "Reset local preferences and confirm no page egress or browser errors",
+      "started_utc": "2026-12-04T01:51:14.409Z",
+      "status": "pass",
+      "seconds": 0.050265400000000224
+    }
+  ],
+  "external_requests": [],
+  "console_errors": [],
+  "browser_version": "158.0.4370.45",
+  "status": "pass"
+}

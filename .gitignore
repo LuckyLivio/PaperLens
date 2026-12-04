@@ -65,3 +65,7 @@ artifacts/v3/browser/**/table.csv
 artifacts/v3/*_predictions.jsonl
 artifacts/v3/browser/**/*evidence.json
 artifacts/v3/diagnosis_candidates.jsonl
+artifacts/release/**/*.png
+artifacts/release/**/*.html
+artifacts/release/**/*.pdf
+artifacts/release/logs/*.log

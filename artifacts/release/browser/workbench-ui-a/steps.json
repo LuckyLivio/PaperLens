@@ -1,0 +1,93 @@
+{
+  "origin": "http://127.0.0.1:8771",
+  "pdf_id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+  "steps": [
+    {
+      "name": "Open an empty library and a genuine cached public sample",
+      "started_utc": "2026-12-04T01:44:15.581Z",
+      "details": {
+        "pages": 8,
+        "formulas": 11,
+        "tables": 3,
+        "name": "bleu-acl.pdf",
+        "parser": "MinerU"
+      },
+      "status": "pass",
+      "seconds": 0.6787899
+    },
+    {
+      "name": "Filter and reopen a recent document using the library controls",
+      "started_utc": "2026-12-04T01:44:16.260Z",
+      "status": "pass",
+      "seconds": 0.05404780000000005
+    },
+    {
+      "name": "Check desktop pane resizing and real extracted boxes",
+      "started_utc": "2026-12-04T01:44:16.315Z",
+      "details": {
+        "visible_page_1_boxes": 16,
+        "left_width_delta": 35,
+        "right_width_delta": 16
+      },
+      "status": "pass",
+      "seconds": 0.18889250000000016
+    },
+    {
+      "name": "Run a real BM25 search and open one source passage",
+      "started_utc": "2026-12-04T01:44:16.505Z",
+      "details": {
+        "query": "What scores does BLEU report for a human translator when using two versus four reference translations?",
+        "method": "bm25",
+        "result_ids": [
+          "p0004-0023",
+          "p0006-0009",
+          "p0002-0005",
+          "p0000-0010",
+          "p0005-0005"
+        ]
+      },
+      "status": "pass",
+      "seconds": 0.12478899999999998
+    },
+    {
+      "name": "Capture real light and dark workbench states at 1920 and 1366",
+      "started_utc": "2026-12-04T01:44:16.630Z",
+      "status": "pass",
+      "seconds": 0.49480470000000015
+    },
+    {
+      "name": "Use a compact viewport and retain access to library, reader and tools",
+      "started_utc": "2026-12-04T01:44:17.126Z",
+      "status": "pass",
+      "seconds": 0.1252215000000001
+    },
+    {
+      "name": "Filter real formula categories and inspect source context",
+      "started_utc": "2026-12-04T01:44:17.252Z",
+      "status": "pass",
+      "seconds": 0.1962921000000001
+    },
+    {
+      "name": "Use actual table metrics, matching units, difference and line chart",
+      "started_utc": "2026-12-04T01:44:17.449Z",
+      "status": "pass",
+      "seconds": 0.20004970000000002
+    },
+    {
+      "name": "Rename a paper, reimport its bytes by drop and remove its library entry",
+      "started_utc": "2026-12-04T01:44:17.650Z",
+      "status": "pass",
+      "seconds": 0.7697290000000002
+    },
+    {
+      "name": "Reset local preferences and confirm no page egress or browser errors",
+      "started_utc": "2026-12-04T01:44:18.420Z",
+      "status": "pass",
+      "seconds": 0.05829289999999992
+    }
+  ],
+  "external_requests": [],
+  "console_errors": [],
+  "browser_version": "158.0.4370.45",
+  "status": "pass"
+}

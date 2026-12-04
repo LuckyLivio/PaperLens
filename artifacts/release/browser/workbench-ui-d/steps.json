@@ -1,0 +1,289 @@
+{
+  "origin": "http://127.0.0.1:8771",
+  "pdf_id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+  "steps": [
+    {
+      "name": "Open an empty library and a genuine cached public sample",
+      "started_utc": "2026-12-04T02:00:14.206Z",
+      "details": {
+        "pages": 8,
+        "formulas": 11,
+        "tables": 3,
+        "name": "bleu-acl.pdf",
+        "parser": "MinerU"
+      },
+      "status": "pass",
+      "seconds": 0.5435813
+    },
+    {
+      "name": "Filter and reopen a recent document using the library controls",
+      "started_utc": "2026-12-04T02:00:14.751Z",
+      "status": "pass",
+      "seconds": 0.04290189999999984
+    },
+    {
+      "name": "Check desktop pane resizing and real extracted boxes",
+      "started_utc": "2026-12-04T02:00:14.794Z",
+      "details": {
+        "visible_page_1_boxes": 16,
+        "left_width_delta": 35,
+        "right_width_delta": 16
+      },
+      "status": "pass",
+      "seconds": 0.17069870000000015
+    },
+    {
+      "name": "Navigate detected text and figures directly from the sidebar",
+      "started_utc": "2026-12-04T02:00:14.966Z",
+      "details": {
+        "figures": 7,
+        "first_figure_page": 3
+      },
+      "status": "pass",
+      "seconds": 0.16446539999999982
+    },
+    {
+      "name": "Run a real BM25 search and open one source passage",
+      "started_utc": "2026-12-04T02:00:15.131Z",
+      "details": {
+        "query": "What scores does BLEU report for a human translator when using two versus four reference translations?",
+        "method": "bm25",
+        "result_ids": [
+          "p0004-0023",
+          "p0006-0009",
+          "p0002-0005",
+          "p0000-0010",
+          "p0005-0005"
+        ]
+      },
+      "status": "pass",
+      "seconds": 0.10170519999999987
+    },
+    {
+      "name": "Compare real methods with separate candidate profile descriptions",
+      "started_utc": "2026-12-04T02:00:15.234Z",
+      "details": {
+        "bm25": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 0.42,
+          "serving": {
+            "method": "bm25",
+            "embedding_revision": null,
+            "feature_pipeline": "bm25",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": true
+        },
+        "qwen": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 1409.73,
+          "serving": {
+            "method": "qwen",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "feature_pipeline": "cosine",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        },
+        "paperrank": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 9.94,
+          "serving": {
+            "method": "paperrank",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "paperrank.pt",
+            "feature_count": 6,
+            "feature_pipeline": "v1",
+            "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        },
+        "fusion": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 5.44,
+          "serving": {
+            "method": "fusion",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "feature_pipeline": "v1",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        },
+        "ablated": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0007-0004",
+          "timing_ms": 6.8,
+          "serving": {
+            "method": "ablated",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "ablated.pt",
+            "feature_count": 2,
+            "feature_pipeline": "v1",
+            "weights_sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        },
+        "paperrank-v2": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 13.58,
+          "serving": {
+            "method": "paperrank-v2",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "b_alpha8.pt",
+            "weights_sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+            "feature_pipeline": "v2",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        },
+        "paperrank-v2-uniform": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 8.29,
+          "serving": {
+            "method": "paperrank-v2-uniform",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "selected_random_only.pt",
+            "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "feature_pipeline": "v2",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        },
+        "paperrank-v2-pdf": {
+          "candidate_profile": {
+            "mode": "reconstructed",
+            "raw_count": 71,
+            "candidate_count": 70
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 3097.63,
+          "serving": {
+            "method": "paperrank-v2-pdf",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "selected_random_only.pt",
+            "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "feature_pipeline": "v2",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "candidate_profile": "reconstructed",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed"
+          },
+          "cache_hit": false
+        }
+      },
+      "status": "pass",
+      "seconds": 5.2400463
+    },
+    {
+      "name": "Capture real light and dark workbench states at 1920 and 1366",
+      "started_utc": "2026-12-04T02:00:20.474Z",
+      "status": "pass",
+      "seconds": 0.7999389999999994
+    },
+    {
+      "name": "Use a compact viewport and retain access to library, reader and tools",
+      "started_utc": "2026-12-04T02:00:21.275Z",
+      "status": "pass",
+      "seconds": 0.21364700000000084
+    },
+    {
+      "name": "Filter real formula categories and inspect source context",
+      "started_utc": "2026-12-04T02:00:21.490Z",
+      "status": "pass",
+      "seconds": 0.1829395999999997
+    },
+    {
+      "name": "Use actual table metrics, matching units, difference and line chart",
+      "started_utc": "2026-12-04T02:00:21.673Z",
+      "status": "pass",
+      "seconds": 0.18614459999999963
+    },
+    {
+      "name": "Rename a paper, reimport its bytes by drop and remove its library entry",
+      "started_utc": "2026-12-04T02:00:21.860Z",
+      "status": "pass",
+      "seconds": 0.772624099999999
+    },
+    {
+      "name": "Reset local preferences and confirm no page egress or browser errors",
+      "started_utc": "2026-12-04T02:00:22.634Z",
+      "status": "pass",
+      "seconds": 0.06079629999999998
+    }
+  ],
+  "external_requests": [],
+  "console_errors": [],
+  "browser_version": "158.0.4370.45",
+  "status": "pass"
+}

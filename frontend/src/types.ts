@@ -20,6 +20,8 @@ export interface Paragraph {
 export interface DocumentBlock {
   block_id: string;
   type: string;
+  source_type?: string;
+  source_block_id?: string;
   text?: string;
   latex?: string;
   table_html?: string;
@@ -66,7 +68,7 @@ export interface ParserInfo {
   backend?: string;
   device?: string;
   seconds?: number;
-  pages?: number;
+  pages?: number | number[];
 }
 
 export interface DocumentSummary {
@@ -76,9 +78,24 @@ export interface DocumentSummary {
   parser?: ParserInfo;
   error?: string;
   created_at?: string;
+  last_opened_at?: string | null;
+  sample?: boolean;
+  cached?: boolean;
+  cache_hit?: boolean;
+  page_count?: number | null;
+  formula_count?: number | null;
+  table_count?: number | null;
+  image_count?: number | null;
+  elapsed_seconds?: number | null;
 }
 
 export type DocumentDetail = DocumentSummary & Partial<ParsedDocument>;
+
+export interface SampleInfo {
+  available: boolean;
+  name?: string | null;
+  source_url?: string | null;
+}
 
 export interface SearchMethod {
   id: string;
@@ -101,6 +118,19 @@ export interface SearchResponse {
   candidate_count?: number;
   model?: unknown;
   timing_ms?: number | Record<string, number>;
+  cache_hit?: boolean;
+  serving?: {
+    method: string;
+    checkpoint?: string;
+    weights_sha256?: string | null;
+    embedding_revision?: string | null;
+    feature_pipeline: string;
+    candidate_profile: string;
+    parser_profile: string;
+    feature_count?: number;
+    residual_alpha?: number;
+    network?: Record<string, unknown>;
+  };
   reconstruction?: {
     mode: 'raw' | 'reconstructed' | 'context';
     raw_count: number;

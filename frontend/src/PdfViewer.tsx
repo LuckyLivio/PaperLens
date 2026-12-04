@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import {
   AnnotationMode, getDocument, GlobalWorkerOptions,
   type PDFDocumentProxy, type RenderTask,
 } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { ChevronLeft, ChevronRight, FileText, LoaderCircle, Maximize, Minus, Plus, RotateCw, Upload } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, Layers, LoaderCircle, Maximize, Minus, Plus, RefreshCw, RotateCw, Scan, Upload } from 'lucide-react';
 import { api, errorMessage } from './api.ts';
 import { rotatedRect } from './location.ts';
-import type { DocumentSummary, Location } from './types.ts';
+import type { DocumentBlock, DocumentSummary, Location, Rect } from './types.ts';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -16,11 +16,17 @@ type Props = {
   page: number;
   onPage: (page: number) => void;
   highlights: Location[];
+  blocks: DocumentBlock[];
+  showBoxes: boolean;
+  onToggleBoxes: () => void;
   onUpload: () => void;
   uploading: boolean;
+  selectingRegion: boolean;
+  onCancelSelection: () => void;
+  onRegionSelected: (region: { page_index: number; bbox: Rect }) => void;
 };
 
-export function PdfViewer({ document, page, onPage, highlights, onUpload, uploading }: Props) {
+export function PdfViewer({ document, onUpload, uploading, ...viewer }: Props) {
   if (!document) {
     return (
       <div className="viewer-area viewer-empty">
@@ -35,29 +41,49 @@ export function PdfViewer({ document, page, onPage, highlights, onUpload, upload
       </div>
     );
   }
-  return <ActivePdf key={document.id} id={document.id} title={document.name} page={page} onPage={onPage} highlights={highlights} />;
+  return <ActivePdf key={document.id} id={document.id} title={document.name} {...viewer} />;
 }
 
-type ActiveProps = {
+type ActiveProps = Omit<Props, 'document' | 'onUpload' | 'uploading'> & {
   id: string;
   title: string;
-  page: number;
-  onPage: (page: number) => void;
-  highlights: Location[];
 };
 
-function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
+const BOX_CATEGORIES = { text: 'Text', formula: 'Formulas', table: 'Tables', figure: 'Figures', other: 'Other' };
+type BoxCategory = keyof typeof BOX_CATEGORIES;
+
+function boxCategory(type: string): BoxCategory {
+  if (type === 'formula' || type === 'equation') return 'formula';
+  if (type === 'image' || type === 'chart') return 'figure';
+  if (type === 'table') return 'table';
+  if (type.includes('text') || type === 'heading' || type === 'list') return 'text';
+  return 'other';
+}
+
+function boxStyle([left, top, right, bottom]: Rect) {
+  return { left: `${left * 100}%`, top: `${top * 100}%`, width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%` };
+}
+
+function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onToggleBoxes,
+  selectingRegion, onCancelSelection, onRegionSelected }: ActiveProps) {
   const [pdf, setPdf] = useState<PDFDocumentProxy>();
   const [zoom, setZoom] = useState(1);
+  const [fit, setFit] = useState<'width' | 'page'>('width');
   const [rotation, setRotation] = useState(0);
   const [pageInput, setPageInput] = useState(String(page + 1));
-  const [viewWidth, setViewWidth] = useState(700);
+  const [view, setView] = useState({width: 700, height: 780});
   const [dimensions, setDimensions] = useState<{ width: number; height: number }>();
+  const [drawnPage, setDrawnPage] = useState<number>();
+  const [drawnRotation, setDrawnRotation] = useState(0);
+  const [draft, setDraft] = useState<Rect>();
+  const [request, setRequest] = useState(0);
+  const [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
   const scrollerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const firstHighlight = useRef<HTMLDivElement>(null);
+  const selectionStart = useRef<{x: number; y: number; pointer: number} | null>(null);
 
   useEffect(() => {
     const source = getDocument({
@@ -74,6 +100,7 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
     }).catch(reason => {
       if (current) {
         setBusy(false);
+        setLoadError(true);
         setError(errorMessage(reason));
       }
     });
@@ -81,22 +108,41 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
       current = false;
       void source.destroy().catch(() => undefined);
     };
-  }, [id]);
+  }, [id, request]);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
+    let timer = 0;
     const observer = new ResizeObserver(entries => {
-      setViewWidth(entries[0].contentRect.width);
+      const {width, height} = entries[0].contentRect;
+      if (width < 20 || height < 20) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setView({width, height}), 60);
     });
     observer.observe(scroller);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); window.clearTimeout(timer); };
   }, []);
 
   useEffect(() => {
     setPageInput(String(page + 1));
+    selectionStart.current = null;
+    setDraft(undefined);
     scrollerRef.current?.scrollTo(0, 0);
   }, [page]);
+
+  useEffect(() => {
+    if (!selectingRegion) {
+      selectionStart.current = null;
+      setDraft(undefined);
+      return;
+    }
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onCancelSelection();
+    };
+    window.addEventListener('keydown', cancel);
+    return () => window.removeEventListener('keydown', cancel);
+  }, [selectingRegion, onCancelSelection]);
 
   useEffect(() => {
     if (!pdf || !canvasRef.current) return;
@@ -110,7 +156,9 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
       if (!current) return;
       const activeRotation = (sourcePage.rotate + rotation) % 360;
       const base = sourcePage.getViewport({ scale: 1, rotation: activeRotation });
-      const scale = Math.min(940, Math.max(100, viewWidth - 56)) * zoom / base.width;
+      const fitWidth = Math.min(1160, Math.max(100, view.width - 44)) / base.width;
+      const fitHeight = Math.max(100, view.height - 27) / base.height;
+      const scale = (fit === 'page' ? Math.min(fitWidth, fitHeight) : fitWidth) * zoom;
       const viewport = sourcePage.getViewport({ scale, rotation: activeRotation });
       const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8_000_000 / (viewport.width * viewport.height)));
       const buffer = window.document.createElement('canvas');
@@ -128,6 +176,8 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
       visibleCanvas.height = buffer.height;
       visibleCanvas.getContext('2d')?.drawImage(buffer, 0, 0);
       setDimensions({ width: viewport.width, height: viewport.height });
+      setDrawnPage(page);
+      setDrawnRotation(rotation);
       setBusy(false);
     };
     render().catch(reason => {
@@ -140,7 +190,7 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
       current = false;
       task?.cancel();
     };
-  }, [pdf, page, zoom, rotation, viewWidth]);
+  }, [pdf, page, zoom, rotation, view.width, view.height, fit]);
 
   function updatePage() {
     const next = Number(pageInput);
@@ -156,6 +206,39 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
     const rect = rotatedRect(location, rotation);
     return rect ? [{ id: location.block_id, rect }] : [];
   });
+  const detectedBoxes = showBoxes ? blocks.filter(block => block.location.page_index === page).flatMap(block => {
+    const rect = rotatedRect(block.location, rotation);
+    return rect ? [{ id: block.block_id, rect, category: boxCategory(block.type) }] : [];
+  }) : [];
+  const overlayReady = dimensions && !busy && !error && drawnPage === page && drawnRotation === rotation;
+
+  function pointerPoint(event: PointerEvent<HTMLDivElement>) {
+    const paper = event.currentTarget.getBoundingClientRect();
+    return {x: Math.min(1, Math.max(0, (event.clientX - paper.left) / paper.width)),
+      y: Math.min(1, Math.max(0, (event.clientY - paper.top) / paper.height))};
+  }
+
+  function pointerBounds(event: PointerEvent<HTMLDivElement>): Rect | undefined {
+    const start = selectionStart.current;
+    if (!start || start.pointer !== event.pointerId) return undefined;
+    const end = pointerPoint(event);
+    return [Math.min(start.x, end.x), Math.min(start.y, end.y), Math.max(start.x, end.x), Math.max(start.y, end.y)];
+  }
+
+  function finishSelection(event: PointerEvent<HTMLDivElement>) {
+    const bbox = pointerBounds(event);
+    selectionStart.current = null;
+    setDraft(undefined);
+    if (!bbox || !dimensions || (bbox[2] - bbox[0]) * dimensions.width < 6 || (bbox[3] - bbox[1]) * dimensions.height < 6) return;
+    const original = rotatedRect({
+      block_id: 'annotation-region',
+      page_index: page,
+      bbox,
+      coordinate_space: 'pdf-rotated-normalized-top-left',
+    }, -rotation);
+    if (original) onRegionSelected({page_index: page, bbox: original});
+  }
+
   useEffect(() => {
     if (!busy && firstHighlight.current) {
       firstHighlight.current.scrollIntoView({ block: 'center', inline: 'nearest' });
@@ -178,20 +261,50 @@ function ActivePdf({ id, title, page, onPage, highlights }: ActiveProps) {
           <button className="icon-button" title="Zoom out" aria-label="Zoom out" onClick={() => setZoom(value => Math.max(0.5, value - 0.15))} disabled={zoom <= 0.5}><Minus size={17} /></button>
           <output className="zoom-value" aria-label="Zoom level">{Math.round(zoom * 100)}%</output>
           <button className="icon-button" title="Zoom in" aria-label="Zoom in" onClick={() => setZoom(value => Math.min(2.5, value + 0.15))} disabled={zoom >= 2.5}><Plus size={17} /></button>
-          <button className="icon-button" title="Fit width" aria-label="Fit width" onClick={() => setZoom(1)}><Maximize size={15} /></button>
+          <button className="icon-button" title="Fit width" aria-label="Fit width" onClick={() => {setFit('width');setZoom(1);}}><Maximize size={15} /></button>
+          <button className="icon-button" title="Fit page" aria-label="Fit page" onClick={() => {setFit('page');setZoom(1);}}><Scan size={15} /></button>
           <button className="icon-button" title="Rotate clockwise" aria-label="Rotate clockwise" onClick={() => setRotation(value => (value + 90) % 360)}><RotateCw size={15} /></button>
+          <button className="icon-button" title="Show detected boxes" aria-label="Show detected boxes" aria-pressed={showBoxes}
+            onClick={onToggleBoxes} disabled={!blocks.length}><Layers size={16} /></button>
         </div>
       </div>
+      {showBoxes && <div className="box-legend" aria-label="Detected box legend">
+        <span>{detectedBoxes.length} on this page</span>
+        {Object.entries(BOX_CATEGORIES).filter(([category]) => detectedBoxes.some(box => box.category === category))
+          .map(([category, label]) => <span key={category} data-category={category}><i /> {label}</span>)}
+      </div>}
+      {selectingRegion && <div className="selection-instructions" role="status">
+        <span>Drag a rectangle over the source passage.</span><button className="button compact" onClick={onCancelSelection}>Cancel selection</button>
+      </div>}
       <div className="pdf-scroll" ref={scrollerRef} aria-busy={busy}>
-        {error && <div className="notice error" role="alert">{error}</div>}
+        {error && <div className="notice error" role="alert">{error}
+          {loadError && <button className="button compact" onClick={() => {
+            setPdf(undefined);
+            setError('');
+            setBusy(true);
+            setLoadError(false);
+            setRequest(value => value + 1);
+          }}><RefreshCw size={13} /> Reload PDF</button>}
+        </div>}
         {busy && <div className="render-status" role="status"><LoaderCircle size={15} className="spinner" /> Rendering page</div>}
-        <div className="pdf-page" data-testid="pdf-page" data-page={page + 1} style={dimensions}>
+        <div className={`pdf-page${selectingRegion && overlayReady ? ' selecting-region' : ''}`} data-testid="pdf-page"
+          data-page={page + 1} style={dimensions}
+          onPointerDown={event => {
+            if (!selectingRegion || !overlayReady || event.button !== 0) return;
+            selectionStart.current = {...pointerPoint(event), pointer: event.pointerId};
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={event => { if (selectingRegion && selectionStart.current) setDraft(pointerBounds(event)); }}
+          onPointerUp={finishSelection}
+          onPointerCancel={() => { selectionStart.current = null; setDraft(undefined); }}>
           <canvas aria-label={`PDF page ${page + 1}`} ref={canvasRef} />
-          {!busy && !error && dimensions && boxes.map(({ id: blockId, rect }, index) => {
-            const [left, top, right, bottom] = rect;
-            return <div key={blockId} ref={index === 0 ? firstHighlight : undefined} className="pdf-highlight" data-testid="pdf-highlight" data-block-id={blockId}
-              style={{ left: `${left * 100}%`, top: `${top * 100}%`, width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%` }} />;
-          })}
+          {overlayReady && detectedBoxes.map(({id: blockId, rect, category}) =>
+            <div key={blockId} className="pdf-detected-box" data-testid="pdf-detected-box" data-block-id={blockId}
+              data-category={category} style={boxStyle(rect)} aria-hidden="true" />)}
+          {overlayReady && boxes.map(({id: blockId, rect}, index) =>
+            <div key={blockId} ref={index === 0 ? firstHighlight : undefined} className="pdf-highlight" data-testid="pdf-highlight"
+              data-block-id={blockId} style={boxStyle(rect)} />)}
+          {selectingRegion && draft && <div className="pdf-region-draft" style={boxStyle(draft)} />}
         </div>
         {!busy && locationsOnPage.length > 0 && !boxes.length && (
           <p className="page-note">Source located on this page. A bounding box is unavailable.</p>

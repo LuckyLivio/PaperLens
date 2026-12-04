@@ -1,0 +1,27 @@
+{
+  "steps": [
+    {
+      "name": "Open the independent Laboratory route and verify checkpoint data",
+      "status": "pass"
+    },
+    {
+      "name": "Switch to a recorded seed and show the measured epoch charts",
+      "status": "fail",
+      "error": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Training run', { exact: true })\u001b[22m\n"
+    }
+  ],
+  "external_requests": [],
+  "errors": [],
+  "started_utc": "2026-12-04T01:43:03.794Z",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "checkpoint_hashes": [
+    "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81"
+  ],
+  "status": "fail",
+  "failure": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Training run', { exact: true })\u001b[22m\n\n    at D:\\Projects\\PaperLens\\frontend\\tests\\laboratory.e2e.mjs:69:60\n    at step (D:\\Projects\\PaperLens\\frontend\\tests\\laboratory.e2e.mjs:28:11)\n    at D:\\Projects\\PaperLens\\frontend\\tests\\laboratory.e2e.mjs:68:9",
+  "completed_utc": "2026-12-04T01:43:34.955Z"
+}

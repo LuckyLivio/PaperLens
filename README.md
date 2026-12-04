@@ -1,4 +1,4 @@
-# PaperLens
+# PaperLens v1.0.0 本地候选版
 
 PaperLens 是本地运行的英文论文证据检索工作台。导入学术 PDF，输入英文自然语言问题，查看按相关性排列的原文段落、章节和出处。工作台支持从检索结果定位原文、预览公式和表格、按数值列绘图以及导出证据。
 
@@ -12,9 +12,16 @@ PaperLens 是本地运行的英文论文证据检索工作台。导入学术 PDF
 .\stop.ps1
 ```
 
-启动地址为 http://127.0.0.1:8765 。打开工作台后选择 Import PDF。文献状态变为 Ready 后可以检索，点击证据卡片可定位原文。查看 Model details 可核对训练权重和本地执行设备。重新导入同一 PDF 会复用相同解析配置的缓存。
+启动地址为 [本地工作台](http://127.0.0.1:8765/)。把 PDF 拖入左侧文献库，或点击 **Import PDF**。出现 **Ready** 后，在 **Evidence** 输入英文问题。点击结果定位原文。已准备本机演示缓存时，可以先打开标有 **Cached** 的公开 BLEU 示例。示例复用解析结果，检索按钮仍在本机执行模型。相同 PDF 与解析配置会复用缓存。
 
-默认使用 MinerU Standard CPU 档位。需要使用内嵌正文时可以运行 `.\start.ps1 -Tier native`；PyMuPDF 档位只提供文本与原文定位。若使用 `-Library`，请指定项目内的独立库目录。等候中的文献会在应用重启后恢复。停止服务时会让当前解析任务结束，超过停止脚本等待窗口时进程仍会保存结果并继续关闭。
+默认使用 MinerU Standard CPU 档位。可用 `-Tier basic` 选择已验证的较快 MinerU 档位，或用 `-Tier native` 仅提取 PDF 内嵌文本与位置。使用 `-Library` 时应指定项目下的独立文献库。停止服务会结束当前解析子进程。等候或中断的任务在应用重启后重新入队。PDF 上限为 48 MiB 和 150 页。
+
+## 工作台快速导航
+
+- **Evidence** 使用默认 `ablated`。选择 **PaperRank V2-B · uniform negatives** 可查看同候选 Qwen 排序、余弦、残差和最终排序分，展开运行详情可核对实际参数。实验版可手动切换。**Workspace settings** 恢复默认方法和界面偏好。
+- **Formulas** 搜索公式或上下文，复制 LaTeX 并定位原文。**Tables** 可查看识别结果、编辑副本、绘制柱状图或折线图、对比同单位数值列及导出 CSV。编辑副本随当前会话保留，应导出需要留存的 CSV。
+- **Annotations** 在 PDF 中框选嵌入文字、保存本人提出的问题并用当前方法做一键评估。注释保留在本地文献库。 [人工标注操作](MANUAL_TASKS.md)
+- **Model laboratory** 从冻结日志和指标加载结构、曲线、对照、消融和局限。QASPER 的 +12.10% 是结构化证据 MRR 的相对提升。真实 PDF 组合方案单列，同候选 V2-B 排序差异的区间跨零。 [模型实验室](docs/model_laboratory.md) · [定版证据](PHASE09_REPORT.md)
 
 ## 重建环境
 
@@ -45,12 +52,12 @@ Pop-Location
 - [模型卡](MODEL_CARD.md) 记录六维特征、训练头、权重来源和适用范围。
 - [架构](ARCHITECTURE.md) 说明解析、定位、缓存与检索的接口。
 - [三分钟演示](DEMO.md) 提供讲解流程。
-- [人工标注](annotations/README.md) 提供模板与出处核验命令。
+- [人工标注](annotations/README.md) 提供工作台及模板流程。
 
 ## Phase 07 对比检索
 
-工作台保留原有默认检索设置。在方法菜单选择 PaperRank V2 或 PaperRank V2（uniform）的实验选项，运行检索后可切换 Qwen 基线与 V2，查看两种模型排序、余弦分、残差和来源框。训练与配置、留出结果以及真实 PDF 的范围见 [Phase 07 报告](PHASE07_REPORT.md)。
+工作台保留原有默认检索设置。在方法菜单选择困难负采样或均匀负采样的 V2-B，运行检索后可切换 Qwen 基线与 V2，查看两种模型排序、余弦分、残差和来源框。训练与配置、留出结果以及真实 PDF 的范围见 [Phase 07 报告](PHASE07_REPORT.md)。
 
 ## Phase 08 PDF 重建和对比
 
-在证据检索栏点击 `Reconstruct PDF paragraphs` 可切换原始正文与重建候选。在同一输入上可比较 `Qwen`、原 V2 和 `PaperRank V2 (PDF, experimental)`。点击来源页进入原文，跨页证据每页都有保留的独立框。`Experiments` 面板分别展示结构化 QASPER 与真实 PDF 指标。默认继续使用 V1 `ablated`。[Phase 08 验收](PHASE08_REPORT.md)
+在证据检索栏点击 `Reconstruct PDF paragraphs` 可切换原始正文与重建候选。PDF 适配配置使用冻结的重建候选，可与勾选重建的 Qwen 比较，实验详情显示实际候选配置。点击来源页进入原文，跨页证据每页都有保留的独立框。`Model laboratory` 分别展示结构化 QASPER 与真实 PDF 指标。默认继续使用 V1 `ablated`。 [Phase 08 验收](PHASE08_REPORT.md)

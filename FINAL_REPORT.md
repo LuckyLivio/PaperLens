@@ -66,3 +66,11 @@ BLEU 首个独立问题询问简短译文惩罚。完整 PaperRank 的首条来�
 Phase 07 在结构化 QASPER 的 1,113 道独立测试题上，冻结均匀 V2-B 的 MRR 由 Qwen 的 0.54520 提至 0.61116，绝对提升 0.06596、相对 12.10%。Phase 08 对 24 篇真实 PDF 做来源核验、MinerU 分页解析和开发／留出。14 篇 PDF 留出的 62 道可答题上，重建 + V2-B 的 MRR@30 为 0.3856，原始 Qwen 为 0.3086。同重建方式下的 V2-B 相对 Qwen 增益区间跨零，默认仍为 `ablated`。Phase 08 留出支持 PDF 管线范围内的结论；其中论文此前已用于 QASPER 结构化评估。工作台提供原始与重建输入切换、证据溯源及两个独立实验面板。
 
 `83159c0` 稳定版本和 `e939453` Phase 07 提交均保留。新增 Phase 08 验收详见 [阶段报告](PHASE08_REPORT.md)、[真实 PDF 评估](EVALUATION_PDF_V3.md) 和 [运行截图](artifacts/v3/browser/bleu-v3/experiments.png)。
+
+## Phase 09 产品定版
+
+PaperLens v1.0.0 本地候选版交付可调三栏工作台、实测浅深主题、文献和缓存管理、同候选排序比较、公式与表格编辑分析、本地自采标注，以及由冻结结果驱动的独立模型实验室。V2-B 均匀和困难检查点分别核得 39,489 个可训练参数。自主训练与消融、真实 PDF 解析验证及课程核对分别留有复现入口。 [应用入口](README.md) · [定版验收](PHASE09_REPORT.md) · [课程核对](COURSE_REQUIREMENTS.md)
+
+结构化 QASPER 的相对 MRR 提升 12.10% 的结论适用于该冻结实验。真实 PDF 组合方案的结果另列。14 篇留出的 62 道可答题包括 11 道无可核验映射而按失败计入的题。同重建候选的 V2-B 排序收益区间跨零，默认保持 `ablated`。新公开论文的实机冷解析与检索验证了功能，同时保留 Qwen 第 1 条证据被 V2-B 调到第 2 条的案例。 [结构化数据实验](EVALUATION_V2.md) · [PDF 留出实验](EVALUATION_PDF_V3.md) · [实机检索](artifacts/release/after/cold-search-steps.json)
+
+当前软件可直接运行。正式人工自采和课堂讲演由本人完成，样例功能验收没有计入自采。 [本人待办](MANUAL_TASKS.md) · [演示步骤](DEMO.md)
