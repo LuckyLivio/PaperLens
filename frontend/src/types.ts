@@ -49,6 +49,12 @@ export interface TableCell {
 
 export interface Evidence extends Paragraph {
   score: number;
+  comparison?: {
+    qwen_rank: number;
+    v2_rank: number;
+    qwen_cosine: number;
+    residual: number;
+  };
 }
 
 export interface ParserInfo {
@@ -89,6 +95,8 @@ export interface SearchResponse {
   query: string;
   method: string;
   results: Evidence[];
+  qwen_results?: Evidence[];
+  candidate_count?: number;
   model?: unknown;
   timing_ms?: number | Record<string, number>;
 }

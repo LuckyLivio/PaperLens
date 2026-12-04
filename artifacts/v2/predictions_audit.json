@@ -1,0 +1,14 @@
+{
+  "validation": {
+    "questions": 888,
+    "rows": 13320,
+    "max_metric_diff": 0,
+    "predictions_sha256": "223522b237c11c3a6cbc230f6a3e6915ba53e0f35f1cfc04a0896b63db87f6c7"
+  },
+  "test": {
+    "questions": 1113,
+    "rows": 18921,
+    "max_metric_diff": 0,
+    "predictions_sha256": "b04a77342e7073f3a5e32cf679884a6e4921e04d9c8f6e9f08817ebbfd12d999"
+  }
+}

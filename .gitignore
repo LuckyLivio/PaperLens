@@ -55,3 +55,6 @@ artifacts/v2/**/*.npz
 artifacts/v2/triplets_*.jsonl
 artifacts/v2/*_predictions.jsonl
 artifacts/v2/diagnosis_ranks_train.json
+artifacts/v2/browser/**/*.png
+artifacts/v2/browser/**/evidence.*
+artifacts/v2/browser/**/table.csv

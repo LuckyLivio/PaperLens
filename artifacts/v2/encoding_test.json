@@ -1,0 +1,14 @@
+{
+  "split": "test",
+  "manifest_sha256": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+  "timing": {
+    "load_seconds": 1.9749936000007438,
+    "lookup_seconds": 0.16437629999199999,
+    "inference_seconds": 86.1921300999893,
+    "cache_hits": 603,
+    "cache_misses": 20423,
+    "wall_seconds": 94.9752522000017,
+    "papers": 348,
+    "device": "cuda"
+  }
+}

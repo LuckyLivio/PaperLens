@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 import pymupdf
 
 from paperlens.app import create_app, csv_cell, export_rows
+from paperlens.rank_v2.runtime import METHOD as V2_METHOD, UNIFORM_METHOD, comparison_rows
 
 
 def fixture_pdf():
@@ -24,11 +25,14 @@ def client(tmp_path):
         "tier": "native",
         "parser_python": Path(sys.executable),
         "cache_root": tmp_path,
+        "v2_model_dir": tmp_path / "v2-models",
     }, serve_ui=False), base_url="http://127.0.0.1")
 
 
 def test_request_boundaries(tmp_path):
     with client(tmp_path) as api:
+        health = api.get("/api/health").json()
+        assert not ({method["id"] for method in health["methods"]} & {V2_METHOD, UNIFORM_METHOD})
         assert api.get("/api/documents", headers={"Host": "external.example"}).status_code == 403
         assert api.post("/api/documents", headers={"Origin": "https://external.example"}).status_code == 403
         assert api.post("/api/documents", headers={"Content-Length": str(50 * 1024 * 1024)}).status_code == 413
@@ -71,3 +75,17 @@ def test_table_export_preserves_spans_and_missing():
     ]) == [["Dataset", "Scores", ""], ["", "100%", ""]]
     assert csv_cell("=1+1") == "'=1+1"
     assert csv_cell("-2.5") == "-2.5"
+
+
+def test_comparison_discloses_both_ranks_with_score_components():
+    ids = ["p3", "p1", "p2"]
+    base = [0.4, 0.6, 0.6]
+    residual = [0.0, -0.05, 0.03]
+    final = [s + r for s, r in zip(base, residual)]
+    compared = comparison_rows(ids, base, residual, final, 2)
+    assert compared["candidate_count"] == 3
+    assert [item["paragraph_id"] for item in compared["results"]] == ["p2", "p1"]
+    assert [item["paragraph_id"] for item in compared["qwen_results"]] == ["p1", "p2"]
+    assert compared["results"][0]["comparison"] == {
+        "qwen_rank": 2, "v2_rank": 1, "qwen_cosine": 0.6, "residual": 0.03,
+    }

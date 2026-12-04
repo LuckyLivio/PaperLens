@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
     $env:PYTHONUTF8 = '1'
-    & '.\.venv-rank\Scripts\python.exe' -m pytest -q tests/test_app.py tests/test_ranking.py
+    & '.\.venv-rank\Scripts\python.exe' -m pytest -q tests/test_app.py tests/test_ranking.py tests/test_rank_v2.py tests/test_rank_v2_mining.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & '.\.venv-parser\Scripts\python.exe' -m unittest discover -s tests -p test_parser.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

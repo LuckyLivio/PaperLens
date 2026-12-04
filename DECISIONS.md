@@ -4,3 +4,7 @@
 - MinerU Standard 采用 CPU ONNX 和 llama.cpp；Qwen 编码采用 RTX 5080 BF16，PaperRank 两个排序头采用 CPU。
 - 五种检索方法的默认值由验证集 MRR 选择，结果为学习式语义／词法消融头。正式测试仍独立比较全部方法。
 - 正式测试首次加载期间将已核对的排序子进程优先级临时由 Normal 调至 AboveNormal，记录 artifacts/logs/rank-test-process-scheduling.json。模型、参数和冻结协议维持原样。
+
+- Phase 07 固定同篇全文候选池。验证集的 Top-20 与混合召回仅用于诊断。
+- 主模型按预设验证规则锁定。均匀负样本在配对控制中表现较好，未编码新留出时锁定两个附加种子，原主锁不变。
+- 采用同一次新留出评分与两个真实 PDF 回归。保留 V1 的工作台默认方法，启用两个 V2 实验选项。

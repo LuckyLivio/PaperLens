@@ -9,6 +9,10 @@ const origin = new URL(process.env.PAPERLENS_E2E_URL || 'http://127.0.0.1:8765')
 const pdf = process.env.PAPERLENS_E2E_PDF;
 const question = process.env.PAPERLENS_E2E_QUESTION;
 const ranker = process.env.PAPERLENS_E2E_METHOD || 'paperrank';
+const uniform = ranker === 'paperrank-v2-uniform';
+const isV2 = uniform || ranker === 'paperrank-v2';
+const v2Info = uniform ? 'v2_uniform' : 'v2';
+const v2Label = uniform ? 'PaperRank V2 uniform' : 'PaperRank V2';
 const cacheOnly = process.env.PAPERLENS_E2E_CACHE_CHECK === '1';
 const resume = process.env.PAPERLENS_E2E_RESUME === '1';
 const rankGate = process.env.PAPERLENS_E2E_RANK_GATE;
@@ -18,7 +22,9 @@ if (origin.hostname !== '127.0.0.1' || origin.protocol !== 'http:' || !pdf || !q
 }
 
 const mode = cacheOnly ? 'restart-cache' : resume ? 'resume-upload' : 'fresh-upload';
-const output = resolve(project, 'artifacts', cacheOnly ? 'browser-cache' : resume ? 'browser-resumed' : 'browser');
+const output = isV2
+  ? resolve(project, 'artifacts', 'v2', 'browser', uniform ? `${mode}-uniform` : mode)
+  : resolve(project, 'artifacts', cacheOnly ? 'browser-cache' : resume ? 'browser-resumed' : 'browser');
 const temporary = resolve(process.env.PAPERLENS_BROWSER_TEMP || join(project, '.browser-temp'));
 await Promise.all([mkdir(output, { recursive: true }), mkdir(temporary, { recursive: true })]);
 Object.assign(process.env, { TEMP: temporary, TMP: temporary, TMPDIR: temporary });
@@ -121,6 +127,9 @@ try {
     await page.goto(origin.href);
     await expect(page.getByText('Local workspace', { exact: true })).toBeVisible(wait);
     await expect(page.locator('#method')).toContainText(/PaperRank/i);
+    if (isV2) {
+      await expect(page.getByLabel('Ranking method')).toHaveValue('ablated');
+    }
   });
 
   const documentStep = cacheOnly ? 'Recover cached document after restart'
@@ -209,6 +218,39 @@ try {
     return result;
   }, false);
 
+  if (isV2) {
+    await step('Compare Qwen and V2 with shared scores and original sources', async () => {
+      const model = response.model?.[v2Info];
+      expect(model?.weights_sha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(model?.weights_loaded).toBe(true);
+      expect(response.qwen_results.length).toBe(response.results.length);
+      expect(response.candidate_count).toBe(doc.paragraphs.length);
+      for (const hit of response.results) {
+        expect(Math.abs(hit.comparison.residual)).toBeLessThanOrEqual(model.alpha + 1e-6);
+        expect(hit.comparison.qwen_cosine + hit.comparison.residual).toBeCloseTo(hit.score, 6);
+      }
+      await page.getByRole('button', { name: 'Qwen baseline', exact: true }).click();
+      const first = page.getByTestId('evidence-result').first();
+      await expect(first).toHaveAttribute('data-paragraph-id', response.qwen_results[0].paragraph_id);
+      await expect(first.getByTestId('ranking-comparison')).toContainText('Qwen #1');
+      await expect(first.getByTestId('ranking-comparison')).toContainText('Cosine');
+      await expect(first.getByTestId('ranking-comparison')).toContainText('Residual');
+      await first.click();
+      const source = response.qwen_results[0].sources[0];
+      await expect(page.getByLabel('Page number', { exact: true })).toHaveValue(String(source.page_index + 1), wait);
+      await canvasReady();
+      if (source.bbox) await verifyHighlight(source);
+      await screenshot('qwen-baseline.png');
+      await page.getByRole('button', { name: v2Label, exact: true }).click();
+      await expect(first).toHaveAttribute('data-paragraph-id', response.results[0].paragraph_id);
+      return {
+        first_qwen: response.qwen_results[0].paragraph_id,
+        first_v2: response.results[0].paragraph_id,
+        candidate_count: response.candidate_count,
+      };
+    });
+  }
+
   await step('Click a passage and verify its source overlay through zoom and rotation', async () => {
     const index = response.results.findIndex(passage => passage.sources[0]?.bbox);
     expect(index).toBeGreaterThanOrEqual(0);
@@ -249,6 +291,10 @@ try {
       const markdown = await triggerDownload(page.getByRole('button', { name: 'Markdown', exact: true }), 'evidence.md');
       expect(JSON.stringify(json)).toContain(response.results[0].paragraph_id);
       expect(markdown).toContain(question);
+      if (isV2) {
+        expect(json.results[0].comparison).toEqual(response.results[0].comparison);
+        expect(markdown).toContain('PaperRank V2');
+      }
       return { json: 'evidence.json', markdown: 'evidence.md' };
     });
 

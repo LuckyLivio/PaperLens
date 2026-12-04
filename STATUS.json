@@ -1,33 +1,39 @@
 {
   "schema_version": 1,
-  "phase": "06",
+  "phase": "07",
   "state": "done",
-  "updated_at_iso": "2026-12-03T16:41:07.1650285+00:00",
-  "last_success": "最终验收通过。冻结指标逐题复算一致，BLEU 浏览器端到端与稳定配置缓存复验完成，最终报告和本地证据已就绪。",
+  "updated_at_iso": "2026-12-04T00:39:59.8317450+00:00",
+  "last_success": "均匀 V2-B 在 1,113 道新留出题上提升 MRR 0.06596，逐题复算和配对区间通过。完成 23 项单测、真实 PDF 与工作台浏览器回归，稳定默认保持 ablated。",
   "evidence_paths": [
-    "FINAL_REPORT.md",
-    "artifacts/metrics.json",
-    "artifacts/prediction_audit.json",
-    "artifacts/browser-resumed/steps.json",
-    "artifacts/browser-cache/steps.json",
-    "artifacts/acceptance/api-restart.json",
-    "artifacts/logs/final-artifact-audit.log",
-    "artifacts/logs/combined-test.log"
+    "PHASE07_REPORT.md",
+    "DIAGNOSIS_V2.md",
+    "PAPERRANK_V2_ARCHITECTURE.md",
+    "EVALUATION_V2.md",
+    "artifacts/v2/selection_lock.json",
+    "artifacts/v2/confirmation_lock.json",
+    "artifacts/v2/bootstrap.json",
+    "artifacts/v2/test_predictions.jsonl",
+    "artifacts/v2/release_audit.json",
+    "artifacts/v2/pdf/summary.json",
+    "artifacts/v2/production_check.json"
   ],
-  "next_action": "按 README 启动或停止本地服务。学生个人补采与课堂演示入口见 annotations/README.md 和 DEMO.md。",
+  "next_action": "两个 V2 作为实验选项已可在本地工作台使用，默认替换待更广的 PDF 验证。",
   "blockers": [],
   "phases": {
-    "02": {
+    "06": {
+      "updated_at_iso": "2026-12-04T00:41:07.1650285+08:00",
       "evidence_paths": [
-        "artifacts/train_paperrank.json",
-        "artifacts/train_ablated.json",
-        "artifacts/model/model.json",
-        "artifacts/checkpoint_reload.json",
-        "artifacts/experiment_lock.json"
+        "FINAL_REPORT.md",
+        "artifacts/metrics.json",
+        "artifacts/prediction_audit.json",
+        "artifacts/browser-resumed/steps.json",
+        "artifacts/browser-cache/steps.json",
+        "artifacts/acceptance/api-restart.json",
+        "artifacts/logs/final-artifact-audit.log",
+        "artifacts/logs/combined-test.log"
       ],
-      "state": "done",
-      "updated_at_iso": "2026-12-04T00:22:55.0469758+08:00",
-      "blockers": []
+      "blockers": [],
+      "state": "done"
     },
     "04": {
       "evidence_paths": [
@@ -39,6 +45,49 @@
       "blockers": [],
       "state": "done",
       "updated_at_iso": "2026-12-04T00:34:44.5246199+08:00"
+    },
+    "05": {
+      "evidence_paths": [
+        "artifacts/browser/steps.json",
+        "artifacts/browser-resumed/steps.json",
+        "artifacts/browser-resumed/evidence.png",
+        "artifacts/acceptance/api-live.json",
+        "artifacts/acceptance/api-restart.json",
+        "artifacts/logs/service-restart.log"
+      ],
+      "blockers": [],
+      "updated_at_iso": "2026-12-04T00:39:00.0237851+08:00",
+      "state": "done"
+    },
+    "03": {
+      "evidence_paths": [
+        "artifacts/metrics.json",
+        "artifacts/test_predictions.jsonl",
+        "artifacts/formal_test_started.json",
+        "artifacts/logs/rank-formal-test.log",
+        "artifacts/error_cases.jsonl"
+      ],
+      "updated_at_iso": "2026-12-04T00:26:45.6054363+08:00",
+      "blockers": [],
+      "state": "done"
+    },
+    "07": {
+      "blockers": [],
+      "updated_at_iso": "2026-12-04T00:39:59.8317450+00:00",
+      "state": "done",
+      "evidence_paths": [
+        "PHASE07_REPORT.md",
+        "DIAGNOSIS_V2.md",
+        "PAPERRANK_V2_ARCHITECTURE.md",
+        "EVALUATION_V2.md",
+        "artifacts/v2/selection_lock.json",
+        "artifacts/v2/confirmation_lock.json",
+        "artifacts/v2/bootstrap.json",
+        "artifacts/v2/test_predictions.jsonl",
+        "artifacts/v2/release_audit.json",
+        "artifacts/v2/pdf/summary.json",
+        "artifacts/v2/production_check.json"
+      ]
     },
     "00": {
       "evidence_paths": [
@@ -54,19 +103,6 @@
       "updated_at_iso": "2026-12-04T00:13:16.6415428+08:00",
       "blockers": []
     },
-    "05": {
-      "evidence_paths": [
-        "artifacts/browser/steps.json",
-        "artifacts/browser-resumed/steps.json",
-        "artifacts/browser-resumed/evidence.png",
-        "artifacts/acceptance/api-live.json",
-        "artifacts/acceptance/api-restart.json",
-        "artifacts/logs/service-restart.log"
-      ],
-      "blockers": [],
-      "updated_at_iso": "2026-12-04T00:39:00.0237851+08:00",
-      "state": "done"
-    },
     "01": {
       "updated_at_iso": "2026-12-04T00:14:49.423186+08:00",
       "blockers": [],
@@ -80,32 +116,17 @@
         "benchmarks/protocol.md"
       ]
     },
-    "06": {
-      "updated_at_iso": "2026-12-03T16:41:07.1650285+00:00",
+    "02": {
       "evidence_paths": [
-        "FINAL_REPORT.md",
-        "artifacts/metrics.json",
-        "artifacts/prediction_audit.json",
-        "artifacts/browser-resumed/steps.json",
-        "artifacts/browser-cache/steps.json",
-        "artifacts/acceptance/api-restart.json",
-        "artifacts/logs/final-artifact-audit.log",
-        "artifacts/logs/combined-test.log"
+        "artifacts/train_paperrank.json",
+        "artifacts/train_ablated.json",
+        "artifacts/model/model.json",
+        "artifacts/checkpoint_reload.json",
+        "artifacts/experiment_lock.json"
       ],
-      "blockers": [],
-      "state": "done"
-    },
-    "03": {
-      "evidence_paths": [
-        "artifacts/metrics.json",
-        "artifacts/test_predictions.jsonl",
-        "artifacts/formal_test_started.json",
-        "artifacts/logs/rank-formal-test.log",
-        "artifacts/error_cases.jsonl"
-      ],
-      "updated_at_iso": "2026-12-04T00:26:45.6054363+08:00",
-      "blockers": [],
-      "state": "done"
+      "state": "done",
+      "updated_at_iso": "2026-12-04T00:22:55.0469758+08:00",
+      "blockers": []
     }
   }
 }

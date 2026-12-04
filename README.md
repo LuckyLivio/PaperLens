@@ -46,3 +46,7 @@ Pop-Location
 - [架构](ARCHITECTURE.md) 说明解析、定位、缓存与检索的接口。
 - [三分钟演示](DEMO.md) 提供讲解流程。
 - [人工标注](annotations/README.md) 提供模板与出处核验命令。
+
+## Phase 07 对比检索
+
+工作台保留原有默认检索设置。在方法菜单选择 PaperRank V2 或 PaperRank V2（uniform）的实验选项，运行检索后可切换 Qwen 基线与 V2，查看两种模型排序、余弦分、残差和来源框。训练与配置、留出结果以及真实 PDF 的范围见 [Phase 07 报告](PHASE07_REPORT.md)。

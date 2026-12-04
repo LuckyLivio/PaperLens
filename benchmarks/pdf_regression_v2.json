@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "frozen_utc": "2026-12-04T00:22:45.353547+00:00",
+  "purpose": "Manual project-local PDF smoke regression declared before observing V2 scores. Two sources provide parser-scope checks, not a population sample. Phase 06 reused cases are marked.",
+  "metric": "MRR@30 and Recall@1/3/5/10 use the fixed evidence set. A target outside the API's first 30 receives zero reciprocal rank.",
+  "documents": [
+    {
+      "filename": "bleu-acl.pdf",
+      "source": "https://aclanthology.org/P02-1040/",
+      "sha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+      "tier": "standard",
+      "parse_directory": ".local/library/parsed/c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997-2752705c143ac1d1b30cf861",
+      "parser_document_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+      "cases": [
+        {
+          "id": "bleu-brevity",
+          "question": "How does BLEU prevent very short translations from receiving an artificially high score?",
+          "evidence": [
+            {
+              "paragraph_id": "p0004-0008",
+              "page": 5,
+              "anchors": [
+                "multiplicative brevity penalty"
+              ]
+            },
+            {
+              "paragraph_id": "p0004-0010",
+              "page": 5,
+              "anchors": [
+                "decaying exponential"
+              ]
+            },
+            {
+              "paragraph_id": "p0004-0013",
+              "page": 5,
+              "anchors": [
+                "multiply the result by an exponential brevity penalty factor"
+              ]
+            }
+          ],
+          "phase06_context": "Phase 06 known PaperRank V1 relevance miss at rank 1."
+        },
+        {
+          "id": "bleu-clipping",
+          "question": "How does BLEU cap counts of candidate words when the same word appears repeatedly in a translation?",
+          "evidence": [
+            {
+              "paragraph_id": "p0001-0014",
+              "page": 2,
+              "anchors": [
+                "clips the total count",
+                "maximum reference count"
+              ]
+            },
+            {
+              "paragraph_id": "p0002-0000",
+              "page": 3,
+              "anchors": [
+                "candidate counts are clipped"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleu-geometric",
+          "question": "What kind of mean does BLEU use to aggregate precision across n-gram orders?",
+          "evidence": [
+            {
+              "paragraph_id": "p0003-0004",
+              "page": 4,
+              "anchors": [
+                "weighted average of the logarithm"
+              ]
+            },
+            {
+              "paragraph_id": "p0003-0005",
+              "page": 4,
+              "anchors": [
+                "geometric mean"
+              ]
+            },
+            {
+              "paragraph_id": "p0004-0013",
+              "page": 5,
+              "anchors": [
+                "take the geometric mean"
+              ]
+            },
+            {
+              "paragraph_id": "p0004-0014",
+              "page": 5,
+              "anchors": [
+                "compute the geometric average"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleu-human-reference-control",
+          "question": "What scores does BLEU report for a human translator when using two versus four reference translations?",
+          "evidence": [
+            {
+              "paragraph_id": "p0004-0023",
+              "page": 5,
+              "anchors": [
+                "0.3468",
+                "0.2571"
+              ]
+            }
+          ],
+          "phase06_context": "Phase 06 demonstration specifically selected around this known source."
+        }
+      ]
+    },
+    {
+      "filename": "rouge-acl.pdf",
+      "source": "https://aclanthology.org/W04-1013/",
+      "sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+      "tier": "basic",
+      "parse_directory": "artifacts/parser/full-basic",
+      "parser_document_sha256": "e4fb9cb5a06286cd9506905bca955ad2e5162c65db8b91da2f28417967225ffb",
+      "cases": [
+        {
+          "id": "rouge-match-order",
+          "question": "Does the longest-common-subsequence ROUGE measure need adjacent word matches to preserve word order?",
+          "evidence": [
+            {
+              "paragraph_id": "p0001-0015",
+              "page": 2,
+              "anchors": [
+                "does not require consecutive matches",
+                "word order"
+              ]
+            },
+            {
+              "paragraph_id": "p0002-0001",
+              "page": 3,
+              "anchors": [
+                "in-sequence unigram matches"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rouge-weighted-runs",
+          "question": "Why does weighted ROUGE favor a run of adjacent matches over scattered matches?",
+          "evidence": [
+            {
+              "paragraph_id": "p0003-0004",
+              "page": 4,
+              "anchors": [
+                "consecutive matches"
+              ]
+            },
+            {
+              "paragraph_id": "p0003-0008",
+              "page": 4,
+              "anchors": [
+                "awarded more scores",
+                "non-consecutive matches"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rouge-correlations",
+          "question": "Which correlation coefficients were used to compare automatic ROUGE scores with human judgments?",
+          "evidence": [
+            {
+              "paragraph_id": "p0005-0005",
+              "page": 6,
+              "anchors": [
+                "correlation coefficients",
+                "Spearman",
+                "Kendall"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

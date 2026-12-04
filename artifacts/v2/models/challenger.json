@@ -1,0 +1,39 @@
+{
+  "name": "selected_random_only",
+  "checkpoint": "selected_random_only.pt",
+  "sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+  "config": {
+    "variant": "b",
+    "alpha": 0.08,
+    "width": 64,
+    "projection": 32,
+    "dropout": 0.18,
+    "structure": false,
+    "residual": true
+  },
+  "seed": 17,
+  "parameters": 39489,
+  "train_device": "cuda",
+  "strategy": "random",
+  "papers": 823,
+  "triplets": 25934,
+  "best_epoch": 1,
+  "first_step": {
+    "gradient_l2": 0.010798840783536434,
+    "output_update_l2": 0.005656654015183449
+  },
+  "validation": {
+    "mrr": 0.543625378976267,
+    "recall@1": 0.24700044798729007,
+    "recall@3": 0.4932090013649611,
+    "recall@5": 0.614604891394752,
+    "recall@10": 0.7610164074753858
+  },
+  "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "candidate_policy": "same-paper/full",
+  "selection": {
+    "role": "validation-only confirmation of matched uniform negative sampling",
+    "validation_mrr_delta": 0.06455674723342503,
+    "primary_selection_unchanged": true
+  }
+}

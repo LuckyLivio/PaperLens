@@ -25,6 +25,8 @@ from fastapi.staticfiles import StaticFiles
 import pymupdf
 from pydantic import BaseModel, ConfigDict, Field
 
+from .rank_v2.runtime import ExperimentalRanker, METHOD as V2_METHOD, UNIFORM_METHOD
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger("uvicorn.error")
@@ -35,6 +37,8 @@ QWEN_REVISION = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
 LABELS = {
     "bm25": "BM25", "qwen": "Qwen", "tfidf": "TF-IDF", "fusion": "固定融合",
     "ablated": "学习式语义／词法", "paperrank": "PaperRank",
+    V2_METHOD: "PaperRank V2 (experimental)",
+    UNIFORM_METHOD: "PaperRank V2 (uniform, experimental)",
 }
 
 
@@ -44,10 +48,19 @@ class Search(BaseModel):
     limit: int = Field(default=10, ge=1, le=30)
 
 
+class RankComparison(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+    qwen_rank: int = Field(ge=1)
+    v2_rank: int = Field(ge=1)
+    qwen_cosine: float
+    residual: float
+
+
 class ExportHit(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
     paragraph_id: str = Field(max_length=240)
     score: float
+    comparison: RankComparison | None = None
 
 
 class EvidenceExport(BaseModel):
@@ -72,7 +85,7 @@ def download(value, content_type, filename):
 
 
 class Library:
-    def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root):
+    def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir):
         self.directory = directory
         self.tier = tier
         self.parser_python = parser_python
@@ -85,6 +98,10 @@ class Library:
         (self.directory / "parsed").mkdir(exist_ok=True)
         self.db_path = self.directory / "library.sqlite3"
         self.rank_instance = None
+        self.experimental = {
+            V2_METHOD: ("v2", ExperimentalRanker(v2_model_dir)),
+            UNIFORM_METHOD: ("v2_uniform", ExperimentalRanker(v2_model_dir, "challenger.json")),
+        }
         self.rank_lock = threading.Lock()
         self.compute_lock = asyncio.Lock()
         self.queue = asyncio.Queue()
@@ -277,7 +294,18 @@ class Library:
             return self.rank_instance
 
     def model_info(self):
-        return self.ranker().model_info()
+        info = self.ranker().model_info()
+        for method, (key, experimental) in self.experimental.items():
+            try:
+                details = experimental.model_info(info)
+            except (OSError, ValueError, KeyError, TypeError):
+                LOG.exception("Could not inspect the experimental model %s", method)
+                info[f"{key}_error"] = "无法读取 PaperRank V2 模型"
+                continue
+            if details is not None:
+                info["available_methods"].append(method)
+                info[key] = details
+        return info
 
     def rank(self, query, method, limit, paragraphs):
         from paperlens.ranking import Paragraph
@@ -285,7 +313,13 @@ class Library:
             Paragraph(p["paragraph_id"], p["text"], tuple(p["section_path"]), p["section_id"])
             for p in paragraphs
         ]
-        return self.ranker().rank(query, candidates, method=method, limit=limit)
+        ranker = self.ranker()
+        if method in self.experimental:
+            return self.experimental[method][1].compare(ranker, query, candidates, limit)
+        return {"results": [
+            {"paragraph_id": key, "score": float(score)}
+            for key, score in ranker.rank(query, candidates, method=method, limit=limit)
+        ]}
 
 
 def validate_pdf(path):
@@ -347,7 +381,7 @@ def model_methods(info):
     if not isinstance(available, list):
         available = ["bm25"]
     available = {method for method in available if isinstance(method, str)} | {"bm25"}
-    order = ("bm25", "qwen", "tfidf", "paperrank", "fusion", "ablated")
+    order = ("bm25", "qwen", "tfidf", "paperrank", "fusion", "ablated", V2_METHOD, UNIFORM_METHOD)
     return [{"id": method, "label": LABELS[method], "available": method in available}
             for method in order if method in available or method == "paperrank"]
 
@@ -362,6 +396,7 @@ def create_app(library_options=None, serve_ui=True):
             "parser_python": Path(os.environ.get("PAPERLENS_PARSER_PYTHON", str(
                 ROOT / ".venv-parser" / "Scripts" / "python.exe"))),
             "model_dir": Path(os.environ.get("PAPERLENS_MODEL_DIR", str(ROOT / "artifacts" / "model"))),
+            "v2_model_dir": Path(os.environ.get("PAPERLENS_V2_MODEL_DIR", str(ROOT / "artifacts" / "v2" / "models"))),
             "embeddings": Path(os.environ.get("PAPERLENS_EMBEDDING_DIR", str(
                 cache / "models" / f"Qwen3-Embedding-0.6B-{QWEN_REVISION}"))),
             "cache_root": cache,
@@ -485,10 +520,13 @@ def create_app(library_options=None, serve_ui=True):
             except Exception as error:
                 LOG.exception("Rank failed for %s with %s", doc_id, body.method)
                 raise HTTPException(503, "所选检索方法当前不可用。可切换到 BM25，或查看本地服务日志。") from error
+        for field in ("results", "qwen_results"):
+            if field in hits:
+                hits[field] = [paragraphs[hit["paragraph_id"]] | hit for hit in hits[field]]
         return {
             "query": query, "method": body.method, "model": info,
             "timing_ms": round((time.perf_counter() - started) * 1000, 2),
-            "results": [paragraphs[key] | {"score": float(score)} for key, score in hits],
+            **hits,
         }
 
     @app.post("/api/documents/{doc_id}/export/{fmt}")
@@ -498,7 +536,10 @@ def create_app(library_options=None, serve_ui=True):
         paragraphs = {p["paragraph_id"]: p for p in result["paragraphs"]}
         if any(hit.paragraph_id not in paragraphs for hit in body.results):
             raise HTTPException(422, "导出结果包含无效的证据段落")
-        hits = [paragraphs[entry.paragraph_id] | {"score": entry.score} for entry in body.results]
+        hits = [
+            paragraphs[entry.paragraph_id] | entry.model_dump(exclude_none=True)
+            for entry in body.results
+        ]
         if fmt == "json":
             payload = {"document": summary, "query": body.query, "method": body.method, "results": hits}
             return download(json.dumps(payload, ensure_ascii=False, indent=2), "application/json", "evidence.json")
@@ -509,8 +550,13 @@ def create_app(library_options=None, serve_ui=True):
                 paths = " / ".join(hit["section_path"])
                 pages = ", ".join(str(i + 1) for i in sorted({s["page_index"] for s in hit["sources"]}))
                 lines += [f"## {markdown_escape(paths or hit['paragraph_id'])}", "",
-                          f"页码 {pages or '不可定位'} · 排序分 {hit['score']:.5f}", "",
-                          markdown_escape(hit["text"]), ""]
+                          f"页码 {pages or '不可定位'} · 排序分 {hit['score']:.5f}", ""]
+                if comparison := hit.get("comparison"):
+                    lines += [
+                        f"Qwen 第 {comparison['qwen_rank']} 名 → PaperRank V2 第 {comparison['v2_rank']} 名"
+                        f" · 余弦 {comparison['qwen_cosine']:.5f} · 残差 {comparison['residual']:+.5f}", "",
+                    ]
+                lines += [markdown_escape(hit["text"]), ""]
                 lines += [
                     f"- 第 {s['page_index'] + 1} 页，块 {markdown_escape(s['block_id'])}"
                     + (f"，页面框 {s['bbox']}" if s.get("bbox") is not None else "，页级定位")

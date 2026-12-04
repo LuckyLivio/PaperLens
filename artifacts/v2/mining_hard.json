@@ -1,0 +1,344 @@
+{
+  "seed": 17,
+  "questions": 2098,
+  "papers": 823,
+  "positive_question_paragraph_pairs": 3588,
+  "unique_sampled_negative_question_paragraph_pairs": 17821,
+  "historical_prefix_triplets": 4115,
+  "counts": {
+    "sampled_qwen_hard": 7176,
+    "sampled_bm25_hard": 7176,
+    "sampled_section_hard": 4412,
+    "sampled_random": 7170,
+    "annotated_positives": 3588,
+    "eligible_negative_question_pairs": 111471,
+    "triplets": 25934,
+    "downweighted_pool_observed_extractive_span": 155,
+    "sampled_downweighted_observed_extractive_span": 116,
+    "excluded_ambiguous_evidence": 15,
+    "random_fallback_slots": 9,
+    "downweighted_pool_partial_evidence_overlap": 22,
+    "sampled_downweighted_partial_evidence_overlap": 9,
+    "excluded_evidence_duplicate": 16
+  },
+  "examples": {
+    "random": [
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s006/p008",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.35000091791152954,
+        "bm25": 0.07587184756994247
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s010/p000",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.29606980085372925,
+        "bm25": 0.07635632902383804
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s012/p001",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.20954783260822296,
+        "bm25": 0.043333251029253006
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s004/p007",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.20968469977378845,
+        "bm25": 0.0
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p002",
+        "negative": "2001.08051/s008/p003",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.14711666107177734,
+        "bm25": 0.04812885448336601
+      }
+    ],
+    "qwen_hard": [
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s006/p003",
+        "group": "qwen_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.4895403981208801,
+        "bm25": 0.024082494899630547
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s006/p002",
+        "group": "qwen_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.4711434245109558,
+        "bm25": 0.08031047880649567
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s001/p001",
+        "group": "qwen_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.5930793285369873,
+        "bm25": 0.6124677062034607
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s012/p004",
+        "group": "qwen_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.552075982093811,
+        "bm25": 0.046731118112802505
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p002",
+        "negative": "2001.08051/s001/p001",
+        "group": "qwen_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.5930793285369873,
+        "bm25": 0.6124677062034607
+      }
+    ],
+    "bm25_hard": [
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s002/p002",
+        "group": "bm25_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.44707804918289185,
+        "bm25": 1.0
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s001/p011",
+        "group": "bm25_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.3828279674053192,
+        "bm25": 0.5597209930419922
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s010/p001",
+        "group": "bm25_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.49348127841949463,
+        "bm25": 1.0
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s003/p000",
+        "group": "bm25_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.532638669013977,
+        "bm25": 0.7021663188934326
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p002",
+        "negative": "2001.08051/s010/p001",
+        "group": "bm25_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.49348127841949463,
+        "bm25": 1.0
+      }
+    ],
+    "section_hard": [
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s004/p007",
+        "group": "section_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.40098142623901367,
+        "bm25": 0.0
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s004/p008",
+        "group": "section_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.3511924147605896,
+        "bm25": 0.025898411870002747
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s002/p000",
+        "group": "section_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.37012460827827454,
+        "bm25": 0.4591016471385956
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "9ebb2adf92a0f8db99efddcade02a20a219ca7d9",
+        "positive": "2001.08051/s002/p002",
+        "negative": "2001.08051/s002/p000",
+        "group": "section_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.37012460827827454,
+        "bm25": 0.4591016471385956
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "973f6284664675654cc9881745880a0e88f3280e",
+        "positive": "2001.08051/s002/p001",
+        "negative": "2001.08051/s002/p000",
+        "group": "section_hard",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.5185123682022095,
+        "bm25": 0.35377979278564453
+      }
+    ],
+    "protected": [
+      {
+        "paper_id": "1901.03438",
+        "question_id": "675d7c48541b6368df135f71f9fc13a398f0c8c6",
+        "positive": "1901.03438/s001/p002",
+        "negative": "1901.03438/s008/p008",
+        "group": "qwen_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.4279208481311798,
+        "bm25": 0.8760316371917725
+      },
+      {
+        "paper_id": "1710.00341",
+        "question_id": "89b9e298993dbedd3637189c3f37c0c4791041a1",
+        "positive": "1710.00341/s001/p002",
+        "negative": "1710.00341/s004/p001",
+        "group": "qwen_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.6209961175918579,
+        "bm25": 0.7346979975700378
+      },
+      {
+        "paper_id": "1906.09777",
+        "question_id": "2cfcc5864a30259fd35f1cc035fab956802c1c5b",
+        "positive": "1906.09777/s013/p000",
+        "negative": "1906.09777/s013/p001",
+        "group": "section_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.279397189617157,
+        "bm25": 0.0
+      },
+      {
+        "paper_id": "1911.00523",
+        "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+        "positive": "1911.00523/s004/p001",
+        "negative": "1911.00523/s000/p000",
+        "group": "bm25_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3235713541507721,
+        "bm25": 1.0
+      },
+      {
+        "paper_id": "1911.00523",
+        "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+        "positive": "1911.00523/s004/p003",
+        "negative": "1911.00523/s000/p000",
+        "group": "bm25_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3235713541507721,
+        "bm25": 1.0
+      },
+      {
+        "paper_id": "1911.00523",
+        "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+        "positive": "1911.00523/s004/p004",
+        "negative": "1911.00523/s000/p000",
+        "group": "bm25_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3235713541507721,
+        "bm25": 1.0
+      },
+      {
+        "paper_id": "1911.00523",
+        "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+        "positive": "1911.00523/s004/p005",
+        "negative": "1911.00523/s000/p000",
+        "group": "bm25_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3235713541507721,
+        "bm25": 1.0
+      },
+      {
+        "paper_id": "1911.00523",
+        "question_id": "93ac147765ee2573923f68aa47741d4bcbf88fa8",
+        "positive": "1911.00523/s004/p006",
+        "negative": "1911.00523/s000/p000",
+        "group": "bm25_hard",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3235713541507721,
+        "bm25": 1.0
+      }
+    ]
+  }
+}

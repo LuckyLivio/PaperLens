@@ -1,0 +1,48 @@
+{
+  "default_method": "ablated",
+  "source_pdf_recovered": true,
+  "methods": {
+    "paperrank-v2": {
+      "timing_ms": 1260.92,
+      "first": "p0004-0008",
+      "comparison": {
+        "qwen_rank": 9,
+        "v2_rank": 1,
+        "qwen_cosine": 0.6858813762664795,
+        "residual": 0.062471654266119
+      },
+      "source": {
+        "block_id": "b0004-0008",
+        "page_index": 4,
+        "bbox": [
+          0.111,
+          0.435,
+          0.491,
+          0.64
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left"
+      }
+    },
+    "paperrank-v2-uniform": {
+      "timing_ms": 5.81,
+      "first": "p0004-0023",
+      "comparison": {
+        "qwen_rank": 1,
+        "v2_rank": 1,
+        "qwen_cosine": 0.7911860346794128,
+        "residual": 0.05577516928315163
+      },
+      "source": {
+        "block_id": "b0004-0023",
+        "page_index": 4,
+        "bbox": [
+          0.505,
+          0.639,
+          0.886,
+          0.879
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left"
+      }
+    }
+  }
+}

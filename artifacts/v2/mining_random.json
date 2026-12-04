@@ -1,0 +1,173 @@
+{
+  "seed": 17,
+  "questions": 2098,
+  "papers": 823,
+  "positive_question_paragraph_pairs": 3588,
+  "unique_sampled_negative_question_paragraph_pairs": 22559,
+  "historical_prefix_triplets": 4115,
+  "counts": {
+    "sampled_random": 25934,
+    "annotated_positives": 3588,
+    "eligible_negative_question_pairs": 111471,
+    "triplets": 25934,
+    "downweighted_pool_observed_extractive_span": 155,
+    "sampled_downweighted_observed_extractive_span": 62,
+    "excluded_ambiguous_evidence": 15,
+    "random_fallback_slots": 9,
+    "downweighted_pool_partial_evidence_overlap": 22,
+    "sampled_downweighted_partial_evidence_overlap": 28,
+    "excluded_evidence_duplicate": 16
+  },
+  "examples": {
+    "random": [
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s013/p000",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.36605575680732727,
+        "bm25": 0.1893576979637146
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s009/p000",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.35674768686294556,
+        "bm25": 0.09972038865089417
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s008/p000",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.39950841665267944,
+        "bm25": 0.06402771919965744
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s006/p007",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.36848902702331543,
+        "bm25": 0.09582389146089554
+      },
+      {
+        "paper_id": "2001.08051",
+        "question_id": "2159062595f24ec29826d517429e1b809ba068b3",
+        "positive": "2001.08051/s004/p001",
+        "negative": "2001.08051/s004/p004",
+        "group": "random",
+        "weight": 1.0,
+        "protection": "none",
+        "qwen": 0.2687576115131378,
+        "bm25": 0.0
+      }
+    ],
+    "qwen_hard": [],
+    "bm25_hard": [],
+    "section_hard": [],
+    "protected": [
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p001",
+        "negative": "1709.00947/s009/p002",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3728658854961395,
+        "bm25": 0.13883794844150543
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p002",
+        "negative": "1709.00947/s009/p000",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.40251654386520386,
+        "bm25": 0.3170865476131439
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p003",
+        "negative": "1709.00947/s007/p011",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.30702030658721924,
+        "bm25": 0.16957633197307587
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p003",
+        "negative": "1709.00947/s009/p000",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.40251654386520386,
+        "bm25": 0.3170865476131439
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p004",
+        "negative": "1709.00947/s009/p003",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.3650848865509033,
+        "bm25": 0.0
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p004",
+        "negative": "1709.00947/s011/p001",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.34148168563842773,
+        "bm25": 0.5104717016220093
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p006",
+        "negative": "1709.00947/s011/p001",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.34148168563842773,
+        "bm25": 0.5104717016220093
+      },
+      {
+        "paper_id": "1709.00947",
+        "question_id": "5ba6f7f235d0f5d1d01fd97dd5e4d5b0544fd212",
+        "positive": "1709.00947/s007/p012",
+        "negative": "1709.00947/s009/p000",
+        "group": "random",
+        "weight": 0.25,
+        "protection": "observed_extractive_span",
+        "qwen": 0.40251654386520386,
+        "bm25": 0.3170865476131439
+      }
+    ]
+  }
+}

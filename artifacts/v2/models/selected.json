@@ -1,0 +1,40 @@
+{
+  "name": "b_alpha8",
+  "checkpoint": "b_alpha8.pt",
+  "sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+  "config": {
+    "variant": "b",
+    "alpha": 0.08,
+    "width": 64,
+    "projection": 32,
+    "dropout": 0.18,
+    "structure": false,
+    "residual": true
+  },
+  "seed": 17,
+  "parameters": 39489,
+  "train_device": "cuda",
+  "strategy": "hard",
+  "papers": 823,
+  "triplets": 25934,
+  "best_epoch": 5,
+  "first_step": {
+    "gradient_l2": 0.0428987555205822,
+    "output_update_l2": 0.0056566582061350346
+  },
+  "validation": {
+    "mrr": 0.5088500597265926,
+    "recall@1": 0.22697293623183715,
+    "recall@3": 0.4473470273779871,
+    "recall@5": 0.5705502463532649,
+    "recall@10": 0.7234437584573034
+  },
+  "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "candidate_policy": "same-paper/full",
+  "selection": {
+    "validation_mrr_delta": 0.029781427983750663,
+    "within_recall_guard": true,
+    "material_mrr_threshold": 0.02,
+    "validation_material_uplift": true
+  }
+}

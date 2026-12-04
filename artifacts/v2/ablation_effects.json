@@ -1,0 +1,66 @@
+{
+  "validation": [
+    {
+      "control": "More training papers",
+      "with": "v2_selected",
+      "without": "selected_120_papers",
+      "mrr_delta": 0.013430195188596283
+    },
+    {
+      "control": "Hard-negative mining",
+      "with": "v2_selected",
+      "without": "selected_random_only",
+      "mrr_delta": -0.034775319249674363
+    },
+    {
+      "control": "Preserving cosine skip",
+      "with": "v2_selected",
+      "without": "selected_no_residual",
+      "mrr_delta": 0.030022662511122955
+    },
+    {
+      "control": "Document structure (A)",
+      "with": "v2_a_structure",
+      "without": "v2_a",
+      "mrr_delta": 0.032257232816345904
+    },
+    {
+      "control": "Vector interaction (B)",
+      "with": "v2_selected",
+      "without": "selected_no_interaction",
+      "mrr_delta": 0.09381359854661309
+    }
+  ],
+  "test": [
+    {
+      "control": "More training papers",
+      "with": "v2_selected",
+      "without": "selected_120_papers",
+      "mrr_delta": 0.009585371021443856
+    },
+    {
+      "control": "Hard-negative mining",
+      "with": "v2_selected",
+      "without": "selected_random_only",
+      "mrr_delta": -0.045239572664031225
+    },
+    {
+      "control": "Preserving cosine skip",
+      "with": "v2_selected",
+      "without": "selected_no_residual",
+      "mrr_delta": 0.03808198007030361
+    },
+    {
+      "control": "Document structure (A)",
+      "with": "v2_a_structure",
+      "without": "v2_a",
+      "mrr_delta": 0.013992940344374538
+    },
+    {
+      "control": "Vector interaction (B)",
+      "with": "v2_selected",
+      "without": "selected_no_interaction",
+      "mrr_delta": 0.07211124117849244
+    }
+  ]
+}

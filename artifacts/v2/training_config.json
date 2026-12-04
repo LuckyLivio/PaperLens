@@ -1,0 +1,26 @@
+{
+  "manifest_sha256": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+  "protocol_sha256": "0a042e13a4a66847f9dde70d4d7177757b780f9cdda738482ad058d6b0a97047",
+  "code_sha256": {
+    "experiment.py": "99406a8a3f2e7de1bf8491d06b4f0e0e8746047ab1dc5009794491d3a190d303",
+    "data.py": "befa95f29506e657681c62e97dbe908ba466f2e369ebf07bca1907e3b5f7f2ae",
+    "features.py": "ee1a5309b6a58c2e74c88bf277d5a4f437bcbf3ca5b59097900a124446715dc1",
+    "model.py": "4a9d8c1ebd79e609ac01573c4669b5f5370f0478ce90fd05820ff4c5d68f508a",
+    "mining.py": "98394c6eb5cabaca89bc6344eb174909976e73940e550b9d5811456476dfa4ea"
+  },
+  "v1_sha256": {
+    "model.json": "96010c601c0543c825aeabb5a367598bc8f60f34422795423f5d0e7c80cf4c4a",
+    "paperrank.pt": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "ablated.pt": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10"
+  },
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "batch_size": 256,
+  "max_epochs": 16,
+  "temperature": 0.06,
+  "patience": 4,
+  "seed": 17,
+  "candidate_policy": "same-paper/full",
+  "bootstrap_seed": 20261204,
+  "validation_selection": "max MRR after -0.01 absolute Recall@1/@5 guard if any qualify"
+}

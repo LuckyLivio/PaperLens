@@ -1,0 +1,117 @@
+{
+  "scope": "Small manual real-PDF regression; distinct from official QASPER generalization.",
+  "case_count": 7,
+  "papers": [
+    "bleu-acl.pdf",
+    "rouge-acl.pdf"
+  ],
+  "per_method_means": {
+    "qwen": {
+      "mrr@30": 0.5123716153127917,
+      "recall@1": 0.25,
+      "recall@3": 0.25,
+      "recall@5": 0.39285714285714285,
+      "recall@10": 0.6547619047619048
+    },
+    "paperrank": {
+      "mrr@30": 0.42525879917184267,
+      "recall@1": 0.17857142857142858,
+      "recall@3": 0.4642857142857143,
+      "recall@5": 0.4642857142857143,
+      "recall@10": 0.5476190476190477
+    },
+    "ablated": {
+      "mrr@30": 0.3123582766439909,
+      "recall@1": 0.03571428571428571,
+      "recall@3": 0.25,
+      "recall@5": 0.25,
+      "recall@10": 0.7142857142857143
+    },
+    "paperrank-v2": {
+      "mrr@30": 0.5715950715950716,
+      "recall@1": 0.2261904761904762,
+      "recall@3": 0.36904761904761907,
+      "recall@5": 0.44047619047619047,
+      "recall@10": 0.5238095238095238
+    },
+    "paperrank-v2-uniform": {
+      "mrr@30": 0.4854541593672028,
+      "recall@1": 0.25,
+      "recall@3": 0.32142857142857145,
+      "recall@5": 0.32142857142857145,
+      "recall@10": 0.5119047619047619
+    }
+  },
+  "per_question_first_ranks": [
+    {
+      "id": "bleu-brevity",
+      "methods": {
+        "qwen": 9,
+        "paperrank": 10,
+        "ablated": 21,
+        "paperrank-v2": 1,
+        "paperrank-v2-uniform": 9
+      }
+    },
+    {
+      "id": "bleu-clipping",
+      "methods": {
+        "qwen": 17,
+        "paperrank": 23,
+        "ablated": 12,
+        "paperrank-v2": 2,
+        "paperrank-v2-uniform": 13
+      }
+    },
+    {
+      "id": "bleu-geometric",
+      "methods": {
+        "qwen": 1,
+        "paperrank": 1,
+        "ablated": 1,
+        "paperrank-v2": 1,
+        "paperrank-v2-uniform": 1
+      }
+    },
+    {
+      "id": "bleu-human-reference-control",
+      "methods": {
+        "qwen": 1,
+        "paperrank": 1,
+        "ablated": 3,
+        "paperrank-v2": 1,
+        "paperrank-v2-uniform": 1
+      }
+    },
+    {
+      "id": "rouge-match-order",
+      "methods": {
+        "qwen": 4,
+        "paperrank": null,
+        "ablated": 9,
+        "paperrank-v2": 11,
+        "paperrank-v2-uniform": 23
+      }
+    },
+    {
+      "id": "rouge-weighted-runs",
+      "methods": {
+        "qwen": 1,
+        "paperrank": 2,
+        "ablated": 2,
+        "paperrank-v2": 3,
+        "paperrank-v2-uniform": 1
+      }
+    },
+    {
+      "id": "rouge-correlations",
+      "methods": {
+        "qwen": 6,
+        "paperrank": 3,
+        "ablated": 9,
+        "paperrank-v2": 13,
+        "paperrank-v2-uniform": 6
+      }
+    }
+  ]
+}

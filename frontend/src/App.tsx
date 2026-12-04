@@ -35,6 +35,7 @@ export function App() {
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState('');
   const [result, setResult] = useState<SearchResponse>();
+  const [rankingView, setRankingView] = useState<'v2' | 'qwen'>('v2');
   const [selectedEvidence, setSelectedEvidence] = useState('');
   const [highlights, setHighlights] = useState<Location[]>([]);
   const [exportStatus, setExportStatus] = useState('');
@@ -180,6 +181,7 @@ export function App() {
     setSelectedEvidence('');
     setHighlights([]);
     setResult(undefined);
+    setRankingView('v2');
     try {
       const response = await api.search(selected.id, query.trim(), method, controller.signal);
       if (!controller.signal.aborted) setResult(response);
@@ -194,7 +196,11 @@ export function App() {
     if (!selected || !result) return;
     setExportStatus('Exporting…');
     try {
-      await api.exportEvidence(selected.id, format, result);
+      await api.exportEvidence(selected.id, format, {
+        ...result,
+        method: showingQwen ? 'qwen' : result.method,
+        results: visibleResults,
+      });
       setExportStatus('Evidence exported');
     } catch (error) {
       setExportStatus(errorMessage(error));
@@ -205,7 +211,11 @@ export function App() {
   const model = result?.model ?? health?.model;
   const parser = selected?.parser ?? loaded?.parser;
   const parserName = [parser?.name, parser?.version].filter(Boolean).join(' ');
-  const activeMethodLabel = health?.methods.find(item => item.id === result?.method)?.label ?? result?.method;
+  const showingQwen = Boolean(result?.qwen_results && rankingView === 'qwen');
+  const visibleResults = (showingQwen ? result?.qwen_results : result?.results) ?? [];
+  const displayedMethod = showingQwen ? 'qwen' : result?.method;
+  const activeMethodLabel = health?.methods.find(item => item.id === displayedMethod)?.label ?? displayedMethod;
+  const v2View = result?.method === 'paperrank-v2-uniform' ? 'PaperRank V2 uniform' : 'PaperRank V2';
   const canSearch = selected?.state === 'ready' && Boolean(method);
 
   return <div className="app-shell">
@@ -313,23 +323,32 @@ export function App() {
               {searchError && <p className="notice error" role="alert">{searchError}</p>}
             </div>
             {result && <section className="evidence-section">
-              <div className="results-heading"><h2>{result.results.length} {result.results.length === 1 ? 'passage' : 'passages'}</h2><span>{activeMethodLabel}</span></div>
+              <div className="results-heading"><h2>{visibleResults.length} {visibleResults.length === 1 ? 'passage' : 'passages'}</h2><span>{activeMethodLabel}</span></div>
               <p className="results-question">{result.query}</p>
-              {result.results.map((passage, index) => {
+              {result.qwen_results && <div className="rank-views" role="group" aria-label="Compare rankings">
+                <button className="button compact" aria-pressed={!showingQwen} onClick={() => setRankingView('v2')}>{v2View}</button>
+                <button className="button compact" aria-pressed={showingQwen} onClick={() => setRankingView('qwen')}>Qwen baseline</button>
+              </div>}
+              {visibleResults.map((passage, index) => {
                 const sourcePages = [...new Set(passage.sources.map(source => source.page_index + 1))];
+                const comparison = passage.comparison;
                 return <button key={passage.paragraph_id} className={`evidence-card${selectedEvidence === passage.paragraph_id ? ' active' : ''}`}
                   aria-pressed={selectedEvidence === passage.paragraph_id} onClick={() => locate(passage.sources, passage.paragraph_id)}
-                  disabled={!sourcePages.length} data-testid="evidence-result">
+                  disabled={!sourcePages.length} data-testid="evidence-result" data-paragraph-id={passage.paragraph_id}>
                   <span className="evidence-meta">
                     <span className="result-index">{String(index + 1).padStart(2, '0')}</span>
                     <b>{passage.section_path?.join(' › ') || 'Paper text'}</b>
                     <span className="ranking-score" title="Ranking score">{passage.score.toFixed(3)}</span>
                   </span>
+                  {comparison && <span className="rank-comparison" data-testid="ranking-comparison">
+                    <span>Qwen #{comparison.qwen_rank} → V2 #{comparison.v2_rank}</span>
+                    <span>Cosine {comparison.qwen_cosine.toFixed(5)} · Residual {comparison.residual >= 0 ? '+' : ''}{comparison.residual.toFixed(5)}</span>
+                  </span>}
                   <span className="evidence-text">{passage.text}</span>
                   <span className="evidence-source">{sourcePages.length ? <>{sourcePages.length > 1 ? 'Pages' : 'Page'} {sourcePages.join(', ')} <ArrowUpRight size={13} /></> : 'Source unavailable'}</span>
                 </button>;
               })}
-              {result.results.length ? <div className="export-actions">
+              {visibleResults.length ? <div className="export-actions">
                 <button className="button compact" onClick={() => { void exportEvidence('md'); }}><Download size={14} /> Markdown</button>
                 <button className="button compact" onClick={() => { void exportEvidence('json'); }}><Download size={14} /> JSON</button>
               </div> : <p className="muted small">No passages were returned for this question.</p>}
