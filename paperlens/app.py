@@ -67,6 +67,7 @@ class Search(BaseModel):
     method: str | None = None
     limit: int = Field(default=10, ge=1, le=30)
     reconstruction: bool = False
+    assembly: bool = False
 
 
 class RankComparison(BaseModel):
@@ -85,6 +86,8 @@ class RetrievalTrace(BaseModel):
     rrf_score: float
     reranker_score: float
     final_rank: int = Field(ge=1)
+    anchor_id: str | None = None
+    anchor_fusion_rank: int | None = Field(default=None, ge=1)
 
 
 class ExportHit(BaseModel):
@@ -100,6 +103,7 @@ class EvidenceExport(BaseModel):
     method: str = Field(max_length=32)
     results: list[ExportHit] = Field(max_length=30)
     profile: Literal["raw", "reconstructed", "context"] = "raw"
+    assembly: Literal["off", "before_recall", "before_rerank"] = "off"
 
 
 class TableExport(BaseModel):
@@ -113,6 +117,7 @@ class RenameDocument(BaseModel):
 class AnnotationEvaluation(BaseModel):
     method: str | None = None
     reconstruction: bool = False
+    assembly: bool = False
     limit: int = Field(default=10, ge=1, le=30)
 
 
@@ -160,7 +165,8 @@ def download(value, content_type, filename):
 class Library:
     def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir,
                  pdf_selection=ROOT / "artifacts" / "v3" / "selection.json",
-                 hybrid_selection=ROOT / "artifacts" / "v4" / "selection.json"):
+                 hybrid_selection=ROOT / "artifacts" / "v4" / "selection.json",
+                 assembly_selection=ROOT / "artifacts" / "v5" / "selection.json"):
         self.directory = directory
         self.tier = tier
         self.parser_python = parser_python
@@ -169,6 +175,7 @@ class Library:
         self.cache_root = cache_root
         self.pdf_selection = pdf_selection
         self.hybrid_selection = hybrid_selection
+        self.assembly_selection = assembly_selection
         self.cross_encoder = None
         self.directory.mkdir(parents=True, exist_ok=True)
         self.pdf_dir = self.directory / "pdf"
@@ -570,6 +577,44 @@ class Library:
         digest = hashlib.sha256(json.dumps(inputs, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
         return len(document["paragraphs"]), candidates, digest
 
+    def assembly_inputs(self, row, profile):
+        doc_id, parser = row["id"], row["profile"]
+        path = self.document_json(doc_id, parser)
+        archive = path.with_name("raw.zip")
+        archive_hash = file_hash(archive) if archive.is_file() else None
+        return self._assembled(doc_id, parser, file_hash(path), profile, archive_hash)
+
+    @lru_cache(maxsize=8)
+    def _assembled(self, doc_id, parser, document_hash, profile, archive_hash):
+        from .pdf_domain.assembly import assemble_document
+        from .pdf_domain.ranking import token_counter
+
+        _, base, _ = self.search_inputs(doc_id, parser, document_hash, profile)
+        archives = [self.document_json(doc_id, parser).with_name("raw.zip")] if archive_hash else []
+        units = assemble_document(self.result(doc_id, parser), base, raw_archives=archives,
+                                  count_tokens=token_counter(self.ranker()), max_tokens=512)
+        digest = hashlib.sha256(json.dumps(units, sort_keys=True, ensure_ascii=False,
+                                          separators=(",", ":")).encode()).hexdigest()
+        return units, digest, archive_hash
+
+    def result_candidates(self, row, profile, assembly):
+        if assembly != "off":
+            return self.assembly_inputs(row, profile)[0]
+        return self.candidate_set(self.result(row["id"], row["profile"]), profile, row["profile"])
+
+    def selected_assembly_stage(self, budget):
+        selected = json.loads(self.assembly_selection.read_text(encoding="utf-8"))
+        stage = selected["strategy"]
+        if stage not in ("before_recall", "before_rerank") or selected["candidate_budget"] != budget:
+            raise ValueError("Invalid frozen evidence assembly policy")
+        if selected["retrieval_config_source_sha256"] != file_hash(self.hybrid_selection):
+            raise ValueError("Hybrid configuration differs from the assembly evaluation")
+        for path in ("paperlens/pdf_domain/assembly.py", "paperlens/pdf_domain/context_ranking.py",
+                     "paperlens/pdf_domain/reconstruct.py", "paperlens/ranking/hybrid.py"):
+            if selected["frozen_files"].get(path) != file_hash(ROOT / path):
+                raise ValueError(f"Evidence assembly implementation differs from its evaluation: {path}")
+        return stage
+
     def embedding_identity(self):
         from .pdf_domain.ranking import local_encoder
 
@@ -663,13 +708,24 @@ class Library:
             serving["reconstruction_sha256"] = file_hash(ROOT / "paperlens/pdf_domain/reconstruct.py")
         return policy, profile, serving
 
-    def search(self, row, query, method, limit, reconstruction):
+    def search(self, row, query, method, limit, reconstruction, assembly=False):
         started = time.perf_counter()
-        policy, profile, serving = self.search_arguments(row, method, reconstruction)
+        policy, profile, serving = self.search_arguments(row, method, reconstruction or assembly)
         doc_id = row["id"]
         serving["document_json_sha256"] = file_hash(self.document_json(doc_id, row["profile"]))
         raw_count, candidates, serving["candidate_sha256"] = self.search_inputs(
             doc_id, row["profile"], serving["document_json_sha256"], profile)
+        base = candidates
+        stage = "off"
+        if assembly:
+            stage = "before_recall"
+            if method in HYBRID_METHODS:
+                stage = self.selected_assembly_stage(policy["budget"])
+                serving["assembly_selection_sha256"] = file_hash(self.assembly_selection)
+            candidates, digest, raw_archive_hash = self.assembly_inputs(row, profile)
+            serving.update(assembly=stage, assembled_sha256=digest, archive_sha256=raw_archive_hash,
+                           assembly_max_tokens=512, assembly_sha256=file_hash(ROOT / "paperlens/pdf_domain/assembly.py"),
+                           assembly_ranking_sha256=file_hash(ROOT / "paperlens/pdf_domain/context_ranking.py"))
         key = (doc_id, query, limit, json.dumps(serving, sort_keys=True))
         cached = key in self.query_cache
         if cached:
@@ -677,7 +733,14 @@ class Library:
             payload = self.query_cache[key]
         else:
             by_id = {p["paragraph_id"]: p for p in candidates}
-            hits = self.rank(query, method, limit, candidates, policy)
+            if assembly and method in HYBRID_METHODS:
+                from .pdf_domain.context_ranking import rank_context_hybrid
+
+                hits = rank_context_hybrid(query, base, candidates, method, ranker=self.ranker(),
+                                           uniform=self.experimental[UNIFORM_METHOD][1], scorer=self.reranker(),
+                                           config=policy, strategy=stage, limit=limit)
+            else:
+                hits = self.rank(query, method, limit, candidates, policy)
             for field in ("results", "qwen_results"):
                 if field in hits:
                     hits[field] = [by_id[hit["paragraph_id"]] | hit for hit in hits[field]]
@@ -687,6 +750,8 @@ class Library:
                                    "candidate_count": len(candidates)},
                 **hits,
             }
+            if assembly:
+                payload["reconstruction"].update(assembly=stage, base_count=len(base))
             self.query_cache[key] = payload
             if len(self.query_cache) > 32:
                 self.query_cache.popitem(last=False)
@@ -1054,17 +1119,31 @@ def create_app(library_options=None, serve_ui=True):
         if not query or method not in LABELS:
             raise HTTPException(422, "请输入英文问题并选择检索方法")
         row = ready_row(doc_id)
-        if (method != "bm25" or body.reconstruction) and lib().ranker().model_info().get("semantic_method") == "qwen" \
+        if (method != "bm25" or body.reconstruction or body.assembly) and lib().ranker().model_info().get("semantic_method") == "qwen" \
                 and not lib().qwen_ready():
             raise HTTPException(503, "本地 Qwen 模型文件不完整。请按 README 准备权重，或使用原始段落与 BM25。")
         async with lib().compute_lock:
             try:
-                return await asyncio.to_thread(lib().search, row, query, method, body.limit, body.reconstruction)
+                return await asyncio.to_thread(lib().search, row, query, method, body.limit, body.reconstruction, body.assembly)
             except Exception as error:
                 LOG.exception("Rank failed for %s with %s", doc_id, method)
                 if method in HYBRID_METHODS:
                     raise HTTPException(503, f"Hybrid retrieval failed. {error} Choose BM25 or V1 ablated to continue.") from error
                 raise HTTPException(503, "所选检索方法当前不可用。可切换到 BM25，或查看本地服务日志。") from error
+
+    @app.get("/api/documents/{doc_id}/evidence-group")
+    async def evidence_group(doc_id: str, group_id: Annotated[str, Query(min_length=1, max_length=240)],
+                             profile: Literal["reconstructed", "context"] = "reconstructed"):
+        row = ready_row(doc_id)
+        async with lib().compute_lock:
+            try:
+                units, _, _ = await asyncio.to_thread(lib().assembly_inputs, row, profile)
+            except (OSError, ValueError, KeyError, RuntimeError) as error:
+                raise HTTPException(503, "当前无法读取相关证据原文。") from error
+        parts = [u for u in units if u.get("assembly_group_id") == group_id]
+        if not parts:
+            raise HTTPException(404, "当前文献中找不到这组证据。")
+        return {"parts": sorted(parts, key=lambda u: u["assembly_part_index"])}
 
     @app.get("/api/documents/{doc_id}/annotations")
     async def annotations(doc_id: str):
@@ -1097,25 +1176,25 @@ def create_app(library_options=None, serve_ui=True):
         async with lib().compute_lock:
             try:
                 result = await asyncio.to_thread(lib().search, row, note["question"], method,
-                                                 body.limit, body.reconstruction)
+                                                 body.limit, body.reconstruction, body.assembly)
                 profile = result["reconstruction"]["mode"]
-                candidates = await asyncio.to_thread(lib().candidate_set, ready(doc_id), profile, row["profile"])
+                stage = result["reconstruction"].get("assembly", "off")
+                candidates = await asyncio.to_thread(lib().result_candidates, row, profile, stage)
                 measured = await asyncio.to_thread(evaluate_annotation, note, candidates, result["results"],
                                                    limit=body.limit)
             except (OSError, ValueError, KeyError, RuntimeError) as error:
                 LOG.exception("Could not evaluate local annotation %s", annotation_id)
                 raise HTTPException(503, "当前无法使用所选方法评估标注。") from error
-        return measured | {"method": method, "profile": profile, "timing_ms": result["timing_ms"],
+        return measured | {"method": method, "profile": profile, "assembly": stage, "timing_ms": result["timing_ms"],
                            "results": result["results"]}
 
     @app.post("/api/documents/{doc_id}/export/{fmt}")
     async def evidence_export(doc_id: str, fmt: str, body: EvidenceExport):
-        result = ready(doc_id)
-        summary = lib().summary(lib().row(doc_id))
+        row = ready_row(doc_id)
+        summary = lib().summary(row)
         async with lib().compute_lock:
             try:
-                candidates = await asyncio.to_thread(lib().candidate_set, result, body.profile,
-                                                     ready_row(doc_id)["profile"])
+                candidates = await asyncio.to_thread(lib().result_candidates, row, body.profile, body.assembly)
             except (OSError, ValueError, RuntimeError) as error:
                 raise HTTPException(503, "当前无法恢复检索候选段落。") from error
         paragraphs = {p["paragraph_id"]: p for p in candidates}
@@ -1127,11 +1206,11 @@ def create_app(library_options=None, serve_ui=True):
         ]
         if fmt == "json":
             payload = {"document": summary, "query": body.query, "method": body.method,
-                       "profile": body.profile, "results": hits}
+                       "profile": body.profile, "assembly": body.assembly, "results": hits}
             return download(json.dumps(payload, ensure_ascii=False, indent=2), "application/json", "evidence.json")
         if fmt == "md":
             lines = [f"# {markdown_escape(summary['name'])}", "", markdown_escape(body.query),
-                     "", f"**检索方法** {markdown_escape(body.method)} · {body.profile}", ""]
+                     "", f"**检索方法** {markdown_escape(body.method)} · {body.profile} · {body.assembly}", ""]
             for hit in hits:
                 paths = " / ".join(hit["section_path"])
                 pages = ", ".join(str(i + 1) for i in sorted({s["page_index"] for s in hit["sources"]}))
@@ -1151,6 +1230,8 @@ def create_app(library_options=None, serve_ui=True):
                 if hit.get("reconstruction_rules"):
                     rules = ", ".join(hit["reconstruction_rules"])
                     lines += [f"**重建规则** {markdown_escape(rules)}", ""]
+                if hit.get("assembly_rules"):
+                    lines += [f"**证据组装** {markdown_escape(', '.join(hit['assembly_rules']))}", ""]
                 lines += [
                     f"- 第 {s['page_index'] + 1} 页，块 {markdown_escape(s['block_id'])}"
                     + (f"，页面框 {s['bbox']}" if s.get("bbox") is not None else "，页级定位")

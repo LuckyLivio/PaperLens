@@ -18,7 +18,8 @@ PaperLens 是本地运行的英文论文证据检索工作台。导入学术 PDF
 
 ## 工作台快速导航
 
-- **Evidence** 使用默认 `ablated`。选择 **PaperRank V2-B · uniform negatives** 可查看同候选 Qwen 排序、余弦、残差和最终排序分，展开运行详情可核对实际参数。实验版可手动切换。**Workspace settings** 恢复默认方法和界面偏好。
+- **Evidence** 初始使用稳定的 `ablated`。阅读多步骤问题时，点 **Precision**，确认 **Assemble linked evidence** 已勾选，再点 **Search**。首条证据可包含引导句和全部列表项。点结果会高亮各自的原文区域；展开 **Original PDF fragments** 可逐块查看。**Quick** 使用 BM25。关闭组装可与原结果对照。[操作与实测](PHASE11_REPORT.md)
+- **Advanced analysis** 提供历史排序方法和真实评分。选择 **PaperRank V2-B · uniform negatives** 可查看同候选 Qwen 排序、余弦、残差和最终排序分。**Workspace settings** 恢复默认方法和界面偏好。
 - 自然语言证据检索可选择 **PaperRank Hybrid · Answer-aware**，或选择 **BM25 + Qwen · Answer-aware control** 做同预算比较。两者均在本机按问题与段落联合打分，结果显示 BM25、语义、融合及最终名次，点击可定位原文。首次安装运行 `py -3.12 -m scripts.fetch_v4_reranker --modelscope-weights`；部署后可离线使用。[混合检索架构](HYBRID_RETRIEVAL_ARCHITECTURE.md) · [真实 PDF 评估](EVALUATION_V4.md)
 - **Formulas** 搜索公式或上下文，复制 LaTeX 并定位原文。**Tables** 可查看识别结果、编辑副本、绘制柱状图或折线图、对比同单位数值列及导出 CSV。编辑副本随当前会话保留，应导出需要留存的 CSV。
 - **Annotations** 在 PDF 中框选嵌入文字、保存本人提出的问题并用当前方法做一键评估。注释保留在本地文献库。 [人工标注操作](MANUAL_TASKS.md)

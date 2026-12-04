@@ -1,0 +1,18 @@
+
+> paperlens-workbench@1.0.0-rc.1 test
+> node --test tests/*.test.mjs
+
+✔ evidence rectangles track quarter-turn user rotation of the original viewport (0.7761ms)
+✔ page-only or unknown locations have no fabricated rectangle (0.1035ms)
+✔ flattening a merged table leaves covered cells empty and keeps columns aligned (0.2449ms)
+✔ chart input preserves missing cells and requires a consistent unit (0.4582ms)
+✔ manual table entry preserves units and empty cells for verification (0.4391ms)
+✔ numeric column differences keep missing pairs missing and preserve signs (0.0886ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.0301

@@ -1,0 +1,84 @@
+{
+  "browser": "158.0.4370.45",
+  "document": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "query": "What are the three stages in the training pipeline?",
+  "stage": "before_rerank",
+  "first_ranked_id": "ca-group-p0005-0006",
+  "geometry": [
+    {
+      "block": "b0005-0006",
+      "page": 6,
+      "expected": [
+        0.171,
+        0.593,
+        0.827,
+        0.622
+      ],
+      "browser": [
+        0.17099946120689655,
+        0.5929950559458756,
+        0.8269935344827586,
+        0.6219932344522509
+      ]
+    },
+    {
+      "block": "b0005-0007",
+      "page": 6,
+      "expected": [
+        0.216,
+        0.632,
+        0.828,
+        0.648
+      ],
+      "browser": [
+        0.2159886853448276,
+        0.6319958365860006,
+        0.8279768318965517,
+        0.6479937548790008
+      ]
+    },
+    {
+      "block": "b0005-0008",
+      "page": 6,
+      "expected": [
+        0.216,
+        0.651,
+        0.677,
+        0.666
+      ],
+      "browser": [
+        0.2159886853448276,
+        0.6509914129586261,
+        0.6769800646551725,
+        0.6659901118917513
+      ]
+    },
+    {
+      "block": "b0005-0009",
+      "page": 6,
+      "expected": [
+        0.216,
+        0.669,
+        0.826,
+        0.699
+      ],
+      "browser": [
+        0.2159886853448276,
+        0.6689981785063752,
+        0.8259832974137931,
+        0.6989955763726255
+      ]
+    }
+  ],
+  "linked_list_items": [
+    "• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.",
+    "• produce precise pseudo depth on large-scale unlabeled real images.",
+    "• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step)."
+  ],
+  "individual_highlights_checked": 4,
+  "exports_checked": [
+    "JSON",
+    "Markdown"
+  ],
+  "console_errors": []
+}

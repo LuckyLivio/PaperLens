@@ -9,7 +9,7 @@ const caseId = process.env.PAPERLENS_LAB_TEST_ID || 'laboratory';
 if (origin.protocol !== 'http:' || origin.hostname !== '127.0.0.1' || !/^[a-z][a-z0-9-]*$/.test(caseId)) {
   throw new Error('Use a loopback PaperLens service and a simple local test id.');
 }
-const output = join(root, 'artifacts', 'release', 'after', caseId);
+const output = resolve(process.env.PAPERLENS_E2E_OUT || join(root, 'artifacts', 'release', 'after', caseId));
 const record = join(output, 'steps.json');
 if (await access(record).then(() => true, () => false)) {
   throw new Error('A run with this id already exists. Preserve its logs and use a new PAPERLENS_LAB_TEST_ID.');

@@ -10,6 +10,7 @@ export interface WorkspacePreferences {
   rightWidth: number;
   method: string;
   reconstruction: boolean;
+  assembly: boolean;
   showBoxes: boolean;
   compare: boolean;
   recent: string[];
@@ -21,6 +22,7 @@ export const defaultPreferences: WorkspacePreferences = {
   rightWidth: 424,
   method: '',
   reconstruction: false,
+  assembly: false,
   showBoxes: false,
   compare: false,
   recent: [],
@@ -40,6 +42,7 @@ export function readPreferences(): WorkspacePreferences {
       rightWidth: typeof saved.rightWidth === 'number' ? bounded(saved.rightWidth, 304, 680) : defaultPreferences.rightWidth,
       method: typeof saved.method === 'string' ? saved.method : '',
       reconstruction: saved.reconstruction === true,
+      assembly: saved.assembly === true,
       showBoxes: saved.showBoxes === true,
       compare: saved.compare === true,
       recent: Array.isArray(saved.recent)

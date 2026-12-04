@@ -1,0 +1,211 @@
+{
+  "mode": "live",
+  "pdf_sha256": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "steps": [
+    {
+      "name": "Match full GET and ranges against the saved PDF SHA-256",
+      "status": "pass",
+      "details": {
+        "head": 200,
+        "full": 200,
+        "bytes": 47749421,
+        "header": "%PDF-1.5",
+        "prefix": "bytes 0-31/47749421",
+        "suffix": "bytes 47749389-47749420/47749421",
+        "invalid": 416,
+        "json_chunk": 200
+      },
+      "ms": 209
+    },
+    {
+      "name": "Render the document through JSON without loading the native PDF URL",
+      "status": "pass",
+      "details": {
+        "json_preview_responses": 11,
+        "page": 1
+      },
+      "ms": 402
+    },
+    {
+      "name": "Turn the page, zoom, and confirm the existing MinerU result",
+      "status": "pass",
+      "details": {
+        "page": 2,
+        "zoom": "115%",
+        "parser": "MinerU",
+        "tier": "standard",
+        "pages": 30,
+        "paragraphs": 83,
+        "detected_block_id": "b0000-0000",
+        "elapsed_seconds": 236.373
+      },
+      "ms": 1042
+    },
+    {
+      "name": "Run real default-model search and highlight a located training-data passage",
+      "status": "pass",
+      "details": {
+        "method": "ablated",
+        "checkpoint": "ablated.pt",
+        "cache_hit": false,
+        "elapsed_ms": 22.31,
+        "hits": 5,
+        "rank": 3,
+        "paragraph": "p0000-0008",
+        "page": 1,
+        "block": "b0000-0008",
+        "bbox": [
+          0.229,
+          0.673,
+          0.769,
+          0.87
+        ]
+      },
+      "ms": 233
+    },
+    {
+      "name": "No unexpected browser errors or external requests",
+      "status": "pass",
+      "ms": 0
+    }
+  ],
+  "pdf_responses": [],
+  "preview_responses": [
+    {
+      "method": "GET",
+      "query": "?offset=0&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349566"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=47710208&length=39213",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "52329"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=47448064&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349573"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=786432&length=1048576",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "1398147"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=2621440&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=3145728&length=1048576",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "1398148"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=47185920&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349573"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=1835008&length=524288",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "699096"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=262144&length=524288",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "699095"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=2359296&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=2883584&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=4194304&length=524288",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "699096"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=4980736&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=6815744&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=4718592&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=5242880&length=1048576",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "1398148"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=8126464&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349572"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=6291456&length=524288",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "699096"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=7077888&length=1048576",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "1398148"
+    }
+  ],
+  "browser_errors": [],
+  "external_requests": [],
+  "browser": "158.0.4370.45"
+}

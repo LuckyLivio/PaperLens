@@ -10,7 +10,7 @@ const localPdf = process.env.PAPERLENS_E2E_PDF;
 if (origin.protocol !== 'http:' || origin.hostname !== '127.0.0.1' || !/^[a-zA-Z0-9-]+$/.test(tag) || !localPdf) {
   throw new Error('Use an isolated loopback app, a release tag, and a real local PAPERLENS_E2E_PDF.');
 }
-const out = resolve(import.meta.dirname, '../../artifacts/release/browser', tag);
+const out = resolve(process.env.PAPERLENS_E2E_OUT || resolve(import.meta.dirname, '../../artifacts/release/browser', tag));
 const temporary = resolve(process.env.PAPERLENS_BROWSER_TEMP || out, '.browser-runtime');
 await Promise.all([mkdir(out, { recursive: true }), mkdir(temporary, { recursive: true })]);
 Object.assign(process.env, { TMP: temporary, TEMP: temporary, TMPDIR: temporary });
@@ -75,6 +75,7 @@ try {
   let doc;
   await step('Open an empty library and a genuine cached public sample', async () => {
     await expect(page.getByText('Local workspace', { exact: true })).toBeVisible(wait);
+    await page.getByRole('button', { name: 'Advanced analysis' }).click();
     await expect(page.locator('#method option[value="ablated"]')).toContainText('PaperRank V1 ablated (default)');
     await expect(page.locator('#method option[value="paperrank-v2"]')).toContainText('hard-negative experiment');
     await expect(page.locator('#method option[value="paperrank-v2-uniform"]')).toContainText('uniform negatives');
@@ -210,9 +211,15 @@ try {
         expect(new Set(ranked.map(item => item.query))).toEqual(new Set([process.env.PAPERLENS_RELEASE_QUERY]));
         const primary = ranked[0].reconstruction;
         expect(ranked[0].cache_hit).toBe(true);
-        for (const result of ranked.filter(item => item.method !== 'paperrank-v2-pdf')) {
+        for (const result of ranked.filter(item => item.method !== 'paperrank-v2-pdf' && !item.method.endsWith('-hybrid'))) {
           expect(result.reconstruction).toEqual(primary);
           expect(result.results.length).toBeGreaterThan(0);
+        }
+        for (const result of ranked.filter(item => item.method.endsWith('-hybrid'))) {
+          expect(result.reconstruction.mode).toBe('reconstructed');
+          expect(result.reconstruction.mode).toBe(result.serving.candidate_profile);
+          expect(result.results.length).toBeGreaterThan(0);
+          expect(result.shortlist_count).toBe(result.serving.budget);
         }
         const policy = ranked.find(item => item.method === 'paperrank-v2-pdf');
         expect(policy.qwen_results.length).toBeGreaterThan(0);

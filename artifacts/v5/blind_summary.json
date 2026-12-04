@@ -1,0 +1,696 @@
+{
+  "questions": 9,
+  "texts_reviewed": 45,
+  "methods": {
+    "old_hybrid": {
+      "complete_1": 0.2222222222222222,
+      "complete_3": 0.2222222222222222,
+      "point_coverage_1": 0.3888888888888889,
+      "point_coverage_3": 0.5555555555555556
+    },
+    "assembly_hybrid": {
+      "complete_1": 0.2222222222222222,
+      "complete_3": 0.2222222222222222,
+      "point_coverage_1": 0.4444444444444444,
+      "point_coverage_3": 0.6111111111111112
+    },
+    "assembly_bm25": {
+      "complete_1": 0.2222222222222222,
+      "complete_3": 0.2222222222222222,
+      "point_coverage_1": 0.3333333333333333,
+      "point_coverage_3": 0.5555555555555556
+    },
+    "assembly_open": {
+      "complete_1": 0.2222222222222222,
+      "complete_3": 0.2222222222222222,
+      "point_coverage_1": 0.4444444444444444,
+      "point_coverage_3": 0.6111111111111112
+    }
+  },
+  "paired_cluster_bootstrap": [
+    {
+      "metric": "complete_1",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "metric": "complete_3",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "metric": "point_coverage_1",
+      "delta": 0.05555555555555555,
+      "ci95": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    {
+      "metric": "point_coverage_3",
+      "delta": 0.05555555555555555,
+      "ci95": [
+        0.0,
+        0.16666666666666666
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-694",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "a55e2ed991145d1c",
+            "296727cdd39df113",
+            "91510d9bc9b5c036"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "9519855868749e40",
+            "a55e2ed991145d1c",
+            "bcf66b15c239c16e"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "a55e2ed991145d1c",
+            "9519855868749e40",
+            "bcf66b15c239c16e"
+          ],
+          "grades": [
+            0,
+            1,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "9519855868749e40",
+            "a55e2ed991145d1c",
+            "bcf66b15c239c16e"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "88facc89338b2254",
+            "3578767e7e5f614d",
+            "e81a6c906375b349"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "88facc89338b2254",
+            "43add3c7e4d1c98f",
+            "16bab43faa3e22be"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "08313f20c7e47382",
+            "9a0d017dc5e44162",
+            "c8e7261a4d92f14b"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "88facc89338b2254",
+            "43add3c7e4d1c98f",
+            "16bab43faa3e22be"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-1263",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "63f64758a4ac8806",
+            "b7f8150d9378021d",
+            "572171078e1ce798"
+          ],
+          "grades": [
+            0,
+            1,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "63f64758a4ac8806",
+            "b7f8150d9378021d",
+            "572171078e1ce798"
+          ],
+          "grades": [
+            0,
+            1,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "b7f8150d9378021d",
+            "63f64758a4ac8806",
+            "928b520a1f999001"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "63f64758a4ac8806",
+            "b7f8150d9378021d",
+            "572171078e1ce798"
+          ],
+          "grades": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1286",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "4ef584b7db3e8a00",
+            "d501566aeba254ba",
+            "52346c81ad559dff"
+          ],
+          "grades": [
+            1,
+            1,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "4ef584b7db3e8a00",
+            "d501566aeba254ba",
+            "52346c81ad559dff"
+          ],
+          "grades": [
+            1,
+            1,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "d501566aeba254ba",
+            "aeff46b3c5606ee2",
+            "c3f006a56db57863"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "4ef584b7db3e8a00",
+            "d501566aeba254ba",
+            "52346c81ad559dff"
+          ],
+          "grades": [
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1282",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "033828a0f0454bf9",
+            "22b3fea01edcdb70",
+            "61d00190432dd535"
+          ],
+          "grades": [
+            1,
+            1,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "033828a0f0454bf9",
+            "22b3fea01edcdb70",
+            "61d00190432dd535"
+          ],
+          "grades": [
+            1,
+            1,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "fd09dd885e71e6e0",
+            "22b3fea01edcdb70",
+            "033828a0f0454bf9"
+          ],
+          "grades": [
+            0,
+            1,
+            1
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "033828a0f0454bf9",
+            "22b3fea01edcdb70",
+            "61d00190432dd535"
+          ],
+          "grades": [
+            1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "f0b6f18788b0d0d5",
+            "19933c466a7ca4a6",
+            "ca2c826bd5a2485c"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "f0b6f18788b0d0d5",
+            "19933c466a7ca4a6",
+            "ca2c826bd5a2485c"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "19933c466a7ca4a6",
+            "641f51f5854ecb16",
+            "e7ccfe2a1919a957"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.0,
+          "keys": [
+            "f0b6f18788b0d0d5",
+            "19933c466a7ca4a6",
+            "6cde2511b8fef0df"
+          ],
+          "grades": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-267",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "506ccab8c9b3ae6a",
+            "b6593664aee65a30",
+            "f1f9a401fcdb4479"
+          ],
+          "grades": [
+            2,
+            1,
+            1
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "506ccab8c9b3ae6a",
+            "b6593664aee65a30",
+            "f1f9a401fcdb4479"
+          ],
+          "grades": [
+            2,
+            1,
+            1
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "506ccab8c9b3ae6a",
+            "9360e89008a2b9dc",
+            "a0427395df7209dd"
+          ],
+          "grades": [
+            2,
+            0,
+            1
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "506ccab8c9b3ae6a",
+            "b6593664aee65a30",
+            "f1f9a401fcdb4479"
+          ],
+          "grades": [
+            2,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-264",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "75e24a9225921d27",
+            "fa4b20ce4ac98cb5",
+            "6b80cfc8e4754a05"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "75e24a9225921d27",
+            "fa4b20ce4ac98cb5",
+            "157d22b214cd7489"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.0,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "fa4b20ce4ac98cb5",
+            "75e24a9225921d27",
+            "157d22b214cd7489"
+          ],
+          "grades": [
+            0,
+            1,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 0,
+          "complete_3": 0,
+          "point_coverage_1": 0.5,
+          "point_coverage_3": 0.5,
+          "keys": [
+            "75e24a9225921d27",
+            "fa4b20ce4ac98cb5",
+            "157d22b214cd7489"
+          ],
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-266",
+      "methods": {
+        "old_hybrid": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "d0a564e3a1b014a7",
+            "9de900e82e6ca9ce",
+            "d7928f8cd6622706"
+          ],
+          "grades": [
+            2,
+            2,
+            0
+          ]
+        },
+        "assembly_hybrid": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "d0a564e3a1b014a7",
+            "9de900e82e6ca9ce",
+            "d7928f8cd6622706"
+          ],
+          "grades": [
+            2,
+            2,
+            0
+          ]
+        },
+        "assembly_bm25": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "d0a564e3a1b014a7",
+            "d7928f8cd6622706",
+            "d36ac8cd37977a8b"
+          ],
+          "grades": [
+            2,
+            0,
+            0
+          ]
+        },
+        "assembly_open": {
+          "complete_1": 1,
+          "complete_3": 1,
+          "point_coverage_1": 1.0,
+          "point_coverage_3": 1.0,
+          "keys": [
+            "d0a564e3a1b014a7",
+            "9de900e82e6ca9ce",
+            "d7928f8cd6622706"
+          ],
+          "grades": [
+            2,
+            2,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

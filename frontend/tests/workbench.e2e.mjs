@@ -130,6 +130,7 @@ try {
   await step('Connect to local workbench', async () => {
     await page.goto(origin.href);
     await expect(page.getByText('Local workspace', { exact: true })).toBeVisible(wait);
+    await page.getByRole('button', { name: 'Advanced analysis' }).click();
     await expect(page.locator('#method')).toContainText(/PaperRank/i);
     if (isV2) {
       await expect(page.getByLabel('Ranking method')).toHaveValue('ablated');

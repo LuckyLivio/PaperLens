@@ -1,0 +1,242 @@
+{
+  "created_utc": "2026-12-04T04:01:11+00:00",
+  "split": "historical",
+  "papers": 10,
+  "questions": 39,
+  "methods": {
+    "old_hybrid": {
+      "complete_1": 0.3333333333333333,
+      "complete_3": 0.358974358974359,
+      "point_coverage_1": 0.4230769230769231,
+      "point_coverage_3": 0.5256410256410257,
+      "located_all_1": 0.3333333333333333,
+      "mrr_at_30": 0.5871905871905871,
+      "complete_mrr_at_30": 0.34615384615384615,
+      "top1_tokens": 139.23076923076923,
+      "mean_returned_evidence_tokens": 124.28163490501639,
+      "query_ms": 368.34229230813577,
+      "p50_ms": 367.8753999993205,
+      "p95_ms": 433.58067000226583
+    },
+    "assembly_hybrid": {
+      "complete_1": 0.3333333333333333,
+      "complete_3": 0.358974358974359,
+      "point_coverage_1": 0.44871794871794873,
+      "point_coverage_3": 0.5641025641025641,
+      "located_all_1": 0.3333333333333333,
+      "mrr_at_30": 0.6233211233211233,
+      "complete_mrr_at_30": 0.34615384615384615,
+      "top1_tokens": 157.28205128205127,
+      "mean_returned_evidence_tokens": 144.06434024775973,
+      "query_ms": 393.47680512844073,
+      "p50_ms": 373.9226999969105,
+      "p95_ms": 480.0282000025618
+    },
+    "assembly_bm25": {
+      "complete_1": 0.28205128205128205,
+      "complete_3": 0.3333333333333333,
+      "point_coverage_1": 0.38461538461538464,
+      "point_coverage_3": 0.5256410256410257,
+      "located_all_1": 0.28205128205128205,
+      "mrr_at_30": 0.5712555962555963,
+      "complete_mrr_at_30": 0.30982905982905984,
+      "top1_tokens": 179.94871794871796,
+      "mean_returned_evidence_tokens": 166.79658763369764,
+      "query_ms": 1.3688076925553525,
+      "p50_ms": 1.3612999973702244,
+      "p95_ms": 2.599069999268977
+    },
+    "assembly_open": {
+      "complete_1": 0.3333333333333333,
+      "complete_3": 0.358974358974359,
+      "point_coverage_1": 0.44871794871794873,
+      "point_coverage_3": 0.5641025641025641,
+      "located_all_1": 0.3333333333333333,
+      "mrr_at_30": 0.6226301476301476,
+      "complete_mrr_at_30": 0.34615384615384615,
+      "top1_tokens": 157.28205128205127,
+      "mean_returned_evidence_tokens": 143.25354377338564,
+      "query_ms": 391.3823743585873,
+      "p50_ms": 377.1054000026197,
+      "p95_ms": 477.2172699988005
+    }
+  },
+  "document_counts": [
+    {
+      "paper_id": "2312.12645",
+      "base": 22,
+      "assembly": 26,
+      "index_ms": 20.701900000858586,
+      "questions": 4
+    },
+    {
+      "paper_id": "2407.10577",
+      "base": 31,
+      "assembly": 42,
+      "index_ms": 18.986299997777678,
+      "questions": 4
+    },
+    {
+      "paper_id": "2408.14349",
+      "base": 149,
+      "assembly": 122,
+      "index_ms": 96.5345000004163,
+      "questions": 4
+    },
+    {
+      "paper_id": "2412.11719",
+      "base": 49,
+      "assembly": 49,
+      "index_ms": 52.189000001817476,
+      "questions": 4
+    },
+    {
+      "paper_id": "2412.13786",
+      "base": 65,
+      "assembly": 75,
+      "index_ms": 57.36800000158837,
+      "questions": 4
+    },
+    {
+      "paper_id": "2412.16977",
+      "base": 29,
+      "assembly": 40,
+      "index_ms": 27.152299997396767,
+      "questions": 4
+    },
+    {
+      "paper_id": "2412.17966",
+      "base": 31,
+      "assembly": 29,
+      "index_ms": 26.31479999399744,
+      "questions": 4
+    },
+    {
+      "paper_id": "2412.18823",
+      "base": 114,
+      "assembly": 128,
+      "index_ms": 92.23460000066552,
+      "questions": 4
+    },
+    {
+      "paper_id": "2412.18955",
+      "base": 40,
+      "assembly": 53,
+      "index_ms": 44.95630000019446,
+      "questions": 4
+    },
+    {
+      "paper_id": "2501.00038",
+      "base": 36,
+      "assembly": 47,
+      "index_ms": 29.584600000816863,
+      "questions": 3
+    }
+  ],
+  "cluster_bootstrap": [
+    {
+      "a": "assembly_hybrid",
+      "b": "old_hybrid",
+      "metric": "mrr_at_30",
+      "delta": 0.036130536130536135,
+      "ci95": [
+        0.0,
+        0.08228438228438228
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "old_hybrid",
+      "metric": "complete_1",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "old_hybrid",
+      "metric": "complete_3",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "old_hybrid",
+      "metric": "point_coverage_1",
+      "delta": 0.02564102564102564,
+      "ci95": [
+        0.0,
+        0.0625
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "assembly_open",
+      "metric": "mrr_at_30",
+      "delta": 0.0006909756909756909,
+      "ci95": [
+        0.0,
+        0.001785714285714285
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "assembly_open",
+      "metric": "complete_1",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "assembly_open",
+      "metric": "complete_3",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "assembly_hybrid",
+      "b": "assembly_open",
+      "metric": "point_coverage_1",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "peak_torch_allocated_mib": 2627.10498046875,
+  "scorer": {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "files_sha256": {
+      "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+      "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+      "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+      "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+    "max_length": 1024,
+    "batch_size": 8,
+    "padding": "left",
+    "attention": "sdpa",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "score": "last_position_logit_yes_minus_no_fp32_v1"
+  }
+}

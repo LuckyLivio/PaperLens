@@ -1,0 +1,15 @@
+{
+  "label_source": "Official published SciEGQA human answers and regions. The following point decomposition was written by the assistant before seeing any Phase 11 rankings. Additional blind review is an assistant reading audit, not new human annotation.",
+  "review_rule": "Review the deduplicated top-three evidence texts in blinded order without model/rank indicators. Only credit points that can actually be read from a single candidate. For symbolic questions, illegible OCR/subscripts count as missing. A diagram or paper-level caption alone must supply the requested relation/parameters. Compare against gold PDF region and human answer where needed. Log the decision by stable text digest. Report this audit separately from deterministic gold-region coverage.",
+  "questions": {
+    "sciegqa-694":["Generator outer-ReLU bias b2","Discriminator outer-ReLU bias b′2"],
+    "sciegqa-692":["Ui is Phi(Xi)","beta subscript is i−1"],
+    "sciegqa-1263":["Noise e_ji follows N(0, sigma squared)","Correlation between Team Engagement and collaboration is 0.8"],
+    "sciegqa-1286":["I1 follows jointly from P2, P3 and P4","I1 is combined with P1 to derive C"],
+    "sciegqa-1282":["First excerpt uses the quoted adjective ‘operational’ with objectivity outside the quotation","Second excerpt quotes the phrase ‘operational objectivity’"],
+    "sciegqa-1613":["Halmos and Savage predates Benjamini and Braun","The difference is 53 years (1949 and 2002 count when both values and correct references appear)"],
+    "sciegqa-267":["Numbered item 2 describes the context-agnostic phoneme memory bank","It enhances text enrollment","It enhances data augmentation"],
+    "sciegqa-264":["Cosine similarity creates the matrix","The same matrix M^at supplies query, key and value"],
+    "sciegqa-266":["The dimension of averaged Ê^q is R^(T-hat^q × d) per the source equation. Accept the publication label's R^(T^q × d) only when tied to averaged features."]
+  }
+}

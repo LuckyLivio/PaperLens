@@ -1,0 +1,258 @@
+{
+  "reviewer": "Assistant blind reading of individual returned evidence. Graded against the pre-scoring rubric and the benchmark answer; no access to new-method identities, ranks or summary while assigning credit. A partial date alone cannot establish relative chronology. The exact attention argument list and source formula subscripts are graded conservatively.",
+  "items": [
+    {
+      "key": "296727cdd39df113",
+      "covered": [],
+      "reason": "Lists all generator biases without placing one inside the outer ReLU."
+    },
+    {
+      "key": "91510d9bc9b5c036",
+      "covered": [],
+      "reason": "Describes the generator's adversarial goal without an equation."
+    },
+    {
+      "key": "9519855868749e40",
+      "covered": [
+        0
+      ],
+      "reason": "The displayed generator equation puts +b_2 immediately before the outer ReLU closes. The discriminator equation is absent."
+    },
+    {
+      "key": "a55e2ed991145d1c",
+      "covered": [],
+      "reason": "Defines G and D but gives neither bias."
+    },
+    {
+      "key": "bcf66b15c239c16e",
+      "covered": [],
+      "reason": "Explains adversarial training without either requested bias."
+    },
+    {
+      "key": "08313f20c7e47382",
+      "covered": [],
+      "reason": "The transcription places the minus one outside beta's i subscript. It also omits the X-to-U mapping."
+    },
+    {
+      "key": "16bab43faa3e22be",
+      "covered": [],
+      "reason": "Defines adversarial-model outputs; no Phi or beta mapping."
+    },
+    {
+      "key": "3578767e7e5f614d",
+      "covered": [],
+      "reason": "Lists generator parameters and the ReLU definition; no requested transformation."
+    },
+    {
+      "key": "43add3c7e4d1c98f",
+      "covered": [],
+      "reason": "Only a calculation heading is shown."
+    },
+    {
+      "key": "88facc89338b2254",
+      "covered": [],
+      "reason": "The displayed parameters belong to the discriminator."
+    },
+    {
+      "key": "9a0d017dc5e44162",
+      "covered": [],
+      "reason": "The displayed formula defines correlation, not the two transforms."
+    },
+    {
+      "key": "c8e7261a4d92f14b",
+      "covered": [],
+      "reason": "Summarizes a heatmap without the transforms."
+    },
+    {
+      "key": "e81a6c906375b349",
+      "covered": [],
+      "reason": "Defines two standard deviations."
+    },
+    {
+      "key": "033828a0f0454bf9",
+      "covered": [
+        0
+      ],
+      "reason": "Quotes only the adjective operational, followed by unquoted objectivity."
+    },
+    {
+      "key": "22b3fea01edcdb70",
+      "covered": [
+        1
+      ],
+      "reason": "The abstract quotes the complete phrase operational objectivity. Only this form appears."
+    },
+    {
+      "key": "61d00190432dd535",
+      "covered": [],
+      "reason": "Attributes the concept but omits both quotations."
+    },
+    {
+      "key": "fd09dd885e71e6e0",
+      "covered": [],
+      "reason": "Discusses decision theory without Douglas's quoted wording."
+    },
+    {
+      "key": "4ef584b7db3e8a00",
+      "covered": [
+        0
+      ],
+      "reason": "The I1 line explicitly names P2, P3 and P4."
+    },
+    {
+      "key": "52346c81ad559dff",
+      "covered": [],
+      "reason": "Introduces the argument without naming the premises."
+    },
+    {
+      "key": "aeff46b3c5606ee2",
+      "covered": [],
+      "reason": "Examples illustrate contextual ambiguity; the derivation is absent."
+    },
+    {
+      "key": "c3f006a56db57863",
+      "covered": [],
+      "reason": "Introduces an analogy without either derivation."
+    },
+    {
+      "key": "d501566aeba254ba",
+      "covered": [
+        1
+      ],
+      "reason": "The conclusion explicitly uses P1 and I1."
+    },
+    {
+      "key": "572171078e1ce798",
+      "covered": [],
+      "reason": "The reported correlations are near zero, from a different heatmap."
+    },
+    {
+      "key": "63f64758a4ac8806",
+      "covered": [],
+      "reason": "Gives 0.79, while the question asks for the exact stated 0.8; no noise model."
+    },
+    {
+      "key": "928b520a1f999001",
+      "covered": [],
+      "reason": "Discusses copulas without the distribution or correlation value."
+    },
+    {
+      "key": "b7f8150d9378021d",
+      "covered": [
+        1
+      ],
+      "reason": "Explicitly connects Team Engagement and collaboration with 0.8."
+    },
+    {
+      "key": "19933c466a7ca4a6",
+      "covered": [],
+      "reason": "Identifies Halmos & Savage (1949) alone. Without the second citation or a comparison it cannot establish priority or the interval."
+    },
+    {
+      "key": "641f51f5854ecb16",
+      "covered": [],
+      "reason": "Provides Benjamini & Braun (2002) alone; neither the ordering nor the interval follows from this candidate."
+    },
+    {
+      "key": "6cde2511b8fef0df",
+      "covered": [],
+      "reason": "No cited dates or comparison."
+    },
+    {
+      "key": "ca2c826bd5a2485c",
+      "covered": [],
+      "reason": "Mentions multiple testing but gives neither citation date."
+    },
+    {
+      "key": "e7ccfe2a1919a957",
+      "covered": [],
+      "reason": "Discusses priors and data without the citations."
+    },
+    {
+      "key": "f0b6f18788b0d0d5",
+      "covered": [],
+      "reason": "Refers to a different comparison involving Jeffrey (1982)."
+    },
+    {
+      "key": "506ccab8c9b3ae6a",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "reason": "Item 2 names the memory bank and explicitly states both text enrollment and data augmentation."
+    },
+    {
+      "key": "9360e89008a2b9dc",
+      "covered": [],
+      "reason": "Describes how stored features are updated, without a contribution number or either target use."
+    },
+    {
+      "key": "a0427395df7209dd",
+      "covered": [
+        2
+      ],
+      "reason": "Sampling from the memory bank creates additional edited training examples; the item number and text enrollment are absent."
+    },
+    {
+      "key": "b6593664aee65a30",
+      "covered": [
+        2
+      ],
+      "reason": "Explicitly attributes data augmentation to the memory bank. General enrollment modes elsewhere in the abstract do not attribute text enrollment to that bank."
+    },
+    {
+      "key": "f1f9a401fcdb4479",
+      "covered": [
+        2
+      ],
+      "reason": "Links the memory bank and discriminator to augmentation for confusable keywords; enrollment is discussed separately."
+    },
+    {
+      "key": "157d22b214cd7489",
+      "covered": [],
+      "reason": "Cosine similarity is defined in a contrastive loss; the text does not connect it to the enrollment matrix or the specified self-attention."
+    },
+    {
+      "key": "6b80cfc8e4754a05",
+      "covered": [],
+      "reason": "Describes cosine inside the training loss rather than how the inference matrix is formed."
+    },
+    {
+      "key": "75e24a9225921d27",
+      "covered": [
+        0
+      ],
+      "reason": "Explicitly forms the matrix using cosine and names M^at as the object of self-attention. The excerpt ends before specifying all three query/key/value arguments; no credit for the exact argument list."
+    },
+    {
+      "key": "fa4b20ce4ac98cb5",
+      "covered": [],
+      "reason": "Describes the separate audio-enrollment M^aa matrix and cross-attention. It does not identify the requested text-enrollment M^at construction."
+    },
+    {
+      "key": "9de900e82e6ca9ce",
+      "covered": [
+        0
+      ],
+      "reason": "Identifies the aligned query embedding with a hat and gives its dimension, hat(T^q) times d, as well as the meaning of the aligned length."
+    },
+    {
+      "key": "d0a564e3a1b014a7",
+      "covered": [
+        0
+      ],
+      "reason": "Explicitly states global averaging, the resulting hatted query feature, and its hat(T^q) by d shape."
+    },
+    {
+      "key": "d36ac8cd37977a8b",
+      "covered": [],
+      "reason": "Uses the query tensor in a loss without giving its shape."
+    },
+    {
+      "key": "d7928f8cd6622706",
+      "covered": [],
+      "reason": "Contains dimensions of similarity matrices but omits the averaged query feature shape."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "mode": "search",
+  "pdf_sha256": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+  "steps": [
+    {
+      "name": "Display the cold-parsed public PDF",
+      "status": "pass",
+      "ms": 358
+    },
+    {
+      "name": "Compare same-candidate real Qwen and V2-B scores and locate evidence",
+      "status": "pass",
+      "result": {
+        "question": "How does the coverage mechanism discourage repeating the same content?",
+        "first_ms": 1943.19,
+        "cache_ms": 1.06,
+        "device": "cuda",
+        "serving": {
+          "method": "paperrank-v2-uniform",
+          "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "checkpoint": "selected_random_only.pt",
+          "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "feature_pipeline": "v2",
+          "residual_alpha": 0.08,
+          "network": {
+            "variant": "b",
+            "alpha": 0.08,
+            "width": 64,
+            "projection": 32,
+            "dropout": 0.18,
+            "structure": false,
+            "residual": true
+          },
+          "candidate_profile": "raw",
+          "parser_profile": "f08cb4ac6882ad3034036caf",
+          "embedding_runtime": {
+            "files_sha256": {
+              "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+              "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+              "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            "device": "cuda",
+            "namespace": {
+              "dtype": "torch.bfloat16",
+              "max_tokens": 512,
+              "model": "Qwen/Qwen3-Embedding-0.6B",
+              "pooling": "last_leftpad_norm_fp32_v1",
+              "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+              "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+            }
+          },
+          "document_json_sha256": "c20ee293ffcde5dcb5bc37a534a1c3b7f49dfb65cf134bb414bcfe4ec723903a",
+          "candidate_sha256": "27c324f59245622e956903f1ffa5f61ed5f8757597535ae682383e62cfd387ad"
+        },
+        "selected": {
+          "paragraph_id": "p0003-0009",
+          "section_id": "b0003-0002",
+          "section_path": [
+            "2.3 Coverage mechanism"
+          ],
+          "text": "We find it necessary (see section 5) to additionally define a coverage loss to penalize repeatedly attending to the same locations:",
+          "sources": [
+            {
+              "block_id": "b0003-0009",
+              "page_index": 3,
+              "bbox": [
+                0.115,
+                0.724,
+                0.49,
+                0.773
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            }
+          ],
+          "score": 0.6010391116142273,
+          "comparison": {
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          }
+        },
+        "v2": [
+          {
+            "id": "p0005-0008",
+            "score": 0.6136490106582642,
+            "qwen_rank": 2,
+            "v2_rank": 1,
+            "qwen_cosine": 0.5710736513137817,
+            "residual": 0.04257538169622421
+          },
+          {
+            "id": "p0003-0009",
+            "score": 0.6010391116142273,
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          },
+          {
+            "id": "p0003-0008",
+            "score": 0.5608009099960327,
+            "qwen_rank": 7,
+            "v2_rank": 3,
+            "qwen_cosine": 0.49409350752830505,
+            "residual": 0.06670740246772766
+          },
+          {
+            "id": "p0003-0003",
+            "score": 0.550548255443573,
+            "qwen_rank": 3,
+            "v2_rank": 4,
+            "qwen_cosine": 0.5572680830955505,
+            "residual": -0.006719802040606737
+          },
+          {
+            "id": "p0004-0003",
+            "score": 0.5282132625579834,
+            "qwen_rank": 4,
+            "v2_rank": 5,
+            "qwen_cosine": 0.5159448981285095,
+            "residual": 0.01226839143782854
+          }
+        ],
+        "qwen": [
+          {
+            "id": "p0003-0009",
+            "score": 0.6580714583396912,
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          },
+          {
+            "id": "p0005-0008",
+            "score": 0.5710736513137817,
+            "qwen_rank": 2,
+            "v2_rank": 1,
+            "qwen_cosine": 0.5710736513137817,
+            "residual": 0.04257538169622421
+          },
+          {
+            "id": "p0003-0003",
+            "score": 0.5572680830955505,
+            "qwen_rank": 3,
+            "v2_rank": 4,
+            "qwen_cosine": 0.5572680830955505,
+            "residual": -0.006719802040606737
+          },
+          {
+            "id": "p0004-0003",
+            "score": 0.5159448981285095,
+            "qwen_rank": 4,
+            "v2_rank": 5,
+            "qwen_cosine": 0.5159448981285095,
+            "residual": 0.01226839143782854
+          },
+          {
+            "id": "p0004-0005",
+            "score": 0.5123554468154907,
+            "qwen_rank": 5,
+            "v2_rank": 7,
+            "qwen_cosine": 0.5123554468154907,
+            "residual": -0.011595083400607109
+          }
+        ]
+      },
+      "ms": 2259
+    },
+    {
+      "name": "No unexpected browser errors or external requests",
+      "status": "pass",
+      "ms": 0
+    }
+  ],
+  "console_errors": [],
+  "expected_errors": [],
+  "external_requests": []
+}

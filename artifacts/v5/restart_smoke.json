@@ -1,0 +1,69 @@
+{
+  "checked_utc": "2026-12-04T04:05:52.271739+00:00",
+  "status": "ok",
+  "service_pid": 36676,
+  "queries": [
+    {
+      "case": "Q3",
+      "stage": "before_rerank",
+      "first_id": "ca-group-p0005-0006",
+      "section": [
+        "5.1 Overall Framework"
+      ],
+      "regions": [
+        "b0005-0006",
+        "b0005-0007",
+        "b0005-0008",
+        "b0005-0009"
+      ],
+      "timing_ms": 8312.37,
+      "cache_hit": false,
+      "logit": 5.9375
+    },
+    {
+      "case": "Q3 repeated",
+      "stage": "before_rerank",
+      "first_id": "ca-group-p0005-0006",
+      "section": [
+        "5.1 Overall Framework"
+      ],
+      "regions": [
+        "b0005-0006",
+        "b0005-0007",
+        "b0005-0008",
+        "b0005-0009"
+      ],
+      "timing_ms": 2.43,
+      "cache_hit": true,
+      "logit": 5.9375
+    },
+    {
+      "case": "Q3 off",
+      "stage": "off",
+      "first_id": "p0005-0006",
+      "section": [
+        "5.1 Overall Framework"
+      ],
+      "regions": [
+        "b0005-0006"
+      ],
+      "timing_ms": 324.8,
+      "cache_hit": false,
+      "logit": 5.1875
+    },
+    {
+      "case": "Q1",
+      "stage": "before_rerank",
+      "first_id": "p0005-0012",
+      "section": [
+        "5.2 Details"
+      ],
+      "regions": [
+        "b0005-0012"
+      ],
+      "timing_ms": 341.14,
+      "cache_hit": false,
+      "logit": 6.625
+    }
+  ]
+}

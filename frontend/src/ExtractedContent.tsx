@@ -88,7 +88,7 @@ function FormulaCard({ formula, kind, context, source, onLocate }: {
   </article>;
 }
 
-function RenderedFormula({ latex }: { latex: string }) {
+export function RenderedFormula({ latex }: { latex: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {

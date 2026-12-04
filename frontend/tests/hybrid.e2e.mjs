@@ -102,6 +102,7 @@ try {
     await page.goto(origin.href);
     await page.locator('.document-entry').filter({ hasText: doc.name }).click(slow);
     await expect(page.getByTestId('pdf-page').locator('canvas')).toBeVisible(slow);
+    await page.getByRole('button', { name: 'Advanced analysis' }).click();
     await expect(page.getByLabel('Ranking method')).toHaveValue('ablated', slow);
     return { name: doc.name, pages: doc.page_count, parser: doc.parser.name };
   });

@@ -34,6 +34,7 @@ type Props = {
   methods: SearchMethod[];
   method: string;
   reconstruction: boolean;
+  assembly: boolean;
   region?: AnnotationRegion;
   onRequestSelection: () => void;
   onLocate: (locations: Location[]) => void;
@@ -69,7 +70,7 @@ export function AnnotationPanel(props: Props) {
   return <DocumentAnnotations key={props.document.id} {...props} docId={props.document.id} />;
 }
 
-function DocumentAnnotations({ docId, methods, method, reconstruction, region, onRequestSelection,
+function DocumentAnnotations({ docId, methods, method, reconstruction, assembly, region, onRequestSelection,
                                onLocate, evidenceSources }: Props & { docId: string }) {
   const endpoint = '/api/documents/' + encodeURIComponent(docId) + '/annotations';
   const [notes, setNotes] = useState<Note[]>([]);
@@ -182,7 +183,7 @@ function DocumentAnnotations({ docId, methods, method, reconstruction, region, o
     setEvaluation(undefined);
     try {
       const measured = await request<Evaluation>(endpoint + '/' + note.id + '/evaluate', post, {
-        method: selectedMethod, reconstruction, limit: 10,
+        method: selectedMethod, reconstruction, assembly, limit: 10,
       });
       setEvaluation(measured);
     } catch (reason) {
@@ -248,7 +249,7 @@ function DocumentAnnotations({ docId, methods, method, reconstruction, region, o
       <select id="annotation-method" value={selectedMethod} onChange={event => setRanking(event.target.value)} disabled={busy}>
         {methods.filter(option => option.available).map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
       </select>
-      <p className="muted small">{reconstruction || usesReconstructedInput(selectedMethod) ? 'Reconstructed' : 'Original'} PDF candidates</p>
+      <p className="muted small">{assembly || reconstruction || usesReconstructedInput(selectedMethod) ? 'Reconstructed' : 'Original'} PDF candidates{assembly && ' · Linked evidence'}</p>
       {evaluating && <p className="muted small" role="status">Running local retrieval…</p>}
       {notes.map(note => <article className="annotation-note" key={note.id}>
         <h3>{note.question}</h3>

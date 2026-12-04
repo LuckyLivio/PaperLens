@@ -1,0 +1,587 @@
+{
+  "origin": "http://127.0.0.1:8792",
+  "pdf_id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+  "steps": [
+    {
+      "name": "Open an empty library and a genuine cached public sample",
+      "started_utc": "2026-12-04T04:07:21.707Z",
+      "details": {
+        "pages": 8,
+        "formulas": 11,
+        "tables": 3,
+        "name": "bleu-acl.pdf",
+        "parser": "MinerU"
+      },
+      "status": "pass",
+      "seconds": 0.6277114999999999
+    },
+    {
+      "name": "Filter and reopen a recent document using the library controls",
+      "started_utc": "2026-12-04T04:07:22.335Z",
+      "status": "pass",
+      "seconds": 0.04358750000000009
+    },
+    {
+      "name": "Check desktop pane resizing and real extracted boxes",
+      "started_utc": "2026-12-04T04:07:22.380Z",
+      "details": {
+        "visible_page_1_boxes": 16,
+        "left_width_delta": 35,
+        "right_width_delta": 16
+      },
+      "status": "pass",
+      "seconds": 0.1766499000000001
+    },
+    {
+      "name": "Navigate detected text and figures directly from the sidebar",
+      "started_utc": "2026-12-04T04:07:22.557Z",
+      "details": {
+        "figures": 7,
+        "first_figure_page": 3
+      },
+      "status": "pass",
+      "seconds": 0.17167250000000012
+    },
+    {
+      "name": "Run a real BM25 search and open one source passage",
+      "started_utc": "2026-12-04T04:07:22.730Z",
+      "details": {
+        "query": "How does BLEU prevent very short translations from receiving an artificially high score?",
+        "method": "bm25",
+        "result_ids": [
+          "p0006-0009",
+          "p0007-0000",
+          "p0002-0008",
+          "p0004-0023",
+          "p0000-0010"
+        ]
+      },
+      "status": "pass",
+      "seconds": 0.1173764000000001
+    },
+    {
+      "name": "Compare real methods with separate candidate profile descriptions",
+      "started_utc": "2026-12-04T04:07:22.848Z",
+      "details": {
+        "bm25": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0006-0009",
+          "timing_ms": 0.44,
+          "serving": {
+            "method": "bm25",
+            "embedding_revision": null,
+            "feature_pipeline": "bm25",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": true
+        },
+        "qwen": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 1854.38,
+          "serving": {
+            "method": "qwen",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "feature_pipeline": "cosine",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": false
+        },
+        "paperrank": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 10.07,
+          "serving": {
+            "method": "paperrank",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "paperrank.pt",
+            "feature_count": 6,
+            "feature_pipeline": "v1",
+            "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": false
+        },
+        "fusion": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0006-0009",
+          "timing_ms": 6.32,
+          "serving": {
+            "method": "fusion",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "feature_pipeline": "v1",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": false
+        },
+        "ablated": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0003-0016",
+          "timing_ms": 7.34,
+          "serving": {
+            "method": "ablated",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "ablated.pt",
+            "feature_count": 2,
+            "feature_pipeline": "v1",
+            "weights_sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": false
+        },
+        "paperrank-v2": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0008",
+          "timing_ms": 13.73,
+          "serving": {
+            "method": "paperrank-v2",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "b_alpha8.pt",
+            "weights_sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+            "feature_pipeline": "v2",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": false
+        },
+        "paperrank-v2-uniform": {
+          "candidate_profile": {
+            "mode": "raw",
+            "raw_count": 71,
+            "candidate_count": 71
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 8.52,
+          "serving": {
+            "method": "paperrank-v2-uniform",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "selected_random_only.pt",
+            "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "feature_pipeline": "v2",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "candidate_profile": "raw",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "eb070191641f5d481553104d069847e837a5ee524480b9f2fe05e89c71d5f248"
+          },
+          "cache_hit": false
+        },
+        "paperrank-v2-pdf": {
+          "candidate_profile": {
+            "mode": "reconstructed",
+            "raw_count": 71,
+            "candidate_count": 70
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 3161.43,
+          "serving": {
+            "method": "paperrank-v2-pdf",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "selected_random_only.pt",
+            "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "feature_pipeline": "v2",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "candidate_profile": "reconstructed",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "1f665e4673cfa345a9bb5d1835a1f5d503fda7b0de417014eda48fb001228724"
+          },
+          "cache_hit": false
+        },
+        "paperrank-hybrid": {
+          "candidate_profile": {
+            "mode": "reconstructed",
+            "raw_count": 71,
+            "candidate_count": 70
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 3502.73,
+          "serving": {
+            "method": "paperrank-hybrid",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "checkpoint": "selected_random_only.pt",
+            "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "feature_pipeline": "bm25-rrf-cross-encoder-v1",
+            "residual_alpha": 0.08,
+            "network": {
+              "variant": "b",
+              "alpha": 0.08,
+              "width": 64,
+              "projection": 32,
+              "dropout": 0.18,
+              "structure": false,
+              "residual": true
+            },
+            "profile": "reconstructed",
+            "budget": 30,
+            "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+            "reranker": {
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+              "files_sha256": {
+                "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+                "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+                "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+                "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+              "max_length": 1024,
+              "batch_size": 8,
+              "padding": "left",
+              "attention": "sdpa",
+              "dtype": "torch.bfloat16",
+              "device": "cuda",
+              "score": "last_position_logit_yes_minus_no_fp32_v1"
+            },
+            "uniform_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "selection_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+            "semantic_method": "paperrank-v2-uniform",
+            "rrf_k": 60,
+            "candidate_profile": "reconstructed",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "1f665e4673cfa345a9bb5d1835a1f5d503fda7b0de417014eda48fb001228724"
+          },
+          "cache_hit": false
+        },
+        "qwen-hybrid": {
+          "candidate_profile": {
+            "mode": "reconstructed",
+            "raw_count": 71,
+            "candidate_count": 70
+          },
+          "first_passage": "p0004-0023",
+          "timing_ms": 300.42,
+          "serving": {
+            "method": "qwen-hybrid",
+            "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+            "feature_pipeline": "bm25-rrf-cross-encoder-v1",
+            "profile": "reconstructed",
+            "budget": 30,
+            "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+            "reranker": {
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+              "files_sha256": {
+                "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+                "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+                "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+                "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+              "max_length": 1024,
+              "batch_size": 8,
+              "padding": "left",
+              "attention": "sdpa",
+              "dtype": "torch.bfloat16",
+              "device": "cuda",
+              "score": "last_position_logit_yes_minus_no_fp32_v1"
+            },
+            "uniform_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+            "selection_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+            "semantic_method": "qwen",
+            "rrf_k": 60,
+            "candidate_profile": "reconstructed",
+            "parser_profile": "cached-sample-3c79b06ce26d04ed",
+            "embedding_runtime": {
+              "files_sha256": {
+                "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+                "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+                "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+                "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+                "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+                "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              },
+              "device": "cuda",
+              "namespace": {
+                "dtype": "torch.bfloat16",
+                "max_tokens": 512,
+                "model": "Qwen/Qwen3-Embedding-0.6B",
+                "pooling": "last_leftpad_norm_fp32_v1",
+                "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+                "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+              }
+            },
+            "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+            "document_json_sha256": "3c79b06ce26d04ed1c60227529b9725018507a5745e8ad9deee1fd5a25729846",
+            "candidate_sha256": "1f665e4673cfa345a9bb5d1835a1f5d503fda7b0de417014eda48fb001228724"
+          },
+          "cache_hit": false
+        }
+      },
+      "status": "pass",
+      "seconds": 9.3493344
+    },
+    {
+      "name": "Capture real light and dark workbench states at 1920 and 1366",
+      "started_utc": "2026-12-04T04:07:32.198Z",
+      "status": "pass",
+      "seconds": 0.8316628999999993
+    },
+    {
+      "name": "Use a compact viewport and retain access to library, reader and tools",
+      "started_utc": "2026-12-04T04:07:33.030Z",
+      "status": "pass",
+      "seconds": 0.21796119999999974
+    },
+    {
+      "name": "Filter real formula categories and inspect source context",
+      "started_utc": "2026-12-04T04:07:33.249Z",
+      "status": "pass",
+      "seconds": 0.19041270000000077
+    },
+    {
+      "name": "Use actual table metrics, matching units, difference and line chart",
+      "started_utc": "2026-12-04T04:07:33.440Z",
+      "status": "pass",
+      "seconds": 0.20575339999999961
+    },
+    {
+      "name": "Rename a paper, reimport its bytes by drop and remove its library entry",
+      "started_utc": "2026-12-04T04:07:33.647Z",
+      "status": "pass",
+      "seconds": 0.7790161000000008
+    },
+    {
+      "name": "Reset local preferences and confirm no page egress or browser errors",
+      "started_utc": "2026-12-04T04:07:34.427Z",
+      "status": "pass",
+      "seconds": 0.05919759999999951
+    }
+  ],
+  "external_requests": [],
+  "console_errors": [],
+  "browser_version": "158.0.4370.45",
+  "status": "pass"
+}

@@ -116,6 +116,7 @@ try {
     } else {
       await step('Compare same-candidate real Qwen and V2-B scores and locate evidence', async () => {
         const method = page.getByLabel('Ranking method');
+        await page.getByRole('button', { name: 'Advanced analysis' }).click();
         await expect(method).toHaveValue('ablated');
         await method.selectOption('paperrank-v2-uniform');
         await page.getByLabel('Question', { exact: true }).fill(sourceQuestion);

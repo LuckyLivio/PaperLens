@@ -1,0 +1,115 @@
+{
+  "service": "http://127.0.0.1:8765",
+  "development_document": "Depth Anything V2",
+  "question_runs": [
+    {
+      "stage": "before",
+      "method": "paperrank-hybrid",
+      "first_result": "p0005-0006",
+      "source_regions": 1,
+      "cache_hit": true,
+      "request_ms": 2.23,
+      "response": "depth-q3-before.json",
+      "screenshot": "depth-q3-before.png"
+    },
+    {
+      "stage": "after",
+      "method": "paperrank-hybrid",
+      "first_result": "ca-group-p0005-0006",
+      "source_regions": 4,
+      "cache_hit": false,
+      "request_ms": 4086.4,
+      "response": "depth-q3-after.json",
+      "screenshot": "depth-q3-after.png"
+    }
+  ],
+  "regressions": [
+    {
+      "suite": "bleu",
+      "steps_passed": 13,
+      "steps_log": "regressions/bleu/steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "depth-preview",
+      "steps_passed": 5,
+      "steps_log": "regressions/depth-preview/live-steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "old-hybrid",
+      "steps_passed": 5,
+      "steps_log": "regressions/old-hybrid/steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "rouge",
+      "steps_passed": 13,
+      "steps_log": "regressions/rouge/steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    }
+  ],
+  "final_screenshot_repeat": {
+    "cache_hit": true,
+    "request_ms": 3.55,
+    "same_results_as_first_assembled_run": true
+  },
+  "geometry_exports_and_fragment_checks": "depth-q3-after-checks.json",
+  "split_table_navigation": "depth-linked-table.json",
+  "isolated_release_regressions": [
+    {
+      "suite": "annotations-run1",
+      "steps_passed": 6,
+      "steps_log": "extra/annotations-run1/steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "cold-run1",
+      "steps_passed": 3,
+      "steps_log": "extra/cold-run1/cold-import-steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "cold-run1",
+      "steps_passed": 3,
+      "steps_log": "extra/cold-run1/cold-restart-steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "cold-run1",
+      "steps_passed": 3,
+      "steps_log": "extra/cold-run1/cold-search-steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "lab-run1",
+      "steps_passed": 4,
+      "steps_log": "extra/lab-run1/steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "upload-run1",
+      "steps_passed": 4,
+      "steps_log": "extra/upload-run1/upload-steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    },
+    {
+      "suite": "workbench-run1",
+      "steps_passed": 12,
+      "steps_log": "extra/workbench-run1/steps.json",
+      "browser_errors": [],
+      "external_requests": []
+    }
+  ],
+  "historical_browser_steps_passed": 71
+}

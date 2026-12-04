@@ -69,3 +69,7 @@ artifacts/release/**/*.png
 artifacts/release/**/*.html
 artifacts/release/**/*.pdf
 artifacts/release/logs/*.log
+# Keep the requested Phase 11 before/after images and test logs. Other browser
+# regression captures remain available locally alongside their versioned steps.
+artifacts/v5/browser/regressions/**/*.png
+artifacts/v5/browser/extra/**/*.png

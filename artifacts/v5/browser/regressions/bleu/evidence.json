@@ -1,0 +1,269 @@
+{
+  "document": {
+    "id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+    "name": "bleu-acl.pdf",
+    "state": "ready",
+    "created_at": "2026-12-04T03:58:43.969721+00:00",
+    "error": null,
+    "last_opened_at": "2026-12-04T03:58:43.999805+00:00",
+    "sample": false,
+    "cached": true,
+    "parser": {
+      "name": "MinerU",
+      "version": "4.3.0",
+      "tier": "standard",
+      "backend": "onnx + llama.cpp",
+      "device": "cpu",
+      "model_source": "local",
+      "archive": "raw.zip",
+      "models": {
+        "repositories": [
+          {
+            "repository": "opendatalab/MinerU-4_models_onnx",
+            "revision": "de70e917d417d8bdee7b985f9431d52b35efcd23",
+            "assets": {
+              "Layout/PP-DocLayoutV2/inference.onnx": {
+                "bytes": 213963712,
+                "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+              },
+              "Layout/PP-DocLayoutV2/inference.yml": {
+                "bytes": 1482,
+                "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx": {
+                "bytes": 591263297,
+                "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml": {
+                "bytes": 2244564,
+                "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx": {
+                "bytes": 21159378,
+                "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml": {
+                "bytes": 150752,
+                "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx": {
+                "bytes": 1780590,
+                "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml": {
+                "bytes": 1068,
+                "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx": {
+                "bytes": 4769171,
+                "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml": {
+                "bytes": 711,
+                "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+              },
+              "Table/PP-LCNet_x1_0_table_cls.onnx": {
+                "bytes": 6776877,
+                "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+              },
+              "Table/slanet-plus.onnx": {
+                "bytes": 7758650,
+                "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+              },
+              "Table/unet.onnx": {
+                "bytes": 8335007,
+                "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+              }
+            }
+          },
+          {
+            "repository": "jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF",
+            "revision": "9185688a0495e1577d521a757c7c0b62dd38ca48",
+            "assets": {
+              ".gitattributes": {
+                "bytes": 2075,
+                "sha256": "247a3cfc672484dd40bdf07af0f83ee7a4457e9a995dadb47eedc36c630103b6"
+              },
+              "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf": {
+                "bytes": 531066496,
+                "sha256": "3f3523429c880d675c0330cb3de78240452bc40a961d037e24f91ab8488f03e7"
+              },
+              "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf": {
+                "bytes": 709409600,
+                "sha256": "b6c08ab50352677f7396af45ee60682f353f55488e26911d8154bfc37514d3f8"
+              }
+            }
+          }
+        ]
+      },
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_schema": "docvortex.middle",
+      "source_schema_version": "2.0",
+      "producer": {
+        "name": "mineru",
+        "version": "4.3.0"
+      },
+      "seconds": 122.9
+    },
+    "page_count": 8,
+    "formula_count": 11,
+    "table_count": 3,
+    "image_count": 7,
+    "elapsed_seconds": 122.9
+  },
+  "query": "How does BLEU prevent very short translations from receiving an artificially high score?",
+  "method": "paperrank-v2",
+  "profile": "raw",
+  "assembly": "off",
+  "results": [
+    {
+      "paragraph_id": "p0004-0008",
+      "section_id": "b0004-0007",
+      "section_path": [
+        "2.2.2 Sentence brevity penalty"
+      ],
+      "text": "Candidate translations longer than their references are already penalized by the modified n-gram precision measure: there is no need to penalize them again. Consequently, we introduce a multiplicative brevity penalty factor. With this brevity penalty in place, a high-scoring candidate translation must now match the reference translations in length, in word choice, and in word order. Note that neither this brevity penalty nor the modified n-gram precision length effect directly considers the source length; instead, they consider the range of reference translation lengths in the target language.",
+      "sources": [
+        {
+          "block_id": "b0004-0008",
+          "page_index": 4,
+          "bbox": [
+            0.111,
+            0.435,
+            0.491,
+            0.64
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.7483530044555664,
+      "comparison": {
+        "qwen_rank": 9,
+        "v2_rank": 1,
+        "qwen_cosine": 0.6858813762664795,
+        "residual": 0.062471654266119
+      }
+    },
+    {
+      "paragraph_id": "p0004-0023",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "The BLEU metric ranges from 0 to 1. Few translations will attain a score of 1 unless they are identical to a reference translation. For this reason, even a human translator will not necessarily score 1. It is important to note that the more reference translations per sentence there are, the higher the score is. Thus, one must be cautious making even “rough” comparisons on evaluations with different numbers of reference translations: on a test corpus of about 500 sentences (40 general news stories), a human translator scored 0.3468 against four references and scored 0.2571 against two references. Table 1 shows the BLEU scores of the 5 systems against two references on this test corpus.",
+      "sources": [
+        {
+          "block_id": "b0004-0023",
+          "page_index": 4,
+          "bbox": [
+            0.505,
+            0.639,
+            0.886,
+            0.879
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.7325709462165833,
+      "comparison": {
+        "qwen_rank": 1,
+        "v2_rank": 2,
+        "qwen_cosine": 0.7911860346794128,
+        "residual": -0.058615077286958694
+      }
+    },
+    {
+      "paragraph_id": "p0004-0015",
+      "section_id": "b0004-0012",
+      "section_path": [
+        "2.3 BLEU details"
+      ],
+      "text": "Next, let c be the length of the candidate translation and r be the effective reference corpus length. We compute the brevity penalty BP,",
+      "sources": [
+        {
+          "block_id": "b0004-0015",
+          "page_index": 4,
+          "bbox": [
+            0.506,
+            0.296,
+            0.885,
+            0.348
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.724871814250946,
+      "comparison": {
+        "qwen_rank": 12,
+        "v2_rank": 3,
+        "qwen_cosine": 0.6484726667404175,
+        "residual": 0.07639916986227036
+      }
+    },
+    {
+      "paragraph_id": "p0005-0008",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "Note that the numbers in Table 1 are the BLEU metric on an aggregate of 500 sentences, but the means in Table 2 are averages of the BLEU metric on aggregates of 25 sentences. As expected, these two sets of results are close for each system and differ only by small finite block size effects. Since a paired t-statistic of 1.7 or above is 95% significant, the differences between the systems’ scores are statistically very significant. The reported variance on 25-sentence blocks serves as an upper bound to the variance of sizeable test sets like the 500 sentence corpus.",
+      "sources": [
+        {
+          "block_id": "b0005-0008",
+          "page_index": 5,
+          "bbox": [
+            0.112,
+            0.571,
+            0.491,
+            0.776
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.7181314826011658,
+      "comparison": {
+        "qwen_rank": 13,
+        "v2_rank": 4,
+        "qwen_cosine": 0.6382791996002197,
+        "residual": 0.07985229045152664
+      }
+    },
+    {
+      "paragraph_id": "p0005-0007",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "To answer these questions, we divided the test corpus into 20 blocks of 25 sentences each, and computed the BLEU metric on these blocks individually. We thus have 20 samples of the BLEU metric for each system. We computed the means, variances, and paired t-statistics which are displayed in Table 2. The t-statistic compares each system with its left neighbor in the table. For example, t = 6 for the pair S1 and S2.",
+      "sources": [
+        {
+          "block_id": "b0005-0007",
+          "page_index": 5,
+          "bbox": [
+            0.112,
+            0.417,
+            0.491,
+            0.571
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.7123593091964722,
+      "comparison": {
+        "qwen_rank": 14,
+        "v2_rank": 5,
+        "qwen_cosine": 0.6323763132095337,
+        "residual": 0.07998301088809967
+      }
+    }
+  ]
+}

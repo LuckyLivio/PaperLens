@@ -1,0 +1,36 @@
+{
+  "strategy": "before_rerank",
+  "candidate_budget": 30,
+  "token_budget": 3072,
+  "retrieval_config_source_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+  "frozen_files": {
+    "benchmarks/v5/protocol.md": "8a4382e2e1682019058a66d98152ceb77cd734586ebdef100a78ac837ae7e7c2",
+    "artifacts/v5/new_manifest.json": "d156ee1db504d402e1f3237176e54e47f2ff81d9535391c7b33fbc788e363c51",
+    "artifacts/v5/depth_labels.json": "6af856c106ed6a6f964aa3bd195bc24c82952a442371f3df2b603194295be9b2",
+    "benchmarks/v5/answer_rubric.json": "52fd684f57f160167d063eed953667cb45088569d0beb3ad9c8962f9b8ec0fc5",
+    "artifacts/v4/external_manifest.json": "24a2e34393b657367341e1e5fbff093d92aa8739f55d3804a7d6443f454d92d6",
+    "artifacts/v4/selection.json": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+    "scripts/evidence_benchmark.py": "85e76f9a6b1fc3e242a19b28494f799bf8b8544ca1a39ad2a85383495fe85adb",
+    "paperlens/pdf_domain/assembly.py": "50aa1d79014b4c5126185b71a2f6209aee3a231aee22f35789809dd2e3d2008b",
+    "paperlens/pdf_domain/context_ranking.py": "a7c37ffefe389cbf601735e62e1a9d0577419e04fef1a2e22fe18690d854bdf5",
+    "paperlens/pdf_domain/matching.py": "be3e4f877b9125b9ee2266a59e0ac4e2afef5a026412aa38e4e154e189313b14",
+    "paperlens/pdf_domain/reconstruct.py": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+    "paperlens/ranking/hybrid.py": "a0e24c1eda16f2d94e6ba39d5f326000439db429610e8182c01b0dfe7edd111c",
+    "paperlens/ranking/cross_encoder.py": "834c1d77154e30a5b24003063057639c9ea7f687cb30573ab6f16c003fdd5849",
+    "artifacts/v2/models/selected_random_only.pt": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "artifacts/v5/new_parse_index.json": "1ee13d4532d81e53a851ee5af553e17068259b38c212f4e4cda0588ac813663a"
+  },
+  "selected_utc": "2026-12-04T04:00:17+00:00",
+  "development_qids": [
+    "4698298d506bef02f02c80465867f2cd12d29182",
+    "4e2cb1677df949ee3d1d3cd10962b951da907105",
+    "9cc0fd3721881bd8e246d20fff5d15bd32365655",
+    "82c4863293a179fe5c0d9a1ff17d224bde952f54",
+    "88d9d32fb7a22943e1f4868263246731a1726e6e",
+    "e196e2ce72eb8b2d50732c26e9bf346df6643f69"
+  ],
+  "dev_mrr": {
+    "before_recall": 0.4305555555555556,
+    "before_rerank": 0.4583333333333333
+  }
+}

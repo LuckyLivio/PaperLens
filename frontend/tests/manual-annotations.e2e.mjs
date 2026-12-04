@@ -12,7 +12,7 @@ if (origin.hostname !== '127.0.0.1' || origin.protocol !== 'http:' || !pdf || !r
   throw new Error('Run this browser fixture with scripts/v3_workbench_acceptance.ps1 -Suite annotations.');
 }
 
-const output = join(root, 'artifacts', 'release', 'after', run);
+const output = resolve(process.env.PAPERLENS_E2E_OUT || join(root, 'artifacts', 'release', 'after', run));
 const record = join(output, 'steps.json');
 if (await access(record).then(() => true, () => false)) throw new Error('Use a fresh browser evidence tag.');
 const temporary = resolve(process.env.PAPERLENS_BROWSER_TEMP || join(root, '.browser-temp'));

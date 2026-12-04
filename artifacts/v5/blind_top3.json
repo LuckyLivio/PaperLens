@@ -1,0 +1,1170 @@
+{
+  "scope": "Shuffled by text hash; no model, score or rank shown. Points in benchmarks/v5/answer_rubric.json. Store reviewed zero-based point indices per key (empty list if unsupported).",
+  "rows": [
+    {
+      "key": "033828a0f0454bf9",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1282",
+      "question": "Across the two passages, what exact words are quoted for Douglas (2004)’s concept, respectively?",
+      "text": "Instead, this essay proposes a context-dependent approach to guide the selection of an appropriate statistical school. This type of approach is not novel. Worsdale & Wright (2021)’s My Objectivity is Better than Yours presents Douglas (2004)’s “operational” objectivity in the search for an objective gender inequality index. The authors point out the worrying obsession researchers have for finding a true measure of gender inequality that is universally applicable. Rather, Worsdale & Wright (2021)",
+      "section": [
+        "1 Introduction"
+      ],
+      "sources": [
+        {
+          "block_id": "b0000-0009",
+          "page_index": 0,
+          "bbox": [
+            0.089,
+            0.683,
+            0.489,
+            0.834
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "08313f20c7e47382",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "$$Y _ { i } = \\mathrm { B e t a } _ { \\alpha _ { i } , \\beta _ { i } - 1 } ( U _ { i } ) \\quad \\mathrm { f o r ~ e a c h } i = 1 , 2 , 3$$",
+      "section": [
+        "3.1.3 Copula Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0003-0006",
+          "page_index": 3,
+          "bbox": [
+            0.339,
+            0.676,
+            0.661,
+            0.695
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "157d22b214cd7489",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-264",
+      "question": "Which similarity metric produces the similarity matrix, and what are the query, key, and value inputs to the self-attention that yields E^{at}?",
+      "text": "For a mini-batch, we concatenate all phonemes across the batch to obtain N phoneme samples. Paired audio-text phonemes are treated as positive examples, while all other phonemes within the batch serve as negative examples. This setup allows the model to learn distinct embeddings for phonemes by maximizing the similarity between positive pairs and minimizing it between negative pairs. Audio-text contrastive learning loss is as InfoNCE loss [31], [32], which is defined as follows:\n$$\\mathcal { L } _ { \\operatorname { c l a t } } = - \\sum _ { i = 1 } ^ { N } \\operatorname { l o g } \\frac { \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { i } ^ { \\operatorname { t } } ) / \\tau ) } { \\sum _ { j = 1 } ^ { N } \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { j } ^ { \\operatorname { t } } ) / \\tau ) }\\tag{1}$$\nwhere sim $( \\hat { E } _ { i } ^ { \\mathrm { q } } , E _ { i } ^ { \\mathrm { t } } )$ is the cosine similarity between the audio phoneme and the text phoneme, and i represents the specific query example for which the loss is being calculated in the $N$ phoneme samples. j iterates over all possible keys in the mini-batch, including the positive key and all negative keys where $j \\neq i . \\; \\tau$ is the temperature parameter.",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0005",
+          "page_index": 1,
+          "bbox": [
+            0.074,
+            0.615,
+            0.494,
+            0.751
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0006",
+          "page_index": 1,
+          "bbox": [
+            0.127,
+            0.761,
+            0.49,
+            0.803
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0007",
+          "page_index": 1,
+          "bbox": [
+            0.074,
+            0.816,
+            0.494,
+            0.91
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "16bab43faa3e22be",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "$\\mathbf { G } ( \\mathbf { z } )$ is the synthetic data generated by the generator, and $\\mathrm { D } ( \\mathrm { x } )$ is the discriminator’s pre-diction.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0002",
+          "page_index": 6,
+          "bbox": [
+            0.135,
+            0.127,
+            0.861,
+            0.159
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "19933c466a7ca4a6",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+      "text": "A few technicalities. For any given statistical endeavour, a likelihood function is a density on the possible data generation process (DGP). Halmos & Savage (1949) show that to be able to define this density, we need to have a dominating reference measure that simultaneously dominates the full model (all possible DGPs). In most statistical settings, such a measure exists and is well-defined, such as in a Gaussian location model. But in more complex settings, we run into problems. For example, we might want to test whether the data is drawn from a continuous distribution against the alternative hypothesis that the data is drawn from a discrete Uniform distribution. For this endeavour, a single dominating reference measure does not exist. This, in turn, means that a likelihood ratio test statistic does not exist, even under generalised Likelihoodism. However, recently Larsson et al. (2024) has fixed this issue in the hypothesis testing setting: they define an “effective null hypothesis” for which a dominating reference measure can always be specified. The problem remains unsolved for general estimation endeavours (such as MLE), where it is not clear how one should define the likelihood function as there are no competing hypotheses.8In the future, such techniques might be developed, but relying on future research does not seem to be an appealing feature of the universalist approach.",
+      "section": [
+        "4.1 The universalist approach to choosing a normative system"
+      ],
+      "sources": [
+        {
+          "block_id": "b0004-0003",
+          "page_index": 4,
+          "bbox": [
+            0.089,
+            0.354,
+            0.49,
+            0.772
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "22b3fea01edcdb70",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1282",
+      "question": "Across the two passages, what exact words are quoted for Douglas (2004)’s concept, respectively?",
+      "text": "Statistical schools—such as Bayesianism and Frequentism—are often presented as competing frameworks, each claiming technical rigour and superiority. Frequentism emphasizes objective inferences through repeated sampling, while Bayesianism incorporates prior beliefs and updates them with new evidence. Despite their strengths, neither school proves universally applicable, and the pursuit of a single “correct” statistical framework is ultimately misguided. Instead, this essay advocates for a context-dependent approach to statistical norms, drawing on Douglas (2004)’s concept of “operational objectivity”. The idea is that by aligning the context of the research question with the value judgments inherent to its field, a certain statistical paradigm is warranted. This essay explores the decision-theoretic foundations of Bayesianism, examines its descriptive limitations as highlighted by the Ellsberg paradox, and addresses the challenges of comparing different normative systems.",
+      "section": [
+        "Abstract"
+      ],
+      "sources": [
+        {
+          "block_id": "b0000-0005",
+          "page_index": 0,
+          "bbox": [
+            0.122,
+            0.205,
+            0.878,
+            0.357
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "296727cdd39df113",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-694",
+      "question": "In the equations shown, which bias is added immediately inside the outer ReLU for the generator G(z) and for the discriminator D(x), respectively?",
+      "text": "Where z is the input noise vector, W1, W2, and W3 are the weight matrices,b1,b2, and b3 are the bias vectors, and ReLU(x)=max(0,x) is the activation function.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0005-0010",
+          "page_index": 5,
+          "bbox": [
+            0.135,
+            0.871,
+            0.862,
+            0.906
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "3578767e7e5f614d",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "Where z is the input noise vector, W1, W2, and W3 are the weight matrices,b1,b2, and b3 are the bias vectors, and ReLU(x)=max(0,x) is the activation function.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0005-0010",
+          "page_index": 5,
+          "bbox": [
+            0.135,
+            0.871,
+            0.862,
+            0.906
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "43add3c7e4d1c98f",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "Behavior Metric calculation",
+      "section": [
+        "3.2 Agent Based Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0004-0005",
+          "page_index": 4,
+          "bbox": [
+            0.199,
+            0.726,
+            0.425,
+            0.746
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "4ef584b7db3e8a00",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1286",
+      "question": "In the outlined argument, which three premises are used to derive I1, and which single premise is then combined with I1 to obtain conclusion C?",
+      "text": "(I1) By (P2), (P3), and (P4), methodologists need to construct a way to choose between NSDs.",
+      "section": [
+        "3 The paradox of Ellsberg’s paradox"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0018",
+          "page_index": 2,
+          "bbox": [
+            0.512,
+            0.159,
+            0.909,
+            0.189
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "506ccab8c9b3ae6a",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-267",
+      "question": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+      "text": "To address these challenges, we introduce the Phoneme-Level Contrastive Learning (PLCL) approach. Building on recent advances in contrastive learning [25]–[29], PLCL pre-cisely aligns phonemes across both text and audio modalities within a unified representation space through contrastive learning, while also enabling alignment between query and enrolled audio, thereby enhancing audio-audio consistency. Moreover, we construct a context-agnostic phoneme memory bank alongside a third-category discriminator to generate augmented hard negatives and improve text enrollment. Finally, to provide users with maximum flexibility, our verifier flexibly returns results based on the selected enrollment method, including textonly, audio-only, and audio-text modality enrollment options. The implementation code are available at the Project page1. In summary, our contributions are as follows: 1) We propose the PLCL approach and reinforce robust phoneme-level alignment to achieve finer-grained alignment. 2) We achieve a contextagnostic phoneme memory bank to enhance text enrollment and data augmentation. 3) We develop a multimodal flexible enrollment keyword spotting system.",
+      "section": [
+        "I. INTRODUCTION"
+      ],
+      "sources": [
+        {
+          "block_id": "b0000-0012",
+          "page_index": 0,
+          "bbox": [
+            0.503,
+            0.487,
+            0.925,
+            0.79
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "52346c81ad559dff",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1286",
+      "question": "In the outlined argument, which three premises are used to derive I1, and which single premise is then combined with I1 to obtain conclusion C?",
+      "text": "But why does this matter? The following gives reason, presented as a premise-conclusion form.",
+      "section": [
+        "3 The paradox of Ellsberg’s paradox"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0013",
+          "page_index": 2,
+          "bbox": [
+            0.089,
+            0.778,
+            0.486,
+            0.81
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "572171078e1ce798",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-1263",
+      "question": "What distribution is specified for e_ji in the bootstrapping formula, and what exact correlation value indicates the strong relationship between Team Engagement and collaboration?",
+      "text": "The heatmap shows that the synthetic data for Team Engagement, Collaboration, and Flexibility does not exhibit strong correlations. The correlations are close to zero, meaning these variables do not have significant linear relationships with one another in this dataset.",
+      "section": [
+        "3.1.2 Bootstrapping Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0003-0002",
+          "page_index": 3,
+          "bbox": [
+            0.135,
+            0.47,
+            0.863,
+            0.521
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "61d00190432dd535",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1282",
+      "question": "Across the two passages, what exact words are quoted for Douglas (2004)’s concept, respectively?",
+      "text": "This essay tries to look at a universalist versus a context-dependent approach to choosing statistical norms. The former endorses a single universally applicable normative foundation for statistics, while the latter posits that the choice of the school of statistics should be matched with the research context. I advocate for the context-dependent approach, as it offers a way to cater to the research questions and goals at hand, instead of obsessing over which statistical school ought to be chosen once-and-for-all. The inspiration comes directly from Worsdale & Wright (2021) who also support context-driven notions of objectivity from Douglas (2004). They apply the idea to the search for an objective measure of gender inequality.",
+      "section": [
+        "5 Conclusion"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0002",
+          "page_index": 6,
+          "bbox": [
+            0.089,
+            0.188,
+            0.488,
+            0.413
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "63f64758a4ac8806",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-1263",
+      "question": "What distribution is specified for e_ji in the bootstrapping formula, and what exact correlation value indicates the strong relationship between Team Engagement and collaboration?",
+      "text": "The heatmap shows strong positive correlations between employee behaviors, particularly between ”Team Engagement” and ”Collaboration” (0.79), indicating that engaged employees tend to collaborate more. The correlations between ”Team Engagement” and ”Flexibility” (0.48) and between ”Collaboration” and ”Flexibility” (0.58) are moderate, suggesting these behaviors are positively related but less strongly. This insight can guide targeted interventions to enhance engagement and collaboration while maintaining flexibility.",
+      "section": [
+        "3.1.3 Copula Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0004-0002",
+          "page_index": 4,
+          "bbox": [
+            0.135,
+            0.47,
+            0.862,
+            0.573
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "641f51f5854ecb16",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+      "text": "Secondly, within a school, such as Frequentism, there are, just as in the Bayesian school, divisions. In hypothesis testing, controlling the false positive rate at a fixed level (validity), and minimising the false negative rate (maximising power), is a Neyman-Pearson approach (with emphasis on so-called inductive behavior). These significance tests result in a binary “rejection or not” decision. On the other hand, there is the school of Ronald Fisher, which does not study these two types of error and directly considers level p tests for given p-values - something which would not be valid under strict Neyman-Pearson Frequentism. Finally, the context-dependent approach does not remedy instances where a researcher makes a conceptual mistake when performing a test under a specific (sub)school of statistics, such as performing multiple tests for a single dataset without controlling for a blown-up false positive rate (Benjamini & Braun, 2002). It is still up to the researcher to figure out the exact protocols that are prescribed by the chosen school.",
+      "section": [
+        "5 Conclusion"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0005",
+          "page_index": 6,
+          "bbox": [
+            0.09,
+            0.83,
+            0.488,
+            0.92
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0006-0006",
+          "page_index": 6,
+          "bbox": [
+            0.51,
+            0.085,
+            0.91,
+            0.324
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "6b80cfc8e4754a05",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-264",
+      "question": "Which similarity metric produces the similarity matrix, and what are the query, key, and value inputs to the self-attention that yields E^{at}?",
+      "text": "where sim $( \\hat { E } _ { i } ^ { \\mathrm { q } } , E _ { i } ^ { \\mathrm { t } } )$ is the cosine similarity between the audio phoneme and the text phoneme, and i represents the specific query example for which the loss is being calculated in the $N$ phoneme samples. j iterates over all possible keys in the mini-batch, including the positive key and all negative keys where $j \\neq i . \\; \\tau$ is the temperature parameter.",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0007",
+          "page_index": 1,
+          "bbox": [
+            0.074,
+            0.816,
+            0.494,
+            0.91
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "6cde2511b8fef0df",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+      "text": "So how exactly does a universalist choose between two normative foundations for statistics?",
+      "section": [
+        "4.1 The universalist approach to choosing a normative system"
+      ],
+      "sources": [
+        {
+          "block_id": "b0003-0011",
+          "page_index": 3,
+          "bbox": [
+            0.511,
+            0.577,
+            0.909,
+            0.606
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "75e24a9225921d27",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-264",
+      "question": "Which similarity metric produces the similarity matrix, and what are the query, key, and value inputs to the self-attention that yields E^{at}?",
+      "text": "1) Text Enrollment KWS: When the user enrolls with text, we use the fine-grained constraints of PLCL to map text and speech to the same space and achieve fine-grained alignment, audio and text are automatically aligned without the need for forced alignment. A similarity matrix is then generated using cosine similarity. Context-agnostic phonemes are sampled from the memory bank and added to this matrix. Finally, we apply self-attention to the similarity matrix $M ^ { \\mathrm { a t } } \\in \\mathbb { R } ^ { T ^ { \\mathrm { t } } \\stackrel { \\circ } { \\times } T ^ { \\mathrm { q } } }$",
+      "section": [
+        "C. Multi-modal Flexible Enrollment KWS"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0003",
+          "page_index": 2,
+          "bbox": [
+            0.074,
+            0.29,
+            0.494,
+            0.411
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "88facc89338b2254",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "Where x is data, W’1, W’2, W’3 are the weight matrices for the discriminator, B’1, B’2, B’3",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0000",
+          "page_index": 6,
+          "bbox": [
+            0.136,
+            0.064,
+            0.862,
+            0.082
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "91510d9bc9b5c036",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-694",
+      "question": "In the equations shown, which bias is added immediately inside the outer ReLU for the generator G(z) and for the discriminator D(x), respectively?",
+      "text": "• The generator tries to fool the discriminator by producing increasingly realistic data.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0005-0006",
+          "page_index": 5,
+          "bbox": [
+            0.163,
+            0.704,
+            0.851,
+            0.721
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "928b520a1f999001",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-1263",
+      "question": "What distribution is specified for e_ji in the bootstrapping formula, and what exact correlation value indicates the strong relationship between Team Engagement and collaboration?",
+      "text": "Copulas are functions that allow us to model the dependence between random variables separately from their marginal distribution. Employee behaviors like team engagement, collaboration, and flexibility are often interdependent, and copulas statistical methods for employee behavior are used.",
+      "section": [
+        "3.1.3 Copula Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0003-0004",
+          "page_index": 3,
+          "bbox": [
+            0.135,
+            0.565,
+            0.862,
+            0.634
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "9360e89008a2b9dc",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-267",
+      "question": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+      "text": "We store phoneme embeddings in a memory bank. At each update step, the phoneme embeddings in the memory bank are adjusted using a moving average method [33], [34], updating the phoneme feature $p _ { k }$ as follows:\n$$p _ { k } \\gets \\alpha p _ { k } + ( 1 - \\alpha ) p _ { k } ^ { \\mathrm { n e w } }\\tag{3}$$\nhere, $p _ { k }$ is the feature representation of the k-th phoneme. the new embedding $p _ { k } ^ { \\mathrm { n e w } }$ is combined with the existing memory $p _ { k }$ using a momentum coefficient α set to 0.8. Additionally, we selectively average high-quality phoneme data with the memory bank to enhance the overall representation.",
+      "section": [
+        "B. Data Augmentation for Hard Negative"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0012",
+          "page_index": 1,
+          "bbox": [
+            0.504,
+            0.636,
+            0.924,
+            0.697
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0013",
+          "page_index": 1,
+          "bbox": [
+            0.624,
+            0.703,
+            0.921,
+            0.72
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0014",
+          "page_index": 1,
+          "bbox": [
+            0.504,
+            0.727,
+            0.924,
+            0.803
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "9519855868749e40",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-694",
+      "question": "In the equations shown, which bias is added immediately inside the outer ReLU for the generator G(z) and for the discriminator D(x), respectively?",
+      "text": "$$G e n e r a t o r G ( z ) = \\sigma \\left( W _ { 3 } \\cdot \\operatorname { R e L U } \\left( W _ { 2 } \\cdot \\operatorname { R e L U } \\left( W _ { 1 } \\cdot z + b _ { 1 } \\right) + b _ { 2 } \\right) + b _ { 3 } \\right)$$\nWhere z is the input noise vector, W1, W2, and W3 are the weight matrices,b1,b2, and b3 are the bias vectors, and ReLU(x)=max(0,x) is the activation function.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0005-0009",
+          "page_index": 5,
+          "bbox": [
+            0.23,
+            0.845,
+            0.767,
+            0.863
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0010",
+          "page_index": 5,
+          "bbox": [
+            0.135,
+            0.871,
+            0.862,
+            0.906
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "9a0d017dc5e44162",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "$$\\mathrm{Corr}(X,Y) = \\frac{\\mathrm{Cov}(X,Y)}{\\sigma_{X}\\sigma_{Y}}$$\nwhere $\\sigma _ { X }$ and $\\sigma _ { Y }$ are the standard deviations of X and $Y$ respectively.",
+      "section": [
+        "3.1.1 Multivariate Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0012",
+          "page_index": 1,
+          "bbox": [
+            0.397,
+            0.761,
+            0.599,
+            0.797
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0013",
+          "page_index": 1,
+          "bbox": [
+            0.164,
+            0.802,
+            0.774,
+            0.819
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "9de900e82e6ca9ce",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-266",
+      "question": "After global averaging on audio frames, what dimensionality is stated for Ê^q?",
+      "text": "2) Audio-Audio Phone-level Contrastive Learning: In the training stage, we also apply the same PLCL method to compare the query audio and enrollment audio. Through the same forced alignment (FA) process described above, we obtain the query audio embedding $\\hat { E } ^ { \\mathrm { q } } \\in \\mathbb { R } ^ { \\hat { T } ^ { \\mathrm { q } } \\times d }$ and the enrollment audio embedding $E ^ { \\mathrm { a } } \\; \\in \\; \\mathbb { R } ^ { \\bar { T ^ { \\mathrm { a } } } \\times d } .$ . Then obtain the result of forced alignment $\\hat { E } ^ { \\mathrm { a } } \\in \\mathbb { R } ^ { \\hat { T } ^ { \\mathrm { a } } \\times d }$ , Tˆqand $\\hat { T } ^ { \\mathrm { a } }$ represent the length of query audio and enrollment audio frame, respectively, and are equal to the text length $T ^ { \\mathrm { t } }$ . Audio-audio contrastive learning loss is defined as follows:",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0008",
+          "page_index": 1,
+          "bbox": [
+            0.503,
+            0.34,
+            0.925,
+            0.492
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "a0427395df7209dd",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-267",
+      "question": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+      "text": "To enhance recognition for hard negatives, we randomly extract phonemes from the independent phoneme memory bank and insert, replace, or delete phonemes in positive examples to create hard negative examples. Inspired by [35], we treated the training set and the generated and original hard negative examples as the third category, using a 3-class discriminator to assist in the training.",
+      "section": [
+        "B. Data Augmentation for Hard Negative"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0015",
+          "page_index": 1,
+          "bbox": [
+            0.504,
+            0.803,
+            0.924,
+            0.91
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "a55e2ed991145d1c",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-694",
+      "question": "In the equations shown, which bias is added immediately inside the outer ReLU for the generator G(z) and for the discriminator D(x), respectively?",
+      "text": "$\\mathbf { G } ( \\mathbf { z } )$ is the synthetic data generated by the generator, and $\\mathrm { D } ( \\mathrm { x } )$ is the discriminator’s pre-diction.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0002",
+          "page_index": 6,
+          "bbox": [
+            0.135,
+            0.127,
+            0.861,
+            0.159
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "aeff46b3c5606ee2",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1286",
+      "question": "In the outlined argument, which three premises are used to derive I1, and which single premise is then combined with I1 to obtain conclusion C?",
+      "text": "The context-dependent approach I have outlined above is of course not free from obscurities. Firstly, it is not entirely clear what to do when the context is ambiguous. Let us suppose that we have an expert in our research team, but it is not clear whether he truly is mastering the subject. Should we elicit his prior and perform a Bayesian analysis? Or, in a setting with 100 replications — exceeding the typically small sample sizes in experiments like western blotting — does this justify adopting a Frequentist approach? To answer these operational questions, we need to consult the statistics books, which usually come up with rules-of-thumb that are context-specific.",
+      "section": [
+        "5 Conclusion"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0003",
+          "page_index": 6,
+          "bbox": [
+            0.089,
+            0.427,
+            0.488,
+            0.636
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "b6593664aee65a30",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-267",
+      "question": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+      "text": "Abstract—User-defined keyword spotting (KWS) enhances the user experience by allowing individuals to customize keywords. However, in open-vocabulary scenarios, most existing methods commonly suffer from high false alarm rates with confusable words and are limited to either audio-only or text-only enrollment. Therefore, in this paper, we first explore the model’s robustness against confusable words. Specifically, we propose Phoneme-Level Contrastive Learning (PLCL), which refines and aligns query and source feature representations at the phoneme level. This method enhances the model’s disambiguation capability through fine-grained positive and negative comparisons for more accurate alignment, and it is generalizable to jointly optimize both audio-text and audio-audio matching, adapting to various enrollment modes. Furthermore, we maintain a context-agnostic phoneme memory bank to construct confusable negatives for data augmentation. Based on this, a third-category discriminator is specifically designed to distinguish hard negatives. Overall, we develop a robust and flexible KWS system, supporting different modality enrollment methods within a unified framework. Verified on the LibriPhrase dataset, the proposed approach achieves state-of-the-art performance.",
+      "section": [],
+      "sources": [
+        {
+          "block_id": "b0000-0006",
+          "page_index": 0,
+          "bbox": [
+            0.075,
+            0.244,
+            0.494,
+            0.51
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "b7f8150d9378021d",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-1263",
+      "question": "What distribution is specified for e_ji in the bootstrapping formula, and what exact correlation value indicates the strong relationship between Team Engagement and collaboration?",
+      "text": "A Strong correlation (0.8) between Team Engagement and collaboration indicates that collaboration naturally improves in work environments where teams are more engaged. The moderate correlations suggest that while Flexibility is positively associated with Team Engagement and Collaboration, the relationship is not as strong. This indicates that flexibility might be influenced by other factors not represented in this matrix or has a less direct relationship with engagement and collaboration.",
+      "section": [
+        "3.1.1 Multivariate Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0002",
+          "page_index": 2,
+          "bbox": [
+            0.135,
+            0.469,
+            0.862,
+            0.573
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "bcf66b15c239c16e",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-694",
+      "question": "In the equations shown, which bias is added immediately inside the outer ReLU for the generator G(z) and for the discriminator D(x), respectively?",
+      "text": "Ian Goodfellow introduced it as a type of deep learning model used primarily for generating new data that mimics a given dataset. Through an adversarial process between a generator and a discriminator, GANs can produce realistic data often indistinguishable from real data. The training process of a GAN is adversarial because the generator and discriminator compete:\n• The generator tries to fool the discriminator by producing increasingly realistic data.\n• The discriminator tries to improve its ability to detect fake data.",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "sources": [
+        {
+          "block_id": "b0005-0005",
+          "page_index": 5,
+          "bbox": [
+            0.135,
+            0.607,
+            0.863,
+            0.693
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0006",
+          "page_index": 5,
+          "bbox": [
+            0.163,
+            0.704,
+            0.851,
+            0.721
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0007",
+          "page_index": 5,
+          "bbox": [
+            0.163,
+            0.732,
+            0.695,
+            0.749
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "c3f006a56db57863",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1286",
+      "question": "In the outlined argument, which three premises are used to derive I1, and which single premise is then combined with I1 to obtain conclusion C?",
+      "text": "A hardcore likelihoodist might then respond by say- ing that such specific settings should not be considered at all, exactly because they are not welldefined. Very well, but then the multiplicity of schools of statistics remains. This is because each vendor can simply sketch the limitations of their school and say that anything outside of it must be an irrational endeavour, not to be performed in research. The following remark presents the same argument against the universalist approach through a linguistic analogy:",
+      "section": [
+        "4.1 The universalist approach to choosing a normative system"
+      ],
+      "sources": [
+        {
+          "block_id": "b0004-0004",
+          "page_index": 4,
+          "bbox": [
+            0.09,
+            0.771,
+            0.489,
+            0.787
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0004-0005",
+          "page_index": 4,
+          "bbox": [
+            0.51,
+            0.085,
+            0.912,
+            0.236
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "c8e7261a4d92f14b",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "The heatmap shows that the synthetic data for Team Engagement, Collaboration, and Flexibility does not exhibit strong correlations. The correlations are close to zero, meaning these variables do not have significant linear relationships with one another in this dataset.",
+      "section": [
+        "3.1.2 Bootstrapping Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0003-0002",
+          "page_index": 3,
+          "bbox": [
+            0.135,
+            0.47,
+            0.863,
+            0.521
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "ca2c826bd5a2485c",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+      "text": "An appealing artefact that could come from the context-dependent approach is that as researchers need to be more aware of their methodology, they will more carefully employ their statistical procedure. In turn, matters such as the multiple testing problem become more apparent.",
+      "section": [
+        "5 Conclusion"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0007",
+          "page_index": 6,
+          "bbox": [
+            0.51,
+            0.338,
+            0.911,
+            0.43
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "d0a564e3a1b014a7",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-266",
+      "question": "After global averaging on audio frames, what dimensionality is stated for Ê^q?",
+      "text": "1) Audio-Text Phone-level Contrastive Learning: As shown in Fig. 1, during the training stage, we extract query audio features $E ^ { \\mathrm { q } } \\in \\tilde { \\mathbb { R } ^ { T ^ { \\mathrm { q } } \\times d } }$ and text features $E ^ { \\mathrm { t } } \\in \\mathbb { R } ^ { T ^ { \\mathrm { t } } \\times d }$ through their respective encoders and followed by a projection that maps these features into the same embedding space. $T ^ { \\mathrm { t } }$ and Tqrepresent the length of the text and query audio frame, respectively, and d represents the frame dimension. The projection is trained through contrastive learning using positive paired audio-text data. We use the Montreal Forced Aligner [30] to perform forced alignment, providing precise audio frame alignment for each phoneme. By applying global averaging on these audio frames, we obtain audio features $\\hat { E } ^ { \\mathrm { q } } \\in \\mathbb { R } ^ { \\hat { T } ^ { \\mathrm { q } } \\times d }$ that match the length of the text frames.",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0004",
+          "page_index": 1,
+          "bbox": [
+            0.074,
+            0.416,
+            0.494,
+            0.613
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "d36ac8cd37977a8b",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-266",
+      "question": "After global averaging on audio frames, what dimensionality is stated for Ê^q?",
+      "text": "For a mini-batch, we concatenate all phonemes across the batch to obtain N phoneme samples. Paired audio-text phonemes are treated as positive examples, while all other phonemes within the batch serve as negative examples. This setup allows the model to learn distinct embeddings for phonemes by maximizing the similarity between positive pairs and minimizing it between negative pairs. Audio-text contrastive learning loss is as InfoNCE loss [31], [32], which is defined as follows:\n$$\\mathcal { L } _ { \\operatorname { c l a t } } = - \\sum _ { i = 1 } ^ { N } \\operatorname { l o g } \\frac { \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { i } ^ { \\operatorname { t } } ) / \\tau ) } { \\sum _ { j = 1 } ^ { N } \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { j } ^ { \\operatorname { t } } ) / \\tau ) }\\tag{1}$$\nwhere sim $( \\hat { E } _ { i } ^ { \\mathrm { q } } , E _ { i } ^ { \\mathrm { t } } )$ is the cosine similarity between the audio phoneme and the text phoneme, and i represents the specific query example for which the loss is being calculated in the $N$ phoneme samples. j iterates over all possible keys in the mini-batch, including the positive key and all negative keys where $j \\neq i . \\; \\tau$ is the temperature parameter.",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0005",
+          "page_index": 1,
+          "bbox": [
+            0.074,
+            0.615,
+            0.494,
+            0.751
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0006",
+          "page_index": 1,
+          "bbox": [
+            0.127,
+            0.761,
+            0.49,
+            0.803
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0007",
+          "page_index": 1,
+          "bbox": [
+            0.074,
+            0.816,
+            0.494,
+            0.91
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "d501566aeba254ba",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1286",
+      "question": "In the outlined argument, which three premises are used to derive I1, and which single premise is then combined with I1 to obtain conclusion C?",
+      "text": "(C) By (P1) and (I1), as empirical falsification is not able to eliminate NSD, methodologists should find a different way.",
+      "section": [
+        "3 The paradox of Ellsberg’s paradox"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0019",
+          "page_index": 2,
+          "bbox": [
+            0.514,
+            0.189,
+            0.909,
+            0.235
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "d7928f8cd6622706",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-266",
+      "question": "After global averaging on audio frames, what dimensionality is stated for Ê^q?",
+      "text": "2) Audio Enrollment KWS: When the user enrolls with audio, we compute the cosine similarity of the features from the projection output, after which we obtain the similarity matrix $\\stackrel { \\circ } { M ^ { \\mathrm { a a } } } \\in \\mathbb { R } ^ { \\stackrel { \\circ } { T ^ { \\mathrm { a } } } \\times T ^ { \\mathrm { q } } }$ . We take the maximum value along the query audio dimension to obtain $M ^ { \\mathrm { q a } } \\in \\mathbb { R } ^ { T ^ { \\mathrm { a } } }$ , which is then used as the query. $M ^ { \\mathrm { a a } }$ is used as the key and value in the cross-attention mechanism.",
+      "section": [
+        "C. Multi-modal Flexible Enrollment KWS"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0007",
+          "page_index": 2,
+          "bbox": [
+            0.074,
+            0.614,
+            0.494,
+            0.72
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "e7ccfe2a1919a957",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+      "text": "And what if we only have minimal context, such as two data points and no prior? Many statisticians would recommend for you to simply “look at the data and draw your own conclusions”, instead of forcing the two data points into a testing procedure (as many of its assumptions may not hold). But looking at the data and drawing your own conclusions is a form of subjective Bayesianism, where computation and testing happen in the neural networks of the researcher. These cases should be considered carefully, which is exactly what could complement this essay.",
+      "section": [
+        "5 Conclusion"
+      ],
+      "sources": [
+        {
+          "block_id": "b0006-0004",
+          "page_index": 6,
+          "bbox": [
+            0.089,
+            0.636,
+            0.488,
+            0.816
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "e81a6c906375b349",
+      "paper_id": "2409.14197",
+      "qid": "sciegqa-692",
+      "question": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+      "text": "where $\\sigma _ { X }$ and $\\sigma _ { Y }$ are the standard deviations of X and $Y$ respectively.",
+      "section": [
+        "3.1.1 Multivariate Method"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0013",
+          "page_index": 1,
+          "bbox": [
+            0.164,
+            0.802,
+            0.774,
+            0.819
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "f0b6f18788b0d0d5",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1613",
+      "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+      "text": "Despite the fact that Savage composed the postulate as a dominance principle, Jeffrey (1982) shows that it can be framed as a probabilistic prescription.",
+      "section": [
+        "Definition 3 (Dutch Book Arguments (DBA))"
+      ],
+      "sources": [
+        {
+          "block_id": "b0001-0020",
+          "page_index": 1,
+          "bbox": [
+            0.511,
+            0.742,
+            0.909,
+            0.788
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "f1f9a401fcdb4479",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-267",
+      "question": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+      "text": "In this paper, we introduce PLCL, an innovative approach for user-defined keyword spotting, empowering users with flexible keyword enrollment. By applying contrastive learning, we ensure precise feature representations at the phoneme-level, aligning audio-text and audio-audio pairs for more accurate alignment. With a context-agnostic phoneme memory bank and a third-category discriminator data augmentation for confusable keywords. The system’s performance and robustness are further enhanced. By fusing text and audio enrollment, the proposed approach overcomes single-modality limitations. Experiments prove that the proposed PLCL approach achieves state-of-the-art performance.",
+      "section": [
+        "V. CONCLUSION"
+      ],
+      "sources": [
+        {
+          "block_id": "b0003-0022",
+          "page_index": 3,
+          "bbox": [
+            0.504,
+            0.727,
+            0.925,
+            0.91
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "fa4b20ce4ac98cb5",
+      "paper_id": "2412.20805",
+      "qid": "sciegqa-264",
+      "question": "Which similarity metric produces the similarity matrix, and what are the query, key, and value inputs to the self-attention that yields E^{at}?",
+      "text": "2) Audio Enrollment KWS: When the user enrolls with audio, we compute the cosine similarity of the features from the projection output, after which we obtain the similarity matrix $\\stackrel { \\circ } { M ^ { \\mathrm { a a } } } \\in \\mathbb { R } ^ { \\stackrel { \\circ } { T ^ { \\mathrm { a } } } \\times T ^ { \\mathrm { q } } }$ . We take the maximum value along the query audio dimension to obtain $M ^ { \\mathrm { q a } } \\in \\mathbb { R } ^ { T ^ { \\mathrm { a } } }$ , which is then used as the query. $M ^ { \\mathrm { a a } }$ is used as the key and value in the cross-attention mechanism.",
+      "section": [
+        "C. Multi-modal Flexible Enrollment KWS"
+      ],
+      "sources": [
+        {
+          "block_id": "b0002-0007",
+          "page_index": 2,
+          "bbox": [
+            0.074,
+            0.614,
+            0.494,
+            0.72
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "fd09dd885e71e6e0",
+      "paper_id": "2412.10296",
+      "qid": "sciegqa-1282",
+      "question": "Across the two passages, what exact words are quoted for Douglas (2004)’s concept, respectively?",
+      "text": "(P3) is too difficult to defend in this essay. Savage (1954) uses this exact idea to go from decisiontheoretic postulates to subjective Bayesianism. Wald (1947) too gives decision-theoretic foundations of Bayesianism, proving that Bayesian procedures are the only admissible ones. For Frequentism, Lehmann et al. (1986) describe that much of its theory is based on the Minimax theory; a concept closely related to Pareto optimal decisions. Fiducial probabilities are also defended using Ronald Fisher’s decision-theoretic ideas.",
+      "section": [
+        "A Premise defence for Section 3"
+      ],
+      "sources": [
+        {
+          "block_id": "b0008-0009",
+          "page_index": 8,
+          "bbox": [
+            0.51,
+            0.53,
+            0.912,
+            0.696
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    }
+  ]
+}

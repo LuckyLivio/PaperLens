@@ -1,0 +1,134 @@
+{
+  "reviewer": "assistant source audit",
+  "scope": "Fixed SHA-256 sample of 20 of 23 joins. Source text, bounding boxes and original local PDF text checked before viewing retrieval results. This audit evaluates association precision only. It does not measure omitted joins, OCR fidelity or answer completeness.",
+  "sample_sha256": "8fdf822c37b4092172925291f158c1d27023216df9a3b119bd85d07870f36090",
+  "items": [
+    {
+      "id": "0198ce1c75d1dd1d",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The lead explicitly introduces the audio-enrollment loss. Equation (7) contains the same two named loss components in the left column."
+    },
+    {
+      "id": "023a05616cb2a0b5",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "Items 2 and 3 complete successive mappings in the same numbered language analogy, with matching left edges."
+    },
+    {
+      "id": "2e7de57bfc145da6",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The text promises the momentum update to phoneme feature p_k. Equation (3) immediately gives that update."
+    },
+    {
+      "id": "441b19a9b2ed2790",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The same-column lead names the contrastive InfoNCE loss and introduces its definition. Equation (1) supplies it."
+    },
+    {
+      "id": "48c5bd3389b60653",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The generator bullet is the first of the two adversarial roles introduced by the colon immediately above."
+    },
+    {
+      "id": "53c4e44eaa53f5cc",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "Mappings 1 and 2 are adjacent entries of the same numbered list, researcher and statistical endeavour respectively."
+    },
+    {
+      "id": "650db365aba4a837",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The two aligned dash-prefixed fragments list premises of the Dutch Book Argument in sequence at the top of the left column."
+    },
+    {
+      "id": "6b5376648a221ad0",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The paragraph explicitly announces two candidate approaches. Item 1 immediately describes the universalist approach."
+    },
+    {
+      "id": "718f978af72aa7e6",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "Universalist and context-dependent approaches are items 1 and 2 in the same column under the same prompt."
+    },
+    {
+      "id": "74a38b063639dfc9",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The paragraph introduces two-urn bets followed by option (i), a red draw from Urn I."
+    },
+    {
+      "id": "79a6ad8b153b8fe0",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "Equation (8) gives the PLCL criterion explicitly introduced by the preceding text. The inherited section label TABLE I is misleading, but these two PDF regions belong together."
+    },
+    {
+      "id": "8179fd360410ca73",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The paragraph beginning Where explains z, the weight matrices, biases and ReLU in the immediately preceding generator expression."
+    },
+    {
+      "id": "86695a11aab4c0de",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The where-clause identifies the two standard deviations in the correlation formula directly above."
+    },
+    {
+      "id": "890f1aac4b56d335",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The lead names three text-enrollment losses. Equation (5) directly gives their sum."
+    },
+    {
+      "id": "9d77730227fb5836",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The where-clause defines similarity, indices and examples in the preceding contrastive-loss equation (1)."
+    },
+    {
+      "id": "a19fcc6648c70532",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "Options (iii) and (iv) are consecutive Urn II betting outcomes in the same list."
+    },
+    {
+      "id": "bfa9b927a489cd84",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The lead announces elements of an analogy, followed directly by mapping 1 at the same column position."
+    },
+    {
+      "id": "c79574f910b4e2ba",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "Options (i) and (ii) are consecutive red and black Urn I betting outcomes in the same list."
+    },
+    {
+      "id": "ce066f0f1f0f89af",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The second aligned bullet describes the discriminator immediately after the opposing generator bullet."
+    },
+    {
+      "id": "dfdccaea9e7c9093",
+      "wrong": false,
+      "relation_origin": "inferred_across_original_blocks",
+      "reason": "The following paragraph defines the stored phoneme embedding and the momentum coefficient used in equation (3)."
+    }
+  ],
+  "counts": {
+    "reviewed": 20,
+    "cross_original_blocks": 20,
+    "native_siblings": 0,
+    "wrong": 0,
+    "undetermined": 0
+  }
+}

@@ -276,6 +276,7 @@ try {
       await step('Run real default-model search and highlight a located training-data passage', async () => {
         const health = await context.request.get(`${origin.origin}/api/health`).then(r => r.json());
         expect(health.default_method).toBe('ablated');
+        await page.getByRole('button', { name: 'Advanced analysis' }).click();
         await expect(page.getByLabel('Ranking method')).toHaveValue('ablated', timeout);
         const question = 'What images were the final student models trained on in Depth Anything V2?';
         await page.getByLabel('Question', { exact: true }).fill(question);

@@ -5,8 +5,9 @@ import {
 } from 'lucide-react';
 import { api, errorMessage } from './api.ts';
 import { AnnotationPanel, type AnnotationRegion } from './AnnotationPanel.tsx';
-import { FormulaList, TableList } from './ExtractedContent.tsx';
+import { FormulaList, RenderedFormula, TableList } from './ExtractedContent.tsx';
 import { LibraryPanel, StatusPill } from './LibraryPanel.tsx';
+import { LinkedEvidence } from './LinkedEvidence.tsx';
 import { ModelLaboratory } from './ModelLaboratory.tsx';
 import { PdfViewer } from './PdfViewer.tsx';
 import { PaneHandle } from './WorkbenchChrome.tsx';
@@ -16,7 +17,7 @@ import type { DocumentDetail, DocumentSummary, Health, Location, SampleInfo, Sea
 const selectionKey = 'paperlens.lastDocument';
 const historyKey = 'paperlens.search-history.v1';
 type Tab = 'evidence' | 'formulas' | 'tables' | 'annotations';
-type QueryHistory = { query: string; method: string; reconstruction: boolean };
+type QueryHistory = { query: string; method: string; reconstruction: boolean; assembly?: boolean };
 
 function readHistory(): QueryHistory[] {
   try {
@@ -52,6 +53,8 @@ export function App() {
   const [query, setQuery] = useState('');
   const [method, setMethod] = useState(preferences.method);
   const [reconstruct, setReconstruct] = useState(preferences.reconstruction);
+  const [assembly, setAssembly] = useState(preferences.assembly);
+  const [advanced, setAdvanced] = useState(false);
   const [queryHistory, setQueryHistory] = useState(readHistory);
   const [showHistory, setShowHistory] = useState(false);
   const [compareMode, setCompareMode] = useState(preferences.compare);
@@ -77,8 +80,8 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = preferences.theme;
-    window.localStorage.setItem(preferenceKey, JSON.stringify({...preferences, method, reconstruction: reconstruct, compare: compareMode}));
-  }, [preferences, method, reconstruct, compareMode]);
+    window.localStorage.setItem(preferenceKey, JSON.stringify({...preferences, method, reconstruction: reconstruct, assembly, compare: compareMode}));
+  }, [preferences, method, reconstruct, assembly, compareMode]);
   useEffect(() => {
     window.localStorage.setItem(historyKey, JSON.stringify(queryHistory));
   }, [queryHistory]);
@@ -283,9 +286,9 @@ export function App() {
     }
   }
 
-  function locate(sources: Location[], key?: string) {
+  function locate(sources: Location[], key?: string, pageIndex?: number) {
     if (!sources.length) return;
-    setPage(sources[0].page_index);
+    setPage(pageIndex ?? sources[0].page_index);
     setHighlights([...sources]);
     setSelectedEvidence(key ?? '');
     setCompactView('reader');
@@ -305,15 +308,15 @@ export function App() {
     setComparisonResults([]);
     setComparisonNotice('');
     const question = query.trim();
-    const useReconstructed = reconstruct || usesReconstructedInput(method);
-    const entry = { query: question, method, reconstruction: useReconstructed };
+    const useReconstructed = assembly || reconstruct || usesReconstructedInput(method);
+    const entry = { query: question, method, reconstruction: useReconstructed, assembly };
     setQueryHistory(current => [entry, ...current.filter(item => item.query !== question || item.method !== method
-      || item.reconstruction !== useReconstructed)].slice(0, 20));
+      || item.reconstruction !== useReconstructed || Boolean(item.assembly) !== assembly)].slice(0, 20));
     try {
-      const response = await api.search(selected.id, question, method, useReconstructed, controller.signal);
+      const response = await api.search(selected.id, question, method, useReconstructed, assembly, controller.signal);
       if (controller.signal.aborted) return;
       setResult(response);
-      if (compareMode) {
+      if (compareMode && advanced) {
         const contenders = (health?.methods ?? [])
           .filter(item => item.available && item.id !== method && !(item.id === 'qwen' && response.qwen_results))
           .map(item => item.id);
@@ -321,7 +324,7 @@ export function App() {
         for (const candidate of contenders) {
           setComparisonProgress(`Running ${methodLabel(candidate)}…`);
           try {
-            const compared = await api.search(selected.id, question, candidate, useReconstructed, controller.signal);
+            const compared = await api.search(selected.id, question, candidate, useReconstructed, assembly, controller.signal);
             if (controller.signal.aborted) return;
             setComparisonResults(current => [...current, compared]);
           } catch {
@@ -362,6 +365,8 @@ export function App() {
     setPreferences(defaultPreferences);
     setMethod(health?.default_method ?? '');
     setReconstruct(false);
+    setAssembly(false);
+    setAdvanced(false);
     setCompareMode(false);
     setQueryHistory([]);
     setQuery('');
@@ -387,8 +392,18 @@ export function App() {
     ? health.model.hybrid_notice : '';
   const visibleResults = (showingQwen ? result?.qwen_results : displayedResult?.results) ?? [];
   const displayedMethod = showingQwen ? 'qwen' : displayedResult?.method;
-  const activeMethodLabel = displayedMethod ? methodLabel(displayedMethod, health?.methods.find(item => item.id === displayedMethod)?.label) : '';
+  const activeMethodLabel = displayedMethod ? methodOptionLabel(displayedMethod, displayedMethod === health?.default_method,
+    health?.methods.find(item => item.id === displayedMethod)?.label) : '';
   const canSearch = selected?.state === 'ready' && Boolean(method);
+  const quickMethod = health?.default_method;
+  function chooseReadingMode(next: string) {
+    setMethod(next);
+    setAssembly(true);
+    setCompareMode(false);
+    setResult(undefined);
+    setHighlights([]);
+    setSearchError('');
+  }
   const leftMax = Math.max(184, Math.min(380, windowWidth - 450 - Math.min(preferences.rightWidth, Math.round(windowWidth * .32))));
   const leftWidth = bounded(preferences.leftWidth, 184, leftMax);
   const rightMax = Math.max(304, Math.min(680, windowWidth - leftWidth - 450));
@@ -492,9 +507,10 @@ export function App() {
                     setQuery(entry.query);
                     if (health?.methods.some(item => item.id === entry.method && item.available)) setMethod(entry.method);
                     setReconstruct(entry.reconstruction);
+                    setAssembly(entry.assembly === true);
                     setShowHistory(false);
                   }}>
-                  <span>{entry.query}</span><small>{methodLabel(entry.method)}</small>
+                  <span>{entry.query}</span><small>{methodLabel(entry.method)}{entry.assembly && ' · Linked evidence'}</small>
                 </button>)}
               </div>}
               <form onSubmit={event => { event.preventDefault(); void search(); }}>
@@ -507,8 +523,30 @@ export function App() {
                       void search();
                     }
                   }} />
-                <label htmlFor="method">Ranking method</label>
-                <div className="search-actions">
+                <div className="reading-actions">
+                  <div role="group" aria-label="Reading mode" className="reading-modes">
+                    <button type="button" aria-pressed={method === quickMethod}
+                      disabled={searching || !health?.methods.some(item => item.id === quickMethod && item.available)}
+                      title="Search with the stable local ranking model" onClick={() => quickMethod && chooseReadingMode(quickMethod)}>Quick</button>
+                    <button type="button" aria-pressed={method === 'paperrank-hybrid'}
+                      disabled={searching || !health?.methods.some(item => item.id === 'paperrank-hybrid' && item.available)}
+                      title="Rerank candidate evidence using the local cross-encoder" onClick={() => chooseReadingMode('paperrank-hybrid')}>Precision</button>
+                  </div>
+                  <button className="button primary" type="submit" disabled={!canSearch || !query.trim() || searching}>
+                    {searching ? <LoaderCircle className="spinner" size={15} /> : <Search size={15} />} {searching ? 'Searching…' : 'Search'}
+                  </button>
+                </div>
+                <label className="reconstruction-option">
+                  <input type="checkbox" checked={assembly} disabled={!canSearch || searching}
+                    onChange={event => { setAssembly(event.target.checked); setResult(undefined); setHighlights([]); }} />
+                  <span>Assemble linked evidence <small>(experimental)</small></span>
+                </label>
+                <button type="button" className="text-button analysis-toggle" aria-expanded={advanced} aria-controls="ranking-settings"
+                  onClick={() => { setAdvanced(value => !value); setRankingView('main'); }}>
+                  <Settings2 size={13} /> Advanced analysis
+                </button>
+                <div id="ranking-settings" className="ranking-settings" hidden={!advanced}>
+                  <label htmlFor="method">Ranking method</label>
                   <select id="method" value={method} disabled={!health?.methods.length || searching}
                     onChange={event => setMethod(event.target.value)}>
                     {!method && <option value="">Unavailable</option>}
@@ -518,21 +556,18 @@ export function App() {
                       </option>)}
                     </optgroup>)}
                   </select>
-                  <button className="button primary" type="submit" disabled={!canSearch || !query.trim() || searching}>
-                    {searching ? <LoaderCircle className="spinner" size={15} /> : <Search size={15} />} {searching ? 'Searching…' : 'Search'}
-                  </button>
+                  <label className="reconstruction-option">
+                    <input type="checkbox" checked={assembly || reconstruct || usesReconstructedInput(method)}
+                      disabled={!canSearch || searching || assembly || usesReconstructedInput(method)}
+                      onChange={event => { setReconstruct(event.target.checked); setResult(undefined); setHighlights([]); }} />
+                    <span>Reconstruct PDF paragraphs</span>
+                  </label>
+                  <label className="reconstruction-option">
+                    <input type="checkbox" checked={compareMode} disabled={!canSearch || searching}
+                      onChange={event => setCompareMode(event.target.checked)} />
+                    <span>Compare available models</span>
+                  </label>
                 </div>
-                <label className="reconstruction-option">
-                  <input type="checkbox" checked={reconstruct || usesReconstructedInput(method)}
-                    disabled={!canSearch || searching || usesReconstructedInput(method)}
-                    onChange={event => { setReconstruct(event.target.checked); setResult(undefined); setHighlights([]); }} />
-                  <span>Reconstruct PDF paragraphs</span>
-                </label>
-                <label className="reconstruction-option">
-                  <input type="checkbox" checked={compareMode} disabled={!canSearch || searching}
-                    onChange={event => setCompareMode(event.target.checked)} />
-                  <span>Compare available models</span>
-                </label>
               </form>
               {comparisonProgress && <p className="small muted" role="status">{comparisonProgress}</p>}
               {comparisonNotice && <p className="notice">{comparisonNotice}</p>}
@@ -544,27 +579,30 @@ export function App() {
             {result && <section className="evidence-section">
               <div className="results-heading"><h2>{visibleResults.length} {visibleResults.length === 1 ? 'passage' : 'passages'}</h2><span>{activeMethodLabel}</span></div>
               <p className="results-question">{result.query}</p>
-              {displayedResult?.reconstruction && (
+              {advanced && displayedResult?.reconstruction && (
                 <p className="candidate-profile" data-testid="candidate-profile">
                   {displayedResult.reconstruction.mode === 'raw' ? 'Original PDF segments' :
                     displayedResult.reconstruction.mode === 'context' ? 'Reconstructed passages with context' : 'Reconstructed passages'}
                   {' · '}{displayedResult.reconstruction.candidate_count} candidates
                   {displayedResult.shortlist_count != null && ` · ${displayedResult.shortlist_count} jointly scored`}
                   {displayedResult.reconstruction.mode !== 'raw' && ` · ${displayedResult.reconstruction.raw_count} original`}
+                  {displayedResult.reconstruction.assembly && displayedResult.reconstruction.assembly !== 'off'
+                    && ` · Linked evidence ${displayedResult.reconstruction.assembly.replaceAll('_', ' ')}`}
                   {displayedResult.cache_hit === true && ' · Cached result'}
                 </p>
               )}
-              {(result.qwen_results || comparisonResults.length > 0) && <div className="rank-views" role="group" aria-label="Compare rankings">
+              {advanced && (result.qwen_results || comparisonResults.length > 0) && <div className="rank-views" role="group" aria-label="Compare rankings">
                 <button className="button compact" aria-pressed={rankingView === 'main'} onClick={() => setRankingView('main')}>{methodLabel(result.method)}</button>
                 {result.qwen_results && <button className="button compact" aria-pressed={showingQwen} onClick={() => setRankingView('qwen')}>Qwen baseline</button>}
                 {comparisonResults.map(item => <button className="button compact" key={item.method}
                   aria-pressed={rankingView === item.method} onClick={() => setRankingView(item.method)}>{methodLabel(item.method)}</button>)}
               </div>}
-              {comparisonResults.some(item => item.reconstruction?.mode !== result.reconstruction?.mode)
+              {advanced && comparisonResults.some(item => item.reconstruction?.mode !== result.reconstruction?.mode)
                 && <p className="small muted comparison-note">Some methods use different candidate profiles. See the profile above each ranking.</p>}
               {visibleResults.map((passage, index) => {
                 const sourcePages = [...new Set(passage.sources.map(source => source.page_index + 1))];
                 const comparison = passage.comparison;
+                const blockCount = passage.original_parts?.length ?? passage.sources.length;
                 return <div key={passage.paragraph_id} className="evidence-item">
                   <button className={`evidence-card${selectedEvidence === passage.paragraph_id ? ' active' : ''}`}
                   aria-pressed={selectedEvidence === passage.paragraph_id} onClick={() => locate(passage.sources, passage.paragraph_id)}
@@ -572,45 +610,49 @@ export function App() {
                   <span className="evidence-meta">
                     <span className="result-index">{String(index + 1).padStart(2, '0')}</span>
                     <b>{passage.section_path?.join(' › ') || 'Paper text'}</b>
-                    <span className="ranking-score" title={showingQwen ? 'Qwen cosine' : 'Final ranking score'}>{passage.score.toFixed(3)}</span>
+                    {advanced && <span className="ranking-score" title={showingQwen ? 'Qwen cosine' : 'Final ranking score'}>{passage.score.toFixed(3)}</span>}
                   </span>
-                  {comparison && <span className="rank-comparison" data-testid="ranking-comparison">
+                  {advanced && comparison && <span className="rank-comparison" data-testid="ranking-comparison">
                     <span>Qwen #{comparison.qwen_rank} → V2 #{comparison.v2_rank}</span>
                     <span>Cosine {comparison.qwen_cosine.toFixed(5)} · Residual {comparison.residual >= 0 ? '+' : ''}{comparison.residual.toFixed(5)}
                       {showingQwen ? ` · V2 final ${(comparison.qwen_cosine + comparison.residual).toFixed(5)}`
                         : ` · Final ${passage.score.toFixed(5)}`}
                     </span>
                   </span>}
-                  {passage.retrieval && <span className="rank-comparison" data-testid="hybrid-trace">
+                  {advanced && passage.retrieval && <span className="rank-comparison" data-testid="hybrid-trace">
                     <span>BM25 #{passage.retrieval.bm25_rank} · {displayedMethod === 'paperrank-hybrid' ? 'PaperRank V2-B' : 'Qwen'} #{passage.retrieval.semantic_rank}</span>
                     <span>Fusion #{passage.retrieval.fusion_rank} → Final #{passage.retrieval.final_rank} · Yes−no logit {passage.retrieval.reranker_score.toFixed(3)}</span>
                   </span>}
                   <span className="evidence-text">{passage.text}</span>
-                  <span className="evidence-source">{sourcePages.length ? <>{sourcePages.length > 1 ? 'Pages' : 'Page'} {sourcePages.join(', ')} <ArrowUpRight size={13} /></> : 'Source unavailable'}</span>
+                  <span className="evidence-source">{sourcePages.length ? <>{sourcePages.length > 1 ? 'Pages' : 'Page'} {sourcePages.join(', ')} <ArrowUpRight size={13} /></> : 'Source unavailable'}
+                    {Boolean(passage.assembly_group_id) && <small> · {blockCount} source {blockCount === 1 ? 'block' : 'blocks'}</small>}
+                  </span>
                   </button>
                   {sourcePages.length > 1 && <div className="source-page-links" aria-label="Source pages">
                     {sourcePages.map(sourcePage =>
                       <button type="button" key={sourcePage} className="text-button"
-                        onClick={() => {
-                          setHighlights([...passage.sources]);
-                          setPage(sourcePage - 1);
-                          setSelectedEvidence(passage.paragraph_id);
-                        }}>Page {sourcePage} <ArrowUpRight size={11} /></button>
+                        onClick={() => locate(passage.sources, passage.paragraph_id, sourcePage - 1)}>Page {sourcePage} <ArrowUpRight size={11} /></button>
                     )}
                   </div>}
+                  {passage.assembly_group_id && (passage.assembly_part_count ?? 0) > 1 && displayedResult?.reconstruction &&
+                    <LinkedEvidence key={`${selectedId}-${displayedResult.reconstruction.mode}-${passage.assembly_group_id}`}
+                      documentId={selectedId} groupId={passage.assembly_group_id} count={passage.assembly_part_count!}
+                      profile={displayedResult.reconstruction.mode} passageId={passage.paragraph_id}
+                      onLocate={(sources, pageIndex) => locate(sources, passage.paragraph_id, pageIndex)} />}
                   {Boolean(passage.original_parts?.length) && (
                     <details className="original-fragments">
                       <summary>Original PDF fragments ({passage.original_parts!.length})</summary>
-                      {Boolean(passage.reconstruction_rules?.length) && (
-                        <p className="fragment-rules">{passage.reconstruction_rules!.map(rule => rule.replaceAll('_', ' ')).join(' · ')}</p>
-                      )}
+                      {advanced && <p className="fragment-rules">{[...(passage.reconstruction_rules ?? []), ...(passage.assembly_rules ?? [])]
+                        .map(rule => rule.replaceAll('_', ' ')).join(' · ')}</p>}
                       {passage.original_parts!.map((part, i) => (
                         <div className="original-fragment" key={`${part.block_id}-${i}`}>
                           {part.source && <button type="button" className="text-button"
                             onClick={() => { if (part.source) locate([part.source], passage.paragraph_id); }}>
+                            {part.role && <span className="fragment-role">{part.role.replaceAll('_', ' ')} · </span>}
                             Page {part.source.page_index + 1} <ArrowUpRight size={11} />
                           </button>}
                           <p>{part.text}</p>
+                          {(part.role === 'formula' || part.role === 'equation') && <RenderedFormula latex={part.text} />}
                         </div>
                       ))}
                     </details>
@@ -628,7 +670,7 @@ export function App() {
               <p>{selected ? 'Search to see ranked passages and page references.' : 'Import a paper to start searching.'}</p>
               {!selected && <button className="text-button" onClick={chooseFile}>Select a PDF <ArrowRight size={13} /></button>}
             </div>}
-            {(displayedResult?.serving || model != null) && <SearchDetails result={displayedResult} model={model} sharedQwen={showingQwen} />}
+            {advanced && (displayedResult?.serving || model != null) && <SearchDetails result={displayedResult} model={model} sharedQwen={showingQwen} />}
           </>}
           {tab === 'formulas' && <section className="content-section">
             <h1>Formulas</h1>
@@ -643,7 +685,7 @@ export function App() {
               : <p className="muted">Extracted tables appear after a paper is parsed.</p>}
           </section>}
           {tab === 'annotations' && <AnnotationPanel key={selectedId} document={selected} methods={health?.methods ?? []}
-            method={method} reconstruction={reconstruct || usesReconstructedInput(method)} region={annotationRegion}
+            method={method} reconstruction={reconstruct || usesReconstructedInput(method)} assembly={assembly} region={annotationRegion}
             onRequestSelection={() => { setAnnotationRegion(undefined); setSelectingRegion(true); setCompactView('reader'); }}
             onLocate={locate} evidenceSources={highlights.filter(source => source.bbox)} />}
         </div>

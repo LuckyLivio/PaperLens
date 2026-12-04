@@ -1,0 +1,39 @@
+{
+  "depth": {
+    "questions": 5,
+    "hybrid_mrr_improved": [
+      "Q3"
+    ],
+    "hybrid_mrr_regressed": [],
+    "paired_mrr_counts": {
+      "tied": 4,
+      "higher": 1
+    }
+  },
+  "historical": {
+    "questions": 39,
+    "hybrid_mrr_improved": [
+      "sciegqa-792",
+      "sciegqa-870",
+      "sciegqa-887"
+    ],
+    "hybrid_mrr_regressed": [],
+    "paired_mrr_counts": {
+      "tied": 36,
+      "higher": 3
+    },
+    "phase10_old_query_mrr_exact_match": 39,
+    "phase10_top30_order_exact_match": 39
+  },
+  "new": {
+    "questions": 9,
+    "hybrid_mrr_improved": [
+      "sciegqa-266"
+    ],
+    "hybrid_mrr_regressed": [],
+    "paired_mrr_counts": {
+      "tied": 8,
+      "higher": 1
+    }
+  }
+}

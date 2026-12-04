@@ -1,0 +1,725 @@
+{
+  "pdf_sha256": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "label_source": "User-supplied development questions; assistant inspected exact source lines and recorded normalized verbatim aliases, no independent human adjudication.",
+  "created_utc": "2026-12-04T03:57:05+00:00",
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "How are potentially unreliable pseudo-labels handled during training?",
+      "answer_points": [
+        {
+          "point": "ignore highest-loss regions per pseudo-labelled sample",
+          "aliases": [
+            {
+              "text": "we ignore its top-n-largest-loss regions during training",
+              "source_lines": [
+                "pseudo-labeled real datasets (62M images) for training. Same as V1 [89], for each pseudo-labeled",
+                "sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.779612685694839,
+                    0.8235370910245609,
+                    0.7922919687598643
+                  ]
+                },
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7931716610686947,
+                    0.8238047182170394,
+                    0.806032662439828
+                  ]
+                }
+              ],
+              "id": "Q1-0-0"
+            }
+          ]
+        },
+        {
+          "point": "mask 10 percent",
+          "aliases": [
+            {
+              "text": "is set as 10%",
+              "source_lines": [
+                "sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7931716610686947,
+                    0.8238047182170394,
+                    0.806032662439828
+                  ]
+                }
+              ],
+              "id": "Q1-1-0"
+            }
+          ]
+        },
+        {
+          "point": "these regions can contain noisy pseudo-labels",
+          "aliases": [
+            {
+              "text": "them as potentially noisy pseudo labels",
+              "source_lines": [
+                "sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider",
+                "them as potentially noisy pseudo labels. Similarly, our models produce affine-invariant inverse depth2."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7931716610686947,
+                    0.8238047182170394,
+                    0.806032662439828
+                  ]
+                },
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.8055342086637863,
+                    0.8263788160934947,
+                    0.819785147002249
+                  ]
+                }
+              ],
+              "id": "Q1-2-0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "text": "Why is training on synthetic images alone insufficient?",
+      "answer_points": [
+        {
+          "point": "synthetic-to-real distribution shift",
+          "aliases": [
+            {
+              "text": "distribution shift between synthetic and real images",
+              "source_lines": [
+                "Limitation 1. There exists distribution shift between synthetic and real images. Although current"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 3,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7407980254202178,
+                    0.8235293120340584,
+                    0.7537273060191761
+                  ]
+                }
+              ],
+              "id": "Q2-0-0"
+            },
+            {
+              "text": "distribution shift directly transferring from synthetic training images to real test images is challenging",
+              "source_lines": [
+                "Bridge the domain gap. As aforementioned, due to the distribution shift, directly transferring",
+                "from synthetic training images to real test images is challenging. But if we can leverage extra"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.8304702296401515,
+                    0.8235227298113256,
+                    0.8432904638425268
+                  ]
+                },
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.8443601974333176,
+                    0.8235249737508936,
+                    0.8570644494258997
+                  ]
+                }
+              ],
+              "id": "Q2-0-1"
+            },
+            {
+              "text": "mitigate the distribution shift",
+              "source_lines": [
+                "Then, to mitigate the distribution shift and limited diversity of synthetic data, we annotate unlabeled"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.1759656893661599,
+                    0.2509270292339903,
+                    0.8235331017986621,
+                    0.2634682703499842
+                  ]
+                }
+              ],
+              "id": "Q2-0-2"
+            }
+          ]
+        },
+        {
+          "point": "limited variety of real scenes",
+          "aliases": [
+            {
+              "text": "Synthetic images have restricted scene coverage",
+              "source_lines": [
+                "Limitation 2. Synthetic images have restricted scene coverage. They are iteratively sampled"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 3,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.8303611832435684,
+                    0.8235329023373672,
+                    0.8432904638425268
+                  ]
+                }
+              ],
+              "id": "Q2-1-0"
+            },
+            {
+              "text": "patterns of real test images are rarely presented in synthetic training images",
+              "source_lines": [
+                "frequently encounters failure cases when the patterns of real test images are rarely presented in",
+                "synthetic training images. In Figure 6, we can clearly observe incorrect depth predictions for the"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.4903804124003709,
+                    0.8235253726734835,
+                    0.5030846258606574
+                  ]
+                },
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.5041543979837437,
+                    0.823525073481541,
+                    0.5168586114440301
+                  ]
+                }
+              ],
+              "id": "Q2-1-1"
+            },
+            {
+              "text": "diversity of synthetic images is limited without including enough real-world scenes",
+              "source_lines": [
+                "Enhance the scene coverage. The diversity of synthetic images is limited, without including enough",
+                "real-world scenes. Nevertheless, we can easily cover numerous distinct scenes by incorporating"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.30546529365308356,
+                    0.8235236772524765,
+                    0.3180380156545928
+                  ]
+                },
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.319167050448331,
+                    0.8235252230775123,
+                    0.33187126390861743
+                  ]
+                }
+              ],
+              "id": "Q2-1-2"
+            },
+            {
+              "text": "limited diversity of synthetic data",
+              "source_lines": [
+                "Then, to mitigate the distribution shift and limited diversity of synthetic data, we annotate unlabeled"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.1759656893661599,
+                    0.2509270292339903,
+                    0.8235331017986621,
+                    0.2634682703499842
+                  ]
+                }
+              ],
+              "id": "Q2-1-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "text": "What are the three stages in the training pipeline?",
+      "answer_points": [
+        {
+          "point": "train teacher on high-quality synthetic images",
+          "aliases": [
+            {
+              "text": "train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images",
+              "source_lines": [
+                "• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.22123693329056884,
+                    0.6338007763178661,
+                    0.8263781678442862,
+                    0.6465733075382734
+                  ]
+                }
+              ],
+              "id": "Q3-0-0"
+            },
+            {
+              "text": "based on DINOv2-G is initially trained purely on high-quality synthetic images",
+              "source_lines": [
+                "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model,",
+                "based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7409785106928661,
+                    0.825562470878651,
+                    0.7536711259321733
+                  ]
+                },
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7547970396099668,
+                    0.8235249737508936,
+                    0.7675012916025489
+                  ]
+                }
+              ],
+              "id": "Q3-0-1"
+            },
+            {
+              "text": "train the most capable teacher on precise synthetic images",
+              "source_lines": [
+                "Figure 7: Depth Anything V2. We first train the most capable teacher on precise synthetic images."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.2370340944540621,
+                    0.8263746274063011,
+                    0.24973206568245937
+                  ]
+                }
+              ],
+              "id": "Q3-0-2"
+            }
+          ]
+        },
+        {
+          "point": "teacher pseudo-labels large-scale unlabeled real images",
+          "aliases": [
+            {
+              "text": "produce precise pseudo depth on large-scale unlabeled real images",
+              "source_lines": [
+                "• produce precise pseudo depth on large-scale unlabeled real images."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.22123693329056884,
+                    0.6523143883907434,
+                    0.6740616443110448,
+                    0.665116204155816
+                  ]
+                }
+              ],
+              "id": "Q3-1-0"
+            },
+            {
+              "text": "assigns pseudo depth labels on unlabeled real images",
+              "source_lines": [
+                "based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns",
+                "pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with large-"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7547970396099668,
+                    0.8235249737508936,
+                    0.7675012916025489
+                  ]
+                },
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7686373778063842,
+                    0.8262382956112132,
+                    0.7812541614879261
+                  ]
+                }
+              ],
+              "id": "Q3-1-1"
+            },
+            {
+              "text": "we annotate unlabeled real images with the teacher",
+              "source_lines": [
+                "Then, to mitigate the distribution shift and limited diversity of synthetic data, we annotate unlabeled",
+                "real images with the teacher. Finally, we train student models on high-quality pseudo-labeled images."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.1759656893661599,
+                    0.2509270292339903,
+                    0.8235331017986621,
+                    0.2634682703499842
+                  ]
+                },
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.26476944817437065,
+                    0.8235319548962163,
+                    0.2772220650104561
+                  ]
+                }
+              ],
+              "id": "Q3-1-2"
+            }
+          ]
+        },
+        {
+          "point": "students train on pseudo-labelled real images",
+          "aliases": [
+            {
+              "text": "train final student models on pseudo-labeled real images for robust generalization",
+              "source_lines": [
+                "• train final student models on pseudo-labeled real images for robust generalization (we will"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.22123693329056884,
+                    0.6708756263809975,
+                    0.8235348969503166,
+                    0.683657867739899
+                  ]
+                }
+              ],
+              "id": "Q3-2-0"
+            },
+            {
+              "text": "our new models are solely trained with large scale and precisely pseudo-labeled images",
+              "source_lines": [
+                "pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with large-",
+                "scale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7686373778063842,
+                    0.8262382956112132,
+                    0.7812541614879261
+                  ]
+                },
+                {
+                  "page_index": 4,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7824399543531013,
+                    0.8235350465462878,
+                    0.7950189763849432
+                  ]
+                }
+              ],
+              "id": "Q3-2-1"
+            },
+            {
+              "text": "we train student models on high-quality pseudo-labeled images",
+              "source_lines": [
+                "real images with the teacher. Finally, we train student models on high-quality pseudo-labeled images."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.26476944817437065,
+                    0.8235319548962163,
+                    0.2772220650104561
+                  ]
+                }
+              ],
+              "id": "Q3-2-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "text": "How many synthetic and real training images are used?",
+      "answer_points": [
+        {
+          "point": "595K synthetic",
+          "aliases": [
+            {
+              "text": "five precise synthetic datasets 595K images",
+              "source_lines": [
+                "As shown in Table 7, we use five precise synthetic datasets (595K images) and eight large-scale"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17588398503322228,
+                    0.7658198192866161,
+                    0.8235363929100286,
+                    0.7785240712791982
+                  ]
+                }
+              ],
+              "id": "Q4-0-0"
+            },
+            {
+              "text": "Precise Synthetic Images 595K",
+              "source_lines": [
+                "Precise Synthetic Images (595K)"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 11,
+                  "bbox": [
+                    0.4023529501522289,
+                    0.1147653887970279,
+                    0.5939862120385263,
+                    0.12628713280263573
+                  ]
+                }
+              ],
+              "id": "Q4-0-1"
+            }
+          ]
+        },
+        {
+          "point": "62M pseudo-labelled real",
+          "aliases": [
+            {
+              "text": "pseudo-labeled real datasets 62M images",
+              "source_lines": [
+                "pseudo-labeled real datasets (62M images) for training. Same as V1 [89], for each pseudo-labeled"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 5,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.779612685694839,
+                    0.8235370910245609,
+                    0.7922919687598643
+                  ]
+                }
+              ],
+              "id": "Q4-1-0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "text": "What is the size of DA-2K, and what is annotated?",
+      "answer_points": [
+        {
+          "point": "1K images",
+          "aliases": [
+            {
+              "text": "annotate 1K images",
+              "source_lines": [
+                "corresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 7,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.4370294050736861,
+                    0.8263809603024153,
+                    0.44973361853397253
+                  ]
+                }
+              ],
+              "id": "Q5-0-0"
+            }
+          ]
+        },
+        {
+          "point": "2K pixel pairs",
+          "aliases": [
+            {
+              "text": "with 2K pixel pairs",
+              "source_lines": [
+                "corresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 7,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.4370294050736861,
+                    0.8263809603024153,
+                    0.44973361853397253
+                  ]
+                }
+              ],
+              "id": "Q5-1-0"
+            }
+          ]
+        },
+        {
+          "point": "relative depth between the two pixels",
+          "aliases": [
+            {
+              "text": "decide their relative depth between them",
+              "source_lines": [
+                "two pixels on it, and decide their relative depth between them (i.e., which pixel is closer)."
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 6,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.7822171606198706,
+                    0.7574889239142922,
+                    0.7950189763849432
+                  ]
+                }
+              ],
+              "id": "Q5-2-0"
+            },
+            {
+              "text": "true relative depth",
+              "source_lines": [
+                "four expert models ([89, 31, 20] and ours) to vote on their relative depth. If there is disagreement, the",
+                "pair will be sent to human annotators to decide the true relative depth. Due to potential ambiguity,"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 6,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.8444551410097064,
+                    0.8235334009906046,
+                    0.8570341630415483
+                  ]
+                },
+                {
+                  "page_index": 6,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.8581341830166903,
+                    0.825567307815053,
+                    0.8708384350092724
+                  ]
+                }
+              ],
+              "id": "Q5-2-1"
+            },
+            {
+              "text": "annotation pipeline for relative depth between two points",
+              "source_lines": [
+                "Figure 9: Our proposed evaluation benchmark DA-2K. (a) The annotation pipeline for relative depth",
+                "between two points. Points are sampled based on SAM [33] mask predictions. Disagreed pairs among"
+              ],
+              "mapping_status": "matched",
+              "locations": [
+                {
+                  "page_index": 6,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.36485244288589014,
+                    0.8235331516639859,
+                    0.37736210678562976
+                  ]
+                },
+                {
+                  "page_index": 6,
+                  "bbox": [
+                    0.17647058823529413,
+                    0.37857506491921167,
+                    0.8235280654009651,
+                    0.3911541254833491
+                  ]
+                }
+              ],
+              "id": "Q5-2-2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

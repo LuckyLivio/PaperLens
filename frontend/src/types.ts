@@ -13,8 +13,12 @@ export interface Paragraph {
   section_path: string[];
   text: string;
   sources: Location[];
-  original_parts?: { block_id: string | null; text: string; source: Location | null }[];
+  original_parts?: { block_id: string | null; text: string; source: Location | null; role?: string; parent_block_id?: string | null }[];
   reconstruction_rules?: string[];
+  assembly_group_id?: string;
+  assembly_part_index?: number;
+  assembly_part_count?: number;
+  assembly_rules?: string[];
 }
 
 export interface DocumentBlock {
@@ -145,6 +149,7 @@ export interface SearchResponse {
   };
   reconstruction?: {
     mode: 'raw' | 'reconstructed' | 'context';
+    assembly?: 'off' | 'before_recall' | 'before_rerank';
     raw_count: number;
     candidate_count: number;
   };

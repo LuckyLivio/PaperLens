@@ -1,0 +1,189 @@
+{
+  "manifest_sha256": "d156ee1db504d402e1f3237176e54e47f2ff81d9535391c7b33fbc788e363c51",
+  "documents": {
+    "2409.14197": {
+      "paper_id": "2409.14197",
+      "split": "holdout",
+      "pdf_path": "E:\\PaperLensCache\\pdf-domain-v5\\papers\\2409.14197.pdf",
+      "pdf_sha256": "e196ba9aa9a298b622d1ad7b97f29c7177d5914d4eec9d5c05f79d8adeae3835",
+      "status": "complete",
+      "completed_utc": "2026-12-04T03:59:24+00:00",
+      "document_path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\e196ba9aa9a298b622d1ad7b97f29c7177d5914d4eec9d5c05f79d8adeae3835-7c45ac3aa0a7567bb5\\document.json",
+      "document_sha256": "f6dd4bbdc671917a150d62bf2ca8e677223f8952c10f273a3e1ca9f83cf3a7eb",
+      "parser_profile": {
+        "tier": "basic",
+        "device": "cpu",
+        "chunk_pages": 4,
+        "source_hashes": {
+          "__main__.py": "14a9432191b7ee9d3198c797442f32db66fc0d2acccfac131d363da84b6a80f7",
+          "document.py": "a36fca024058d47242bac75ba4e149fb7528b20ae7e66092c455a6f86a538cda",
+          "mineru-local.yaml": "b0ab4b0197955b119f1b756161a7a38dd83331c116ec357db2c45077b3a4ef2c",
+          "models-basic.json": "2a1add9518e63d75d409a6052cdf23998e3c8d346aa3396c2ca6ae93c0f6fc20"
+        }
+      },
+      "pages_expected": 8,
+      "pages_complete": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "chunks": [
+        {
+          "pages_zero_based": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\e196ba9aa9a298b622d1ad7b97f29c7177d5914d4eec9d5c05f79d8adeae3835-7c45ac3aa0a7567bb5\\pages-001-004",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 14.825
+        },
+        {
+          "pages_zero_based": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\e196ba9aa9a298b622d1ad7b97f29c7177d5914d4eec9d5c05f79d8adeae3835-7c45ac3aa0a7567bb5\\pages-005-008",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 15.064
+        }
+      ],
+      "seconds": 0.011
+    },
+    "2412.10296": {
+      "paper_id": "2412.10296",
+      "split": "holdout",
+      "pdf_path": "E:\\PaperLensCache\\pdf-domain-v5\\papers\\2412.10296.pdf",
+      "pdf_sha256": "6f1c14f32e1c2cfc1bf1e0921f85fa1847e23f386861032b1b3cbc91763b5d3a",
+      "status": "complete",
+      "completed_utc": "2026-12-04T03:59:24+00:00",
+      "document_path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\6f1c14f32e1c2cfc1bf1e0921f85fa1847e23f386861032b1b3cbc91763b5d3a-7c45ac3aa0a7567bb5\\document.json",
+      "document_sha256": "51b50a205789600efef93304668fdfc69ee47337db05bbfa6903964b0661b4e1",
+      "parser_profile": {
+        "tier": "basic",
+        "device": "cpu",
+        "chunk_pages": 4,
+        "source_hashes": {
+          "__main__.py": "14a9432191b7ee9d3198c797442f32db66fc0d2acccfac131d363da84b6a80f7",
+          "document.py": "a36fca024058d47242bac75ba4e149fb7528b20ae7e66092c455a6f86a538cda",
+          "mineru-local.yaml": "b0ab4b0197955b119f1b756161a7a38dd83331c116ec357db2c45077b3a4ef2c",
+          "models-basic.json": "2a1add9518e63d75d409a6052cdf23998e3c8d346aa3396c2ca6ae93c0f6fc20"
+        }
+      },
+      "pages_expected": 10,
+      "pages_complete": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "chunks": [
+        {
+          "pages_zero_based": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\6f1c14f32e1c2cfc1bf1e0921f85fa1847e23f386861032b1b3cbc91763b5d3a-7c45ac3aa0a7567bb5\\pages-001-004",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 14.989
+        },
+        {
+          "pages_zero_based": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\6f1c14f32e1c2cfc1bf1e0921f85fa1847e23f386861032b1b3cbc91763b5d3a-7c45ac3aa0a7567bb5\\pages-005-008",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 8.406
+        },
+        {
+          "pages_zero_based": [
+            8,
+            9
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\6f1c14f32e1c2cfc1bf1e0921f85fa1847e23f386861032b1b3cbc91763b5d3a-7c45ac3aa0a7567bb5\\pages-009-010",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 5.88
+        }
+      ],
+      "seconds": 0.016
+    },
+    "2412.20805": {
+      "paper_id": "2412.20805",
+      "split": "holdout",
+      "pdf_path": "E:\\PaperLensCache\\pdf-domain-v5\\papers\\2412.20805.pdf",
+      "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "status": "complete",
+      "completed_utc": "2026-12-04T03:59:24+00:00",
+      "document_path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f-7c45ac3aa0a7567bb5\\document.json",
+      "document_sha256": "f7c02d1f44b32719c214367627791f340b21b13b2737434f481833a084835923",
+      "parser_profile": {
+        "tier": "basic",
+        "device": "cpu",
+        "chunk_pages": 4,
+        "source_hashes": {
+          "__main__.py": "14a9432191b7ee9d3198c797442f32db66fc0d2acccfac131d363da84b6a80f7",
+          "document.py": "a36fca024058d47242bac75ba4e149fb7528b20ae7e66092c455a6f86a538cda",
+          "mineru-local.yaml": "b0ab4b0197955b119f1b756161a7a38dd83331c116ec357db2c45077b3a4ef2c",
+          "models-basic.json": "2a1add9518e63d75d409a6052cdf23998e3c8d346aa3396c2ca6ae93c0f6fc20"
+        }
+      },
+      "pages_expected": 5,
+      "pages_complete": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "chunks": [
+        {
+          "pages_zero_based": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f-7c45ac3aa0a7567bb5\\pages-001-004",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 24.2
+        },
+        {
+          "pages_zero_based": [
+            4
+          ],
+          "path": "E:\\PaperLensCache\\pdf-domain-v5\\parsed\\936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f-7c45ac3aa0a7567bb5\\pages-005-005",
+          "status": "complete",
+          "cache_hit": true,
+          "seconds": 4.896
+        }
+      ],
+      "seconds": 0.068
+    }
+  },
+  "updated_utc": "2026-12-04T03:59:24+00:00"
+}

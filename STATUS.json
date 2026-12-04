@@ -1,21 +1,22 @@
 {
   "schema_version": 1,
-  "phase": "10",
+  "phase": "11",
   "state": "done",
-  "updated_at_iso": "2026-12-04T03:32:04.2914947+00:00",
-  "last_success": "Depth 原问题已在工作台将第 5.2 节排第 1 并正确高亮。外部 39 题 MRR@30 从 0.4040 到 0.5872；自主召回额外收益未确证。62 项单测、前端构建、35 项浏览器检查通过。",
+  "updated_at_iso": "2026-12-04T04:09:01.1897371+00:00",
+  "last_success": "Depth Q3 first result contains all three steps and four verified PDF boxes; 39 historical and 9 new questions scored. All 76 unit tests and 71 existing browser checks passed.",
   "evidence_paths": [
-    "PHASE10_REPORT.md",
-    "RETRIEVAL_FAILURE_DIAGNOSIS.md",
-    "EVALUATION_V4.md",
-    "HYBRID_RETRIEVAL_ARCHITECTURE.md",
-    "artifacts/v4/metric_audit.json",
-    "artifacts/v4/runtime_latency.json",
-    "artifacts/v4/browser/steps.json",
-    "artifacts/v4/protection.json"
+    "PHASE11_REPORT.md",
+    "EVIDENCE_COMPLETENESS_DIAGNOSIS.md",
+    "CONTEXT_ASSEMBLY_ARCHITECTURE.md",
+    "EVALUATION_V5.md",
+    "artifacts/v5/browser/acceptance.json",
+    "artifacts/v5/restart_smoke.json",
+    "artifacts/v5/integrity.json"
   ],
-  "next_action": "正式 8765 工作台可手动选择两个联合重排实验选项；默认保留 ablated。",
-  "blockers": [],
+  "next_action": "Ready on loopback 8765. Use Precision with Assemble linked evidence; default remains ablated.",
+  "blockers": [
+    "Small holdout (3 papers, 9 questions); first-result complete 2/9 for both systems. Unmarked lists, distant evidence, OCR math remain limited."
+  ],
   "phases": {
     "04": {
       "evidence_paths": [
@@ -167,6 +168,22 @@
         "artifacts/v4/protection.json"
       ],
       "state": "done"
+    },
+    "11": {
+      "evidence_paths": [
+        "PHASE11_REPORT.md",
+        "EVIDENCE_COMPLETENESS_DIAGNOSIS.md",
+        "CONTEXT_ASSEMBLY_ARCHITECTURE.md",
+        "EVALUATION_V5.md",
+        "artifacts/v5/browser/acceptance.json",
+        "artifacts/v5/restart_smoke.json",
+        "artifacts/v5/integrity.json"
+      ],
+      "state": "done",
+      "blockers": [
+        "Small holdout (3 papers, 9 questions); first-result complete 2/9 for both systems. Unmarked lists, distant evidence, OCR math remain limited."
+      ],
+      "updated_at_iso": "2026-12-04T04:09:01.1897371+00:00"
     }
   }
 }

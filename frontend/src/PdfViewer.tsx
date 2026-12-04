@@ -387,7 +387,7 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
             <div key={blockId} className="pdf-detected-box" data-testid="pdf-detected-box" data-block-id={blockId}
               data-category={category} style={boxStyle(rect)} aria-hidden="true" />)}
           {overlayReady && boxes.map(({id: blockId, rect}, index) =>
-            <div key={blockId} ref={index === 0 ? firstHighlight : undefined} className="pdf-highlight" data-testid="pdf-highlight"
+            <div key={`${blockId}:${rect.join(',')}`} ref={index === 0 ? firstHighlight : undefined} className="pdf-highlight" data-testid="pdf-highlight"
               data-block-id={blockId} style={boxStyle(rect)} />)}
           {selectingRegion && draft && <div className="pdf-region-draft" style={boxStyle(draft)} />}
         </div>

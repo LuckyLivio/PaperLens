@@ -1,0 +1,726 @@
+{
+  "population": 23,
+  "sampling": "first 20 SHA-256 ordered adjacent distinct source regions in eligible list/list_context/formula_context units of the 3 new PDFs; native list child relations included",
+  "sample": [
+    {
+      "id": "0198ce1c75d1dd1d",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "C. Multi-modal Flexible Enrollment KWS"
+      ],
+      "a": {
+        "block_id": "b0002-0009",
+        "page_index": 2,
+        "bbox": [
+          0.075,
+          0.754,
+          0.494,
+          0.815
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "The audio enrollment part can be composed of utterancelevel focal loss [36], denoted as $\\mathcal { L } _ { \\mathrm { u a a } }$ and the aforementioned loss $\\mathcal { L } _ { \\mathrm { c l a a } }$ . The final audio enrollment is optimized using the following loss function:",
+        "pdf": "The audio enrollment part can be composed of utterance- level focal loss [36], denoted as Luaa and the aforementioned loss Lclaa. The final audio enrollment is optimized using the following loss function:"
+      },
+      "b": {
+        "block_id": "b0002-0010",
+        "page_index": 2,
+        "bbox": [
+          0.214,
+          0.823,
+          0.491,
+          0.839
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$\\mathcal { L } _ { \\mathrm { a a } } = \\mathcal { L } _ { \\mathrm { u a a } } + \\mathcal { L } _ { \\mathrm { c l a a } }\\tag{7}$$",
+        "pdf": "Laa = Luaa + Lclaa (7)"
+      }
+    },
+    {
+      "id": "023a05616cb2a0b5",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "4.1 The universalist approach to choosing a normative system"
+      ],
+      "a": {
+        "block_id": "b0004-0009",
+        "page_index": 4,
+        "bbox": [
+          0.525,
+          0.339,
+          0.86,
+          0.354
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "2. statistical endeavour ≡ linguistic endeavour,",
+        "pdf": "2. statistical endeavour ≡linguistic endeavour,"
+      },
+      "b": {
+        "block_id": "b0004-0010",
+        "page_index": 4,
+        "bbox": [
+          0.525,
+          0.354,
+          0.909,
+          0.384
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "3. single normative foundation ≡ single language (e.g. English).",
+        "pdf": "3. single normative foundation ≡single language (e.g. English)."
+      }
+    },
+    {
+      "id": "2e7de57bfc145da6",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "B. Data Augmentation for Hard Negative"
+      ],
+      "a": {
+        "block_id": "b0001-0012",
+        "page_index": 1,
+        "bbox": [
+          0.504,
+          0.636,
+          0.924,
+          0.697
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "We store phoneme embeddings in a memory bank. At each update step, the phoneme embeddings in the memory bank are adjusted using a moving average method [33], [34], updating the phoneme feature $p _ { k }$ as follows:",
+        "pdf": "We store phoneme embeddings in a memory bank. At each update step, the phoneme embeddings in the memory bank are adjusted using a moving average method [33], [34], updating the phoneme feature pk as follows:"
+      },
+      "b": {
+        "block_id": "b0001-0013",
+        "page_index": 1,
+        "bbox": [
+          0.624,
+          0.703,
+          0.921,
+          0.72
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$p _ { k } \\gets \\alpha p _ { k } + ( 1 - \\alpha ) p _ { k } ^ { \\mathrm { n e w } }\\tag{3}$$",
+        "pdf": "pk ←αpk + (1 −α)pnew k (3)"
+      }
+    },
+    {
+      "id": "441b19a9b2ed2790",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "a": {
+        "block_id": "b0001-0005",
+        "page_index": 1,
+        "bbox": [
+          0.074,
+          0.615,
+          0.494,
+          0.751
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "For a mini-batch, we concatenate all phonemes across the batch to obtain N phoneme samples. Paired audio-text phonemes are treated as positive examples, while all other phonemes within the batch serve as negative examples. This setup allows the model to learn distinct embeddings for phonemes by maximizing the similarity between positive pairs and minimizing it between negative pairs. Audio-text contrastive learning loss is as InfoNCE loss [31], [32], which is defined as follows:",
+        "pdf": "For a mini-batch, we concatenate all phonemes across the batch to obtain N phoneme samples. Paired audio-text phonemes are treated as positive examples, while all other phonemes within the batch serve as negative examples. This setup allows the model to learn distinct embeddings for phonemes by maximizing the similarity between positive pairs and minimizing it between negative pairs. Audio-text contrastive learning loss is as InfoNCE loss [31], [32], which is defined as follows:"
+      },
+      "b": {
+        "block_id": "b0001-0006",
+        "page_index": 1,
+        "bbox": [
+          0.127,
+          0.761,
+          0.49,
+          0.803
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$\\mathcal { L } _ { \\operatorname { c l a t } } = - \\sum _ { i = 1 } ^ { N } \\operatorname { l o g } \\frac { \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { i } ^ { \\operatorname { t } } ) / \\tau ) } { \\sum _ { j = 1 } ^ { N } \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { j } ^ { \\operatorname { t } } ) / \\tau ) }\\tag{1}$$",
+        "pdf": "Lclat = − N X i=1 log exp(sim( ˆEq i , Et i)/τ) PN j=1 exp(sim( ˆEq i , Et j)/τ) (1)"
+      }
+    },
+    {
+      "id": "48c5bd3389b60653",
+      "paper_id": "2409.14197",
+      "rule": "list_context",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "a": {
+        "block_id": "b0005-0005",
+        "page_index": 5,
+        "bbox": [
+          0.135,
+          0.607,
+          0.863,
+          0.693
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "Ian Goodfellow introduced it as a type of deep learning model used primarily for generating new data that mimics a given dataset. Through an adversarial process between a generator and a discriminator, GANs can produce realistic data often indistinguishable from real data. The training process of a GAN is adversarial because the generator and discriminator compete:",
+        "pdf": "Ian Goodfellow introduced it as a type of deep learning model used primarily for generating new data that mimics a given dataset. Through an adversarial process between a genera- tor and a discriminator, GANs can produce realistic data often indistinguishable from real data. The training process of a GAN is adversarial because the generator and discriminator compete:"
+      },
+      "b": {
+        "block_id": "b0005-0006",
+        "page_index": 5,
+        "bbox": [
+          0.163,
+          0.704,
+          0.851,
+          0.721
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "• The generator tries to fool the discriminator by producing increasingly realistic data.",
+        "pdf": "• The generator tries to fool the discriminator by producing increasingly realistic data."
+      }
+    },
+    {
+      "id": "53c4e44eaa53f5cc",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "4.1 The universalist approach to choosing a normative system"
+      ],
+      "a": {
+        "block_id": "b0004-0008",
+        "page_index": 4,
+        "bbox": [
+          0.525,
+          0.324,
+          0.892,
+          0.339
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "1. researcher ≡ individual wanting to communicate,",
+        "pdf": "1. researcher ≡individual wanting to communicate,"
+      },
+      "b": {
+        "block_id": "b0004-0009",
+        "page_index": 4,
+        "bbox": [
+          0.525,
+          0.339,
+          0.86,
+          0.354
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "2. statistical endeavour ≡ linguistic endeavour,",
+        "pdf": "2. statistical endeavour ≡linguistic endeavour,"
+      }
+    },
+    {
+      "id": "650db365aba4a837",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "Definition 3 (Dutch Book Arguments (DBA))"
+      ],
+      "a": {
+        "block_id": "b0002-0000",
+        "page_index": 2,
+        "bbox": [
+          0.109,
+          0.085,
+          0.388,
+          0.101
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "- credences are betting dispositions,",
+        "pdf": "- credences are betting dispositions,"
+      },
+      "b": {
+        "block_id": "b0002-0001",
+        "page_index": 2,
+        "bbox": [
+          0.109,
+          0.1,
+          0.283,
+          0.115
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "- belief guides action,",
+        "pdf": "- belief guides action,"
+      }
+    },
+    {
+      "id": "6b5376648a221ad0",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "4 Meta-problem: choosing between normative systems?"
+      ],
+      "a": {
+        "block_id": "b0003-0005",
+        "page_index": 3,
+        "bbox": [
+          0.09,
+          0.571,
+          0.488,
+          0.632
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "If empirical falsification alone is not able to refute a normative system, then by what criteria should a researcher choose her school of statistics? We provide two candidate approaches:",
+        "pdf": "If empirical falsiﬁcation alone is not able to refute a normative system, then by what criteria should a researcher choose her school of statistics? We provide two candidate approaches:"
+      },
+      "b": {
+        "block_id": "b0003-0006",
+        "page_index": 3,
+        "bbox": [
+          0.103,
+          0.64,
+          0.488,
+          0.715
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "1. A universalist approach, advocating for a single normative foundation—such as subjective Bayesianism or Likelihoodism—that applies uniformly across all settings. Deviations from this foundation are seen as irrational choices.",
+        "pdf": "1. A universalist approach, advocating for a single normative foundation—such as subject- ive Bayesianism or Likelihoodism—that applies uniformly across all settings. Deviations from this foundation are seen as irrational choices."
+      }
+    },
+    {
+      "id": "718f978af72aa7e6",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "4 Meta-problem: choosing between normative systems?"
+      ],
+      "a": {
+        "block_id": "b0003-0006",
+        "page_index": 3,
+        "bbox": [
+          0.103,
+          0.64,
+          0.488,
+          0.715
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "1. A universalist approach, advocating for a single normative foundation—such as subjective Bayesianism or Likelihoodism—that applies uniformly across all settings. Deviations from this foundation are seen as irrational choices.",
+        "pdf": "1. A universalist approach, advocating for a single normative foundation—such as subject- ive Bayesianism or Likelihoodism—that applies uniformly across all settings. Deviations from this foundation are seen as irrational choices."
+      },
+      "b": {
+        "block_id": "b0003-0007",
+        "page_index": 3,
+        "bbox": [
+          0.103,
+          0.716,
+          0.489,
+          0.837
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "2. A context-dependent approach, which recommends tailoring the choice of normative system to each research context. Different epistemic contexts or questions may call for distinct schools. For example, Frequentism may be well-suited to large-sample inference, while subjective Bayesianism could be appropriate in cases requiring expert elicitation.",
+        "pdf": "2. A context-dependent approach, which recom- mends tailoring the choice of normative sys- tem to each research context. Different epi- stemic contexts or questions may call for dis- tinct schools. For example, Frequentism may be well-suited to large-sample inference, while subjective Bayesianism could be appropriate in cases requiring expert elicitation."
+      }
+    },
+    {
+      "id": "74a38b063639dfc9",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "3 The paradox of Ellsberg’s paradox"
+      ],
+      "a": {
+        "block_id": "b0002-0005",
+        "page_index": 2,
+        "bbox": [
+          0.089,
+          0.271,
+          0.489,
+          0.392
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "The Ellsberg paradox is a thought experiment where agents seem to behave irrationally. It was first introduced by Keynes (1921) and then later revisited by Ellsberg (1961). This section crudely describes the two-urn paradox. Urn I contains 50 red and 50 black balls, and Urn II contains 100 red and black balls where the ratio is unknown. Then, the experimenter offers the following bets:",
+        "pdf": "The Ellsberg paradox is a thought experiment where agents seem to behave irrationally. It was ﬁrst intro- duced by Keynes (1921) and then later revisited by Ellsberg (1961). This section crudely describes the two-urn paradox. Urn I contains 50 red and 50 black balls, and Urn II contains 100 red and black balls where the ratio is unknown. Then, the experimenter offers the following bets:"
+      },
+      "b": {
+        "block_id": "b0002-0006",
+        "page_index": 2,
+        "bbox": [
+          0.098,
+          0.397,
+          0.411,
+          0.412
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "(i) get 1 util if you draw red from Urn I,",
+        "pdf": "(i) get 1 util if you draw red from Urn I,"
+      }
+    },
+    {
+      "id": "79a6ad8b153b8fe0",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "TABLE I"
+      ],
+      "a": {
+        "block_id": "b0002-0015",
+        "page_index": 2,
+        "bbox": [
+          0.504,
+          0.342,
+          0.923,
+          0.373
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "loss $\\mathcal { L } _ { \\mathrm { u a t a } }$ . The PLCL system can be optimized using the following loss criteria:",
+        "pdf": "loss Luata. The PLCL system can be optimized using the following loss criteria:"
+      },
+      "b": {
+        "block_id": "b0002-0016",
+        "page_index": 2,
+        "bbox": [
+          0.63,
+          0.38,
+          0.921,
+          0.396
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$\\mathcal { L } = \\mathcal { L } _ { \\mathrm { a t } } + \\mathcal { L } _ { \\mathrm { a a } } + \\mathcal { L } _ { \\mathrm { u a t a } }\\tag{8}$$",
+        "pdf": "L = Lat + Laa + Luata (8)"
+      }
+    },
+    {
+      "id": "8179fd360410ca73",
+      "paper_id": "2409.14197",
+      "rule": "formula_context",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "a": {
+        "block_id": "b0005-0009",
+        "page_index": 5,
+        "bbox": [
+          0.23,
+          0.845,
+          0.767,
+          0.863
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$G e n e r a t o r G ( z ) = \\sigma \\left( W _ { 3 } \\cdot \\operatorname { R e L U } \\left( W _ { 2 } \\cdot \\operatorname { R e L U } \\left( W _ { 1 } \\cdot z + b _ { 1 } \\right) + b _ { 2 } \\right) + b _ { 3 } \\right)$$",
+        "pdf": "GeneratorG(z) = σ (W3 · ReLU (W2 · ReLU (W1 · z + b1) + b2) + b3)"
+      },
+      "b": {
+        "block_id": "b0005-0010",
+        "page_index": 5,
+        "bbox": [
+          0.135,
+          0.871,
+          0.862,
+          0.906
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "definition",
+        "mineru": "Where z is the input noise vector, W1, W2, and W3 are the weight matrices,b1,b2, and b3 are the bias vectors, and ReLU(x)=max(0,x) is the activation function.",
+        "pdf": "Where z is the input noise vector, W1, W2, and W3 are the weight matrices,b1,b2, and b3 are the bias vectors, and ReLU(x)=max(0,x) is the activation function."
+      }
+    },
+    {
+      "id": "86695a11aab4c0de",
+      "paper_id": "2409.14197",
+      "rule": "formula_context",
+      "section": [
+        "3.1.1 Multivariate Method"
+      ],
+      "a": {
+        "block_id": "b0001-0012",
+        "page_index": 1,
+        "bbox": [
+          0.397,
+          0.761,
+          0.599,
+          0.797
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$\\mathrm{Corr}(X,Y) = \\frac{\\mathrm{Cov}(X,Y)}{\\sigma_{X}\\sigma_{Y}}$$",
+        "pdf": "Corr(X, Y ) = Cov(X, Y ) σXσY"
+      },
+      "b": {
+        "block_id": "b0001-0013",
+        "page_index": 1,
+        "bbox": [
+          0.164,
+          0.802,
+          0.774,
+          0.819
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "definition",
+        "mineru": "where $\\sigma _ { X }$ and $\\sigma _ { Y }$ are the standard deviations of X and $Y$ respectively.",
+        "pdf": "where σX and σY are the standard deviations of X and Y respectively."
+      }
+    },
+    {
+      "id": "890f1aac4b56d335",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "C. Multi-modal Flexible Enrollment KWS"
+      ],
+      "a": {
+        "block_id": "b0002-0005",
+        "page_index": 2,
+        "bbox": [
+          0.074,
+          0.444,
+          0.494,
+          0.58
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "The final output is processed through a GRU and a fully connected (FC) layer to obtain the posterior score, representing the degree of alignment between the text and the audio at the utterance level. The text enrollment part can be composed of utterance level binary cross-entropy (BCE) loss, denoted as $\\mathcal { L } _ { \\mathrm { u a t } }$ , data augmentation cross-entropy loss (CE) for 3 classes classification, denoted as $\\mathcal { L } _ { \\mathrm { u a t 3 } }$ , and the aforementioned loss $\\mathcal { L } _ { \\mathrm { c l a t } } ,$ , the final text enrollment is optimized using the following loss function:",
+        "pdf": "The final output is processed through a GRU and a fully connected (FC) layer to obtain the posterior score, representing the degree of alignment between the text and the audio at the utterance level. The text enrollment part can be composed of utterance level binary cross-entropy (BCE) loss, denoted as Luat, data augmentation cross-entropy loss (CE) for 3 classes classification, denoted as Luat3, and the aforementioned loss Lclat, the final text enrollment is optimized using the following loss function:"
+      },
+      "b": {
+        "block_id": "b0002-0006",
+        "page_index": 2,
+        "bbox": [
+          0.187,
+          0.59,
+          0.491,
+          0.605
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$\\mathcal { L } _ { \\operatorname { a t } } = \\mathcal { L } _ { \\operatorname { u a t } } + \\mathcal { L } _ { \\operatorname { u a t } 3 } + \\mathcal { L } _ { \\operatorname { c l a t } }\\tag{5}$$",
+        "pdf": "Lat = Luat + Luat3 + Lclat (5)"
+      }
+    },
+    {
+      "id": "9d77730227fb5836",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "A. Phone-Level Contrastive Learning"
+      ],
+      "a": {
+        "block_id": "b0001-0006",
+        "page_index": 1,
+        "bbox": [
+          0.127,
+          0.761,
+          0.49,
+          0.803
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$\\mathcal { L } _ { \\operatorname { c l a t } } = - \\sum _ { i = 1 } ^ { N } \\operatorname { l o g } \\frac { \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { i } ^ { \\operatorname { t } } ) / \\tau ) } { \\sum _ { j = 1 } ^ { N } \\operatorname { e x p } ( \\operatorname { s i m } ( \\hat { E } _ { i } ^ { \\operatorname { q } } , E _ { j } ^ { \\operatorname { t } } ) / \\tau ) }\\tag{1}$$",
+        "pdf": "Lclat = − N X i=1 log exp(sim( ˆEq i , Et i)/τ) PN j=1 exp(sim( ˆEq i , Et j)/τ) (1)"
+      },
+      "b": {
+        "block_id": "b0001-0007",
+        "page_index": 1,
+        "bbox": [
+          0.074,
+          0.816,
+          0.494,
+          0.91
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "definition",
+        "mineru": "where sim $( \\hat { E } _ { i } ^ { \\mathrm { q } } , E _ { i } ^ { \\mathrm { t } } )$ is the cosine similarity between the audio phoneme and the text phoneme, and i represents the specific query example for which the loss is being calculated in the $N$ phoneme samples. j iterates over all possible keys in the mini-batch, including the positive key and all negative keys where $j \\neq i . \\; \\tau$ is the temperature parameter.",
+        "pdf": "where sim( ˆEq i , Et i) is the cosine similarity between the audio phoneme and the text phoneme, and i represents the specific query example for which the loss is being calculated in the N phoneme samples. j iterates over all possible keys in the mini-batch, including the positive key and all negative keys where j ̸= i. τ is the temperature parameter."
+      }
+    },
+    {
+      "id": "a19fcc6648c70532",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "3 The paradox of Ellsberg’s paradox"
+      ],
+      "a": {
+        "block_id": "b0002-0008",
+        "page_index": 2,
+        "bbox": [
+          0.091,
+          0.427,
+          0.416,
+          0.442
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "(iii) get 1 util if you draw red from Urn II,",
+        "pdf": "(iii) get 1 util if you draw red from Urn II,"
+      },
+      "b": {
+        "block_id": "b0002-0009",
+        "page_index": 2,
+        "bbox": [
+          0.09,
+          0.442,
+          0.43,
+          0.459
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "(iv) get 1 util if you draw black from Urn II,",
+        "pdf": "(iv) get 1 util if you draw black from Urn II,"
+      }
+    },
+    {
+      "id": "bfa9b927a489cd84",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "4.1 The universalist approach to choosing a normative system"
+      ],
+      "a": {
+        "block_id": "b0004-0007",
+        "page_index": 4,
+        "bbox": [
+          0.528,
+          0.301,
+          0.886,
+          0.317
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "lead",
+        "mineru": "Let us define the elements of the analogy as follows:",
+        "pdf": "Let us deﬁne the elements of the analogy as follows:"
+      },
+      "b": {
+        "block_id": "b0004-0008",
+        "page_index": 4,
+        "bbox": [
+          0.525,
+          0.324,
+          0.892,
+          0.339
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "1. researcher ≡ individual wanting to communicate,",
+        "pdf": "1. researcher ≡individual wanting to communicate,"
+      }
+    },
+    {
+      "id": "c79574f910b4e2ba",
+      "paper_id": "2412.10296",
+      "rule": "list_context",
+      "section": [
+        "3 The paradox of Ellsberg’s paradox"
+      ],
+      "a": {
+        "block_id": "b0002-0006",
+        "page_index": 2,
+        "bbox": [
+          0.098,
+          0.397,
+          0.411,
+          0.412
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "(i) get 1 util if you draw red from Urn I,",
+        "pdf": "(i) get 1 util if you draw red from Urn I,"
+      },
+      "b": {
+        "block_id": "b0002-0007",
+        "page_index": 2,
+        "bbox": [
+          0.094,
+          0.413,
+          0.424,
+          0.428
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "(ii) get 1 util if you draw black from Urn I,",
+        "pdf": "(ii) get 1 util if you draw black from Urn I,"
+      }
+    },
+    {
+      "id": "ce066f0f1f0f89af",
+      "paper_id": "2409.14197",
+      "rule": "list_context",
+      "section": [
+        "3.3 Generative Adversarial Network"
+      ],
+      "a": {
+        "block_id": "b0005-0006",
+        "page_index": 5,
+        "bbox": [
+          0.163,
+          0.704,
+          0.851,
+          0.721
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "• The generator tries to fool the discriminator by producing increasingly realistic data.",
+        "pdf": "• The generator tries to fool the discriminator by producing increasingly realistic data."
+      },
+      "b": {
+        "block_id": "b0005-0007",
+        "page_index": 5,
+        "bbox": [
+          0.163,
+          0.732,
+          0.695,
+          0.749
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "list_item",
+        "mineru": "• The discriminator tries to improve its ability to detect fake data.",
+        "pdf": "• The discriminator tries to improve its ability to detect fake data."
+      }
+    },
+    {
+      "id": "dfdccaea9e7c9093",
+      "paper_id": "2412.20805",
+      "rule": "formula_context",
+      "section": [
+        "B. Data Augmentation for Hard Negative"
+      ],
+      "a": {
+        "block_id": "b0001-0013",
+        "page_index": 1,
+        "bbox": [
+          0.624,
+          0.703,
+          0.921,
+          0.72
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "formula",
+        "mineru": "$$p _ { k } \\gets \\alpha p _ { k } + ( 1 - \\alpha ) p _ { k } ^ { \\mathrm { n e w } }\\tag{3}$$",
+        "pdf": "pk ←αpk + (1 −α)pnew k (3)"
+      },
+      "b": {
+        "block_id": "b0001-0014",
+        "page_index": 1,
+        "bbox": [
+          0.504,
+          0.727,
+          0.924,
+          0.803
+        ],
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "role": "definition",
+        "mineru": "here, $p _ { k }$ is the feature representation of the k-th phoneme. the new embedding $p _ { k } ^ { \\mathrm { n e w } }$ is combined with the existing memory $p _ { k }$ using a momentum coefficient α set to 0.8. Additionally, we selectively average high-quality phoneme data with the memory bank to enhance the overall representation.",
+        "pdf": "here, pk is the feature representation of the k-th phoneme. the new embedding pnew k is combined with the existing memory pk using a momentum coefficient α set to 0.8. Additionally, we selectively average high-quality phoneme data with the memory bank to enhance the overall representation."
+      }
+    }
+  ]
+}

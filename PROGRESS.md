@@ -39,3 +39,5 @@
 - 2026-12-04T03:20:37.2532057+00:00 Phase 10 running。完整复现 82 候选，官方 0.6B 在本机通过两指令的逐 token、mask、logit 核验。已冻结外部 10 篇、39 题及 58 个原文区域。 运行开发对照，锁定配置，再统一评价历史与外部问题。
 - 2026-12-04T03:25:50.4642116+00:00 Phase 10 running。开发锁定 30 候选和科学论文作答证据指令；10 篇外部测试集及 14 篇历史回归完成，两类结果均独立复算。正式 8765 已启用两个实验选项。 核对真实工作台延迟、浏览器定位与导出，保留已有默认，完成独立提交。
 - 2026-12-04T03:32:04.2914947+00:00 Phase 10 done。Depth 原问题已在工作台将第 5.2 节排第 1 并正确高亮。外部 39 题 MRR@30 从 0.4040 到 0.5872；自主召回额外收益未确证。62 项单测、前端构建、35 项浏览器检查通过。 正式 8765 工作台可手动选择两个联合重排实验选项；默认保留 ablated。
+- 2026-12-04T03:55:53.4801876+00:00 Phase 11 running。Reproduced the real Q3 lead-only result; four distinct MinerU boxes on page 6. Implement and compare structural evidence assembly.
+- 2026-12-04T04:09:01.1897371+00:00 Phase 11 done。Depth Q3 first result contains all three steps and four verified PDF boxes; 39 historical and 9 new questions scored. All 76 unit tests and 71 existing browser checks passed. Ready on loopback 8765. Use Precision with Assemble linked evidence; default remains ablated.

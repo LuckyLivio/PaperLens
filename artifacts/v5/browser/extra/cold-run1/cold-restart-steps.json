@@ -1,0 +1,29 @@
+{
+  "mode": "restart",
+  "pdf_sha256": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+  "steps": [
+    {
+      "name": "Display the cold-parsed public PDF",
+      "status": "pass",
+      "ms": 329
+    },
+    {
+      "name": "Reuse the PDF and parse cache after service restart",
+      "status": "pass",
+      "result": {
+        "id": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+        "cache_hit": true,
+        "elapsed_seconds": 36.089
+      },
+      "ms": 19
+    },
+    {
+      "name": "No unexpected browser errors or external requests",
+      "status": "pass",
+      "ms": 0
+    }
+  ],
+  "console_errors": [],
+  "expected_errors": [],
+  "external_requests": []
+}

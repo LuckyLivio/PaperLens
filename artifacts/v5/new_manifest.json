@@ -1,0 +1,437 @@
+{
+  "frozen_utc": "2026-12-04T03:55:43+00:00",
+  "source": "https://huggingface.co/datasets/Yuwh07/SciEGQA-Bench/resolve/9bdca77be633cc3259d7e3739d35b38ab00bf5d9/",
+  "revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+  "source_hashes": {
+    "PDF.tar": "d15569aefec7339ebd360a19d946b384b5ced07b8ffda941f0dfa3494b9f7a16",
+    "SciEGQA_Bench.jsonl": "338b701830495b984acca753e5b5065b35a7566c308f2d5c81f76b8401a3053f"
+  },
+  "protocol_sha256": "8a4382e2e1682019058a66d98152ceb77cd734586ebdef100a78ac837ae7e7c2",
+  "splits": {
+    "holdout": [
+      {
+        "paper_id": "2409.14197",
+        "pdf_sha256": "e196ba9aa9a298b622d1ad7b97f29c7177d5914d4eec9d5c05f79d8adeae3835",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-v5\\papers\\2409.14197.pdf",
+        "pages": 8,
+        "title": "Advancing Employee Behavior Analysis through Synthetic Data Leveraging ABMs GANs and Statistical Models for Enhanced Organizational Efficiency",
+        "archive_member": "PDF/stat/2409.14197_Advancing_Employee_Behavior_Analysis_through_Synthetic_Data_Leveraging_ABMs_GANs_and_Statistical_Models_for_Enhanced_Organizational_Efficiency.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-694",
+            "text": "In the equations shown, which bias is added immediately inside the outer ReLU for the generator G(z) and for the discriminator D(x), respectively?",
+            "answer": "b2 and b'2",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2409.14197/6/0.1345098,0.7596970,0.8603922,0.9448485",
+                "text": "This process continues until the generator produces data indistinguishable from the real data. Using a Generative Adversarial Network (GAN) to generate synthetic data for employee behavior oﬀers several advantages, particularly in scenarios where data privacy, data scarcity, or the need for diversity and realism in data are key factors. Generator(G) GeneratorG(z) = σ (W3 · ReLU (W2 · ReLU (W1 · z + b1) + b2) + b3) Where z is the input noise vector, W1, W2, and W3 are the weight matrices,b1,b2, and b3 are the bias vectors, and ReLU(x)=max(0,x) is the activation function. D(x) = σ W ′ 3 · ReLU W ′ 2 · ReLU W ′ 1 · x + b′ 1 + b′ 2 + b′ 3",
+                "annotated_page": 6,
+                "annotated_bbox": [
+                  0.134509804,
+                  0.7596969699999999,
+                  0.860392157,
+                  0.944848485
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 5,
+                    "bbox": [
+                      0.134509804,
+                      0.7596969699999999,
+                      0.860392157,
+                      0.944848485
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 694
+          },
+          {
+            "id": "sciegqa-692",
+            "text": "From the equations shown, what function maps X_i to U_i, and what exact subscript does β carry in the Beta parameters for Y_i?",
+            "answer": "Phi; i-1",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2409.14197/4/0.1352941,0.5609091,0.8615686,0.6978788",
+                "text": "Copulas are functions that allow us to model the dependence between random variables sep- arately from their marginal distribution. Employee behaviors like team engagement, collabo- ration, and ﬂexibility are often interdependent, and copulas statistical methods for employee behavior are used. Ui = Φ(Xi) for each i = 1, 2, 3 Yi = Betaαi,βi−1(Ui) for each i = 1, 2, 3",
+                "annotated_page": 4,
+                "annotated_bbox": [
+                  0.135294118,
+                  0.560909091,
+                  0.861568627,
+                  0.697878788
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 3,
+                    "bbox": [
+                      0.135294118,
+                      0.560909091,
+                      0.861568627,
+                      0.697878788
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 692
+          },
+          {
+            "id": "sciegqa-1263",
+            "text": "What distribution is specified for e_ji in the bootstrapping formula, and what exact correlation value indicates the strong relationship between Team Engagement and collaboration?",
+            "answer": "N(0, σ^2); 0.8",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2409.14197/3/0.1372549,0.4675758,0.8635294,0.5745455",
+                "text": "A Strong correlation (0.8) between Team Engagement and collaboration indicates that collaboration naturally improves in work environments where teams are more engaged. The moderate correlations suggest that while Flexibility is positively associated with Team En- gagement and Collaboration, the relationship is not as strong. This indicates that ﬂexibility might be inﬂuenced by other factors not represented in this matrix or has a less direct rela- tionship with engagement and collaboration.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.13725490199999998,
+                  0.467575758,
+                  0.863529412,
+                  0.574545455
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.13725490199999998,
+                      0.467575758,
+                      0.863529412,
+                      0.574545455
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2409.14197/3/0.1368627,0.6127273,0.8647059,0.8078788",
+                "text": "Introduced by Bradley Efron in 1979, the bootstrapping method is a non-parametric approach to statistical interference. This method involves creating multiple “bootstrap samples” from the original dataset by resampling with replacement. By resampling the original data with replacement and calculating the statistic of interest across many bootstrap samples, we can conﬁdently estimate the variability of the statistic. This ability to accurately estimate vari- ability is a key strength of the method, allowing you to construct conﬁdence intervals, test hypotheses, or assess model stability with a high degree of reliability. Bootstrapping involves resampling the performance data with replacement to create synthetic data. Noise is added to each variable to make the data more realistic. Zji = yji + eji, eji ∼N(0, σ2)",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.13686274499999998,
+                  0.612727273,
+                  0.864705882,
+                  0.807878788
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.13686274499999998,
+                      0.612727273,
+                      0.864705882,
+                      0.807878788
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 1263
+          }
+        ]
+      },
+      {
+        "paper_id": "2412.10296",
+        "pdf_sha256": "6f1c14f32e1c2cfc1bf1e0921f85fa1847e23f386861032b1b3cbc91763b5d3a",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-v5\\papers\\2412.10296.pdf",
+        "pages": 10,
+        "title": "My Statistics is Better than Yours",
+        "archive_member": "PDF/stat/2412.10296_My_Statistics_is_Better_than_Yours.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-1286",
+            "text": "In the outlined argument, which three premises are used to derive I1, and which single premise is then combined with I1 to obtain conclusion C?",
+            "answer": "P2, P3, and P4 for I1; P1 for C.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.10296/3/0.0854839,0.2684526,0.4911290,0.9247649",
+                "text": "The Ellsberg paradox is a thought experiment where agents seem to behave irrationally. It was ﬁrst intro- duced by Keynes (1921) and then later revisited by Ellsberg (1961). This section crudely describes the two-urn paradox. Urn I contains 50 red and 50 black balls, and Urn II contains 100 red and black balls where the ratio is unknown. Then, the experimenter offers the following bets: (i) get 1 util if you draw red from Urn I, (ii) get 1 util if you draw black from Urn I, (iii) get 1 util if you draw red from Urn II, (iv) get 1 util if you draw black from Urn II, and 0 otherwise for each bet. A typical participant strictly prefers (i) to (iii) and (ii) to (iv). Credences then sum to higher than one, violating the second axiom of Probabilism. Decision-makers with such irrational preferences can be Dutch-Booked. The paradox raises serious doubt about the postulates Savage and de Finetti laid out (see Epstein & Le Breton (1993)). On the one hand, we have the subjective Bayesians who require agents to adhere to the Probabilism rule, and on the other, Ells- berg’s observation that demonstrates that agents’ cre- dences are systematically irrational. Should we just refute subjective Bayesianism? Or Bayesianism alto- gether? No, subjective Bayesianism is a normative idea for rational agents, while Ellsberg’s observation is a de- scriptive falsiﬁcation. Unfortunately, these two do not clash. A (subjective) Bayesian can simply say that these participants acted irrational, that is, that they did not follow the prescription. But why does this matter? The following gives reason, presented as a premise-conclusion form. (P1) Empirical falsiﬁcation does not lead to normat- ive failing. (P2) There exists more than 1 normative school for decision theory (henceforth “NSD”), such as Bayesianism, Minimax theory (related to Pareto efﬁciency), Frequentism, Fiducial probabilities, and Likelihoodism.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.08548387099999999,
+                  0.26845255100000004,
+                  0.491129032,
+                  0.9247648900000001
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.08548387099999999,
+                      0.26845255100000004,
+                      0.491129032,
+                      0.9247648900000001
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.10296/3/0.5084677,0.0812197,0.9165323,0.3385580",
+                "text": "(P3) A school of statistics is implied by the choice of the NSD. (P4) Researchers ought to choose a normative theory of statistics in their statistical endeavours (such as estimation or hypothesis testing) (I1) By (P2), (P3), and (P4), methodologists need to construct a way to choose between NSDs. (C) By (P1) and (I1), as empirical falsiﬁcation is not able to eliminate NSD, methodologists should ﬁnd a different way. See the Appendix for defences for each premise. This means that, due to the multiplicity of NSDs, we should look for an approach to choose among them. Section 4 presents two candidate methods, and shows why one of them falls short. But ﬁrst, we explain the problem in more detail.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.508467742,
+                  0.08121972100000001,
+                  0.9165322579999999,
+                  0.33855799400000003
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.508467742,
+                      0.08121972100000001,
+                      0.9165322579999999,
+                      0.33855799400000003
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 1286
+          },
+          {
+            "id": "sciegqa-1282",
+            "text": "Across the two passages, what exact words are quoted for Douglas (2004)’s concept, respectively?",
+            "answer": "First: 'operational' objectivity; second: 'operational objectivity'.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.10296/1/0.0879032,0.4223425,0.4911290,0.8375606",
+                "text": "When performing data analysis, a researcher often faces a choice between Frequentist and Bayesian approaches1, each of which offers distinct principles and prescribed methods. Frequentism operates under the assumption of repeated sampling, aiming for so-called objective inferences through signiﬁc- ance tests and efﬁcient estimators. Bayesianism, on the other hand, incorporates a researcher’s prior beliefs2 about a hypothesis and updates them with new evidence to generate posterior distributions. Despite the technical rigour behind both methods, neither approach appears universally applicable. A single, “correct” statistical school may seem like an objective ideal. However, we will see that it becomes impossible to choose between the two schools, even when we try our best to fulﬁl this ideal. Instead, this essay proposes a context-dependent approach to guide the selection of an appropriate statistical school. This type of approach is not novel. Worsdale & Wright (2021)’s My Objectivity is Better than Yours presents Douglas (2004)’s “op- erational” objectivity in the search for an objective gender inequality index. The authors point out the worrying obsession researchers have for ﬁnding a true measure of gender inequality that is univer- sally applicable. Rather, Worsdale & Wright (2021)",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.087903226,
+                  0.42234254800000004,
+                  0.491129032,
+                  0.837560559
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.087903226,
+                      0.42234254800000004,
+                      0.491129032,
+                      0.837560559
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.10296/1/0.1221774,0.2011969,0.8798387,0.3556569",
+                "text": "Statistical schools—such as Bayesianism and Frequentism—are often presented as competing frameworks, each claiming technical rigour and superiority. Frequentism emphasizes objective inferences through repeated sampling, while Bayesianism incorporates prior beliefs and updates them with new evidence. Despite their strengths, neither school proves universally applicable, and the pursuit of a single “correct” statistical frame- work is ultimately misguided. Instead, this essay advocates for a context-dependent approach to statistical norms, drawing on Douglas (2004)’s concept of “operational objectivity”. The idea is that by aligning the context of the research question with the value judgments inherent to its ﬁeld, a certain statistical paradigm is warranted. This essay explores the decision-theoretic foundations of Bayesianism, examines its descriptive lim- itations as highlighted by the Ellsberg paradox, and addresses the challenges of comparing different normative systems.",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.122177419,
+                  0.201196922,
+                  0.87983871,
+                  0.355656882
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.122177419,
+                      0.201196922,
+                      0.87983871,
+                      0.355656882
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 1282
+          },
+          {
+            "id": "sciegqa-1613",
+            "text": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+            "answer": "Halmos & Savage by 53 years.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.10296/7/0.5072581,0.0829296,0.9153226,0.4351667",
+                "text": "so-called inductive behavior). These signiﬁcance tests result in a binary “rejection or not” decision. On the other hand, there is the school of Ronald Fisher, which does not study these two types of error and directly considers level p tests for given p-values - something which would not be valid under strict Neyman-Pearson Frequentism. Finally, the context-dependent approach does not remedy instances where a researcher makes a conceptual mistake when performing a test under a speciﬁc (sub)school of statistics, such as performing multiple tests for a single dataset without controlling for a blown-up false positive rate (Benjamini & Braun, 2002). It is still up to the researcher to ﬁgure out the exact protocols that are prescribed by the chosen school. An appealing artefact that could come from the context-dependent approach is that as researchers need to be more aware of their methodology, they will more carefully employ their statistical proced- ure. In turn, matters such as the multiple testing problem become more apparent.",
+                "annotated_page": 7,
+                "annotated_bbox": [
+                  0.507258065,
+                  0.08292961,
+                  0.915322581,
+                  0.435166714
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 6,
+                    "bbox": [
+                      0.507258065,
+                      0.08292961,
+                      0.915322581,
+                      0.435166714
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.10296/5/0.0842742,0.0837846,0.4947581,0.7885437",
+                "text": "Birnbaum (1962)’s postulates), but what if it pro- duces a “silly” type of one-sided binary test, such as a test that never rejects? Or worse, what if such an endeavour is not well-deﬁned under Like- lihoodism? As it turns out, this challenge is in- deed encountered in composite hypothesis testing, as the original LRT assumes simple hypotheses. This can lead to ambiguities under a strict Likelihoodist framework (Berger & Wolpert, 1988). So how do researchers perform LRTs in a composite hypothesis testing setting? Usually, a generalised LRT (GLRT) is warranted. The problem is that the GRLT is not derived under Likelihoodism - we need Gen- eralised Likelihoodism (set up in Berger & Wolpert (1988)), which does the trick. Problem solved? In composite settings, kind of7, but all of these ap- proaches rely on the existence of a likelihood func- tion, which is not always the case. A few technicalities. For any given statistical endeav- our, a likelihood function is a density on the possible data generation process (DGP). Halmos & Savage (1949) show that to be able to deﬁne this density, we need to have a dominating reference measure that simultaneously dominates the full model (all pos- sible DGPs). In most statistical settings, such a meas- ure exists and is well-deﬁned, such as in a Gaussian location model. But in more complex settings, we run into problems. For example, we might want to test whether the data is drawn from a continuous distribution against the alternative hypothesis that the data is drawn from a discrete Uniform distribu- tion. For this endeavour, a single dominating refer- ence measure does not exist. This, in turn, means that a likelihood ratio test statistic does not exist, even under generalised Likelihoodism. However, re- cently Larsson et al. (2024) has ﬁxed this issue in the hypothesis testing setting: they deﬁne an “effective null hypothesis” for which a dominating reference measure can always be speciﬁed. The problem re- mains unsolved for general estimation endeavours (such as MLE), where it is not clear how one should deﬁne the likelihood function as there are no com- peting hypotheses.8 In the future, such techniques might be developed, but relying on future research does not seem to be an appealing feature of the uni- versalist approach. A hardcore likelihoodist might then respond by say-",
+                "annotated_page": 5,
+                "annotated_bbox": [
+                  0.084274194,
+                  0.083784554,
+                  0.49475806499999997,
+                  0.7885437449999999
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 4,
+                    "bbox": [
+                      0.084274194,
+                      0.083784554,
+                      0.49475806499999997,
+                      0.7885437449999999
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 1613
+          }
+        ]
+      },
+      {
+        "paper_id": "2412.20805",
+        "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-v5\\papers\\2412.20805.pdf",
+        "pages": 5,
+        "title": "Phoneme-Level Contrastive Learning for User-Defined Keyword Spotting with Flexible Enrollment",
+        "archive_member": "PDF/eess/2412.20805_Phoneme-Level_Contrastive_Learning_for_User-Defined_Keyword_Spotting_with_Flexible_Enrollment.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-267",
+            "text": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+            "answer": "2; text enrollment and data augmentation.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20805/1/0.5050980,0.4878788,0.9266667,0.7887879",
+                "text": "To address these challenges, we introduce the Phoneme- Level Contrastive Learning (PLCL) approach. Building on recent advances in contrastive learning [25]–[29], PLCL pre- cisely aligns phonemes across both text and audio modalities within a unified representation space through contrastive learn- ing, while also enabling alignment between query and enrolled audio, thereby enhancing audio-audio consistency. Moreover, we construct a context-agnostic phoneme memory bank along- side a third-category discriminator to generate augmented hard negatives and improve text enrollment. Finally, to provide users with maximum flexibility, our verifier flexibly returns re- sults based on the selected enrollment method, including text- only, audio-only, and audio-text modality enrollment options. The implementation code are available at the Project page1. In summary, our contributions are as follows: 1) We propose the PLCL approach and reinforce robust phoneme-level alignment to achieve finer-grained alignment. 2) We achieve a context- agnostic phoneme memory bank to enhance text enrollment and data augmentation. 3) We develop a multimodal flexible enrollment keyword spotting system.",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.505098039,
+                  0.487878788,
+                  0.926666667,
+                  0.788787879
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.505098039,
+                      0.487878788,
+                      0.926666667,
+                      0.788787879
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 267
+          },
+          {
+            "id": "sciegqa-264",
+            "text": "Which similarity metric produces the similarity matrix, and what are the query, key, and value inputs to the self-attention that yields E^{at}?",
+            "answer": "Cosine similarity; M^{at}, M^{at}, M^{at}.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20805/3/0.0733333,0.2906061,0.4933333,0.4390909",
+                "text": "1) Text Enrollment KWS: When the user enrolls with text, we use the fine-grained constraints of PLCL to map text and speech to the same space and achieve fine-grained alignment, audio and text are automatically aligned without the need for forced alignment. A similarity matrix is then generated using cosine similarity. Context-agnostic phonemes are sampled from the memory bank and added to this matrix. Finally, we apply self-attention to the similarity matrix M at ∈RT t×T q. Eat = Self-Attention(M at, M at, M at) (4)",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.073333333,
+                  0.290606061,
+                  0.493333333,
+                  0.43909090900000003
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.073333333,
+                      0.290606061,
+                      0.493333333,
+                      0.43909090900000003
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 264
+          },
+          {
+            "id": "sciegqa-266",
+            "text": "After global averaging on audio frames, what dimensionality is stated for Ê^q?",
+            "answer": "R^{T^q×d}",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20805/2/0.0733333,0.4133333,0.4921569,0.9142424",
+                "text": "1) Audio-Text Phone-level Contrastive Learning: As shown in Fig. 1, during the training stage, we extract query audio features Eq ∈RT q×d and text features Et ∈RT t×d through their respective encoders and followed by a projection that maps these features into the same embedding space. T t and T q represent the length of the text and query audio frame, respectively, and d represents the frame dimension. The projection is trained through contrastive learning using positive paired audio-text data. We use the Montreal Forced Aligner [30] to perform forced alignment, providing precise audio frame alignment for each phoneme. By applying global averaging on these audio frames, we obtain audio features ˆEq ∈R ˆT q×d that match the length of the text frames. For a mini-batch, we concatenate all phonemes across the batch to obtain N phoneme samples. Paired audio-text phonemes are treated as positive examples, while all other phonemes within the batch serve as negative examples. This setup allows the model to learn distinct embeddings for phonemes by maximizing the similarity between positive pairs and minimizing it between negative pairs. Audio-text contrastive learning loss is as InfoNCE loss [31], [32], which is defined as follows: Lclat = − N X i=1 log exp(sim( ˆEq i , Et i)/τ) PN j=1 exp(sim( ˆEq i , Et j)/τ) (1) where sim( ˆEq i , Et i) is the cosine similarity between the audio phoneme and the text phoneme, and i represents the specific query example for which the loss is being calculated in the N phoneme samples. j iterates over all possible keys in the mini-batch, including the positive key and all negative keys where j ̸= i. τ is the temperature parameter.",
+                "annotated_page": 2,
+                "annotated_bbox": [
+                  0.073333333,
+                  0.41333333299999997,
+                  0.492156863,
+                  0.914242424
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 1,
+                    "bbox": [
+                      0.073333333,
+                      0.41333333299999997,
+                      0.492156863,
+                      0.914242424
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 266
+          }
+        ]
+      }
+    ]
+  },
+  "excluded_phase10": [
+    "2412.16977",
+    "2312.12645",
+    "2412.18823",
+    "2412.13786",
+    "2407.10577",
+    "2412.17966",
+    "2501.00038",
+    "2408.14349",
+    "2412.18955",
+    "2412.11719"
+  ],
+  "historical_questions_sha256": "24a2e34393b657367341e1e5fbff093d92aa8739f55d3804a7d6443f454d92d6"
+}

@@ -1,0 +1,621 @@
+{
+  "query": "What are the three stages in the training pipeline?",
+  "method": "paperrank-hybrid",
+  "model": {
+    "available_methods": [
+      "bm25",
+      "qwen",
+      "fusion",
+      "ablated",
+      "paperrank",
+      "paperrank-v2",
+      "paperrank-v2-uniform",
+      "paperrank-v2-pdf",
+      "qwen-hybrid",
+      "paperrank-hybrid"
+    ],
+    "default_method": "ablated",
+    "semantic_method": "qwen",
+    "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "embedding_device": "cuda",
+    "ranking_device": "cpu",
+    "model_path": "D:\\Projects\\PaperLens\\artifacts\\model\\paperrank.pt",
+    "semantic_backend": "Qwen/Qwen3-Embedding-0.6B",
+    "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "weights_loaded": [],
+    "embedding_available": true,
+    "stable_checkpoints": {
+      "paperrank": {
+        "name": "paperrank.pt",
+        "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+        "features": 6
+      },
+      "ablated": {
+        "name": "ablated.pt",
+        "weights_sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+        "features": 2
+      }
+    },
+    "v2": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+      "weights_loaded": false
+    },
+    "v2_uniform": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "weights_loaded": true
+    },
+    "v2_pdf": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "weights_loaded": true,
+      "profile": "reconstructed"
+    }
+  },
+  "serving": {
+    "method": "paperrank-hybrid",
+    "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "checkpoint": "selected_random_only.pt",
+    "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "feature_pipeline": "bm25-rrf-cross-encoder-v1",
+    "residual_alpha": 0.08,
+    "network": {
+      "variant": "b",
+      "alpha": 0.08,
+      "width": 64,
+      "projection": 32,
+      "dropout": 0.18,
+      "structure": false,
+      "residual": true
+    },
+    "profile": "reconstructed",
+    "budget": 30,
+    "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+    "reranker": {
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "files_sha256": {
+        "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+        "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+        "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+      "max_length": 1024,
+      "batch_size": 8,
+      "padding": "left",
+      "attention": "sdpa",
+      "dtype": "torch.bfloat16",
+      "device": "cuda",
+      "score": "last_position_logit_yes_minus_no_fp32_v1"
+    },
+    "uniform_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "selection_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+    "semantic_method": "paperrank-v2-uniform",
+    "rrf_k": 60,
+    "candidate_profile": "reconstructed",
+    "parser_profile": "2752705c143ac1d1b30cf861",
+    "embedding_runtime": {
+      "files_sha256": {
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "device": "cuda",
+      "namespace": {
+        "dtype": "torch.bfloat16",
+        "max_tokens": 512,
+        "model": "Qwen/Qwen3-Embedding-0.6B",
+        "pooling": "last_leftpad_norm_fp32_v1",
+        "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      }
+    },
+    "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+    "document_json_sha256": "caa2d36f03257081b2d6092ae6d74bb8cb744ad9b40d7429837552067a403381",
+    "candidate_sha256": "a322059371901c352f900351c19a31c0d55acc7142b4dcc7482244f34e91ab40",
+    "assembly_selection_sha256": "22906753fab1a8b78501aa3c52d4b1be7ca2667bd6ccd30cd3a2d744a87e862d",
+    "assembly": "before_rerank",
+    "assembled_sha256": "c5cce4f574d03d1c0bd5ead7811bba5231994c6cb5ada2e1609c06794e9cda1b",
+    "archive_sha256": "145c7994d5a2ce4249c35d62fb7ac3f31dbb79d0b3f9a1e26c4d8d8d21418138",
+    "assembly_max_tokens": 512,
+    "assembly_sha256": "50aa1d79014b4c5126185b71a2f6209aee3a231aee22f35789809dd2e3d2008b",
+    "assembly_ranking_sha256": "a7c37ffefe389cbf601735e62e1a9d0577419e04fef1a2e22fe18690d854bdf5"
+  },
+  "reconstruction": {
+    "mode": "reconstructed",
+    "raw_count": 83,
+    "candidate_count": 153,
+    "assembly": "before_rerank",
+    "base_count": 82
+  },
+  "results": [
+    {
+      "paragraph_id": "ca-group-p0005-0006",
+      "section_id": "b0005-0005",
+      "section_path": [
+        "5.1 Overall Framework"
+      ],
+      "text": "According to all the above analysis, our final pipeline to train Depth Anything V2 is clear (Figure 7). It consists of three steps:\n• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.\n• produce precise pseudo depth on large-scale unlabeled real images.\n• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step).",
+      "sources": [
+        {
+          "block_id": "b0005-0006",
+          "page_index": 5,
+          "bbox": [
+            0.171,
+            0.593,
+            0.827,
+            0.622
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0007",
+          "page_index": 5,
+          "bbox": [
+            0.216,
+            0.632,
+            0.828,
+            0.648
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0008",
+          "page_index": 5,
+          "bbox": [
+            0.216,
+            0.651,
+            0.677,
+            0.666
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0009",
+          "page_index": 5,
+          "bbox": [
+            0.216,
+            0.669,
+            0.826,
+            0.699
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 92,
+      "original_paragraph_ids": [
+        "p0005-0006",
+        "p0005-0007",
+        "p0005-0008",
+        "p0005-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0006",
+          "text": "According to all the above analysis, our final pipeline to train Depth Anything V2 is clear (Figure 7). It consists of three steps:",
+          "source": {
+            "block_id": "b0005-0006",
+            "page_index": 5,
+            "bbox": [
+              0.171,
+              0.593,
+              0.827,
+              0.622
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "lead",
+          "parent_block_id": "b0005-0006",
+          "anchor_ids": [
+            "p0005-0006"
+          ]
+        },
+        {
+          "block_id": "b0005-0007",
+          "text": "• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.",
+          "source": {
+            "block_id": "b0005-0007",
+            "page_index": 5,
+            "bbox": [
+              0.216,
+              0.632,
+              0.828,
+              0.648
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0005-0007",
+          "anchor_ids": [
+            "p0005-0007"
+          ]
+        },
+        {
+          "block_id": "b0005-0008",
+          "text": "• produce precise pseudo depth on large-scale unlabeled real images.",
+          "source": {
+            "block_id": "b0005-0008",
+            "page_index": 5,
+            "bbox": [
+              0.216,
+              0.651,
+              0.677,
+              0.666
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0005-0008",
+          "anchor_ids": [
+            "p0005-0008"
+          ]
+        },
+        {
+          "block_id": "b0005-0009",
+          "text": "• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step).",
+          "source": {
+            "block_id": "b0005-0009",
+            "page_index": 5,
+            "bbox": [
+              0.216,
+              0.669,
+              0.826,
+              0.699
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0005-0009",
+          "anchor_ids": [
+            "p0005-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0005-0007",
+      "context_text": "According to all the above analysis, our final pipeline to train Depth Anything V2 is clear (Figure 7). It consists of three steps:\n• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.\n• produce precise pseudo depth on large-scale unlabeled real images.\n• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step).",
+      "context_token_count": 92,
+      "context_paragraph_ids": [],
+      "assembly_role": "list_context",
+      "assembly_rules": [
+        "list_context"
+      ],
+      "assembly_group_id": "ca-group-p0005-0006",
+      "assembly_anchor_ids": [
+        "p0005-0006",
+        "p0005-0007",
+        "p0005-0008",
+        "p0005-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": 5.9375,
+      "retrieval": {
+        "bm25_rank": 1,
+        "semantic_rank": 1,
+        "rrf_score": 0.03278688524590164,
+        "fusion_rank": 1,
+        "anchor_id": "p0005-0006",
+        "anchor_fusion_rank": 1,
+        "reranker_score": 5.9375,
+        "final_rank": 1
+      }
+    },
+    {
+      "paragraph_id": "p0004-0007",
+      "section_id": "b0004-0006",
+      "section_path": [
+        "4 Key Role of Large-Scale Unlabeled Real Images"
+      ],
+      "text": "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model, based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with largescale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance of large-scale unlabeled real data. Here, in our special context of synthetic labeled images, we will demonstrate its indispensable role in more details from three perspectives.",
+      "sources": [
+        {
+          "block_id": "b0004-0007",
+          "page_index": 4,
+          "bbox": [
+            0.171,
+            0.739,
+            0.828,
+            0.825
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 112,
+      "original_paragraph_ids": [
+        "p0004-0007"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0007",
+          "text": "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model, based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with largescale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance of large-scale unlabeled real data. Here, in our special context of synthetic labeled images, we will demonstrate its indispensable role in more details from three perspectives.",
+          "source": {
+            "block_id": "b0004-0007",
+            "page_index": 4,
+            "bbox": [
+              0.171,
+              0.739,
+              0.828,
+              0.825
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0004-0007",
+          "anchor_ids": [
+            "p0004-0007"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0008",
+      "context_text": "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model, based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with largescale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance of large-scale unlabeled real data. Here, in our special context of synthetic labeled images, we will demonstrate its indispensable role in more details from three perspectives.",
+      "context_token_count": 112,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0004-0007",
+      "assembly_anchor_ids": [
+        "p0004-0007"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": 1.125,
+      "retrieval": {
+        "bm25_rank": 7,
+        "semantic_rank": 48,
+        "rrf_score": 0.02418463239358762,
+        "fusion_rank": 16,
+        "anchor_id": "p0004-0007",
+        "anchor_fusion_rank": 17,
+        "reranker_score": 1.125,
+        "final_rank": 2
+      }
+    },
+    {
+      "paragraph_id": "p0007-0008",
+      "section_id": "b0007-0007",
+      "section_path": [
+        "7.1 Implementation details"
+      ],
+      "text": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders. All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a random crop. When training the teacher model on synthetic images, we use a batch size of 64 for 160K iterations. In the third stage of training on pseudo-labeled real images, the model is trained with a batch size of 192 for 480K iterations. We use the Adam optimizer and set the learning rate of the encoder and the decoder as 5e-6 and 5e-5, respectively. In both training stages, we do not balance the training datasets, but simply concatenate them. The weight ratio of $\\mathcal{L}_{ssi}$ and $\\mathcal{L}_{gm}$ is set as 1:2.",
+      "sources": [
+        {
+          "block_id": "b0007-0008",
+          "page_index": 7,
+          "bbox": [
+            0.17,
+            0.642,
+            0.828,
+            0.742
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 202,
+      "original_paragraph_ids": [
+        "p0007-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0008",
+          "text": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders. All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a random crop. When training the teacher model on synthetic images, we use a batch size of 64 for 160K iterations. In the third stage of training on pseudo-labeled real images, the model is trained with a batch size of 192 for 480K iterations. We use the Adam optimizer and set the learning rate of the encoder and the decoder as 5e-6 and 5e-5, respectively. In both training stages, we do not balance the training datasets, but simply concatenate them. The weight ratio of $\\mathcal{L}_{ssi}$ and $\\mathcal{L}_{gm}$ is set as 1:2.",
+          "source": {
+            "block_id": "b0007-0008",
+            "page_index": 7,
+            "bbox": [
+              0.17,
+              0.642,
+              0.828,
+              0.742
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0007-0008",
+          "anchor_ids": [
+            "p0007-0008"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders. All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a random crop. When training the teacher model on synthetic images, we use a batch size of 64 for 160K iterations. In the third stage of training on pseudo-labeled real images, the model is trained with a batch size of 192 for 480K iterations. We use the Adam optimizer and set the learning rate of the encoder and the decoder as 5e-6 and 5e-5, respectively. In both training stages, we do not balance the training datasets, but simply concatenate them. The weight ratio of $\\mathcal{L}_{ssi}$ and $\\mathcal{L}_{gm}$ is set as 1:2.",
+      "context_token_count": 202,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0007-0008",
+      "assembly_anchor_ids": [
+        "p0007-0008"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": 0.625,
+      "retrieval": {
+        "bm25_rank": 2,
+        "semantic_rank": 4,
+        "rrf_score": 0.031754032258064516,
+        "fusion_rank": 3,
+        "anchor_id": "p0007-0008",
+        "anchor_fusion_rank": 3,
+        "reranker_score": 0.625,
+        "final_rank": 3
+      }
+    },
+    {
+      "paragraph_id": "p0002-0018",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "1 Introduction"
+      ],
+      "text": "Q3 [Section 4]: How to avoid the drawbacks of synthetic images and also amplify its advantages? A3: Scale up the teacher model that is solely trained on synthetic images, and then teach (smaller) student models via the bridge of large-scale pseudo-labeled real images.",
+      "sources": [
+        {
+          "block_id": "b0002-0018",
+          "page_index": 2,
+          "bbox": [
+            0.171,
+            0.569,
+            0.826,
+            0.614
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 59,
+      "original_paragraph_ids": [
+        "p0002-0018"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0018",
+          "text": "Q3 [Section 4]: How to avoid the drawbacks of synthetic images and also amplify its advantages? A3: Scale up the teacher model that is solely trained on synthetic images, and then teach (smaller) student models via the bridge of large-scale pseudo-labeled real images.",
+          "source": {
+            "block_id": "b0002-0018",
+            "page_index": 2,
+            "bbox": [
+              0.171,
+              0.569,
+              0.826,
+              0.614
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0002-0018",
+          "anchor_ids": [
+            "p0002-0018"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0017",
+      "next_paragraph_id": "p0002-0019",
+      "context_text": "Q3 [Section 4]: How to avoid the drawbacks of synthetic images and also amplify its advantages? A3: Scale up the teacher model that is solely trained on synthetic images, and then teach (smaller) student models via the bridge of large-scale pseudo-labeled real images.",
+      "context_token_count": 59,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0002-0018",
+      "assembly_anchor_ids": [
+        "p0002-0018"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -2.3125,
+      "retrieval": {
+        "bm25_rank": 66,
+        "semantic_rank": 13,
+        "rrf_score": 0.021635138073494237,
+        "fusion_rank": 28,
+        "anchor_id": "p0002-0018",
+        "anchor_fusion_rank": 30,
+        "reranker_score": -2.3125,
+        "final_rank": 4
+      }
+    },
+    {
+      "paragraph_id": "p0008-0009",
+      "section_id": "b0008-0008",
+      "section_path": [
+        "7.3 Fine-tuned to Metric Depth Estimation"
+      ],
+      "text": "To validate the generalization ability of our model, we transfer its encoder to the downstream metric depth estimation task. First, same as V1 [89], we follow the ZoeDepth [6] pipeline, but replace its MiDaS [7] encoder with our pre-trained encoder. As shown in Table 4, we achieve significant improvements over previous methods on both NYU-D and KITTI datasets. Notably, even our most lightweight model which is based on ViT-S, is superior to other models built on ViT-L [6].",
+      "sources": [
+        {
+          "block_id": "b0008-0009",
+          "page_index": 8,
+          "bbox": [
+            0.171,
+            0.607,
+            0.827,
+            0.679
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 113,
+      "original_paragraph_ids": [
+        "p0008-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0008-0009",
+          "text": "To validate the generalization ability of our model, we transfer its encoder to the downstream metric depth estimation task. First, same as V1 [89], we follow the ZoeDepth [6] pipeline, but replace its MiDaS [7] encoder with our pre-trained encoder. As shown in Table 4, we achieve significant improvements over previous methods on both NYU-D and KITTI datasets. Notably, even our most lightweight model which is based on ViT-S, is superior to other models built on ViT-L [6].",
+          "source": {
+            "block_id": "b0008-0009",
+            "page_index": 8,
+            "bbox": [
+              0.171,
+              0.607,
+              0.827,
+              0.679
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0008-0009",
+          "anchor_ids": [
+            "p0008-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0008-0010",
+      "context_text": "To validate the generalization ability of our model, we transfer its encoder to the downstream metric depth estimation task. First, same as V1 [89], we follow the ZoeDepth [6] pipeline, but replace its MiDaS [7] encoder with our pre-trained encoder. As shown in Table 4, we achieve significant improvements over previous methods on both NYU-D and KITTI datasets. Notably, even our most lightweight model which is based on ViT-S, is superior to other models built on ViT-L [6].",
+      "context_token_count": 113,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0008-0009",
+      "assembly_anchor_ids": [
+        "p0008-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -2.4375,
+      "retrieval": {
+        "bm25_rank": 9,
+        "semantic_rank": 12,
+        "rrf_score": 0.028381642512077296,
+        "fusion_rank": 5,
+        "anchor_id": "p0008-0009",
+        "anchor_fusion_rank": 5,
+        "reranker_score": -2.4375,
+        "final_rank": 5
+      }
+    }
+  ],
+  "shortlist_count": 30,
+  "cache_hit": false,
+  "timing_ms": 4086.4
+}
