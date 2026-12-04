@@ -1,0 +1,22 @@
+{
+  "source": "Published SciEGQA questions, answers and original gold crops. Manually decomposed by the assistant before any Phase 12 model scoring. Later text-only inspection is an assistant blind audit and does not constitute student annotation.",
+  "review": "Read each distinct top-one text against the question without viewing the method, rank, score or aggregate. Credit only facts supported by this evidence. For a sum or a hyphen count the reader may perform the calculation from the actual displayed terms. For a question asking which word was line-break hyphenated, require the split, the explicit fact, or other visible evidence of the original word break. Do not infer missing facts from the gold answer. Keep incomplete and failed projections.",
+  "points": {
+    "sciegqa-238": ["mBERT trained on 104 languages", "token representations go to a two-class layer"],
+    "sciegqa-920": ["cross-language adaptation across five languages, or the list of all five", "integrated language identification uses BERT or mBERT"],
+    "sciegqa-239": ["in balanced cases MOS increases", "the increase applies to both CS-TTS and CS-TTS Topline", "the comparator is the baseline model(s)"],
+    "sciegqa-921": ["ID CS 2 word EN is item 4", "EN CS 2 word ID is item 6 (together they sum to 10)"],
+    "sciegqa-256": ["the claim about FTQC is supported by the full set of citation numbers 6, 33, 37, 50, 53, 57, 65"],
+    "sciegqa-259": ["empty cells move", "they align with the auxiliary line", "the two data cells are then stored in the same line"],
+    "sciegqa-258": ["f is the varied ratio", "the range is zero through one", "the increment is 0.05"],
+    "sciegqa-257": ["multiplier density 87%", "multiplier execution-time overhead 6%", "SELECT density 92%", "SELECT execution-time overhead 7%"],
+    "sciegqa-119": ["TEM selects the two lists", "central section interacts during the decision tree process"],
+    "sciegqa-115": ["data layer also houses indexes and tables", "knowledge base stored on Apache Lucene Index"],
+    "sciegqa-118": ["previously provided information", "formalized coding rules", "knowledge-base derived inferences"],
+    "sciegqa-116": ["most serious or resource-intensive diagnosis", "during hospitalization or an inpatient encounter"],
+    "sciegqa-661": ["rotating-one-on-one (three hyphens) for final project presentations"],
+    "sciegqa-1237": ["another week or more", "another week or so"],
+    "sciegqa-665": ["Everything is split across two lines with a hyphen in the Demo Day instructions"],
+    "sciegqa-1586": ["students sit in their assigned seats each day", "practice using the computer to work with data every day"]
+  }
+}

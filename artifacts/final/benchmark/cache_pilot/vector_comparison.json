@@ -1,0 +1,7 @@
+{
+  "scope": "All matching vector keys in the two local caches at this pre-holdout audit, including any vectors other than development passages. No text or user data exported.",
+  "identical_vectors": 246,
+  "nonidentical_vectors": 439,
+  "max_abs_component_delta": 0.005345940589904785,
+  "median_abs_max_if_different": 0.002176254987716675
+}

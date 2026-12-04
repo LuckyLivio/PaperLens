@@ -1,0 +1,1950 @@
+{
+  "document": {
+    "id": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+    "name": "rouge-acl.pdf",
+    "state": "ready",
+    "created_at": "2026-12-04T04:43:21.854302+00:00",
+    "error": null,
+    "last_opened_at": "2026-12-04T04:43:21.885651+00:00",
+    "sample": false,
+    "cached": true,
+    "parser": {
+      "name": "MinerU",
+      "version": "4.3.0",
+      "tier": "basic",
+      "backend": "onnx",
+      "device": "cpu",
+      "model_source": "local",
+      "archive": "raw.zip",
+      "models": {
+        "repositories": [
+          {
+            "repository": "opendatalab/MinerU-4_models_onnx",
+            "revision": "de70e917d417d8bdee7b985f9431d52b35efcd23",
+            "assets": {
+              "Layout/PP-DocLayoutV2/inference.onnx": {
+                "bytes": 213963712,
+                "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+              },
+              "Layout/PP-DocLayoutV2/inference.yml": {
+                "bytes": 1482,
+                "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx": {
+                "bytes": 591263297,
+                "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml": {
+                "bytes": 2244564,
+                "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx": {
+                "bytes": 21159378,
+                "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml": {
+                "bytes": 150752,
+                "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx": {
+                "bytes": 1780590,
+                "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml": {
+                "bytes": 1068,
+                "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx": {
+                "bytes": 4769171,
+                "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml": {
+                "bytes": 711,
+                "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+              },
+              "Table/PP-LCNet_x1_0_table_cls.onnx": {
+                "bytes": 6776877,
+                "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+              },
+              "Table/slanet-plus.onnx": {
+                "bytes": 7758650,
+                "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+              },
+              "Table/unet.onnx": {
+                "bytes": 8335007,
+                "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+              }
+            }
+          }
+        ]
+      },
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_schema": "docvortex.middle",
+      "source_schema_version": "2.0",
+      "producer": {
+        "name": "mineru",
+        "version": "4.3.0"
+      },
+      "seconds": 225.532
+    },
+    "page_count": 8,
+    "formula_count": 122,
+    "table_count": 1,
+    "image_count": 3,
+    "elapsed_seconds": 225.532
+  },
+  "query": "What did Lin and Och find about using ROUGE-L, W, and S for automatic evaluation of machine translation?",
+  "method": "paperrank-v2-uniform",
+  "profile": "reconstructed",
+  "assembly": "off",
+  "results": [
+    {
+      "paragraph_id": "p0000-0011",
+      "section_id": "b0000-0007",
+      "section_path": [
+        "2 ROUGE-N: N-gram Co-Occurrence Statistics"
+      ],
+      "text": "It is clear that ROUGE-N is a recall-related measure because the denominator of the equation is the total sum of the number of n-grams occurring at the reference summary side. A closely related measure, BLEU, used in automatic evaluation of machine translation, is a precision-based measure. BLEU measures how well a candidate translation matches a set of reference translations by counting the percentage of n-grams in the candidate translation overlapping with the references. Please see Papineni et al. (2001) for details about BLEU.",
+      "sources": [
+        {
+          "block_id": "b0000-0011",
+          "page_index": 0,
+          "bbox": [
+            0.508,
+            0.685,
+            0.908,
+            0.85
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 110,
+      "original_paragraph_ids": [
+        "p0000-0011"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0011",
+          "text": "It is clear that ROUGE-N is a recall-related measure because the denominator of the equation is the total sum of the number of n-grams occurring at the reference summary side. A closely related measure, BLEU, used in automatic evaluation of machine translation, is a precision-based measure. BLEU measures how well a candidate translation matches a set of reference translations by counting the percentage of n-grams in the candidate translation overlapping with the references. Please see Papineni et al. (2001) for details about BLEU.",
+          "source": {
+            "block_id": "b0000-0011",
+            "page_index": 0,
+            "bbox": [
+              0.508,
+              0.685,
+              0.908,
+              0.85
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0000-0010",
+      "next_paragraph_id": "p0000-0012",
+      "context_text": "It is clear that ROUGE-N is a recall-related measure because the denominator of the equation is the total sum of the number of n-grams occurring at the reference summary side. A closely related measure, BLEU, used in automatic evaluation of machine translation, is a precision-based measure. BLEU measures how well a candidate translation matches a set of reference translations by counting the percentage of n-grams in the candidate translation overlapping with the references. Please see Papineni et al. (2001) for details about BLEU.",
+      "context_token_count": 110,
+      "context_paragraph_ids": [],
+      "score": 0.7313472628593445,
+      "comparison": {
+        "qwen_rank": 4,
+        "v2_rank": 1,
+        "qwen_cosine": 0.6796181201934814,
+        "residual": 0.05172913521528244
+      }
+    },
+    {
+      "paragraph_id": "p0002-0005",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "3.1 Sentence-Level LCS"
+      ],
+      "text": "We only consider ROUGE-2, i.e. N=2, for the purpose of explanation. Using S1 as the reference and S2 and S3 as the candidate summary sentences, S2 and S3 would have the same ROUGE-2 score, since they both have one bigram, i.e. “the gunman”. However, S2 and S3 have very different meanings. In the case of ROUGE-L, S2 has a score of $3 / 4 = 0 . 7 5$ and S3 has a score of $2 / 4 = 0 . 5$ , with $\\beta = 1$ . Therefore S2 is better than S3 according to ROUGE-L. This example also illustrated that ROUGE-L can work reliably at sentence level.",
+      "sources": [
+        {
+          "block_id": "b0002-0005",
+          "page_index": 2,
+          "bbox": [
+            0.089,
+            0.306,
+            0.489,
+            0.471
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 167,
+      "original_paragraph_ids": [
+        "p0002-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0005",
+          "text": "We only consider ROUGE-2, i.e. N=2, for the purpose of explanation. Using S1 as the reference and S2 and S3 as the candidate summary sentences, S2 and S3 would have the same ROUGE-2 score, since they both have one bigram, i.e. “the gunman”. However, S2 and S3 have very different meanings. In the case of ROUGE-L, S2 has a score of $3 / 4 = 0 . 7 5$ and S3 has a score of $2 / 4 = 0 . 5$ , with $\\beta = 1$ . Therefore S2 is better than S3 according to ROUGE-L. This example also illustrated that ROUGE-L can work reliably at sentence level.",
+          "source": {
+            "block_id": "b0002-0005",
+            "page_index": 2,
+            "bbox": [
+              0.089,
+              0.306,
+              0.489,
+              0.471
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0004",
+      "next_paragraph_id": "p0002-0006",
+      "context_text": "We only consider ROUGE-2, i.e. N=2, for the purpose of explanation. Using S1 as the reference and S2 and S3 as the candidate summary sentences, S2 and S3 would have the same ROUGE-2 score, since they both have one bigram, i.e. “the gunman”. However, S2 and S3 have very different meanings. In the case of ROUGE-L, S2 has a score of $3 / 4 = 0 . 7 5$ and S3 has a score of $2 / 4 = 0 . 5$ , with $\\beta = 1$ . Therefore S2 is better than S3 according to ROUGE-L. This example also illustrated that ROUGE-L can work reliably at sentence level.",
+      "context_token_count": 167,
+      "context_paragraph_ids": [],
+      "score": 0.6963984370231628,
+      "comparison": {
+        "qwen_rank": 2,
+        "v2_rank": 2,
+        "qwen_cosine": 0.6935700178146362,
+        "residual": 0.0028284250292927027
+      }
+    },
+    {
+      "paragraph_id": "p0004-0011",
+      "section_id": "b0004-0010",
+      "section_path": [
+        "5.1 ROUGE-SU: Extension of ROUGE-S"
+      ],
+      "text": "One potential problem for ROUGE-S is that it does not give any credit to a candidate sentence if the sentence does not have any word pair co-occurring with its references. For example, the following sentence has a ROUGE-S score of zero:",
+      "sources": [
+        {
+          "block_id": "b0004-0011",
+          "page_index": 4,
+          "bbox": [
+            0.508,
+            0.092,
+            0.909,
+            0.169
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 52,
+      "original_paragraph_ids": [
+        "p0004-0011"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0011",
+          "text": "One potential problem for ROUGE-S is that it does not give any credit to a candidate sentence if the sentence does not have any word pair co-occurring with its references. For example, the following sentence has a ROUGE-S score of zero:",
+          "source": {
+            "block_id": "b0004-0011",
+            "page_index": 4,
+            "bbox": [
+              0.508,
+              0.092,
+              0.909,
+              0.169
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "One potential problem for ROUGE-S is that it does not give any credit to a candidate sentence if the sentence does not have any word pair co-occurring with its references. For example, the following sentence has a ROUGE-S score of zero:",
+      "context_token_count": 52,
+      "context_paragraph_ids": [],
+      "score": 0.6887341737747192,
+      "comparison": {
+        "qwen_rank": 8,
+        "v2_rank": 3,
+        "qwen_cosine": 0.635122537612915,
+        "residual": 0.05361161008477211
+      }
+    },
+    {
+      "paragraph_id": "r-p0006-0010",
+      "section_id": "b0006-0008",
+      "section_path": [
+        "7 Conclusions"
+      ],
+      "text": "In summary, we showed that the ROUGE package could be used effectively in automatic evaluation of summaries. In a separate study (Lin and Och, 2004), ROUGE-L, W, and S were also shown to be very effective in automatic evaluation of machine translation. The stability and reliability of ROUGE at different sample sizes was reported by the author in (Lin, 2004). However, how to achieve high correlation with human judgments in multi-document summarization tasks as ROUGE already did in single document summarization tasks is still an open research topic.",
+      "sources": [
+        {
+          "block_id": "b0006-0010",
+          "page_index": 6,
+          "bbox": [
+            0.508,
+            0.882,
+            0.91,
+            0.927
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0007-0000",
+          "page_index": 7,
+          "bbox": [
+            0.09,
+            0.066,
+            0.489,
+            0.203
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 119,
+      "original_paragraph_ids": [
+        "p0006-0010",
+        "p0007-0000"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0010",
+          "text": "In summary, we showed that the ROUGE package could be used effectively in automatic evaluation of summaries. In a separate study (Lin and Och, 2004),",
+          "source": {
+            "block_id": "b0006-0010",
+            "page_index": 6,
+            "bbox": [
+              0.508,
+              0.882,
+              0.91,
+              0.927
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0007-0000",
+          "text": "ROUGE-L, W, and S were also shown to be very effective in automatic evaluation of machine translation. The stability and reliability of ROUGE at different sample sizes was reported by the author in (Lin, 2004). However, how to achieve high correlation with human judgments in multi-document summarization tasks as ROUGE already did in single document summarization tasks is still an open research topic.",
+          "source": {
+            "block_id": "b0007-0000",
+            "page_index": 7,
+            "bbox": [
+              0.09,
+              0.066,
+              0.489,
+              0.203
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [
+        "join_next_page"
+      ],
+      "previous_paragraph_id": "p0006-0009",
+      "next_paragraph_id": null,
+      "context_text": "In summary, we showed that the ROUGE package could be used effectively in automatic evaluation of summaries. In a separate study (Lin and Och, 2004), ROUGE-L, W, and S were also shown to be very effective in automatic evaluation of machine translation. The stability and reliability of ROUGE at different sample sizes was reported by the author in (Lin, 2004). However, how to achieve high correlation with human judgments in multi-document summarization tasks as ROUGE already did in single document summarization tasks is still an open research topic.",
+      "context_token_count": 119,
+      "context_paragraph_ids": [],
+      "score": 0.6703131198883057,
+      "comparison": {
+        "qwen_rank": 1,
+        "v2_rank": 4,
+        "qwen_cosine": 0.7472281455993652,
+        "residual": -0.07691502571105957
+      }
+    },
+    {
+      "paragraph_id": "p0005-0009",
+      "section_id": "b0004-0014",
+      "section_path": [
+        "6 Evaluations of ROUGE"
+      ],
+      "text": "Table 2 shows the correlation analysis results on the DUC 2003 single document very short summary data. We found that ROUGE-1, ROUGE-L, ROUGE- SU4 and 9, and ROUGE-W were very good measures in this category, ROUGE-N with N > 1 performed significantly worse than all other measures, and exclusion of stopwords improved performance in general except for ROUGE-1. Due to the large number of samples (624) in this data set, using multiple references did not improve correlations.",
+      "sources": [
+        {
+          "block_id": "b0005-0009",
+          "page_index": 5,
+          "bbox": [
+            0.508,
+            0.787,
+            0.909,
+            0.835
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0006-0003",
+          "page_index": 6,
+          "bbox": [
+            0.089,
+            0.392,
+            0.488,
+            0.497
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 114,
+      "original_paragraph_ids": [
+        "p0005-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0009",
+          "text": "Table 2 shows the correlation analysis results on the DUC 2003 single document very short summary data. We found that ROUGE-1, ROUGE-L, ROUGE-",
+          "source": {
+            "block_id": "b0005-0009",
+            "page_index": 5,
+            "bbox": [
+              0.508,
+              0.787,
+              0.909,
+              0.835
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0006-0003",
+          "text": "SU4 and 9, and ROUGE-W were very good measures in this category, ROUGE-N with N > 1 performed significantly worse than all other measures, and exclusion of stopwords improved performance in general except for ROUGE-1. Due to the large number of samples (624) in this data set, using multiple references did not improve correlations.",
+          "source": {
+            "block_id": "b0006-0003",
+            "page_index": 6,
+            "bbox": [
+              0.089,
+              0.392,
+              0.488,
+              0.497
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0008",
+      "next_paragraph_id": "p0006-0004",
+      "context_text": "Table 2 shows the correlation analysis results on the DUC 2003 single document very short summary data. We found that ROUGE-1, ROUGE-L, ROUGE- SU4 and 9, and ROUGE-W were very good measures in this category, ROUGE-N with N > 1 performed significantly worse than all other measures, and exclusion of stopwords improved performance in general except for ROUGE-1. Due to the large number of samples (624) in this data set, using multiple references did not improve correlations.",
+      "context_token_count": 114,
+      "context_paragraph_ids": [],
+      "score": 0.645069420337677,
+      "comparison": {
+        "qwen_rank": 18,
+        "v2_rank": 5,
+        "qwen_cosine": 0.6019469499588013,
+        "residual": 0.04312248155474663
+      }
+    },
+    {
+      "paragraph_id": "p0005-0007",
+      "section_id": "b0004-0014",
+      "section_path": [
+        "6 Evaluations of ROUGE"
+      ],
+      "text": "17 ROUGE measures were tested for each run using ROUGE evaluation package v1.2.1: ROUGE-N with N = 1 to 9, ROUGE-L, ROUGE-W with weighting factor a = 1.2, ROUGE-S and ROUGE-SU with maximum skip distance $d _ { \\mathit { s k i p } } = 1 , 4 ,$ and 9. Due to limitation of space, we only report correlation analysis results based on Pearson’s correlation coefficient. Correlation analyses based on Spearman’s and Kendall’s correlation coefficients are tracking Pearson’s very closely and will be posted later at the ROUGE website5for reference. The critical value6 for Pearson’s correlation is 0.632 at 95% confidence with 8 degrees of freedom.",
+      "sources": [
+        {
+          "block_id": "b0005-0007",
+          "page_index": 5,
+          "bbox": [
+            0.508,
+            0.336,
+            0.909,
+            0.533
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 169,
+      "original_paragraph_ids": [
+        "p0005-0007"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0007",
+          "text": "17 ROUGE measures were tested for each run using ROUGE evaluation package v1.2.1: ROUGE-N with N = 1 to 9, ROUGE-L, ROUGE-W with weighting factor a = 1.2, ROUGE-S and ROUGE-SU with maximum skip distance $d _ { \\mathit { s k i p } } = 1 , 4 ,$ and 9. Due to limitation of space, we only report correlation analysis results based on Pearson’s correlation coefficient. Correlation analyses based on Spearman’s and Kendall’s correlation coefficients are tracking Pearson’s very closely and will be posted later at the ROUGE website5for reference. The critical value6 for Pearson’s correlation is 0.632 at 95% confidence with 8 degrees of freedom.",
+          "source": {
+            "block_id": "b0005-0007",
+            "page_index": 5,
+            "bbox": [
+              0.508,
+              0.336,
+              0.909,
+              0.533
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0005",
+      "next_paragraph_id": "p0005-0008",
+      "context_text": "17 ROUGE measures were tested for each run using ROUGE evaluation package v1.2.1: ROUGE-N with N = 1 to 9, ROUGE-L, ROUGE-W with weighting factor a = 1.2, ROUGE-S and ROUGE-SU with maximum skip distance $d _ { \\mathit { s k i p } } = 1 , 4 ,$ and 9. Due to limitation of space, we only report correlation analysis results based on Pearson’s correlation coefficient. Correlation analyses based on Spearman’s and Kendall’s correlation coefficients are tracking Pearson’s very closely and will be posted later at the ROUGE website5for reference. The critical value6 for Pearson’s correlation is 0.632 at 95% confidence with 8 degrees of freedom.",
+      "context_token_count": 169,
+      "context_paragraph_ids": [],
+      "score": 0.63890540599823,
+      "comparison": {
+        "qwen_rank": 13,
+        "v2_rank": 6,
+        "qwen_cosine": 0.6254535913467407,
+        "residual": 0.013451837934553623
+      }
+    },
+    {
+      "paragraph_id": "p0000-0005",
+      "section_id": "b0000-0004",
+      "section_path": [
+        "1 Introduction"
+      ],
+      "text": "Traditionally evaluation of summarization involves human judgments of different quality metrics, for example, coherence, conciseness, grammaticality, readability, and content (Mani, 2001). However, even simple manual evaluation of summaries on a large scale over a few linguistic quality questions and content coverage as in the Document Understanding Conference (DUC) (Over and Yen, 2003) would require over 3,000 hours of human efforts. This is very expensive and difficult to conduct in a frequent basis. Therefore, how to evaluate summaries automatically has drawn a lot of attention in the summarization research community in recent years. For example, Saggion et al. (2002) proposed three content-based evaluation methods that measure similarity between summaries. These methods are: cosine similarity, unit overlap (i.e. unigram or bigram), and longest common subsequence. However, they did not show how the results of these automatic evaluation methods correlate to human judgments. Following the successful application of automatic evaluation methods, such as BLEU (Papineni et al., 2001), in machine translation evaluation, Lin and Hovy (2003) showed that methods similar to BLEU, i.e. n-gram co-occurrence statistics, could be applied to evaluate summaries. In this paper, we introduce a package, ROUGE, for automatic evaluation of summaries and its evaluations. ROUGE stands for Recall-Oriented Understudy for Gisting Evaluation. It includes several automatic evaluation methods that measure the similarity between summaries. We describe ROUGE-N in Section 2, ROUGE-L in Section 3, ROUGE-W in Section 4, and ROUGE-S in Section 5. Section 6 shows how these measures correlate with human judgments using DUC 2001, 2002, and 2003 data. Section 7 concludes this paper and discusses future directions.",
+      "sources": [
+        {
+          "block_id": "b0000-0005",
+          "page_index": 0,
+          "bbox": [
+            0.089,
+            0.542,
+            0.489,
+            0.906
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0000-0006",
+          "page_index": 0,
+          "bbox": [
+            0.508,
+            0.235,
+            0.909,
+            0.432
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 404,
+      "original_paragraph_ids": [
+        "p0000-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0005",
+          "text": "Traditionally evaluation of summarization involves human judgments of different quality metrics, for example, coherence, conciseness, grammaticality, readability, and content (Mani, 2001). However, even simple manual evaluation of summaries on a large scale over a few linguistic quality questions and content coverage as in the Document Understanding Conference (DUC) (Over and Yen, 2003) would require over 3,000 hours of human efforts. This is very expensive and difficult to conduct in a frequent basis. Therefore, how to evaluate summaries automatically has drawn a lot of attention in the summarization research community in recent years. For example, Saggion et al. (2002) proposed three content-based evaluation methods that measure similarity between summaries. These methods are: cosine similarity, unit overlap (i.e. unigram or bigram), and longest common subsequence. However, they did not show how the results of these automatic evaluation methods correlate to human judgments. Following the successful application of automatic evaluation methods, such as BLEU (Papineni et al., 2001), in machine translation evaluation, Lin and Hovy (2003) showed that methods similar to BLEU,",
+          "source": {
+            "block_id": "b0000-0005",
+            "page_index": 0,
+            "bbox": [
+              0.089,
+              0.542,
+              0.489,
+              0.906
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0000-0006",
+          "text": "i.e. n-gram co-occurrence statistics, could be applied to evaluate summaries. In this paper, we introduce a package, ROUGE, for automatic evaluation of summaries and its evaluations. ROUGE stands for Recall-Oriented Understudy for Gisting Evaluation. It includes several automatic evaluation methods that measure the similarity between summaries. We describe ROUGE-N in Section 2, ROUGE-L in Section 3, ROUGE-W in Section 4, and ROUGE-S in Section 5. Section 6 shows how these measures correlate with human judgments using DUC 2001, 2002, and 2003 data. Section 7 concludes this paper and discusses future directions.",
+          "source": {
+            "block_id": "b0000-0006",
+            "page_index": 0,
+            "bbox": [
+              0.508,
+              0.235,
+              0.909,
+              0.432
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Traditionally evaluation of summarization involves human judgments of different quality metrics, for example, coherence, conciseness, grammaticality, readability, and content (Mani, 2001). However, even simple manual evaluation of summaries on a large scale over a few linguistic quality questions and content coverage as in the Document Understanding Conference (DUC) (Over and Yen, 2003) would require over 3,000 hours of human efforts. This is very expensive and difficult to conduct in a frequent basis. Therefore, how to evaluate summaries automatically has drawn a lot of attention in the summarization research community in recent years. For example, Saggion et al. (2002) proposed three content-based evaluation methods that measure similarity between summaries. These methods are: cosine similarity, unit overlap (i.e. unigram or bigram), and longest common subsequence. However, they did not show how the results of these automatic evaluation methods correlate to human judgments. Following the successful application of automatic evaluation methods, such as BLEU (Papineni et al., 2001), in machine translation evaluation, Lin and Hovy (2003) showed that methods similar to BLEU, i.e. n-gram co-occurrence statistics, could be applied to evaluate summaries. In this paper, we introduce a package, ROUGE, for automatic evaluation of summaries and its evaluations. ROUGE stands for Recall-Oriented Understudy for Gisting Evaluation. It includes several automatic evaluation methods that measure the similarity between summaries. We describe ROUGE-N in Section 2, ROUGE-L in Section 3, ROUGE-W in Section 4, and ROUGE-S in Section 5. Section 6 shows how these measures correlate with human judgments using DUC 2001, 2002, and 2003 data. Section 7 concludes this paper and discusses future directions.",
+      "context_token_count": 404,
+      "context_paragraph_ids": [],
+      "score": 0.638015627861023,
+      "comparison": {
+        "qwen_rank": 7,
+        "v2_rank": 7,
+        "qwen_cosine": 0.635909378528595,
+        "residual": 0.0021062258165329695
+      }
+    },
+    {
+      "paragraph_id": "p0000-0003",
+      "section_id": "b0000-0002",
+      "section_path": [
+        "Abstract"
+      ],
+      "text": "ROUGE stands for Recall-Oriented Understudy for Gisting Evaluation. It includes measures to automatically determine the quality of a summary by comparing it to other (ideal) summaries created by humans. The measures count the number of overlapping units such as n-gram, word sequences, and word pairs between the computer-generated summary to be evaluated and the ideal summaries created by humans. This paper introduces four different ROUGE measures: ROUGE-N, ROUGE-L, ROUGE-W, and ROUGE-S included in the ROUGE summarization evaluation package and their evaluatio ns. Three of them have been used in the Document Understanding Conference (DUC) 2004, a large-scale summarization evaluation sponsored by NIST.",
+      "sources": [
+        {
+          "block_id": "b0000-0003",
+          "page_index": 0,
+          "bbox": [
+            0.09,
+            0.277,
+            0.488,
+            0.506
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 148,
+      "original_paragraph_ids": [
+        "p0000-0003"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0003",
+          "text": "ROUGE stands for Recall-Oriented Understudy for Gisting Evaluation. It includes measures to automatically determine the quality of a summary by comparing it to other (ideal) summaries created by humans. The measures count the number of overlapping units such as n-gram, word sequences, and word pairs between the computer-generated summary to be evaluated and the ideal summaries created by humans. This paper introduces four different ROUGE measures: ROUGE-N, ROUGE-L, ROUGE-W, and ROUGE-S included in the ROUGE summarization evaluation package and their evaluatio ns. Three of them have been used in the Document Understanding Conference (DUC) 2004, a large-scale summarization evaluation sponsored by NIST.",
+          "source": {
+            "block_id": "b0000-0003",
+            "page_index": 0,
+            "bbox": [
+              0.09,
+              0.277,
+              0.488,
+              0.506
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "ROUGE stands for Recall-Oriented Understudy for Gisting Evaluation. It includes measures to automatically determine the quality of a summary by comparing it to other (ideal) summaries created by humans. The measures count the number of overlapping units such as n-gram, word sequences, and word pairs between the computer-generated summary to be evaluated and the ideal summaries created by humans. This paper introduces four different ROUGE measures: ROUGE-N, ROUGE-L, ROUGE-W, and ROUGE-S included in the ROUGE summarization evaluation package and their evaluatio ns. Three of them have been used in the Document Understanding Conference (DUC) 2004, a large-scale summarization evaluation sponsored by NIST.",
+      "context_token_count": 148,
+      "context_paragraph_ids": [],
+      "score": 0.6355670094490051,
+      "comparison": {
+        "qwen_rank": 5,
+        "v2_rank": 8,
+        "qwen_cosine": 0.6571961045265198,
+        "residual": -0.02162911929190159
+      }
+    },
+    {
+      "paragraph_id": "p0001-0016",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "3.1 Sentence-Level LCS"
+      ],
+      "text": "ROUGE-L as defined in Equation 4 has the property that its value is less than or equal to the min imum of unigram F-measure of X and Y. Unigram recall reflects the proportion of words in X (reference summary sentence) that are also present in Y (candidate summary sentence); while unigram pre-cision is the proportion of words in Y that are also in X. Unigram recall and precision count all co-occurring words regardless their orders; while ROUGE-L counts only in-sequence co-occurrences.",
+      "sources": [
+        {
+          "block_id": "b0001-0016",
+          "page_index": 1,
+          "bbox": [
+            0.508,
+            0.882,
+            0.906,
+            0.929
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0002-0000",
+          "page_index": 2,
+          "bbox": [
+            0.089,
+            0.066,
+            0.489,
+            0.171
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 112,
+      "original_paragraph_ids": [
+        "p0001-0016"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0016",
+          "text": "ROUGE-L as defined in Equation 4 has the property that its value is less than or equal to the min imum of unigram F-measure of X and Y. Unigram",
+          "source": {
+            "block_id": "b0001-0016",
+            "page_index": 1,
+            "bbox": [
+              0.508,
+              0.882,
+              0.906,
+              0.929
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0002-0000",
+          "text": "recall reflects the proportion of words in X (reference summary sentence) that are also present in Y (candidate summary sentence); while unigram pre-cision is the proportion of words in Y that are also in X. Unigram recall and precision count all co-occurring words regardless their orders; while ROUGE-L counts only in-sequence co-occurrences.",
+          "source": {
+            "block_id": "b0002-0000",
+            "page_index": 2,
+            "bbox": [
+              0.089,
+              0.066,
+              0.489,
+              0.171
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0015",
+      "next_paragraph_id": "p0002-0001",
+      "context_text": "ROUGE-L as defined in Equation 4 has the property that its value is less than or equal to the min imum of unigram F-measure of X and Y. Unigram recall reflects the proportion of words in X (reference summary sentence) that are also present in Y (candidate summary sentence); while unigram pre-cision is the proportion of words in Y that are also in X. Unigram recall and precision count all co-occurring words regardless their orders; while ROUGE-L counts only in-sequence co-occurrences.",
+      "context_token_count": 112,
+      "context_paragraph_ids": [],
+      "score": 0.6302676796913147,
+      "comparison": {
+        "qwen_rank": 14,
+        "v2_rank": 9,
+        "qwen_cosine": 0.620464563369751,
+        "residual": 0.009803100489079952
+      }
+    },
+    {
+      "paragraph_id": "p0002-0008",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "3.1 Sentence-Level LCS"
+      ],
+      "text": "Using S1 as its reference, LCS counts either “the gunman” or “police killed”, but not both; therefore, S4 has the same ROUGE-L score as S3. ROUGE-2 would prefer S4 than S3.",
+      "sources": [
+        {
+          "block_id": "b0002-0008",
+          "page_index": 2,
+          "bbox": [
+            0.09,
+            0.561,
+            0.489,
+            0.623
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 52,
+      "original_paragraph_ids": [
+        "p0002-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0008",
+          "text": "Using S1 as its reference, LCS counts either “the gunman” or “police killed”, but not both; therefore, S4 has the same ROUGE-L score as S3. ROUGE-2 would prefer S4 than S3.",
+          "source": {
+            "block_id": "b0002-0008",
+            "page_index": 2,
+            "bbox": [
+              0.09,
+              0.561,
+              0.489,
+              0.623
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0007",
+      "next_paragraph_id": null,
+      "context_text": "Using S1 as its reference, LCS counts either “the gunman” or “police killed”, but not both; therefore, S4 has the same ROUGE-L score as S3. ROUGE-2 would prefer S4 than S3.",
+      "context_token_count": 52,
+      "context_paragraph_ids": [],
+      "score": 0.6278006434440613,
+      "comparison": {
+        "qwen_rank": 3,
+        "v2_rank": 10,
+        "qwen_cosine": 0.6834144592285156,
+        "residual": -0.05561380088329315
+      }
+    },
+    {
+      "paragraph_id": "p0002-0025",
+      "section_id": "b0002-0015",
+      "section_path": [
+        "3.3 ROUGE-L vs. Normalized Pairwise LCS"
+      ],
+      "text": "Equation 12 shows that normalized pairwise LCS as defined in Radev et al. (2002) and implemented in MEAD is also a F-measure with $\\beta = 1$ . Sentencelevel normalized pairwise LCS is the same as ROUGE-L with $\\beta = 1$ . Besides setting $\\beta = 1$ , summary-level normalized pairwise LCS is different from ROUGE-L in how a sentence gets its LCS score from its references. Normalized pairwise LCS takes the best LCS score while ROUGE-L takes the union LCS score.",
+      "sources": [
+        {
+          "block_id": "b0002-0025",
+          "page_index": 2,
+          "bbox": [
+            0.508,
+            0.798,
+            0.908,
+            0.92
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0003-0000",
+          "page_index": 3,
+          "bbox": [
+            0.089,
+            0.065,
+            0.487,
+            0.097
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 116,
+      "original_paragraph_ids": [
+        "p0002-0025"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0025",
+          "text": "Equation 12 shows that normalized pairwise LCS as defined in Radev et al. (2002) and implemented in MEAD is also a F-measure with $\\beta = 1$ . Sentencelevel normalized pairwise LCS is the same as ROUGE-L with $\\beta = 1$ . Besides setting $\\beta = 1$ , summary-level normalized pairwise LCS is different from ROUGE-L in how a sentence gets its LCS score from its references. Normalized pairwise LCS takes",
+          "source": {
+            "block_id": "b0002-0025",
+            "page_index": 2,
+            "bbox": [
+              0.508,
+              0.798,
+              0.908,
+              0.92
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0003-0000",
+          "text": "the best LCS score while ROUGE-L takes the union LCS score.",
+          "source": {
+            "block_id": "b0003-0000",
+            "page_index": 3,
+            "bbox": [
+              0.089,
+              0.065,
+              0.487,
+              0.097
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0023",
+      "next_paragraph_id": null,
+      "context_text": "Equation 12 shows that normalized pairwise LCS as defined in Radev et al. (2002) and implemented in MEAD is also a F-measure with $\\beta = 1$ . Sentencelevel normalized pairwise LCS is the same as ROUGE-L with $\\beta = 1$ . Besides setting $\\beta = 1$ , summary-level normalized pairwise LCS is different from ROUGE-L in how a sentence gets its LCS score from its references. Normalized pairwise LCS takes the best LCS score while ROUGE-L takes the union LCS score.",
+      "context_token_count": 116,
+      "context_paragraph_ids": [],
+      "score": 0.605394721031189,
+      "comparison": {
+        "qwen_rank": 21,
+        "v2_rank": 11,
+        "qwen_cosine": 0.5929219722747803,
+        "residual": 0.012472736649215221
+      }
+    },
+    {
+      "paragraph_id": "p0000-0008",
+      "section_id": "b0000-0007",
+      "section_path": [
+        "2 ROUGE-N: N-gram Co-Occurrence Statistics"
+      ],
+      "text": "Formally, ROUGE-N is an n-gram recall between a candidate summary and a set of reference summaries. ROUGE-N is computed as follows:",
+      "sources": [
+        {
+          "block_id": "b0000-0008",
+          "page_index": 0,
+          "bbox": [
+            0.508,
+            0.469,
+            0.907,
+            0.516
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 32,
+      "original_paragraph_ids": [
+        "p0000-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0008",
+          "text": "Formally, ROUGE-N is an n-gram recall between a candidate summary and a set of reference summaries. ROUGE-N is computed as follows:",
+          "source": {
+            "block_id": "b0000-0008",
+            "page_index": 0,
+            "bbox": [
+              0.508,
+              0.469,
+              0.907,
+              0.516
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0000-0010",
+      "context_text": "Formally, ROUGE-N is an n-gram recall between a candidate summary and a set of reference summaries. ROUGE-N is computed as follows:",
+      "context_token_count": 32,
+      "context_paragraph_ids": [],
+      "score": 0.6019920110702515,
+      "comparison": {
+        "qwen_rank": 26,
+        "v2_rank": 12,
+        "qwen_cosine": 0.5413705110549927,
+        "residual": 0.060621511191129684
+      }
+    },
+    {
+      "paragraph_id": "p0006-0009",
+      "section_id": "b0006-0008",
+      "section_path": [
+        "7 Conclusions"
+      ],
+      "text": "In this paper, we introduced ROUGE, an automatic evaluation package for summarization, and conducted comprehensive evaluations of the automatic measures included in the ROUGE package using three years of DUC data. To check the significance of the results, we estimated confidence intervals of correlations using bootstrap resampling. We found that (1) ROUGE-2, ROUGE-L, ROUGE-W, and ROUGE-S worked well in single document summarization tasks, (2) ROUGE-1, ROUGE-L, ROUGE-W, ROUGE-SU4, and ROUGE-SU9 performed great in evaluating very short summaries (or headline-like summaries), (3) correlation of high 90% was hard to achieve for multi-document summarization tasks but ROUGE-1, ROUGE-2, ROUGE-S4, ROUGE-S9, ROUGE-SU4, and ROUGE-SU9 worked reasonably well when stopwords were excluded from matching, (4) exclusion of stopwords usually improved correlation, and (5) correlations to human judgments were increased by using multiple references.",
+      "sources": [
+        {
+          "block_id": "b0006-0009",
+          "page_index": 6,
+          "bbox": [
+            0.508,
+            0.581,
+            0.909,
+            0.882
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 220,
+      "original_paragraph_ids": [
+        "p0006-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0009",
+          "text": "In this paper, we introduced ROUGE, an automatic evaluation package for summarization, and conducted comprehensive evaluations of the automatic measures included in the ROUGE package using three years of DUC data. To check the significance of the results, we estimated confidence intervals of correlations using bootstrap resampling. We found that (1) ROUGE-2, ROUGE-L, ROUGE-W, and ROUGE-S worked well in single document summarization tasks, (2) ROUGE-1, ROUGE-L, ROUGE-W, ROUGE-SU4, and ROUGE-SU9 performed great in evaluating very short summaries (or headline-like summaries), (3) correlation of high 90% was hard to achieve for multi-document summarization tasks but ROUGE-1, ROUGE-2, ROUGE-S4, ROUGE-S9, ROUGE-SU4, and ROUGE-SU9 worked reasonably well when stopwords were excluded from matching, (4) exclusion of stopwords usually improved correlation, and (5) correlations to human judgments were increased by using multiple references.",
+          "source": {
+            "block_id": "b0006-0009",
+            "page_index": 6,
+            "bbox": [
+              0.508,
+              0.581,
+              0.909,
+              0.882
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "r-p0006-0010",
+      "context_text": "In this paper, we introduced ROUGE, an automatic evaluation package for summarization, and conducted comprehensive evaluations of the automatic measures included in the ROUGE package using three years of DUC data. To check the significance of the results, we estimated confidence intervals of correlations using bootstrap resampling. We found that (1) ROUGE-2, ROUGE-L, ROUGE-W, and ROUGE-S worked well in single document summarization tasks, (2) ROUGE-1, ROUGE-L, ROUGE-W, ROUGE-SU4, and ROUGE-SU9 performed great in evaluating very short summaries (or headline-like summaries), (3) correlation of high 90% was hard to achieve for multi-document summarization tasks but ROUGE-1, ROUGE-2, ROUGE-S4, ROUGE-S9, ROUGE-SU4, and ROUGE-SU9 worked reasonably well when stopwords were excluded from matching, (4) exclusion of stopwords usually improved correlation, and (5) correlations to human judgments were increased by using multiple references.",
+      "context_token_count": 220,
+      "context_paragraph_ids": [],
+      "score": 0.5996189713478088,
+      "comparison": {
+        "qwen_rank": 12,
+        "v2_rank": 13,
+        "qwen_cosine": 0.6275873184204102,
+        "residual": -0.02796836569905281
+      }
+    },
+    {
+      "paragraph_id": "p0001-0014",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "3.1 Sentence-Level LCS"
+      ],
+      "text": "Where LCS(X,Y) is the length of a longest common subsequence of X and $Y _ { \\mathrm { { z } } }$ and $\\beta = P _ { l c s } / R _ { l c s }$ when $? F _ { l c s } / ? R _ { l c s } \\stackrel { \\rightharpoonup } { = } ? F _ { l c s } / ? P _ { l c s } .$ In DUC, ß is set to a very big number $( ? \\quad 8 )$ . Therefore, only $R _ { l c s }$ is considered. We call the LCS-based F-measure, i.e. Equation 4, ROUGE-L. Notice that ROUGE-L is 1 when X $= Y ;$ while ROUGE-L is zero when $L C S ( X , Y ) = 0 ,$ i.e. there is nothing in common between X and Y. Fmeasure or its equivalents has been shown to have met several theoretical criteria in measuring accuracy involving more than one factor (Van Rijsbergen, 1979). The composite factors are LCS-based recall and precision in this case. Melamed et al. (2003) used unigram F-measure to estimate machine translation quality and showed that unigram Fmeasure was as good as BLEU.",
+      "sources": [
+        {
+          "block_id": "b0001-0014",
+          "page_index": 1,
+          "bbox": [
+            0.508,
+            0.551,
+            0.908,
+            0.792
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 290,
+      "original_paragraph_ids": [
+        "p0001-0014"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0014",
+          "text": "Where LCS(X,Y) is the length of a longest common subsequence of X and $Y _ { \\mathrm { { z } } }$ and $\\beta = P _ { l c s } / R _ { l c s }$ when $? F _ { l c s } / ? R _ { l c s } \\stackrel { \\rightharpoonup } { = } ? F _ { l c s } / ? P _ { l c s } .$ In DUC, ß is set to a very big number $( ? \\quad 8 )$ . Therefore, only $R _ { l c s }$ is considered. We call the LCS-based F-measure, i.e. Equation 4, ROUGE-L. Notice that ROUGE-L is 1 when X $= Y ;$ while ROUGE-L is zero when $L C S ( X , Y ) = 0 ,$ i.e. there is nothing in common between X and Y. Fmeasure or its equivalents has been shown to have met several theoretical criteria in measuring accuracy involving more than one factor (Van Rijsbergen, 1979). The composite factors are LCS-based recall and precision in this case. Melamed et al. (2003) used unigram F-measure to estimate machine translation quality and showed that unigram Fmeasure was as good as BLEU.",
+          "source": {
+            "block_id": "b0001-0014",
+            "page_index": 1,
+            "bbox": [
+              0.508,
+              0.551,
+              0.908,
+              0.792
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0010",
+      "next_paragraph_id": "p0001-0015",
+      "context_text": "Where LCS(X,Y) is the length of a longest common subsequence of X and $Y _ { \\mathrm { { z } } }$ and $\\beta = P _ { l c s } / R _ { l c s }$ when $? F _ { l c s } / ? R _ { l c s } \\stackrel { \\rightharpoonup } { = } ? F _ { l c s } / ? P _ { l c s } .$ In DUC, ß is set to a very big number $( ? \\quad 8 )$ . Therefore, only $R _ { l c s }$ is considered. We call the LCS-based F-measure, i.e. Equation 4, ROUGE-L. Notice that ROUGE-L is 1 when X $= Y ;$ while ROUGE-L is zero when $L C S ( X , Y ) = 0 ,$ i.e. there is nothing in common between X and Y. Fmeasure or its equivalents has been shown to have met several theoretical criteria in measuring accuracy involving more than one factor (Van Rijsbergen, 1979). The composite factors are LCS-based recall and precision in this case. Melamed et al. (2003) used unigram F-measure to estimate machine translation quality and showed that unigram Fmeasure was as good as BLEU.",
+      "context_token_count": 290,
+      "context_paragraph_ids": [],
+      "score": 0.5991322994232178,
+      "comparison": {
+        "qwen_rank": 15,
+        "v2_rank": 14,
+        "qwen_cosine": 0.6193692088127136,
+        "residual": -0.02023692987859249
+      }
+    },
+    {
+      "paragraph_id": "p0001-0005",
+      "section_id": "b0001-0001",
+      "section_path": [
+        "2.1 Multiple References"
+      ],
+      "text": "In the next section, we describe a ROUGE measure based on longest common subsequences between two summaries.",
+      "sources": [
+        {
+          "block_id": "b0001-0005",
+          "page_index": 1,
+          "bbox": [
+            0.09,
+            0.751,
+            0.489,
+            0.797
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 22,
+      "original_paragraph_ids": [
+        "p0001-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0005",
+          "text": "In the next section, we describe a ROUGE measure based on longest common subsequences between two summaries.",
+          "source": {
+            "block_id": "b0001-0005",
+            "page_index": 1,
+            "bbox": [
+              0.09,
+              0.751,
+              0.489,
+              0.797
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0004",
+      "next_paragraph_id": null,
+      "context_text": "In the next section, we describe a ROUGE measure based on longest common subsequences between two summaries.",
+      "context_token_count": 22,
+      "context_paragraph_ids": [],
+      "score": 0.5960175395011902,
+      "comparison": {
+        "qwen_rank": 23,
+        "v2_rank": 15,
+        "qwen_cosine": 0.5705907940864563,
+        "residual": 0.02542673796415329
+      }
+    },
+    {
+      "paragraph_id": "p0004-0007",
+      "section_id": "b0003-0013",
+      "section_path": [
+        "5 ROUGE-S: Skip-Bigram Co-Occurrence Statistics"
+      ],
+      "text": "Using Equation 18 with $\\beta = 1$ and S1 as the reference, S2’s ROUGE-S score is 0.5, S3 is 0.167, and S4 is 0.333. Therefore, S2 is better than S3 and S4, and S4 is better than S3. This result is more intuitive than using BLEU-2 and ROUGE-L. One advantage of skip-bigram vs. BLEU is that it does not require consecutive matches but is still sensitive to word order. Comparing skip-bigram with LCS, skip-bigram counts all in-order matching word pairs while LCS only counts one longest common subsequence.",
+      "sources": [
+        {
+          "block_id": "b0004-0007",
+          "page_index": 4,
+          "bbox": [
+            0.09,
+            0.46,
+            0.488,
+            0.611
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 146,
+      "original_paragraph_ids": [
+        "p0004-0007"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0007",
+          "text": "Using Equation 18 with $\\beta = 1$ and S1 as the reference, S2’s ROUGE-S score is 0.5, S3 is 0.167, and S4 is 0.333. Therefore, S2 is better than S3 and S4, and S4 is better than S3. This result is more intuitive than using BLEU-2 and ROUGE-L. One advantage of skip-bigram vs. BLEU is that it does not require consecutive matches but is still sensitive to word order. Comparing skip-bigram with LCS, skip-bigram counts all in-order matching word pairs while LCS only counts one longest common subsequence.",
+          "source": {
+            "block_id": "b0004-0007",
+            "page_index": 4,
+            "bbox": [
+              0.09,
+              0.46,
+              0.488,
+              0.611
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0006",
+      "next_paragraph_id": "p0004-0008",
+      "context_text": "Using Equation 18 with $\\beta = 1$ and S1 as the reference, S2’s ROUGE-S score is 0.5, S3 is 0.167, and S4 is 0.333. Therefore, S2 is better than S3 and S4, and S4 is better than S3. This result is more intuitive than using BLEU-2 and ROUGE-L. One advantage of skip-bigram vs. BLEU is that it does not require consecutive matches but is still sensitive to word order. Comparing skip-bigram with LCS, skip-bigram counts all in-order matching word pairs while LCS only counts one longest common subsequence.",
+      "context_token_count": 146,
+      "context_paragraph_ids": [],
+      "score": 0.5916520357131958,
+      "comparison": {
+        "qwen_rank": 9,
+        "v2_rank": 16,
+        "qwen_cosine": 0.6311727166175842,
+        "residual": -0.03952065855264664
+      }
+    },
+    {
+      "paragraph_id": "p0000-0012",
+      "section_id": "b0000-0007",
+      "section_path": [
+        "2 ROUGE-N: N-gram Co-Occurrence Statistics"
+      ],
+      "text": "Note that the number of n-grams in the denominator of the ROUGE-N formula increases as we add more references. This is intuitive and reasonable because there might exist multiple good summaries. Every time we add a reference into the pool, we expand the space of alternative summaries. By controlling what types of references we add to the reference pool, we can design evaluations that focus on different aspects of summarization. Also note that the numerator sums over all reference summaries. This effectively gives more weight to matching n-grams occurring in multiple references. Therefore a candidate summary that contains words shared by more references is favored by the ROUGE-N measure. This is again very intuitive and reasonable because we normally prefer a candidate summary that is more similar to consensus among reference summaries.",
+      "sources": [
+        {
+          "block_id": "b0000-0012",
+          "page_index": 0,
+          "bbox": [
+            0.508,
+            0.85,
+            0.908,
+            0.912
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0000",
+          "page_index": 1,
+          "bbox": [
+            0.089,
+            0.066,
+            0.489,
+            0.278
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 152,
+      "original_paragraph_ids": [
+        "p0000-0012"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0012",
+          "text": "Note that the number of n-grams in the denominator of the ROUGE-N formula increases as we add more references. This is intuitive and reasonable because there might exist multiple good summaries.",
+          "source": {
+            "block_id": "b0000-0012",
+            "page_index": 0,
+            "bbox": [
+              0.508,
+              0.85,
+              0.908,
+              0.912
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0001-0000",
+          "text": "Every time we add a reference into the pool, we expand the space of alternative summaries. By controlling what types of references we add to the reference pool, we can design evaluations that focus on different aspects of summarization. Also note that the numerator sums over all reference summaries. This effectively gives more weight to matching n-grams occurring in multiple references. Therefore a candidate summary that contains words shared by more references is favored by the ROUGE-N measure. This is again very intuitive and reasonable because we normally prefer a candidate summary that is more similar to consensus among reference summaries.",
+          "source": {
+            "block_id": "b0001-0000",
+            "page_index": 1,
+            "bbox": [
+              0.089,
+              0.066,
+              0.489,
+              0.278
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0000-0011",
+      "next_paragraph_id": null,
+      "context_text": "Note that the number of n-grams in the denominator of the ROUGE-N formula increases as we add more references. This is intuitive and reasonable because there might exist multiple good summaries. Every time we add a reference into the pool, we expand the space of alternative summaries. By controlling what types of references we add to the reference pool, we can design evaluations that focus on different aspects of summarization. Also note that the numerator sums over all reference summaries. This effectively gives more weight to matching n-grams occurring in multiple references. Therefore a candidate summary that contains words shared by more references is favored by the ROUGE-N measure. This is again very intuitive and reasonable because we normally prefer a candidate summary that is more similar to consensus among reference summaries.",
+      "context_token_count": 152,
+      "context_paragraph_ids": [],
+      "score": 0.5787836909294128,
+      "comparison": {
+        "qwen_rank": 24,
+        "v2_rank": 17,
+        "qwen_cosine": 0.5595241189002991,
+        "residual": 0.01925954595208168
+      }
+    },
+    {
+      "paragraph_id": "p0005-0008",
+      "section_id": "b0004-0014",
+      "section_path": [
+        "6 Evaluations of ROUGE"
+      ],
+      "text": "Table 1 shows the Pearson’s correlation coefficients of the 17 ROUGE measures vs. human judgments on DUC 2001 and 2002 100 words single document summarization data. The best values in each column are marked with dark (green) color and statistically equivalent values to the best values are marked with gray. We found that correlations were not affected by stemming or removal of stopwords in this data set, ROUGE-2 performed better among the ROUGE-N variants, ROUGE-L, ROUGE-W, and ROUGE-S were all performing well, and using multiple references improved performance though not much. All ROUGE measures achieved very good correlation with human judgments in the DUC 2002 data. This might due to the double sample size in DUC 2002 (295 vs. 149 in DUC 2001) for each system.",
+      "sources": [
+        {
+          "block_id": "b0005-0008",
+          "page_index": 5,
+          "bbox": [
+            0.507,
+            0.531,
+            0.908,
+            0.788
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 193,
+      "original_paragraph_ids": [
+        "p0005-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0008",
+          "text": "Table 1 shows the Pearson’s correlation coefficients of the 17 ROUGE measures vs. human judgments on DUC 2001 and 2002 100 words single document summarization data. The best values in each column are marked with dark (green) color and statistically equivalent values to the best values are marked with gray. We found that correlations were not affected by stemming or removal of stopwords in this data set, ROUGE-2 performed better among the ROUGE-N variants, ROUGE-L, ROUGE-W, and ROUGE-S were all performing well, and using multiple references improved performance though not much. All ROUGE measures achieved very good correlation with human judgments in the DUC 2002 data. This might due to the double sample size in DUC 2002 (295 vs. 149 in DUC 2001) for each system.",
+          "source": {
+            "block_id": "b0005-0008",
+            "page_index": 5,
+            "bbox": [
+              0.507,
+              0.531,
+              0.908,
+              0.788
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0007",
+      "next_paragraph_id": "p0005-0009",
+      "context_text": "Table 1 shows the Pearson’s correlation coefficients of the 17 ROUGE measures vs. human judgments on DUC 2001 and 2002 100 words single document summarization data. The best values in each column are marked with dark (green) color and statistically equivalent values to the best values are marked with gray. We found that correlations were not affected by stemming or removal of stopwords in this data set, ROUGE-2 performed better among the ROUGE-N variants, ROUGE-L, ROUGE-W, and ROUGE-S were all performing well, and using multiple references improved performance though not much. All ROUGE measures achieved very good correlation with human judgments in the DUC 2002 data. This might due to the double sample size in DUC 2002 (295 vs. 149 in DUC 2001) for each system.",
+      "context_token_count": 193,
+      "context_paragraph_ids": [],
+      "score": 0.577566921710968,
+      "comparison": {
+        "qwen_rank": 19,
+        "v2_rank": 18,
+        "qwen_cosine": 0.6009946465492249,
+        "residual": -0.02342774160206318
+      }
+    },
+    {
+      "paragraph_id": "p0004-0015",
+      "section_id": "b0004-0014",
+      "section_path": [
+        "6 Evaluations of ROUGE"
+      ],
+      "text": "To assess the effectiveness of ROUGE measures, we compute the correlation between ROUGE assigned summary scores and human assigned summary scores. The intuition is that a good evaluation measure should assign a good score to a good summary and a bad score to a bad summary. The ground truth is based on human assigned scores. Acquiring human judgments are usually very expensive; fortunately, we have DUC 2001, 2002, and 2003 evaluation data that include human judgments for the following:",
+      "sources": [
+        {
+          "block_id": "b0004-0015",
+          "page_index": 4,
+          "bbox": [
+            0.508,
+            0.4,
+            0.909,
+            0.566
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 105,
+      "original_paragraph_ids": [
+        "p0004-0015"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0015",
+          "text": "To assess the effectiveness of ROUGE measures, we compute the correlation between ROUGE assigned summary scores and human assigned summary scores. The intuition is that a good evaluation measure should assign a good score to a good summary and a bad score to a bad summary. The ground truth is based on human assigned scores. Acquiring human judgments are usually very expensive; fortunately, we have DUC 2001, 2002, and 2003 evaluation data that include human judgments for the following:",
+          "source": {
+            "block_id": "b0004-0015",
+            "page_index": 4,
+            "bbox": [
+              0.508,
+              0.4,
+              0.909,
+              0.566
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0016",
+      "context_text": "To assess the effectiveness of ROUGE measures, we compute the correlation between ROUGE assigned summary scores and human assigned summary scores. The intuition is that a good evaluation measure should assign a good score to a good summary and a bad score to a bad summary. The ground truth is based on human assigned scores. Acquiring human judgments are usually very expensive; fortunately, we have DUC 2001, 2002, and 2003 evaluation data that include human judgments for the following:",
+      "context_token_count": 105,
+      "context_paragraph_ids": [],
+      "score": 0.5770331621170044,
+      "comparison": {
+        "qwen_rank": 11,
+        "v2_rank": 19,
+        "qwen_cosine": 0.6277395486831665,
+        "residual": -0.050706375390291214
+      }
+    },
+    {
+      "paragraph_id": "p0002-0001",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "3.1 Sentence-Level LCS"
+      ],
+      "text": "By only awarding credit to in-sequence unigram matches, ROUGE-L also captures sentence level structure in a natural way. Consider the following example:",
+      "sources": [
+        {
+          "block_id": "b0002-0001",
+          "page_index": 2,
+          "bbox": [
+            0.09,
+            0.171,
+            0.488,
+            0.233
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 32,
+      "original_paragraph_ids": [
+        "p0002-0001"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0001",
+          "text": "By only awarding credit to in-sequence unigram matches, ROUGE-L also captures sentence level structure in a natural way. Consider the following example:",
+          "source": {
+            "block_id": "b0002-0001",
+            "page_index": 2,
+            "bbox": [
+              0.09,
+              0.171,
+              0.488,
+              0.233
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0016",
+      "next_paragraph_id": "p0002-0002",
+      "context_text": "By only awarding credit to in-sequence unigram matches, ROUGE-L also captures sentence level structure in a natural way. Consider the following example:",
+      "context_token_count": 32,
+      "context_paragraph_ids": [],
+      "score": 0.5720974802970886,
+      "comparison": {
+        "qwen_rank": 6,
+        "v2_rank": 20,
+        "qwen_cosine": 0.6486345529556274,
+        "residual": -0.07653706520795822
+      }
+    },
+    {
+      "paragraph_id": "p0001-0002",
+      "section_id": "b0001-0001",
+      "section_path": [
+        "2.1 Multiple References"
+      ],
+      "text": "So far, we only demonstrated how to compute ROUGE-N using a single reference. When multiple references are used, we compute pairwise summarylevel ROUGE-N between a candidate summary s and every reference, $r _ { i } ,$ in the reference set. We then take the maximum of pairwise summary-level ROUGE-N scores as the final multiple reference ROUGE-N score. This can be written as follows:",
+      "sources": [
+        {
+          "block_id": "b0001-0002",
+          "page_index": 1,
+          "bbox": [
+            0.089,
+            0.314,
+            0.489,
+            0.437
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 83,
+      "original_paragraph_ids": [
+        "p0001-0002"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0002",
+          "text": "So far, we only demonstrated how to compute ROUGE-N using a single reference. When multiple references are used, we compute pairwise summarylevel ROUGE-N between a candidate summary s and every reference, $r _ { i } ,$ in the reference set. We then take the maximum of pairwise summary-level ROUGE-N scores as the final multiple reference ROUGE-N score. This can be written as follows:",
+          "source": {
+            "block_id": "b0001-0002",
+            "page_index": 1,
+            "bbox": [
+              0.089,
+              0.314,
+              0.489,
+              0.437
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0001-0004",
+      "context_text": "So far, we only demonstrated how to compute ROUGE-N using a single reference. When multiple references are used, we compute pairwise summarylevel ROUGE-N between a candidate summary s and every reference, $r _ { i } ,$ in the reference set. We then take the maximum of pairwise summary-level ROUGE-N scores as the final multiple reference ROUGE-N score. This can be written as follows:",
+      "context_token_count": 83,
+      "context_paragraph_ids": [],
+      "score": 0.5637878775596619,
+      "comparison": {
+        "qwen_rank": 27,
+        "v2_rank": 21,
+        "qwen_cosine": 0.536824643611908,
+        "residual": 0.026963241398334503
+      }
+    },
+    {
+      "paragraph_id": "p0001-0004",
+      "section_id": "b0001-0001",
+      "section_path": [
+        "2.1 Multiple References"
+      ],
+      "text": "This procedure is also applied to computation of ROUGE-L (Section 3), ROUGE-W (Section 4), and ROUGE-S (Section 5). In the implementation, we use a Jackknifing procedure. Given M references, we compute the best score over M sets of M-1 references. The final ROUGE-N score is the average of the M ROUGE-N scores using different M-1 references. The Jackknifing procedure is adopted since we often need to compare system and human performance and the reference summaries are usually the only human summaries available. Using this procedure, we are able to estimate average human performance by averaging M ROUGE-N scores of one reference vs. the rest M-1 references. Although the Jackknifing procedure is not necessary when we just want to compute ROUGE scores using multiple references, it is applied in all ROUGE score computations in the ROUGE evaluation package.",
+      "sources": [
+        {
+          "block_id": "b0001-0004",
+          "page_index": 1,
+          "bbox": [
+            0.09,
+            0.479,
+            0.489,
+            0.752
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 188,
+      "original_paragraph_ids": [
+        "p0001-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0004",
+          "text": "This procedure is also applied to computation of ROUGE-L (Section 3), ROUGE-W (Section 4), and ROUGE-S (Section 5). In the implementation, we use a Jackknifing procedure. Given M references, we compute the best score over M sets of M-1 references. The final ROUGE-N score is the average of the M ROUGE-N scores using different M-1 references. The Jackknifing procedure is adopted since we often need to compare system and human performance and the reference summaries are usually the only human summaries available. Using this procedure, we are able to estimate average human performance by averaging M ROUGE-N scores of one reference vs. the rest M-1 references. Although the Jackknifing procedure is not necessary when we just want to compute ROUGE scores using multiple references, it is applied in all ROUGE score computations in the ROUGE evaluation package.",
+          "source": {
+            "block_id": "b0001-0004",
+            "page_index": 1,
+            "bbox": [
+              0.09,
+              0.479,
+              0.489,
+              0.752
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0002",
+      "next_paragraph_id": "p0001-0005",
+      "context_text": "This procedure is also applied to computation of ROUGE-L (Section 3), ROUGE-W (Section 4), and ROUGE-S (Section 5). In the implementation, we use a Jackknifing procedure. Given M references, we compute the best score over M sets of M-1 references. The final ROUGE-N score is the average of the M ROUGE-N scores using different M-1 references. The Jackknifing procedure is adopted since we often need to compare system and human performance and the reference summaries are usually the only human summaries available. Using this procedure, we are able to estimate average human performance by averaging M ROUGE-N scores of one reference vs. the rest M-1 references. Although the Jackknifing procedure is not necessary when we just want to compute ROUGE scores using multiple references, it is applied in all ROUGE score computations in the ROUGE evaluation package.",
+      "context_token_count": 188,
+      "context_paragraph_ids": [],
+      "score": 0.5597661137580872,
+      "comparison": {
+        "qwen_rank": 22,
+        "v2_rank": 22,
+        "qwen_cosine": 0.591011106967926,
+        "residual": -0.03124498575925827
+      }
+    },
+    {
+      "paragraph_id": "p0007-0002",
+      "section_id": "b0007-0001",
+      "section_path": [
+        "8 Acknowledgements"
+      ],
+      "text": "The author would like to thank the anonymous reviewers for their constructive comments, Paul Over at NIST, U.S.A, and ROUGE users around the world for testing and providing useful feedback on earlier versions of the ROUGE evaluation package, and the DARPA TIDES project for supporting this research.",
+      "sources": [
+        {
+          "block_id": "b0007-0002",
+          "page_index": 7,
+          "bbox": [
+            0.09,
+            0.242,
+            0.489,
+            0.334
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 60,
+      "original_paragraph_ids": [
+        "p0007-0002"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0002",
+          "text": "The author would like to thank the anonymous reviewers for their constructive comments, Paul Over at NIST, U.S.A, and ROUGE users around the world for testing and providing useful feedback on earlier versions of the ROUGE evaluation package, and the DARPA TIDES project for supporting this research.",
+          "source": {
+            "block_id": "b0007-0002",
+            "page_index": 7,
+            "bbox": [
+              0.09,
+              0.242,
+              0.489,
+              0.334
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "The author would like to thank the anonymous reviewers for their constructive comments, Paul Over at NIST, U.S.A, and ROUGE users around the world for testing and providing useful feedback on earlier versions of the ROUGE evaluation package, and the DARPA TIDES project for supporting this research.",
+      "context_token_count": 60,
+      "context_paragraph_ids": [],
+      "score": 0.5577890872955322,
+      "comparison": {
+        "qwen_rank": 10,
+        "v2_rank": 23,
+        "qwen_cosine": 0.6285991668701172,
+        "residual": -0.07081005722284317
+      }
+    },
+    {
+      "paragraph_id": "p0003-0012",
+      "section_id": "b0003-0001",
+      "section_path": [
+        "4 ROUGE-W: Weighted Longest Common Subsequence"
+      ],
+      "text": "Where $f ^ { - 1 }$ is the inverse function of $f .$ In $\\operatorname { D U C } , \\beta$ is set to a very big number $( \\textrm { \\scriptsize ~ ~ } 8 )$ . Therefore, only $R _ { w l c s }$ is considered. We call the WLCS-based Fmeasure, i.e. Equation 15, ROUGE-W. Using Equation 15 and $f ( k ) ^ { \\star } = k ^ { 2 }$ as the weighting function, the ROUGE-W scores for sequences $\\overline { { Y } } _ { I }$ and $Y _ { 2 }$ are 0.571 and 0.286 respectively. Therefore, $Y _ { I }$ would be ranked higher than $\\overline { { Y _ { 2 } } } ^ { \\mathrm { ~ \\bar { ~ } } }$ using WLCS. We use the polynomial function of the form $k ^ { \\alpha }$ in the ROUGE evaluation package. In the next section, we introduce the skip-bigram co-occurrence statistics.",
+      "sources": [
+        {
+          "block_id": "b0003-0012",
+          "page_index": 3,
+          "bbox": [
+            0.508,
+            0.501,
+            0.907,
+            0.672
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 252,
+      "original_paragraph_ids": [
+        "p0003-0012"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0012",
+          "text": "Where $f ^ { - 1 }$ is the inverse function of $f .$ In $\\operatorname { D U C } , \\beta$ is set to a very big number $( \\textrm { \\scriptsize ~  ~ } 8 )$ . Therefore, only $R _ { w l c s }$ is considered. We call the WLCS-based Fmeasure, i.e. Equation 15, ROUGE-W. Using Equation 15 and $f ( k ) ^ { \\star }   =   k ^ { 2 }$ as the weighting function, the ROUGE-W scores for sequences $\\overline { { Y } } _ { I }$ and $Y _ { 2 }$ are 0.571 and 0.286 respectively. Therefore, $Y _ { I }$ would be ranked higher than $\\overline { { Y _ { 2 } } } ^ { \\mathrm { ~ \\bar { ~ } } }$ using WLCS. We use the polynomial function of the form $k ^ { \\alpha }$ in the ROUGE evaluation package. In the next section, we introduce the skip-bigram co-occurrence statistics.",
+          "source": {
+            "block_id": "b0003-0012",
+            "page_index": 3,
+            "bbox": [
+              0.508,
+              0.501,
+              0.907,
+              0.672
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [
+        "normalize_text"
+      ],
+      "previous_paragraph_id": "p0003-0008",
+      "next_paragraph_id": null,
+      "context_text": "Where $f ^ { - 1 }$ is the inverse function of $f .$ In $\\operatorname { D U C } , \\beta$ is set to a very big number $( \\textrm { \\scriptsize ~ ~ } 8 )$ . Therefore, only $R _ { w l c s }$ is considered. We call the WLCS-based Fmeasure, i.e. Equation 15, ROUGE-W. Using Equation 15 and $f ( k ) ^ { \\star } = k ^ { 2 }$ as the weighting function, the ROUGE-W scores for sequences $\\overline { { Y } } _ { I }$ and $Y _ { 2 }$ are 0.571 and 0.286 respectively. Therefore, $Y _ { I }$ would be ranked higher than $\\overline { { Y _ { 2 } } } ^ { \\mathrm { ~ \\bar { ~ } } }$ using WLCS. We use the polynomial function of the form $k ^ { \\alpha }$ in the ROUGE evaluation package. In the next section, we introduce the skip-bigram co-occurrence statistics.",
+      "context_token_count": 252,
+      "context_paragraph_ids": [],
+      "score": 0.5557217001914978,
+      "comparison": {
+        "qwen_rank": 17,
+        "v2_rank": 24,
+        "qwen_cosine": 0.6110283136367798,
+        "residual": -0.055306632071733475
+      }
+    },
+    {
+      "paragraph_id": "p0004-0013",
+      "section_id": "b0004-0012",
+      "section_path": [
+        "S5. gunman the killed police"
+      ],
+      "text": "S5 is the exact reverse of S1 and there is no skip bigram match between them. However, we would like to differentiate sentences similar to S5 from sentences that do not have single word co-occurrence with S1. To achieve this, we extend ROUGE-S with the addition of unigram as counting unit. The extended version is called ROUGE-SU. We can also obtain ROUGE-SU from ROUGE-S by adding a begin-of-sentence marker at the beginning of candidate and reference sentences.",
+      "sources": [
+        {
+          "block_id": "b0004-0013",
+          "page_index": 4,
+          "bbox": [
+            0.508,
+            0.211,
+            0.909,
+            0.363
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 107,
+      "original_paragraph_ids": [
+        "p0004-0013"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0013",
+          "text": "S5 is the exact reverse of S1 and there is no skip bigram match between them. However, we would like to differentiate sentences similar to S5 from sentences that do not have single word co-occurrence with S1. To achieve this, we extend ROUGE-S with the addition of unigram as counting unit. The extended version is called ROUGE-SU. We can also obtain ROUGE-SU from ROUGE-S by adding a begin-of-sentence marker at the beginning of candidate and reference sentences.",
+          "source": {
+            "block_id": "b0004-0013",
+            "page_index": 4,
+            "bbox": [
+              0.508,
+              0.211,
+              0.909,
+              0.363
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "S5 is the exact reverse of S1 and there is no skip bigram match between them. However, we would like to differentiate sentences similar to S5 from sentences that do not have single word co-occurrence with S1. To achieve this, we extend ROUGE-S with the addition of unigram as counting unit. The extended version is called ROUGE-SU. We can also obtain ROUGE-SU from ROUGE-S by adding a begin-of-sentence marker at the beginning of candidate and reference sentences.",
+      "context_token_count": 107,
+      "context_paragraph_ids": [],
+      "score": 0.5473002791404724,
+      "comparison": {
+        "qwen_rank": 16,
+        "v2_rank": 25,
+        "qwen_cosine": 0.6172823905944824,
+        "residual": -0.0699821263551712
+      }
+    },
+    {
+      "paragraph_id": "p0001-0007",
+      "section_id": "b0001-0006",
+      "section_path": [
+        "3 ROUGE-L: Longest Common Subs equence"
+      ],
+      "text": "A sequence $Z = \\left[ z _ { I } , z _ { 2 } , . . . , z _ { n } \\right]$ is a subsequence of another sequence $X = [ x _ { I } , x _ { 2 } , . . . , x _ { m } ]$ , if there exists a strict increasing sequence $[ i _ { 1 } , \\; i _ { 2 } , \\; . . . , \\; i _ { k } ]$ of indices of X such that for all $j = \\; I , \\; 2 , \\; . . . , \\; k ,$ we have $x _ { i j } = z _ { j }$ (Cormen et al., 1989). Given two sequences X and Y, the longest common subsequence (LCS) of X and Y is a common subsequence with maximum length. LCS has been used in identifying cognate candidates during construction of N-best translation lexicon from parallel text. Melamed (1995) used the ratio (LCSR) between the length of the LCS of two words and the length of the longer word of the two words to measure the cognateness between them. He used LCS as an approximate string matching algorithm. Saggion et al. (2002) used normalized pairwise LCS to compare simila rity between two texts in automatic summarization evaluation.",
+      "sources": [
+        {
+          "block_id": "b0001-0007",
+          "page_index": 1,
+          "bbox": [
+            0.09,
+            0.834,
+            0.488,
+            0.927
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0008",
+          "page_index": 1,
+          "bbox": [
+            0.508,
+            0.066,
+            0.906,
+            0.234
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 304,
+      "original_paragraph_ids": [
+        "p0001-0007"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0007",
+          "text": "A sequence $Z = \\left[ z _ { I } , z _ { 2 } , . . . , z _ { n } \\right]$ is a subsequence of another sequence $X   =   [ x _ { I } ,   x _ { 2 } ,   . . . ,   x _ { m } ]$ , if there exists a strict increasing sequence $[ i _ { 1 } , \\; i _ { 2 } , \\; . . . , \\; i _ { k } ]$ of indices of X such that for all $j = \\; I , \\; 2 , \\; . . . , \\; k ,$ we have $x _ { i j } = z _ { j }$ (Cormen et al., 1989). Given two sequences X and Y, the longest common subsequence (LCS) of X and",
+          "source": {
+            "block_id": "b0001-0007",
+            "page_index": 1,
+            "bbox": [
+              0.09,
+              0.834,
+              0.488,
+              0.927
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0001-0008",
+          "text": "Y is a common subsequence with maximum length. LCS has been used in identifying cognate candidates during construction of N-best translation lexicon from parallel text. Melamed (1995) used the ratio (LCSR) between the length of the LCS of two words and the length of the longer word of the two words to measure the cognateness between them. He used LCS as an approximate string matching algorithm. Saggion et al. (2002) used normalized pairwise LCS to compare simila rity between two texts in automatic summarization evaluation.",
+          "source": {
+            "block_id": "b0001-0008",
+            "page_index": 1,
+            "bbox": [
+              0.508,
+              0.066,
+              0.906,
+              0.234
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [
+        "normalize_text"
+      ],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "A sequence $Z = \\left[ z _ { I } , z _ { 2 } , . . . , z _ { n } \\right]$ is a subsequence of another sequence $X = [ x _ { I } , x _ { 2 } , . . . , x _ { m } ]$ , if there exists a strict increasing sequence $[ i _ { 1 } , \\; i _ { 2 } , \\; . . . , \\; i _ { k } ]$ of indices of X such that for all $j = \\; I , \\; 2 , \\; . . . , \\; k ,$ we have $x _ { i j } = z _ { j }$ (Cormen et al., 1989). Given two sequences X and Y, the longest common subsequence (LCS) of X and Y is a common subsequence with maximum length. LCS has been used in identifying cognate candidates during construction of N-best translation lexicon from parallel text. Melamed (1995) used the ratio (LCSR) between the length of the LCS of two words and the length of the longer word of the two words to measure the cognateness between them. He used LCS as an approximate string matching algorithm. Saggion et al. (2002) used normalized pairwise LCS to compare simila rity between two texts in automatic summarization evaluation.",
+      "context_token_count": 304,
+      "context_paragraph_ids": [],
+      "score": 0.5406874418258667,
+      "comparison": {
+        "qwen_rank": 32,
+        "v2_rank": 26,
+        "qwen_cosine": 0.5088600516319275,
+        "residual": 0.031827401369810104
+      }
+    },
+    {
+      "paragraph_id": "p0004-0002",
+      "section_id": "b0003-0013",
+      "section_path": [
+        "5 ROUGE-S: Skip-Bigram Co-Occurrence Statistics"
+      ],
+      "text": "S2 has three skip-bigram matches with S1 $( { \\textless } p o -$ lice $t h e ^ { \\flat }$ , “police gunman”, “the gunman”), S3 has one skip-bigram match with S1 (“the gunman”), and S4 has two skip-bigram matches with S1 (“police killed”, “the gunman”). Given translations X of length m and Y of length n, assuming X is a reference translation and Y is a candidate translation, we compute skip-bigram-based F-measure as follows:",
+      "sources": [
+        {
+          "block_id": "b0004-0002",
+          "page_index": 4,
+          "bbox": [
+            0.09,
+            0.126,
+            0.489,
+            0.248
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 116,
+      "original_paragraph_ids": [
+        "p0004-0002"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0002",
+          "text": "S2 has three skip-bigram matches with S1 $( { \\textless } p o -$ lice $t h e ^ { \\flat }$ , “police gunman”, “the gunman”), S3 has one skip-bigram match with S1 (“the gunman”), and S4 has two skip-bigram matches with S1 (“police killed”, “the gunman”). Given translations X of length m and Y of length n, assuming X is a reference translation and Y is a candidate translation, we compute skip-bigram-based F-measure as follows:",
+          "source": {
+            "block_id": "b0004-0002",
+            "page_index": 4,
+            "bbox": [
+              0.09,
+              0.126,
+              0.489,
+              0.248
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0001",
+      "next_paragraph_id": "p0004-0006",
+      "context_text": "S2 has three skip-bigram matches with S1 $( { \\textless } p o -$ lice $t h e ^ { \\flat }$ , “police gunman”, “the gunman”), S3 has one skip-bigram match with S1 (“the gunman”), and S4 has two skip-bigram matches with S1 (“police killed”, “the gunman”). Given translations X of length m and Y of length n, assuming X is a reference translation and Y is a candidate translation, we compute skip-bigram-based F-measure as follows:",
+      "context_token_count": 116,
+      "context_paragraph_ids": [],
+      "score": 0.5382430553436279,
+      "comparison": {
+        "qwen_rank": 33,
+        "v2_rank": 27,
+        "qwen_cosine": 0.5042706727981567,
+        "residual": 0.03397241234779358
+      }
+    },
+    {
+      "paragraph_id": "p0006-0004",
+      "section_id": "b0004-0014",
+      "section_path": [
+        "6 Evaluations of ROUGE"
+      ],
+      "text": "In Table 3 A1, A2, and A3, we show correlation analysis results on DUC 2001, 2002, and 2003 100 words multi-document summarization data. The results indicated that using multiple references improved correlation and exclusion of stopwords usually improved performance. ROUGE-1, 2, and 3 performed fine but were not consistent. ROUGE-1, ROUGE-S4, ROUGE-SU4, ROUGE-S9, and ROUGE-SU9 with stopword removal had correlation above 0.70. ROUGE-L and ROUGE-W did not work well in this set of data.",
+      "sources": [
+        {
+          "block_id": "b0006-0004",
+          "page_index": 6,
+          "bbox": [
+            0.089,
+            0.497,
+            0.489,
+            0.662
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 144,
+      "original_paragraph_ids": [
+        "p0006-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0004",
+          "text": "In Table 3 A1, A2, and A3, we show correlation analysis results on DUC 2001, 2002, and 2003 100 words multi-document summarization data. The results indicated that using multiple references improved correlation and exclusion of stopwords usually improved performance. ROUGE-1, 2, and 3 performed fine but were not consistent. ROUGE-1, ROUGE-S4, ROUGE-SU4, ROUGE-S9, and ROUGE-SU9 with stopword removal had correlation above 0.70. ROUGE-L and ROUGE-W did not work well in this set of data.",
+          "source": {
+            "block_id": "b0006-0004",
+            "page_index": 6,
+            "bbox": [
+              0.089,
+              0.497,
+              0.489,
+              0.662
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0009",
+      "next_paragraph_id": "p0006-0005",
+      "context_text": "In Table 3 A1, A2, and A3, we show correlation analysis results on DUC 2001, 2002, and 2003 100 words multi-document summarization data. The results indicated that using multiple references improved correlation and exclusion of stopwords usually improved performance. ROUGE-1, 2, and 3 performed fine but were not consistent. ROUGE-1, ROUGE-S4, ROUGE-SU4, ROUGE-S9, and ROUGE-SU9 with stopword removal had correlation above 0.70. ROUGE-L and ROUGE-W did not work well in this set of data.",
+      "context_token_count": 144,
+      "context_paragraph_ids": [],
+      "score": 0.5346086025238037,
+      "comparison": {
+        "qwen_rank": 31,
+        "v2_rank": 28,
+        "qwen_cosine": 0.5179897546768188,
+        "residual": 0.016618827357888222
+      }
+    },
+    {
+      "paragraph_id": "p0003-0004",
+      "section_id": "b0003-0001",
+      "section_path": [
+        "4 ROUGE-W: Weighted Longest Common Subsequence"
+      ],
+      "text": "$Y _ { I }$ and $Y _ { 2 }$ have the same ROUGE-L score. However, in this case, $Y _ { I }$ should be the better choice than $Y _ { 2 }$ because $Y _ { I }$ has consecutive matches. To improve the basic LCS method, we can simply remember the length of consecutive matches encountered so far to a regular two dimensional dynamic program table computing LCS. We call this weighted LCS (WLCS) and use k to indicate the length of the current consecutive matches ending at words $x _ { i }$ and $y _ { j } .$ Given two sentences X and Y, the WLCS score of $\\dot { \\mathrm { ~ \\bf ~ \\cal ~ X ~ } }$ and $Y$ can be computed using the following dynamic programming procedure:",
+      "sources": [
+        {
+          "block_id": "b0003-0004",
+          "page_index": 3,
+          "bbox": [
+            0.09,
+            0.329,
+            0.489,
+            0.513
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 177,
+      "original_paragraph_ids": [
+        "p0003-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0004",
+          "text": "$Y _ { I }$ and $Y _ { 2 }$ have the same ROUGE-L score. However, in this case, $Y _ { I }$ should be the better choice than $Y _ { 2 }$ because $Y _ { I }$ has consecutive matches. To improve the basic LCS method, we can simply remember the length of consecutive matches encountered so far to a regular two dimensional dynamic program table computing LCS. We call this weighted LCS (WLCS) and use k to indicate the length of the current consecutive matches ending at words $x _ { i }$ and $y _ { j } .$ Given two sentences X and Y, the WLCS score of $\\dot { \\mathrm { ~ \\bf ~ \\cal ~ X ~ } }$ and $Y$ can be computed using the following dynamic programming procedure:",
+          "source": {
+            "block_id": "b0003-0004",
+            "page_index": 3,
+            "bbox": [
+              0.09,
+              0.329,
+              0.489,
+              0.513
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0003-0002",
+      "next_paragraph_id": "p0003-0006",
+      "context_text": "$Y _ { I }$ and $Y _ { 2 }$ have the same ROUGE-L score. However, in this case, $Y _ { I }$ should be the better choice than $Y _ { 2 }$ because $Y _ { I }$ has consecutive matches. To improve the basic LCS method, we can simply remember the length of consecutive matches encountered so far to a regular two dimensional dynamic program table computing LCS. We call this weighted LCS (WLCS) and use k to indicate the length of the current consecutive matches ending at words $x _ { i }$ and $y _ { j } .$ Given two sentences X and Y, the WLCS score of $\\dot { \\mathrm { ~ \\bf ~ \\cal ~ X ~ } }$ and $Y$ can be computed using the following dynamic programming procedure:",
+      "context_token_count": 177,
+      "context_paragraph_ids": [],
+      "score": 0.5294424295425415,
+      "comparison": {
+        "qwen_rank": 20,
+        "v2_rank": 29,
+        "qwen_cosine": 0.6000750660896301,
+        "residual": -0.07063260674476624
+      }
+    },
+    {
+      "paragraph_id": "p0006-0005",
+      "section_id": "b0004-0014",
+      "section_path": [
+        "6 Evaluations of ROUGE"
+      ],
+      "text": "Table 3 C, D1, D2, E1, E2, and F show the correlation analyses using multiple references on the rest of DUC data. These results again suggested that exclusion of stopwords achieved better performance especially in multi-document summaries of 50 words. Better correlations (> 0.70) were observed on long summary tasks, i.e. 200 and 400 words summaries. The relative performance of ROUGE measures followed the pattern of the 100 words multi-document summarization task.",
+      "sources": [
+        {
+          "block_id": "b0006-0005",
+          "page_index": 6,
+          "bbox": [
+            0.089,
+            0.662,
+            0.489,
+            0.812
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 111,
+      "original_paragraph_ids": [
+        "p0006-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0005",
+          "text": "Table 3 C, D1, D2, E1, E2, and F show the correlation analyses using multiple references on the rest of DUC data. These results again suggested that exclusion of stopwords achieved better performance especially in multi-document summaries of 50 words. Better correlations (> 0.70) were observed on long summary tasks, i.e. 200 and 400 words summaries. The relative performance of ROUGE measures followed the pattern of the 100 words multi-document summarization task.",
+          "source": {
+            "block_id": "b0006-0005",
+            "page_index": 6,
+            "bbox": [
+              0.089,
+              0.662,
+              0.489,
+              0.812
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0006-0004",
+      "next_paragraph_id": "p0006-0006",
+      "context_text": "Table 3 C, D1, D2, E1, E2, and F show the correlation analyses using multiple references on the rest of DUC data. These results again suggested that exclusion of stopwords achieved better performance especially in multi-document summaries of 50 words. Better correlations (> 0.70) were observed on long summary tasks, i.e. 200 and 400 words summaries. The relative performance of ROUGE measures followed the pattern of the 100 words multi-document summarization task.",
+      "context_token_count": 111,
+      "context_paragraph_ids": [],
+      "score": 0.5294101238250732,
+      "comparison": {
+        "qwen_rank": 35,
+        "v2_rank": 30,
+        "qwen_cosine": 0.4847021698951721,
+        "residual": 0.044707927852869034
+      }
+    }
+  ]
+}

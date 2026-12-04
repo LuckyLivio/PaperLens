@@ -36,6 +36,7 @@ type Training = {
     max_epochs: number; temperature: number; patience: number;
   };
   runs: Run[];
+  sampling: { gold_pairs: number; negative_pairs: number; uniform_triplets: number };
 };
 type DataSplit = {
   name: string; papers: number; questions: number; paragraphs: number; gold_pairs: number; unanswerable: number;
@@ -67,16 +68,23 @@ type Pdf = {
   contrasts: { id: string; mrr_delta: number; ci95: Interval; replicates: number }[];
   examples: { id: string; paper_id: string; question: string; ranks: Record<string, number | null> }[];
 };
-type Lab = { checkpoints: Checkpoint[]; training: Training; qasper: Qasper; pdf: Pdf; sources: Record<string, string[]> };
+type Application = {
+  hybrid: { papers: number; questions: number; mrr: Record<string, number>;
+    contrasts: { right: string; mrr_delta: number; ci95: Interval }[] };
+  assembly: { papers: number; questions: number; old_complete_1: number; new_complete_1: number;
+    old_coverage_1: number; new_coverage_1: number };
+};
+type Lab = { checkpoints: Checkpoint[]; training: Training; qasper: Qasper; pdf: Pdf;
+  application: Application; sources: Record<string, string[]> };
 type Props = { onOpenDemo?: () => void };
 
 const pipeline = [
-  { title: 'PDF', role: 'Input', description: 'Original pages and their coordinates.' },
-  { title: 'MinerU', role: 'Third-party model', description: 'Extract text, layout, formulas and tables.' },
-  { title: 'Reconstruction', role: 'Custom algorithm', description: 'Join related fragments and retain every source box.' },
-  { title: 'Qwen', role: 'Third-party frozen model', description: 'Embed questions and candidate passages locally.' },
-  { title: 'PaperRank V2-B', role: 'Custom trained module', description: 'Learn a bounded correction to the cosine ordering.' },
-  { title: 'Evidence view', role: 'Custom application', description: 'Show ranked excerpts and locate the original pages.' },
+  { title: 'MinerU', role: 'Open-source parser', description: 'Read the PDF and locate text, formulas and tables.' },
+  { title: 'Reconstruction', role: 'Custom processing', description: 'Join related fragments and keep their source boxes.' },
+  { title: 'Qwen Embedding', role: 'Frozen encoder', description: 'Encode the question and candidate passages locally.' },
+  { title: 'PaperRank V2-B', role: 'Custom trained network', description: 'Learn a bounded correction to the cosine ordering.' },
+  { title: 'Hybrid retrieval', role: 'System integration', description: 'Fuse BM25 and PaperRank ranks. Optionally assemble linked evidence before joint scoring.' },
+  { title: 'Qwen3-Reranker', role: 'Frozen cross-encoder', description: 'Score each question and excerpt together. Click results to highlight their source regions.' },
 ];
 const groupLabel = (group: string) => group === 'uniform' ? 'Uniform negatives' : 'Hard negatives';
 const integer = (n: number) => n.toLocaleString('en-US');
@@ -170,6 +178,12 @@ function TrainingPanel({ training, run, chooseRun }: { training: Training; run: 
         <div><span>Best epoch</span><b>{run.best_epoch} / {run.epochs.length}</b></div>
         <div><span>Recorded epoch wall time</span><b>{run.epoch_seconds.toFixed(2)} s</b></div>
       </div>
+      {training.sampling && <p>Each positive comes from the combined annotator evidence for its question. Negatives come from the same paper.
+        Gold and near-duplicate evidence is excluded from negatives; partial overlaps receive less weight.
+        The uniform run used {integer(training.sampling.gold_pairs)} positive pairs, {integer(training.sampling.negative_pairs)} distinct
+        sampled negative pairs and {integer(training.sampling.uniform_triplets)} triplets.
+        The hard-negative comparison also sampled high-ranked lexical, semantic and same-section candidates.</p>}
+      <p>The checkpoint for each run is the epoch with the highest validation MRR. Final comparisons use frozen test papers.</p>
       <div className="lab-charts">
         <EpochChart run={run} field="loss" label="Weighted pairwise loss" />
         <EpochChart run={run} field="validation_mrr" label="Validation MRR" />
@@ -354,6 +368,28 @@ export function ModelLaboratory({ onOpenDemo }: Props = {}) {
       <section className="lab-section" aria-label="Training runs"><TrainingPanel training={data.training} run={run} chooseRun={setSelectedRun} /></section>
       <section className="lab-section" aria-label="QASPER holdout"><QasperPanel data={data.qasper} /></section>
       <section className="lab-section" aria-label="Real PDF holdout"><PdfPanel data={data.pdf} /></section>
+      {data.application && <section className="lab-section" aria-label="Application retrieval"><h2>Application retrieval</h2>
+        <div className="lab-pair">
+          <article className="lab-card"><h3>Hybrid retrieval · Phase 10</h3>
+            <p>{data.application.hybrid.papers} new PDFs at the time of evaluation · {data.application.hybrid.questions} public human-labelled questions.</p>
+            <p>MRR@30: original V1 {metric(data.application.hybrid.mrr.raw_ablated)}, BM25 + Qwen + Reranker {metric(data.application.hybrid.mrr.ce_qwen)},
+              and BM25 + PaperRank + Reranker {metric(data.application.hybrid.mrr.ce_uniform)}.</p>
+            {data.application.hybrid.contrasts.map(row => <p key={row.right}>
+              {row.right === 'rrf_uniform' ? 'Adding the open-source cross-encoder on the PaperRank shortlist' : 'Replacing Qwen recall with trained PaperRank at the same budget'}:
+              {' '}{signed(row.mrr_delta)} MRR · paper-clustered 95% CI {ci(row.ci95)}.
+              {row.right === 'ce_qwen' && ' The interval includes zero.'}
+            </p>)}
+          </article>
+          <article className="lab-card"><h3>Linked evidence · Phase 11</h3>
+            <p>{data.application.assembly.papers} additional PDFs · {data.application.assembly.questions} held-out questions.
+              The public benchmark supplies the human labels. An assistant reviewed the returned text with model and rank concealed.</p>
+            <p>First-result complete evidence: {Math.round(data.application.assembly.old_complete_1 * data.application.assembly.questions)}/{data.application.assembly.questions} before
+              and {Math.round(data.application.assembly.new_complete_1 * data.application.assembly.questions)}/{data.application.assembly.questions} after assembly.
+              Answer-point coverage: {(100 * data.application.assembly.old_coverage_1).toFixed(1)}% → {(100 * data.application.assembly.new_coverage_1).toFixed(1)}%.</p>
+            <p>Explicit lists can regain missing steps. Missing bullets, distant evidence and ambiguous equation subscripts still limit completeness.</p>
+          </article>
+        </div>
+      </section>}
       <details className="lab-card lab-details lab-provenance">
         <summary>Local evidence files</summary>
         <ul>{Object.entries(data.sources).flatMap(([label, paths]) => paths.map(path =>

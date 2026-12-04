@@ -5,9 +5,10 @@
 | 返回字段 | 内容和出处 |
 |---|---|
 | `checkpoints` | 两个 V2-B 的本地文件、SHA-256、记录与实查参数数、验证状态和实查张量。来自 `artifacts/v2/models/`。 |
-| `training` | 优化器、配置和六个保存的训练运行。每个 epoch 提供 loss、验证 MRR 和墙钟时间。总时长为已记录 epoch 的合计，含优化与验证。来自 `artifacts/v2/training/` 和 `training_config.json`。 |
+| `training` | 优化器、配置、负采样记录和六个保存的训练运行。每个 epoch 提供 loss、验证 MRR 和墙钟时间。总时长为已记录 epoch 的合计，含优化与验证。来源包括 `artifacts/v2/training/`、`training_config.json` 和均匀负采样统计。 |
 | `qasper` | 按官方论文划分的样本计数、Phase 07 独立留出指标、问题与论文配对区间、种子结果和成对消融。 |
 | `pdf` | Phase 08 真实 PDF 留出指标、逐论文聚类配对区间、旧结构化实验重叠、未映射题数、证据恢复和实际成败例。 |
+| `application` | Phase 10 混合检索、相同预算开源组合与自主召回的成对差异，以及 Phase 11 小规模留出的完整证据命中与要点覆盖。来源为 `artifacts/v4/external_summary.json`、`artifacts/v5/new_summary.json` 和 `artifacts/v5/blind_summary.json`。 |
 | `sources` | 上述证据的本地项目路径，用于人工复核。 |
 
 统计指标使用冻结产物数值。结构化 QASPER 与真实 PDF 分开显示。$α$ 是有界残差的幅度，阶段 08 的重建和排名对照均沿用已有权重。实际阶段结果详见 [Phase 07](../PHASE07_REPORT.md) 和 [Phase 08](../PHASE08_REPORT.md)。

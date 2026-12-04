@@ -1,0 +1,376 @@
+{
+  "all": {
+    "questions": 162,
+    "pool_hit": 0.7345679012345679,
+    "candidate_recall": 0.6287609338535265,
+    "hit_1": 0.36419753086419754,
+    "complete_first": 0.2037037037037037,
+    "hit_5": 0.6172839506172839,
+    "mrr": 0.4733000195963159,
+    "stage_counts": {
+      "shortlist_hit_below_first": 60,
+      "partial_first": 26,
+      "inventory_unverified": 38,
+      "complete_first": 33,
+      "shortlist_miss_given_recoverable": 5
+    }
+  },
+  "by_type": {
+    "definition": {
+      "questions": 43,
+      "pool_hit": 0.627906976744186,
+      "candidate_recall": 0.5224806201550387,
+      "hit_1": 0.27906976744186046,
+      "complete_first": 0.13953488372093023,
+      "hit_5": 0.5348837209302325,
+      "mrr": 0.3744186046511628,
+      "stage_counts": {
+        "shortlist_hit_below_first": 15,
+        "partial_first": 6,
+        "inventory_unverified": 15,
+        "complete_first": 6,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "comparison": {
+      "questions": 24,
+      "pool_hit": 0.8333333333333334,
+      "candidate_recall": 0.6597718253968254,
+      "hit_1": 0.25,
+      "complete_first": 0.16666666666666666,
+      "hit_5": 0.6666666666666666,
+      "mrr": 0.4168320105820106,
+      "stage_counts": {
+        "shortlist_hit_below_first": 14,
+        "inventory_unverified": 3,
+        "complete_first": 4,
+        "partial_first": 2,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "procedure": {
+      "questions": 30,
+      "pool_hit": 0.7666666666666667,
+      "candidate_recall": 0.6352693602693603,
+      "hit_1": 0.3,
+      "complete_first": 0.13333333333333333,
+      "hit_5": 0.6333333333333333,
+      "mrr": 0.4652777777777778,
+      "stage_counts": {
+        "inventory_unverified": 7,
+        "partial_first": 5,
+        "shortlist_hit_below_first": 14,
+        "complete_first": 4
+      }
+    },
+    "number": {
+      "questions": 22,
+      "pool_hit": 0.6363636363636364,
+      "candidate_recall": 0.5681818181818182,
+      "hit_1": 0.4090909090909091,
+      "complete_first": 0.2727272727272727,
+      "hit_5": 0.5454545454545454,
+      "mrr": 0.45454545454545453,
+      "stage_counts": {
+        "shortlist_hit_below_first": 5,
+        "complete_first": 6,
+        "inventory_unverified": 6,
+        "partial_first": 3,
+        "shortlist_miss_given_recoverable": 2
+      }
+    },
+    "reason": {
+      "questions": 4,
+      "pool_hit": 0.75,
+      "candidate_recall": 0.75,
+      "hit_1": 0.5,
+      "complete_first": 0,
+      "hit_5": 0.75,
+      "mrr": 0.625,
+      "stage_counts": {
+        "inventory_unverified": 1,
+        "partial_first": 2,
+        "shortlist_hit_below_first": 1
+      }
+    },
+    "compound": {
+      "questions": 39,
+      "pool_hit": 0.8205128205128205,
+      "candidate_recall": 0.7435897435897436,
+      "hit_1": 0.5384615384615384,
+      "complete_first": 0.3333333333333333,
+      "hit_5": 0.6923076923076923,
+      "mrr": 0.6182641432641433,
+      "stage_counts": {
+        "inventory_unverified": 6,
+        "shortlist_hit_below_first": 11,
+        "partial_first": 8,
+        "complete_first": 13,
+        "shortlist_miss_given_recoverable": 1
+      }
+    }
+  },
+  "by_cohort": {
+    "dev": {
+      "questions": 40,
+      "pool_hit": 0.55,
+      "candidate_recall": 0.47523809523809524,
+      "hit_1": 0.2,
+      "complete_first": 0.125,
+      "hit_5": 0.5,
+      "mrr": 0.305,
+      "stage_counts": {
+        "shortlist_hit_below_first": 14,
+        "partial_first": 3,
+        "inventory_unverified": 18,
+        "complete_first": 5
+      }
+    },
+    "historical": {
+      "questions": 62,
+      "pool_hit": 0.7741935483870968,
+      "candidate_recall": 0.610479797979798,
+      "hit_1": 0.3064516129032258,
+      "complete_first": 0.14516129032258066,
+      "hit_5": 0.5967741935483871,
+      "mrr": 0.4394009216589862,
+      "stage_counts": {
+        "shortlist_hit_below_first": 29,
+        "complete_first": 9,
+        "shortlist_miss_given_recoverable": 3,
+        "partial_first": 10,
+        "inventory_unverified": 11
+      }
+    },
+    "smoke": {
+      "questions": 7,
+      "pool_hit": 1.0,
+      "candidate_recall": 1,
+      "hit_1": 0.7142857142857143,
+      "complete_first": 0.14285714285714285,
+      "hit_5": 1,
+      "mrr": 0.8571428571428571,
+      "stage_counts": {
+        "shortlist_hit_below_first": 2,
+        "partial_first": 4,
+        "complete_first": 1
+      }
+    },
+    "external": {
+      "questions": 39,
+      "pool_hit": 0.7948717948717948,
+      "candidate_recall": 0.717948717948718,
+      "hit_1": 0.5641025641025641,
+      "complete_first": 0.3333333333333333,
+      "hit_5": 0.6923076923076923,
+      "mrr": 0.6233211233211233,
+      "stage_counts": {
+        "complete_first": 13,
+        "partial_first": 9,
+        "inventory_unverified": 7,
+        "shortlist_hit_below_first": 9,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "new": {
+      "questions": 9,
+      "pool_hit": 0.6666666666666666,
+      "candidate_recall": 0.5555555555555556,
+      "hit_1": 0.2222222222222222,
+      "complete_first": 0.2222222222222222,
+      "hit_5": 0.5555555555555556,
+      "mrr": 0.36790123456790125,
+      "stage_counts": {
+        "inventory_unverified": 2,
+        "shortlist_hit_below_first": 4,
+        "shortlist_miss_given_recoverable": 1,
+        "complete_first": 2
+      }
+    },
+    "depth": {
+      "questions": 5,
+      "pool_hit": 1.0,
+      "candidate_recall": 1,
+      "hit_1": 0.6,
+      "complete_first": 0.6,
+      "hit_5": 0.8,
+      "mrr": 0.7222222222222222,
+      "stage_counts": {
+        "complete_first": 3,
+        "shortlist_hit_below_first": 2
+      }
+    }
+  },
+  "by_pipeline_and_type": {
+    "('Phase 10 Hybrid', 'definition')": {
+      "questions": 41,
+      "pool_hit": 0.6341463414634146,
+      "candidate_recall": 0.5235772357723577,
+      "hit_1": 0.2682926829268293,
+      "complete_first": 0.12195121951219512,
+      "hit_5": 0.5365853658536586,
+      "mrr": 0.36829268292682926,
+      "stage_counts": {
+        "shortlist_hit_below_first": 15,
+        "partial_first": 6,
+        "inventory_unverified": 14,
+        "complete_first": 5,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "('Phase 10 Hybrid', 'comparison')": {
+      "questions": 23,
+      "pool_hit": 0.8260869565217391,
+      "candidate_recall": 0.6667184265010352,
+      "hit_1": 0.2608695652173913,
+      "complete_first": 0.17391304347826086,
+      "hit_5": 0.6956521739130435,
+      "mrr": 0.4301242236024845,
+      "stage_counts": {
+        "shortlist_hit_below_first": 13,
+        "inventory_unverified": 3,
+        "complete_first": 4,
+        "partial_first": 2,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "('Phase 10 Hybrid', 'procedure')": {
+      "questions": 28,
+      "pool_hit": 0.75,
+      "candidate_recall": 0.6092171717171717,
+      "hit_1": 0.25,
+      "complete_first": 0.07142857142857142,
+      "hit_5": 0.6071428571428571,
+      "mrr": 0.4270833333333333,
+      "stage_counts": {
+        "inventory_unverified": 7,
+        "partial_first": 5,
+        "shortlist_hit_below_first": 14,
+        "complete_first": 2
+      }
+    },
+    "('Phase 10 Hybrid', 'number')": {
+      "questions": 12,
+      "pool_hit": 0.6666666666666666,
+      "candidate_recall": 0.5833333333333334,
+      "hit_1": 0.5,
+      "complete_first": 0.3333333333333333,
+      "hit_5": 0.5833333333333334,
+      "mrr": 0.5305555555555556,
+      "stage_counts": {
+        "shortlist_hit_below_first": 2,
+        "complete_first": 4,
+        "inventory_unverified": 3,
+        "partial_first": 2,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "('Phase 10 Hybrid', 'reason')": {
+      "questions": 3,
+      "pool_hit": 0.6666666666666666,
+      "candidate_recall": 0.6666666666666666,
+      "hit_1": 0.6666666666666666,
+      "complete_first": 0,
+      "hit_5": 0.6666666666666666,
+      "mrr": 0.6666666666666666,
+      "stage_counts": {
+        "inventory_unverified": 1,
+        "partial_first": 2
+      }
+    },
+    "('Phase 10 Hybrid', 'compound')": {
+      "questions": 2,
+      "pool_hit": 0.5,
+      "candidate_recall": 0.5,
+      "hit_1": 0,
+      "complete_first": 0,
+      "hit_5": 0,
+      "mrr": 0.0625,
+      "stage_counts": {
+        "inventory_unverified": 1,
+        "shortlist_hit_below_first": 1
+      }
+    },
+    "('Phase 11 assembled Hybrid', 'number')": {
+      "questions": 10,
+      "pool_hit": 0.6,
+      "candidate_recall": 0.55,
+      "hit_1": 0.3,
+      "complete_first": 0.2,
+      "hit_5": 0.5,
+      "mrr": 0.36333333333333334,
+      "stage_counts": {
+        "complete_first": 2,
+        "inventory_unverified": 3,
+        "partial_first": 1,
+        "shortlist_miss_given_recoverable": 1,
+        "shortlist_hit_below_first": 3
+      }
+    },
+    "('Phase 11 assembled Hybrid', 'compound')": {
+      "questions": 37,
+      "pool_hit": 0.8378378378378378,
+      "candidate_recall": 0.7567567567567568,
+      "hit_1": 0.5675675675675675,
+      "complete_first": 0.35135135135135137,
+      "hit_5": 0.7297297297297297,
+      "mrr": 0.6483054483054483,
+      "stage_counts": {
+        "partial_first": 8,
+        "complete_first": 13,
+        "shortlist_hit_below_first": 10,
+        "inventory_unverified": 5,
+        "shortlist_miss_given_recoverable": 1
+      }
+    },
+    "('Phase 11 assembled Hybrid', 'definition')": {
+      "questions": 2,
+      "pool_hit": 0.5,
+      "candidate_recall": 0.5,
+      "hit_1": 0.5,
+      "complete_first": 0.5,
+      "hit_5": 0.5,
+      "mrr": 0.5,
+      "stage_counts": {
+        "inventory_unverified": 1,
+        "complete_first": 1
+      }
+    },
+    "('Phase 11 assembled Hybrid', 'comparison')": {
+      "questions": 1,
+      "pool_hit": 1.0,
+      "candidate_recall": 0.5,
+      "hit_1": 0,
+      "complete_first": 0,
+      "hit_5": 0,
+      "mrr": 0.1111111111111111,
+      "stage_counts": {
+        "shortlist_hit_below_first": 1
+      }
+    },
+    "('Phase 11 assembled Hybrid', 'procedure')": {
+      "questions": 2,
+      "pool_hit": 1.0,
+      "candidate_recall": 1,
+      "hit_1": 1,
+      "complete_first": 1,
+      "hit_5": 1,
+      "mrr": 1.0,
+      "stage_counts": {
+        "complete_first": 2
+      }
+    },
+    "('Phase 11 assembled Hybrid', 'reason')": {
+      "questions": 1,
+      "pool_hit": 1.0,
+      "candidate_recall": 1,
+      "hit_1": 0,
+      "complete_first": 0,
+      "hit_5": 1,
+      "mrr": 0.5,
+      "stage_counts": {
+        "shortlist_hit_below_first": 1
+      }
+    }
+  }
+}

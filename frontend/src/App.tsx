@@ -17,14 +17,15 @@ import type { DocumentDetail, DocumentSummary, Health, Location, SampleInfo, Sea
 const selectionKey = 'paperlens.lastDocument';
 const historyKey = 'paperlens.search-history.v1';
 type Tab = 'evidence' | 'formulas' | 'tables' | 'annotations';
-type QueryHistory = { query: string; method: string; reconstruction: boolean; assembly?: boolean };
+type QueryHistory = { query: string; method: string; reconstruction: boolean; assembly?: boolean; assemblyPreferenceVersion?: number };
 
 function readHistory(): QueryHistory[] {
   try {
     const value: unknown = JSON.parse(window.localStorage.getItem(historyKey) ?? '[]');
     if (!Array.isArray(value)) return [];
     return value.filter((item): item is QueryHistory => typeof item?.query === 'string'
-      && typeof item?.method === 'string' && typeof item?.reconstruction === 'boolean').slice(0, 20);
+      && typeof item?.method === 'string' && typeof item?.reconstruction === 'boolean').slice(0, 20)
+      .map(item => ({...item, assembly: item.assemblyPreferenceVersion === 1 && item.assembly === true}));
   } catch {
     return [];
   }
@@ -65,6 +66,7 @@ export function App() {
   const [searchError, setSearchError] = useState('');
   const [result, setResult] = useState<SearchResponse>();
   const [rankingView, setRankingView] = useState('main');
+  const [visibleCount, setVisibleCount] = useState(5);
   const [selectedEvidence, setSelectedEvidence] = useState('');
   const [highlights, setHighlights] = useState<Location[]>([]);
   const [exportStatus, setExportStatus] = useState('');
@@ -80,7 +82,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = preferences.theme;
-    window.localStorage.setItem(preferenceKey, JSON.stringify({...preferences, method, reconstruction: reconstruct, assembly, compare: compareMode}));
+    window.localStorage.setItem(preferenceKey, JSON.stringify({...preferences, method, reconstruction: reconstruct, assembly, assemblyPreferenceVersion: 1, compare: compareMode}));
   }, [preferences, method, reconstruct, assembly, compareMode]);
   useEffect(() => {
     window.localStorage.setItem(historyKey, JSON.stringify(queryHistory));
@@ -305,11 +307,12 @@ export function App() {
     setHighlights([]);
     setResult(undefined);
     setRankingView('main');
+    setVisibleCount(5);
     setComparisonResults([]);
     setComparisonNotice('');
     const question = query.trim();
     const useReconstructed = assembly || reconstruct || usesReconstructedInput(method);
-    const entry = { query: question, method, reconstruction: useReconstructed, assembly };
+    const entry = { query: question, method, reconstruction: useReconstructed, assembly, assemblyPreferenceVersion: 1 };
     setQueryHistory(current => [entry, ...current.filter(item => item.query !== question || item.method !== method
       || item.reconstruction !== useReconstructed || Boolean(item.assembly) !== assembly)].slice(0, 20));
     try {
@@ -390,7 +393,13 @@ export function App() {
   const hybridNotice = typeof health?.model === 'object' && health.model !== null
     && 'hybrid_notice' in health.model && typeof health.model.hybrid_notice === 'string'
     ? health.model.hybrid_notice : '';
-  const visibleResults = (showingQwen ? result?.qwen_results : displayedResult?.results) ?? [];
+  const rankedResults = (showingQwen ? result?.qwen_results : displayedResult?.results) ?? [];
+  const visibleResults = rankedResults.slice(0, visibleCount);
+  function changeRankingView(view: string) {
+    setRankingView(view);
+    setVisibleCount(5);
+    setExportStatus('');
+  }
   const displayedMethod = showingQwen ? 'qwen' : displayedResult?.method;
   const activeMethodLabel = displayedMethod ? methodOptionLabel(displayedMethod, displayedMethod === health?.default_method,
     health?.methods.find(item => item.id === displayedMethod)?.label) : '';
@@ -398,7 +407,6 @@ export function App() {
   const quickMethod = health?.default_method;
   function chooseReadingMode(next: string) {
     setMethod(next);
-    setAssembly(true);
     setCompareMode(false);
     setResult(undefined);
     setHighlights([]);
@@ -536,19 +544,23 @@ export function App() {
                     {searching ? <LoaderCircle className="spinner" size={15} /> : <Search size={15} />} {searching ? 'Searching…' : 'Search'}
                   </button>
                 </div>
-                <label className="reconstruction-option">
-                  <input type="checkbox" checked={assembly} disabled={!canSearch || searching}
-                    onChange={event => { setAssembly(event.target.checked); setResult(undefined); setHighlights([]); }} />
-                  <span>Assemble linked evidence <small>(experimental)</small></span>
-                </label>
+                {method && <small className="muted" data-testid="reading-config">
+                  {methodOptionLabel(method, method === health?.default_method, health?.methods.find(item => item.id === method)?.label)}
+                  {assembly ? ' · Linked evidence on' : ' · Linked evidence off'}
+                </small>}
                 <button type="button" className="text-button analysis-toggle" aria-expanded={advanced} aria-controls="ranking-settings"
                   onClick={() => { setAdvanced(value => !value); setRankingView('main'); }}>
                   <Settings2 size={13} /> Advanced analysis
                 </button>
                 <div id="ranking-settings" className="ranking-settings" hidden={!advanced}>
+                  <label className="reconstruction-option">
+                    <input type="checkbox" checked={assembly} disabled={!canSearch || searching}
+                      onChange={event => { setAssembly(event.target.checked); setResult(undefined); setHighlights([]); }} />
+                    <span>Assemble linked evidence <small>(experimental)</small></span>
+                  </label>
                   <label htmlFor="method">Ranking method</label>
                   <select id="method" value={method} disabled={!health?.methods.length || searching}
-                    onChange={event => setMethod(event.target.value)}>
+                    onChange={event => { setMethod(event.target.value); setResult(undefined); setHighlights([]); }}>
                     {!method && <option value="">Unavailable</option>}
                     {methodGroups.map(([group, options]) => options.length > 0 && <optgroup key={group} label={group}>
                       {options.map(option => <option key={option.id} value={option.id} disabled={!option.available}>
@@ -577,7 +589,7 @@ export function App() {
               {searchError && <p className="notice error" role="alert">{searchError}</p>}
             </div>
             {result && <section className="evidence-section">
-              <div className="results-heading"><h2>{visibleResults.length} {visibleResults.length === 1 ? 'passage' : 'passages'}</h2><span>{activeMethodLabel}</span></div>
+              <div className="results-heading"><h2>{visibleResults.length} of {rankedResults.length} passages</h2><span>{activeMethodLabel}</span></div>
               <p className="results-question">{result.query}</p>
               {advanced && displayedResult?.reconstruction && (
                 <p className="candidate-profile" data-testid="candidate-profile">
@@ -592,10 +604,10 @@ export function App() {
                 </p>
               )}
               {advanced && (result.qwen_results || comparisonResults.length > 0) && <div className="rank-views" role="group" aria-label="Compare rankings">
-                <button className="button compact" aria-pressed={rankingView === 'main'} onClick={() => setRankingView('main')}>{methodLabel(result.method)}</button>
-                {result.qwen_results && <button className="button compact" aria-pressed={showingQwen} onClick={() => setRankingView('qwen')}>Qwen baseline</button>}
+                <button className="button compact" aria-pressed={rankingView === 'main'} onClick={() => changeRankingView('main')}>{methodLabel(result.method)}</button>
+                {result.qwen_results && <button className="button compact" aria-pressed={showingQwen} onClick={() => changeRankingView('qwen')}>Qwen baseline</button>}
                 {comparisonResults.map(item => <button className="button compact" key={item.method}
-                  aria-pressed={rankingView === item.method} onClick={() => setRankingView(item.method)}>{methodLabel(item.method)}</button>)}
+                  aria-pressed={rankingView === item.method} onClick={() => changeRankingView(item.method)}>{methodLabel(item.method)}</button>)}
               </div>}
               {advanced && comparisonResults.some(item => item.reconstruction?.mode !== result.reconstruction?.mode)
                 && <p className="small muted comparison-note">Some methods use different candidate profiles. See the profile above each ranking.</p>}
@@ -659,7 +671,10 @@ export function App() {
                   )}
                 </div>;
               })}
+              {visibleCount < rankedResults.length && <button type="button" className="button compact"
+                onClick={() => { setVisibleCount(count => count + 5); setExportStatus(''); }}>Show more evidence</button>}
               {visibleResults.length ? <div className="export-actions">
+                <small>Export {visibleResults.length} shown</small>
                 <button className="button compact" onClick={() => { void exportEvidence('md'); }}><Download size={14} /> Markdown</button>
                 <button className="button compact" onClick={() => { void exportEvidence('json'); }}><Download size={14} /> JSON</button>
               </div> : <p className="muted small">No passages were returned for this question.</p>}

@@ -1,0 +1,830 @@
+[
+  {
+    "paper_id": "2412.10296",
+    "qid": "sciegqa-1613",
+    "question": "Comparing the citations for multiple testing (Benjamini & Braun) and for dominating reference measures (Halmos & Savage), which citation predates the other and by how many years?",
+    "cohort": "new",
+    "type": "comparison",
+    "method": "Phase 11 assembled Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      true
+    ],
+    "shortlist_units": [
+      true,
+      false
+    ],
+    "first_units": [
+      false,
+      false
+    ],
+    "first_id": "p0001-0020",
+    "first_section": [
+      "Definition 3 (Dutch Book Arguments (DBA))"
+    ],
+    "first_text": "Despite the fact that Savage composed the postulate as a dominance principle, Jeffrey (1982) shows that it can be framed as a probabilistic prescription.",
+    "gold_texts": [
+      [
+        "so-called inductive behavior). These signiﬁcance tests result in a binary “rejection or not” decision. On the other hand, there is the school of Ronald Fisher, which does not study these two types of error and directly considers level p tests for given p-values - something which would not be valid under strict Neyman-Pearson Frequentism. Finally, the context-dependent approach does not remedy instances where a researcher makes a conceptual mistake when performing a test under a speciﬁc (sub)school of statistics, such as performing multiple tests for a single dataset without controlling for a blown-up false positive rate (Benjamini & Braun, 2002). It is still up to the researcher to ﬁgure out the exact protocols that are prescribed by the chosen school. An appealing artefact that could come from the context-dependent approach is that as researchers need to be more aware of their methodology, they will more carefully employ their statistical proced- ure. In turn, matters such as the multiple testing problem become more apparent."
+      ],
+      [
+        "Birnbaum (1962)’s postulates), but what if it pro- duces a “silly” type of one-sided binary test, such as a test that never rejects? Or worse, what if such an endeavour is not well-deﬁned under Like- lihoodism? As it turns out, this challenge is in- deed encountered in composite hypothesis testing, as the original LRT assumes simple hypotheses. This can lead to ambiguities under a strict Likelihoodist framework (Berger & Wolpert, 1988). So how do researchers perform LRTs in a composite hypothesis testing setting? Usually, a generalised LRT (GLRT) is warranted. The problem is that the GRLT is not derived under Likelihoodism - we need Gen- eralised Likelihoodism (set up in Berger & Wolpert (1988)), which does the trick. Problem solved? In composite settings, kind of7, but all of these ap- proaches rely on the existence of a likelihood func- tion, which is not always the case. A few technicalities. For any given statistical endeav- our, a likelihood function is a density on the possible data generation process (DGP). Halmos & Savage (1949) show that to be able to deﬁne this density, we need to have a dominating reference measure that simultaneously dominates the full model (all pos- sible DGPs). In most statistical settings, such a meas- ure exists and is well-deﬁned, such as in a Gaussian location model. But in more complex settings, we run into problems. For example, we might want to test whether the data is drawn from a continuous distribution against the alternative hypothesis that the data is drawn from a discrete Uniform distribu- tion. For this endeavour, a single dominating refer- ence measure does not exist. This, in turn, means that a likelihood ratio test statistic does not exist, even under generalised Likelihoodism. However, re- cently Larsson et al. (2024) has ﬁxed this issue in the hypothesis testing setting: they deﬁne an “effective null hypothesis” for which a dominating reference measure can always be speciﬁed. The problem re- mains unsolved for general estimation endeavours (such as MLE), where it is not clear how one should deﬁne the likelihood function as there are no com- peting hypotheses.8 In the future, such techniques might be developed, but relying on future research does not seem to be an appealing feature of the uni- versalist approach. A hardcore likelihoodist might then respond by say-"
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "shortlist_hit_below_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 0.5,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.1111111111111111
+  },
+  {
+    "paper_id": "1805.11598",
+    "qid": "1ec0be667a6594eb2e07c50258b120e693e040a8",
+    "question": "what is the monolingual baseline?",
+    "cohort": "historical",
+    "type": "comparison",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 4,
+    "all_inventory_units": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "shortlist_units": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "first_units": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "first_id": "p0000-0003",
+    "first_section": [
+      "Abstract"
+    ],
+    "first_text": "Previous approaches to multilingual semantic dependency parsing treat languages independently, without exploiting the similarities between semantic structures across languages. We experiment with a new approach where we combine resources from a pair of languages in the CoNLL 2009 shared task (Hajic et al. ˇ , 2009) to build a polyglot semantic role labeler. Notwithstanding the absence of parallel data, and the dissimilarity in annotations between languages, our approach results in an improvement in SRL performance on multiple languages over a monolingual baseline. Analysis of the polyglot model shows it to be advantageous in lower-resource settings.",
+    "gold_texts": [
+      [
+        "Our basic model adapts the span-based dependency SRL model of He2017-deepsrl. This adaptation treats the dependent arguments as argument spans of length 1. Additionally, BIO consistency constraints are removed from the original model— each token is tagged simply with the argument label or an empty tag. A similar approach has also been proposed by marcheggiani2017lstm."
+      ],
+      [
+        "The input to the model consists of a sequence of pretrained embeddings for the surface forms of the sentence tokens. Each token embedding is also concatenated with a vector indicating whether the word is a predicate or not. Since the part-of-speech tags in the CoNLL 2009 dataset are based on a different tagset for each language, we do not use these. Each training instance consists of the annotations for a single predicate. These representations are then passed through a deep, multi-layer bidirectional LSTM BIBREF4 , BIBREF5 with highway connections BIBREF6 ."
+      ],
+      [
+        "We use the hidden representations produced by the deep biLSTM for both argument labeling and predicate sense disambiguation in a multitask setup; this is a modification to the models of He2017-deepsrl, who did not handle predicate senses, and of marcheggiani2017lstm, who used a separate model. These two predictions are made independently, with separate softmaxes over different last-layer parameters; we then combine the losses for each task when training. For predicate sense disambiguation, since the predicate has been identified, we choose from a small set of valid predicate senses as the tag for that token. This set of possible senses is selected based on the training data: we map from lemmatized tokens to predicates and from predicates to the set of all senses of that predicate. Most predicates are only observed to have one or two corresponding senses, making the set of available senses at test time quite small (less than five senses/predicate on average across all languages). If a particular lemma was not observed in training, we heuristically predict it as the first sense of that predicate. For Czech and Japanese, the predicate sense annotation is simply the lemmatized token of the predicate, giving a one-to-one predicate-“sense” mapping."
+      ],
+      [
+        "We use pretrained word embeddings as input to the model. For each of the shared task languages, we produced GloVe vectors BIBREF7 from the news, web, and Wikipedia text of the Leipzig Corpora Collection BIBREF8 . We trained 300-dimensional vectors, then reduced them to 100 dimensions with principal component analysis for efficiency."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "shortlist_hit_below_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.08333333333333333
+  },
+  {
+    "paper_id": "1605.04278",
+    "qid": "e96b0d64c8d9fdd90235c499bf1ec562d2cbb8b2",
+    "question": "What are their baseline models?",
+    "cohort": "historical",
+    "type": "comparison",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      true
+    ],
+    "shortlist_units": [
+      false
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0006-0003",
+    "first_section": [
+      "7 Parsing Experiments"
+    ],
+    "first_text": "The dual annotation of sentences in their original and error corrected forms enables estimating the impact of grammatical errors on tagging and parsing by examining the performance gaps between the two sentence versions. Averaged across the three training conditions, the POS tagging accuracy on the original sentences is lower than the accuracy on the sentence corrections by 1.0 UPOS and 0.61 POS. Parsing performance degrades by 1.9 UAS, 1.59 LA and 2.21 LAS.",
+    "gold_texts": [
+      [
+        "Our first experiment measures tagging and parsing accuracy on the TLE and approximates the global impact of grammatical errors on automatic annotation via performance comparison between the original and error corrected sentence versions. In this, and subsequent experiments, we utilize version 2.2 of the Turbo tagger and Turbo parser BIBREF18 , state of the art tools for statistical POS tagging and dependency parsing."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ]
+    ],
+    "stage": "shortlist_miss_given_recoverable",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "2412.18823",
+    "qid": "sciegqa-902",
+    "question": "When w ∉ MOD_p, what expression lower-bounds the correct-answer probability, and what are the left and right end-markers?",
+    "cohort": "external",
+    "type": "compound",
+    "method": "Phase 11 assembled Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      false
+    ],
+    "shortlist_units": [
+      true,
+      false
+    ],
+    "first_units": [
+      true,
+      false
+    ],
+    "first_id": "p0001-0006",
+    "first_section": [
+      "1 Introduction"
+    ],
+    "first_text": "It is easy to see that this automaton gives the correct answer with probability 1 if $w \\in M O D _ { p }$ . However, if w $\\notin M O D _ { p }$ , the probability of correct answer can be close to 0 rather than 1 (i.e., bounded below by $1 - \\cos ^ { 2 } ( \\pi / p ) )$ . To boost the success probability we use d copies of this automaton, namely $M _ { k _ { 1 } } , \\: \\ldots , \\: M _ { k _ { d } }$ , as described below.",
+    "gold_texts": [
+      [
+        "It is easy to see that this automaton gives the correct answer with probability 1 if w ∈MODp. However, if w /∈MODp, the probability of correct answer can be close to 0 rather than 1 (i.e., bounded below by 1 −cos2(π/p)). To boost the success probability we use d copies of this automaton, namely Mk1, . . . , Mkd, as described below."
+      ],
+      [
+        "finite set of states, A is the finite input alphabet, ¢, $ are the left and right end- markers, respectively. The state of M is represented as a vector |ψ⟩∈H, where H is the D-dimensional Hilbert space spanned by {|q1⟩, . . . , |qD⟩} (here |qj⟩is a zero column vector except its j-th entry that is 1). The automaton M starts in the initial state |ψ0⟩∈H, and makes transitions according to the operators U = {Ua | a ∈A} of unitary matrices. After reading the whole input word, the final state is observed with respect to the accepting subspace Hacc ⊆H."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "partial_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 0.5,
+    "complete_first": 0,
+    "hit_1": 1,
+    "hit_5": 1,
+    "mrr": 1.0
+  },
+  {
+    "paper_id": "2412.18955",
+    "qid": "sciegqa-908",
+    "question": "Under their augmentation chain and LOOC setup, how many times is each anchor sample augmented, and what equality condition on t-values defines positives for augmentation T_k?",
+    "cohort": "external",
+    "type": "compound",
+    "method": "Phase 11 assembled Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      true
+    ],
+    "shortlist_units": [
+      true,
+      true
+    ],
+    "first_units": [
+      false,
+      true
+    ],
+    "first_id": "p0001-0011",
+    "first_section": [
+      "B. View generation"
+    ],
+    "first_text": "To generate positive views, Leave-one-out contrastive (LOOC) [16], keeps the clean anchor as a query; After generating an augmented sample, parameters from each nuclear augmentation except one per view are copied across K additional views. Our framework is similar in spirit but more flexible, employing an ad-hoc positive tracking method as well as a simCLR [1] contrastive pipeline versus MoCo [18] in [16]. Instead of always applying all augmentations but one for K augmentations, which induces some inflexibility to the implementation, we maintain our stochastic augmentation chain and simply track which augmentations are applied to each sample i within a binary vector $t _ { i } \\in \\{ 0 , 1 \\} ^ { K } \\; ( t _ { i , k } = 1$ if augmentation k is applied to sample i else 0). For a given augmentation $T _ { k } ,$ the set of positives is $P _ { k } ( i ) = P ( i ) \\cap \\{ j | t _ { j , k } = t _ { i , k } = 0 \\}$ . If two samples have been augmented with the target augmentation, we consider that stochastic uniform sampling of continuous parameters of the augmentation is a sufficient guarantee that the embedding should not be the same for both views.",
+    "gold_texts": [
+      [
+        "C. Model input, pretraining augmentation chain Our model (Section II-D) takes as inputs log-scaled mel- spectrograms. We sample 3 seconds of 16kHz mono audio and convert it to a Log-Mel Spectrogram. Prior to the augmentation chain, M chunks of 3 seconds are sampled from the track according to 3 strategies and then augmented: “Same” strategy samples the same chunk M times. “Adjacent’ strategy samples M adjacent chunks with no overlap. “Random” strategy randomly samples M chunks from the track, allowing for overlap. These strategies accommodate previous findings that different positive positions in the track lead to different representation strengths [7]. As key and tempo are relatively position- invariant within a track, we assume this will not have an impact on learned representations. TB includes Gain, Polarity Inversion, Colored Noise addition, Filtering (one of low / high passing, or band cut / passing), Reverb, and Distortion. TV includes Pitch shifting continuously between -4 and 4 semitones, and Continuous time stretching with factors sampled between 0.7 and 1.3 - Both applied with 50% chance. We augment each anchor sample 4 times."
+      ],
+      [
+        "To generate positive views, Leave-one-out contrastive (LOOC) [16], keeps the clean anchor as a query; After generating an aug- mented sample, parameters from each nuclear augmentation except one per view are copied across K additional views. Our framework is similar in spirit but more flexible, employing an ad-hoc positive tracking method as well as a simCLR [1] contrastive pipeline versus MoCo [18] in [16]. Instead of always applying all augmentations but one for K augmentations, which induces some inflexibility to the implementation, we maintain our stochastic augmentation chain and simply track which augmentations are applied to each sample i within a binary vector ti ∈{0, 1}K (ti,k = 1 if augmentation k is applied to sample i else 0). For a given augmentation Tk, the set of positives is Pk(i) = P(i) ∩{j|tj,k = ti,k = 0}. If two samples have been"
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "partial_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 1,
+    "hit_5": 1,
+    "mrr": 1.0
+  },
+  {
+    "paper_id": "1808.03986",
+    "qid": "4e2cb1677df949ee3d1d3cd10962b951da907105",
+    "question": "How/where are the natural question generated?",
+    "cohort": "dev",
+    "type": "compound",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      false
+    ],
+    "shortlist_units": [
+      false
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0007-0010",
+    "first_section": [
+      "5.4 Perceptual Realism"
+    ],
+    "first_text": "A human is the best judge of naturalness of any question, We evaluated our proposed MDN method using a ‘Naturalness’ Turing test (Zhang et al., 2016) on 175 people. People were shown an image with 2 questions just as in figure 1 and were asked to rate the naturalness of both the questions on a scale of 1 to 5 where 1 means ‘Least Natural’ and 5 is the ‘Most Natural’. We provided 175 people with 100 such images from the VQG-COCO validation dataset which has 1250 images. Figure 8 indicates the number of people who were fooled (rated the generated question more or equal to the ground truth question). For the 100 images, on an average 59.7% people were fooled in this experiment and this shows that our model is able to generate natural questions.",
+    "gold_texts": [
+      [
+        "Our method is based on a sequence to sequence network BIBREF38 , BIBREF12 , BIBREF39 . The sequence to sequence network has a text sequence as input and output. In our method, we take an image as input and generate a natural question as output. The architecture for our model is shown in Figure FIGREF4 . Our model contains three main modules, (a) Representation Module that extracts multimodal features (b) Mixture Module that fuses the multimodal representation and (c) Decoder that generates question using an LSTM-based language model."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "unmapped"
+      ]
+    ],
+    "stage": "inventory_unverified",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "1606.07947",
+    "qid": "f77d7cddef3e021d70e16b9e16cecfd4b8ee80d3",
+    "question": "Which dataset do they train on?",
+    "cohort": "historical",
+    "type": "definition",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      false
+    ],
+    "shortlist_units": [
+      false,
+      false
+    ],
+    "first_units": [
+      false,
+      false
+    ],
+    "first_id": "p0004-0017",
+    "first_section": [
+      "4 Experimental Setup"
+    ],
+    "first_text": "The English-German data comes from WMT $2 0 1 4 . ^ { 7 }$ The training set has 4m sentences and we take newstest2012/newstest2013 as the dev set and newstest2014 as the test set. We keep the top 50k most frequent words, and replace the rest with UNK. The teacher model is $\\mathrm { a ~ 4 ~ } \\times 1 0 0 0 \\; \\mathrm { L S T M }$ (as in Luong et al. (2015)) and we train two student models: $2 \\times 3 0 0 \\; \\mathrm { a n d } \\; 2 \\times 5 0 0$ . The Thai-English data comes from IWSLT 2015.8 There are 90k sentences in the training set and we take 2010/2011/2012 data as the dev set and 2012/2013 as the test set, with a vocabulary size is 25k. Size of the teacher model is 2 × 500 (which performed better than 4×1000, 2×750 models), and the student model is 2×100. Other training details mirror Luong et al. (2015).",
+    "gold_texts": [
+      [
+        "To test out these approaches, we conduct two sets of NMT experiments: high resource (English INLINEFORM0 German) and low resource (Thai INLINEFORM1 English)."
+      ],
+      [
+        "The English-German data comes from WMT 2014. The training set has 4m sentences and we take newstest2012/newstest2013 as the dev set and newstest2014 as the test set. We keep the top 50k most frequent words, and replace the rest with UNK. The teacher model is a INLINEFORM0 LSTM (as in Luong2015) and we train two student models: INLINEFORM1 and INLINEFORM2 . The Thai-English data comes from IWSLT 2015. There are 90k sentences in the training set and we take 2010/2011/2012 data as the dev set and 2012/2013 as the test set, with a vocabulary size is 25k. Size of the teacher model is INLINEFORM3 (which performed better than INLINEFORM4 , INLINEFORM5 models), and the student model is INLINEFORM6 . Other training details mirror Luong2015."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "unmapped"
+      ]
+    ],
+    "stage": "shortlist_miss_given_recoverable",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "1910.12203",
+    "qid": "0c247a04f235a4375dd3b0fd0ce8d0ec72ef2256",
+    "question": "What other evaluation metrics are reported?",
+    "cohort": "historical",
+    "type": "definition",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      false,
+      false
+    ],
+    "shortlist_units": [
+      false,
+      false
+    ],
+    "first_units": [
+      false,
+      false
+    ],
+    "first_id": "p0002-0020",
+    "first_section": [
+      "5 Experimental Setting"
+    ],
+    "first_text": "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings.",
+    "gold_texts": [
+      [
+        "We conduct experiments across various settings and datasets. We report macro-averaged scores in all the settings."
+      ],
+      [
+        "Table TABREF20 shows the quantitative results for the two way classification between satirical and trusted news articles. Our proposed GAT method with 2 attention heads outperforms SoTA. The semantic similarity model does not seem to have much impact on the GCN model, and considering the computing cost, we don't experiment with it for the 4-way classification scenario. Given that we use SLN as an out of domain test set (just one overlapping source, no overlap in articles), whereas the SoTA paper BIBREF2 reports a 10-fold cross validation number on SLN. We believe that our results are quite strong, the GAT + 2 Attn Heads model achieves an accuracy of 87% on the entire RPN dataset when used as an out-of-domain test set. The SoTA paper BIBREF10 on RPN reports a 5-fold cross validation accuracy of 91%. These results indicate the generalizability of our proposed model across datasets. We also present results of four way classification in Table TABREF21. All of our proposed methods outperform SoTA on both the in-domain and out of domain test set."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "unmapped"
+      ],
+      [
+        "unmapped"
+      ]
+    ],
+    "stage": "inventory_unverified",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "1809.09795",
+    "qid": "4ec538e114356f72ef82f001549accefaf85e99c",
+    "question": "Which morphosyntactic features are thought to indicate irony or sarcasm?",
+    "cohort": "dev",
+    "type": "definition",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      true
+    ],
+    "shortlist_units": [
+      true
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0000-0005",
+    "first_section": [
+      "Abstract"
+    ],
+    "first_text": "Predicting context-dependent and non-literal utterances like sarcastic and ironic expressions still remains a challenging task in NLP, as it goes beyond linguistic patterns, encompassing common sense and shared knowledge as crucial components. To capture complex morpho-syntactic features that can usually serve as indicators for irony or sarcasm across dynamic contexts, we propose a model that uses character-level vector representations of words, based on ELMo. We test our model on 7 different datasets derived from 3 different data sources, providing state-of-the-art performance in 6 of them, and otherwise offering competitive results.",
+    "gold_texts": [
+      [
+        "On the other hand, deep models for irony and sarcasm detection, which are currently offer state-of-the-art performance, have exploited sequential neural networks such as LSTMs and GRUs BIBREF15 , BIBREF23 on top of distributed word representations. Recently, in addition to using a sequential model, BIBREF14 proposed to use intra-attention to compare elements in a sequence against themselves. This allowed the model to better capture word-to-word level interactions that could also be useful for detecting sarcasm, such as the incongruity phenomenon BIBREF3 . Despite this, all models in the literature rely on word-level representations, which keeps the models from being able to easily capture some of the lexical and morpho-syntactic cues known to denote irony, such as all caps, quotation marks and emoticons, and in Twitter, also emojis and hashtags."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ]
+    ],
+    "stage": "shortlist_hit_below_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 1,
+    "mrr": 0.25
+  },
+  {
+    "paper_id": "2408.14349",
+    "qid": "sciegqa-58",
+    "question": "In the related work, what reference numbers are used for Truong and Minh-Tuan in their initial mention and in the later comparison?",
+    "cohort": "external",
+    "type": "number",
+    "method": "Phase 11 assembled Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      true
+    ],
+    "shortlist_units": [
+      false
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0005-0004",
+    "first_section": [
+      "5 RELATED WORK"
+    ],
+    "first_text": "Truong and Minh-Tuan [15] reviewed the usability and other challenges associated with a specific deployment of digital signatures for e-bills in Vietnam. A limitation of the study is that its findings are applicable only to a particular use case (e-bills) in a specific country.",
+    "gold_texts": [
+      [
+        "5 RELATED WORK Although earlier studies about electronic signatures exist, some focused on technical implementations; others evaluated laws and regulations but few of them analyzed usability issues. Here, we briefly summarize the related work. Wang [14] examined the e-signature legislative approaches, reviewed the regulations on worldwide and concluded that divergent legislation around the globe can impede the enhancements in the technology. His study consists of four regulations: US, UK, Germany, and China. He stated that all regulations share the same common objective to provide legal validity to entities and facilitate cross-border recognition of them but there is no consensus between different countries on how to achieve this compelling task. He emphasized that international collaboration between national authorities is required to establish a suitable digital environment globally. The assessment of different legislations is beneficial; however, the study only focuses on legal frameworks. Truong and Minh-Tuan [15] reviewed the usability and other challenges associated with a specific deployment of digital signatures for e-bills in Vietnam. A limitation of the study is that its findings are applicable only to a particular use case (e-bills) in a specific country. Zefferer and Krnjic [16] made a usability analysis of the Austrian E-government infrastructure based on the electronic signature integration. They compared the card-based qualified electronic signature solutions with mobile signatures. They found that mobile signatures are easier to use from the user’s perspective. Similar to Truong and Minh-Tuan's study [14], a limitation of the study is that its findings are applicable only to a particular use case (Austrian E-government infrastructure). Furthermore, their primary focus is not on the electronic signatures but on the aforementioned government infrastructure. Radka and his colleagues [17] assessed the technical infrastructure of Czech Republic, a European Union member state, and evaluated its readiness. They discussed the consequences of eIDAS from the Czech Republic's perspective. They stated that while electronic signatures are a reality, the commitment, implementation, and employment of QES vary (even) across the EU."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ]
+    ],
+    "stage": "shortlist_miss_given_recoverable",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "2412.13786",
+    "qid": "sciegqa-158",
+    "question": "In the multi-source encoder, what is the dimensionality of c when one source is provided, and what is it otherwise?",
+    "cohort": "external",
+    "type": "number",
+    "method": "Phase 11 assembled Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      false
+    ],
+    "shortlist_units": [
+      false
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "ca-group-p0004-0004",
+    "first_section": [
+      "Multi-Source Track-Wise Editing"
+    ],
+    "first_text": "Multi-Source Encoder As shown in Figure 2, to be compatible with various conditions, both vocal and accompaniment share the same tokenizer and embedding layers. The token embedding of each frame can be represented as:\n$$c _ { i } = \\left\\{ \\begin{array} { c c } \\sum ^ { K } c _ { i , k } + t & t \\in \\{ t ^ { M } , t ^ { V } \\} , \\\\ t & t = t ^ { \\oslash } . \\end{array} \\right.\\tag{6}$$\nwhere $t ^ { M } , t ^ { V }$ , and $t ^ { \\mathcal { D } }$ are special embeddings indicating the type of source, respectively accompaniment, vocal, and none. $\\left[ c _ { i , k } \\in \\mathbb { R } ^ { D } \\right.$ is the quantizer embedding and D is the dimension of embedding vectors. If one source is provided, the sequence should be $\\stackrel { \\triangledown } { \\boldsymbol { c } } = ( c _ { t } ) _ { t = 1 } ^ { T } \\in \\mathbb { R } ^ { T \\times D }$ ; otherwise, $c \\in \\mathbb { R } ^ { 1 \\times D }$ . The sequence is passed through a multi-layer transformer encoder with RoPE and injected into each transformer decoder layer via cross-attention.",
+    "gold_texts": [
+      [
+        "Source Separation The Band-Split RNN (BS-RNN) (Yu et al. 2023; Luo and Yu 2023) is adopted as source separa- tion module for track-wise editing. BS-RNN splits the spec- trogram into multiple subbands and performs bidirectional LSTM layers across both subbands and frames. Given that music typically has a higher sample rate and a broader fre- quency range, BS-RNN is exceptionally suitable for music source separation. We leverage BS-RNN to separate vocals from the mixture, leaving the remaining as accompaniments. During the training phase, a white noise ϵ ∼N(0, σ2) is added to the separated vocals in order to prevent the po- tential leakage of remaining music components after sepa- ration (Donahue et al. 2023). In this paper, σ is set to 0.01, resulting in a signal-to-noise ratio (SNR) of 40dB. Multi-Source Encoder As shown in Figure 2, to be com- patible with various conditions, both vocal and accompani- ment share the same tokenizer and embedding layers. The token embedding of each frame can be represented as: ci = PK ci,k + t t ∈{tM, tV } t t = t⊘. (6) where tM, tV , and t⊘are special embeddings indicating the type of source, respectively accompaniment, vocal, and none. ci,k ∈RD is the quantizer embedding and D is the dimension of embedding vectors. If one source is provided, the sequence should be c = (ct)T t=1 ∈RT ×D; otherwise, c ∈R1×D. The sequence is passed through a multi-layer transformer encoder with RoPE and injected into each trans- former decoder layer via cross-attention."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ]
+    ],
+    "stage": "inventory_unverified",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "2407.10577",
+    "qid": "sciegqa-1597",
+    "question": "For the hot hand statistic with streak length one, what is the explicit value of E( P̂1(X) | D1(X) ≠ 0 ) stated in Theorem 3?",
+    "cohort": "external",
+    "type": "number",
+    "method": "Phase 11 assembled Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      false,
+      true
+    ],
+    "shortlist_units": [
+      false,
+      true
+    ],
+    "first_units": [
+      false,
+      true
+    ],
+    "first_id": "p0000-0005",
+    "first_section": [
+      "Abstract"
+    ],
+    "first_text": "For a sequence of n random variables taking values 0 or 1, the hot hand statistic of streak length k counts what fraction of the streaks of length k, that is, k consecutive variables taking the value 1, among the n variables are followed by another 1. Since this statistic does not use the expected value of how many streaks of length k are observed, but instead uses the realization of the number of streaks present in the data, it may be a biased estimator of the conditional probability of a fixed random variable taking value 1 if it is preceded by a streak of length k, as was first studied and observed explicitly in [Miller and Sanjurjo, 2018]. In this short note, we suggest an alternative proof for an explicit formula of the expectation of the hot hand statistic for the case of streak length one. This formula was obtained through a different argument in [Miller and Sanjurjo, 2018] and [Rinott and Bar-Hillel, 2015].",
+    "gold_texts": [
+      [
+        "In [2, Theorem 1] it was established that, if n ∈N≥3, k ∈N≤n−2, and X1, . . . , Xn is a family of independent, identically distributed random variables with P(X1 = 1) = 1 −P(X1 = 0) = p ∈(0, 1), (2) then E ˆPk(X) | Dk(X) ̸= 0 < p. (3) 2 Remark (Context for [2, Theorem 1]). The preceding result may be seen in rough analogy to how the naive sample variance estimator is biased as it uses an empirical estimate of the expected value of the underlying distribution instead of the actual expected value. It is further- more in line with a broader literature on estimation of Markov chain transition probabilities, see e.g. [1]. Furthermore, the following explicit formula1 for the case k = 1 was established, using an auxiliary random variable τ which, conditionally on X = (X1, . . . , Xn), is uniformly distributed on those indices j ∈{2, . . ., n} for which Xj−1 = 1. This argument is formulated fully in [2, Theorem A.3.2], but a shortened and intuitively accessible, albeit mathematically not fully written out, version of the proof can be found on [3, Page 3]. 3 Theorem (Explicit formula for k = 1, see [2, Theorem A.3.2] and [3, Page 3]). Let n ∈N≥3 and let X1, . . . , Xn as well as p be as in (2). Then E ˆP1(X) | D1(X) ̸= 0 = p 1 −(1 −p)n−1 + p −1 n −1. (4) In this short note we aim to provide an alternative proof of Theorem 3, which we deem more direct than the one found in [2, 3]. We start with the following Lemma. 4 Lemma (Expectations of reciprocal of sum of constant and binomially distributed ran- dom variable). Let p ∈(0, 1] and let n ∈N. Let Zn,p be a random variable with distribution Binomial(n, p). Then E 1 1 + Zn,p ! = 1 −(1 −p)n+1 (n + 1)p , (5) and E 1 2 + Zn,p ! = (1 −p)n+2 + (n + 2)p −1 (n + 1)(n + 2)p2 (6) Proof of Lemma 4. First, for z ∈(−1, ∞), 1 1+z = R 1 0 tz dt. Therefore, using Fubini-Tonelli and recognizing E tZn,p as the probability generating function of a binomial distribution, we get E 1 1 + Zn,p ! = E Z 1 0 tZn,p dt = Z 1 0 E tZn,p dt = Z 1 0 ((1 −p) + pt)n dt. By making the change of variables s = (1 −p) + pt, one obtains that the latter integral equals the right-hand side of (5), thus proving (5). Second, for n ∈N, noting that Zn+1,p equals in distribution a Bernoulli(p)-distributed random variable, independent of Zn,p, plus Zn,p, we get E 1 1 + Zn+1,p ! = pE 1 2 + Zn,p ! + (1 −p)E 1 1 + Zn,p ! . Rearranging and using (5) yields (6)."
+      ],
+      [
+        "For a sequence of n random variables taking values 0 or 1, the hot hand statistic of streak length k counts what fraction of the streaks of length k, that is, k consecutive variables taking the value 1, among the n variables are followed by another 1. Since this statistic does not use the expected value of how many streaks of length k are observed, but instead uses the realization of the number of streaks present in the data, it may be a biased estimator of the conditional probability of a ﬁxed random variable taking value 1 if it is preceded by a streak of length k, as was ﬁrst studied and observed explicitly in [Miller and Sanjurjo, 2018]. In this short note, we suggest an alternative proof for an explicit formula of the expectation of the hot hand statistic for the case of streak length one. This formula was obtained through a diﬀerent argument in [Miller and Sanjurjo, 2018] and [Rinott and Bar-Hillel, 2015]."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "partial_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 0.5,
+    "complete_first": 0,
+    "hit_1": 1,
+    "hit_5": 1,
+    "mrr": 1.0
+  },
+  {
+    "paper_id": "1901.02262",
+    "qid": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+    "question": "How do they measure the quality of summaries?",
+    "cohort": "dev",
+    "type": "procedure",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      false
+    ],
+    "shortlist_units": [
+      false
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0006-0013",
+    "first_section": [
+      "5.1 Setup"
+    ],
+    "first_text": "Evaluation metrics and baselines. BLEU-1 and 4, METEOR, and ROUGE-L were used in accordance with the evaluation in the dataset paper (Kocisky et al. ́ , 2018). We used the reports of top-performing extractive (Seo et al., 2017; Tay et al., 2018; Hu et al., 2018) and generative (Bauer et al., 2018; Indurthi et al., 2018) models.",
+    "gold_texts": [
+      [
+        "Table 2 shows that our ensemble model, controlled with the NLG and Q&A styles, achieved state-of-the-art performance on the NLG and Q&A tasks in terms of Rouge-L. In particular, for the NLG task, our single model outperformed competing models in terms of both Rouge-L and Bleu-1. The capability of creating abstractive summaries from the question and passages contributed to its improvements over the state-of-the-art extractive approaches BIBREF6 , BIBREF7 ."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "unmapped"
+      ]
+    ],
+    "stage": "inventory_unverified",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "1808.07231",
+    "qid": "c0dbf3f1957f3bff3ced5b48aff60097f3eac7bb",
+    "question": "What metrics are used to measure gender biases?",
+    "cohort": "historical",
+    "type": "procedure",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      true
+    ],
+    "shortlist_units": [
+      true
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0002-0010",
+    "first_section": [
+      "4.2 Experimental Setup"
+    ],
+    "first_text": "We first measure gender biases in st and abt datasets. We explore three neural models used in previous works on abusive language classification: Convolutional Neural Network (CNN) (Park and Fung, 2017), Gated Recurrent Unit (GRU) (Cho et al., 2014), and Bidirectional GRU with self-attention (α-GRU) (Pavlopoulos et al., 2017), but with a simpler mechanism used in Felbo et al. (2017). Hyperparameters are found using the validation set by finding the best performing ones in terms of original AUC scores. These are the used hyperparameters:",
+    "gold_texts": [
+      [
+        "For the evaluation metric, we use 1) AUC scores on the original test set (Orig. AUC), 2) AUC scores on the unbiased generated test set (Gen. AUC), and 3) the false positive/negative equality differences proposed in BIBREF1 which aggregates the difference between the overall false positive/negative rate and gender-specific false positive/negative rate. False Positive Equality Difference (FPED) and False Negative Equality Difference (FNED) are defined as below, where INLINEFORM0 . INLINEFORM1"
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ]
+    ],
+    "stage": "shortlist_hit_below_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 1,
+    "mrr": 0.3333333333333333
+  },
+  {
+    "paper_id": "bleu-acl.pdf",
+    "qid": "bleu-clipping",
+    "question": "How does BLEU cap counts of candidate words when the same word appears repeatedly in a translation?",
+    "cohort": "smoke",
+    "type": "procedure",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      true
+    ],
+    "shortlist_units": [
+      true,
+      true
+    ],
+    "first_units": [
+      true,
+      false
+    ],
+    "first_id": "p0001-0014",
+    "first_section": [
+      "2.1 Modified n-gram precision"
+    ],
+    "first_text": "The cornerstone of our metric is the familiar pre-cision measure. To compute precision, one simply counts up the number of candidate translation words (unigrams) which occur in any reference translation and then divides by the total number of words in the candidate translation. Unfortunately, MT systems can overgenerate “reasonable” words, resulting in improbable, but high-precision, translations like that of example 2 below. Intuitively the problem is clear: a reference word should be considered exhausted after a matching candidate word is identified. We formalize this intuition as the modified unigram precision. To compute this, one first counts the maximum number of times a word occurs in any single reference translation. Next, one clips the total count of each candidate word by its maximum reference count,2adds these clipped counts up, and divides by the total (unclipped) number of candidate words.",
+    "gold_texts": [
+      [
+        "The cornerstone of our metric is the familiar pre-cision measure. To compute precision, one simply counts up the number of candidate translation words (unigrams) which occur in any reference translation and then divides by the total number of words in the candidate translation. Unfortunately, MT systems can overgenerate “reasonable” words, resulting in improbable, but high-precision, translations like that of example 2 below. Intuitively the problem is clear: a reference word should be considered exhausted after a matching candidate word is identified. We formalize this intuition as the modified unigram precision. To compute this, one first counts the maximum number of times a word occurs in any single reference translation. Next, one clips the total count of each candidate word by its maximum reference count,2adds these clipped counts up, and divides by the total (unclipped) number of candidate words."
+      ],
+      [
+        "Modified n-gram precision is computed similarly for any n: all candidate n-gram counts and their corresponding maximum reference counts are collected. The candidate counts are clipped by their corresponding reference maximum value, summed, and divided by the total number of candidate ngrams. In Example 1, Candidate 1 achieves a modified bigram precision of 10/17, whereas the lower quality Candidate 2 achieves a modified bigram pre-cision of 1/13. In Example 2, the (implausible) candidate achieves a modified bigram precision of 0. This sort of modified n-gram precision scoring captures two aspects of translation: adequacy and fluency. A translation using the same words (1-grams) as in the references tends to satisfy adequacy. The longer n-gram matches account for fluency. 4"
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "partial_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 1,
+    "hit_5": 1,
+    "mrr": 1.0
+  },
+  {
+    "paper_id": "1906.04571",
+    "qid": "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+    "question": "Why does not the approach from English work on other languages?",
+    "cohort": "dev",
+    "type": "reason",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 1,
+    "all_inventory_units": [
+      false
+    ],
+    "shortlist_units": [
+      false
+    ],
+    "first_units": [
+      false
+    ],
+    "first_id": "p0000-0009",
+    "first_section": [
+      "1 Introduction"
+    ],
+    "first_text": "To date, the NLP community has focused primarily on approaches for detecting and mitigating gender stereotypes in English (Bolukbasi et al., 2016; Dixon et al., 2018; Zhao et al., 2017). Yet, gender stereotypes also exist in other languages because they are a function of society, not of grammar. Moreover, because English does not mark grammatical gender, approaches developed for English are not transferable to morphologically rich languages that exhibit gender agreement (Corbett, 1991). In these languages, the words in a sentence are marked with morphological endings that reflect the grammatical gender of the surrounding nouns. This means that if the gender of one word changes, the others have to be updated to match. As a result, simple heuristics, such as augmenting a corpus with additional sentences in which he and she have been swapped (Zhao et al., 2018), will yield ungrammatical sentences. Consider the Spanish phrase el ingeniero experto (the skilled engineer). Replacing ingeniero with ingeniera is insufficient—el must also be replaced with la and experto with experta.",
+    "gold_texts": [
+      [
+        "To date, the NLP community has focused primarily on approaches for detecting and mitigating gender stereotypes in English BIBREF5 , BIBREF6 , BIBREF7 . Yet, gender stereotypes also exist in other languages because they are a function of society, not of grammar. Moreover, because English does not mark grammatical gender, approaches developed for English are not transferable to morphologically rich languages that exhibit gender agreement BIBREF8 . In these languages, the words in a sentence are marked with morphological endings that reflect the grammatical gender of the surrounding nouns. This means that if the gender of one word changes, the others have to be updated to match. As a result, simple heuristics, such as augmenting a corpus with additional sentences in which he and she have been swapped BIBREF9 , will yield ungrammatical sentences. Consider the Spanish phrase el ingeniero experto (the skilled engineer). Replacing ingeniero with ingeniera is insufficient—el must also be replaced with la and experto with experta."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "unmapped"
+      ]
+    ],
+    "stage": "inventory_unverified",
+    "pool_hit": 0.0,
+    "candidate_recall": 0,
+    "complete_first": 0,
+    "hit_1": 0,
+    "hit_5": 0,
+    "mrr": 0.0
+  },
+  {
+    "paper_id": "1606.07947",
+    "qid": "a0197894ee94b01766fa2051f50f84e16b5c9370",
+    "question": "Do they reason why greedy decoding works better then beam search?",
+    "cohort": "historical",
+    "type": "reason",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      true
+    ],
+    "shortlist_units": [
+      true,
+      true
+    ],
+    "first_units": [
+      false,
+      true
+    ],
+    "first_id": "p0005-0011",
+    "first_section": [
+      "5 Results and Discussion"
+    ],
+    "first_text": "Sequence-level interpolation (Seq-Inter), in addition to improving models trained via Word-KD and Seq-KD, also improves upon the original teacher model that was trained on the actual data but finetuned towards Seq-Inter data (Baseline + Seq-Inter). In fact, greedy decoding with this fine-tuned model has similar performance (19.6) as beam search with the original model (19.5), allowing for faster decoding even with an identically-sized model.",
+    "gold_texts": [
+      [
+        "We run experiments to compress a large state-of-the-art INLINEFORM0 LSTM model, and find that with sequence-level knowledge distillation we are able to learn a INLINEFORM1 LSTM that roughly matches the performance of the full system. We see similar results compressing a INLINEFORM2 model down to INLINEFORM3 on a smaller data set. Furthermore, we observe that our proposed approach has other benefits, such as not requiring any beam search at test-time. As a result we are able to perform greedy decoding on the INLINEFORM4 model 10 times faster than beam search on the INLINEFORM5 model with comparable performance. Our student models can even be run efficiently on a standard smartphone. Finally, we apply weight pruning on top of the student network to obtain a model that has INLINEFORM6 fewer parameters than the original teacher model. We have released all the code for the models described in this paper."
+      ],
+      [
+        "Sequence-level interpolation (Seq-Inter), in addition to improving models trained via Word-KD and Seq-KD, also improves upon the original teacher model that was trained on the actual data but fine-tuned towards Seq-Inter data (Baseline INLINEFORM0 Seq-Inter). In fact, greedy decoding with this fine-tuned model has similar performance ( INLINEFORM1 ) as beam search with the original model ( INLINEFORM2 ), allowing for faster decoding even with an identically-sized model."
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "partial_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 1,
+    "hit_5": 1,
+    "mrr": 1.0
+  },
+  {
+    "paper_id": "rouge-acl.pdf",
+    "qid": "rouge-weighted-runs",
+    "question": "Why does weighted ROUGE favor a run of adjacent matches over scattered matches?",
+    "cohort": "smoke",
+    "type": "reason",
+    "method": "Phase 10 Hybrid",
+    "requested_units": 2,
+    "all_inventory_units": [
+      true,
+      true
+    ],
+    "shortlist_units": [
+      true,
+      true
+    ],
+    "first_units": [
+      true,
+      false
+    ],
+    "first_id": "p0003-0004",
+    "first_section": [
+      "4 ROUGE-W: Weighted Longest Common Subsequence"
+    ],
+    "first_text": "$Y _ { I }$ and $Y _ { 2 }$ have the same ROUGE-L score. However, in this case, $Y _ { I }$ should be the better choice than $Y _ { 2 }$ because $Y _ { I }$ has consecutive matches. To improve the basic LCS method, we can simply remember the length of consecutive matches encountered so far to a regular two dimensional dynamic program table computing LCS. We call this weighted LCS (WLCS) and use k to indicate the length of the current consecutive matches ending at words $x _ { i }$ and $y _ { j } .$ Given two sentences X and Y, the WLCS score of $\\dot { \\mathrm { ~ \\bf ~ \\cal ~ X ~ } }$ and $Y$ can be computed using the following dynamic programming procedure:",
+    "gold_texts": [
+      [
+        "$Y _ { I }$ and $Y _ { 2 }$ have the same ROUGE-L score. However, in this case, $Y _ { I }$ should be the better choice than $Y _ { 2 }$ because $Y _ { I }$ has consecutive matches. To improve the basic LCS method, we can simply remember the length of consecutive matches encountered so far to a regular two dimensional dynamic program table computing LCS. We call this weighted LCS (WLCS) and use k to indicate the length of the current consecutive matches ending at words $x _ { i }$ and $y _ { j } .$ Given two sentences X and Y, the WLCS score of $\\dot { \\mathrm { ~ \\bf ~ \\cal ~ X ~ } }$ and $Y$ can be computed using the following dynamic programming procedure:"
+      ],
+      [
+        "The weighting function $f$ must have the property that $f(x + y) > f(x) + f(y)$ for any positive integers x and $y .$ In other words, consecutive matches are awarded more scores than non-consecutive matches. For example, $f ( k ) = \\alpha k - \\beta$ when $k   >   =   0 ,$ and $\\alpha , \\beta   >$ 0. This function charges a gap penalty of $- \\beta$ for each non-consecutive n-gram sequences. Another possible function family is the polynomial family of the form $k ^ { \\alpha }$ where $\\alpha \\geq 1$ . However, in order to normalize the final ROUGE-W score, we also prefer to have a function that has a close form inverse function. For example, $f ( k )   =   k ^ { 2 }$ has a close form inverse function $f ^ { - 1 } ( k ) = k ^ { 1 / 2 } .$ F-measure based on WLCS can be computed as follows, given two sequences X of length m and Y of length n:"
+      ]
+    ],
+    "gold_mapping": [
+      [
+        "matched"
+      ],
+      [
+        "matched"
+      ]
+    ],
+    "stage": "partial_first",
+    "pool_hit": 1.0,
+    "candidate_recall": 1,
+    "complete_first": 0,
+    "hit_1": 1,
+    "hit_5": 1,
+    "mrr": 1.0
+  }
+]

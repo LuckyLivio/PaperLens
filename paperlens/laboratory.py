@@ -42,6 +42,9 @@ SOURCES = {
     "ablations": ("artifacts/v2/ablation_effects.json",),
     "pdf": ("artifacts/v3/manifest.json", "artifacts/v3/holdout_metrics.json",
             "artifacts/v3/evaluation_summary.json", "artifacts/v3/examples.json"),
+    "sampling": ("artifacts/v2/mining_random.json", "artifacts/v2/mining_hard.json"),
+    "application": ("artifacts/v4/external_summary.json", "artifacts/v5/new_summary.json",
+                    "artifacts/v5/blind_summary.json"),
 }
 
 
@@ -208,6 +211,10 @@ def laboratory_payload(root: Path):
     base = root / "artifacts"
     v2 = base / "v2"
     config = read_json(v2 / "training_config.json")
+    sampling = read_json(v2 / "mining_random.json")
+    hybrid = read_json(base / "v4/external_summary.json")
+    assembly = read_json(base / "v5/new_summary.json")
+    blind = read_json(base / "v5/blind_summary.json")
     return {
         "checkpoints": [checkpoint(v2 / "models", "challenger", "uniform"),
                         checkpoint(v2 / "models", "selected", "hard")],
@@ -216,8 +223,26 @@ def laboratory_payload(root: Path):
             "config": {key: config[key] for key in ("lr", "weight_decay", "batch_size", "max_epochs",
                                                     "temperature", "patience")},
             "runs": [training_run(v2 / "training" / f"{run}.json", group) for run, group in RUNS],
+            "sampling": {"gold_pairs": sampling["positive_question_paragraph_pairs"],
+                         "negative_pairs": sampling["unique_sampled_negative_question_paragraph_pairs"],
+                         "uniform_triplets": sampling["counts"]["triplets"]},
         },
         "qasper": qasper_summary(v2),
         "pdf": pdf_summary(base / "v3", base / "data_manifest.json"),
+        "application": {
+            "hybrid": {
+                "papers": hybrid["papers"], "questions": hybrid["questions"],
+                "mrr": {key: hybrid["methods"][key]["mrr_at_30"] for key in ("raw_ablated", "ce_qwen", "ce_uniform")},
+                "contrasts": [row for row in hybrid["paired_cluster_bootstrap"]
+                              if row["left"] == "ce_uniform" and row["right"] in ("rrf_uniform", "ce_qwen")],
+            },
+            "assembly": {
+                "papers": assembly["papers"], "questions": blind["questions"],
+                "old_complete_1": blind["methods"]["old_hybrid"]["complete_1"],
+                "new_complete_1": blind["methods"]["assembly_hybrid"]["complete_1"],
+                "old_coverage_1": blind["methods"]["old_hybrid"]["point_coverage_1"],
+                "new_coverage_1": blind["methods"]["assembly_hybrid"]["point_coverage_1"],
+            },
+        },
         "sources": SOURCES,
     }

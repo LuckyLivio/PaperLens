@@ -1,0 +1,240 @@
+{
+  "reviewer": "Assistant blind reading of anonymized top-one evidence against frozen fact rubric. This is not student annotation.",
+  "items": [
+    {
+      "key": "2f7198c894e94f069e",
+      "covered": [
+        1
+      ],
+      "reason": "Two token labels and the two-dimensional classifier establish two classes; the pretraining language count is absent."
+    },
+    {
+      "key": "ac16e8ca1bc42cb46d",
+      "covered": [
+        0,
+        1
+      ],
+      "reason": "Gives 104 languages and explicitly feeds token representations to a two-class fully connected layer."
+    },
+    {
+      "key": "a1441d438345c80323",
+      "covered": [
+        0
+      ],
+      "reason": "Reports five adaptation languages and lists them; the integrated LID model is absent."
+    },
+    {
+      "key": "dc3cc22a5064e12c55",
+      "covered": [],
+      "reason": "Mentions a proposed bilingual system without either requested detail."
+    },
+    {
+      "key": "cabfb70c9783a97fb5",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "reason": "Names the balanced Half-Half case, rising MOS for both models, and the baseline comparison."
+    },
+    {
+      "key": "ceffbd86a32d0f10fe",
+      "covered": [],
+      "reason": "The reported improvements and comparator explicitly concern unbalanced cases. They cannot establish any of the requested balanced-case results."
+    },
+    {
+      "key": "2747e5b0345050774e",
+      "covered": [],
+      "reason": "Lists conditions as prose without their source item numbers."
+    },
+    {
+      "key": "3fc9cb54d1e7435b98",
+      "covered": [
+        0
+      ],
+      "reason": "The Indonesian-dominant two-word condition is explicitly item 4."
+    },
+    {
+      "key": "863d328f797f749ead",
+      "covered": [
+        1
+      ],
+      "reason": "The English-dominant two-word condition is explicitly item 6."
+    },
+    {
+      "key": "c07160d11615c04fee",
+      "covered": [],
+      "reason": "Item 5 is a different one-word condition."
+    },
+    {
+      "key": "6413713675a6e6d2a9",
+      "covered": [
+        0
+      ],
+      "reason": "The sentence about faster computation cites all seven requested references in order."
+    },
+    {
+      "key": "af48e7dbcc2d67ee0f",
+      "covered": [],
+      "reason": "Discusses complexity-based advantage with other citation numbers."
+    },
+    {
+      "key": "1436d11445c9d9ecc6",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "reason": "Identifies the empty cells, their alignment to the auxiliary line, and storage of both data cells in the same line."
+    },
+    {
+      "key": "3a42e3472b194970cd",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "reason": "Directly states f varies from 0 to 1 by 0.05 for each layout."
+    },
+    {
+      "key": "610174c1ccafbbdd14",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "reason": "All three setup values are explicit in the dashed-line sentence."
+    },
+    {
+      "key": "36c120010ffca7a96e",
+      "covered": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reason": "The last contribution gives both density and time percentages for each named circuit in order."
+    },
+    {
+      "key": "63f8334921a7c7ed23",
+      "covered": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reason": "The single bullet supplies both percentages for both circuits."
+    },
+    {
+      "key": "de7770e4d7a8fd2224",
+      "covered": [],
+      "reason": "Describes trends and a change point in f; it omits the requested percentages."
+    },
+    {
+      "key": "74004c5d7e0bec6255",
+      "covered": [
+        0,
+        1
+      ],
+      "reason": "The user selects the two lists in TEM, and the central section interacts during the decision tree process."
+    },
+    {
+      "key": "b9029a0e046d6c9cbe",
+      "covered": [
+        0,
+        1
+      ],
+      "reason": "Item 3 names indexes and tables and specifies the Apache Lucene Index."
+    },
+    {
+      "key": "c6b76b5f0bb48fef9b",
+      "covered": [
+        0,
+        1
+      ],
+      "reason": "The assembled text retains item 3, including the two resources and the storage technology."
+    },
+    {
+      "key": "6a59223dd46b56f7fc",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "reason": "The last sentence enumerates prior information, formalized rules, and inferences from the KB."
+    },
+    {
+      "key": "973ad7fc3e646ef6b0",
+      "covered": [
+        1
+      ],
+      "reason": "Places the recorded diagnoses during hospitalization. It does not give the severity/resource criterion."
+    },
+    {
+      "key": "c1129fe8fe2124d4f6",
+      "covered": [],
+      "reason": "Describes interface sections, without the definition or encounter context."
+    },
+    {
+      "key": "fe3b9f13150e27999e",
+      "covered": [],
+      "reason": "Provides synonyms including discharge diagnosis, but neither the selection criterion nor an explicit hospitalization/encounter context."
+    },
+    {
+      "key": "03429b71e9d3d45388",
+      "covered": [],
+      "reason": "Describes Demo Day timing without the hyphenated presentation term."
+    },
+    {
+      "key": "6e4aec86edfc641901",
+      "covered": [],
+      "reason": "The visible form Rotating one-on-one has only two hyphens and does not support the requested three."
+    },
+    {
+      "key": "884512b2a89688abb0",
+      "covered": [],
+      "reason": "The grading passage does not give the hyphenated term."
+    },
+    {
+      "key": "b70d6008d435cd867f",
+      "covered": [
+        0
+      ],
+      "reason": "The exact term rotating-one-on-one appears next to final project presentations and has three hyphens."
+    },
+    {
+      "key": "291f2247d9774245c0",
+      "covered": [
+        1
+      ],
+      "reason": "One of the two requested expressions, another week or so, appears verbatim."
+    },
+    {
+      "key": "2aad197ba0894fe7b0",
+      "covered": [],
+      "reason": "The excerpt describes the last rounds without the split word."
+    },
+    {
+      "key": "718130f30db3a3ffa7",
+      "covered": [],
+      "reason": "This excerpt introduces Study Hall instructions and shows no split word."
+    },
+    {
+      "key": "c1acecf3505cd601f0",
+      "covered": [],
+      "reason": "The Demo Day purpose is present but no line-broken word is shown."
+    },
+    {
+      "key": "61bc3c32ced2b500fd",
+      "covered": [],
+      "reason": "Changing project partners each class does not specify either asked frequency."
+    },
+    {
+      "key": "aa0185f66e79449929",
+      "covered": [
+        1
+      ],
+      "reason": "Explicitly tells data scientists to practice using the computer to work with data every day."
+    }
+  ]
+}

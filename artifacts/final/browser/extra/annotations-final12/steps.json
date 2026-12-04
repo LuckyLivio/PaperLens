@@ -1,0 +1,67 @@
+{
+  "scope": "public_bleu_functional_fixture_only",
+  "counts_as_student_collection": false,
+  "pdf_sha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+  "steps": [
+    {
+      "name": "Upload the public PDF through the workbench in an empty isolated library",
+      "status": "pass",
+      "seconds": 1.6797966999999998,
+      "result": {
+        "parser": "MinerU",
+        "parser_tier": "standard"
+      }
+    },
+    {
+      "name": "Select real text and normalize the pointer rectangle from a rotated PDF viewer",
+      "status": "pass",
+      "seconds": 0.3102044999999998,
+      "result": {
+        "page": 5,
+        "box": [
+          0.10600000599212091,
+          0.4319999957906788,
+          0.4939999803894225,
+          0.643999981058055
+        ]
+      }
+    },
+    {
+      "name": "Persist the verified excerpt locally and restore it after page reload",
+      "status": "pass",
+      "seconds": 0.2129002999999998,
+      "result": "32efc606b0f9493b868fa52294ff5652"
+    },
+    {
+      "name": "Edit the question and locate the checked evidence in the original PDF",
+      "status": "pass",
+      "seconds": 0.20588880000000018
+    },
+    {
+      "name": "Evaluate the edited question with real BM25 and show matching candidates and metrics",
+      "status": "pass",
+      "seconds": 0.1317152000000001,
+      "result": {
+        "method": "bm25",
+        "profile": "raw",
+        "first_hit_rank": 2,
+        "recall_at_10": 1,
+        "rr_at_10": 0.5,
+        "latency_ms": 7.2
+      }
+    },
+    {
+      "name": "Delete the fixture annotation and verify no private annotation remains in the isolated library",
+      "status": "pass",
+      "seconds": 0.04020949999999993
+    }
+  ],
+  "external_requests": [],
+  "browser_errors": [],
+  "started_utc": "2026-12-04T04:38:35.543Z",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "finished_utc": "2026-12-04T04:38:38.461Z"
+}

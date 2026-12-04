@@ -1,0 +1,81 @@
+{
+  "started_utc": "2026-12-04T04:46:45+00:00",
+  "selection_sha256": "f1ddf290cf90f9665997df34abecdc5cacc5cb2098b412fa6fa28924c4348259",
+  "parse_index_sha256": "fa68201057c7463f1523c05fa3e26fcf0e92a2ab284785e4343582641ba455fd",
+  "release_protocol_sha256": "56cff130f16259b732c900a430aade5b67c942889c80857bcaf0798deb8ab10e",
+  "release_runner_sha256": "9d781817a3f41fef64afaba2ebad311755c991fc32be24372df01b066193a8b4",
+  "plans": {
+    "bm25": [
+      "bm25",
+      "raw",
+      "",
+      false
+    ],
+    "qwen": [
+      "qwen",
+      "raw",
+      "",
+      false
+    ],
+    "v2_uniform": [
+      "v2",
+      "raw",
+      "",
+      false
+    ],
+    "v1_ablated": [
+      "ablated",
+      "raw",
+      "",
+      false
+    ],
+    "product_quick": [
+      "ablated",
+      "original",
+      "",
+      false
+    ],
+    "p10_hybrid": [
+      "paperrank-hybrid",
+      "raw",
+      "answer",
+      false
+    ],
+    "p11_assembly": [
+      "paperrank-hybrid",
+      "p11",
+      "answer",
+      false
+    ],
+    "final_precision": [
+      "paperrank-hybrid",
+      "raw",
+      "answer",
+      false
+    ],
+    "dev_selected_assembly": [
+      "paperrank-hybrid",
+      "p11",
+      "answer",
+      false
+    ],
+    "final_precision_assembly": [
+      "paperrank-hybrid",
+      "markers",
+      "answer",
+      false
+    ],
+    "open_control": [
+      "qwen-hybrid",
+      "raw",
+      "answer",
+      false
+    ],
+    "open_control_assembly": [
+      "qwen-hybrid",
+      "markers",
+      "answer",
+      false
+    ]
+  }
+}

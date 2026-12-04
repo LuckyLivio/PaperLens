@@ -1,0 +1,59 @@
+{
+  "final_precision-p10_hybrid": {
+    "mrr_delta_positive": 0,
+    "mrr_delta_negative": 0,
+    "same_mrr": 16,
+    "same_all_ids": 16,
+    "same_first_text": 16,
+    "changed_qids": []
+  },
+  "final_precision_assembly-p11_assembly": {
+    "mrr_delta_positive": 0,
+    "mrr_delta_negative": 0,
+    "same_mrr": 16,
+    "same_all_ids": 12,
+    "same_first_text": 16,
+    "changed_qids": []
+  },
+  "final_precision-open_control": {
+    "mrr_delta_positive": 1,
+    "mrr_delta_negative": 1,
+    "same_mrr": 14,
+    "same_all_ids": 4,
+    "same_first_text": 16,
+    "changed_qids": [
+      "sciegqa-1237",
+      "sciegqa-665"
+    ]
+  },
+  "final_precision-product_quick": {
+    "mrr_delta_positive": 7,
+    "mrr_delta_negative": 1,
+    "same_mrr": 8,
+    "same_all_ids": 0,
+    "same_first_text": 7,
+    "changed_qids": [
+      "sciegqa-661",
+      "sciegqa-1237",
+      "sciegqa-665",
+      "sciegqa-116",
+      "sciegqa-238",
+      "sciegqa-920",
+      "sciegqa-239",
+      "sciegqa-256"
+    ]
+  },
+  "final_precision_assembly-final_precision": {
+    "mrr_delta_positive": 3,
+    "mrr_delta_negative": 1,
+    "same_mrr": 12,
+    "same_all_ids": 1,
+    "same_first_text": 13,
+    "changed_qids": [
+      "sciegqa-665",
+      "sciegqa-116",
+      "sciegqa-921",
+      "sciegqa-257"
+    ]
+  }
+}

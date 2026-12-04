@@ -1,0 +1,5 @@
+# Production routes frozen before holdout execution
+
+Start normal Precision without assembly. Its checkpoint, candidate policy, instruction and answer-coverage switch follow the predeclared development selection. When the reader explicitly requests assembly, restore only source-backed PDF text-layer markers before structural assembly. This option is an engineering repair verified against the original PDF; describe its quantitative evidence separately from the development-selected structure. Do not use holdout outcomes to alter either route. Score Phase 11 assembly, the development-selected assembly and both actual deployed routes (trained and open-source control) on the same frozen holdout in one pass. An identical route reuses its measured predictions. All predeclared metrics and the 30-candidate limit are unchanged.
+
+Include the product's clean-preference Quick configuration (V1 ablated on original MinerU paragraphs) as an additional application baseline. Also retain ablated on the reconstructed paragraph pool for a candidate-controlled research comparison. Declare which pool each result uses.

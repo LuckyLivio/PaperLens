@@ -1,0 +1,262 @@
+{
+  "document": {
+    "id": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+    "name": "rouge-acl.pdf",
+    "state": "ready",
+    "created_at": "2026-12-04T04:43:21.854302+00:00",
+    "error": null,
+    "last_opened_at": "2026-12-04T04:43:21.885651+00:00",
+    "sample": false,
+    "cached": true,
+    "parser": {
+      "name": "MinerU",
+      "version": "4.3.0",
+      "tier": "basic",
+      "backend": "onnx",
+      "device": "cpu",
+      "model_source": "local",
+      "archive": "raw.zip",
+      "models": {
+        "repositories": [
+          {
+            "repository": "opendatalab/MinerU-4_models_onnx",
+            "revision": "de70e917d417d8bdee7b985f9431d52b35efcd23",
+            "assets": {
+              "Layout/PP-DocLayoutV2/inference.onnx": {
+                "bytes": 213963712,
+                "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+              },
+              "Layout/PP-DocLayoutV2/inference.yml": {
+                "bytes": 1482,
+                "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx": {
+                "bytes": 591263297,
+                "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml": {
+                "bytes": 2244564,
+                "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx": {
+                "bytes": 21159378,
+                "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml": {
+                "bytes": 150752,
+                "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx": {
+                "bytes": 1780590,
+                "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml": {
+                "bytes": 1068,
+                "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx": {
+                "bytes": 4769171,
+                "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml": {
+                "bytes": 711,
+                "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+              },
+              "Table/PP-LCNet_x1_0_table_cls.onnx": {
+                "bytes": 6776877,
+                "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+              },
+              "Table/slanet-plus.onnx": {
+                "bytes": 7758650,
+                "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+              },
+              "Table/unet.onnx": {
+                "bytes": 8335007,
+                "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+              }
+            }
+          }
+        ]
+      },
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_schema": "docvortex.middle",
+      "source_schema_version": "2.0",
+      "producer": {
+        "name": "mineru",
+        "version": "4.3.0"
+      },
+      "seconds": 225.532
+    },
+    "page_count": 8,
+    "formula_count": 122,
+    "table_count": 1,
+    "image_count": 3,
+    "elapsed_seconds": 225.532
+  },
+  "query": "What did Lin and Och find about using ROUGE-L, W, and S for automatic evaluation of machine translation?",
+  "method": "paperrank-v2",
+  "profile": "raw",
+  "assembly": "off",
+  "results": [
+    {
+      "paragraph_id": "p0007-0000",
+      "section_id": "b0006-0008",
+      "section_path": [
+        "7 Conclusions"
+      ],
+      "text": "ROUGE-L, W, and S were also shown to be very effective in automatic evaluation of machine translation. The stability and reliability of ROUGE at different sample sizes was reported by the author in (Lin, 2004). However, how to achieve high correlation with human judgments in multi-document summarization tasks as ROUGE already did in single document summarization tasks is still an open research topic.",
+      "sources": [
+        {
+          "block_id": "b0007-0000",
+          "page_index": 7,
+          "bbox": [
+            0.09,
+            0.066,
+            0.489,
+            0.203
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.6942396759986877,
+      "comparison": {
+        "qwen_rank": 1,
+        "v2_rank": 1,
+        "qwen_cosine": 0.7742396593093872,
+        "residual": -0.07999999076128006
+      }
+    },
+    {
+      "paragraph_id": "p0004-0011",
+      "section_id": "b0004-0010",
+      "section_path": [
+        "5.1 ROUGE-SU: Extension of ROUGE-S"
+      ],
+      "text": "One potential problem for ROUGE-S is that it does not give any credit to a candidate sentence if the sentence does not have any word pair co-occurring with its references. For example, the following sentence has a ROUGE-S score of zero:",
+      "sources": [
+        {
+          "block_id": "b0004-0011",
+          "page_index": 4,
+          "bbox": [
+            0.508,
+            0.092,
+            0.909,
+            0.169
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.6601862907409668,
+      "comparison": {
+        "qwen_rank": 9,
+        "v2_rank": 2,
+        "qwen_cosine": 0.635122537612915,
+        "residual": 0.02506374940276146
+      }
+    },
+    {
+      "paragraph_id": "p0000-0012",
+      "section_id": "b0000-0007",
+      "section_path": [
+        "2 ROUGE-N: N-gram Co-Occurrence Statistics"
+      ],
+      "text": "Note that the number of n-grams in the denominator of the ROUGE-N formula increases as we add more references. This is intuitive and reasonable because there might exist multiple good summaries. Every time we add a reference into the pool, we expand the space of alternative summaries. By controlling what types of references we add to the reference pool, we can design evaluations that focus on different aspects of summarization. Also note that the numerator sums over all reference summaries. This effectively gives more weight to matching n-grams occurring in multiple references. Therefore a candidate summary that contains words shared by more references is favored by the ROUGE-N measure. This is again very intuitive and reasonable because we normally prefer a candidate summary that is more similar to consensus among reference summaries.",
+      "sources": [
+        {
+          "block_id": "b0000-0012",
+          "page_index": 0,
+          "bbox": [
+            0.508,
+            0.85,
+            0.908,
+            0.912
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0000",
+          "page_index": 1,
+          "bbox": [
+            0.089,
+            0.066,
+            0.489,
+            0.278
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.6376875042915344,
+      "comparison": {
+        "qwen_rank": 25,
+        "v2_rank": 3,
+        "qwen_cosine": 0.5595241189002991,
+        "residual": 0.07816340029239655
+      }
+    },
+    {
+      "paragraph_id": "p0001-0004",
+      "section_id": "b0001-0001",
+      "section_path": [
+        "2.1 Multiple References"
+      ],
+      "text": "This procedure is also applied to computation of ROUGE-L (Section 3), ROUGE-W (Section 4), and ROUGE-S (Section 5). In the implementation, we use a Jackknifing procedure. Given M references, we compute the best score over M sets of M-1 references. The final ROUGE-N score is the average of the M ROUGE-N scores using different M-1 references. The Jackknifing procedure is adopted since we often need to compare system and human performance and the reference summaries are usually the only human summaries available. Using this procedure, we are able to estimate average human performance by averaging M ROUGE-N scores of one reference vs. the rest M-1 references. Although the Jackknifing procedure is not necessary when we just want to compute ROUGE scores using multiple references, it is applied in all ROUGE score computations in the ROUGE evaluation package.",
+      "sources": [
+        {
+          "block_id": "b0001-0004",
+          "page_index": 1,
+          "bbox": [
+            0.09,
+            0.479,
+            0.489,
+            0.752
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.6218875646591187,
+      "comparison": {
+        "qwen_rank": 23,
+        "v2_rank": 4,
+        "qwen_cosine": 0.591011106967926,
+        "residual": 0.030876483768224716
+      }
+    },
+    {
+      "paragraph_id": "p0002-0005",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "3.1 Sentence-Level LCS"
+      ],
+      "text": "We only consider ROUGE-2, i.e. N=2, for the purpose of explanation. Using S1 as the reference and S2 and S3 as the candidate summary sentences, S2 and S3 would have the same ROUGE-2 score, since they both have one bigram, i.e. “the gunman”. However, S2 and S3 have very different meanings. In the case of ROUGE-L, S2 has a score of $3 / 4 = 0 . 7 5$ and S3 has a score of $2 / 4 = 0 . 5$ , with $\\beta = 1$ . Therefore S2 is better than S3 according to ROUGE-L. This example also illustrated that ROUGE-L can work reliably at sentence level.",
+      "sources": [
+        {
+          "block_id": "b0002-0005",
+          "page_index": 2,
+          "bbox": [
+            0.089,
+            0.306,
+            0.489,
+            0.471
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "score": 0.619408369064331,
+      "comparison": {
+        "qwen_rank": 2,
+        "v2_rank": 5,
+        "qwen_cosine": 0.6935700178146362,
+        "residual": -0.07416166365146637
+      }
+    }
+  ]
+}

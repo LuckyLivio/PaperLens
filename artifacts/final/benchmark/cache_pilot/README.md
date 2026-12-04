@@ -1,0 +1,5 @@
+# Pre-holdout cache consistency check
+
+The first development run used the ranker's fallback vector database under `artifacts/model/cache`. The deployed workbench and archived Phase 10 benchmark use `E:/PaperLensCache/rank-vectors.sqlite3`. The datasets, model revision, features, fixed prompts, candidate size, budgets, and decision criteria were already frozen. On the 40 development questions the pilot matched the original Phase 10 answer-aware MRR, but only 35/40 candidate sets and 31/40 complete Top-30 orders matched its trace. The two local stores contained nonidentical float32 embeddings for some common keys. Their numeric comparison is preserved in vector_comparison.json. The test papers had been parsed, but none had been scored.
+
+The original script, both development passes and the preliminary decision are retained here. The operational release uses the subsequent development run with the shared production vector database explicitly selected. The bound on the correction, eligibility and stopping rule were identical across the runs.

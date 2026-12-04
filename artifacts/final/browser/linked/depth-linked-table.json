@@ -1,0 +1,20 @@
+{
+  "document": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "query": "How do AdaBins, P3Depth and NeWCRFs compare on RMSE and AbsRel?",
+  "method": "bm25",
+  "group": "ca-b0008-0002-0",
+  "ranked": "ca-b0008-0002-0-segment-1",
+  "locations": [
+    {
+      "id": "ca-b0008-0002-0-segment-1",
+      "block": "b0008-0002/0",
+      "page": 9
+    },
+    {
+      "id": "ca-b0008-0002-0-segment-2",
+      "block": "b0008-0002/0",
+      "page": 9
+    }
+  ],
+  "console_errors": []
+}

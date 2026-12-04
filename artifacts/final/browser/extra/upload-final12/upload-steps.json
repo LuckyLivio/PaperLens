@@ -1,0 +1,83 @@
+{
+  "mode": "upload",
+  "pdf_sha256": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+  "steps": [
+    {
+      "name": "Upload a real PDF into the empty isolated library",
+      "status": "pass",
+      "details": {
+        "doc_id": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+        "state_on_upload": "queued",
+        "bytes": 264746
+      },
+      "ms": 142
+    },
+    {
+      "name": "Render the document through JSON without loading the native PDF URL",
+      "status": "pass",
+      "details": {
+        "json_preview_responses": 2,
+        "page": 1
+      },
+      "ms": 297
+    },
+    {
+      "name": "Keep the native PDF GET route at 204 during page navigation and zoom",
+      "status": "pass",
+      "details": {
+        "injected_empty_responses": 3,
+        "native_status": [
+          204,
+          204,
+          204
+        ],
+        "page": 2,
+        "zoom": "115%"
+      },
+      "ms": 208
+    },
+    {
+      "name": "No unexpected browser errors or external requests",
+      "status": "pass",
+      "ms": 0
+    }
+  ],
+  "pdf_responses": [
+    {
+      "method": "GET",
+      "query": "",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "query": "?previewRetry=1",
+      "range": "bytes=0-31",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "query": "?previewRetry=2",
+      "range": "bytes=0-31",
+      "status": 204
+    }
+  ],
+  "preview_responses": [
+    {
+      "method": "GET",
+      "query": "?offset=0&length=262144",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "349564"
+    },
+    {
+      "method": "GET",
+      "query": "?offset=262144&length=2602",
+      "status": 200,
+      "content_type": "application/json",
+      "content_length": "3513"
+    }
+  ],
+  "browser_errors": [],
+  "external_requests": [],
+  "browser": "158.0.4370.45"
+}

@@ -1,0 +1,265 @@
+{
+  "frozen_utc": "2026-12-04T04:36:23+00:00",
+  "source": "https://huggingface.co/datasets/Yuwh07/SciEGQA-Bench/resolve/9bdca77be633cc3259d7e3739d35b38ab00bf5d9/",
+  "revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+  "source_hashes": {
+    "PDF.tar": "d15569aefec7339ebd360a19d946b384b5ced07b8ffda941f0dfa3494b9f7a16",
+    "SciEGQA_Bench.jsonl": "338b701830495b984acca753e5b5065b35a7566c308f2d5c81f76b8401a3053f"
+  },
+  "protocol_sha256": "a13226bba2c61c729f3984637e395ae3944d308253c9618b0b1a03ee6cc556aa",
+  "prior_manifests_sha256": {
+    "artifacts/v4/external_manifest.json": "24a2e34393b657367341e1e5fbff093d92aa8739f55d3804a7d6443f454d92d6",
+    "artifacts/v5/new_manifest.json": "d156ee1db504d402e1f3237176e54e47f2ff81d9535391c7b33fbc788e363c51"
+  },
+  "development_manifest_sha256": "4a1855914cf1b2963dbab6c98e8ce4798edb9e18406ab3bae14fb6348e43b9a3",
+  "development_qids": {
+    "1809.09795": [
+      "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+      "46570c8faaeefecc8232cfc2faab0005faaba35f",
+      "982d375378238d0adbc9a4c987d633ed16b7f98f",
+      "bbdb2942dc6de3d384e3a1b705af996a5341031b",
+      "4ec538e114356f72ef82f001549accefaf85e99c"
+    ],
+    "1810.09774": [
+      "b69897deb5fb80bf2adb44f9cbf6280d747271b3",
+      "ad1f230f10235413d1fe501e414358245b415476",
+      "0a521541b9e2b5c6d64fb08eb318778eba8ac9f7"
+    ],
+    "2002.12328": [
+      "d803b782023553bbf9b36551fbc888ad189b1f29",
+      "fc5f9604c74c9bb804064f315676520937131e17",
+      "b37fd665dfa5fad43977069d5623f4490a979305"
+    ],
+    "1909.09986": [
+      "56a3c9bd74c6573abce3805177cdebf941db0b71",
+      "73cd785d474bae7af974802715ef7ba5468d9139",
+      "65461516098ed63c45a567648e8e47c38ea7e58a",
+      "92d09654011d424cfef5691eec28ee934f88d954",
+      "8a94766f8251fa0bce0e09e5c69ce05761811a62"
+    ],
+    "1910.11769": [
+      "a4e66e842be1438e5cd8d7cb2a2c589f494aee27",
+      "cb78e280e3340b786e81636431834b75824568c3",
+      "2941874356e98eb2832ba22eae9cb08ec8ce0308",
+      "4e50e9965059899d15d3c3a0c0a2d73e0c5802a0",
+      "67d8e50ddcc870db71c94ad0ad7f8a59a6c67ca6"
+    ],
+    "1906.04571": [
+      "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+      "8255f74cae1352e5acb2144fb857758dda69be02",
+      "db62d5d83ec187063b57425affe73fef8733dd28"
+    ],
+    "2001.06286": [
+      "589be705a5cc73a23f30decba23ce58ec39d313b",
+      "6e962f1f23061f738f651177346b38fd440ff480",
+      "594a6bf37eab64a16c6a05c365acc100e38fcff1"
+    ],
+    "1901.02262": [
+      "6ead576ee5813164684a8cdda36e6a8c180455d9",
+      "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+      "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+      "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+      "cb8a6f5c29715619a137e21b54b29e9dd48dad7d"
+    ],
+    "1808.03986": [
+      "4698298d506bef02f02c80465867f2cd12d29182",
+      "4e2cb1677df949ee3d1d3cd10962b951da907105",
+      "9cc0fd3721881bd8e246d20fff5d15bd32365655",
+      "82c4863293a179fe5c0d9a1ff17d224bde952f54",
+      "88d9d32fb7a22943e1f4868263246731a1726e6e"
+    ],
+    "1909.01638": [
+      "c65b6470b7ed0a035548cc08e0bc541c2c4a95a7",
+      "6e2899c444baaeb0469599f65722780894f90f29",
+      "896e99d7f8f957f6217185ff787e94f84c136087"
+    ]
+  },
+  "splits": {
+    "holdout": [
+      {
+        "paper_id": "2412.19043",
+        "pdf_sha256": "35e748b2fa79fc47db3c1fd7da1ef62b9ad730a1f6f2d6230b7ebb4c79103485",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-final\\papers\\2412.19043.pdf",
+        "pages": 6,
+        "title": "Indonesian-English Code-Switching Speech Synthesizer Utilizing Multilingual STEN-TTS and Bert LID",
+        "archive_member": "PDF/eess/2412.19043_Indonesian-English_Code-Switching_Speech_Synthesizer_Utilizing_Multilingual_STEN-TTS_and_Bert_LID.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-238",
+            "text": "In the described LID, mBERT is trained on how many languages, and token representations are fed into a layer with how many classes?",
+            "answer": "104 languages; two classes.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/3/0.0874510,0.7866667,0.4870588,0.8924242",
+                "text": "In this study, the LID is developed using fine-tuning with mBERT, trained on 104 languages including Indonesian and English [16]. This choice leverages mBERT's ability to represent tokens from both languages effectively. By fine- tuning mBERT, token representations are fed into a two-class fully connected layer, distinguishing tokens as either Indonesian or English. This approach ensures robust",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.08745098,
+                  0.786666667,
+                  0.487058824,
+                  0.892424242
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.08745098,
+                      0.786666667,
+                      0.487058824,
+                      0.892424242
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 238
+          },
+          {
+            "id": "sciegqa-920",
+            "text": "Across how many languages has STEN-TTS shown cross-language adaptation, and which model powers the integrated LID component?",
+            "answer": "Five; BERT.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/1/0.5141176,0.8145455,0.9125490,0.8972727",
+                "text": "In this work, we build upon STEN-TTS and integrate a language identification (LID) component using BERT to develop a system capable of synthesizing Indonesian-English code-switching speech. We evaluate the system's performance by analyzing the output speech’s intelligibility and naturalness.",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.5141176470000001,
+                  0.814545455,
+                  0.91254902,
+                  0.897272727
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.5141176470000001,
+                      0.814545455,
+                      0.91254902,
+                      0.897272727
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.19043/1/0.5113725,0.6821212,0.9160784,0.8115152",
+                "text": "STEN-TTS [6] is a non-autoregressive multilingual TTS model based on FastSpeech 2. It has demonstrated effective cross-language adaptation across five languages—English, Mandarin, Japanese, Indonesian, and Vietnamese—and is able to utilize short reference speaker audio. While it does not yet support code-switching, its promising cross-language performance and speaker adaptation capabilities make it a promising foundation for building an Indonesian-English code-switching TTS system.",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.511372549,
+                  0.682121212,
+                  0.916078431,
+                  0.8115151519999999
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.511372549,
+                      0.682121212,
+                      0.916078431,
+                      0.8115151519999999
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 920
+          },
+          {
+            "id": "sciegqa-239",
+            "text": "In balanced code-switching cases like Half-Half, what metric increases for which models relative to which comparator?",
+            "answer": "MOS scores for CS-TTS and CS-TTS Topline over baseline models.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/5/0.0874510,0.7051515,0.4870588,0.8045455",
+                "text": "In balanced code-switching cases like Half-Half, both CS- TTS and CS-TTS Topline models also show increased MOS scores over baseline models, indicating that these models handle language transitions better than baseline models. Overall, CS-TTS and CS-TTS Topline models demonstrate more consistent and superior performance across various language scenarios compared to baseline models.",
+                "annotated_page": 5,
+                "annotated_bbox": [
+                  0.08745098,
+                  0.7051515150000001,
+                  0.487058824,
+                  0.804545455
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 4,
+                    "bbox": [
+                      0.08745098,
+                      0.7051515150000001,
+                      0.487058824,
+                      0.804545455
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 239
+          },
+          {
+            "id": "sciegqa-921",
+            "text": "According to the numbered list, what is the sum of the item numbers for 'ID CS 2 word EN' and 'EN CS 2 word ID'?",
+            "answer": "10",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/3/0.0796078,0.0845455,0.4898039,0.1493939",
+                "text": "Enabling code-switching between Indonesian and English demands adjustments to these components, enabling the model to recognize and process both languages simultaneously.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.079607843,
+                  0.084545455,
+                  0.489803922,
+                  0.14939393899999998
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.079607843,
+                      0.084545455,
+                      0.489803922,
+                      0.14939393899999998
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.19043/3/0.5384314,0.6133333,0.9227451,0.7918182",
+                "text": "1. EN: Entirely in English. 2. ID: Entirely in Indonesian. 3. ID CS 1 word EN: Code-switched text with mostly Indonesian and one English word. 4. ID CS 2 word EN: Code-switched text with mostly Indonesian and two English words. 5. EN CS 1 word ID: Code-switched text with mostly English and one Indonesian word. 6. EN CS 2 word ID: Code-switched text with mostly English and two Indonesian words. 7. Half-Half: Mixed code-switched text with equal parts Indonesian and English.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.538431373,
+                  0.613333333,
+                  0.9227450979999999,
+                  0.791818182
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.538431373,
+                      0.613333333,
+                      0.9227450979999999,
+                      0.791818182
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 921
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "queries": [
+    {
+      "query": "What is the size of DA-2K, and what is annotated?",
+      "first": "p0016-0007",
+      "ranked": 30,
+      "initial_visible": 5,
+      "exported": 10,
+      "counts_rank": 7,
+      "relation_rank": 8,
+      "list_rank": 3,
+      "located": [
+        {
+          "rank": 7,
+          "id": "p0007-0004",
+          "pages": [
+            8
+          ],
+          "source_blocks": [
+            "b0007-0004"
+          ]
+        },
+        {
+          "rank": 8,
+          "id": "p0006-0013",
+          "pages": [
+            7
+          ],
+          "source_blocks": [
+            "b0006-0013"
+          ]
+        }
+      ],
+      "search_requests": 1,
+      "trace": {
+        "bm25_rank": 9,
+        "semantic_rank": 2,
+        "rrf_score": 0.030621785881252923,
+        "fusion_rank": 3,
+        "anchor_id": "p0016-0007",
+        "anchor_fusion_rank": 3,
+        "reranker_score": 6.1875,
+        "final_rank": 1
+      },
+      "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+      "observed_ranks": [
+        {
+          "rank": 1,
+          "id": "p0016-0007",
+          "score": 6.1875
+        },
+        {
+          "rank": 2,
+          "id": "p0009-0008",
+          "score": 4.0625
+        },
+        {
+          "rank": 3,
+          "id": "ca-group-p0015-0016",
+          "score": 4
+        },
+        {
+          "rank": 4,
+          "id": "p0007-0005",
+          "score": 0.25
+        },
+        {
+          "rank": 5,
+          "id": "p0015-0012",
+          "score": -0.125
+        },
+        {
+          "rank": 6,
+          "id": "p0007-0011",
+          "score": -0.625
+        },
+        {
+          "rank": 7,
+          "id": "p0007-0004",
+          "score": -3.375
+        },
+        {
+          "rank": 8,
+          "id": "p0006-0013",
+          "score": -4.4375
+        },
+        {
+          "rank": 9,
+          "id": "p0003-0012",
+          "score": -5.4375
+        },
+        {
+          "rank": 10,
+          "id": "p0005-0010",
+          "score": -7.125
+        },
+        {
+          "rank": 11,
+          "id": "p0016-0003",
+          "score": -7.25
+        },
+        {
+          "rank": 12,
+          "id": "p0004-0008",
+          "score": -7.4375
+        },
+        {
+          "rank": 13,
+          "id": "p0013-0013",
+          "score": -8.28125
+        },
+        {
+          "rank": 14,
+          "id": "p0010-0001",
+          "score": -8.28125
+        },
+        {
+          "rank": 15,
+          "id": "p0002-0015",
+          "score": -8.5625
+        },
+        {
+          "rank": 16,
+          "id": "p0006-0014",
+          "score": -8.59375
+        },
+        {
+          "rank": 17,
+          "id": "p0007-0008",
+          "score": -8.9375
+        },
+        {
+          "rank": 18,
+          "id": "p0005-0012",
+          "score": -9.21875
+        },
+        {
+          "rank": 19,
+          "id": "ca-group-p0005-0006",
+          "score": -9.25
+        },
+        {
+          "rank": 20,
+          "id": "p0008-0013",
+          "score": -9.28125
+        },
+        {
+          "rank": 21,
+          "id": "p0001-0017",
+          "score": -9.671875
+        },
+        {
+          "rank": 22,
+          "id": "p0004-0007",
+          "score": -9.765625
+        },
+        {
+          "rank": 23,
+          "id": "p0013-0001",
+          "score": -10.25
+        },
+        {
+          "rank": 24,
+          "id": "p0004-0005",
+          "score": -10.3125
+        },
+        {
+          "rank": 25,
+          "id": "p0012-0009",
+          "score": -10.484375
+        },
+        {
+          "rank": 26,
+          "id": "p0013-0006",
+          "score": -10.609375
+        },
+        {
+          "rank": 27,
+          "id": "p0009-0006",
+          "score": -10.8125
+        },
+        {
+          "rank": 28,
+          "id": "p0001-0010",
+          "score": -11.21875
+        },
+        {
+          "rank": 29,
+          "id": "p0012-0005",
+          "score": -11.328125
+        },
+        {
+          "rank": 30,
+          "id": "p0001-0011",
+          "score": -12.515625
+        }
+      ]
+    },
+    {
+      "query": "How many images and pixel pairs are in DA-2K?",
+      "first": "ca-group-p0015-0016",
+      "ranked": 30,
+      "initial_visible": 5,
+      "exported": 5,
+      "counts_rank": 2,
+      "relation_rank": 9,
+      "list_rank": 1,
+      "located": [
+        {
+          "rank": 1,
+          "id": "ca-group-p0015-0016",
+          "pages": [
+            16,
+            17
+          ],
+          "source_blocks": [
+            "b0015-0016",
+            "b0015-0017",
+            "b0015-0018",
+            "b0016-0000",
+            "b0016-0001"
+          ]
+        },
+        {
+          "rank": 2,
+          "id": "p0007-0004",
+          "pages": [
+            8
+          ],
+          "source_blocks": [
+            "b0007-0004"
+          ]
+        }
+      ],
+      "search_requests": 1,
+      "trace": {
+        "bm25_rank": 1,
+        "semantic_rank": 1,
+        "rrf_score": 0.03278688524590164,
+        "fusion_rank": 1,
+        "anchor_id": "p0015-0016",
+        "anchor_fusion_rank": 1,
+        "reranker_score": 5.3125,
+        "final_rank": 1
+      },
+      "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+      "observed_ranks": [
+        {
+          "rank": 1,
+          "id": "ca-group-p0015-0016",
+          "score": 5.3125
+        },
+        {
+          "rank": 2,
+          "id": "p0007-0004",
+          "score": 5
+        },
+        {
+          "rank": 3,
+          "id": "p0016-0007",
+          "score": 4.4375
+        },
+        {
+          "rank": 4,
+          "id": "p0009-0008",
+          "score": 3.3125
+        },
+        {
+          "rank": 5,
+          "id": "p0015-0012",
+          "score": 1.375
+        },
+        {
+          "rank": 6,
+          "id": "p0016-0003",
+          "score": 0
+        },
+        {
+          "rank": 7,
+          "id": "p0007-0011",
+          "score": -0.625
+        },
+        {
+          "rank": 8,
+          "id": "p0007-0005",
+          "score": -0.75
+        },
+        {
+          "rank": 9,
+          "id": "p0006-0013",
+          "score": -0.75
+        },
+        {
+          "rank": 10,
+          "id": "p0006-0014",
+          "score": -1.6875
+        },
+        {
+          "rank": 11,
+          "id": "p0016-0009",
+          "score": -5.375
+        },
+        {
+          "rank": 12,
+          "id": "p0003-0015",
+          "score": -5.625
+        },
+        {
+          "rank": 13,
+          "id": "p0007-0008",
+          "score": -6.0625
+        },
+        {
+          "rank": 14,
+          "id": "p0005-0012",
+          "score": -6.0625
+        },
+        {
+          "rank": 15,
+          "id": "p0002-0017",
+          "score": -6.375
+        },
+        {
+          "rank": 16,
+          "id": "p0003-0016",
+          "score": -7.3125
+        },
+        {
+          "rank": 17,
+          "id": "p0005-0002",
+          "score": -7.4375
+        },
+        {
+          "rank": 18,
+          "id": "p0002-0016",
+          "score": -7.5625
+        },
+        {
+          "rank": 19,
+          "id": "ca-group-p0005-0006",
+          "score": -8.25
+        },
+        {
+          "rank": 20,
+          "id": "p0002-0018",
+          "score": -8.46875
+        },
+        {
+          "rank": 21,
+          "id": "p0012-0005",
+          "score": -8.6875
+        },
+        {
+          "rank": 22,
+          "id": "p0003-0014",
+          "score": -8.75
+        },
+        {
+          "rank": 23,
+          "id": "p0009-0004",
+          "score": -9.0625
+        },
+        {
+          "rank": 24,
+          "id": "p0010-0005",
+          "score": -9.15625
+        },
+        {
+          "rank": 25,
+          "id": "p0009-0005",
+          "score": -9.84375
+        },
+        {
+          "rank": 26,
+          "id": "p0008-0013",
+          "score": -10.25
+        },
+        {
+          "rank": 27,
+          "id": "p0004-0007",
+          "score": -10.265625
+        },
+        {
+          "rank": 28,
+          "id": "p0003-0012",
+          "score": -10.28125
+        },
+        {
+          "rank": 29,
+          "id": "p0012-0001",
+          "score": -10.28125
+        },
+        {
+          "rank": 30,
+          "id": "p0001-0010",
+          "score": -10.75
+        }
+      ]
+    },
+    {
+      "query": "What type of depth annotations does DA-2K provide?",
+      "first": "p0016-0007",
+      "ranked": 30,
+      "initial_visible": 5,
+      "exported": 10,
+      "counts_rank": 14,
+      "relation_rank": 6,
+      "list_rank": 3,
+      "located": [
+        {
+          "rank": 6,
+          "id": "p0006-0013",
+          "pages": [
+            7
+          ],
+          "source_blocks": [
+            "b0006-0013"
+          ]
+        }
+      ],
+      "search_requests": 1,
+      "trace": {
+        "bm25_rank": 1,
+        "semantic_rank": 3,
+        "rrf_score": 0.032266458495966696,
+        "fusion_rank": 2,
+        "anchor_id": "p0016-0007",
+        "anchor_fusion_rank": 2,
+        "reranker_score": 7.75,
+        "final_rank": 1
+      },
+      "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+      "observed_ranks": [
+        {
+          "rank": 1,
+          "id": "p0016-0007",
+          "score": 7.75
+        },
+        {
+          "rank": 2,
+          "id": "p0009-0008",
+          "score": 7.375
+        },
+        {
+          "rank": 3,
+          "id": "ca-group-p0015-0016",
+          "score": 4.8125
+        },
+        {
+          "rank": 4,
+          "id": "p0015-0012",
+          "score": 4.5
+        },
+        {
+          "rank": 5,
+          "id": "p0007-0005",
+          "score": 4.375
+        },
+        {
+          "rank": 6,
+          "id": "p0006-0013",
+          "score": 4.375
+        },
+        {
+          "rank": 7,
+          "id": "p0007-0011",
+          "score": 2.25
+        },
+        {
+          "rank": 8,
+          "id": "p0003-0012",
+          "score": 0.6875
+        },
+        {
+          "rank": 9,
+          "id": "p0006-0009",
+          "score": -0.75
+        },
+        {
+          "rank": 10,
+          "id": "p0000-0008",
+          "score": -1.1875
+        },
+        {
+          "rank": 11,
+          "id": "p0014-0007",
+          "score": -1.8125
+        },
+        {
+          "rank": 12,
+          "id": "p0016-0003",
+          "score": -1.9375
+        },
+        {
+          "rank": 13,
+          "id": "p0006-0014",
+          "score": -2.0625
+        },
+        {
+          "rank": 14,
+          "id": "p0007-0004",
+          "score": -2.3125
+        },
+        {
+          "rank": 15,
+          "id": "ca-group-p0001-0012",
+          "score": -2.375
+        },
+        {
+          "rank": 16,
+          "id": "p0015-0001",
+          "score": -2.5
+        },
+        {
+          "rank": 17,
+          "id": "p0002-0023",
+          "score": -2.625
+        },
+        {
+          "rank": 18,
+          "id": "p0007-0010",
+          "score": -2.8125
+        },
+        {
+          "rank": 19,
+          "id": "p0004-0007",
+          "score": -3.625
+        },
+        {
+          "rank": 20,
+          "id": "p0006-0011",
+          "score": -4
+        },
+        {
+          "rank": 21,
+          "id": "ca-group-p0005-0006",
+          "score": -4
+        },
+        {
+          "rank": 22,
+          "id": "p0012-0009",
+          "score": -4.3125
+        },
+        {
+          "rank": 23,
+          "id": "p0009-0004",
+          "score": -4.375
+        },
+        {
+          "rank": 24,
+          "id": "p0007-0008",
+          "score": -4.4375
+        },
+        {
+          "rank": 25,
+          "id": "p0002-0019",
+          "score": -4.4375
+        },
+        {
+          "rank": 26,
+          "id": "p0002-0015",
+          "score": -5.0625
+        },
+        {
+          "rank": 27,
+          "id": "p0001-0010",
+          "score": -5.5
+        },
+        {
+          "rank": 28,
+          "id": "p0013-0006",
+          "score": -5.75
+        },
+        {
+          "rank": 29,
+          "id": "p0010-0001",
+          "score": -6.9375
+        },
+        {
+          "rank": 30,
+          "id": "p0001-0011",
+          "score": -7.625
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external_requests": [],
+  "status": "pass"
+}

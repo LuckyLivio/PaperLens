@@ -1,0 +1,227 @@
+{
+  "pdf_sha256": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "raw_zip_sha256": "145c7994d5a2ce4249c35d62fb7ac3f31dbb79d0b3f9a1e26c4d8d8d21418138",
+  "one_point_clip_margin": true,
+  "checked": [
+    {
+      "block_id": "b0006-0013",
+      "pdf_page": 7,
+      "source_type": "text",
+      "bbox": [
+        0.171,
+        0.712,
+        0.827,
+        0.797
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "Considering the above three limitations, we aim to construct a versatile evaluation benchmark for relative monocular depth estimation, that can 1) provide precise depth relationship, 2) cover extensive scenes, and 3) contain mostly high-resolution images for modern usage. Indeed, it is impractical for humans to annotate the depth of each pixel, especially for in-the-wild images. Thus, following DIW [11], we annotate sparse depth pairs for each image. Generally, given an image, we can select two pixels on it, and decide their relative depth between them (i.e., which pixel is closer)."
+        }
+      ],
+      "pdf_text": "Considering the above three limitations, we aim to construct a versatile evaluation benchmark for\nrelative monocular depth estimation, that can 1) provide precise depth relationship, 2) cover extensive\nscenes, and 3) contain mostly high-resolution images for modern usage. Indeed, it is impractical\nfor humans to annotate the depth of each pixel, especially for in-the-wild images. Thus, following\nDIW [11], we annotate sparse depth pairs for each image. Generally, given an image, we can select\ntwo pixels on it, and decide their relative depth between them (i.e., which pixel is closer).\n",
+      "pdf_text_layer_bullet_boxes": []
+    },
+    {
+      "block_id": "b0007-0004",
+      "pdf_page": 8,
+      "source_type": "text",
+      "bbox": [
+        0.171,
+        0.395,
+        0.828,
+        0.465
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "To ensure preciseness, all annotations are triple-checked by the other two annotators. To ensure diversity, we first summarize eight important application scenarios of MDE (Figure 9b), and ask GPT-4 to produce diverse keywords related to each scenario. We then use these keywords to download corresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total. Limited by space, please refer to Section C for details and comparisons with DIW [11]."
+        }
+      ],
+      "pdf_text": "To ensure preciseness, all annotations are triple-checked by the other two annotators. To ensure\ndiversity, we first summarize eight important application scenarios of MDE (Figure 9b), and ask GPT-\n4 to produce diverse keywords related to each scenario. We then use these keywords to download\ncorresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total.\nLimited by space, please refer to Section C for details and comparisons with DIW [11].\n",
+      "pdf_text_layer_bullet_boxes": []
+    },
+    {
+      "block_id": "b0015-0016",
+      "pdf_page": 16,
+      "source_type": "text",
+      "bbox": [
+        0.171,
+        0.755,
+        0.826,
+        0.785
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "Although DIW [11] and our DA-2K use the same annotation format (both sparse pixel pairs, we are inspired by DIW), our proposed DA-2K dataset is better in four aspects:"
+        }
+      ],
+      "pdf_text": "Although DIW [11] and our DA-2K use the same annotation format (both sparse pixel pairs, we are\ninspired by DIW), our proposed DA-2K dataset is better in four aspects:\n",
+      "pdf_text_layer_bullet_boxes": []
+    },
+    {
+      "block_id": "b0015-0017",
+      "pdf_page": 16,
+      "source_type": "text",
+      "bbox": [
+        0.216,
+        0.795,
+        0.827,
+        0.852
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "(more precise)",
+          "styles": [
+            "bold"
+          ]
+        },
+        {
+          "type": "text",
+          "content": " DIW is very noisy. For most pairs in DIW, we cannot decide the relative depth or hold the opposite opinion as the provided label. This can also be supported by MiDaS [7] that, better and larger models instead perform worse on DIW. In comparison, our DA-2K is precise, because we exclude many hard-to-decide or controversial pairs."
+        }
+      ],
+      "pdf_text": "• (more precise) DIW is very noisy. For most pairs in DIW, we cannot decide the relative\ndepth or hold the opposite opinion as the provided label. This can also be supported by\nMiDaS [7] that, better and larger models instead perform worse on DIW. In comparison, our\nDA-2K is precise, because we exclude many hard-to-decide or controversial pairs.\n",
+      "pdf_text_layer_bullet_boxes": [
+        [
+          0.221237,
+          0.796557,
+          0.226934,
+          0.809136
+        ]
+      ]
+    },
+    {
+      "block_id": "b0015-0018",
+      "pdf_page": 16,
+      "source_type": "text",
+      "bbox": [
+        0.216,
+        0.856,
+        0.828,
+        0.914
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "• "
+        },
+        {
+          "type": "text",
+          "content": "(better organized)",
+          "styles": [
+            "bold"
+          ]
+        },
+        {
+          "type": "text",
+          "content": " DIW randomly downloads images from Flickr, without carefully organizing. This would make users struggle to obtain straightforward insights from the evaluation results. In comparison, our DA-2K organizes all images by application scenarios, and thus can provide results for each individual application scenario."
+        }
+      ],
+      "pdf_text": "• (better organized) DIW randomly downloads images from Flickr, without carefully organiz-\ning. This would make users struggle to obtain straightforward insights from the evaluation\nresults. In comparison, our DA-2K organizes all images by application scenarios, and thus\ncan provide results for each individual application scenario.\n",
+      "pdf_text_layer_bullet_boxes": [
+        [
+          0.221237,
+          0.858229,
+          0.226934,
+          0.870808
+        ]
+      ]
+    },
+    {
+      "block_id": "b0016-0000",
+      "pdf_page": 17,
+      "source_type": "text",
+      "bbox": [
+        0.216,
+        0.092,
+        0.826,
+        0.136
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "• "
+        },
+        {
+          "type": "text",
+          "content": "(more diverse)",
+          "styles": [
+            "bold"
+          ]
+        },
+        {
+          "type": "text",
+          "content": " DIW images are typically collected from real life. However, considering the widespread application of MDE models in AIGC [101, 39], we provide additional non-real images, such as AI-generated images, cartoon images, etc.."
+        }
+      ],
+      "pdf_text": "• (more diverse) DIW images are typically collected from real life. However, considering the\nwidespread application of MDE models in AIGC [101, 39], we provide additional non-real\nimages, such as AI-generated images, cartoon images, etc..\n",
+      "pdf_text_layer_bullet_boxes": [
+        [
+          0.221237,
+          0.093949,
+          0.226934,
+          0.106528
+        ]
+      ]
+    },
+    {
+      "block_id": "b0016-0001",
+      "pdf_page": 17,
+      "source_type": "text",
+      "bbox": [
+        0.216,
+        0.139,
+        0.826,
+        0.169
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "• "
+        },
+        {
+          "type": "text",
+          "content": "(high-resolution)",
+          "styles": [
+            "bold"
+          ]
+        },
+        {
+          "type": "text",
+          "content": " Most images in DIW have a low resolution of around 300×500, while we provide mostly 1500×2000 high-resolution images."
+        }
+      ],
+      "pdf_text": "• (high-resolution) Most images in DIW have a low resolution of around 300×500, while we\nprovide mostly 1500×2000 high-resolution images.\n",
+      "pdf_text_layer_bullet_boxes": [
+        [
+          0.221237,
+          0.140302,
+          0.226934,
+          0.152881
+        ]
+      ]
+    },
+    {
+      "block_id": "b0016-0007",
+      "pdf_page": 17,
+      "source_type": "text",
+      "bbox": [
+        0.171,
+        0.598,
+        0.826,
+        0.628
+      ],
+      "mineru": [
+        {
+          "type": "text",
+          "content": "In Figure 19, we visualize some samples in our proposed DA-2K benchmark. They cover diverse representative scenarios and are of precise sparse annotations."
+        }
+      ],
+      "pdf_text": "In Figure 19, we visualize some samples in our proposed DA-2K benchmark. They cover diverse\nrepresentative scenarios and are of precise sparse annotations.\n",
+      "pdf_text_layer_bullet_boxes": []
+    }
+  ]
+}

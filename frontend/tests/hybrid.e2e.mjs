@@ -1,3 +1,4 @@
+import { revealEvidence } from './evidence-pages.mjs';
 // Browser acceptance on the existing Depth Anything V2 document and its reported query.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -48,7 +49,7 @@ async function uiSearch(method) {
   const result = await response.json();
   expect(result.method).toBe(method);
   expect(result.query).toBe(question);
-  await expect(page.getByTestId('evidence-result')).toHaveCount(result.results.length, slow);
+  await revealEvidence(page, result.results.length, slow);
   return result;
 }
 

@@ -1,0 +1,2591 @@
+{
+  "query": "What are the three stages in the training pipeline?",
+  "method": "paperrank-hybrid",
+  "model": {
+    "available_methods": [
+      "bm25",
+      "qwen",
+      "fusion",
+      "ablated",
+      "paperrank",
+      "paperrank-v2",
+      "paperrank-v2-uniform",
+      "paperrank-v2-pdf",
+      "qwen-hybrid",
+      "paperrank-hybrid"
+    ],
+    "default_method": "ablated",
+    "semantic_method": "qwen",
+    "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+    "embedding_device": "cuda",
+    "ranking_device": "cpu",
+    "model_path": "D:\\Projects\\PaperLens\\artifacts\\model\\paperrank.pt",
+    "semantic_backend": "Qwen/Qwen3-Embedding-0.6B",
+    "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "weights_loaded": [],
+    "embedding_available": true,
+    "stable_checkpoints": {
+      "paperrank": {
+        "name": "paperrank.pt",
+        "weights_sha256": "5b53eeca2dc1a75f1964c93c3a134b598c1252b2898ad112b1d40d58240eec67",
+        "features": 6
+      },
+      "ablated": {
+        "name": "ablated.pt",
+        "weights_sha256": "ed52fbe3e95fc6b6241464aaef85f764ccaf87a85477d0d4e710a37678257c10",
+        "features": 2
+      }
+    },
+    "v2": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "d392880216e4d5ae395b2417f3aed9a039e0b8a3120c0b87eba07b5a23b43b81",
+      "weights_loaded": false
+    },
+    "v2_uniform": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "weights_loaded": true
+    },
+    "v2_pdf": {
+      "experimental": true,
+      "variant": "b",
+      "alpha": 0.08,
+      "structure": false,
+      "candidate_policy": "same-paper/full",
+      "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+      "weights_loaded": true,
+      "profile": "reconstructed"
+    }
+  },
+  "serving": {
+    "method": "paperrank-hybrid",
+    "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "checkpoint": "selected_random_only.pt",
+    "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "feature_pipeline": "bm25-rrf-cross-encoder-v1",
+    "residual_alpha": 0.08,
+    "network": {
+      "variant": "b",
+      "alpha": 0.08,
+      "width": 64,
+      "projection": 32,
+      "dropout": 0.18,
+      "structure": false,
+      "residual": true
+    },
+    "profile": "reconstructed",
+    "budget": 30,
+    "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+    "reranker": {
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "files_sha256": {
+        "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+        "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+        "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+      "max_length": 1024,
+      "batch_size": 8,
+      "padding": "left",
+      "attention": "sdpa",
+      "dtype": "torch.bfloat16",
+      "device": "cuda",
+      "score": "last_position_logit_yes_minus_no_fp32_v1"
+    },
+    "uniform_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "selection_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+    "release_selection_sha256": "f1ddf290cf90f9665997df34abecdc5cacc5cb2098b412fa6fa28924c4348259",
+    "instruction_key": "answer",
+    "coverage_bonus_enabled": false,
+    "semantic_method": "paperrank-v2-uniform",
+    "rrf_k": 60,
+    "candidate_profile": "reconstructed",
+    "parser_profile": "2752705c143ac1d1b30cf861",
+    "embedding_runtime": {
+      "files_sha256": {
+        "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "device": "cuda",
+      "namespace": {
+        "dtype": "torch.bfloat16",
+        "max_tokens": 512,
+        "model": "Qwen/Qwen3-Embedding-0.6B",
+        "pooling": "last_leftpad_norm_fp32_v1",
+        "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      }
+    },
+    "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+    "document_json_sha256": "caa2d36f03257081b2d6092ae6d74bb8cb744ad9b40d7429837552067a403381",
+    "candidate_sha256": "a322059371901c352f900351c19a31c0d55acc7142b4dcc7482244f34e91ab40",
+    "assembly_selection_sha256": "22906753fab1a8b78501aa3c52d4b1be7ca2667bd6ccd30cd3a2d744a87e862d",
+    "assembly": "before_rerank",
+    "assembled_sha256": "0ddf8e01b74e64051b16b709d2d9b1b9ef9f11375cbef6608ad3b869ce0ae29c",
+    "archive_sha256": "145c7994d5a2ce4249c35d62fb7ac3f31dbb79d0b3f9a1e26c4d8d8d21418138",
+    "list_marker_source": "pdf_text_layer_if_verified",
+    "list_marker_sha256": "2c0083c2ab0bb9abb8d4d0e9d7de2bb3c51fecef1c589dc4c88f0ef5c433efef",
+    "assembly_max_tokens": 512,
+    "assembly_sha256": "50aa1d79014b4c5126185b71a2f6209aee3a231aee22f35789809dd2e3d2008b",
+    "assembly_ranking_sha256": "a7c37ffefe389cbf601735e62e1a9d0577419e04fef1a2e22fe18690d854bdf5"
+  },
+  "reconstruction": {
+    "mode": "reconstructed",
+    "raw_count": 83,
+    "candidate_count": 151,
+    "assembly": "before_rerank",
+    "base_count": 82
+  },
+  "results": [
+    {
+      "paragraph_id": "ca-group-p0005-0006",
+      "section_id": "b0005-0005",
+      "section_path": [
+        "5.1 Overall Framework"
+      ],
+      "text": "According to all the above analysis, our final pipeline to train Depth Anything V2 is clear (Figure 7). It consists of three steps:\n• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.\n• produce precise pseudo depth on large-scale unlabeled real images.\n• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step).",
+      "sources": [
+        {
+          "block_id": "b0005-0006",
+          "page_index": 5,
+          "bbox": [
+            0.171,
+            0.593,
+            0.827,
+            0.622
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0007",
+          "page_index": 5,
+          "bbox": [
+            0.216,
+            0.632,
+            0.828,
+            0.648
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0008",
+          "page_index": 5,
+          "bbox": [
+            0.216,
+            0.651,
+            0.677,
+            0.666
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0005-0009",
+          "page_index": 5,
+          "bbox": [
+            0.216,
+            0.669,
+            0.826,
+            0.699
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 92,
+      "original_paragraph_ids": [
+        "p0005-0006",
+        "p0005-0007",
+        "p0005-0008",
+        "p0005-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0006",
+          "text": "According to all the above analysis, our final pipeline to train Depth Anything V2 is clear (Figure 7). It consists of three steps:",
+          "source": {
+            "block_id": "b0005-0006",
+            "page_index": 5,
+            "bbox": [
+              0.171,
+              0.593,
+              0.827,
+              0.622
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "lead",
+          "parent_block_id": "b0005-0006",
+          "anchor_ids": [
+            "p0005-0006"
+          ]
+        },
+        {
+          "block_id": "b0005-0007",
+          "text": "• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.",
+          "source": {
+            "block_id": "b0005-0007",
+            "page_index": 5,
+            "bbox": [
+              0.216,
+              0.632,
+              0.828,
+              0.648
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0005-0007",
+          "anchor_ids": [
+            "p0005-0007"
+          ]
+        },
+        {
+          "block_id": "b0005-0008",
+          "text": "• produce precise pseudo depth on large-scale unlabeled real images.",
+          "source": {
+            "block_id": "b0005-0008",
+            "page_index": 5,
+            "bbox": [
+              0.216,
+              0.651,
+              0.677,
+              0.666
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0005-0008",
+          "anchor_ids": [
+            "p0005-0008"
+          ]
+        },
+        {
+          "block_id": "b0005-0009",
+          "text": "• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step).",
+          "source": {
+            "block_id": "b0005-0009",
+            "page_index": 5,
+            "bbox": [
+              0.216,
+              0.669,
+              0.826,
+              0.699
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0005-0009",
+          "anchor_ids": [
+            "p0005-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0005-0007",
+      "context_text": "According to all the above analysis, our final pipeline to train Depth Anything V2 is clear (Figure 7). It consists of three steps:\n• train a reliable teacher model based on DINOv2-G purely on high-quality synthetic images.\n• produce precise pseudo depth on large-scale unlabeled real images.\n• train final student models on pseudo-labeled real images for robust generalization (we will show the synthetic images are not necessary in this step).",
+      "context_token_count": 92,
+      "context_paragraph_ids": [],
+      "assembly_role": "list_context",
+      "assembly_rules": [
+        "list_context"
+      ],
+      "assembly_group_id": "ca-group-p0005-0006",
+      "assembly_anchor_ids": [
+        "p0005-0006",
+        "p0005-0007",
+        "p0005-0008",
+        "p0005-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": 5.9375,
+      "retrieval": {
+        "bm25_rank": 1,
+        "semantic_rank": 1,
+        "rrf_score": 0.03278688524590164,
+        "fusion_rank": 1,
+        "anchor_id": "p0005-0006",
+        "anchor_fusion_rank": 1,
+        "reranker_score": 5.9375,
+        "final_rank": 1
+      }
+    },
+    {
+      "paragraph_id": "p0004-0007",
+      "section_id": "b0004-0006",
+      "section_path": [
+        "4 Key Role of Large-Scale Unlabeled Real Images"
+      ],
+      "text": "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model, based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with largescale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance of large-scale unlabeled real data. Here, in our special context of synthetic labeled images, we will demonstrate its indispensable role in more details from three perspectives.",
+      "sources": [
+        {
+          "block_id": "b0004-0007",
+          "page_index": 4,
+          "bbox": [
+            0.171,
+            0.739,
+            0.828,
+            0.825
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 112,
+      "original_paragraph_ids": [
+        "p0004-0007"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0007",
+          "text": "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model, based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with largescale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance of large-scale unlabeled real data. Here, in our special context of synthetic labeled images, we will demonstrate its indispensable role in more details from three perspectives.",
+          "source": {
+            "block_id": "b0004-0007",
+            "page_index": 4,
+            "bbox": [
+              0.171,
+              0.739,
+              0.828,
+              0.825
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0004-0007",
+          "anchor_ids": [
+            "p0004-0007"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0008",
+      "context_text": "Our solution is straightforward: incorporating unlabeled real images. Our most capable MDE model, based on DINOv2-G, is initially trained purely on high-quality synthetic images. Then it assigns pseudo depth labels on unlabeled real images. Lastly, our new models are solely trained with largescale and precisely pseudo-labeled images. Depth Anything V1 [89] has highlighted the importance of large-scale unlabeled real data. Here, in our special context of synthetic labeled images, we will demonstrate its indispensable role in more details from three perspectives.",
+      "context_token_count": 112,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0004-0007",
+      "assembly_anchor_ids": [
+        "p0004-0007"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": 1.125,
+      "retrieval": {
+        "bm25_rank": 7,
+        "semantic_rank": 48,
+        "rrf_score": 0.02418463239358762,
+        "fusion_rank": 16,
+        "anchor_id": "p0004-0007",
+        "anchor_fusion_rank": 17,
+        "reranker_score": 1.125,
+        "final_rank": 2
+      }
+    },
+    {
+      "paragraph_id": "p0007-0008",
+      "section_id": "b0007-0007",
+      "section_path": [
+        "7.1 Implementation details"
+      ],
+      "text": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders. All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a random crop. When training the teacher model on synthetic images, we use a batch size of 64 for 160K iterations. In the third stage of training on pseudo-labeled real images, the model is trained with a batch size of 192 for 480K iterations. We use the Adam optimizer and set the learning rate of the encoder and the decoder as 5e-6 and 5e-5, respectively. In both training stages, we do not balance the training datasets, but simply concatenate them. The weight ratio of $\\mathcal{L}_{ssi}$ and $\\mathcal{L}_{gm}$ is set as 1:2.",
+      "sources": [
+        {
+          "block_id": "b0007-0008",
+          "page_index": 7,
+          "bbox": [
+            0.17,
+            0.642,
+            0.828,
+            0.742
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 202,
+      "original_paragraph_ids": [
+        "p0007-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0008",
+          "text": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders. All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a random crop. When training the teacher model on synthetic images, we use a batch size of 64 for 160K iterations. In the third stage of training on pseudo-labeled real images, the model is trained with a batch size of 192 for 480K iterations. We use the Adam optimizer and set the learning rate of the encoder and the decoder as 5e-6 and 5e-5, respectively. In both training stages, we do not balance the training datasets, but simply concatenate them. The weight ratio of $\\mathcal{L}_{ssi}$ and $\\mathcal{L}_{gm}$ is set as 1:2.",
+          "source": {
+            "block_id": "b0007-0008",
+            "page_index": 7,
+            "bbox": [
+              0.17,
+              0.642,
+              0.828,
+              0.742
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0007-0008",
+          "anchor_ids": [
+            "p0007-0008"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Follow Depth Anything V1 [89], we use DPT [55] as our depth decoder, built on DINOv2 encoders. All images are trained at the resolution of 518×518 by resizing the shorter size to 518 followed by a random crop. When training the teacher model on synthetic images, we use a batch size of 64 for 160K iterations. In the third stage of training on pseudo-labeled real images, the model is trained with a batch size of 192 for 480K iterations. We use the Adam optimizer and set the learning rate of the encoder and the decoder as 5e-6 and 5e-5, respectively. In both training stages, we do not balance the training datasets, but simply concatenate them. The weight ratio of $\\mathcal{L}_{ssi}$ and $\\mathcal{L}_{gm}$ is set as 1:2.",
+      "context_token_count": 202,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0007-0008",
+      "assembly_anchor_ids": [
+        "p0007-0008"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": 0.625,
+      "retrieval": {
+        "bm25_rank": 2,
+        "semantic_rank": 4,
+        "rrf_score": 0.031754032258064516,
+        "fusion_rank": 3,
+        "anchor_id": "p0007-0008",
+        "anchor_fusion_rank": 3,
+        "reranker_score": 0.625,
+        "final_rank": 3
+      }
+    },
+    {
+      "paragraph_id": "p0002-0018",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "1 Introduction"
+      ],
+      "text": "Q3 [Section 4]: How to avoid the drawbacks of synthetic images and also amplify its advantages? A3: Scale up the teacher model that is solely trained on synthetic images, and then teach (smaller) student models via the bridge of large-scale pseudo-labeled real images.",
+      "sources": [
+        {
+          "block_id": "b0002-0018",
+          "page_index": 2,
+          "bbox": [
+            0.171,
+            0.569,
+            0.826,
+            0.614
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 59,
+      "original_paragraph_ids": [
+        "p0002-0018"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0018",
+          "text": "Q3 [Section 4]: How to avoid the drawbacks of synthetic images and also amplify its advantages? A3: Scale up the teacher model that is solely trained on synthetic images, and then teach (smaller) student models via the bridge of large-scale pseudo-labeled real images.",
+          "source": {
+            "block_id": "b0002-0018",
+            "page_index": 2,
+            "bbox": [
+              0.171,
+              0.569,
+              0.826,
+              0.614
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0002-0018",
+          "anchor_ids": [
+            "p0002-0018"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0017",
+      "next_paragraph_id": "p0002-0019",
+      "context_text": "Q3 [Section 4]: How to avoid the drawbacks of synthetic images and also amplify its advantages? A3: Scale up the teacher model that is solely trained on synthetic images, and then teach (smaller) student models via the bridge of large-scale pseudo-labeled real images.",
+      "context_token_count": 59,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0002-0018",
+      "assembly_anchor_ids": [
+        "p0002-0018"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -2.3125,
+      "retrieval": {
+        "bm25_rank": 66,
+        "semantic_rank": 13,
+        "rrf_score": 0.021635138073494237,
+        "fusion_rank": 28,
+        "anchor_id": "p0002-0018",
+        "anchor_fusion_rank": 30,
+        "reranker_score": -2.3125,
+        "final_rank": 4
+      }
+    },
+    {
+      "paragraph_id": "p0008-0009",
+      "section_id": "b0008-0008",
+      "section_path": [
+        "7.3 Fine-tuned to Metric Depth Estimation"
+      ],
+      "text": "To validate the generalization ability of our model, we transfer its encoder to the downstream metric depth estimation task. First, same as V1 [89], we follow the ZoeDepth [6] pipeline, but replace its MiDaS [7] encoder with our pre-trained encoder. As shown in Table 4, we achieve significant improvements over previous methods on both NYU-D and KITTI datasets. Notably, even our most lightweight model which is based on ViT-S, is superior to other models built on ViT-L [6].",
+      "sources": [
+        {
+          "block_id": "b0008-0009",
+          "page_index": 8,
+          "bbox": [
+            0.171,
+            0.607,
+            0.827,
+            0.679
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 113,
+      "original_paragraph_ids": [
+        "p0008-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0008-0009",
+          "text": "To validate the generalization ability of our model, we transfer its encoder to the downstream metric depth estimation task. First, same as V1 [89], we follow the ZoeDepth [6] pipeline, but replace its MiDaS [7] encoder with our pre-trained encoder. As shown in Table 4, we achieve significant improvements over previous methods on both NYU-D and KITTI datasets. Notably, even our most lightweight model which is based on ViT-S, is superior to other models built on ViT-L [6].",
+          "source": {
+            "block_id": "b0008-0009",
+            "page_index": 8,
+            "bbox": [
+              0.171,
+              0.607,
+              0.827,
+              0.679
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0008-0009",
+          "anchor_ids": [
+            "p0008-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0008-0010",
+      "context_text": "To validate the generalization ability of our model, we transfer its encoder to the downstream metric depth estimation task. First, same as V1 [89], we follow the ZoeDepth [6] pipeline, but replace its MiDaS [7] encoder with our pre-trained encoder. As shown in Table 4, we achieve significant improvements over previous methods on both NYU-D and KITTI datasets. Notably, even our most lightweight model which is based on ViT-S, is superior to other models built on ViT-L [6].",
+      "context_token_count": 113,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0008-0009",
+      "assembly_anchor_ids": [
+        "p0008-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -2.4375,
+      "retrieval": {
+        "bm25_rank": 9,
+        "semantic_rank": 12,
+        "rrf_score": 0.028381642512077296,
+        "fusion_rank": 5,
+        "anchor_id": "p0008-0009",
+        "anchor_fusion_rank": 5,
+        "reranker_score": -2.4375,
+        "final_rank": 5
+      }
+    },
+    {
+      "paragraph_id": "p0007-0004",
+      "section_id": "b0006-0012",
+      "section_path": [
+        "6.2 DA-2K"
+      ],
+      "text": "To ensure preciseness, all annotations are triple-checked by the other two annotators. To ensure diversity, we first summarize eight important application scenarios of MDE (Figure 9b), and ask GPT-4 to produce diverse keywords related to each scenario. We then use these keywords to download corresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total. Limited by space, please refer to Section C for details and comparisons with DIW [11].",
+      "sources": [
+        {
+          "block_id": "b0007-0004",
+          "page_index": 7,
+          "bbox": [
+            0.171,
+            0.395,
+            0.828,
+            0.465
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 102,
+      "original_paragraph_ids": [
+        "p0007-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0004",
+          "text": "To ensure preciseness, all annotations are triple-checked by the other two annotators. To ensure diversity, we first summarize eight important application scenarios of MDE (Figure 9b), and ask GPT-4 to produce diverse keywords related to each scenario. We then use these keywords to download corresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total. Limited by space, please refer to Section C for details and comparisons with DIW [11].",
+          "source": {
+            "block_id": "b0007-0004",
+            "page_index": 7,
+            "bbox": [
+              0.171,
+              0.395,
+              0.828,
+              0.465
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0007-0004",
+          "anchor_ids": [
+            "p0007-0004"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0006-0014",
+      "next_paragraph_id": "p0007-0005",
+      "context_text": "To ensure preciseness, all annotations are triple-checked by the other two annotators. To ensure diversity, we first summarize eight important application scenarios of MDE (Figure 9b), and ask GPT-4 to produce diverse keywords related to each scenario. We then use these keywords to download corresponding images from Flickr. Finally, we annotate 1K images with 2K pixel pairs in total. Limited by space, please refer to Section C for details and comparisons with DIW [11].",
+      "context_token_count": 102,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0007-0004",
+      "assembly_anchor_ids": [
+        "p0007-0004"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -3,
+      "retrieval": {
+        "bm25_rank": 43,
+        "semantic_rank": 5,
+        "rrf_score": 0.025093353248693055,
+        "fusion_rank": 11,
+        "anchor_id": "p0007-0004",
+        "anchor_fusion_rank": 12,
+        "reranker_score": -3,
+        "final_rank": 6
+      }
+    },
+    {
+      "paragraph_id": "p0005-0012",
+      "section_id": "b0005-0011",
+      "section_path": [
+        "5.2 Details"
+      ],
+      "text": "As shown in Table 7, we use five precise synthetic datasets (595K images) and eight large-scale pseudo-labeled real datasets (62M images) for training. Same as V1 [89], for each pseudo-labeled sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider them as potentially noisy pseudo labels. Similarly, our models produce affine-invariant inverse depth2. We use two loss terms for optimization on labeled images: a scale- and shift-invariant loss $\\mathcal{L}_{ssi}$ and a gradient matching loss $\\mathcal{L}_{gm}$ . These two objective functions are not new, as they are proposed by MiDaS [56]. But differently, we find $\\mathcal{L}_{gm}$ is super beneficial to the depth sharpness when using synthetic images (Section B.7). On pseudo-labeled images, we follow V1 to add an additional feature alignment loss to preserve informative semantics from pre-trained DINOv2 encoders.",
+      "sources": [
+        {
+          "block_id": "b0005-0012",
+          "page_index": 5,
+          "bbox": [
+            0.171,
+            0.764,
+            0.828,
+            0.89
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 218,
+      "original_paragraph_ids": [
+        "p0005-0012"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0012",
+          "text": "As shown in Table 7, we use five precise synthetic datasets (595K images) and eight large-scale pseudo-labeled real datasets (62M images) for training. Same as V1 [89], for each pseudo-labeled sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider them as potentially noisy pseudo labels. Similarly, our models produce affine-invariant inverse depth2. We use two loss terms for optimization on labeled images: a scale- and shift-invariant loss $\\mathcal{L}_{ssi}$ and a gradient matching loss $\\mathcal{L}_{gm}$ . These two objective functions are not new, as they are proposed by MiDaS [56]. But differently, we find $\\mathcal{L}_{gm}$ is super beneficial to the depth sharpness when using synthetic images (Section B.7). On pseudo-labeled images, we follow V1 to add an additional feature alignment loss to preserve informative semantics from pre-trained DINOv2 encoders.",
+          "source": {
+            "block_id": "b0005-0012",
+            "page_index": 5,
+            "bbox": [
+              0.171,
+              0.764,
+              0.828,
+              0.89
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0005-0012",
+          "anchor_ids": [
+            "p0005-0012"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "As shown in Table 7, we use five precise synthetic datasets (595K images) and eight large-scale pseudo-labeled real datasets (62M images) for training. Same as V1 [89], for each pseudo-labeled sample, we ignore its top-n-largest-loss regions during training, where n is set as 10%. We consider them as potentially noisy pseudo labels. Similarly, our models produce affine-invariant inverse depth2. We use two loss terms for optimization on labeled images: a scale- and shift-invariant loss $\\mathcal{L}_{ssi}$ and a gradient matching loss $\\mathcal{L}_{gm}$ . These two objective functions are not new, as they are proposed by MiDaS [56]. But differently, we find $\\mathcal{L}_{gm}$ is super beneficial to the depth sharpness when using synthetic images (Section B.7). On pseudo-labeled images, we follow V1 to add an additional feature alignment loss to preserve informative semantics from pre-trained DINOv2 encoders.",
+      "context_token_count": 218,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0005-0012",
+      "assembly_anchor_ids": [
+        "p0005-0012"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -3.0625,
+      "retrieval": {
+        "bm25_rank": 16,
+        "semantic_rank": 34,
+        "rrf_score": 0.02379619260918253,
+        "fusion_rank": 20,
+        "anchor_id": "p0005-0012",
+        "anchor_fusion_rank": 21,
+        "reranker_score": -3.0625,
+        "final_rank": 7
+      }
+    },
+    {
+      "paragraph_id": "p0016-0009",
+      "section_id": "b0016-0008",
+      "section_path": [
+        "D Limitations"
+      ],
+      "text": "Currently, we use 62M unlabeled images for training. The computational burden is very heavy. Thus, in the future, we will study how to leverage such large-scale visual data more efficiently. Moreover, the current synthetic training sets are not diverse enough. We will attempt to collect synthetic images from more sources to train a more capable teacher model for better pseudo labeling.",
+      "sources": [
+        {
+          "block_id": "b0016-0009",
+          "page_index": 16,
+          "bbox": [
+            0.171,
+            0.677,
+            0.828,
+            0.735
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 76,
+      "original_paragraph_ids": [
+        "p0016-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0016-0009",
+          "text": "Currently, we use 62M unlabeled images for training. The computational burden is very heavy. Thus, in the future, we will study how to leverage such large-scale visual data more efficiently. Moreover, the current synthetic training sets are not diverse enough. We will attempt to collect synthetic images from more sources to train a more capable teacher model for better pseudo labeling.",
+          "source": {
+            "block_id": "b0016-0009",
+            "page_index": 16,
+            "bbox": [
+              0.171,
+              0.677,
+              0.828,
+              0.735
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0016-0009",
+          "anchor_ids": [
+            "p0016-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Currently, we use 62M unlabeled images for training. The computational burden is very heavy. Thus, in the future, we will study how to leverage such large-scale visual data more efficiently. Moreover, the current synthetic training sets are not diverse enough. We will attempt to collect synthetic images from more sources to train a more capable teacher model for better pseudo labeling.",
+      "context_token_count": 76,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0016-0009",
+      "assembly_anchor_ids": [
+        "p0016-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -3.125,
+      "retrieval": {
+        "bm25_rank": 8,
+        "semantic_rank": 10,
+        "rrf_score": 0.028991596638655463,
+        "fusion_rank": 4,
+        "anchor_id": "p0016-0009",
+        "anchor_fusion_rank": 4,
+        "reranker_score": -3.125,
+        "final_rank": 8
+      }
+    },
+    {
+      "paragraph_id": "p0002-0014",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "1 Introduction"
+      ],
+      "text": "We first present three key findings below. We will clarify them in detail in the following three sections.",
+      "sources": [
+        {
+          "block_id": "b0002-0014",
+          "page_index": 2,
+          "bbox": [
+            0.172,
+            0.433,
+            0.827,
+            0.449
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 21,
+      "original_paragraph_ids": [
+        "p0002-0014"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0014",
+          "text": "We first present three key findings below. We will clarify them in detail in the following three sections.",
+          "source": {
+            "block_id": "b0002-0014",
+            "page_index": 2,
+            "bbox": [
+              0.172,
+              0.433,
+              0.827,
+              0.449
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0002-0014",
+          "anchor_ids": [
+            "p0002-0014"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0017",
+      "next_paragraph_id": "p0002-0015",
+      "context_text": "We first present three key findings below. We will clarify them in detail in the following three sections.",
+      "context_token_count": 21,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0002-0014",
+      "assembly_anchor_ids": [
+        "p0002-0014"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -3.1875,
+      "retrieval": {
+        "bm25_rank": 3,
+        "semantic_rank": 22,
+        "rrf_score": 0.028068137824235385,
+        "fusion_rank": 6,
+        "anchor_id": "p0002-0014",
+        "anchor_fusion_rank": 6,
+        "reranker_score": -3.1875,
+        "final_rank": 9
+      }
+    },
+    {
+      "paragraph_id": "p0004-0008",
+      "section_id": "b0004-0006",
+      "section_path": [
+        "4 Key Role of Large-Scale Unlabeled Real Images"
+      ],
+      "text": "Bridge the domain gap. As aforementioned, due to the distribution shift, directly transferring from synthetic training images to real test images is challenging. But if we can leverage extra real images as an intermediate learning target, the process will be more reliable. Intuitively, after explicitly training on pseudo-labeled real images, models can be more familiar with real-world data distribution. Compared with manually annotated images, our auto-generated pseudo labels are much more fine-grained and complete, as visualized in Figure 17.",
+      "sources": [
+        {
+          "block_id": "b0004-0008",
+          "page_index": 4,
+          "bbox": [
+            0.171,
+            0.829,
+            0.828,
+            0.914
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 103,
+      "original_paragraph_ids": [
+        "p0004-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0008",
+          "text": "Bridge the domain gap. As aforementioned, due to the distribution shift, directly transferring from synthetic training images to real test images is challenging. But if we can leverage extra real images as an intermediate learning target, the process will be more reliable. Intuitively, after explicitly training on pseudo-labeled real images, models can be more familiar with real-world data distribution. Compared with manually annotated images, our auto-generated pseudo labels are much more fine-grained and complete, as visualized in Figure 17.",
+          "source": {
+            "block_id": "b0004-0008",
+            "page_index": 4,
+            "bbox": [
+              0.171,
+              0.829,
+              0.828,
+              0.914
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0004-0008",
+          "anchor_ids": [
+            "p0004-0008"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0007",
+      "next_paragraph_id": "p0005-0002",
+      "context_text": "Bridge the domain gap. As aforementioned, due to the distribution shift, directly transferring from synthetic training images to real test images is challenging. But if we can leverage extra real images as an intermediate learning target, the process will be more reliable. Intuitively, after explicitly training on pseudo-labeled real images, models can be more familiar with real-world data distribution. Compared with manually annotated images, our auto-generated pseudo labels are much more fine-grained and complete, as visualized in Figure 17.",
+      "context_token_count": 103,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0004-0008",
+      "assembly_anchor_ids": [
+        "p0004-0008"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -3.5625,
+      "retrieval": {
+        "bm25_rank": 10,
+        "semantic_rank": 24,
+        "rrf_score": 0.026190476190476188,
+        "fusion_rank": 8,
+        "anchor_id": "p0004-0008",
+        "anchor_fusion_rank": 9,
+        "reranker_score": -3.5625,
+        "final_rank": 10
+      }
+    },
+    {
+      "paragraph_id": "p0006-0014",
+      "section_id": "b0006-0012",
+      "section_path": [
+        "6.2 DA-2K"
+      ],
+      "text": "Concretely, we employ two distinct pipelines to select pixel pairs. In the first pipeline, as shown in Figure 9a, we use SAM [33] to automatically predict object masks. Instead of using the masks, we leverage key points (pixels) that prompt out them. We randomly sample two key pixels and query four expert models ([89, 31, 20] and ours) to vote on their relative depth. If there is disagreement, the pair will be sent to human annotators to decide the true relative depth. Due to potential ambiguity, annotators can skip any pair. However, there may be cases where all models incorrectly predict challenging pairs, and they are not flagged. To address this, we introduce a second pipeline, where we carefully analyze images and manually identify challenging pairs.",
+      "sources": [
+        {
+          "block_id": "b0006-0014",
+          "page_index": 6,
+          "bbox": [
+            0.171,
+            0.801,
+            0.828,
+            0.915
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 166,
+      "original_paragraph_ids": [
+        "p0006-0014"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0014",
+          "text": "Concretely, we employ two distinct pipelines to select pixel pairs. In the first pipeline, as shown in Figure 9a, we use SAM [33] to automatically predict object masks. Instead of using the masks, we leverage key points (pixels) that prompt out them. We randomly sample two key pixels and query four expert models ([89, 31, 20] and ours) to vote on their relative depth. If there is disagreement, the pair will be sent to human annotators to decide the true relative depth. Due to potential ambiguity, annotators can skip any pair. However, there may be cases where all models incorrectly predict challenging pairs, and they are not flagged. To address this, we introduce a second pipeline, where we carefully analyze images and manually identify challenging pairs.",
+          "source": {
+            "block_id": "b0006-0014",
+            "page_index": 6,
+            "bbox": [
+              0.171,
+              0.801,
+              0.828,
+              0.915
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0006-0014",
+          "anchor_ids": [
+            "p0006-0014"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0006-0013",
+      "next_paragraph_id": "p0007-0004",
+      "context_text": "Concretely, we employ two distinct pipelines to select pixel pairs. In the first pipeline, as shown in Figure 9a, we use SAM [33] to automatically predict object masks. Instead of using the masks, we leverage key points (pixels) that prompt out them. We randomly sample two key pixels and query four expert models ([89, 31, 20] and ours) to vote on their relative depth. If there is disagreement, the pair will be sent to human annotators to decide the true relative depth. Due to potential ambiguity, annotators can skip any pair. However, there may be cases where all models incorrectly predict challenging pairs, and they are not flagged. To address this, we introduce a second pipeline, where we carefully analyze images and manually identify challenging pairs.",
+      "context_token_count": 166,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0006-0014",
+      "assembly_anchor_ids": [
+        "p0006-0014"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -3.8125,
+      "retrieval": {
+        "bm25_rank": 4,
+        "semantic_rank": 2,
+        "rrf_score": 0.031754032258064516,
+        "fusion_rank": 2,
+        "anchor_id": "p0006-0014",
+        "anchor_fusion_rank": 2,
+        "reranker_score": -3.8125,
+        "final_rank": 11
+      }
+    },
+    {
+      "paragraph_id": "p0010-0008",
+      "section_id": "b0010-0007",
+      "section_path": [
+        "B.1 Fine-tuned to semantic segmentation"
+      ],
+      "text": "Similar to the practice in metric MDE, we further fine-tune our pre-trained encoder to downstream semantic segmentation task to especially examine its semantic awareness. As demonstrated in Table 8, our models of various scales consistently achieve the best performance, outperforming other methods remarkably. These promising results indicate the potential of our model to serve as the initialization for diverse downstream semantic-related tasks.",
+      "sources": [
+        {
+          "block_id": "b0010-0008",
+          "page_index": 10,
+          "bbox": [
+            0.171,
+            0.884,
+            0.828,
+            0.914
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0011-0007",
+          "page_index": 11,
+          "bbox": [
+            0.171,
+            0.58,
+            0.826,
+            0.624
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 77,
+      "original_paragraph_ids": [
+        "p0010-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0010-0008",
+          "text": "Similar to the practice in metric MDE, we further fine-tune our pre-trained encoder to downstream semantic segmentation task to especially examine its semantic awareness. As demonstrated in Table 8,",
+          "source": {
+            "block_id": "b0010-0008",
+            "page_index": 10,
+            "bbox": [
+              0.171,
+              0.884,
+              0.828,
+              0.914
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0010-0008",
+          "anchor_ids": [
+            "p0010-0008"
+          ]
+        },
+        {
+          "block_id": "b0011-0007",
+          "text": "our models of various scales consistently achieve the best performance, outperforming other methods remarkably. These promising results indicate the potential of our model to serve as the initialization for diverse downstream semantic-related tasks.",
+          "source": {
+            "block_id": "b0011-0007",
+            "page_index": 11,
+            "bbox": [
+              0.171,
+              0.58,
+              0.826,
+              0.624
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0011-0007",
+          "anchor_ids": [
+            "p0010-0008"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Similar to the practice in metric MDE, we further fine-tune our pre-trained encoder to downstream semantic segmentation task to especially examine its semantic awareness. As demonstrated in Table 8, our models of various scales consistently achieve the best performance, outperforming other methods remarkably. These promising results indicate the potential of our model to serve as the initialization for diverse downstream semantic-related tasks.",
+      "context_token_count": 77,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0010-0008",
+      "assembly_anchor_ids": [
+        "p0010-0008"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -4.1875,
+      "retrieval": {
+        "bm25_rank": 49,
+        "semantic_rank": 18,
+        "rrf_score": 0.021994824747118325,
+        "fusion_rank": 26,
+        "anchor_id": "p0010-0008",
+        "anchor_fusion_rank": 27,
+        "reranker_score": -4.1875,
+        "final_rank": 12
+      }
+    },
+    {
+      "paragraph_id": "p0014-0003",
+      "section_id": "b0014-0002",
+      "section_path": [
+        "B.9 Harm of real labeled images to fine-grained predictions"
+      ],
+      "text": "According to the ablation study in Depth Anything V1 [89], HRWSI [83] is the best-performed real training dataset. We attempt to add it to our synthetic training sets. However, as shown in Figure 12, we find although it only accounts for 5% of the total training images, its coarse depth labels have a huge negative impact on the original fine-grained predictions. So we choose to use purely synthetic images to train our largest teacher model to ensure the supervision preciseness.",
+      "sources": [
+        {
+          "block_id": "b0014-0003",
+          "page_index": 14,
+          "bbox": [
+            0.171,
+            0.36,
+            0.828,
+            0.433
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 107,
+      "original_paragraph_ids": [
+        "p0014-0003"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0014-0003",
+          "text": "According to the ablation study in Depth Anything V1 [89], HRWSI [83] is the best-performed real training dataset. We attempt to add it to our synthetic training sets. However, as shown in Figure 12, we find although it only accounts for 5% of the total training images, its coarse depth labels have a huge negative impact on the original fine-grained predictions. So we choose to use purely synthetic images to train our largest teacher model to ensure the supervision preciseness.",
+          "source": {
+            "block_id": "b0014-0003",
+            "page_index": 14,
+            "bbox": [
+              0.171,
+              0.36,
+              0.828,
+              0.433
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0014-0003",
+          "anchor_ids": [
+            "p0014-0003"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "According to the ablation study in Depth Anything V1 [89], HRWSI [83] is the best-performed real training dataset. We attempt to add it to our synthetic training sets. However, as shown in Figure 12, we find although it only accounts for 5% of the total training images, its coarse depth labels have a huge negative impact on the original fine-grained predictions. So we choose to use purely synthetic images to train our largest teacher model to ensure the supervision preciseness.",
+      "context_token_count": 107,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0014-0003",
+      "assembly_anchor_ids": [
+        "p0014-0003"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -4.5625,
+      "retrieval": {
+        "bm25_rank": 11,
+        "semantic_rank": 15,
+        "rrf_score": 0.027417840375586856,
+        "fusion_rank": 7,
+        "anchor_id": "p0014-0003",
+        "anchor_fusion_rank": 7,
+        "reranker_score": -4.5625,
+        "final_rank": 13
+      }
+    },
+    {
+      "paragraph_id": "p0012-0001",
+      "section_id": "b0012-0000",
+      "section_path": [
+        "B.3 Transferring performance of each unlabeled dataset"
+      ],
+      "text": "We further analyze the benefit of each unlabeled source in Table 10. Accordingly, we present three observations. 1) Except the Sintel [8] synthetic game test set, unlabeled real images benefit all test sets tremendously. 2) When unlabeled images and test images share the same domain, the test results are improved most, e.g. , LSUN (indoor) improves the $\\delta_{1}$ metric on NYU-D (indoor) from 0.928 → 0.970. 3) Even if unlabeled images and test images belong to contradictory domains, unlabeled images are still beneficial, e.g., LSUN improves the $\\delta_{1}$ on KITTI (street scene) from 0.889 → 0.913.",
+      "sources": [
+        {
+          "block_id": "b0012-0001",
+          "page_index": 12,
+          "bbox": [
+            0.171,
+            0.118,
+            0.828,
+            0.204
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 170,
+      "original_paragraph_ids": [
+        "p0012-0001"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0012-0001",
+          "text": "We further analyze the benefit of each unlabeled source in Table 10. Accordingly, we present three observations. 1) Except the Sintel [8] synthetic game test set, unlabeled real images benefit all test sets tremendously. 2) When unlabeled images and test images share the same domain, the test results are improved most, e.g. , LSUN (indoor) improves the $\\delta_{1}$ metric on NYU-D (indoor) from 0.928 → 0.970. 3) Even if unlabeled images and test images belong to contradictory domains, unlabeled images are still beneficial, e.g., LSUN improves the $\\delta_{1}$ on KITTI (street scene) from 0.889 → 0.913.",
+          "source": {
+            "block_id": "b0012-0001",
+            "page_index": 12,
+            "bbox": [
+              0.171,
+              0.118,
+              0.828,
+              0.204
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0012-0001",
+          "anchor_ids": [
+            "p0012-0001"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "We further analyze the benefit of each unlabeled source in Table 10. Accordingly, we present three observations. 1) Except the Sintel [8] synthetic game test set, unlabeled real images benefit all test sets tremendously. 2) When unlabeled images and test images share the same domain, the test results are improved most, e.g. , LSUN (indoor) improves the $\\delta_{1}$ metric on NYU-D (indoor) from 0.928 → 0.970. 3) Even if unlabeled images and test images belong to contradictory domains, unlabeled images are still beneficial, e.g., LSUN improves the $\\delta_{1}$ on KITTI (street scene) from 0.889 → 0.913.",
+      "context_token_count": 170,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0012-0001",
+      "assembly_anchor_ids": [
+        "p0012-0001"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -4.875,
+      "retrieval": {
+        "bm25_rank": 6,
+        "semantic_rank": 60,
+        "rrf_score": 0.023484848484848483,
+        "fusion_rank": 23,
+        "anchor_id": "p0012-0001",
+        "anchor_fusion_rank": 24,
+        "reranker_score": -4.875,
+        "final_rank": 14
+      }
+    },
+    {
+      "paragraph_id": "p0003-0011",
+      "section_id": "b0002-0020",
+      "section_path": [
+        "2 Revisiting the Labeled Data Design of Depth Anything V1"
+      ],
+      "text": "To overcome the above problems, we decide to change our training data and seek images with substantially better annotation. Inspired by several recent SD-based studies [31, 20, 25], that exclusively utilize synthetic images with complete depth information for training, we extensively check the label quality of synthetic images and note their potential to mitigate the drawbacks discussed above.",
+      "sources": [
+        {
+          "block_id": "b0003-0011",
+          "page_index": 3,
+          "bbox": [
+            0.171,
+            0.479,
+            0.828,
+            0.535
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 73,
+      "original_paragraph_ids": [
+        "p0003-0011"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0011",
+          "text": "To overcome the above problems, we decide to change our training data and seek images with substantially better annotation. Inspired by several recent SD-based studies [31, 20, 25], that exclusively utilize synthetic images with complete depth information for training, we extensively check the label quality of synthetic images and note their potential to mitigate the drawbacks discussed above.",
+          "source": {
+            "block_id": "b0003-0011",
+            "page_index": 3,
+            "bbox": [
+              0.171,
+              0.479,
+              0.828,
+              0.535
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0003-0011",
+          "anchor_ids": [
+            "p0003-0011"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0023",
+      "next_paragraph_id": "p0003-0012",
+      "context_text": "To overcome the above problems, we decide to change our training data and seek images with substantially better annotation. Inspired by several recent SD-based studies [31, 20, 25], that exclusively utilize synthetic images with complete depth information for training, we extensively check the label quality of synthetic images and note their potential to mitigate the drawbacks discussed above.",
+      "context_token_count": 73,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0003-0011",
+      "assembly_anchor_ids": [
+        "p0003-0011"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.25,
+      "retrieval": {
+        "bm25_rank": 22,
+        "semantic_rank": 14,
+        "rrf_score": 0.025708635464733027,
+        "fusion_rank": 10,
+        "anchor_id": "p0003-0011",
+        "anchor_fusion_rank": 11,
+        "reranker_score": -5.25,
+        "final_rank": 15
+      }
+    },
+    {
+      "paragraph_id": "p0011-0009",
+      "section_id": "b0011-0008",
+      "section_path": [
+        "B.2 Transferring performance of each labeled dataset"
+      ],
+      "text": "We totally use five synthetic datasets to train our teacher model for pseudo labeling. Here we examine their individual effect on the model generalization capability. As demonstrated in Table 9, among them, the two purely indoor datasets Hypersim [58] and IRS [77] surprisingly fuel the most generalization ability. Although VKITTI 2 [9] has poor metric results, we find it is highly beneficial to the prediction sharpness, due to the large number of fine-grained structures (e.g., leaves) in its training samples. Moreover, BlendedMVS [92] is critical to the capability of dealing with the bird’s-eye view. Overall, each dataset has its own good properties to benefit the combined performance.",
+      "sources": [
+        {
+          "block_id": "b0011-0009",
+          "page_index": 11,
+          "bbox": [
+            0.171,
+            0.666,
+            0.829,
+            0.765
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 151,
+      "original_paragraph_ids": [
+        "p0011-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0011-0009",
+          "text": "We totally use five synthetic datasets to train our teacher model for pseudo labeling. Here we examine their individual effect on the model generalization capability. As demonstrated in Table 9, among them, the two purely indoor datasets Hypersim [58] and IRS [77] surprisingly fuel the most generalization ability. Although VKITTI 2 [9] has poor metric results, we find it is highly beneficial to the prediction sharpness, due to the large number of fine-grained structures (e.g., leaves) in its training samples. Moreover, BlendedMVS [92] is critical to the capability of dealing with the bird’s-eye view. Overall, each dataset has its own good properties to benefit the combined performance.",
+          "source": {
+            "block_id": "b0011-0009",
+            "page_index": 11,
+            "bbox": [
+              0.171,
+              0.666,
+              0.829,
+              0.765
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0011-0009",
+          "anchor_ids": [
+            "p0011-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "We totally use five synthetic datasets to train our teacher model for pseudo labeling. Here we examine their individual effect on the model generalization capability. As demonstrated in Table 9, among them, the two purely indoor datasets Hypersim [58] and IRS [77] surprisingly fuel the most generalization ability. Although VKITTI 2 [9] has poor metric results, we find it is highly beneficial to the prediction sharpness, due to the large number of fine-grained structures (e.g., leaves) in its training samples. Moreover, BlendedMVS [92] is critical to the capability of dealing with the bird’s-eye view. Overall, each dataset has its own good properties to benefit the combined performance.",
+      "context_token_count": 151,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0011-0009",
+      "assembly_anchor_ids": [
+        "p0011-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.25,
+      "retrieval": {
+        "bm25_rank": 29,
+        "semantic_rank": 17,
+        "rrf_score": 0.024222968043192763,
+        "fusion_rank": 15,
+        "anchor_id": "p0011-0009",
+        "anchor_fusion_rank": 16,
+        "reranker_score": -5.25,
+        "final_rank": 16
+      }
+    },
+    {
+      "paragraph_id": "p0004-0005",
+      "section_id": "b0003-0013",
+      "section_path": [
+        "3 Challenges in Using Synthetic Data"
+      ],
+      "text": "To alleviate the generalization issue, some works [7, 89, 28] use a combined training set of real and synthetic images. Unfortunately, as shown in Section B.9, the coarse depth map of real images is destructive to fine-grained prediction. Another potential solution is to collect more synthetic images, which is unsustainable as creating graphic engines mimicking every real-world scenario is intractable. Therefore, a reliable solution is demanding in building MDE models with synthetic data. In this paper, we will close this gap and present a roadmap that solves the preciseness and robustness dilemma without any trade-offs, and applicable to any model scale.",
+      "sources": [
+        {
+          "block_id": "b0004-0005",
+          "page_index": 4,
+          "bbox": [
+            0.17,
+            0.578,
+            0.829,
+            0.678
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 135,
+      "original_paragraph_ids": [
+        "p0004-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0005",
+          "text": "To alleviate the generalization issue, some works [7, 89, 28] use a combined training set of real and synthetic images. Unfortunately, as shown in Section B.9, the coarse depth map of real images is destructive to fine-grained prediction. Another potential solution is to collect more synthetic images, which is unsustainable as creating graphic engines mimicking every real-world scenario is intractable. Therefore, a reliable solution is demanding in building MDE models with synthetic data. In this paper, we will close this gap and present a roadmap that solves the preciseness and robustness dilemma without any trade-offs, and applicable to any model scale.",
+          "source": {
+            "block_id": "b0004-0005",
+            "page_index": 4,
+            "bbox": [
+              0.17,
+              0.578,
+              0.829,
+              0.678
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0004-0005",
+          "anchor_ids": [
+            "p0004-0005"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0004",
+      "next_paragraph_id": null,
+      "context_text": "To alleviate the generalization issue, some works [7, 89, 28] use a combined training set of real and synthetic images. Unfortunately, as shown in Section B.9, the coarse depth map of real images is destructive to fine-grained prediction. Another potential solution is to collect more synthetic images, which is unsustainable as creating graphic engines mimicking every real-world scenario is intractable. Therefore, a reliable solution is demanding in building MDE models with synthetic data. In this paper, we will close this gap and present a roadmap that solves the preciseness and robustness dilemma without any trade-offs, and applicable to any model scale.",
+      "context_token_count": 135,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0004-0005",
+      "assembly_anchor_ids": [
+        "p0004-0005"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.5,
+      "retrieval": {
+        "bm25_rank": 28,
+        "semantic_rank": 41,
+        "rrf_score": 0.021264626462646263,
+        "fusion_rank": 29,
+        "anchor_id": "p0004-0005",
+        "anchor_fusion_rank": 32,
+        "reranker_score": -5.5,
+        "final_rank": 17
+      }
+    },
+    {
+      "paragraph_id": "ca-group-p0001-0012",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "1 Introduction"
+      ],
+      "text": "In this work, taking all these factors into account, we aim to build a more capable foundation model for monocular depth estimation that can achieve all the strengths listed in Table 1:\n• produce robust predictions for complex scenes, including but not limited to complex layouts, transparent objects (e.g., glass), reflective surfaces (e.g., mirrors, screens) [15], etc.\n• contain fine details (comparable to the details of Marigold) in the predicted depth maps, including but not limited to thin objects (e.g., chair legs) [42], small holes, etc.\n• provide varied model scales and inference efficiency to support extensive applications [82].\n• be generalizable enough to be transferred (i.e., fine-tuned) to downstream tasks, e.g., Depth Anything V1 serves as the pre-trained model for all the leading teams in the 3rd MDEC1[72].",
+      "sources": [
+        {
+          "block_id": "b0001-0012",
+          "page_index": 1,
+          "bbox": [
+            0.171,
+            0.703,
+            0.826,
+            0.733
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0013",
+          "page_index": 1,
+          "bbox": [
+            0.216,
+            0.741,
+            0.828,
+            0.77
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0014",
+          "page_index": 1,
+          "bbox": [
+            0.216,
+            0.774,
+            0.828,
+            0.802
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0015",
+          "page_index": 1,
+          "bbox": [
+            0.216,
+            0.805,
+            0.827,
+            0.82
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0016",
+          "page_index": 1,
+          "bbox": [
+            0.217,
+            0.824,
+            0.828,
+            0.853
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 188,
+      "original_paragraph_ids": [
+        "p0001-0012",
+        "p0001-0013",
+        "p0001-0014",
+        "p0001-0015",
+        "p0001-0016"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0012",
+          "text": "In this work, taking all these factors into account, we aim to build a more capable foundation model for monocular depth estimation that can achieve all the strengths listed in Table 1:",
+          "source": {
+            "block_id": "b0001-0012",
+            "page_index": 1,
+            "bbox": [
+              0.171,
+              0.703,
+              0.826,
+              0.733
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "lead",
+          "parent_block_id": "b0001-0012",
+          "anchor_ids": [
+            "p0001-0012"
+          ]
+        },
+        {
+          "block_id": "b0001-0013",
+          "text": "• produce robust predictions for complex scenes, including but not limited to complex layouts, transparent objects (e.g., glass), reflective surfaces (e.g., mirrors, screens) [15], etc.",
+          "source": {
+            "block_id": "b0001-0013",
+            "page_index": 1,
+            "bbox": [
+              0.216,
+              0.741,
+              0.828,
+              0.77
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0001-0013",
+          "anchor_ids": [
+            "p0001-0013"
+          ]
+        },
+        {
+          "block_id": "b0001-0014",
+          "text": "• contain fine details (comparable to the details of Marigold) in the predicted depth maps, including but not limited to thin objects (e.g., chair legs) [42], small holes, etc.",
+          "source": {
+            "block_id": "b0001-0014",
+            "page_index": 1,
+            "bbox": [
+              0.216,
+              0.774,
+              0.828,
+              0.802
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0001-0014",
+          "anchor_ids": [
+            "p0001-0014"
+          ]
+        },
+        {
+          "block_id": "b0001-0015",
+          "text": "• provide varied model scales and inference efficiency to support extensive applications [82].",
+          "source": {
+            "block_id": "b0001-0015",
+            "page_index": 1,
+            "bbox": [
+              0.216,
+              0.805,
+              0.827,
+              0.82
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0001-0015",
+          "anchor_ids": [
+            "p0001-0015"
+          ]
+        },
+        {
+          "block_id": "b0001-0016",
+          "text": "• be generalizable enough to be transferred (i.e., fine-tuned) to downstream tasks, e.g., Depth Anything V1 serves as the pre-trained model for all the leading teams in the 3rd MDEC1[72].",
+          "source": {
+            "block_id": "b0001-0016",
+            "page_index": 1,
+            "bbox": [
+              0.217,
+              0.824,
+              0.828,
+              0.853
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "list_item",
+          "parent_block_id": "b0001-0016",
+          "anchor_ids": [
+            "p0001-0016"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0011",
+      "next_paragraph_id": "p0001-0013",
+      "context_text": "In this work, taking all these factors into account, we aim to build a more capable foundation model for monocular depth estimation that can achieve all the strengths listed in Table 1:\n• produce robust predictions for complex scenes, including but not limited to complex layouts, transparent objects (e.g., glass), reflective surfaces (e.g., mirrors, screens) [15], etc.\n• contain fine details (comparable to the details of Marigold) in the predicted depth maps, including but not limited to thin objects (e.g., chair legs) [42], small holes, etc.\n• provide varied model scales and inference efficiency to support extensive applications [82].\n• be generalizable enough to be transferred (i.e., fine-tuned) to downstream tasks, e.g., Depth Anything V1 serves as the pre-trained model for all the leading teams in the 3rd MDEC1[72].",
+      "context_token_count": 188,
+      "context_paragraph_ids": [],
+      "assembly_role": "list_context",
+      "assembly_rules": [
+        "list_context"
+      ],
+      "assembly_group_id": "ca-group-p0001-0012",
+      "assembly_anchor_ids": [
+        "p0001-0012",
+        "p0001-0013",
+        "p0001-0014",
+        "p0001-0015",
+        "p0001-0016"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.5625,
+      "retrieval": {
+        "bm25_rank": 51,
+        "semantic_rank": 7,
+        "rrf_score": 0.023934382143337367,
+        "fusion_rank": 18,
+        "anchor_id": "p0001-0016",
+        "anchor_fusion_rank": 19,
+        "reranker_score": -5.5625,
+        "final_rank": 18
+      }
+    },
+    {
+      "paragraph_id": "p0012-0005",
+      "section_id": "b0012-0004",
+      "section_path": [
+        "B.4 Are such large-scale unlabeled images really necessary?"
+      ],
+      "text": "We have proved that our used 62M unlabeled images are critical to model performance. However, we question that, is such a huge scale really necessary? What if we only use part of unlabeled sets and iterate the model for more epochs on it? To validate this, we solely use the SA-1B [33] dataset as our unlabeled source and train a model on it for the same iterations we use for 62M unlabeled images. As shown in Table 11, data diversity (i.e., more datasets) is still highly important, which cannot be bridged by simply iterating a single dataset for more cycles. So we believe our large-scale unlabeled real images are necessary to ensure open-world generalization.",
+      "sources": [
+        {
+          "block_id": "b0012-0005",
+          "page_index": 12,
+          "bbox": [
+            0.171,
+            0.44,
+            0.828,
+            0.54
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 153,
+      "original_paragraph_ids": [
+        "p0012-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0012-0005",
+          "text": "We have proved that our used 62M unlabeled images are critical to model performance. However, we question that, is such a huge scale really necessary? What if we only use part of unlabeled sets and iterate the model for more epochs on it? To validate this, we solely use the SA-1B [33] dataset as our unlabeled source and train a model on it for the same iterations we use for 62M unlabeled images. As shown in Table 11, data diversity (i.e., more datasets) is still highly important, which cannot be bridged by simply iterating a single dataset for more cycles. So we believe our large-scale unlabeled real images are necessary to ensure open-world generalization.",
+          "source": {
+            "block_id": "b0012-0005",
+            "page_index": 12,
+            "bbox": [
+              0.171,
+              0.44,
+              0.828,
+              0.54
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0012-0005",
+          "anchor_ids": [
+            "p0012-0005"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "We have proved that our used 62M unlabeled images are critical to model performance. However, we question that, is such a huge scale really necessary? What if we only use part of unlabeled sets and iterate the model for more epochs on it? To validate this, we solely use the SA-1B [33] dataset as our unlabeled source and train a model on it for the same iterations we use for 62M unlabeled images. As shown in Table 11, data diversity (i.e., more datasets) is still highly important, which cannot be bridged by simply iterating a single dataset for more cycles. So we believe our large-scale unlabeled real images are necessary to ensure open-world generalization.",
+      "context_token_count": 153,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0012-0005",
+      "assembly_anchor_ids": [
+        "p0012-0005"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.8125,
+      "retrieval": {
+        "bm25_rank": 5,
+        "semantic_rank": 33,
+        "rrf_score": 0.026137303556658397,
+        "fusion_rank": 9,
+        "anchor_id": "p0012-0005",
+        "anchor_fusion_rank": 10,
+        "reranker_score": -5.8125,
+        "final_rank": 19
+      }
+    },
+    {
+      "paragraph_id": "p0008-0013",
+      "section_id": "b0008-0011",
+      "section_path": [
+        "7.4 Ablation Study"
+      ],
+      "text": "Importance of large-scale pseudo-labeled real images. As shown in Table 5, compared with solely trained on synthetic images, our models are greatly enhanced by incorporating pseudo-labeled real images. Different from Depth Anything V1 [89], we further attempt to remove the synthetic images during training student models. We find this can even lead to slightly better results for smaller models (e.g., ViT-S and ViT-B). So we finally choose to train student models purely on pseudo-labeled images. This observation is indeed similar to SAM [33] that only releases its pseudo-labeled masks.",
+      "sources": [
+        {
+          "block_id": "b0008-0013",
+          "page_index": 8,
+          "bbox": [
+            0.171,
+            0.829,
+            0.828,
+            0.914
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 123,
+      "original_paragraph_ids": [
+        "p0008-0013"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0008-0013",
+          "text": "Importance of large-scale pseudo-labeled real images. As shown in Table 5, compared with solely trained on synthetic images, our models are greatly enhanced by incorporating pseudo-labeled real images. Different from Depth Anything V1 [89], we further attempt to remove the synthetic images during training student models. We find this can even lead to slightly better results for smaller models (e.g., ViT-S and ViT-B). So we finally choose to train student models purely on pseudo-labeled images. This observation is indeed similar to SAM [33] that only releases its pseudo-labeled masks.",
+          "source": {
+            "block_id": "b0008-0013",
+            "page_index": 8,
+            "bbox": [
+              0.171,
+              0.829,
+              0.828,
+              0.914
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0008-0013",
+          "anchor_ids": [
+            "p0008-0013"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0008-0012",
+      "next_paragraph_id": "p0009-0002",
+      "context_text": "Importance of large-scale pseudo-labeled real images. As shown in Table 5, compared with solely trained on synthetic images, our models are greatly enhanced by incorporating pseudo-labeled real images. Different from Depth Anything V1 [89], we further attempt to remove the synthetic images during training student models. We find this can even lead to slightly better results for smaller models (e.g., ViT-S and ViT-B). So we finally choose to train student models purely on pseudo-labeled images. This observation is indeed similar to SAM [33] that only releases its pseudo-labeled masks.",
+      "context_token_count": 123,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0008-0013",
+      "assembly_anchor_ids": [
+        "p0008-0013"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.9375,
+      "retrieval": {
+        "bm25_rank": 23,
+        "semantic_rank": 25,
+        "rrf_score": 0.02381289865343728,
+        "fusion_rank": 19,
+        "anchor_id": "p0008-0013",
+        "anchor_fusion_rank": 20,
+        "reranker_score": -5.9375,
+        "final_rank": 20
+      }
+    },
+    {
+      "paragraph_id": "p0003-0012",
+      "section_id": "b0002-0020",
+      "section_path": [
+        "2 Revisiting the Labeled Data Design of Depth Anything V1"
+      ],
+      "text": "Advantages of synthetic images. Their depth labels are highly precise in two folds. 1) All fine details (e.g., boundaries, thin holes, small objects, etc.) are correctly labeled. As demonstrated in Figure 4b, even all thin mesh structures and leaves are annotated with true depth. 2) We can obtain the actual depth of challenging transparent objects and reflective surfaces, e.g., the vase on the table in Figure 4b. In a word, the depth of synthetic images is truly “GT”. In the right side of Figure 4c, we show the fine-grained prediction of a MDE model trained on synthetic images. Moreover, we can quickly enlarge synthetic training images by collecting from graphics engines [58, 63, 53], which would not cause any privacy or ethical concerns, as compared to real images.",
+      "sources": [
+        {
+          "block_id": "b0003-0012",
+          "page_index": 3,
+          "bbox": [
+            0.171,
+            0.54,
+            0.828,
+            0.653
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 176,
+      "original_paragraph_ids": [
+        "p0003-0012"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0012",
+          "text": "Advantages of synthetic images. Their depth labels are highly precise in two folds. 1) All fine details (e.g., boundaries, thin holes, small objects, etc.) are correctly labeled. As demonstrated in Figure 4b, even all thin mesh structures and leaves are annotated with true depth. 2) We can obtain the actual depth of challenging transparent objects and reflective surfaces, e.g., the vase on the table in Figure 4b. In a word, the depth of synthetic images is truly “GT”. In the right side of Figure 4c, we show the fine-grained prediction of a MDE model trained on synthetic images. Moreover, we can quickly enlarge synthetic training images by collecting from graphics engines [58, 63, 53], which would not cause any privacy or ethical concerns, as compared to real images.",
+          "source": {
+            "block_id": "b0003-0012",
+            "page_index": 3,
+            "bbox": [
+              0.171,
+              0.54,
+              0.828,
+              0.653
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0003-0012",
+          "anchor_ids": [
+            "p0003-0012"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0003-0011",
+      "next_paragraph_id": null,
+      "context_text": "Advantages of synthetic images. Their depth labels are highly precise in two folds. 1) All fine details (e.g., boundaries, thin holes, small objects, etc.) are correctly labeled. As demonstrated in Figure 4b, even all thin mesh structures and leaves are annotated with true depth. 2) We can obtain the actual depth of challenging transparent objects and reflective surfaces, e.g., the vase on the table in Figure 4b. In a word, the depth of synthetic images is truly “GT”. In the right side of Figure 4c, we show the fine-grained prediction of a MDE model trained on synthetic images. Moreover, we can quickly enlarge synthetic training images by collecting from graphics engines [58, 63, 53], which would not cause any privacy or ethical concerns, as compared to real images.",
+      "context_token_count": 176,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0003-0012",
+      "assembly_anchor_ids": [
+        "p0003-0012"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.9375,
+      "retrieval": {
+        "bm25_rank": 12,
+        "semantic_rank": 44,
+        "rrf_score": 0.023504273504273504,
+        "fusion_rank": 22,
+        "anchor_id": "p0003-0012",
+        "anchor_fusion_rank": 23,
+        "reranker_score": -5.9375,
+        "final_rank": 21
+      }
+    },
+    {
+      "paragraph_id": "p0002-0015",
+      "section_id": "b0001-0009",
+      "section_path": [
+        "1 Introduction"
+      ],
+      "text": "Q1 [Section 2]: Whether the coarse depth of MiDaS or Depth Anything come from the discriminative modeling itself? Is it a must to adopt the heavy diffusion-based modeling manner for fine details? A1: No, efficient discriminative models can also produce extremely fine details. The most critical modification is replacing all labeled real images with precise synthetic images.",
+      "sources": [
+        {
+          "block_id": "b0002-0015",
+          "page_index": 2,
+          "bbox": [
+            0.171,
+            0.454,
+            0.826,
+            0.514
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 74,
+      "original_paragraph_ids": [
+        "p0002-0015"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0015",
+          "text": "Q1 [Section 2]: Whether the coarse depth of MiDaS or Depth Anything come from the discriminative modeling itself? Is it a must to adopt the heavy diffusion-based modeling manner for fine details? A1: No, efficient discriminative models can also produce extremely fine details. The most critical modification is replacing all labeled real images with precise synthetic images.",
+          "source": {
+            "block_id": "b0002-0015",
+            "page_index": 2,
+            "bbox": [
+              0.171,
+              0.454,
+              0.826,
+              0.514
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0002-0015",
+          "anchor_ids": [
+            "p0002-0015"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0014",
+      "next_paragraph_id": "p0002-0016",
+      "context_text": "Q1 [Section 2]: Whether the coarse depth of MiDaS or Depth Anything come from the discriminative modeling itself? Is it a must to adopt the heavy diffusion-based modeling manner for fine details? A1: No, efficient discriminative models can also produce extremely fine details. The most critical modification is replacing all labeled real images with precise synthetic images.",
+      "context_token_count": 74,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0002-0015",
+      "assembly_anchor_ids": [
+        "p0002-0015"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -5.9375,
+      "retrieval": {
+        "bm25_rank": 65,
+        "semantic_rank": 16,
+        "rrf_score": 0.021157894736842105,
+        "fusion_rank": 30,
+        "anchor_id": "p0002-0015",
+        "anchor_fusion_rank": 33,
+        "reranker_score": -5.9375,
+        "final_rank": 22
+      }
+    },
+    {
+      "paragraph_id": "p0002-0021",
+      "section_id": "b0002-0020",
+      "section_path": [
+        "2 Revisiting the Labeled Data Design of Depth Anything V1"
+      ],
+      "text": "Building on the pioneering work of MiDaS [56, 7] in zero-shot MDE, recent studies tend to construct larger-scale training datasets in an effort to enhance estimation performance. Notably, Depth Anything V1 [89], Metric3D V1 [95] and V2 [28], as well as ZeroDepth [26], have amassed 1.5M, 8M, 16M, and 15M labeled images from various sources for training, respectively. However, few studies have critically examined this trend: is such a huge amount of labeled images truly advantageous?",
+      "sources": [
+        {
+          "block_id": "b0002-0021",
+          "page_index": 2,
+          "bbox": [
+            0.171,
+            0.718,
+            0.828,
+            0.79
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 129,
+      "original_paragraph_ids": [
+        "p0002-0021"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0021",
+          "text": "Building on the pioneering work of MiDaS [56, 7] in zero-shot MDE, recent studies tend to construct larger-scale training datasets in an effort to enhance estimation performance. Notably, Depth Anything V1 [89], Metric3D V1 [95] and V2 [28], as well as ZeroDepth [26], have amassed 1.5M, 8M, 16M, and 15M labeled images from various sources for training, respectively. However, few studies have critically examined this trend: is such a huge amount of labeled images truly advantageous?",
+          "source": {
+            "block_id": "b0002-0021",
+            "page_index": 2,
+            "bbox": [
+              0.171,
+              0.718,
+              0.828,
+              0.79
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0002-0021",
+          "anchor_ids": [
+            "p0002-0021"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0002-0022",
+      "context_text": "Building on the pioneering work of MiDaS [56, 7] in zero-shot MDE, recent studies tend to construct larger-scale training datasets in an effort to enhance estimation performance. Notably, Depth Anything V1 [89], Metric3D V1 [95] and V2 [28], as well as ZeroDepth [26], have amassed 1.5M, 8M, 16M, and 15M labeled images from various sources for training, respectively. However, few studies have critically examined this trend: is such a huge amount of labeled images truly advantageous?",
+      "context_token_count": 129,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0002-0021",
+      "assembly_anchor_ids": [
+        "p0002-0021"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -6.1875,
+      "retrieval": {
+        "bm25_rank": 20,
+        "semantic_rank": 20,
+        "rrf_score": 0.025,
+        "fusion_rank": 12,
+        "anchor_id": "p0002-0021",
+        "anchor_fusion_rank": 13,
+        "reranker_score": -6.1875,
+        "final_rank": 23
+      }
+    },
+    {
+      "paragraph_id": "p0005-0002",
+      "section_id": "b0004-0006",
+      "section_path": [
+        "4 Key Role of Large-Scale Unlabeled Real Images"
+      ],
+      "text": "Enhance the scene coverage. The diversity of synthetic images is limited, without including enough real-world scenes. Nevertheless, we can easily cover numerous distinct scenes by incorporating large-scale unlabeled images from public datasets. Moreover, synthetic images are indeed very redundant due to being repetitively sampled from pre-defined videos. In comparison, unlabeled real images are clearly distinguished and very informative. By training on sufficient images and scenes, models not only demonstrate stronger zero-shot MDE capability (as shown in Figure 6 “+ unlabeled real images”), but they can also serve as better pre-trained sources for downstream related tasks [72].",
+      "sources": [
+        {
+          "block_id": "b0005-0002",
+          "page_index": 5,
+          "bbox": [
+            0.171,
+            0.304,
+            0.828,
+            0.403
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 126,
+      "original_paragraph_ids": [
+        "p0005-0002"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0002",
+          "text": "Enhance the scene coverage. The diversity of synthetic images is limited, without including enough real-world scenes. Nevertheless, we can easily cover numerous distinct scenes by incorporating large-scale unlabeled images from public datasets. Moreover, synthetic images are indeed very redundant due to being repetitively sampled from pre-defined videos. In comparison, unlabeled real images are clearly distinguished and very informative. By training on sufficient images and scenes, models not only demonstrate stronger zero-shot MDE capability (as shown in Figure 6 “+ unlabeled real images”), but they can also serve as better pre-trained sources for downstream related tasks [72].",
+          "source": {
+            "block_id": "b0005-0002",
+            "page_index": 5,
+            "bbox": [
+              0.171,
+              0.304,
+              0.828,
+              0.403
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0005-0002",
+          "anchor_ids": [
+            "p0005-0002"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0008",
+      "next_paragraph_id": "p0005-0003",
+      "context_text": "Enhance the scene coverage. The diversity of synthetic images is limited, without including enough real-world scenes. Nevertheless, we can easily cover numerous distinct scenes by incorporating large-scale unlabeled images from public datasets. Moreover, synthetic images are indeed very redundant due to being repetitively sampled from pre-defined videos. In comparison, unlabeled real images are clearly distinguished and very informative. By training on sufficient images and scenes, models not only demonstrate stronger zero-shot MDE capability (as shown in Figure 6 “+ unlabeled real images”), but they can also serve as better pre-trained sources for downstream related tasks [72].",
+      "context_token_count": 126,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0005-0002",
+      "assembly_anchor_ids": [
+        "p0005-0002"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -6.25,
+      "retrieval": {
+        "bm25_rank": 13,
+        "semantic_rank": 32,
+        "rrf_score": 0.024568195354377605,
+        "fusion_rank": 13,
+        "anchor_id": "p0005-0002",
+        "anchor_fusion_rank": 14,
+        "reranker_score": -6.25,
+        "final_rank": 24
+      }
+    },
+    {
+      "paragraph_id": "p0008-0010",
+      "section_id": "b0008-0008",
+      "section_path": [
+        "7.3 Fine-tuned to Metric Depth Estimation"
+      ],
+      "text": "Although the reported metrics look impressive, models trained on NYUv2 or KITTI fail to produce fine-grained depth prediction and are not robust to transparent objects, due to the inherent noise in training sets. Therefore, to satisfy real-world applications such as multi-view synthesis, we fine-tune our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and outdoor metric depth estimation, respectively. We will release these two metric depth models. Please refer to Figure 15 for qualitative comparisons with the previous ZoeDepth method.",
+      "sources": [
+        {
+          "block_id": "b0008-0010",
+          "page_index": 8,
+          "bbox": [
+            0.171,
+            0.683,
+            0.828,
+            0.769
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 119,
+      "original_paragraph_ids": [
+        "p0008-0010"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0008-0010",
+          "text": "Although the reported metrics look impressive, models trained on NYUv2 or KITTI fail to produce fine-grained depth prediction and are not robust to transparent objects, due to the inherent noise in training sets. Therefore, to satisfy real-world applications such as multi-view synthesis, we fine-tune our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and outdoor metric depth estimation, respectively. We will release these two metric depth models. Please refer to Figure 15 for qualitative comparisons with the previous ZoeDepth method.",
+          "source": {
+            "block_id": "b0008-0010",
+            "page_index": 8,
+            "bbox": [
+              0.171,
+              0.683,
+              0.828,
+              0.769
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0008-0010",
+          "anchor_ids": [
+            "p0008-0010"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0008-0009",
+      "next_paragraph_id": null,
+      "context_text": "Although the reported metrics look impressive, models trained on NYUv2 or KITTI fail to produce fine-grained depth prediction and are not robust to transparent objects, due to the inherent noise in training sets. Therefore, to satisfy real-world applications such as multi-view synthesis, we fine-tune our powerful encoder on Hypersim [58] and Virtual KITTI [9] synthetic datasets, for indoor and outdoor metric depth estimation, respectively. We will release these two metric depth models. Please refer to Figure 15 for qualitative comparisons with the previous ZoeDepth method.",
+      "context_token_count": 119,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0008-0010",
+      "assembly_anchor_ids": [
+        "p0008-0010"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -6.375,
+      "retrieval": {
+        "bm25_rank": 18,
+        "semantic_rank": 29,
+        "rrf_score": 0.024056467876692595,
+        "fusion_rank": 17,
+        "anchor_id": "p0008-0010",
+        "anchor_fusion_rank": 18,
+        "reranker_score": -6.375,
+        "final_rank": 25
+      }
+    },
+    {
+      "paragraph_id": "p0016-0003",
+      "section_id": "b0016-0002",
+      "section_path": [
+        "C.3 Annotation details"
+      ],
+      "text": "To alleviate the burden of human annotators and avoid hard-to-decide pairs, we only pop out pixel pairs whose predicted depth ratio is larger than 3. For the evaluation scenarios of “transparent” and “object”, we do not rely on model disagreement to pop out pairs. We simply manually analyze the images and select challenging pairs suited to the scenario. For other scenarios, we adopt both selection pipelines (i.e., automatic disagreement-based selection and manual selection). In Table 15. we list the keywords we use to download images for each evaluation scenario.",
+      "sources": [
+        {
+          "block_id": "b0016-0003",
+          "page_index": 16,
+          "bbox": [
+            0.17,
+            0.208,
+            0.828,
+            0.294
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 114,
+      "original_paragraph_ids": [
+        "p0016-0003"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0016-0003",
+          "text": "To alleviate the burden of human annotators and avoid hard-to-decide pairs, we only pop out pixel pairs whose predicted depth ratio is larger than 3. For the evaluation scenarios of “transparent” and “object”, we do not rely on model disagreement to pop out pairs. We simply manually analyze the images and select challenging pairs suited to the scenario. For other scenarios, we adopt both selection pipelines (i.e., automatic disagreement-based selection and manual selection). In Table 15. we list the keywords we use to download images for each evaluation scenario.",
+          "source": {
+            "block_id": "b0016-0003",
+            "page_index": 16,
+            "bbox": [
+              0.17,
+              0.208,
+              0.828,
+              0.294
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0016-0003",
+          "anchor_ids": [
+            "p0016-0003"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "To alleviate the burden of human annotators and avoid hard-to-decide pairs, we only pop out pixel pairs whose predicted depth ratio is larger than 3. For the evaluation scenarios of “transparent” and “object”, we do not rely on model disagreement to pop out pairs. We simply manually analyze the images and select challenging pairs suited to the scenario. For other scenarios, we adopt both selection pipelines (i.e., automatic disagreement-based selection and manual selection). In Table 15. we list the keywords we use to download images for each evaluation scenario.",
+      "context_token_count": 114,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0016-0003",
+      "assembly_anchor_ids": [
+        "p0016-0003"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -6.375,
+      "retrieval": {
+        "bm25_rank": 56,
+        "semantic_rank": 6,
+        "rrf_score": 0.023772204806687566,
+        "fusion_rank": 21,
+        "anchor_id": "p0016-0003",
+        "anchor_fusion_rank": 22,
+        "reranker_score": -6.375,
+        "final_rank": 26
+      }
+    },
+    {
+      "paragraph_id": "p0012-0009",
+      "section_id": "b0012-0008",
+      "section_path": [
+        "B.5 Performance on transparent or reflective surfaces"
+      ],
+      "text": "As aforementioned, one advantage of synthetic samples is the precise depth of the challenging transparent and reflective surfaces, which is important in navigation applications [82]. To validate the performance of our V2 in this specific domain, we compare different model predictions in the latest NTIRE 2024 Transparent Surface Challenge3[54]. Validation results are summarized in Table 12. Our V2 model achieves a remarkable boost over MiDaS [56] and Depth Anything V1 [89] in a zero-shot manner. Further, by simply fine-tuning our model with the challenge training data, we can nearly achieve the first-place score (0.912 vs. 0.917). Compared with the DINOv2 [50] encoder, our pre-trained model acts as a much stronger initialization (0.758 vs. 0.912).",
+      "sources": [
+        {
+          "block_id": "b0012-0009",
+          "page_index": 12,
+          "bbox": [
+            0.171,
+            0.684,
+            0.828,
+            0.796
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 184,
+      "original_paragraph_ids": [
+        "p0012-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0012-0009",
+          "text": "As aforementioned, one advantage of synthetic samples is the precise depth of the challenging transparent and reflective surfaces, which is important in navigation applications [82]. To validate the performance of our V2 in this specific domain, we compare different model predictions in the latest NTIRE 2024 Transparent Surface Challenge3[54]. Validation results are summarized in Table 12. Our V2 model achieves a remarkable boost over MiDaS [56] and Depth Anything V1 [89] in a zero-shot manner. Further, by simply fine-tuning our model with the challenge training data, we can nearly achieve the first-place score (0.912 vs. 0.917). Compared with the DINOv2 [50] encoder, our pre-trained model acts as a much stronger initialization (0.758 vs. 0.912).",
+          "source": {
+            "block_id": "b0012-0009",
+            "page_index": 12,
+            "bbox": [
+              0.171,
+              0.684,
+              0.828,
+              0.796
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0012-0009",
+          "anchor_ids": [
+            "p0012-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "As aforementioned, one advantage of synthetic samples is the precise depth of the challenging transparent and reflective surfaces, which is important in navigation applications [82]. To validate the performance of our V2 in this specific domain, we compare different model predictions in the latest NTIRE 2024 Transparent Surface Challenge3[54]. Validation results are summarized in Table 12. Our V2 model achieves a remarkable boost over MiDaS [56] and Depth Anything V1 [89] in a zero-shot manner. Further, by simply fine-tuning our model with the challenge training data, we can nearly achieve the first-place score (0.912 vs. 0.917). Compared with the DINOv2 [50] encoder, our pre-trained model acts as a much stronger initialization (0.758 vs. 0.912).",
+      "context_token_count": 184,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0012-0009",
+      "assembly_anchor_ids": [
+        "p0012-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -6.6875,
+      "retrieval": {
+        "bm25_rank": 17,
+        "semantic_rank": 54,
+        "rrf_score": 0.02175894281157439,
+        "fusion_rank": 27,
+        "anchor_id": "p0012-0009",
+        "anchor_fusion_rank": 29,
+        "reranker_score": -6.6875,
+        "final_rank": 27
+      }
+    },
+    {
+      "paragraph_id": "p0006-0009",
+      "section_id": "b0006-0008",
+      "section_path": [
+        "6.1 Limitations in Existing Benchmarks"
+      ],
+      "text": "In Section 2, we demonstrated that commonly used real training sets have noisy depth labels. Here, we further argue that widely adopted test benchmarks are also noisy. Figure 8 illustrates incorrect annotations for mirrors and thin structures on NYU-D [70] despite using specialized depth sensors. Such frequent label noise makes the reported metrics of powerful MDE models not reliable anymore.",
+      "sources": [
+        {
+          "block_id": "b0006-0009",
+          "page_index": 6,
+          "bbox": [
+            0.171,
+            0.488,
+            0.829,
+            0.546
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 75,
+      "original_paragraph_ids": [
+        "p0006-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0009",
+          "text": "In Section 2, we demonstrated that commonly used real training sets have noisy depth labels. Here, we further argue that widely adopted test benchmarks are also noisy. Figure 8 illustrates incorrect annotations for mirrors and thin structures on NYU-D [70] despite using specialized depth sensors. Such frequent label noise makes the reported metrics of powerful MDE models not reliable anymore.",
+          "source": {
+            "block_id": "b0006-0009",
+            "page_index": 6,
+            "bbox": [
+              0.171,
+              0.488,
+              0.829,
+              0.546
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0006-0009",
+          "anchor_ids": [
+            "p0006-0009"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0006-0010",
+      "context_text": "In Section 2, we demonstrated that commonly used real training sets have noisy depth labels. Here, we further argue that widely adopted test benchmarks are also noisy. Figure 8 illustrates incorrect annotations for mirrors and thin structures on NYU-D [70] despite using specialized depth sensors. Such frequent label noise makes the reported metrics of powerful MDE models not reliable anymore.",
+      "context_token_count": 75,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0006-0009",
+      "assembly_anchor_ids": [
+        "p0006-0009"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -7.5,
+      "retrieval": {
+        "bm25_rank": 14,
+        "semantic_rank": 42,
+        "rrf_score": 0.023317435082140965,
+        "fusion_rank": 24,
+        "anchor_id": "p0006-0009",
+        "anchor_fusion_rank": 25,
+        "reranker_score": -7.5,
+        "final_rank": 28
+      }
+    },
+    {
+      "paragraph_id": "p0004-0004",
+      "section_id": "b0003-0013",
+      "section_path": [
+        "3 Challenges in Using Synthetic Data"
+      ],
+      "text": "Therefore, synthetic-to-real transfer is non-trivial in MDE. To validate this claim, we conduct a pilot study to learning MDE models solely on synthetic images with four popular pre-trained encoders, including BEiT [4], SAM [33], SynCLR [75], and DINOv2 [50]. As illustrated in Figure 5, only DINOv2-G achieves satisfying results. All other model serials, as well as smaller DINOv2 models, suffer from severe generalization issues. This pilot study seems to give a straightforward solution to employing synthetic data in MDE, i.e., building on the largest DINOv2 encoder, and relying on its inherent generalization ability. However, this naive solution faces two problems. First, DINOv2-G frequently encounters failure cases when the patterns of real test images are rarely presented in synthetic training images. In Figure 6, we can clearly observe incorrect depth predictions for the sky (cloud) and the human head. Such failures can be expected as our synthetic training sets do not include diverse sky patterns or humans. Moreover, most applications cannot accommodate the resource-intensive DINOv2-G model (1.3B) in terms of storage and inference efficiency. Actually, the smallest model in Depth Anything V1 is used most widely due to its real-time speed.",
+      "sources": [
+        {
+          "block_id": "b0004-0004",
+          "page_index": 4,
+          "bbox": [
+            0.171,
+            0.392,
+            0.828,
+            0.574
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 274,
+      "original_paragraph_ids": [
+        "p0004-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0004",
+          "text": "Therefore, synthetic-to-real transfer is non-trivial in MDE. To validate this claim, we conduct a pilot study to learning MDE models solely on synthetic images with four popular pre-trained encoders, including BEiT [4], SAM [33], SynCLR [75], and DINOv2 [50]. As illustrated in Figure 5, only DINOv2-G achieves satisfying results. All other model serials, as well as smaller DINOv2 models, suffer from severe generalization issues. This pilot study seems to give a straightforward solution to employing synthetic data in MDE, i.e., building on the largest DINOv2 encoder, and relying on its inherent generalization ability. However, this naive solution faces two problems. First, DINOv2-G frequently encounters failure cases when the patterns of real test images are rarely presented in synthetic training images. In Figure 6, we can clearly observe incorrect depth predictions for the sky (cloud) and the human head. Such failures can be expected as our synthetic training sets do not include diverse sky patterns or humans. Moreover, most applications cannot accommodate the resource-intensive DINOv2-G model (1.3B) in terms of storage and inference efficiency. Actually, the smallest model in Depth Anything V1 is used most widely due to its real-time speed.",
+          "source": {
+            "block_id": "b0004-0004",
+            "page_index": 4,
+            "bbox": [
+              0.171,
+              0.392,
+              0.828,
+              0.574
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0004-0004",
+          "anchor_ids": [
+            "p0004-0004"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0003-0016",
+      "next_paragraph_id": "p0004-0005",
+      "context_text": "Therefore, synthetic-to-real transfer is non-trivial in MDE. To validate this claim, we conduct a pilot study to learning MDE models solely on synthetic images with four popular pre-trained encoders, including BEiT [4], SAM [33], SynCLR [75], and DINOv2 [50]. As illustrated in Figure 5, only DINOv2-G achieves satisfying results. All other model serials, as well as smaller DINOv2 models, suffer from severe generalization issues. This pilot study seems to give a straightforward solution to employing synthetic data in MDE, i.e., building on the largest DINOv2 encoder, and relying on its inherent generalization ability. However, this naive solution faces two problems. First, DINOv2-G frequently encounters failure cases when the patterns of real test images are rarely presented in synthetic training images. In Figure 6, we can clearly observe incorrect depth predictions for the sky (cloud) and the human head. Such failures can be expected as our synthetic training sets do not include diverse sky patterns or humans. Moreover, most applications cannot accommodate the resource-intensive DINOv2-G model (1.3B) in terms of storage and inference efficiency. Actually, the smallest model in Depth Anything V1 is used most widely due to its real-time speed.",
+      "context_token_count": 274,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0004-0004",
+      "assembly_anchor_ids": [
+        "p0004-0004"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -8.375,
+      "retrieval": {
+        "bm25_rank": 19,
+        "semantic_rank": 40,
+        "rrf_score": 0.022658227848101266,
+        "fusion_rank": 25,
+        "anchor_id": "p0004-0004",
+        "anchor_fusion_rank": 26,
+        "reranker_score": -8.375,
+        "final_rank": 29
+      }
+    },
+    {
+      "paragraph_id": "p0009-0006",
+      "section_id": "b0009-0003",
+      "section_path": [
+        "8 Related Work"
+      ],
+      "text": "Knowledge distillation. We distill transferable knowledge from our most capable teacher model to smaller models. This is similar to the core spirit of knowledge distillation (KD) [27]. But we are also fundamentally different in that we perform distillation at the prediction level through extra unlabeled real images, while KD [2, 73, 100] typically studies better distillation strategies at the feature or logit level through labeled images. We aim to reveal the importance of large-scale unlabeled data and larger teacher model, rather than delicate loss designs [43, 69] or distillation pipelines [10]. Moreover, it is indeed non-trivial and risky to directly distill feature representations between two models with a tremendous scale gap [48]. In comparison, our pseudo-label distillation is easier and safer, even from a model of 1.3B parameters to a model of 25M parameters.",
+      "sources": [
+        {
+          "block_id": "b0009-0006",
+          "page_index": 9,
+          "bbox": [
+            0.17,
+            0.635,
+            0.829,
+            0.762
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 193,
+      "original_paragraph_ids": [
+        "p0009-0006"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0009-0006",
+          "text": "Knowledge distillation. We distill transferable knowledge from our most capable teacher model to smaller models. This is similar to the core spirit of knowledge distillation (KD) [27]. But we are also fundamentally different in that we perform distillation at the prediction level through extra unlabeled real images, while KD [2, 73, 100] typically studies better distillation strategies at the feature or logit level through labeled images. We aim to reveal the importance of large-scale unlabeled data and larger teacher model, rather than delicate loss designs [43, 69] or distillation pipelines [10]. Moreover, it is indeed non-trivial and risky to directly distill feature representations between two models with a tremendous scale gap [48]. In comparison, our pseudo-label distillation is easier and safer, even from a model of 1.3B parameters to a model of 25M parameters.",
+          "source": {
+            "block_id": "b0009-0006",
+            "page_index": 9,
+            "bbox": [
+              0.17,
+              0.635,
+              0.829,
+              0.762
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          },
+          "role": "text",
+          "parent_block_id": "b0009-0006",
+          "anchor_ids": [
+            "p0009-0006"
+          ]
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0009-0005",
+      "next_paragraph_id": null,
+      "context_text": "Knowledge distillation. We distill transferable knowledge from our most capable teacher model to smaller models. This is similar to the core spirit of knowledge distillation (KD) [27]. But we are also fundamentally different in that we perform distillation at the prediction level through extra unlabeled real images, while KD [2, 73, 100] typically studies better distillation strategies at the feature or logit level through labeled images. We aim to reveal the importance of large-scale unlabeled data and larger teacher model, rather than delicate loss designs [43, 69] or distillation pipelines [10]. Moreover, it is indeed non-trivial and risky to directly distill feature representations between two models with a tremendous scale gap [48]. In comparison, our pseudo-label distillation is easier and safer, even from a model of 1.3B parameters to a model of 25M parameters.",
+      "context_token_count": 193,
+      "context_paragraph_ids": [],
+      "assembly_role": "text",
+      "assembly_rules": [],
+      "assembly_group_id": "p0009-0006",
+      "assembly_anchor_ids": [
+        "p0009-0006"
+      ],
+      "assembly_part_index": 1,
+      "assembly_part_count": 1,
+      "score": -8.9375,
+      "retrieval": {
+        "bm25_rank": 45,
+        "semantic_rank": 8,
+        "rrf_score": 0.0242296918767507,
+        "fusion_rank": 14,
+        "anchor_id": "p0009-0006",
+        "anchor_fusion_rank": 15,
+        "reranker_score": -8.9375,
+        "final_rank": 30
+      }
+    }
+  ],
+  "shortlist_count": 30,
+  "cache_hit": false,
+  "timing_ms": 341.56
+}

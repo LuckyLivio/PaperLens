@@ -42,7 +42,8 @@ export function readPreferences(): WorkspacePreferences {
       rightWidth: typeof saved.rightWidth === 'number' ? bounded(saved.rightWidth, 304, 680) : defaultPreferences.rightWidth,
       method: typeof saved.method === 'string' ? saved.method : '',
       reconstruction: saved.reconstruction === true,
-      assembly: saved.assembly === true,
+      // Earlier mode buttons enabled assembly without a separate user choice.
+      assembly: saved.assemblyPreferenceVersion === 1 && saved.assembly === true,
       showBoxes: saved.showBoxes === true,
       compare: saved.compare === true,
       recent: Array.isArray(saved.recent)

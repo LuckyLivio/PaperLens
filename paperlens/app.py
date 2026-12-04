@@ -51,6 +51,8 @@ QWEN_REVISION = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
 RECONSTRUCTED_PROFILES = ("reconstructed", "context")
 QASPER_RESULTS = ROOT / "artifacts" / "v2" / "test_metrics.json"
 PDF_RESULTS = ROOT / "artifacts" / "v3" / "evaluation_summary.json"
+HYBRID_SELECTION = ROOT / "artifacts" / "v4" / "selection.json"
+FINAL_SELECTION = ROOT / "artifacts" / "final" / "benchmark" / "selection.json"
 LABELS = {
     "bm25": "BM25", "qwen": "Qwen", "tfidf": "TF-IDF", "fusion": "固定融合",
     "ablated": "学习式语义／词法", "paperrank": "PaperRank",
@@ -165,7 +167,7 @@ def download(value, content_type, filename):
 class Library:
     def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir,
                  pdf_selection=ROOT / "artifacts" / "v3" / "selection.json",
-                 hybrid_selection=ROOT / "artifacts" / "v4" / "selection.json",
+                 hybrid_selection=HYBRID_SELECTION,
                  assembly_selection=ROOT / "artifacts" / "v5" / "selection.json"):
         self.directory = directory
         self.tier = tier
@@ -175,6 +177,7 @@ class Library:
         self.cache_root = cache_root
         self.pdf_selection = pdf_selection
         self.hybrid_selection = hybrid_selection
+        self.final_selection = FINAL_SELECTION if hybrid_selection == HYBRID_SELECTION else None
         self.assembly_selection = assembly_selection
         self.cross_encoder = None
         self.directory.mkdir(parents=True, exist_ok=True)
@@ -514,7 +517,7 @@ class Library:
         if info.get("semantic_method") == "qwen":
             from .ranking.cross_encoder import INFERENCE_FILES
             folder = self.reranker_directory()
-            if not self.hybrid_selection.is_file():
+            if not self.hybrid_selection.is_file() or (self.final_selection and not self.final_selection.is_file()):
                 info["hybrid_notice"] = "The local hybrid retrieval policy is missing."
             elif not self.qwen_ready() or not all((folder / name).is_file() for name in INFERENCE_FILES):
                 info["hybrid_notice"] = "Hybrid retrieval requires local Qwen embedding and reranker files. BM25 is available."
@@ -582,16 +585,23 @@ class Library:
         path = self.document_json(doc_id, parser)
         archive = path.with_name("raw.zip")
         archive_hash = file_hash(archive) if archive.is_file() else None
-        return self._assembled(doc_id, parser, file_hash(path), profile, archive_hash)
+        source = self.pdf_path(doc_id)
+        pdf_hash = file_hash(source) if source.is_file() else None
+        if pdf_hash and pdf_hash != doc_id:
+            raise ValueError("The original PDF does not match this document's content hash")
+        return self._assembled(doc_id, parser, file_hash(path), profile, archive_hash, pdf_hash)
 
     @lru_cache(maxsize=8)
-    def _assembled(self, doc_id, parser, document_hash, profile, archive_hash):
+    def _assembled(self, doc_id, parser, document_hash, profile, archive_hash, pdf_hash):
         from .pdf_domain.assembly import assemble_document
+        from .pdf_domain.list_markers import restore_list_markers
         from .pdf_domain.ranking import token_counter
 
         _, base, _ = self.search_inputs(doc_id, parser, document_hash, profile)
         archives = [self.document_json(doc_id, parser).with_name("raw.zip")] if archive_hash else []
-        units = assemble_document(self.result(doc_id, parser), base, raw_archives=archives,
+        document = self.result(doc_id, parser)
+        source_rows, _ = restore_list_markers(document, base, self.pdf_path(doc_id) if pdf_hash else None)
+        units = assemble_document(document, source_rows, raw_archives=archives,
                                   count_tokens=token_counter(self.ranker()), max_tokens=512)
         digest = hashlib.sha256(json.dumps(units, sort_keys=True, ensure_ascii=False,
                                           separators=(",", ":")).encode()).hexdigest()
@@ -613,6 +623,12 @@ class Library:
                      "paperlens/pdf_domain/reconstruct.py", "paperlens/ranking/hybrid.py"):
             if selected["frozen_files"].get(path) != file_hash(ROOT / path):
                 raise ValueError(f"Evidence assembly implementation differs from its evaluation: {path}")
+        if self.final_selection is not None:
+            release = json.loads(self.final_selection.read_text(encoding="utf-8"))
+            marker = "paperlens/pdf_domain/list_markers.py"
+            if (release["stage"] != stage or release["frozen_files"].get(marker) != file_hash(ROOT / marker)
+                    or release["frozen_files"].get("artifacts/v5/selection.json") != file_hash(self.assembly_selection)):
+                raise ValueError("The optional evidence assembly differs from the evaluated release")
         return stage
 
     def embedding_identity(self):
@@ -690,9 +706,19 @@ class Library:
                 or any(runtime[key] != selected["scorer"][key] for key in checked)
                 or any(runtime[key] != selected[key] for key in ("max_length", "batch_size"))):
             raise ValueError("Local reranking configuration differs from the frozen development selection")
-        return {"profile": "reconstructed", "budget": selected["budget"], "instruction": instruction,
+        policy = {"profile": "reconstructed", "budget": selected["budget"], "instruction": instruction,
                 "reranker": runtime, "uniform_sha256": selected["frozen_files"]["artifacts/v2/models/selected_random_only.pt"],
                 "selection_sha256": file_hash(self.hybrid_selection)}
+        if self.final_selection is not None:
+            release = json.loads(self.final_selection.read_text(encoding="utf-8"))
+            if (release["budget"] != policy["budget"] or release["instruction"] != instruction
+                    or release["instruction_key"] != selected["instruction_key"]
+                    or release["coverage_bonus_enabled"] is not False or release["assembly_default"] is not False
+                    or release["frozen_files"]["artifacts/v4/selection.json"] != policy["selection_sha256"]):
+                raise ValueError("Precision settings differ from the frozen final development selection")
+            policy.update(release_selection_sha256=file_hash(self.final_selection),
+                          instruction_key=release["instruction_key"], coverage_bonus_enabled=False)
+        return policy
 
     def search_arguments(self, row, method, reconstruction):
         policy = self.pdf_policy() if method == PDF_METHOD else None
@@ -724,6 +750,8 @@ class Library:
                 serving["assembly_selection_sha256"] = file_hash(self.assembly_selection)
             candidates, digest, raw_archive_hash = self.assembly_inputs(row, profile)
             serving.update(assembly=stage, assembled_sha256=digest, archive_sha256=raw_archive_hash,
+                           list_marker_source="pdf_text_layer_if_verified",
+                           list_marker_sha256=file_hash(ROOT / "paperlens/pdf_domain/list_markers.py"),
                            assembly_max_tokens=512, assembly_sha256=file_hash(ROOT / "paperlens/pdf_domain/assembly.py"),
                            assembly_ranking_sha256=file_hash(ROOT / "paperlens/pdf_domain/context_ranking.py"))
         key = (doc_id, query, limit, json.dumps(serving, sort_keys=True))

@@ -82,9 +82,15 @@ async function verify() {
   } else {
     await expect(page.getByRole('button', { name: 'Quick', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByLabel('Ranking method')).toBeHidden();
-    await expect(page.getByRole('checkbox', { name: 'Assemble linked evidence' })).not.toBeChecked();
+    await expect(page.getByTestId('reading-config')).toContainText('Linked evidence off');
     await page.getByRole('button', { name: 'Precision', exact: true }).click();
+    await expect(page.getByTestId('reading-config')).toContainText('PaperRank Hybrid');
+    await expect(page.getByTestId('reading-config')).toContainText('Linked evidence off');
+    await page.getByRole('button', { name: 'Advanced analysis' }).click();
+    await expect(page.getByRole('checkbox', { name: 'Assemble linked evidence' })).not.toBeChecked();
+    await page.getByRole('checkbox', { name: 'Assemble linked evidence' }).check();
     await expect(page.getByRole('checkbox', { name: 'Assemble linked evidence' })).toBeChecked();
+    await page.getByRole('button', { name: 'Advanced analysis' }).click();
   }
   await page.getByLabel('Question', { exact: true }).fill(question);
   const pending = page.waitForResponse(r => r.url() === api + '/search' && r.request().method() === 'POST', slow);

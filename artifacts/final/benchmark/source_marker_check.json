@@ -1,0 +1,138 @@
+[
+  {
+    "paper_id": "2412.09651",
+    "page": 4,
+    "block_id": "b0003-0004",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "●",
+    "block_first_words": "A knowledge base containing clinical concepts, related terms, and mappings to ICD-9-CM for",
+    "pdf_block_prefix": "● A knowledge base containing clinical concepts, related terms, and mappings to ICD-9-CM \n",
+    "bbox": [
+      0.125418263364666,
+      0.6370414796501991,
+      0.1375932297851805,
+      0.6528196971194106
+    ],
+    "same_pdf_line": "● A knowledge base containing clinical concepts, related terms, and mappings to ICD-9-CM ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 4,
+    "block_id": "b0003-0005",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "●",
+    "block_first_words": "Standardized coding rules (e.g., “diagnostic and procedure codes are to be used at their h",
+    "pdf_block_prefix": "common medical terms, etc.). \n● Standardized coding rules (e.g., “diagnostic and procedure",
+    "bbox": [
+      0.125418263364666,
+      0.7189970115304338,
+      0.1375932297851805,
+      0.7347752289996453
+    ],
+    "same_pdf_line": "● Standardized coding rules (e.g., “diagnostic and procedure codes are to be used at their highest ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 7,
+    "block_id": "b0006-0003",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "●",
+    "block_first_words": "Rare Diseases terms (Prime Minister's Decree 2017).",
+    "pdf_block_prefix": "(ED) EHRs database. \n● Rare Diseases terms (Prime Minister's Decree 2017). \n● Italian MeSH",
+    "bbox": [
+      0.125418263364666,
+      0.13341880396406644,
+      0.1375932297851805,
+      0.14919703049517774
+    ],
+    "same_pdf_line": "● Rare Diseases terms (Prime Minister's Decree 2017). ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 7,
+    "block_id": "b0006-0004",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "●",
+    "block_first_words": "Italian MeSH diagnoses and procedures terms8.",
+    "pdf_block_prefix": "● Rare Diseases terms (Prime Minister's Decree 20\n● Italian MeSH diagnoses and procedures ",
+    "bbox": [
+      0.12521668648986647,
+      0.15152034755358065,
+      0.137391652910381,
+      0.16729856502279214
+    ],
+    "same_pdf_line": "● Italian MeSH diagnoses and procedures terms8. ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 8,
+    "block_id": "b0007-0006",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "●",
+    "block_first_words": "The description of the entry terms in the alphabetical index.",
+    "pdf_block_prefix": "inclusion terms in the systematic index. \n● The description of the entry terms in the alph",
+    "bbox": [
+      0.12521668648986647,
+      0.517600239292151,
+      0.137391652910381,
+      0.5333784567613625
+    ],
+    "same_pdf_line": "● The description of the entry terms in the alphabetical index.  ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 12,
+    "block_id": "b0011-0002",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "● \n●",
+    "block_first_words": "Exclusion criteria: Lists conditions excluded by that ICD-9-CM class.",
+    "pdf_block_prefix": "● Exclusion criteria: Lists conditions excluded by that ICD-9-CM class. \n● Basic diseases ",
+    "bbox": [
+      0.125418263364666,
+      0.10890346517624272,
+      0.1375932297851805,
+      0.12468169170735399
+    ],
+    "same_pdf_line": "● Exclusion criteria: Lists conditions excluded by that ICD-9-CM class. ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 13,
+    "block_id": "b0012-0007",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "eri\n●",
+    "block_first_words": "The weights assigned to the various ICD-9-CM attributes associated with each ICD class in ",
+    "pdf_block_prefix": "perimposable. However, it is noted that:  \n● The weights assigned to the various ICD-9-CM ",
+    "bbox": [
+      0.125418263364666,
+      0.7275845752546195,
+      0.1375932297851805,
+      0.7433627927238309
+    ],
+    "same_pdf_line": "● The weights assigned to the various ICD-9-CM attributes associated with each ICD class in ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  },
+  {
+    "paper_id": "2412.09651",
+    "page": 13,
+    "block_id": "b0012-0008",
+    "expected_glyph": "●",
+    "pdf_text_with_1pt_margin": "●",
+    "block_first_words": "Hierarchical algorithm guarantees greater appropriateness in the selection of ICD-9-CM cat",
+    "pdf_block_prefix": "the various resources present in the KB and the recurrence of the terms (roots);  \n● Hiera",
+    "bbox": [
+      0.12521668648986647,
+      0.7767578508856412,
+      0.137391652910381,
+      0.7925360683548527
+    ],
+    "same_pdf_line": "● Hierarchical algorithm guarantees greater appropriateness in the selection of ICD-9-CM ",
+    "glyph_max_coordinate_difference_pt": 0.0
+  }
+]

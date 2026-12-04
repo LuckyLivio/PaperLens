@@ -1,0 +1,32 @@
+{
+  "selected_utc": "2026-12-04T04:46:25+00:00",
+  "instruction_key": "answer",
+  "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+  "budget": 30,
+  "assembly_default": false,
+  "selected_structure_profile": "p11",
+  "coverage_bonus_enabled": false,
+  "stage": "before_rerank",
+  "frozen_files": {
+    "artifacts/final/benchmark/holdout.json": "f11eff411b987ab2cdf18aa4f6293af383b098b377a2f2f62cbd96fea082f065",
+    "artifacts/final/benchmark/manifest.json": "aba1ccdcb681a648e91a975be2a7177e7475a20cdeacc304730cdb37897b9eba",
+    "artifacts/final/benchmark/protocol.md": "a13226bba2c61c729f3984637e395ae3944d308253c9618b0b1a03ee6cc556aa",
+    "artifacts/final/benchmark/extension.md": "c1fc876cffba6e216aaf45a0e74be4c16ce9876c46ea24f210d1a4ef51561dd1",
+    "artifacts/final/benchmark/answer_points.json": "43a9c6b52ba0d4756bf95b75854c9f02afb73020b698a6f7d51fc6b9a49bef03",
+    "artifacts/v3/manifest.json": "4a1855914cf1b2963dbab6c98e8ce4798edb9e18406ab3bae14fb6348e43b9a3",
+    "artifacts/v3/parse_index.json": "ff5ac6483e9f7a32155893ddd68aab493ca346afe2ba137397f424da1863e3bb",
+    "artifacts/v4/selection.json": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+    "artifacts/v5/selection.json": "22906753fab1a8b78501aa3c52d4b1be7ca2667bd6ccd30cd3a2d744a87e862d",
+    "artifacts/v2/models/selected_random_only.pt": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+    "paperlens/ranking/answer_coverage.py": "48986ba20a7b9036292f915c617dfd2946fda5fadfdfefd63dab78b47eae382b",
+    "paperlens/pdf_domain/assembly.py": "50aa1d79014b4c5126185b71a2f6209aee3a231aee22f35789809dd2e3d2008b",
+    "paperlens/pdf_domain/list_markers.py": "2c0083c2ab0bb9abb8d4d0e9d7de2bb3c51fecef1c589dc4c88f0ef5c433efef",
+    "paperlens/pdf_domain/context_ranking.py": "a7c37ffefe389cbf601735e62e1a9d0577419e04fef1a2e22fe18690d854bdf5",
+    "paperlens/ranking/hybrid.py": "a0e24c1eda16f2d94e6ba39d5f326000439db429610e8182c01b0dfe7edd111c",
+    "paperlens/ranking/cross_encoder.py": "834c1d77154e30a5b24003063057639c9ea7f687cb30573ab6f16c003fdd5849",
+    "scripts/evidence_benchmark.py": "85e76f9a6b1fc3e242a19b28494f799bf8b8544ca1a39ad2a85383495fe85adb",
+    "scripts/final_retrieval_benchmark.py": "cdf6a8eff1c450cff852752c56acb47c57aed58f377f70ac4a64772117a7f269",
+    "paperlens/pdf_domain/matching.py": "be3e4f877b9125b9ee2266a59e0ac4e2afef5a026412aa38e4e154e189313b14"
+  },
+  "development_sha256": "a6f7eff8d0ff417090f95b5d7c04d08a251457e5be6998d52eb129f350a8a29e"
+}

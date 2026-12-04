@@ -70,6 +70,8 @@ try {
     await expect(page.getByRole('img', { name: /Weighted pairwise loss.*seed 23/ })).toBeVisible();
     await expect(page.getByRole('img', { name: /Validation MRR.*seed 23/ })).toBeVisible();
     const section = page.getByRole('region', { name: 'Training runs' });
+    await expect(section.locator('p').filter({ hasText: /25,934 triplets/ })).toBeVisible();
+    await expect(section.getByText(/checkpoint for each run is the epoch with the highest validation MRR/)).toBeVisible();
     await section.locator('summary').click();
     await expect(section.getByText(/First step gradient L2/)).toBeVisible();
     await section.screenshot({ path: join(output, 'training.png') });
@@ -84,6 +86,10 @@ try {
     await expect(pdf.getByText(/11 answerable questions without a verified original-page mapping/)).toBeVisible();
     await expect(pdf.getByText(/The interval includes zero. The isolated ranking gain remains uncertain./)).toBeVisible();
     await expect(pdf.getByRole('heading', { name: 'Observed regression' })).toBeVisible();
+    const application = page.getByRole('region', { name: 'Application retrieval' });
+    await expect(application.getByText(/original V1 0.4040/)).toContainText('0.5872');
+    await expect(application.getByText(/Replacing Qwen recall/)).toContainText('includes zero');
+    await expect(application.getByText(/First-result complete evidence/)).toContainText('2/9');
     await pdf.screenshot({ path: join(output, 'pdf-holdout.png') });
   });
   await step('Check dark appearance and return to the reader', async () => {

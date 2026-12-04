@@ -1,3 +1,4 @@
+import { revealEvidence } from './evidence-pages.mjs';
 import { createHash } from 'node:crypto';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -211,7 +212,7 @@ try {
       expect(result.model?.weights_loaded).toContain('paperrank');
     }
     expect(result.results.length).toBeGreaterThan(0);
-    await expect(page.getByTestId('evidence-result')).toHaveCount(result.results.length, wait);
+    await revealEvidence(page, result.results.length, wait);
     log.search = { query: result.query, method: result.method, timing_ms: result.timing_ms, model: result.model, top_ids: result.results.map(passage => passage.paragraph_id) };
     if (expectedText.length) {
       const matchIndex = result.results.findIndex(passage => expectedText.every(text => passage.text.includes(text)));
@@ -373,7 +374,7 @@ try {
       expect(assessment.candidate_count).toBe(assessment.reconstruction.candidate_count);
       expect(assessment.qwen_results.length).toBe(assessment.results.length);
       await expect(page.getByTestId('candidate-profile')).toContainText('Reconstructed passages', wait);
-      await expect(page.getByTestId('evidence-result')).toHaveCount(assessment.results.length, wait);
+      await revealEvidence(page, assessment.results.length, wait);
       const original = new Map([
         ...doc.blocks.map(block => [block.block_id, block.location]),
         ...doc.paragraphs.flatMap(paragraph => paragraph.sources.map(source => [source.block_id, source])),

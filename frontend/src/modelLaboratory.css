@@ -53,7 +53,7 @@
   top: 40%;
   color: var(--muted);
 }
-.model-laboratory .lab-pipeline li:nth-child(5) {
+.model-laboratory .lab-pipeline li:nth-child(4) {
   border-color: var(--accent);
   background: var(--accent-soft, var(--rail));
 }

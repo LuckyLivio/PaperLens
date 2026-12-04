@@ -1,0 +1,143 @@
+{
+  "prompt_results": {
+    "official": {
+      "hit_at_1": 0.15,
+      "hit_at_5": 0.45,
+      "mrr_at_30": 0.2633333333333333,
+      "point_coverage_1": 0.12083333333333333,
+      "complete_1": 0.1,
+      "complete_3": 0.175,
+      "candidate_recall": 0.47523809523809524,
+      "candidate_hit": 0.55,
+      "query_ms": 374.2310425004689,
+      "p50_ms": 367.09774999690126,
+      "p95_ms": 468.5855949996038
+    },
+    "answer": {
+      "hit_at_1": 0.2,
+      "hit_at_5": 0.5,
+      "mrr_at_30": 0.305,
+      "point_coverage_1": 0.15833333333333333,
+      "complete_1": 0.125,
+      "complete_3": 0.225,
+      "candidate_recall": 0.47523809523809524,
+      "candidate_hit": 0.55,
+      "query_ms": 351.6419224995843,
+      "p50_ms": 371.1141999956453,
+      "p95_ms": 478.35187000055157
+    },
+    "explicit": {
+      "hit_at_1": 0.15,
+      "hit_at_5": 0.4,
+      "mrr_at_30": 0.2654761904761905,
+      "point_coverage_1": 0.1375,
+      "complete_1": 0.125,
+      "complete_3": 0.175,
+      "candidate_recall": 0.47523809523809524,
+      "candidate_hit": 0.55,
+      "query_ms": 362.8507774996251,
+      "p50_ms": 382.18214999869815,
+      "p95_ms": 491.739429995141
+    }
+  },
+  "probe_results": {
+    "selected_prompt": {
+      "hit_at_1": 0.2,
+      "hit_at_5": 0.5,
+      "mrr_at_30": 0.305,
+      "point_coverage_1": 0.15833333333333333,
+      "complete_1": 0.125,
+      "complete_3": 0.225,
+      "candidate_recall": 0.47523809523809524,
+      "candidate_hit": 0.55,
+      "query_ms": 353.9138575002653,
+      "p50_ms": 374.2604500002926,
+      "p95_ms": 480.5684700037091
+    },
+    "coverage": {
+      "hit_at_1": 0.175,
+      "hit_at_5": 0.5,
+      "mrr_at_30": 0.28833333333333333,
+      "point_coverage_1": 0.15,
+      "complete_1": 0.125,
+      "complete_3": 0.225,
+      "candidate_recall": 0.47523809523809524,
+      "candidate_hit": 0.55,
+      "query_ms": 355.14229250002245,
+      "p50_ms": 375.5708000026061,
+      "p95_ms": 480.90129000229354
+    },
+    "p11": {
+      "hit_at_1": 0.225,
+      "hit_at_5": 0.5,
+      "mrr_at_30": 0.31875,
+      "point_coverage_1": 0.18333333333333332,
+      "complete_1": 0.15,
+      "complete_3": 0.225,
+      "candidate_recall": 0.48142857142857143,
+      "candidate_hit": 0.55,
+      "query_ms": 366.47300250006083,
+      "p50_ms": 371.04290000206674,
+      "p95_ms": 512.7763249965938
+    },
+    "markers": {
+      "hit_at_1": 0.225,
+      "hit_at_5": 0.5,
+      "mrr_at_30": 0.31875,
+      "point_coverage_1": 0.18333333333333332,
+      "complete_1": 0.15,
+      "complete_3": 0.225,
+      "candidate_recall": 0.48142857142857143,
+      "candidate_hit": 0.55,
+      "query_ms": 366.47300250006083,
+      "p50_ms": 371.04290000206674,
+      "p95_ms": 512.7763249965938
+    }
+  },
+  "prompt_eligible": [],
+  "coverage_eligible": false,
+  "structure_metric_guard": true,
+  "marker_counts": {
+    "1809.09795": 0,
+    "1810.09774": 0,
+    "2002.12328": 0,
+    "1909.09986": 0,
+    "1910.11769": 0,
+    "1906.04571": 0,
+    "2001.06286": 0,
+    "1901.02262": 0,
+    "1808.03986": 0,
+    "1909.01638": 0
+  },
+  "device": {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "files_sha256": {
+      "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+      "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+      "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+      "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+    "max_length": 1024,
+    "batch_size": 8,
+    "padding": "left",
+    "attention": "sdpa",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "score": "last_position_logit_yes_minus_no_fp32_v1"
+  },
+  "encoder_cache": "E:\\PaperLensCache\\rank-vectors.sqlite3",
+  "encoder_namespace": {
+    "dtype": "torch.bfloat16",
+    "max_tokens": 512,
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "pooling": "last_leftpad_norm_fp32_v1",
+    "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+  }
+}

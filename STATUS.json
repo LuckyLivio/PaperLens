@@ -1,21 +1,24 @@
 {
   "schema_version": 1,
-  "phase": "11",
+  "phase": "12",
   "state": "done",
-  "updated_at_iso": "2026-12-04T04:09:01.1897371+00:00",
-  "last_success": "Depth Q3 first result contains all three steps and four verified PDF boxes; 39 historical and 9 new questions scored. All 76 unit tests and 71 existing browser checks passed.",
+  "updated_at_iso": "2026-12-04T04:54:36.0842294+00:00",
+  "last_success": "已完成 162 题历史审查、40 题有限开发和 4 篇 16 题独立评估。192 组固定配置排序重放一致；81 项单元测试、构建、浏览器及正式服务重启复验通过。",
   "evidence_paths": [
-    "PHASE11_REPORT.md",
-    "EVIDENCE_COMPLETENESS_DIAGNOSIS.md",
-    "CONTEXT_ASSEMBLY_ARCHITECTURE.md",
-    "EVALUATION_V5.md",
-    "artifacts/v5/browser/acceptance.json",
-    "artifacts/v5/restart_smoke.json",
-    "artifacts/v5/integrity.json"
+    "PHASE12_REPORT.md",
+    "RETRIEVAL_QUALITY_AUDIT.md",
+    "EVALUATION_FINAL.md",
+    "artifacts/final/test-run.log",
+    "artifacts/final/benchmark/selection.json",
+    "artifacts/final/browser/acceptance.json",
+    "artifacts/final/restart_smoke.json",
+    "artifacts/final/replay.log",
+    "COURSE_REQUIREMENTS.md"
   ],
-  "next_action": "Ready on loopback 8765. Use Precision with Assemble linked evidence; default remains ablated.",
+  "next_action": "直接打开本地工作台；本人可按 MANUAL_TASKS.md 采集 3 篇各 5 题并准备课堂讲演。",
   "blockers": [
-    "Small holdout (3 papers, 9 questions); first-result complete 2/9 for both systems. Unmarked lists, distant evidence, OCR math remain limited."
+    "自采仍为 0 篇 0 题，现场课堂讲演待本人完成。",
+    "跨段复合问题首条可能不完整；组装及自主召回相对开源对照的独立收益仍不确定。"
   ],
   "phases": {
     "04": {
@@ -184,6 +187,25 @@
         "Small holdout (3 papers, 9 questions); first-result complete 2/9 for both systems. Unmarked lists, distant evidence, OCR math remain limited."
       ],
       "updated_at_iso": "2026-12-04T04:09:01.1897371+00:00"
+    },
+    "12": {
+      "blockers": [
+        "自采仍为 0 篇 0 题，现场课堂讲演待本人完成。",
+        "跨段复合问题首条可能不完整；组装及自主召回相对开源对照的独立收益仍不确定。"
+      ],
+      "updated_at_iso": "2026-12-04T04:54:36.0842294+00:00",
+      "evidence_paths": [
+        "PHASE12_REPORT.md",
+        "RETRIEVAL_QUALITY_AUDIT.md",
+        "EVALUATION_FINAL.md",
+        "artifacts/final/test-run.log",
+        "artifacts/final/benchmark/selection.json",
+        "artifacts/final/browser/acceptance.json",
+        "artifacts/final/restart_smoke.json",
+        "artifacts/final/replay.log",
+        "COURSE_REQUIREMENTS.md"
+      ],
+      "state": "done"
     }
   }
 }

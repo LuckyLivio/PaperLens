@@ -1,0 +1,1885 @@
+{
+  "document": {
+    "id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+    "name": "bleu-acl.pdf",
+    "state": "ready",
+    "created_at": "2026-12-04T04:43:03.851413+00:00",
+    "error": null,
+    "last_opened_at": "2026-12-04T04:43:03.894628+00:00",
+    "sample": false,
+    "cached": true,
+    "parser": {
+      "name": "MinerU",
+      "version": "4.3.0",
+      "tier": "standard",
+      "backend": "onnx + llama.cpp",
+      "device": "cpu",
+      "model_source": "local",
+      "archive": "raw.zip",
+      "models": {
+        "repositories": [
+          {
+            "repository": "opendatalab/MinerU-4_models_onnx",
+            "revision": "de70e917d417d8bdee7b985f9431d52b35efcd23",
+            "assets": {
+              "Layout/PP-DocLayoutV2/inference.onnx": {
+                "bytes": 213963712,
+                "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+              },
+              "Layout/PP-DocLayoutV2/inference.yml": {
+                "bytes": 1482,
+                "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx": {
+                "bytes": 591263297,
+                "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+              },
+              "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml": {
+                "bytes": 2244564,
+                "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx": {
+                "bytes": 21159378,
+                "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml": {
+                "bytes": 150752,
+                "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx": {
+                "bytes": 1780590,
+                "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+              },
+              "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml": {
+                "bytes": 1068,
+                "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx": {
+                "bytes": 4769171,
+                "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+              },
+              "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml": {
+                "bytes": 711,
+                "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+              },
+              "Table/PP-LCNet_x1_0_table_cls.onnx": {
+                "bytes": 6776877,
+                "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+              },
+              "Table/slanet-plus.onnx": {
+                "bytes": 7758650,
+                "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+              },
+              "Table/unet.onnx": {
+                "bytes": 8335007,
+                "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+              }
+            }
+          },
+          {
+            "repository": "jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF",
+            "revision": "9185688a0495e1577d521a757c7c0b62dd38ca48",
+            "assets": {
+              ".gitattributes": {
+                "bytes": 2075,
+                "sha256": "247a3cfc672484dd40bdf07af0f83ee7a4457e9a995dadb47eedc36c630103b6"
+              },
+              "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf": {
+                "bytes": 531066496,
+                "sha256": "3f3523429c880d675c0330cb3de78240452bc40a961d037e24f91ab8488f03e7"
+              },
+              "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf": {
+                "bytes": 709409600,
+                "sha256": "b6c08ab50352677f7396af45ee60682f353f55488e26911d8154bfc37514d3f8"
+              }
+            }
+          }
+        ]
+      },
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_schema": "docvortex.middle",
+      "source_schema_version": "2.0",
+      "producer": {
+        "name": "mineru",
+        "version": "4.3.0"
+      },
+      "seconds": 122.9
+    },
+    "page_count": 8,
+    "formula_count": 11,
+    "table_count": 3,
+    "image_count": 7,
+    "elapsed_seconds": 122.9
+  },
+  "query": "How does BLEU prevent very short translations from receiving an artificially high score?",
+  "method": "paperrank-v2-uniform",
+  "profile": "reconstructed",
+  "assembly": "off",
+  "results": [
+    {
+      "paragraph_id": "p0004-0023",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "The BLEU metric ranges from 0 to 1. Few translations will attain a score of 1 unless they are identical to a reference translation. For this reason, even a human translator will not necessarily score 1. It is important to note that the more reference translations per sentence there are, the higher the score is. Thus, one must be cautious making even “rough” comparisons on evaluations with different numbers of reference translations: on a test corpus of about 500 sentences (40 general news stories), a human translator scored 0.3468 against four references and scored 0.2571 against two references. Table 1 shows the BLEU scores of the 5 systems against two references on this test corpus.",
+      "sources": [
+        {
+          "block_id": "b0004-0023",
+          "page_index": 4,
+          "bbox": [
+            0.505,
+            0.639,
+            0.886,
+            0.879
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 154,
+      "original_paragraph_ids": [
+        "p0004-0023"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0023",
+          "text": "The BLEU metric ranges from 0 to 1. Few translations will attain a score of 1 unless they are identical to a reference translation. For this reason, even a human translator will not necessarily score 1. It is important to note that the more reference translations per sentence there are, the higher the score is. Thus, one must be cautious making even “rough” comparisons on evaluations with different numbers of reference translations: on a test corpus of about 500 sentences (40 general news stories), a human translator scored 0.3468 against four references and scored 0.2571 against two references. Table 1 shows the BLEU scores of the 5 systems against two references on this test corpus.",
+          "source": {
+            "block_id": "b0004-0023",
+            "page_index": 4,
+            "bbox": [
+              0.505,
+              0.639,
+              0.886,
+              0.879
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0024",
+      "context_text": "The BLEU metric ranges from 0 to 1. Few translations will attain a score of 1 unless they are identical to a reference translation. For this reason, even a human translator will not necessarily score 1. It is important to note that the more reference translations per sentence there are, the higher the score is. Thus, one must be cautious making even “rough” comparisons on evaluations with different numbers of reference translations: on a test corpus of about 500 sentences (40 general news stories), a human translator scored 0.3468 against four references and scored 0.2571 against two references. Table 1 shows the BLEU scores of the 5 systems against two references on this test corpus.",
+      "context_token_count": 154,
+      "context_paragraph_ids": [],
+      "score": 0.8469486236572266,
+      "comparison": {
+        "qwen_rank": 1,
+        "v2_rank": 1,
+        "qwen_cosine": 0.7911860346794128,
+        "residual": 0.055762600153684616
+      }
+    },
+    {
+      "paragraph_id": "p0005-0004",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "• Is the difference in BLEU metric reliable?",
+      "sources": [
+        {
+          "block_id": "b0005-0004",
+          "page_index": 5,
+          "bbox": [
+            0.132,
+            0.301,
+            0.452,
+            0.318
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 11,
+      "original_paragraph_ids": [
+        "p0005-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0004",
+          "text": "• Is the difference in BLEU metric reliable?",
+          "source": {
+            "block_id": "b0005-0004",
+            "page_index": 5,
+            "bbox": [
+              0.132,
+              0.301,
+              0.452,
+              0.318
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0024",
+      "next_paragraph_id": "p0005-0005",
+      "context_text": "• Is the difference in BLEU metric reliable?",
+      "context_token_count": 11,
+      "context_paragraph_ids": [],
+      "score": 0.7792578339576721,
+      "comparison": {
+        "qwen_rank": 4,
+        "v2_rank": 2,
+        "qwen_cosine": 0.7212978601455688,
+        "residual": 0.057959988713264465
+      }
+    },
+    {
+      "paragraph_id": "p0007-0004",
+      "section_id": "b0007-0003",
+      "section_path": [
+        "6 Conclusion"
+      ],
+      "text": "We believe that BLEU will accelerate the MT R&D cycle by allowing researchers to rapidly home in on effective modeling ideas. Our belief is reinforced by a recent statistical analysis of BLEU’s correlation with human judgment for translation into English from four quite different languages (Arabic, Chinese, French, Spanish) representing 3 different language families (Papineni et al., 2002)! BLEU’s strength is that it correlates highly with human judg- ments by averaging out individual sentence judgment errors over a test corpus rather than attempting to divine the exact human judgment for every sentence: quantity leads to quality.",
+      "sources": [
+        {
+          "block_id": "b0007-0004",
+          "page_index": 7,
+          "bbox": [
+            0.112,
+            0.709,
+            0.491,
+            0.865
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0007-0005",
+          "page_index": 7,
+          "bbox": [
+            0.505,
+            0.092,
+            0.884,
+            0.16
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 126,
+      "original_paragraph_ids": [
+        "p0007-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0004",
+          "text": "We believe that BLEU will accelerate the MT R&D cycle by allowing researchers to rapidly home in on effective modeling ideas. Our belief is reinforced by a recent statistical analysis of BLEU’s correlation with human judgment for translation into English from four quite different languages (Arabic, Chinese, French, Spanish) representing 3 different language families (Papineni et al., 2002)! BLEU’s strength is that it correlates highly with human judg-",
+          "source": {
+            "block_id": "b0007-0004",
+            "page_index": 7,
+            "bbox": [
+              0.112,
+              0.709,
+              0.491,
+              0.865
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0007-0005",
+          "text": "ments by averaging out individual sentence judgment errors over a test corpus rather than attempting to divine the exact human judgment for every sentence: quantity leads to quality.",
+          "source": {
+            "block_id": "b0007-0005",
+            "page_index": 7,
+            "bbox": [
+              0.505,
+              0.092,
+              0.884,
+              0.16
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0007-0006",
+      "context_text": "We believe that BLEU will accelerate the MT R&D cycle by allowing researchers to rapidly home in on effective modeling ideas. Our belief is reinforced by a recent statistical analysis of BLEU’s correlation with human judgment for translation into English from four quite different languages (Arabic, Chinese, French, Spanish) representing 3 different language families (Papineni et al., 2002)! BLEU’s strength is that it correlates highly with human judg- ments by averaging out individual sentence judgment errors over a test corpus rather than attempting to divine the exact human judgment for every sentence: quantity leads to quality.",
+      "context_token_count": 126,
+      "context_paragraph_ids": [],
+      "score": 0.7736572027206421,
+      "comparison": {
+        "qwen_rank": 2,
+        "v2_rank": 3,
+        "qwen_cosine": 0.7539745569229126,
+        "residual": 0.019682668149471283
+      }
+    },
+    {
+      "paragraph_id": "p0007-0000",
+      "section_id": "b0006-0008",
+      "section_path": [
+        "5 BLEU vs The Human Evaluation"
+      ],
+      "text": "ment scores of the remaining systems relative to the worst system. We took the BLEU, monolingual group, and bilingual group scores for the 5 systems and linearly normalized them by their corresponding range (the maximum and minimum score across the 5 systems). The normalized scores are shown in Figure 7. This figure illustrates the high correlation between the BLEU score and the monolingual group. Of particular interest is the accuracy of BLEU’s estimate of the small difference between S2 and S3 and the larger difference between S3 and H1. The figure also highlights the relatively large gap between MT systems and human translators.8In addition, we surmise that the bilingual group was very forgiving in judging H1 relative to H2 because the monolingual group found a rather large difference in the fluency of their translations.",
+      "sources": [
+        {
+          "block_id": "b0007-0000",
+          "page_index": 7,
+          "bbox": [
+            0.111,
+            0.093,
+            0.491,
+            0.384
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 170,
+      "original_paragraph_ids": [
+        "p0007-0000"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0000",
+          "text": "ment scores of the remaining systems relative to the worst system. We took the BLEU, monolingual group, and bilingual group scores for the 5 systems and linearly normalized them by their corresponding range (the maximum and minimum score across the 5 systems). The normalized scores are shown in Figure 7. This figure illustrates the high correlation between the BLEU score and the monolingual group. Of particular interest is the accuracy of BLEU’s estimate of the small difference between S2 and S3 and the larger difference between S3 and H1. The figure also highlights the relatively large gap between MT systems and human translators.8In addition, we surmise that the bilingual group was very forgiving in judging H1 relative to H2 because the monolingual group found a rather large difference in the fluency of their translations.",
+          "source": {
+            "block_id": "b0007-0000",
+            "page_index": 7,
+            "bbox": [
+              0.111,
+              0.093,
+              0.491,
+              0.384
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0006-0009",
+      "next_paragraph_id": null,
+      "context_text": "ment scores of the remaining systems relative to the worst system. We took the BLEU, monolingual group, and bilingual group scores for the 5 systems and linearly normalized them by their corresponding range (the maximum and minimum score across the 5 systems). The normalized scores are shown in Figure 7. This figure illustrates the high correlation between the BLEU score and the monolingual group. Of particular interest is the accuracy of BLEU’s estimate of the small difference between S2 and S3 and the larger difference between S3 and H1. The figure also highlights the relatively large gap between MT systems and human translators.8In addition, we surmise that the bilingual group was very forgiving in judging H1 relative to H2 because the monolingual group found a rather large difference in the fluency of their translations.",
+      "context_token_count": 170,
+      "context_paragraph_ids": [],
+      "score": 0.7603582143783569,
+      "comparison": {
+        "qwen_rank": 5,
+        "v2_rank": 4,
+        "qwen_cosine": 0.6977939605712891,
+        "residual": 0.06256423145532608
+      }
+    },
+    {
+      "paragraph_id": "p0006-0009",
+      "section_id": "b0006-0008",
+      "section_path": [
+        "5 BLEU vs The Human Evaluation"
+      ],
+      "text": "Figure 5 shows a linear regression of the monolingual group scores as a function of the BLEU score over two reference translations for the 5 systems. The high correlation coefficient of 0.99 indicates that BLEU tracks human judgment well. Particularly interesting is how well BLEU distinguishes between S2 and S3 which are quite close. Figure 6 shows the comparable regression results for the bilingual group. The correlation coefficient is 0.96.",
+      "sources": [
+        {
+          "block_id": "b0006-0009",
+          "page_index": 6,
+          "bbox": [
+            0.505,
+            0.118,
+            0.886,
+            0.274
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 95,
+      "original_paragraph_ids": [
+        "p0006-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0009",
+          "text": "Figure 5 shows a linear regression of the monolingual group scores as a function of the BLEU score over two reference translations for the 5 systems. The high correlation coefficient of 0.99 indicates that BLEU tracks human judgment well. Particularly interesting is how well BLEU distinguishes between S2 and S3 which are quite close. Figure 6 shows the comparable regression results for the bilingual group. The correlation coefficient is 0.96.",
+          "source": {
+            "block_id": "b0006-0009",
+            "page_index": 6,
+            "bbox": [
+              0.505,
+              0.118,
+              0.886,
+              0.274
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0007-0000",
+      "context_text": "Figure 5 shows a linear regression of the monolingual group scores as a function of the BLEU score over two reference translations for the 5 systems. The high correlation coefficient of 0.99 indicates that BLEU tracks human judgment well. Particularly interesting is how well BLEU distinguishes between S2 and S3 which are quite close. Figure 6 shows the comparable regression results for the bilingual group. The correlation coefficient is 0.96.",
+      "context_token_count": 95,
+      "context_paragraph_ids": [],
+      "score": 0.7559533715248108,
+      "comparison": {
+        "qwen_rank": 7,
+        "v2_rank": 5,
+        "qwen_cosine": 0.6968973875045776,
+        "residual": 0.059056010097265244
+      }
+    },
+    {
+      "paragraph_id": "p0005-0005",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "• What is the variance of the BLEU score?",
+      "sources": [
+        {
+          "block_id": "b0005-0005",
+          "page_index": 5,
+          "bbox": [
+            0.132,
+            0.329,
+            0.444,
+            0.345
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 12,
+      "original_paragraph_ids": [
+        "p0005-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0005",
+          "text": "• What is the variance of the BLEU score?",
+          "source": {
+            "block_id": "b0005-0005",
+            "page_index": 5,
+            "bbox": [
+              0.132,
+              0.329,
+              0.444,
+              0.345
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0004",
+      "next_paragraph_id": "p0005-0006",
+      "context_text": "• What is the variance of the BLEU score?",
+      "context_token_count": 12,
+      "context_paragraph_ids": [],
+      "score": 0.7520437836647034,
+      "comparison": {
+        "qwen_rank": 8,
+        "v2_rank": 6,
+        "qwen_cosine": 0.6868268251419067,
+        "residual": 0.06521697342395782
+      }
+    },
+    {
+      "paragraph_id": "p0003-0016",
+      "section_id": "b0003-0015",
+      "section_path": [
+        "2.2.1 The trouble with recall"
+      ],
+      "text": "Traditionally, precision has been paired with recall to overcome such length-related problems. However, BLEU considers multiple reference translations, each of which may use a different word choice to translate the same source word. Furthermore, a good candidate translation will only use (recall) one of these possible choices, but not all. Indeed, recalling all choices leads to a bad translation. Here is an example.",
+      "sources": [
+        {
+          "block_id": "b0003-0016",
+          "page_index": 3,
+          "bbox": [
+            0.505,
+            0.752,
+            0.887,
+            0.908
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 80,
+      "original_paragraph_ids": [
+        "p0003-0016"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0016",
+          "text": "Traditionally, precision has been paired with recall to overcome such length-related problems. However, BLEU considers multiple reference translations, each of which may use a different word choice to translate the same source word. Furthermore, a good candidate translation will only use (recall) one of these possible choices, but not all. Indeed, recalling all choices leads to a bad translation. Here is an example.",
+          "source": {
+            "block_id": "b0003-0016",
+            "page_index": 3,
+            "bbox": [
+              0.505,
+              0.752,
+              0.887,
+              0.908
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Traditionally, precision has been paired with recall to overcome such length-related problems. However, BLEU considers multiple reference translations, each of which may use a different word choice to translate the same source word. Furthermore, a good candidate translation will only use (recall) one of these possible choices, but not all. Indeed, recalling all choices leads to a bad translation. Here is an example.",
+      "context_token_count": 80,
+      "context_paragraph_ids": [],
+      "score": 0.7369574904441833,
+      "comparison": {
+        "qwen_rank": 3,
+        "v2_rank": 7,
+        "qwen_cosine": 0.7491030097007751,
+        "residual": -0.012145521119236946
+      }
+    },
+    {
+      "paragraph_id": "p0005-0008",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "Note that the numbers in Table 1 are the BLEU metric on an aggregate of 500 sentences, but the means in Table 2 are averages of the BLEU metric on aggregates of 25 sentences. As expected, these two sets of results are close for each system and differ only by small finite block size effects. Since a paired t-statistic of 1.7 or above is 95% significant, the differences between the systems’ scores are statistically very significant. The reported variance on 25-sentence blocks serves as an upper bound to the variance of sizeable test sets like the 500 sentence corpus.",
+      "sources": [
+        {
+          "block_id": "b0005-0008",
+          "page_index": 5,
+          "bbox": [
+            0.112,
+            0.571,
+            0.491,
+            0.776
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 133,
+      "original_paragraph_ids": [
+        "p0005-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0008",
+          "text": "Note that the numbers in Table 1 are the BLEU metric on an aggregate of 500 sentences, but the means in Table 2 are averages of the BLEU metric on aggregates of 25 sentences. As expected, these two sets of results are close for each system and differ only by small finite block size effects. Since a paired t-statistic of 1.7 or above is 95% significant, the differences between the systems’ scores are statistically very significant. The reported variance on 25-sentence blocks serves as an upper bound to the variance of sizeable test sets like the 500 sentence corpus.",
+          "source": {
+            "block_id": "b0005-0008",
+            "page_index": 5,
+            "bbox": [
+              0.112,
+              0.571,
+              0.491,
+              0.776
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0007",
+      "next_paragraph_id": "p0005-0009",
+      "context_text": "Note that the numbers in Table 1 are the BLEU metric on an aggregate of 500 sentences, but the means in Table 2 are averages of the BLEU metric on aggregates of 25 sentences. As expected, these two sets of results are close for each system and differ only by small finite block size effects. Since a paired t-statistic of 1.7 or above is 95% significant, the differences between the systems’ scores are statistically very significant. The reported variance on 25-sentence blocks serves as an upper bound to the variance of sizeable test sets like the 500 sentence corpus.",
+      "context_token_count": 133,
+      "context_paragraph_ids": [],
+      "score": 0.7125277519226074,
+      "comparison": {
+        "qwen_rank": 13,
+        "v2_rank": 8,
+        "qwen_cosine": 0.6382791996002197,
+        "residual": 0.0742485374212265
+      }
+    },
+    {
+      "paragraph_id": "p0004-0008",
+      "section_id": "b0004-0007",
+      "section_path": [
+        "2.2.2 Sentence brevity penalty"
+      ],
+      "text": "Candidate translations longer than their references are already penalized by the modified n-gram precision measure: there is no need to penalize them again. Consequently, we introduce a multiplicative brevity penalty factor. With this brevity penalty in place, a high-scoring candidate translation must now match the reference translations in length, in word choice, and in word order. Note that neither this brevity penalty nor the modified n-gram precision length effect directly considers the source length; instead, they consider the range of reference translation lengths in the target language.",
+      "sources": [
+        {
+          "block_id": "b0004-0008",
+          "page_index": 4,
+          "bbox": [
+            0.111,
+            0.435,
+            0.491,
+            0.64
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 114,
+      "original_paragraph_ids": [
+        "p0004-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0008",
+          "text": "Candidate translations longer than their references are already penalized by the modified n-gram precision measure: there is no need to penalize them again. Consequently, we introduce a multiplicative brevity penalty factor. With this brevity penalty in place, a high-scoring candidate translation must now match the reference translations in length, in word choice, and in word order. Note that neither this brevity penalty nor the modified n-gram precision length effect directly considers the source length; instead, they consider the range of reference translation lengths in the target language.",
+          "source": {
+            "block_id": "b0004-0008",
+            "page_index": 4,
+            "bbox": [
+              0.111,
+              0.435,
+              0.491,
+              0.64
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0009",
+      "context_text": "Candidate translations longer than their references are already penalized by the modified n-gram precision measure: there is no need to penalize them again. Consequently, we introduce a multiplicative brevity penalty factor. With this brevity penalty in place, a high-scoring candidate translation must now match the reference translations in length, in word choice, and in word order. Note that neither this brevity penalty nor the modified n-gram precision length effect directly considers the source length; instead, they consider the range of reference translation lengths in the target language.",
+      "context_token_count": 114,
+      "context_paragraph_ids": [],
+      "score": 0.7069004774093628,
+      "comparison": {
+        "qwen_rank": 9,
+        "v2_rank": 9,
+        "qwen_cosine": 0.6858813762664795,
+        "residual": 0.021019112318754196
+      }
+    },
+    {
+      "paragraph_id": "p0005-0007",
+      "section_id": "b0004-0022",
+      "section_path": [
+        "3 The BLEU Evaluation"
+      ],
+      "text": "To answer these questions, we divided the test corpus into 20 blocks of 25 sentences each, and computed the BLEU metric on these blocks individually. We thus have 20 samples of the BLEU metric for each system. We computed the means, variances, and paired t-statistics which are displayed in Table 2. The t-statistic compares each system with its left neighbor in the table. For example, t = 6 for the pair S1 and S2.",
+      "sources": [
+        {
+          "block_id": "b0005-0007",
+          "page_index": 5,
+          "bbox": [
+            0.112,
+            0.417,
+            0.491,
+            0.571
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 102,
+      "original_paragraph_ids": [
+        "p0005-0007"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0007",
+          "text": "To answer these questions, we divided the test corpus into 20 blocks of 25 sentences each, and computed the BLEU metric on these blocks individually. We thus have 20 samples of the BLEU metric for each system. We computed the means, variances, and paired t-statistics which are displayed in Table 2. The t-statistic compares each system with its left neighbor in the table. For example, t = 6 for the pair S1 and S2.",
+          "source": {
+            "block_id": "b0005-0007",
+            "page_index": 5,
+            "bbox": [
+              0.112,
+              0.417,
+              0.491,
+              0.571
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0005-0006",
+      "next_paragraph_id": "p0005-0008",
+      "context_text": "To answer these questions, we divided the test corpus into 20 blocks of 25 sentences each, and computed the BLEU metric on these blocks individually. We thus have 20 samples of the BLEU metric for each system. We computed the means, variances, and paired t-statistics which are displayed in Table 2. The t-statistic compares each system with its left neighbor in the table. For example, t = 6 for the pair S1 and S2.",
+      "context_token_count": 102,
+      "context_paragraph_ids": [],
+      "score": 0.7063190937042236,
+      "comparison": {
+        "qwen_rank": 14,
+        "v2_rank": 10,
+        "qwen_cosine": 0.6323763132095337,
+        "residual": 0.07394276559352875
+      }
+    },
+    {
+      "paragraph_id": "p0003-0008",
+      "section_id": "b0003-0007",
+      "section_path": [
+        "2.2 Sentence length"
+      ],
+      "text": "A candidate translation should be neither too long nor too short, and an evaluation metric should enforce this. To some extent, the n-gram precision already accomplishes this. N-gram precision penalizes spurious words in the candidate that do not appear in any of the reference translations. Additionally, modified precision is penalized if a word occurs more frequently in a candidate translation than its maximum reference count. This rewards using a word as many times as warranted and penalizes using a word more times than it occurs in any of the references. However, modified n-gram precision alone fails to enforce the proper translation length, as is illustrated in the short, absurd example below.",
+      "sources": [
+        {
+          "block_id": "b0003-0008",
+          "page_index": 3,
+          "bbox": [
+            0.505,
+            0.18,
+            0.886,
+            0.419
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 135,
+      "original_paragraph_ids": [
+        "p0003-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0008",
+          "text": "A candidate translation should be neither too long nor too short, and an evaluation metric should enforce this. To some extent, the n-gram precision already accomplishes this. N-gram precision penalizes spurious words in the candidate that do not appear in any of the reference translations. Additionally, modified precision is penalized if a word occurs more frequently in a candidate translation than its maximum reference count. This rewards using a word as many times as warranted and penalizes using a word more times than it occurs in any of the references. However, modified n-gram precision alone fails to enforce the proper translation length, as is illustrated in the short, absurd example below.",
+          "source": {
+            "block_id": "b0003-0008",
+            "page_index": 3,
+            "bbox": [
+              0.505,
+              0.18,
+              0.886,
+              0.419
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "A candidate translation should be neither too long nor too short, and an evaluation metric should enforce this. To some extent, the n-gram precision already accomplishes this. N-gram precision penalizes spurious words in the candidate that do not appear in any of the reference translations. Additionally, modified precision is penalized if a word occurs more frequently in a candidate translation than its maximum reference count. This rewards using a word as many times as warranted and penalizes using a word more times than it occurs in any of the references. However, modified n-gram precision alone fails to enforce the proper translation length, as is illustrated in the short, absurd example below.",
+      "context_token_count": 135,
+      "context_paragraph_ids": [],
+      "score": 0.7008777856826782,
+      "comparison": {
+        "qwen_rank": 11,
+        "v2_rank": 11,
+        "qwen_cosine": 0.6500333547592163,
+        "residual": 0.05084443837404251
+      }
+    },
+    {
+      "paragraph_id": "p0000-0014",
+      "section_id": "b0000-0012",
+      "section_path": [
+        "2. a corpus of good quality human reference translations"
+      ],
+      "text": "In Section 2, we describe the baseline metric in detail. In Section 3, we evaluate the performance of BLEU. In Section 4, we describe a human evaluation experiment. In Section 5, we compare our baseline metric performance with human evaluations.",
+      "sources": [
+        {
+          "block_id": "b0000-0014",
+          "page_index": 0,
+          "bbox": [
+            0.506,
+            0.828,
+            0.886,
+            0.914
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 54,
+      "original_paragraph_ids": [
+        "p0000-0014"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0014",
+          "text": "In Section 2, we describe the baseline metric in detail. In Section 3, we evaluate the performance of BLEU. In Section 4, we describe a human evaluation experiment. In Section 5, we compare our baseline metric performance with human evaluations.",
+          "source": {
+            "block_id": "b0000-0014",
+            "page_index": 0,
+            "bbox": [
+              0.506,
+              0.828,
+              0.886,
+              0.914
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0000-0013",
+      "next_paragraph_id": null,
+      "context_text": "In Section 2, we describe the baseline metric in detail. In Section 3, we evaluate the performance of BLEU. In Section 4, we describe a human evaluation experiment. In Section 5, we compare our baseline metric performance with human evaluations.",
+      "context_token_count": 54,
+      "context_paragraph_ids": [],
+      "score": 0.6747645735740662,
+      "comparison": {
+        "qwen_rank": 17,
+        "v2_rank": 12,
+        "qwen_cosine": 0.6020683646202087,
+        "residual": 0.07269618660211563
+      }
+    },
+    {
+      "paragraph_id": "p0002-0008",
+      "section_id": "b0002-0004",
+      "section_path": [
+        "2.1.2 Ranking systems using only modified n-gram precision"
+      ],
+      "text": "The strong signal differentiating human (high pre-cision) from machine (low precision) is striking. The difference becomes stronger as we go from unigram precision to 4-gram precision. It appears that any single n-gram precision score can distinguish between a good translation and a bad translation. To be useful, however, the metric must also reliably distinguish between translations that do not differ so greatly in quality. Furthermore, it must distinguish between two human translations of differing quality. This latter requirement ensures the continued validity of the metric as MT approaches human translation quality.",
+      "sources": [
+        {
+          "block_id": "b0002-0008",
+          "page_index": 2,
+          "bbox": [
+            0.505,
+            0.483,
+            0.886,
+            0.707
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 114,
+      "original_paragraph_ids": [
+        "p0002-0008"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0008",
+          "text": "The strong signal differentiating human (high pre-cision) from machine (low precision) is striking. The difference becomes stronger as we go from unigram precision to 4-gram precision. It appears that any single n-gram precision score can distinguish between a good translation and a bad translation. To be useful, however, the metric must also reliably distinguish between translations that do not differ so greatly in quality. Furthermore, it must distinguish between two human translations of differing quality. This latter requirement ensures the continued validity of the metric as MT approaches human translation quality.",
+          "source": {
+            "block_id": "b0002-0008",
+            "page_index": 2,
+            "bbox": [
+              0.505,
+              0.483,
+              0.886,
+              0.707
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0005",
+      "next_paragraph_id": "p0002-0009",
+      "context_text": "The strong signal differentiating human (high pre-cision) from machine (low precision) is striking. The difference becomes stronger as we go from unigram precision to 4-gram precision. It appears that any single n-gram precision score can distinguish between a good translation and a bad translation. To be useful, however, the metric must also reliably distinguish between translations that do not differ so greatly in quality. Furthermore, it must distinguish between two human translations of differing quality. This latter requirement ensures the continued validity of the metric as MT approaches human translation quality.",
+      "context_token_count": 114,
+      "context_paragraph_ids": [],
+      "score": 0.660957932472229,
+      "comparison": {
+        "qwen_rank": 18,
+        "v2_rank": 13,
+        "qwen_cosine": 0.5983655452728271,
+        "residual": 0.06259241700172424
+      }
+    },
+    {
+      "paragraph_id": "p0003-0005",
+      "section_id": "b0003-0003",
+      "section_path": [
+        "2.1.3 Combining the modified n-gram precisions"
+      ],
+      "text": "BLEU uses the average logarithm with uniform weights, which is equivalent to using the geometric mean of the modified n-gram precisions.5,6 Experimentally, we obtain the best correlation with mono- lingual human judgments using a maximum n-gram order of 4, although 3-grams and 5-grams give comparable results.",
+      "sources": [
+        {
+          "block_id": "b0003-0005",
+          "page_index": 3,
+          "bbox": [
+            0.112,
+            0.756,
+            0.491,
+            0.825
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0003-0006",
+          "page_index": 3,
+          "bbox": [
+            0.506,
+            0.092,
+            0.885,
+            0.144
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 72,
+      "original_paragraph_ids": [
+        "p0003-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0003-0005",
+          "text": "BLEU uses the average logarithm with uniform weights, which is equivalent to using the geometric mean of the modified n-gram precisions.5,6 Experimentally, we obtain the best correlation with mono-",
+          "source": {
+            "block_id": "b0003-0005",
+            "page_index": 3,
+            "bbox": [
+              0.112,
+              0.756,
+              0.491,
+              0.825
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0003-0006",
+          "text": "lingual human judgments using a maximum n-gram order of 4, although 3-grams and 5-grams give comparable results.",
+          "source": {
+            "block_id": "b0003-0006",
+            "page_index": 3,
+            "bbox": [
+              0.506,
+              0.092,
+              0.885,
+              0.144
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0003-0004",
+      "next_paragraph_id": null,
+      "context_text": "BLEU uses the average logarithm with uniform weights, which is equivalent to using the geometric mean of the modified n-gram precisions.5,6 Experimentally, we obtain the best correlation with mono- lingual human judgments using a maximum n-gram order of 4, although 3-grams and 5-grams give comparable results.",
+      "context_token_count": 72,
+      "context_paragraph_ids": [],
+      "score": 0.658888578414917,
+      "comparison": {
+        "qwen_rank": 19,
+        "v2_rank": 14,
+        "qwen_cosine": 0.5936952829360962,
+        "residual": 0.06519326567649841
+      }
+    },
+    {
+      "paragraph_id": "p0001-0012",
+      "section_id": "b0001-0002",
+      "section_path": [
+        "Example 1."
+      ],
+      "text": "The primary programming task for a BLEU implementor is to compare n-grams of the candidate with the n-grams of the reference translation and count the number of matches. These matches are positionindependent. The more the matches, the better the candidate translation is. For simplicity, we first focus on computing unigram matches.",
+      "sources": [
+        {
+          "block_id": "b0001-0012",
+          "page_index": 1,
+          "bbox": [
+            0.505,
+            0.144,
+            0.887,
+            0.265
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 67,
+      "original_paragraph_ids": [
+        "p0001-0012"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0012",
+          "text": "The primary programming task for a BLEU implementor is to compare n-grams of the candidate with the n-grams of the reference translation and count the number of matches. These matches are positionindependent. The more the matches, the better the candidate translation is. For simplicity, we first focus on computing unigram matches.",
+          "source": {
+            "block_id": "b0001-0012",
+            "page_index": 1,
+            "bbox": [
+              0.505,
+              0.144,
+              0.887,
+              0.265
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0010",
+      "next_paragraph_id": null,
+      "context_text": "The primary programming task for a BLEU implementor is to compare n-grams of the candidate with the n-grams of the reference translation and count the number of matches. These matches are positionindependent. The more the matches, the better the candidate translation is. For simplicity, we first focus on computing unigram matches.",
+      "context_token_count": 67,
+      "context_paragraph_ids": [],
+      "score": 0.6532219052314758,
+      "comparison": {
+        "qwen_rank": 6,
+        "v2_rank": 15,
+        "qwen_cosine": 0.6977180242538452,
+        "residual": -0.04449612647294998
+      }
+    },
+    {
+      "paragraph_id": "p0007-0006",
+      "section_id": "b0007-0003",
+      "section_path": [
+        "6 Conclusion"
+      ],
+      "text": "Finally, since MT and summarization can both be viewed as natural language generation from a textual context, we believe BLEU could be adapted to evaluating summarization or similar NLG tasks.",
+      "sources": [
+        {
+          "block_id": "b0007-0006",
+          "page_index": 7,
+          "bbox": [
+            0.506,
+            0.16,
+            0.885,
+            0.23
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 38,
+      "original_paragraph_ids": [
+        "p0007-0006"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0007-0006",
+          "text": "Finally, since MT and summarization can both be viewed as natural language generation from a textual context, we believe BLEU could be adapted to evaluating summarization or similar NLG tasks.",
+          "source": {
+            "block_id": "b0007-0006",
+            "page_index": 7,
+            "bbox": [
+              0.506,
+              0.16,
+              0.885,
+              0.23
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0007-0004",
+      "next_paragraph_id": "p0007-0007",
+      "context_text": "Finally, since MT and summarization can both be viewed as natural language generation from a textual context, we believe BLEU could be adapted to evaluating summarization or similar NLG tasks.",
+      "context_token_count": 38,
+      "context_paragraph_ids": [],
+      "score": 0.6468841433525085,
+      "comparison": {
+        "qwen_rank": 15,
+        "v2_rank": 16,
+        "qwen_cosine": 0.6237584352493286,
+        "residual": 0.023125700652599335
+      }
+    },
+    {
+      "paragraph_id": "p0002-0000",
+      "section_id": "b0001-0015",
+      "section_path": [
+        "Example 2."
+      ],
+      "text": "Modified n-gram precision is computed similarly for any n: all candidate n-gram counts and their corresponding maximum reference counts are collected. The candidate counts are clipped by their corresponding reference maximum value, summed, and divided by the total number of candidate ngrams. In Example 1, Candidate 1 achieves a modified bigram precision of 10/17, whereas the lower quality Candidate 2 achieves a modified bigram pre-cision of 1/13. In Example 2, the (implausible) candidate achieves a modified bigram precision of 0. This sort of modified n-gram precision scoring captures two aspects of translation: adequacy and fluency. A translation using the same words (1-grams) as in the references tends to satisfy adequacy. The longer n-gram matches account for fluency. 4",
+      "sources": [
+        {
+          "block_id": "b0002-0000",
+          "page_index": 2,
+          "bbox": [
+            0.112,
+            0.091,
+            0.492,
+            0.368
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 173,
+      "original_paragraph_ids": [
+        "p0002-0000"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0000",
+          "text": "Modified n-gram precision is computed similarly for any n: all candidate n-gram counts and their corresponding maximum reference counts are collected. The candidate counts are clipped by their corresponding reference maximum value, summed, and divided by the total number of candidate ngrams. In Example 1, Candidate 1 achieves a modified bigram precision of 10/17, whereas the lower quality Candidate 2 achieves a modified bigram pre-cision of 1/13. In Example 2, the (implausible) candidate achieves a modified bigram precision of 0. This sort of modified n-gram precision scoring captures two aspects of translation: adequacy and fluency. A translation using the same words (1-grams) as in the references tends to satisfy adequacy. The longer n-gram matches account for fluency. 4",
+          "source": {
+            "block_id": "b0002-0000",
+            "page_index": 2,
+            "bbox": [
+              0.112,
+              0.091,
+              0.492,
+              0.368
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0020",
+      "next_paragraph_id": null,
+      "context_text": "Modified n-gram precision is computed similarly for any n: all candidate n-gram counts and their corresponding maximum reference counts are collected. The candidate counts are clipped by their corresponding reference maximum value, summed, and divided by the total number of candidate ngrams. In Example 1, Candidate 1 achieves a modified bigram precision of 10/17, whereas the lower quality Candidate 2 achieves a modified bigram pre-cision of 1/13. In Example 2, the (implausible) candidate achieves a modified bigram precision of 0. This sort of modified n-gram precision scoring captures two aspects of translation: adequacy and fluency. A translation using the same words (1-grams) as in the references tends to satisfy adequacy. The longer n-gram matches account for fluency. 4",
+      "context_token_count": 173,
+      "context_paragraph_ids": [],
+      "score": 0.6411188840866089,
+      "comparison": {
+        "qwen_rank": 21,
+        "v2_rank": 17,
+        "qwen_cosine": 0.5741615891456604,
+        "residual": 0.06695728003978729
+      }
+    },
+    {
+      "paragraph_id": "p0000-0013",
+      "section_id": "b0000-0012",
+      "section_path": [
+        "2. a corpus of good quality human reference translations"
+      ],
+      "text": "We fashion our closeness metric after the highly successful word error rate metric used by the speech recognition community, appropriately modified for multiple reference translations and allowing for legitimate differences in word choice and word order. The main idea is to use a weighted average of variable length phrase matches against the reference translations. This view gives rise to a family of metrics using various weighting schemes. We have selected a promising baseline metric from this family.",
+      "sources": [
+        {
+          "block_id": "b0000-0013",
+          "page_index": 0,
+          "bbox": [
+            0.506,
+            0.656,
+            0.886,
+            0.827
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 84,
+      "original_paragraph_ids": [
+        "p0000-0013"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0013",
+          "text": "We fashion our closeness metric after the highly successful word error rate metric used by the speech recognition community, appropriately modified for multiple reference translations and allowing for legitimate differences in word choice and word order. The main idea is to use a weighted average of variable length phrase matches against the reference translations. This view gives rise to a family of metrics using various weighting schemes. We have selected a promising baseline metric from this family.",
+          "source": {
+            "block_id": "b0000-0013",
+            "page_index": 0,
+            "bbox": [
+              0.506,
+              0.656,
+              0.886,
+              0.827
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0000-0014",
+      "context_text": "We fashion our closeness metric after the highly successful word error rate metric used by the speech recognition community, appropriately modified for multiple reference translations and allowing for legitimate differences in word choice and word order. The main idea is to use a weighted average of variable length phrase matches against the reference translations. This view gives rise to a family of metrics using various weighting schemes. We have selected a promising baseline metric from this family.",
+      "context_token_count": 84,
+      "context_paragraph_ids": [],
+      "score": 0.628476619720459,
+      "comparison": {
+        "qwen_rank": 20,
+        "v2_rank": 18,
+        "qwen_cosine": 0.5809069871902466,
+        "residual": 0.047569625079631805
+      }
+    },
+    {
+      "paragraph_id": "p0000-0010",
+      "section_id": "b0000-0009",
+      "section_path": [
+        "1.2 Viewpoint"
+      ],
+      "text": "How does one measure translation performance? The closer a machine translation is to a professional human translation, the better it is. This is the central idea behind our proposal. To judge the quality of a machine translation, one measures its closeness to one or more reference human translations according to a numerical metric. Thus, our MT evaluation system requires two ingredients:",
+      "sources": [
+        {
+          "block_id": "b0000-0010",
+          "page_index": 0,
+          "bbox": [
+            0.506,
+            0.421,
+            0.885,
+            0.56
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 71,
+      "original_paragraph_ids": [
+        "p0000-0010"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0010",
+          "text": "How does one measure translation performance? The closer a machine translation is to a professional human translation, the better it is. This is the central idea behind our proposal. To judge the quality of a machine translation, one measures its closeness to one or more reference human translations according to a numerical metric. Thus, our MT evaluation system requires two ingredients:",
+          "source": {
+            "block_id": "b0000-0010",
+            "page_index": 0,
+            "bbox": [
+              0.506,
+              0.421,
+              0.885,
+              0.56
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0000-0011",
+      "context_text": "How does one measure translation performance? The closer a machine translation is to a professional human translation, the better it is. This is the central idea behind our proposal. To judge the quality of a machine translation, one measures its closeness to one or more reference human translations according to a numerical metric. Thus, our MT evaluation system requires two ingredients:",
+      "context_token_count": 71,
+      "context_paragraph_ids": [],
+      "score": 0.6282463073730469,
+      "comparison": {
+        "qwen_rank": 23,
+        "v2_rank": 19,
+        "qwen_cosine": 0.5595051646232605,
+        "residual": 0.06874112784862518
+      }
+    },
+    {
+      "paragraph_id": "p0002-0005",
+      "section_id": "b0002-0004",
+      "section_path": [
+        "2.1.2 Ranking systems using only modified n-gram precision"
+      ],
+      "text": "To verify that modified n-gram precision distinguishes between very good translations and bad translations, we computed the modified precision numbers on the output of a (good) human translator and a standard (poor) machine translation system using 4 reference translations for each of 127 source sentences. The average precision results are shown in Figure 1.",
+      "sources": [
+        {
+          "block_id": "b0002-0005",
+          "page_index": 2,
+          "bbox": [
+            0.505,
+            0.131,
+            0.886,
+            0.27
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 71,
+      "original_paragraph_ids": [
+        "p0002-0005"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0005",
+          "text": "To verify that modified n-gram precision distinguishes between very good translations and bad translations, we computed the modified precision numbers on the output of a (good) human translator and a standard (poor) machine translation system using 4 reference translations for each of 127 source sentences. The average precision results are shown in Figure 1.",
+          "source": {
+            "block_id": "b0002-0005",
+            "page_index": 2,
+            "bbox": [
+              0.505,
+              0.131,
+              0.886,
+              0.27
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0002-0008",
+      "context_text": "To verify that modified n-gram precision distinguishes between very good translations and bad translations, we computed the modified precision numbers on the output of a (good) human translator and a standard (poor) machine translation system using 4 reference translations for each of 127 source sentences. The average precision results are shown in Figure 1.",
+      "context_token_count": 71,
+      "context_paragraph_ids": [],
+      "score": 0.6256188154220581,
+      "comparison": {
+        "qwen_rank": 24,
+        "v2_rank": 20,
+        "qwen_cosine": 0.5565763711929321,
+        "residual": 0.06904244422912598
+      }
+    },
+    {
+      "paragraph_id": "p0000-0011",
+      "section_id": "b0000-0009",
+      "section_path": [
+        "1.2 Viewpoint"
+      ],
+      "text": "1. a numerical “translation closeness” metric",
+      "sources": [
+        {
+          "block_id": "b0000-0011",
+          "page_index": 0,
+          "bbox": [
+            0.522,
+            0.574,
+            0.851,
+            0.59
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 11,
+      "original_paragraph_ids": [
+        "p0000-0011"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0000-0011",
+          "text": "1. a numerical “translation closeness” metric",
+          "source": {
+            "block_id": "b0000-0011",
+            "page_index": 0,
+            "bbox": [
+              0.522,
+              0.574,
+              0.851,
+              0.59
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0000-0010",
+      "next_paragraph_id": null,
+      "context_text": "1. a numerical “translation closeness” metric",
+      "context_token_count": 11,
+      "context_paragraph_ids": [],
+      "score": 0.6253743171691895,
+      "comparison": {
+        "qwen_rank": 25,
+        "v2_rank": 21,
+        "qwen_cosine": 0.555586576461792,
+        "residual": 0.06978773325681686
+      }
+    },
+    {
+      "paragraph_id": "p0004-0009",
+      "section_id": "b0004-0007",
+      "section_path": [
+        "2.2.2 Sentence brevity penalty"
+      ],
+      "text": "We wish to make the brevity penalty 1.0 when the candidate’s length is the same as any reference translation’s length. For example, if there are three references with lengths 12, 15, and 17 words and the candidate translation is a terse 12 words, we want the brevity penalty to be 1. We call the closest reference sentence length the “best match length.”",
+      "sources": [
+        {
+          "block_id": "b0004-0009",
+          "page_index": 4,
+          "bbox": [
+            0.112,
+            0.64,
+            0.491,
+            0.76
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 89,
+      "original_paragraph_ids": [
+        "p0004-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0009",
+          "text": "We wish to make the brevity penalty 1.0 when the candidate’s length is the same as any reference translation’s length. For example, if there are three references with lengths 12, 15, and 17 words and the candidate translation is a terse 12 words, we want the brevity penalty to be 1. We call the closest reference sentence length the “best match length.”",
+          "source": {
+            "block_id": "b0004-0009",
+            "page_index": 4,
+            "bbox": [
+              0.112,
+              0.64,
+              0.491,
+              0.76
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0008",
+      "next_paragraph_id": "p0004-0010",
+      "context_text": "We wish to make the brevity penalty 1.0 when the candidate’s length is the same as any reference translation’s length. For example, if there are three references with lengths 12, 15, and 17 words and the candidate translation is a terse 12 words, we want the brevity penalty to be 1. We call the closest reference sentence length the “best match length.”",
+      "context_token_count": 89,
+      "context_paragraph_ids": [],
+      "score": 0.613470196723938,
+      "comparison": {
+        "qwen_rank": 10,
+        "v2_rank": 22,
+        "qwen_cosine": 0.6666943430900574,
+        "residual": -0.05322415754199028
+      }
+    },
+    {
+      "paragraph_id": "p0004-0006",
+      "section_id": "b0004-0000",
+      "section_path": [
+        "Example 4:"
+      ],
+      "text": "The first candidate recalls more words from the references, but is obviously a poorer translation than the second candidate. Thus, na ̈ıve recall computed over the set of all reference words is not a good measure. Admittedly, one could align the reference translations to discover synonymous words and compute recall on concepts rather than words. But, given that reference translations vary in length and differ in word order and syntax, such a computation is complicated.",
+      "sources": [
+        {
+          "block_id": "b0004-0006",
+          "page_index": 4,
+          "bbox": [
+            0.111,
+            0.234,
+            0.491,
+            0.406
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 91,
+      "original_paragraph_ids": [
+        "p0004-0006"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0006",
+          "text": "The first candidate recalls more words from the references, but is obviously a poorer translation than the second candidate. Thus, na¨ıve recall computed over the set of all reference words is not a good measure. Admittedly, one could align the reference translations to discover synonymous words and compute recall on concepts rather than words. But, given that reference translations vary in length and differ in word order and syntax, such a computation is complicated.",
+          "source": {
+            "block_id": "b0004-0006",
+            "page_index": 4,
+            "bbox": [
+              0.111,
+              0.234,
+              0.491,
+              0.406
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [
+        "normalize_text"
+      ],
+      "previous_paragraph_id": "p0004-0005",
+      "next_paragraph_id": null,
+      "context_text": "The first candidate recalls more words from the references, but is obviously a poorer translation than the second candidate. Thus, na ̈ıve recall computed over the set of all reference words is not a good measure. Admittedly, one could align the reference translations to discover synonymous words and compute recall on concepts rather than words. But, given that reference translations vary in length and differ in word order and syntax, such a computation is complicated.",
+      "context_token_count": 91,
+      "context_paragraph_ids": [],
+      "score": 0.5950484871864319,
+      "comparison": {
+        "qwen_rank": 27,
+        "v2_rank": 23,
+        "qwen_cosine": 0.5505945086479187,
+        "residual": 0.04445396363735199
+      }
+    },
+    {
+      "paragraph_id": "p0001-0010",
+      "section_id": "b0001-0002",
+      "section_path": [
+        "Example 1."
+      ],
+      "text": "It is clear that a program can rank Candidate 1 higher than Candidate 2 simply by comparing ngram matches between each candidate translation and the reference translations. Experiments over large collections of translations presented in Section 5 show that this ranking ability is a general phenomenon, and not an artifact of a few toy examples.",
+      "sources": [
+        {
+          "block_id": "b0001-0010",
+          "page_index": 1,
+          "bbox": [
+            0.111,
+            0.845,
+            0.492,
+            0.914
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0011",
+          "page_index": 1,
+          "bbox": [
+            0.505,
+            0.092,
+            0.885,
+            0.144
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 64,
+      "original_paragraph_ids": [
+        "p0001-0010"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0001-0010",
+          "text": "It is clear that a program can rank Candidate 1 higher than Candidate 2 simply by comparing ngram matches between each candidate translation and the reference translations. Experiments over",
+          "source": {
+            "block_id": "b0001-0010",
+            "page_index": 1,
+            "bbox": [
+              0.111,
+              0.845,
+              0.492,
+              0.914
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0001-0011",
+          "text": "large collections of translations presented in Section 5 show that this ranking ability is a general phenomenon, and not an artifact of a few toy examples.",
+          "source": {
+            "block_id": "b0001-0011",
+            "page_index": 1,
+            "bbox": [
+              0.505,
+              0.092,
+              0.885,
+              0.144
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0001-0009",
+      "next_paragraph_id": "p0001-0012",
+      "context_text": "It is clear that a program can rank Candidate 1 higher than Candidate 2 simply by comparing ngram matches between each candidate translation and the reference translations. Experiments over large collections of translations presented in Section 5 show that this ranking ability is a general phenomenon, and not an artifact of a few toy examples.",
+      "context_token_count": 64,
+      "context_paragraph_ids": [],
+      "score": 0.592491626739502,
+      "comparison": {
+        "qwen_rank": 26,
+        "v2_rank": 24,
+        "qwen_cosine": 0.5506559014320374,
+        "residual": 0.04183575138449669
+      }
+    },
+    {
+      "paragraph_id": "p0004-0015",
+      "section_id": "b0004-0012",
+      "section_path": [
+        "2.3 BLEU details"
+      ],
+      "text": "Next, let c be the length of the candidate translation and r be the effective reference corpus length. We compute the brevity penalty BP,",
+      "sources": [
+        {
+          "block_id": "b0004-0015",
+          "page_index": 4,
+          "bbox": [
+            0.506,
+            0.296,
+            0.885,
+            0.348
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 30,
+      "original_paragraph_ids": [
+        "p0004-0015"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0015",
+          "text": "Next, let c be the length of the candidate translation and r be the effective reference corpus length. We compute the brevity penalty BP,",
+          "source": {
+            "block_id": "b0004-0015",
+            "page_index": 4,
+            "bbox": [
+              0.506,
+              0.296,
+              0.885,
+              0.348
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0014",
+      "next_paragraph_id": "p0004-0017",
+      "context_text": "Next, let c be the length of the candidate translation and r be the effective reference corpus length. We compute the brevity penalty BP,",
+      "context_token_count": 30,
+      "context_paragraph_ids": [],
+      "score": 0.5917775630950928,
+      "comparison": {
+        "qwen_rank": 12,
+        "v2_rank": 25,
+        "qwen_cosine": 0.6484726667404175,
+        "residual": -0.0566951148211956
+      }
+    },
+    {
+      "paragraph_id": "p0006-0004",
+      "section_id": "b0006-0003",
+      "section_path": [
+        "4.2 Bilingual group pairwise judgments"
+      ],
+      "text": "Figure 4 shows the same results for the bilingual group. They also find that S3 is slightly better than S2 (at 95% confidence) though they judge that the human translations are much closer (indistinguishable at 95% confidence), suggesting that the bilinguals tended to focus more on adequacy than on fluency.",
+      "sources": [
+        {
+          "block_id": "b0006-0004",
+          "page_index": 6,
+          "bbox": [
+            0.112,
+            0.477,
+            0.491,
+            0.599
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 71,
+      "original_paragraph_ids": [
+        "p0006-0004"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0006-0004",
+          "text": "Figure 4 shows the same results for the bilingual group. They also find that S3 is slightly better than S2 (at 95% confidence) though they judge that the human translations are much closer (indistinguishable at 95% confidence), suggesting that the bilinguals tended to focus more on adequacy than on fluency.",
+          "source": {
+            "block_id": "b0006-0004",
+            "page_index": 6,
+            "bbox": [
+              0.112,
+              0.477,
+              0.491,
+              0.599
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": null,
+      "context_text": "Figure 4 shows the same results for the bilingual group. They also find that S3 is slightly better than S2 (at 95% confidence) though they judge that the human translations are much closer (indistinguishable at 95% confidence), suggesting that the bilinguals tended to focus more on adequacy than on fluency.",
+      "context_token_count": 71,
+      "context_paragraph_ids": [],
+      "score": 0.5909990072250366,
+      "comparison": {
+        "qwen_rank": 30,
+        "v2_rank": 26,
+        "qwen_cosine": 0.5342586040496826,
+        "residual": 0.05674038454890251
+      }
+    },
+    {
+      "paragraph_id": "p0004-0010",
+      "section_id": "b0004-0007",
+      "section_path": [
+        "2.2.2 Sentence brevity penalty"
+      ],
+      "text": "One consideration remains: if we computed the brevity penalty sentence by sentence and averaged the penalties, then length deviations on short sentences would be punished harshly. Instead, we compute the brevity penalty over the entire corpus to allow some freedom at the sentence level. We first compute the test corpus’ effective reference length, r, by summing the best match lengths for each candidate sentence in the corpus. We choose the brevity penalty to be a decaying exponential in $r / c,$ where c is the total length of the candidate translation corpus.",
+      "sources": [
+        {
+          "block_id": "b0004-0010",
+          "page_index": 4,
+          "bbox": [
+            0.112,
+            0.76,
+            0.491,
+            0.915
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0004-0011",
+          "page_index": 4,
+          "bbox": [
+            0.506,
+            0.092,
+            0.885,
+            0.127
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 114,
+      "original_paragraph_ids": [
+        "p0004-0010"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0010",
+          "text": "One consideration remains: if we computed the brevity penalty sentence by sentence and averaged the penalties, then length deviations on short sentences would be punished harshly. Instead, we compute the brevity penalty over the entire corpus to allow some freedom at the sentence level. We first compute the test corpus’ effective reference length, r, by summing the best match lengths for each candidate sentence in the corpus. We choose the brevity",
+          "source": {
+            "block_id": "b0004-0010",
+            "page_index": 4,
+            "bbox": [
+              0.112,
+              0.76,
+              0.491,
+              0.915
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        },
+        {
+          "block_id": "b0004-0011",
+          "text": "penalty to be a decaying exponential in $r / c,$ where c is the total length of the candidate translation corpus.",
+          "source": {
+            "block_id": "b0004-0011",
+            "page_index": 4,
+            "bbox": [
+              0.506,
+              0.092,
+              0.885,
+              0.127
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0004-0009",
+      "next_paragraph_id": null,
+      "context_text": "One consideration remains: if we computed the brevity penalty sentence by sentence and averaged the penalties, then length deviations on short sentences would be punished harshly. Instead, we compute the brevity penalty over the entire corpus to allow some freedom at the sentence level. We first compute the test corpus’ effective reference length, r, by summing the best match lengths for each candidate sentence in the corpus. We choose the brevity penalty to be a decaying exponential in $r / c,$ where c is the total length of the candidate translation corpus.",
+      "context_token_count": 114,
+      "context_paragraph_ids": [],
+      "score": 0.5901471376419067,
+      "comparison": {
+        "qwen_rank": 16,
+        "v2_rank": 27,
+        "qwen_cosine": 0.6217344999313354,
+        "residual": -0.031587354838848114
+      }
+    },
+    {
+      "paragraph_id": "p0002-0009",
+      "section_id": "b0002-0004",
+      "section_path": [
+        "2.1.2 Ranking systems using only modified n-gram precision"
+      ],
+      "text": "To this end, we obtained a human translation by someone lacking native proficiency in both the source (Chinese) and the target language (English). For comparison, we acquired human translations of the same documents by a native English speaker. We also obtained machine translations by three commercial systems. These five “systems” — two humans and three machines — are scored against two reference professional human translations. The average modified n-gram precision results are shown in Figure 2.",
+      "sources": [
+        {
+          "block_id": "b0002-0009",
+          "page_index": 2,
+          "bbox": [
+            0.505,
+            0.707,
+            0.887,
+            0.895
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 92,
+      "original_paragraph_ids": [
+        "p0002-0009"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0002-0009",
+          "text": "To this end, we obtained a human translation by someone lacking native proficiency in both the source (Chinese) and the target language (English). For comparison, we acquired human translations of the same documents by a native English speaker. We also obtained machine translations by three commercial systems. These five “systems” — two humans and three machines — are scored against two reference professional human translations. The average modified n-gram precision results are shown in Figure 2.",
+          "source": {
+            "block_id": "b0002-0009",
+            "page_index": 2,
+            "bbox": [
+              0.505,
+              0.707,
+              0.887,
+              0.895
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": "p0002-0008",
+      "next_paragraph_id": "p0002-0010",
+      "context_text": "To this end, we obtained a human translation by someone lacking native proficiency in both the source (Chinese) and the target language (English). For comparison, we acquired human translations of the same documents by a native English speaker. We also obtained machine translations by three commercial systems. These five “systems” — two humans and three machines — are scored against two reference professional human translations. The average modified n-gram precision results are shown in Figure 2.",
+      "context_token_count": 92,
+      "context_paragraph_ids": [],
+      "score": 0.5898073315620422,
+      "comparison": {
+        "qwen_rank": 29,
+        "v2_rank": 28,
+        "qwen_cosine": 0.5349359512329102,
+        "residual": 0.05487140640616417
+      }
+    },
+    {
+      "paragraph_id": "p0005-0012",
+      "section_id": "b0005-0011",
+      "section_path": [
+        "4 The Human Evaluation"
+      ],
+      "text": "We had two groups of human judges. The first group, called the monolingual group, consisted of 10 native speakers of English. The second group, called the bilingual group, consisted of 10 native speakers of Chinese who had lived in the United States for the past several years. None of the human judges was a professional translator. The humans judged our 5 standard systems on a Chinese sentence subset extracted at random from our 500 sentence test corpus. We paired each source sentence with each of its 5 translations, for a total of 250 pairs of Chinese source and English translations. We prepared a web page with these translation pairs randomly ordered to disperse the five translations of each source sentence. All judges used this same webpage and saw the sentence pairs in the same order. They rated each translation from 1 (very bad) to 5 (very good). The monolingual group made their judgments based only on the translations’ readability and fluency.",
+      "sources": [
+        {
+          "block_id": "b0005-0012",
+          "page_index": 5,
+          "bbox": [
+            0.505,
+            0.168,
+            0.886,
+            0.494
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 201,
+      "original_paragraph_ids": [
+        "p0005-0012"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0005-0012",
+          "text": "We had two groups of human judges. The first group, called the monolingual group, consisted of 10 native speakers of English. The second group, called the bilingual group, consisted of 10 native speakers of Chinese who had lived in the United States for the past several years. None of the human judges was a professional translator. The humans judged our 5 standard systems on a Chinese sentence subset extracted at random from our 500 sentence test corpus. We paired each source sentence with each of its 5 translations, for a total of 250 pairs of Chinese source and English translations. We prepared a web page with these translation pairs randomly ordered to disperse the five translations of each source sentence. All judges used this same webpage and saw the sentence pairs in the same order. They rated each translation from 1 (very bad) to 5 (very good). The monolingual group made their judgments based only on the translations’ readability and fluency.",
+          "source": {
+            "block_id": "b0005-0012",
+            "page_index": 5,
+            "bbox": [
+              0.505,
+              0.168,
+              0.886,
+              0.494
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0005-0013",
+      "context_text": "We had two groups of human judges. The first group, called the monolingual group, consisted of 10 native speakers of English. The second group, called the bilingual group, consisted of 10 native speakers of Chinese who had lived in the United States for the past several years. None of the human judges was a professional translator. The humans judged our 5 standard systems on a Chinese sentence subset extracted at random from our 500 sentence test corpus. We paired each source sentence with each of its 5 translations, for a total of 250 pairs of Chinese source and English translations. We prepared a web page with these translation pairs randomly ordered to disperse the five translations of each source sentence. All judges used this same webpage and saw the sentence pairs in the same order. They rated each translation from 1 (very bad) to 5 (very good). The monolingual group made their judgments based only on the translations’ readability and fluency.",
+      "context_token_count": 201,
+      "context_paragraph_ids": [],
+      "score": 0.5864132046699524,
+      "comparison": {
+        "qwen_rank": 22,
+        "v2_rank": 29,
+        "qwen_cosine": 0.5715630650520325,
+        "residual": 0.014850153587758541
+      }
+    },
+    {
+      "paragraph_id": "p0004-0013",
+      "section_id": "b0004-0012",
+      "section_path": [
+        "2.3 BLEU details"
+      ],
+      "text": "We take the geometric mean of the test corpus modified precision scores and then multiply the result by an exponential brevity penalty factor. Currently, case folding is the only text normalization performed before computing the precision.",
+      "sources": [
+        {
+          "block_id": "b0004-0013",
+          "page_index": 4,
+          "bbox": [
+            0.505,
+            0.159,
+            0.885,
+            0.245
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ],
+      "token_count": 42,
+      "original_paragraph_ids": [
+        "p0004-0013"
+      ],
+      "original_parts": [
+        {
+          "block_id": "b0004-0013",
+          "text": "We take the geometric mean of the test corpus modified precision scores and then multiply the result by an exponential brevity penalty factor. Currently, case folding is the only text normalization performed before computing the precision.",
+          "source": {
+            "block_id": "b0004-0013",
+            "page_index": 4,
+            "bbox": [
+              0.505,
+              0.159,
+              0.885,
+              0.245
+            ],
+            "coordinate_space": "pdf-rotated-normalized-top-left"
+          }
+        }
+      ],
+      "reconstruction_rules": [],
+      "previous_paragraph_id": null,
+      "next_paragraph_id": "p0004-0014",
+      "context_text": "We take the geometric mean of the test corpus modified precision scores and then multiply the result by an exponential brevity penalty factor. Currently, case folding is the only text normalization performed before computing the precision.",
+      "context_token_count": 42,
+      "context_paragraph_ids": [],
+      "score": 0.5781300663948059,
+      "comparison": {
+        "qwen_rank": 34,
+        "v2_rank": 30,
+        "qwen_cosine": 0.506740927696228,
+        "residual": 0.07138916105031967
+      }
+    }
+  ]
+}

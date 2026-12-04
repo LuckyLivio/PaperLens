@@ -63,7 +63,7 @@ export const api = {
     return (await request(`${documentPath(id)}/evidence-group?${params}`, { signal })).json();
   },
   async search(id: string, query: string, method: string, reconstruction: boolean, assembly: boolean, signal: AbortSignal): Promise<SearchResponse> {
-    return (await request(`${documentPath(id)}/search`, jsonPost({ query, method, reconstruction, assembly, limit: 5 }, signal))).json();
+    return (await request(`${documentPath(id)}/search`, jsonPost({ query, method, reconstruction, assembly, limit: 30 }, signal))).json();
   },
   async exportEvidence(id: string, format: 'md' | 'json', result: SearchResponse) {
     const body = {

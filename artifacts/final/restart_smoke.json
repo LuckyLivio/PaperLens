@@ -1,0 +1,49 @@
+{
+  "verified_utc": "2026-12-04T04:51:36.135097+00:00",
+  "workbench": 200,
+  "health": {
+    "status": "ok",
+    "version": "1.0.0",
+    "default_method": "ablated",
+    "parser_tier": "standard"
+  },
+  "whole_pdf": {
+    "status": 200,
+    "bytes": 47749421,
+    "sha256": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+    "content_type": "application/pdf"
+  },
+  "range": {
+    "status": 206,
+    "prefix": "%PDF-1.5",
+    "content_range": "bytes 0-7/47749421"
+  },
+  "precision": [
+    {
+      "assembly": false,
+      "items": 30,
+      "first": "p0016-0007",
+      "counts_rank": 9,
+      "relation_rank": 10,
+      "first_call_cache_hit": false,
+      "first_call_http_ms": 8730.14,
+      "repeat_cache_hit": true,
+      "repeat_http_ms": 30.08,
+      "release_selection_sha256": "f1ddf290cf90f9665997df34abecdc5cacc5cb2098b412fa6fa28924c4348259"
+    },
+    {
+      "assembly": true,
+      "items": 30,
+      "first": "p0016-0007",
+      "counts_rank": 7,
+      "relation_rank": 8,
+      "first_call_cache_hit": false,
+      "first_call_http_ms": 544.53,
+      "repeat_cache_hit": true,
+      "repeat_http_ms": 34.94,
+      "release_selection_sha256": "f1ddf290cf90f9665997df34abecdc5cacc5cb2098b412fa6fa28924c4348259"
+    }
+  ],
+  "server_pid": 38244,
+  "traceback_in_new_log": false
+}

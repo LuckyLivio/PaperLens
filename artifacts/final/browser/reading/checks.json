@@ -1,0 +1,7 @@
+{
+  "queries": [],
+  "errors": [],
+  "external_requests": [],
+  "status": "fail",
+  "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('button', { name: 'Precision', exact: true })\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('button', { name: 'Precision', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Precision', exact: true })\n    14 × locator resolved to <button disabled type=\"button\" aria-pressed=\"false\" title=\"Rerank candidate evidence using the local cross-encoder\">Precision</button>\n       - unexpected value \"false\"\n"
+}

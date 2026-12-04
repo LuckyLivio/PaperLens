@@ -1,0 +1,14 @@
+{
+  "pilot": {
+    "same_full_top30_order": 31,
+    "same_candidate_set": 35,
+    "same_mrr": 40,
+    "questions": 40
+  },
+  "production": {
+    "same_full_top30_order": 40,
+    "same_candidate_set": 40,
+    "same_mrr": 40,
+    "questions": 40
+  }
+}

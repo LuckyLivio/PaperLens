@@ -1,0 +1,582 @@
+{
+  "mode": "search",
+  "pdf_sha256": "499a1f95e7f291821233351fc6fd1beecce55dbb2cae05bcf7386ab6df6aef89",
+  "steps": [
+    {
+      "name": "Display the cold-parsed public PDF",
+      "status": "pass",
+      "ms": 356
+    },
+    {
+      "name": "Compare same-candidate real Qwen and V2-B scores and locate evidence",
+      "status": "pass",
+      "result": {
+        "question": "How does the coverage mechanism discourage repeating the same content?",
+        "first_ms": 2471.76,
+        "cache_ms": 1.76,
+        "device": "cuda",
+        "serving": {
+          "method": "paperrank-v2-uniform",
+          "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "checkpoint": "selected_random_only.pt",
+          "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "feature_pipeline": "v2",
+          "residual_alpha": 0.08,
+          "network": {
+            "variant": "b",
+            "alpha": 0.08,
+            "width": 64,
+            "projection": 32,
+            "dropout": 0.18,
+            "structure": false,
+            "residual": true
+          },
+          "candidate_profile": "raw",
+          "parser_profile": "f08cb4ac6882ad3034036caf",
+          "embedding_runtime": {
+            "files_sha256": {
+              "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+              "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+              "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            "device": "cuda",
+            "namespace": {
+              "dtype": "torch.bfloat16",
+              "max_tokens": 512,
+              "model": "Qwen/Qwen3-Embedding-0.6B",
+              "pooling": "last_leftpad_norm_fp32_v1",
+              "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+              "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+            }
+          },
+          "document_json_sha256": "811936de34f47a86263e9037c3e5309a0aaa8e1e304c89fd2a0490dedd8ea33d",
+          "candidate_sha256": "27c324f59245622e956903f1ffa5f61ed5f8757597535ae682383e62cfd387ad"
+        },
+        "selected": {
+          "paragraph_id": "p0003-0009",
+          "section_id": "b0003-0002",
+          "section_path": [
+            "2.3 Coverage mechanism"
+          ],
+          "text": "We find it necessary (see section 5) to additionally define a coverage loss to penalize repeatedly attending to the same locations:",
+          "sources": [
+            {
+              "block_id": "b0003-0009",
+              "page_index": 3,
+              "bbox": [
+                0.115,
+                0.724,
+                0.49,
+                0.773
+              ],
+              "coordinate_space": "pdf-rotated-normalized-top-left"
+            }
+          ],
+          "score": 0.6010391116142273,
+          "comparison": {
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          }
+        },
+        "v2": [
+          {
+            "id": "p0005-0008",
+            "score": 0.6136490106582642,
+            "qwen_rank": 2,
+            "v2_rank": 1,
+            "qwen_cosine": 0.5710736513137817,
+            "residual": 0.04257538169622421
+          },
+          {
+            "id": "p0003-0009",
+            "score": 0.6010391116142273,
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          },
+          {
+            "id": "p0003-0008",
+            "score": 0.5608009099960327,
+            "qwen_rank": 7,
+            "v2_rank": 3,
+            "qwen_cosine": 0.49409350752830505,
+            "residual": 0.06670740246772766
+          },
+          {
+            "id": "p0003-0003",
+            "score": 0.550548255443573,
+            "qwen_rank": 3,
+            "v2_rank": 4,
+            "qwen_cosine": 0.5572680830955505,
+            "residual": -0.006719802040606737
+          },
+          {
+            "id": "p0004-0003",
+            "score": 0.5282132625579834,
+            "qwen_rank": 4,
+            "v2_rank": 5,
+            "qwen_cosine": 0.5159448981285095,
+            "residual": 0.01226839143782854
+          },
+          {
+            "id": "p0003-0006",
+            "score": 0.5051017999649048,
+            "qwen_rank": 11,
+            "v2_rank": 6,
+            "qwen_cosine": 0.42969152331352234,
+            "residual": 0.07541029900312424
+          },
+          {
+            "id": "p0004-0005",
+            "score": 0.5007603764533997,
+            "qwen_rank": 5,
+            "v2_rank": 7,
+            "qwen_cosine": 0.5123554468154907,
+            "residual": -0.011595083400607109
+          },
+          {
+            "id": "p0001-0007",
+            "score": 0.4978891909122467,
+            "qwen_rank": 9,
+            "v2_rank": 8,
+            "qwen_cosine": 0.4555933475494385,
+            "residual": 0.04229583591222763
+          },
+          {
+            "id": "p0003-0005",
+            "score": 0.4835642874240875,
+            "qwen_rank": 8,
+            "v2_rank": 9,
+            "qwen_cosine": 0.4635730981826782,
+            "residual": 0.019991185516119003
+          },
+          {
+            "id": "p0003-0011",
+            "score": 0.4770882725715637,
+            "qwen_rank": 6,
+            "v2_rank": 10,
+            "qwen_cosine": 0.5121605396270752,
+            "residual": -0.035072263330221176
+          },
+          {
+            "id": "p0005-0003",
+            "score": 0.466525137424469,
+            "qwen_rank": 14,
+            "v2_rank": 11,
+            "qwen_cosine": 0.39423424005508423,
+            "residual": 0.07229091227054596
+          },
+          {
+            "id": "p0005-0007",
+            "score": 0.44817930459976196,
+            "qwen_rank": 15,
+            "v2_rank": 12,
+            "qwen_cosine": 0.3836376667022705,
+            "residual": 0.06454162299633026
+          },
+          {
+            "id": "p0000-0005",
+            "score": 0.3951926529407501,
+            "qwen_rank": 13,
+            "v2_rank": 13,
+            "qwen_cosine": 0.422434002161026,
+            "residual": -0.027241351082921028
+          },
+          {
+            "id": "p0001-0004",
+            "score": 0.3882567286491394,
+            "qwen_rank": 10,
+            "v2_rank": 14,
+            "qwen_cosine": 0.45164430141448975,
+            "residual": -0.06338758021593094
+          },
+          {
+            "id": "p0004-0001",
+            "score": 0.37869834899902344,
+            "qwen_rank": 17,
+            "v2_rank": 15,
+            "qwen_cosine": 0.3746241331100464,
+            "residual": 0.004074202850461006
+          },
+          {
+            "id": "p0001-0009",
+            "score": 0.3619330823421478,
+            "qwen_rank": 32,
+            "v2_rank": 16,
+            "qwen_cosine": 0.2948320508003235,
+            "residual": 0.06710103154182434
+          },
+          {
+            "id": "p0006-0011",
+            "score": 0.36088037490844727,
+            "qwen_rank": 12,
+            "v2_rank": 17,
+            "qwen_cosine": 0.42967385053634644,
+            "residual": -0.06879346817731857
+          },
+          {
+            "id": "p0002-0004",
+            "score": 0.32634299993515015,
+            "qwen_rank": 44,
+            "v2_rank": 18,
+            "qwen_cosine": 0.249808669090271,
+            "residual": 0.07653434574604034
+          },
+          {
+            "id": "p0005-0005",
+            "score": 0.32369908690452576,
+            "qwen_rank": 30,
+            "v2_rank": 19,
+            "qwen_cosine": 0.29998600482940674,
+            "residual": 0.023713089525699615
+          },
+          {
+            "id": "p0001-0012",
+            "score": 0.31560683250427246,
+            "qwen_rank": 46,
+            "v2_rank": 20,
+            "qwen_cosine": 0.2393973469734192,
+            "residual": 0.07620950043201447
+          },
+          {
+            "id": "p0004-0002",
+            "score": 0.31397518515586853,
+            "qwen_rank": 21,
+            "v2_rank": 21,
+            "qwen_cosine": 0.35256558656692505,
+            "residual": -0.03859039768576622
+          },
+          {
+            "id": "p0002-0013",
+            "score": 0.3128674030303955,
+            "qwen_rank": 47,
+            "v2_rank": 22,
+            "qwen_cosine": 0.2385203242301941,
+            "residual": 0.07434707134962082
+          },
+          {
+            "id": "p0007-0013",
+            "score": 0.3084973096847534,
+            "qwen_rank": 16,
+            "v2_rank": 23,
+            "qwen_cosine": 0.3830280900001526,
+            "residual": -0.07453077286481857
+          },
+          {
+            "id": "p0003-0018",
+            "score": 0.30711132287979126,
+            "qwen_rank": 49,
+            "v2_rank": 24,
+            "qwen_cosine": 0.23012202978134155,
+            "residual": 0.07698927819728851
+          },
+          {
+            "id": "p0007-0012",
+            "score": 0.3052451014518738,
+            "qwen_rank": 18,
+            "v2_rank": 25,
+            "qwen_cosine": 0.37083935737609863,
+            "residual": -0.06559424102306366
+          },
+          {
+            "id": "p0002-0017",
+            "score": 0.2896146774291992,
+            "qwen_rank": 43,
+            "v2_rank": 26,
+            "qwen_cosine": 0.25204649567604065,
+            "residual": 0.037568192929029465
+          },
+          {
+            "id": "p0006-0010",
+            "score": 0.28850841522216797,
+            "qwen_rank": 19,
+            "v2_rank": 27,
+            "qwen_cosine": 0.3577357530593872,
+            "residual": -0.06922733783721924
+          },
+          {
+            "id": "p0008-0006",
+            "score": 0.28644850850105286,
+            "qwen_rank": 23,
+            "v2_rank": 28,
+            "qwen_cosine": 0.340660959482193,
+            "residual": -0.05421244353055954
+          },
+          {
+            "id": "p0007-0009",
+            "score": 0.2843920588493347,
+            "qwen_rank": 20,
+            "v2_rank": 29,
+            "qwen_cosine": 0.355971097946167,
+            "residual": -0.07157904654741287
+          },
+          {
+            "id": "p0002-0015",
+            "score": 0.28388386964797974,
+            "qwen_rank": 50,
+            "v2_rank": 30,
+            "qwen_cosine": 0.22086547315120697,
+            "residual": 0.06301839649677277
+          }
+        ],
+        "qwen": [
+          {
+            "id": "p0003-0009",
+            "score": 0.6580714583396912,
+            "qwen_rank": 1,
+            "v2_rank": 2,
+            "qwen_cosine": 0.6580714583396912,
+            "residual": -0.05703235790133476
+          },
+          {
+            "id": "p0005-0008",
+            "score": 0.5710736513137817,
+            "qwen_rank": 2,
+            "v2_rank": 1,
+            "qwen_cosine": 0.5710736513137817,
+            "residual": 0.04257538169622421
+          },
+          {
+            "id": "p0003-0003",
+            "score": 0.5572680830955505,
+            "qwen_rank": 3,
+            "v2_rank": 4,
+            "qwen_cosine": 0.5572680830955505,
+            "residual": -0.006719802040606737
+          },
+          {
+            "id": "p0004-0003",
+            "score": 0.5159448981285095,
+            "qwen_rank": 4,
+            "v2_rank": 5,
+            "qwen_cosine": 0.5159448981285095,
+            "residual": 0.01226839143782854
+          },
+          {
+            "id": "p0004-0005",
+            "score": 0.5123554468154907,
+            "qwen_rank": 5,
+            "v2_rank": 7,
+            "qwen_cosine": 0.5123554468154907,
+            "residual": -0.011595083400607109
+          },
+          {
+            "id": "p0003-0011",
+            "score": 0.5121605396270752,
+            "qwen_rank": 6,
+            "v2_rank": 10,
+            "qwen_cosine": 0.5121605396270752,
+            "residual": -0.035072263330221176
+          },
+          {
+            "id": "p0003-0008",
+            "score": 0.49409350752830505,
+            "qwen_rank": 7,
+            "v2_rank": 3,
+            "qwen_cosine": 0.49409350752830505,
+            "residual": 0.06670740246772766
+          },
+          {
+            "id": "p0003-0005",
+            "score": 0.4635730981826782,
+            "qwen_rank": 8,
+            "v2_rank": 9,
+            "qwen_cosine": 0.4635730981826782,
+            "residual": 0.019991185516119003
+          },
+          {
+            "id": "p0001-0007",
+            "score": 0.4555933475494385,
+            "qwen_rank": 9,
+            "v2_rank": 8,
+            "qwen_cosine": 0.4555933475494385,
+            "residual": 0.04229583591222763
+          },
+          {
+            "id": "p0001-0004",
+            "score": 0.45164430141448975,
+            "qwen_rank": 10,
+            "v2_rank": 14,
+            "qwen_cosine": 0.45164430141448975,
+            "residual": -0.06338758021593094
+          },
+          {
+            "id": "p0003-0006",
+            "score": 0.42969152331352234,
+            "qwen_rank": 11,
+            "v2_rank": 6,
+            "qwen_cosine": 0.42969152331352234,
+            "residual": 0.07541029900312424
+          },
+          {
+            "id": "p0006-0011",
+            "score": 0.42967385053634644,
+            "qwen_rank": 12,
+            "v2_rank": 17,
+            "qwen_cosine": 0.42967385053634644,
+            "residual": -0.06879346817731857
+          },
+          {
+            "id": "p0000-0005",
+            "score": 0.422434002161026,
+            "qwen_rank": 13,
+            "v2_rank": 13,
+            "qwen_cosine": 0.422434002161026,
+            "residual": -0.027241351082921028
+          },
+          {
+            "id": "p0005-0003",
+            "score": 0.39423424005508423,
+            "qwen_rank": 14,
+            "v2_rank": 11,
+            "qwen_cosine": 0.39423424005508423,
+            "residual": 0.07229091227054596
+          },
+          {
+            "id": "p0005-0007",
+            "score": 0.3836376667022705,
+            "qwen_rank": 15,
+            "v2_rank": 12,
+            "qwen_cosine": 0.3836376667022705,
+            "residual": 0.06454162299633026
+          },
+          {
+            "id": "p0007-0013",
+            "score": 0.3830280900001526,
+            "qwen_rank": 16,
+            "v2_rank": 23,
+            "qwen_cosine": 0.3830280900001526,
+            "residual": -0.07453077286481857
+          },
+          {
+            "id": "p0004-0001",
+            "score": 0.3746241331100464,
+            "qwen_rank": 17,
+            "v2_rank": 15,
+            "qwen_cosine": 0.3746241331100464,
+            "residual": 0.004074202850461006
+          },
+          {
+            "id": "p0007-0012",
+            "score": 0.37083935737609863,
+            "qwen_rank": 18,
+            "v2_rank": 25,
+            "qwen_cosine": 0.37083935737609863,
+            "residual": -0.06559424102306366
+          },
+          {
+            "id": "p0006-0010",
+            "score": 0.3577357530593872,
+            "qwen_rank": 19,
+            "v2_rank": 27,
+            "qwen_cosine": 0.3577357530593872,
+            "residual": -0.06922733783721924
+          },
+          {
+            "id": "p0007-0009",
+            "score": 0.355971097946167,
+            "qwen_rank": 20,
+            "v2_rank": 29,
+            "qwen_cosine": 0.355971097946167,
+            "residual": -0.07157904654741287
+          },
+          {
+            "id": "p0004-0002",
+            "score": 0.35256558656692505,
+            "qwen_rank": 21,
+            "v2_rank": 21,
+            "qwen_cosine": 0.35256558656692505,
+            "residual": -0.03859039768576622
+          },
+          {
+            "id": "p0007-0010",
+            "score": 0.35212165117263794,
+            "qwen_rank": 22,
+            "v2_rank": 32,
+            "qwen_cosine": 0.35212165117263794,
+            "residual": -0.07213176041841507
+          },
+          {
+            "id": "p0008-0006",
+            "score": 0.340660959482193,
+            "qwen_rank": 23,
+            "v2_rank": 28,
+            "qwen_cosine": 0.340660959482193,
+            "residual": -0.05421244353055954
+          },
+          {
+            "id": "p0008-0003",
+            "score": 0.3403552174568176,
+            "qwen_rank": 24,
+            "v2_rank": 37,
+            "qwen_cosine": 0.3403552174568176,
+            "residual": -0.07358532398939133
+          },
+          {
+            "id": "p0008-0008",
+            "score": 0.3380366265773773,
+            "qwen_rank": 25,
+            "v2_rank": 34,
+            "qwen_cosine": 0.3380366265773773,
+            "residual": -0.06474339962005615
+          },
+          {
+            "id": "p0007-0006",
+            "score": 0.3366031348705292,
+            "qwen_rank": 26,
+            "v2_rank": 35,
+            "qwen_cosine": 0.3366031348705292,
+            "residual": -0.06413940340280533
+          },
+          {
+            "id": "p0007-0007",
+            "score": 0.3333550691604614,
+            "qwen_rank": 27,
+            "v2_rank": 39,
+            "qwen_cosine": 0.3333550691604614,
+            "residual": -0.07704998552799225
+          },
+          {
+            "id": "p0006-0009",
+            "score": 0.3208181858062744,
+            "qwen_rank": 28,
+            "v2_rank": 40,
+            "qwen_cosine": 0.3208181858062744,
+            "residual": -0.07723457366228104
+          },
+          {
+            "id": "p0000-0011",
+            "score": 0.3198065757751465,
+            "qwen_rank": 29,
+            "v2_rank": 36,
+            "qwen_cosine": 0.3198065757751465,
+            "residual": -0.05199688300490379
+          },
+          {
+            "id": "p0005-0005",
+            "score": 0.29998600482940674,
+            "qwen_rank": 30,
+            "v2_rank": 19,
+            "qwen_cosine": 0.29998600482940674,
+            "residual": 0.023713089525699615
+          }
+        ]
+      },
+      "ms": 2780
+    },
+    {
+      "name": "No unexpected browser errors or external requests",
+      "status": "pass",
+      "ms": 0
+    }
+  ],
+  "console_errors": [],
+  "expected_errors": [],
+  "external_requests": []
+}

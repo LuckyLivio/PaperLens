@@ -1,0 +1,111 @@
+{
+  "2412.19043": [],
+  "2412.20486": [],
+  "2412.09651": [
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 3,
+      "bbox": [
+        0.125418263364666,
+        0.6370414796501991,
+        0.1375932297851805,
+        0.6528196971194106
+      ],
+      "block_id": "b0003-0004",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 3,
+      "bbox": [
+        0.125418263364666,
+        0.7189970115304338,
+        0.1375932297851805,
+        0.7347752289996453
+      ],
+      "block_id": "b0003-0005",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 6,
+      "bbox": [
+        0.125418263364666,
+        0.13341880396406644,
+        0.1375932297851805,
+        0.14919703049517774
+      ],
+      "block_id": "b0006-0003",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 6,
+      "bbox": [
+        0.12521668648986647,
+        0.15152034755358065,
+        0.137391652910381,
+        0.16729856502279214
+      ],
+      "block_id": "b0006-0004",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 7,
+      "bbox": [
+        0.12521668648986647,
+        0.517600239292151,
+        0.137391652910381,
+        0.5333784567613625
+      ],
+      "block_id": "b0007-0006",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 11,
+      "bbox": [
+        0.125418263364666,
+        0.10890346517624272,
+        0.1375932297851805,
+        0.12468169170735399
+      ],
+      "block_id": "b0011-0002",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 12,
+      "bbox": [
+        0.125418263364666,
+        0.7275845752546195,
+        0.1375932297851805,
+        0.7433627927238309
+      ],
+      "block_id": "b0012-0007",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    },
+    {
+      "origin": "pdf_text_layer",
+      "glyph": "●",
+      "page_index": 12,
+      "bbox": [
+        0.12521668648986647,
+        0.7767578508856412,
+        0.137391652910381,
+        0.7925360683548527
+      ],
+      "block_id": "b0012-0008",
+      "coordinate_space": "pdf-rotated-normalized-top-left"
+    }
+  ],
+  "2309.06983": []
+}

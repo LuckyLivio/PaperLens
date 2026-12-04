@@ -1,0 +1,1960 @@
+{
+  "methods": {
+    "bm25": {
+      "point_coverage_1": 0.6875,
+      "complete_1": 0.5625
+    },
+    "qwen": {
+      "point_coverage_1": 0.53125,
+      "complete_1": 0.375
+    },
+    "v2_uniform": {
+      "point_coverage_1": 0.5,
+      "complete_1": 0.375
+    },
+    "v1_ablated": {
+      "point_coverage_1": 0.40625,
+      "complete_1": 0.3125
+    },
+    "product_quick": {
+      "point_coverage_1": 0.40625,
+      "complete_1": 0.3125
+    },
+    "p10_hybrid": {
+      "point_coverage_1": 0.75,
+      "complete_1": 0.625
+    },
+    "p11_assembly": {
+      "point_coverage_1": 0.71875,
+      "complete_1": 0.625
+    },
+    "final_precision": {
+      "point_coverage_1": 0.75,
+      "complete_1": 0.625
+    },
+    "dev_selected_assembly": {
+      "point_coverage_1": 0.71875,
+      "complete_1": 0.625
+    },
+    "final_precision_assembly": {
+      "point_coverage_1": 0.71875,
+      "complete_1": 0.625
+    },
+    "open_control": {
+      "point_coverage_1": 0.75,
+      "complete_1": 0.625
+    },
+    "open_control_assembly": {
+      "point_coverage_1": 0.71875,
+      "complete_1": 0.625
+    }
+  },
+  "results": {
+    "bm25": [
+      {
+        "qid": "sciegqa-661",
+        "key": "6e4aec86edfc641901",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "718130f30db3a3ffa7",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "973ad7fc3e646ef6b0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "2747e5b0345050774e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "63f8334921a7c7ed23",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "qwen": [
+      {
+        "qid": "sciegqa-661",
+        "key": "884512b2a89688abb0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "c1acecf3505cd601f0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "2f7198c894e94f069e",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "863d328f797f749ead",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "af48e7dbcc2d67ee0f",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "de7770e4d7a8fd2224",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      }
+    ],
+    "v2_uniform": [
+      {
+        "qid": "sciegqa-661",
+        "key": "884512b2a89688abb0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "c1acecf3505cd601f0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "61bc3c32ced2b500fd",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "c1129fe8fe2124d4f6",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "2f7198c894e94f069e",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "863d328f797f749ead",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "af48e7dbcc2d67ee0f",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "de7770e4d7a8fd2224",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      }
+    ],
+    "v1_ablated": [
+      {
+        "qid": "sciegqa-661",
+        "key": "03429b71e9d3d45388",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "c1acecf3505cd601f0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "2f7198c894e94f069e",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "dc3cc22a5064e12c55",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "ceffbd86a32d0f10fe",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "c07160d11615c04fee",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "af48e7dbcc2d67ee0f",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "de7770e4d7a8fd2224",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      }
+    ],
+    "product_quick": [
+      {
+        "qid": "sciegqa-661",
+        "key": "03429b71e9d3d45388",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "c1acecf3505cd601f0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "2f7198c894e94f069e",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "dc3cc22a5064e12c55",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "ceffbd86a32d0f10fe",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "c07160d11615c04fee",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "af48e7dbcc2d67ee0f",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "610174c1ccafbbdd14",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "de7770e4d7a8fd2224",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      }
+    ],
+    "p10_hybrid": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "3fc9cb54d1e7435b98",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "63f8334921a7c7ed23",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "p11_assembly": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "c6b76b5f0bb48fef9b",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "2747e5b0345050774e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "36c120010ffca7a96e",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "final_precision": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "3fc9cb54d1e7435b98",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "63f8334921a7c7ed23",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "dev_selected_assembly": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "c6b76b5f0bb48fef9b",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "2747e5b0345050774e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "36c120010ffca7a96e",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "final_precision_assembly": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "c6b76b5f0bb48fef9b",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "2747e5b0345050774e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "36c120010ffca7a96e",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "open_control": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "b9029a0e046d6c9cbe",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "3fc9cb54d1e7435b98",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "63f8334921a7c7ed23",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ],
+    "open_control_assembly": [
+      {
+        "qid": "sciegqa-661",
+        "key": "b70d6008d435cd867f",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-1237",
+        "key": "291f2247d9774245c0",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-665",
+        "key": "2aad197ba0894fe7b0",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-1586",
+        "key": "aa0185f66e79449929",
+        "covered": [
+          1
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-119",
+        "key": "74004c5d7e0bec6255",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-115",
+        "key": "c6b76b5f0bb48fef9b",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-118",
+        "key": "6a59223dd46b56f7fc",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-116",
+        "key": "fe3b9f13150e27999e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-238",
+        "key": "ac16e8ca1bc42cb46d",
+        "covered": [
+          0,
+          1
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-920",
+        "key": "a1441d438345c80323",
+        "covered": [
+          0
+        ],
+        "coverage": 0.5,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-239",
+        "key": "cabfb70c9783a97fb5",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-921",
+        "key": "2747e5b0345050774e",
+        "covered": [],
+        "coverage": 0.0,
+        "complete": false
+      },
+      {
+        "qid": "sciegqa-256",
+        "key": "6413713675a6e6d2a9",
+        "covered": [
+          0
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-259",
+        "key": "1436d11445c9d9ecc6",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-258",
+        "key": "3a42e3472b194970cd",
+        "covered": [
+          0,
+          1,
+          2
+        ],
+        "coverage": 1.0,
+        "complete": true
+      },
+      {
+        "qid": "sciegqa-257",
+        "key": "36c120010ffca7a96e",
+        "covered": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "coverage": 1.0,
+        "complete": true
+      }
+    ]
+  },
+  "paper_paired_intervals": [
+    {
+      "left": "final_precision",
+      "right": "product_quick",
+      "metric": "coverage",
+      "delta": 0.34375,
+      "ci95": [
+        0.125,
+        0.5625
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "product_quick",
+      "metric": "complete",
+      "delta": 0.3125,
+      "ci95": [
+        0.125,
+        0.5
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "v1_ablated",
+      "metric": "coverage",
+      "delta": 0.34375,
+      "ci95": [
+        0.125,
+        0.5625
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "v1_ablated",
+      "metric": "complete",
+      "delta": 0.3125,
+      "ci95": [
+        0.125,
+        0.5
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "p10_hybrid",
+      "metric": "coverage",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "p10_hybrid",
+      "metric": "complete",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "open_control",
+      "metric": "coverage",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "open_control",
+      "metric": "complete",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "final_precision_assembly",
+      "metric": "coverage",
+      "delta": 0.03125,
+      "ci95": [
+        0.0,
+        0.09375
+      ]
+    },
+    {
+      "left": "final_precision",
+      "right": "final_precision_assembly",
+      "metric": "complete",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

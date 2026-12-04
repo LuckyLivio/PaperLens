@@ -1,0 +1,178 @@
+{
+  "generated_utc": "2026-12-04T04:49:26.806Z",
+  "official_service": "http://127.0.0.1:8765",
+  "historical_suites": [
+    {
+      "file": "bleu/steps.json",
+      "checks": 13
+    },
+    {
+      "file": "rouge/steps.json",
+      "checks": 13
+    },
+    {
+      "file": "depth-preview/live-steps.json",
+      "checks": 5
+    },
+    {
+      "file": "old-hybrid/steps.json",
+      "checks": 5
+    },
+    {
+      "file": "extra/workbench-final12/steps.json",
+      "checks": 12
+    },
+    {
+      "file": "extra/lab-final12/steps.json",
+      "checks": 4
+    },
+    {
+      "file": "extra/annotations-final12/steps.json",
+      "checks": 6
+    },
+    {
+      "file": "extra/upload-final12/upload-steps.json",
+      "checks": 4
+    },
+    {
+      "file": "extra/cold-final12/cold-import-steps.json",
+      "checks": 3
+    },
+    {
+      "file": "extra/cold-final12/cold-search-steps.json",
+      "checks": 3
+    },
+    {
+      "file": "extra/cold-final12/cold-restart-steps.json",
+      "checks": 3
+    }
+  ],
+  "historical_steps_passed": 71,
+  "preview_fault_injection_suites": [
+    {
+      "file": "preview-faults/pending-steps.json",
+      "checks": 3
+    },
+    {
+      "file": "preview-faults/missing-steps.json",
+      "checks": 3
+    },
+    {
+      "file": "preview-faults/persistent-steps.json",
+      "checks": 3
+    },
+    {
+      "file": "preview-faults/transient-steps.json",
+      "checks": 3
+    }
+  ],
+  "preview_fault_injection_steps_passed": 12,
+  "additional_reading_checks": {
+    "linked/depth-q3-after-checks.json": {
+      "list_items": 3,
+      "highlighted_regions": 4
+    },
+    "linked/depth-linked-table.json": {
+      "located_parts": 2
+    },
+    "reading-final/checks.json": [
+      {
+        "query": "What is the size of DA-2K, and what is annotated?",
+        "candidates": 30,
+        "initially_visible": 5,
+        "exported": 10,
+        "requests": 1,
+        "counts_rank": 7,
+        "relation_rank": 8,
+        "list_rank": 3,
+        "located": [
+          {
+            "rank": 7,
+            "id": "p0007-0004",
+            "pages": [
+              8
+            ],
+            "source_blocks": [
+              "b0007-0004"
+            ]
+          },
+          {
+            "rank": 8,
+            "id": "p0006-0013",
+            "pages": [
+              7
+            ],
+            "source_blocks": [
+              "b0006-0013"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "How many images and pixel pairs are in DA-2K?",
+        "candidates": 30,
+        "initially_visible": 5,
+        "exported": 5,
+        "requests": 1,
+        "counts_rank": 2,
+        "relation_rank": 9,
+        "list_rank": 1,
+        "located": [
+          {
+            "rank": 1,
+            "id": "ca-group-p0015-0016",
+            "pages": [
+              16,
+              17
+            ],
+            "source_blocks": [
+              "b0015-0016",
+              "b0015-0017",
+              "b0015-0018",
+              "b0016-0000",
+              "b0016-0001"
+            ]
+          },
+          {
+            "rank": 2,
+            "id": "p0007-0004",
+            "pages": [
+              8
+            ],
+            "source_blocks": [
+              "b0007-0004"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "What type of depth annotations does DA-2K provide?",
+        "candidates": 30,
+        "initially_visible": 5,
+        "exported": 10,
+        "requests": 1,
+        "counts_rank": 14,
+        "relation_rank": 6,
+        "list_rank": 3,
+        "located": [
+          {
+            "rank": 6,
+            "id": "p0006-0013",
+            "pages": [
+              7
+            ],
+            "source_blocks": [
+              "b0006-0013"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Depth Anything V2 is a known development document. These browser checks do not estimate independent retrieval quality.",
+    "Preview-fault scenarios deliberately inject statuses in the browser. Other suites use the actual local service.",
+    "The initial reading/checks.json run observed unavailable Precision while its development selection file was being replaced. reading-final/checks.json records the deployed selection.",
+    "The annotation suite used a temporary library; its labels do not count as student collection."
+  ]
+}

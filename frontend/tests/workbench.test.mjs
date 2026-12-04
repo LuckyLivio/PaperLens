@@ -2,6 +2,29 @@ import { deepEqual, equal, ok, throws } from 'node:assert/strict';
 import { test } from 'node:test';
 import { rotatedRect } from '../src/location.ts';
 import { chartColumns, differenceValues, flattenTable, parseManualRows, parseNumericCell } from '../src/tableData.ts';
+import { preferenceKey, readPreferences } from '../src/workspace.ts';
+
+test('linked evidence requires a current explicit choice while other saved preferences survive migration', t => {
+  const doc = 'a'.repeat(64);
+  const saved = { theme: 'dark', method: 'paperrank-hybrid', recent: [doc], assembly: true };
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: {
+    localStorage: { getItem(key) { equal(key, preferenceKey); return JSON.stringify(saved); } },
+  } });
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'window', previous);
+    else delete globalThis.window;
+  });
+  const migrated = readPreferences();
+  equal(migrated.assembly, false);
+  equal(migrated.theme, 'dark');
+  equal(migrated.method, 'paperrank-hybrid');
+  deepEqual(migrated.recent, [doc]);
+  saved.assemblyPreferenceVersion = 1;
+  equal(readPreferences().assembly, true);
+  saved.assembly = false;
+  equal(readPreferences().assembly, false);
+});
 
 const location = {
   block_id: 'fixture',

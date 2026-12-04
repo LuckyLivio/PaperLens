@@ -1,0 +1,826 @@
+{
+  "rubric_sha256": "43a9c6b52ba0d4756bf95b75854c9f02afb73020b698a6f7d51fc6b9a49bef03",
+  "rows": [
+    {
+      "key": "03429b71e9d3d45388",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-661",
+      "question": "How many hyphens appear in the term describing final project presentations?",
+      "text": "Although Demo Day is graded, the final version of student projects are not due for another week or so. Without “guidance,” students will often not start to work on their projects till the last possible minute. By having Demo Day so far in advance of the final due date, we enable/force students to spread out the work on their projects.",
+      "sources": [
+        {
+          "block_id": "b0012-0002",
+          "page_index": 12,
+          "bbox": [
+            0.131,
+            0.349,
+            0.868,
+            0.45
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "1436d11445c9d9ecc6",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-259",
+      "question": "In the locality-aware store for the line SAM when scanning multiple logical qubit cells for multi-qubit operations, which cells are moved to align with what, and where are the two data cells subsequently stored?",
+      "text": "We can also modify the line SAM to leverage the spatial locality by refining the store procedure when two data cells are sequentially stored in the same bank. If the reference patterns of quantum programs typically have spatial locality, we can expect a set of logical qubits on which a multi-qubit logical operation acts would be spatially close. Since the line SAM can quickly load the data cells in the same line, such data cells should be stored in the same or neighboring lines. In the locality-aware store for the line SAM, when scanning multiple logical qubit cells for multi-qubit operations, the empty cells in which logical qubits are stored are moved to align with the auxiliary line. Then, two data cells are stored in the same line (see the right four figures of Fig. 12b).",
+      "sources": [
+        {
+          "block_id": "b0009-0004",
+          "page_index": 9,
+          "bbox": [
+            0.074,
+            0.5,
+            0.494,
+            0.696
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "2747e5b0345050774e",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-921",
+      "question": "According to the numbered list, what is the sum of the item numbers for 'ID CS 2 word EN' and 'EN CS 2 word ID'?",
+      "text": "In unbalanced code-switching cases—ID CS 1 word EN, ID CS 2 word EN, EN CS 1 word ID, and EN CS 2 word ID—there is an improvement in MOS scores for the CS-TTS Topline model followed by CS-TTS, compared to both baseline models. Specifically, in the ID CS 1 word EN case, the CS-TTS model achieves an MOS score of 3.714, which is higher than CS-TTS Topline at 3.6. However, this 0.114 difference is relatively small and negligible.",
+      "sources": [
+        {
+          "block_id": "b0004-0006",
+          "page_index": 4,
+          "bbox": [
+            0.084,
+            0.586,
+            0.49,
+            0.704
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "291f2247d9774245c0",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-1237",
+      "question": "Across the two excerpts, what two different phrases describe how long until the final version is due?",
+      "text": "Although Demo Day is graded, the final version of student projects are not due for another week or so. Without “guidance,” students will often not start to work on their projects till the last possible minute. By having Demo Day so far in advance of the final due date, we enable/force students to spread out the work on their projects.",
+      "sources": [
+        {
+          "block_id": "b0012-0002",
+          "page_index": 12,
+          "bbox": [
+            0.131,
+            0.349,
+            0.868,
+            0.45
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "2aad197ba0894fe7b0",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-665",
+      "question": "Which single word is split with a hyphen across lines in the Demo Day instructions?",
+      "text": "After another 8 rounds, we are done. B students leave the room. A students go to the front and write down their favorite presentations. B students come back, everyone gathers their stuff, and Demo Day is over. We finish 75 minutes after we start, just like a regular class session.",
+      "sources": [
+        {
+          "block_id": "b0015-0001",
+          "page_index": 15,
+          "bbox": [
+            0.175,
+            0.221,
+            0.824,
+            0.321
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "2f7198c894e94f069e",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-238",
+      "question": "In the described LID, mBERT is trained on how many languages, and token representations are fed into a layer with how many classes?",
+      "text": "The texts in the datasets were tokenized into representations understandable by the mBERT model input. To allow the model to identify the language of each token, every token was labeled as either Indonesian or English. Subsequently, mBERT was fine-tuned using these tokens along with their language labels. A two-dimensional fully connected layer was added to mBERT to classify the language of each token in the input text. This fully connected layer was trained from scratch during the fine-tuning process.",
+      "sources": [
+        {
+          "block_id": "b0003-0003",
+          "page_index": 3,
+          "bbox": [
+            0.084,
+            0.351,
+            0.491,
+            0.482
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "36c120010ffca7a96e",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-257",
+      "question": "Under the resource-restricted scenario, what memory density and execution-time increases are reported for the multiplier and SELECT circuits, respectively?",
+      "text": "Our contributions are as follows:\n• We propose a novel architecture named LSQCA, introducing the concept of register-memory data movements to FTQC floorplan designs.\n• We propose an instruction set architecture of LSQCA and provide designs with CR and SAM. We provide two types of designs compatible with surface-code-based FTQC: point-SAM and line-SAM architectures, exhibiting different characteristics in terms of memory efficiency, latency, and the utilization of access localities.\n• The performance and the execution time overhead of LSQCA are evaluated by numerical simulations with realistic quantum programs and various configurations. The results show that LSQCA achieves higher memory density than conventional floorplans with a negligible or modest increase in execution time.\n• Under a resource-restricted scenario, LSQCA can achieve 87% and 92% memory density at the cost of 6% and 7% increase in execution time for multiplier and SELECT circuits compared to conventional floorplans, respectively, while conventional floorplans demand 50% of memory space to guarantee unit-time access to arbitrary logical qubits.",
+      "sources": [
+        {
+          "block_id": "b0001-0002",
+          "page_index": 1,
+          "bbox": [
+            0.092,
+            0.474,
+            0.32,
+            0.488
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0003",
+          "page_index": 1,
+          "bbox": [
+            0.092,
+            0.495,
+            0.493,
+            0.54
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0004",
+          "page_index": 1,
+          "bbox": [
+            0.092,
+            0.54,
+            0.493,
+            0.63
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0005",
+          "page_index": 1,
+          "bbox": [
+            0.092,
+            0.631,
+            0.494,
+            0.721
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0001-0006",
+          "page_index": 1,
+          "bbox": [
+            0.092,
+            0.722,
+            0.494,
+            0.828
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "3a42e3472b194970cd",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-258",
+      "question": "In the described Fig. 14 setup, for each SAM layout, which ratio is varied, and across what range and increment are the dashed-line points generated?",
+      "text": "The results are summarized in Fig. 14. In addition to the benchmark results, their GEOMEAN is also shown to evaluate the average performance of LSQCA. The horizontal axis represents memory density, and the vertical axis represents the overhead in execution time compared to the conventional floorplan. For each SAM layout, the ratio $f$ is varied from 0 to 1 by 0.05, and these points are connected with dashed lines. Note that the two endpoints $f = 0$ and $f = 1$ correspond to LSQCA without a hybrid floorplan and the baseline in the previous evaluation, respectively.",
+      "sources": [
+        {
+          "block_id": "b0011-0009",
+          "page_index": 11,
+          "bbox": [
+            0.504,
+            0.47,
+            0.924,
+            0.622
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "3fc9cb54d1e7435b98",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-921",
+      "question": "According to the numbered list, what is the sum of the item numbers for 'ID CS 2 word EN' and 'EN CS 2 word ID'?",
+      "text": "4. ID CS 2 word EN: Code-switched text with mostly Indonesian and two English words.",
+      "sources": [
+        {
+          "block_id": "b0002-0018",
+          "page_index": 2,
+          "bbox": [
+            0.54,
+            0.671,
+            0.916,
+            0.7
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "610174c1ccafbbdd14",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-258",
+      "question": "In the described Fig. 14 setup, for each SAM layout, which ratio is varied, and across what range and increment are the dashed-line points generated?",
+      "text": "The results are summarized in Fig. 14. In addition to the benchmark results, their GEOMEAN is also shown to evaluate the average performance of LSQCA. The horizontal axis represents memory density, and the vertical axis represents the overhead in execution time compared to the conventional floorplan. For each SAM layout, the ratio $f$ is varied from 0 to 1 by 0.05, and these points are connected with dashed lines. Note that the two endpoints $f   =   0$ and $f   =   1$ correspond to LSQCA without a hybrid floorplan and the baseline in the previous evaluation, respectively.",
+      "sources": [
+        {
+          "block_id": "b0011-0009",
+          "page_index": 11,
+          "bbox": [
+            0.504,
+            0.47,
+            0.924,
+            0.622
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "61bc3c32ced2b500fd",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-1586",
+      "question": "Across the crops, what exact frequency phrases describe (1) where students sit and (2) how often to practice using the computer to work with data?",
+      "text": "Students work in “Pairs” of two “Partners.” Sometimes, this will be “side-by-side,” each of you with a computer open, each writing code, but talking with each other throughout. Other times, we will “pair program,” meaning just one computer open and both of you collaborating on a single project. You will work with a different partner every class.",
+      "sources": [
+        {
+          "block_id": "b0002-0004",
+          "page_index": 2,
+          "bbox": [
+            0.175,
+            0.445,
+            0.824,
+            0.573
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "63f8334921a7c7ed23",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-257",
+      "question": "Under the resource-restricted scenario, what memory density and execution-time increases are reported for the multiplier and SELECT circuits, respectively?",
+      "text": "• Under a resource-restricted scenario, LSQCA can achieve 87% and 92% memory density at the cost of 6% and 7% increase in execution time for multiplier and SELECT circuits compared to conventional floorplans, respectively, while conventional floorplans demand 50% of memory space to guarantee unit-time access to arbitrary logical qubits.",
+      "sources": [
+        {
+          "block_id": "b0001-0006",
+          "page_index": 1,
+          "bbox": [
+            0.092,
+            0.722,
+            0.494,
+            0.828
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "6413713675a6e6d2a9",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-256",
+      "question": "Which citation numbers support the claim that FTQC surpasses classical computers?",
+      "text": "Fault-tolerant quantum computing (FTQC) is expected to enable faster computation that surpasses classical computers [6], [33], [37], [50], [53], [57], [65]. The major problems in realizing FTQCs are their high error rates and the limited number of available qubits. Quantum error correction (QEC) [56], [60] is a promising solution to reduce error rates by protecting qubits with error-correcting codes. Among the various types of quantum error-correcting codes, surface codes [17], [24], [42] have gained attention due to their high performance and practical implementability. Thus, most FTQC proposals are based on this design [2], [9], [43], [58], [69], and the optimization of quantum algorithms and programs is dedicated to surface-code-based architectures [28], [33], [35], [41], [47], [68]. A drawback of using surface-code-based architecture is the memory overhead required to perform logical operations on the surface-code qubits. Standard logical operations such as lattice surgery and code deformation demand temporal allocations of spatially neighboring surface-code cells as an auxiliary space, which makes the problem of limited qubit counts more serious. Therefore, a strategy to find high-memory-density floorplans for data logical-qubit cells and auxiliary cells is demanded to execute large quantum programs with a small number of qubits, and massive efforts have been paid to find efficient floorplan strategies [7], [8], [22], [44].",
+      "sources": [
+        {
+          "block_id": "b0000-0007",
+          "page_index": 0,
+          "bbox": [
+            0.074,
+            0.757,
+            0.495,
+            0.91
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0000-0008",
+          "page_index": 0,
+          "bbox": [
+            0.504,
+            0.274,
+            0.925,
+            0.485
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "6a59223dd46b56f7fc",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-118",
+      "question": "When autonomously performing decision-tree steps, what three resources does the system utilize?",
+      "text": "The central part of the page displays only a partial representation of the decision tree structure, including nodes requiring manual input, and the final three stages. This should help the user understand the operations performed by the rule engine to determine the main diagnosis. Nevertheless, the system can autonomously perform certain steps in the decision tree, utilizing previously provided information, the formalized coding rules, and inferences derived from the KB.",
+      "sources": [
+        {
+          "block_id": "b0012-0004",
+          "page_index": 12,
+          "bbox": [
+            0.089,
+            0.531,
+            0.909,
+            0.614
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "6e4aec86edfc641901",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-661",
+      "question": "How many hyphens appear in the term describing final project presentations?",
+      "text": "Research projects in statistics and data science classes often work well.1 Rotating one-on-one presentations (ROOOP) can work in any class in which students create a final project. The only necessary requirement is something to show, something around which to center the discussion.",
+      "sources": [
+        {
+          "block_id": "b0011-0003",
+          "page_index": 11,
+          "bbox": [
+            0.13,
+            0.499,
+            0.87,
+            0.599
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "718130f30db3a3ffa7",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-665",
+      "question": "Which single word is split with a hyphen across lines in the Demo Day instructions?",
+      "text": "The best replacement for office hours are Study Halls, 3 hour blocks of time, located in a large space like a dining hall, hosted by a single TF. From my instructions to students and teaching staff:",
+      "sources": [
+        {
+          "block_id": "b0010-0002",
+          "page_index": 10,
+          "bbox": [
+            0.13,
+            0.425,
+            0.868,
+            0.497
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "74004c5d7e0bec6255",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-119",
+      "question": "In the IMCM WUI (Fig. 7), which module selects the two code lists shown in the upper section, and during what process does the central section interact with the user?",
+      "text": "Regarding the second module focused on the identification of the main condition (IMCM) the WUI, illustrated in Fig. 7, consists of three main sections: the upper section displays the two lists of codes (for diagnoses and procedures) selected by the user in the TEM module; the central section interacts with the user during the decision tree process, and the lower section reveals the main diagnosis once it has been identified.",
+      "sources": [
+        {
+          "block_id": "b0011-0009",
+          "page_index": 11,
+          "bbox": [
+            0.089,
+            0.651,
+            0.911,
+            0.736
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "863d328f797f749ead",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-921",
+      "question": "According to the numbered list, what is the sum of the item numbers for 'ID CS 2 word EN' and 'EN CS 2 word ID'?",
+      "text": "6. EN CS 2 word ID: Code-switched text with mostly English and two Indonesian words.",
+      "sources": [
+        {
+          "block_id": "b0002-0020",
+          "page_index": 2,
+          "bbox": [
+            0.54,
+            0.729,
+            0.915,
+            0.758
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "884512b2a89688abb0",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-661",
+      "question": "How many hyphens appear in the term describing final project presentations?",
+      "text": "However, we do grade the quality of the code and the other materials associated with the presentation. This forces students to have completed their projects, even though they have another week or more before the final version is due.",
+      "sources": [
+        {
+          "block_id": "b0012-0004",
+          "page_index": 12,
+          "bbox": [
+            0.131,
+            0.626,
+            0.868,
+            0.699
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "973ad7fc3e646ef6b0",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-116",
+      "question": "In this excerpt, how is the main diagnosis characterized, including its context?",
+      "text": "The main scope of the SISCO.web service, as mentioned above, is to support the coding of SDOs, guiding the physicians to identify and code the main condition, allowing the most appropriate ICD-9-CM codes, and in the future ICD-10 codes. This means that its function is to guide the user before the compilation of the SDOs, to choose and assign appropriate ICD codes to the diagnostic formulations available in medical record documentation collected during patient hospitalization, and, further, to identify among different diagnoses, the main one (Cardillo et al. 2019). Peculiarities of this support system are:",
+      "sources": [
+        {
+          "block_id": "b0003-0003",
+          "page_index": 3,
+          "bbox": [
+            0.089,
+            0.51,
+            0.91,
+            0.627
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "a1441d438345c80323",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-920",
+      "question": "Across how many languages has STEN-TTS shown cross-language adaptation, and which model powers the integrated LID component?",
+      "text": "STEN-TTS [6] is a non-autoregressive multilingual TTS model based on FastSpeech 2. It has demonstrated effective cross-language adaptation across five languages—English, Mandarin, Japanese, Indonesian, and Vietnamese—and is able to utilize short reference speaker audio. While it does not yet support code-switching, its promising cross-language performance and speaker adaptation capabilities make it a promising foundation for building an Indonesian-English code-switching TTS system.",
+      "sources": [
+        {
+          "block_id": "b0000-0013",
+          "page_index": 0,
+          "bbox": [
+            0.509,
+            0.681,
+            0.917,
+            0.812
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "aa0185f66e79449929",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-1586",
+      "question": "Across the crops, what exact frequency phrases describe (1) where students sit and (2) how often to practice using the computer to work with data?",
+      "text": "A working classroom creates a pit of success. Students can’t help but to learn something, even if it is only to practice a skill. (Soccer players practice passing every day. Data scientists should practice using the computer to work with data every day. You can always get better, even at something you already “know” how to do.)",
+      "sources": [
+        {
+          "block_id": "b0005-0006",
+          "page_index": 5,
+          "bbox": [
+            0.131,
+            0.762,
+            0.867,
+            0.807
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0006-0000",
+          "page_index": 6,
+          "bbox": [
+            0.131,
+            0.093,
+            0.869,
+            0.137
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "ac16e8ca1bc42cb46d",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-238",
+      "question": "In the described LID, mBERT is trained on how many languages, and token representations are fed into a layer with how many classes?",
+      "text": "In this study, the LID is developed using fine-tuning with mBERT, trained on 104 languages including Indonesian and English [16]. This choice leverages mBERT's ability to represent tokens from both languages effectively. By finetuning mBERT, token representations are fed into a two-class fully connected layer, distinguishing tokens as either Indonesian or English. This approach ensures robust language classification, critical for accurate phonetization in code-switched contexts.",
+      "sources": [
+        {
+          "block_id": "b0002-0008",
+          "page_index": 2,
+          "bbox": [
+            0.083,
+            0.787,
+            0.491,
+            0.89
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0002-0009",
+          "page_index": 2,
+          "bbox": [
+            0.509,
+            0.09,
+            0.916,
+            0.12
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "af48e7dbcc2d67ee0f",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-256",
+      "question": "Which citation numbers support the claim that FTQC surpasses classical computers?",
+      "text": "Since the advantage of quantum computers is supported by complexity-theoretic speed-up, the evaluation and optimization for FTQC architectures should be focused on typical and bottleneck structures of quantum algorithms for various application targets rather than general programs [5], [8]. Major FTQC applications can fall into two classes. The first class is the analysis of quantum materials, where material structures are typically provided as a matrix called Hamiltonian represented by a linear combination of Pauli operators, i.e., $\\begin{array} { r } { H = \\sum _ { i = 0 } ^ { L - 1 } \\alpha _ { i } P _ { i } } \\end{array}$ with positive coefficients $\\alpha _ { i }$ and Pauli operators $P _ { i } .$ By using a set of techniques known as quantum signal processing and linear combination of unitaries [49], most analysis tasks for Hamiltonian, such as calculating ground energy, simulating dynamics, and other transformations, can be performed by two unitary operations with the following actions [51].",
+      "sources": [
+        {
+          "block_id": "b0003-0004",
+          "page_index": 3,
+          "bbox": [
+            0.074,
+            0.521,
+            0.494,
+            0.762
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "b70d6008d435cd867f",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-661",
+      "question": "How many hyphens appear in the term describing final project presentations?",
+      "text": "Good teaching begins with community. If your students feel that they are part of a community, they will work harder and learn more. There is no single trick which creates a community. Instead, there are one hundred or so tricks, each of which has a small effect on its own. The most important of these are knowing names, cold calling, classroom seating, a shallow learning curve, Recitations, Study Halls and rotating-one-on-one final project presentations. No charisma required.",
+      "sources": [
+        {
+          "block_id": "b0016-0002",
+          "page_index": 16,
+          "bbox": [
+            0.13,
+            0.37,
+            0.871,
+            0.526
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "b9029a0e046d6c9cbe",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-115",
+      "question": "In the item labeled \"3. Data layer\", besides data, what else does it house, and on what is the SISCO.web knowledge base stored?",
+      "text": "3. Data layer: which is mainly devoted to data storage. In fact, it houses not only data but indexes and tables. Here the batch component is aimed to build the data resources, i.e., the SISCO.web knowledge base, which is stored on the Apache Lucene Index.",
+      "sources": [
+        {
+          "block_id": "b0004-0003",
+          "page_index": 4,
+          "bbox": [
+            0.119,
+            0.288,
+            0.909,
+            0.339
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "c07160d11615c04fee",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-921",
+      "question": "According to the numbered list, what is the sum of the item numbers for 'ID CS 2 word EN' and 'EN CS 2 word ID'?",
+      "text": "5. EN CS 1 word ID: Code-switched text with mostly English and one Indonesian word.",
+      "sources": [
+        {
+          "block_id": "b0002-0019",
+          "page_index": 2,
+          "bbox": [
+            0.54,
+            0.7,
+            0.916,
+            0.729
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "c1129fe8fe2124d4f6",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-116",
+      "question": "In this excerpt, how is the main diagnosis characterized, including its context?",
+      "text": "Regarding the second module focused on the identification of the main condition (IMCM) the WUI, illustrated in Fig. 7, consists of three main sections: the upper section displays the two lists of codes (for diagnoses and procedures) selected by the user in the TEM module; the central section interacts with the user during the decision tree process, and the lower section reveals the main diagnosis once it has been identified.",
+      "sources": [
+        {
+          "block_id": "b0011-0009",
+          "page_index": 11,
+          "bbox": [
+            0.089,
+            0.651,
+            0.911,
+            0.736
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "c1acecf3505cd601f0",
+      "paper_id": "2309.06983",
+      "qid": "sciegqa-665",
+      "question": "Which single word is split with a hyphen across lines in the Demo Day instructions?",
+      "text": "Main purpose of Demo Day is to get feedback from your peers so that you can use the next 10 days to make your final submission even better.",
+      "sources": [
+        {
+          "block_id": "b0012-0001",
+          "page_index": 12,
+          "bbox": [
+            0.176,
+            0.276,
+            0.822,
+            0.321
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "c6b76b5f0bb48fef9b",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-115",
+      "question": "In the item labeled \"3. Data layer\", besides data, what else does it house, and on what is the SISCO.web knowledge base stored?",
+      "text": "As shown in Fig. 1, the SISCO.web architecture includes three main layers:\n1. Presentation layer: handling the interactions that users have with the software. Here the web component, has a multi-tier architecture, deployed on a Tomcat web server, offering two web interfaces (WUIs) to support the compilation of SDOs. The WUIs make JSON calls to the Web Services of the underlying levels, which access the data resources built by the batch component. The two WUIs allow for two specific tasks: i) the text encoding WUI (TEM module), which serves as a coding tool, since it allows for searching clinical terms (diagnoses and procedures) and suggests the most appropriate ICD-9-CM codes based on search algorithms and related terms derived from the knowledge base; ii) the identification of the main diagnosis WUI (IMDM module), based on a rule engine that implements a specific decision tree for choosing and coding the main condition among the multiple diagnoses selected in the previous step. These two modules will be described in detail in the following paragraphs.\n2. Application layer: handling the main code definitions and the most basic functions of the developed application. In SISCO.web this layer includes five main functions which will be detailed later (e.g., search, autocomplete, code Details, use of related Terms for improving search, coding rules application through the Drools engine).\n3. Data layer: which is mainly devoted to data storage. In fact, it houses not only data but indexes and tables. Here the batch component is aimed to build the data resources, i.e., the SISCO.web knowledge base, which is stored on the Apache Lucene Index.",
+      "sources": [
+        {
+          "block_id": "b0003-0007",
+          "page_index": 3,
+          "bbox": [
+            0.09,
+            0.813,
+            0.709,
+            0.83
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0003-0008",
+          "page_index": 3,
+          "bbox": [
+            0.122,
+            0.841,
+            0.909,
+            0.908
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0004-0001",
+          "page_index": 4,
+          "bbox": [
+            0.148,
+            0.067,
+            0.91,
+            0.201
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0004-0002",
+          "page_index": 4,
+          "bbox": [
+            0.119,
+            0.21,
+            0.91,
+            0.279
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        },
+        {
+          "block_id": "b0004-0003",
+          "page_index": 4,
+          "bbox": [
+            0.119,
+            0.288,
+            0.909,
+            0.339
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "cabfb70c9783a97fb5",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-239",
+      "question": "In balanced code-switching cases like Half-Half, what metric increases for which models relative to which comparator?",
+      "text": "In balanced code-switching cases like Half-Half, both CS-TTS and CS-TTS Topline models also show increased MOS scores over baseline models, indicating that these models handle language transitions better than baseline models. Overall, CS-TTS and CS-TTS Topline models demonstrate more consistent and superior performance across various language scenarios compared to baseline models.",
+      "sources": [
+        {
+          "block_id": "b0004-0007",
+          "page_index": 4,
+          "bbox": [
+            0.084,
+            0.703,
+            0.49,
+            0.805
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "ceffbd86a32d0f10fe",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-239",
+      "question": "In balanced code-switching cases like Half-Half, what metric increases for which models relative to which comparator?",
+      "text": "In unbalanced code-switching cases—ID CS 1 word EN, ID CS 2 word EN, EN CS 1 word ID, and EN CS 2 word ID—there is an improvement in MOS scores for the CS-TTS Topline model followed by CS-TTS, compared to both baseline models. Specifically, in the ID CS 1 word EN case, the CS-TTS model achieves an MOS score of 3.714, which is higher than CS-TTS Topline at 3.6. However, this 0.114 difference is relatively small and negligible.",
+      "sources": [
+        {
+          "block_id": "b0004-0006",
+          "page_index": 4,
+          "bbox": [
+            0.084,
+            0.586,
+            0.49,
+            0.704
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "dc3cc22a5064e12c55",
+      "paper_id": "2412.19043",
+      "qid": "sciegqa-920",
+      "question": "Across how many languages has STEN-TTS shown cross-language adaptation, and which model powers the integrated LID component?",
+      "text": "To allow for code-switching between Indonesian and English, a model based on STEN-TTS is proposed as shown in Figure 1.",
+      "sources": [
+        {
+          "block_id": "b0001-0006",
+          "page_index": 1,
+          "bbox": [
+            0.509,
+            0.264,
+            0.917,
+            0.31
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "de7770e4d7a8fd2224",
+      "paper_id": "2412.20486",
+      "qid": "sciegqa-257",
+      "question": "Under the resource-restricted scenario, what memory density and execution-time increases are reported for the multiplier and SELECT circuits, respectively?",
+      "text": "In every case, we observed the trade-off relation between memory density and execution time overhead. Compared to the cases of bv, cat, and ghz circuits, the execution time overhead by the hybrid floorplan is modest in the other cases, i.e., adder, multiplier, square root, and SELECT circuits. In the case of the multiplier, square root, and SELECT, the trend of the plots changes at a specific ratio $f .$ In particular, the SELECT circuits show the most drastic trend change at $f = 0 . 9 5$ We expect this is because the control and temporal registers are heavily referenced by many instructions compared to the system register, as observed in Sec. III.",
+      "sources": [
+        {
+          "block_id": "b0011-0010",
+          "page_index": 11,
+          "bbox": [
+            0.504,
+            0.621,
+            0.925,
+            0.788
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    },
+    {
+      "key": "fe3b9f13150e27999e",
+      "paper_id": "2412.09651",
+      "qid": "sciegqa-116",
+      "question": "In this excerpt, how is the main diagnosis characterized, including its context?",
+      "text": "A coded health data record can have a varying number of diagnostic codes. Some authors, considering that there is no uniform definition of “main condition”, noted that one of these diagnoses must be coded as the main condition, known also as “main diagnosis”, “primary diagnosis”, “principal diagnosis or “discharge diagnosis” (Sukanya, 2017).",
+      "sources": [
+        {
+          "block_id": "b0002-0006",
+          "page_index": 2,
+          "bbox": [
+            0.089,
+            0.691,
+            0.909,
+            0.757
+          ],
+          "coordinate_space": "pdf-rotated-normalized-top-left"
+        }
+      ]
+    }
+  ]
+}

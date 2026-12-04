@@ -1,0 +1,242 @@
+{
+  "source": "Assistant reading audit of observed history. Three outputs with non-complete automatic first-region grade per type, selected by deterministic SHA-256 of question IDs. QASPER/SciEGQA published answers checked; BLEU/ROUGE checked against frozen regression source evidence. No model training or fresh human labels.",
+  "items": [
+    {
+      "qid": "sciegqa-1613",
+      "paper_id": "2412.10296",
+      "type": "comparison",
+      "first_id": "p0001-0020",
+      "review": "E",
+      "reason": "Mentions Savage and Jeffrey (1982); gives neither target citation pair nor the 53-year interval.",
+      "published_answers": [
+        "Halmos & Savage by 53 years."
+      ]
+    },
+    {
+      "qid": "1ec0be667a6594eb2e07c50258b120e693e040a8",
+      "paper_id": "1805.11598",
+      "type": "comparison",
+      "first_id": "p0000-0003",
+      "review": "E",
+      "reason": "Says the multilingual model improves on the baseline without describing the monolingual architecture.",
+      "published_answers": [
+        "For each of the shared task languages,  they produced GloVe vectors BIBREF7 from the news, web, and Wikipedia text of the Leipzig Corpora Collection and trained 300-dimensional vectors then reduced them to 100 dimensions with principal component analysis for efficiency.",
+        [
+          " basic model adapts the span-based dependency SRL model of He2017-deepsrl"
+        ],
+        "biLSTM with pre-trained GloVe embeddings."
+      ]
+    },
+    {
+      "qid": "e96b0d64c8d9fdd90235c499bf1ec562d2cbb8b2",
+      "paper_id": "1605.04278",
+      "type": "comparison",
+      "first_id": "p0006-0003",
+      "review": "E",
+      "reason": "Lists performance differences; neither Turbo tagger nor Turbo parser is named.",
+      "published_answers": [
+        [
+          "version 2.2 of the Turbo tagger and Turbo parser BIBREF18"
+        ],
+        [
+          "Turbo tagger",
+          "Turbo parser"
+        ]
+      ]
+    },
+    {
+      "qid": "sciegqa-902",
+      "paper_id": "2412.18823",
+      "type": "compound",
+      "first_id": "p0001-0006",
+      "review": "D",
+      "reason": "Gives 1-cos²(π/p); both end markers are absent.",
+      "published_answers": [
+        "1 − cos^2(π/p); ¢ and $."
+      ]
+    },
+    {
+      "qid": "sciegqa-908",
+      "paper_id": "2412.18955",
+      "type": "compound",
+      "first_id": "p0001-0011",
+      "review": "D",
+      "reason": "States the equality of t-values but omits the four augmentations per anchor.",
+      "published_answers": [
+        "Four times; t_{j,k}=t_{i,k}=0."
+      ]
+    },
+    {
+      "qid": "4e2cb1677df949ee3d1d3cd10962b951da907105",
+      "paper_id": "1808.03986",
+      "type": "compound",
+      "first_id": "p0007-0010",
+      "review": "E",
+      "reason": "Tests how natural outputs sound rather than explaining the image-conditioned LSTM decoder.",
+      "published_answers": [
+        [
+          "Decoder that generates question using an LSTM-based language model"
+        ]
+      ]
+    },
+    {
+      "qid": "f77d7cddef3e021d70e16b9e16cecfd4b8ee80d3",
+      "paper_id": "1606.07947",
+      "type": "definition",
+      "first_id": "p0004-0017",
+      "review": "full",
+      "reason": "Names both benchmark training corpora, WMT 2014 and IWSLT 2015.",
+      "published_answers": [
+        [
+          "WMT 2014",
+          "IWSLT 2015"
+        ],
+        [
+          "IWSLT 2015",
+          " WMT 2014"
+        ]
+      ]
+    },
+    {
+      "qid": "0c247a04f235a4375dd3b0fd0ce8d0ec72ef2256",
+      "paper_id": "1910.12203",
+      "type": "definition",
+      "first_id": "p0002-0020",
+      "review": "E",
+      "reason": "Says scores are macro-averaged but omits precision, recall and F1.",
+      "published_answers": [
+        "Precision and recall for 2-way classification and F1 for 4-way classification.",
+        "Macro-averaged F1-score, macro-averaged precision, macro-averaged recall"
+      ]
+    },
+    {
+      "qid": "4ec538e114356f72ef82f001549accefaf85e99c",
+      "paper_id": "1809.09795",
+      "type": "definition",
+      "first_id": "p0000-0005",
+      "review": "E",
+      "reason": "Mentions modeling morphosyntactic features but gives no concrete feature examples.",
+      "published_answers": [
+        [
+          "all caps",
+          "quotation marks",
+          "emoticons",
+          "emojis",
+          "hashtags"
+        ]
+      ]
+    },
+    {
+      "qid": "sciegqa-58",
+      "paper_id": "2408.14349",
+      "type": "number",
+      "first_id": "p0005-0004",
+      "review": "D",
+      "reason": "Gives citation 15 but omits the later citation 14.",
+      "published_answers": [
+        "15 and 14"
+      ]
+    },
+    {
+      "qid": "sciegqa-158",
+      "paper_id": "2412.13786",
+      "type": "number",
+      "first_id": "ca-group-p0004-0004",
+      "review": "full",
+      "reason": "States the one-source T by D dimension and the alternative 1 by D dimension.",
+      "published_answers": [
+        "R^{T×D} and R^{1×D}."
+      ]
+    },
+    {
+      "qid": "sciegqa-1597",
+      "paper_id": "2407.10577",
+      "type": "number",
+      "first_id": "p0000-0005",
+      "review": "E",
+      "reason": "Announces an expectation formula; its actual expression is absent.",
+      "published_answers": [
+        "p/(1-(1-p)^{n-1})+(p-1)/(n-1)"
+      ]
+    },
+    {
+      "qid": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+      "paper_id": "1901.02262",
+      "type": "procedure",
+      "first_id": "p0006-0013",
+      "review": "full",
+      "reason": "BLEU-1 and ROUGE-L are both listed alongside other metrics.",
+      "published_answers": [
+        [
+          "Rouge-L",
+          "Bleu-1"
+        ]
+      ]
+    },
+    {
+      "qid": "c0dbf3f1957f3bff3ced5b48aff60097f3eac7bb",
+      "paper_id": "1808.07231",
+      "type": "procedure",
+      "first_id": "p0002-0010",
+      "review": "E",
+      "reason": "Names original AUC for validation selection; omits its application to bias evaluation and the false-positive/negative equality differences.",
+      "published_answers": [
+        [
+          "False Positive Equality Difference",
+          "False Negative Equality Difference"
+        ],
+        [
+          "AUC scores on the original test set ",
+          "AUC scores on the unbiased generated test set",
+          "the false positive/negative equality differences proposed in BIBREF1 which aggregates the difference between the overall false positive/negative rate and gender-specific false positive/negative rate"
+        ],
+        [
+          "AUC scores on the original test set (Orig. AUC)",
+          " AUC scores on the unbiased generated test set (Gen. AUC)",
+          "false positive/negative equality differences"
+        ]
+      ]
+    },
+    {
+      "qid": "bleu-clipping",
+      "paper_id": "bleu-acl.pdf",
+      "type": "procedure",
+      "first_id": "p0001-0014",
+      "review": "full",
+      "reason": "Explicitly describes reference maximum and clipping each candidate count.",
+      "published_answers": null
+    },
+    {
+      "qid": "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+      "paper_id": "1906.04571",
+      "type": "reason",
+      "first_id": "p0000-0009",
+      "review": "full",
+      "reason": "Explains that lack of grammatical gender in English undermines transfer to languages with gender agreement.",
+      "published_answers": [
+        "Because, unlike other languages, English does not mark grammatical genders"
+      ]
+    },
+    {
+      "qid": "a0197894ee94b01766fa2051f50f84e16b5c9370",
+      "paper_id": "1606.07947",
+      "type": "reason",
+      "first_id": "p0005-0011",
+      "review": "ambiguous",
+      "reason": "Human QASPER yes/no labels conflict. This excerpt reports similar greedy and beam scores but provides no superiority explanation.",
+      "published_answers": [
+        true,
+        false
+      ]
+    },
+    {
+      "qid": "rouge-weighted-runs",
+      "paper_id": "rouge-acl.pdf",
+      "type": "reason",
+      "first_id": "p0003-0004",
+      "review": "D",
+      "reason": "Explains tracking consecutive runs; omits the superadditive weighting property.",
+      "published_answers": null
+    }
+  ]
+}

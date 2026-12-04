@@ -3,8 +3,8 @@ param([Parameter(Mandatory)][ValidateSet('cold','upload','workbench','lab','anno
 $ErrorActionPreference='Stop'
 $proj = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $cache = if ($env:PAPERLENS_CACHE) {$env:PAPERLENS_CACHE} else { 'E:\PaperLensCache' }
-$runtime = Join-Path $proj ".local\phase11-browser\$Suite-$RunTag"
-$records = Join-Path $proj "artifacts\v5\browser\extra\$Suite-$RunTag"
+$runtime = Join-Path $proj ".local\release-browser\$Suite-$RunTag"
+$records = Join-Path $proj "artifacts\final\browser\extra\$Suite-$RunTag"
 if ((Test-Path -LiteralPath $records) -or (Test-Path -LiteralPath $runtime)) {throw 'Use a new run tag. Existing evidence is preserved.'}
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {throw "Port $Port is in use."}
 New-Item -ItemType Directory -Path $runtime,$records | Out-Null

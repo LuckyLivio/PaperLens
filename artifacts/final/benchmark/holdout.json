@@ -1,0 +1,727 @@
+{
+  "frozen_utc": "2026-12-04T04:36:59+00:00",
+  "source": "https://huggingface.co/datasets/Yuwh07/SciEGQA-Bench/resolve/9bdca77be633cc3259d7e3739d35b38ab00bf5d9/",
+  "revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+  "source_hashes": {
+    "PDF.tar": "d15569aefec7339ebd360a19d946b384b5ced07b8ffda941f0dfa3494b9f7a16",
+    "SciEGQA_Bench.jsonl": "338b701830495b984acca753e5b5065b35a7566c308f2d5c81f76b8401a3053f"
+  },
+  "protocol_sha256": "a13226bba2c61c729f3984637e395ae3944d308253c9618b0b1a03ee6cc556aa",
+  "prior_manifests_sha256": {
+    "artifacts/v4/external_manifest.json": "24a2e34393b657367341e1e5fbff093d92aa8739f55d3804a7d6443f454d92d6",
+    "artifacts/v5/new_manifest.json": "d156ee1db504d402e1f3237176e54e47f2ff81d9535391c7b33fbc788e363c51"
+  },
+  "extension_protocol_sha256": "c1fc876cffba6e216aaf45a0e74be4c16ce9876c46ea24f210d1a4ef51561dd1",
+  "initial_manifest_sha256": "aba1ccdcb681a648e91a975be2a7177e7475a20cdeacc304730cdb37897b9eba",
+  "development_manifest_sha256": "4a1855914cf1b2963dbab6c98e8ce4798edb9e18406ab3bae14fb6348e43b9a3",
+  "development_qids": {
+    "1809.09795": [
+      "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+      "46570c8faaeefecc8232cfc2faab0005faaba35f",
+      "982d375378238d0adbc9a4c987d633ed16b7f98f",
+      "bbdb2942dc6de3d384e3a1b705af996a5341031b",
+      "4ec538e114356f72ef82f001549accefaf85e99c"
+    ],
+    "1810.09774": [
+      "b69897deb5fb80bf2adb44f9cbf6280d747271b3",
+      "ad1f230f10235413d1fe501e414358245b415476",
+      "0a521541b9e2b5c6d64fb08eb318778eba8ac9f7"
+    ],
+    "2002.12328": [
+      "d803b782023553bbf9b36551fbc888ad189b1f29",
+      "fc5f9604c74c9bb804064f315676520937131e17",
+      "b37fd665dfa5fad43977069d5623f4490a979305"
+    ],
+    "1909.09986": [
+      "56a3c9bd74c6573abce3805177cdebf941db0b71",
+      "73cd785d474bae7af974802715ef7ba5468d9139",
+      "65461516098ed63c45a567648e8e47c38ea7e58a",
+      "92d09654011d424cfef5691eec28ee934f88d954",
+      "8a94766f8251fa0bce0e09e5c69ce05761811a62"
+    ],
+    "1910.11769": [
+      "a4e66e842be1438e5cd8d7cb2a2c589f494aee27",
+      "cb78e280e3340b786e81636431834b75824568c3",
+      "2941874356e98eb2832ba22eae9cb08ec8ce0308",
+      "4e50e9965059899d15d3c3a0c0a2d73e0c5802a0",
+      "67d8e50ddcc870db71c94ad0ad7f8a59a6c67ca6"
+    ],
+    "1906.04571": [
+      "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+      "8255f74cae1352e5acb2144fb857758dda69be02",
+      "db62d5d83ec187063b57425affe73fef8733dd28"
+    ],
+    "2001.06286": [
+      "589be705a5cc73a23f30decba23ce58ec39d313b",
+      "6e962f1f23061f738f651177346b38fd440ff480",
+      "594a6bf37eab64a16c6a05c365acc100e38fcff1"
+    ],
+    "1901.02262": [
+      "6ead576ee5813164684a8cdda36e6a8c180455d9",
+      "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+      "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+      "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+      "cb8a6f5c29715619a137e21b54b29e9dd48dad7d"
+    ],
+    "1808.03986": [
+      "4698298d506bef02f02c80465867f2cd12d29182",
+      "4e2cb1677df949ee3d1d3cd10962b951da907105",
+      "9cc0fd3721881bd8e246d20fff5d15bd32365655",
+      "82c4863293a179fe5c0d9a1ff17d224bde952f54",
+      "88d9d32fb7a22943e1f4868263246731a1726e6e"
+    ],
+    "1909.01638": [
+      "c65b6470b7ed0a035548cc08e0bc541c2c4a95a7",
+      "6e2899c444baaeb0469599f65722780894f90f29",
+      "896e99d7f8f957f6217185ff787e94f84c136087"
+    ]
+  },
+  "splits": {
+    "holdout": [
+      {
+        "paper_id": "2412.19043",
+        "pdf_sha256": "35e748b2fa79fc47db3c1fd7da1ef62b9ad730a1f6f2d6230b7ebb4c79103485",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-final\\papers\\2412.19043.pdf",
+        "pages": 6,
+        "title": "Indonesian-English Code-Switching Speech Synthesizer Utilizing Multilingual STEN-TTS and Bert LID",
+        "archive_member": "PDF/eess/2412.19043_Indonesian-English_Code-Switching_Speech_Synthesizer_Utilizing_Multilingual_STEN-TTS_and_Bert_LID.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-238",
+            "text": "In the described LID, mBERT is trained on how many languages, and token representations are fed into a layer with how many classes?",
+            "answer": "104 languages; two classes.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/3/0.0874510,0.7866667,0.4870588,0.8924242",
+                "text": "In this study, the LID is developed using fine-tuning with mBERT, trained on 104 languages including Indonesian and English [16]. This choice leverages mBERT's ability to represent tokens from both languages effectively. By fine- tuning mBERT, token representations are fed into a two-class fully connected layer, distinguishing tokens as either Indonesian or English. This approach ensures robust",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.08745098,
+                  0.786666667,
+                  0.487058824,
+                  0.892424242
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.08745098,
+                      0.786666667,
+                      0.487058824,
+                      0.892424242
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 238
+          },
+          {
+            "id": "sciegqa-920",
+            "text": "Across how many languages has STEN-TTS shown cross-language adaptation, and which model powers the integrated LID component?",
+            "answer": "Five; BERT.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/1/0.5141176,0.8145455,0.9125490,0.8972727",
+                "text": "In this work, we build upon STEN-TTS and integrate a language identification (LID) component using BERT to develop a system capable of synthesizing Indonesian-English code-switching speech. We evaluate the system's performance by analyzing the output speech’s intelligibility and naturalness.",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.5141176470000001,
+                  0.814545455,
+                  0.91254902,
+                  0.897272727
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.5141176470000001,
+                      0.814545455,
+                      0.91254902,
+                      0.897272727
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.19043/1/0.5113725,0.6821212,0.9160784,0.8115152",
+                "text": "STEN-TTS [6] is a non-autoregressive multilingual TTS model based on FastSpeech 2. It has demonstrated effective cross-language adaptation across five languages—English, Mandarin, Japanese, Indonesian, and Vietnamese—and is able to utilize short reference speaker audio. While it does not yet support code-switching, its promising cross-language performance and speaker adaptation capabilities make it a promising foundation for building an Indonesian-English code-switching TTS system.",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.511372549,
+                  0.682121212,
+                  0.916078431,
+                  0.8115151519999999
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.511372549,
+                      0.682121212,
+                      0.916078431,
+                      0.8115151519999999
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 920
+          },
+          {
+            "id": "sciegqa-239",
+            "text": "In balanced code-switching cases like Half-Half, what metric increases for which models relative to which comparator?",
+            "answer": "MOS scores for CS-TTS and CS-TTS Topline over baseline models.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/5/0.0874510,0.7051515,0.4870588,0.8045455",
+                "text": "In balanced code-switching cases like Half-Half, both CS- TTS and CS-TTS Topline models also show increased MOS scores over baseline models, indicating that these models handle language transitions better than baseline models. Overall, CS-TTS and CS-TTS Topline models demonstrate more consistent and superior performance across various language scenarios compared to baseline models.",
+                "annotated_page": 5,
+                "annotated_bbox": [
+                  0.08745098,
+                  0.7051515150000001,
+                  0.487058824,
+                  0.804545455
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 4,
+                    "bbox": [
+                      0.08745098,
+                      0.7051515150000001,
+                      0.487058824,
+                      0.804545455
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 239
+          },
+          {
+            "id": "sciegqa-921",
+            "text": "According to the numbered list, what is the sum of the item numbers for 'ID CS 2 word EN' and 'EN CS 2 word ID'?",
+            "answer": "10",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.19043/3/0.0796078,0.0845455,0.4898039,0.1493939",
+                "text": "Enabling code-switching between Indonesian and English demands adjustments to these components, enabling the model to recognize and process both languages simultaneously.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.079607843,
+                  0.084545455,
+                  0.489803922,
+                  0.14939393899999998
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.079607843,
+                      0.084545455,
+                      0.489803922,
+                      0.14939393899999998
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2412.19043/3/0.5384314,0.6133333,0.9227451,0.7918182",
+                "text": "1. EN: Entirely in English. 2. ID: Entirely in Indonesian. 3. ID CS 1 word EN: Code-switched text with mostly Indonesian and one English word. 4. ID CS 2 word EN: Code-switched text with mostly Indonesian and two English words. 5. EN CS 1 word ID: Code-switched text with mostly English and one Indonesian word. 6. EN CS 2 word ID: Code-switched text with mostly English and two Indonesian words. 7. Half-Half: Mixed code-switched text with equal parts Indonesian and English.",
+                "annotated_page": 3,
+                "annotated_bbox": [
+                  0.538431373,
+                  0.613333333,
+                  0.9227450979999999,
+                  0.791818182
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 2,
+                    "bbox": [
+                      0.538431373,
+                      0.613333333,
+                      0.9227450979999999,
+                      0.791818182
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 921
+          }
+        ]
+      },
+      {
+        "paper_id": "2412.20486",
+        "pdf_sha256": "bb96b755648de5e2433f9ec62a2b92d70491e2e514ced268c817ef90ba76b5e5",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-final\\papers\\2412.20486.pdf",
+        "pages": 17,
+        "title": "LSQCA Resource-Efficient LoadStore Architecture for Limited-Scale Fault-Tolerant Quantum Computing",
+        "archive_member": "PDF/cs/2412.20486_LSQCA_Resource-Efficient_LoadStore_Architecture_for_Limited-Scale_Fault-Tolerant_Quantum_Computing.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-256",
+            "text": "Which citation numbers support the claim that FTQC surpasses classical computers?",
+            "answer": "6, 33, 37, 50, 53, 57, 65",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20486/1/0.0756863,0.7587879,0.4960784,0.9103030",
+                "text": "Fault-tolerant quantum computing (FTQC) is expected to enable faster computation that surpasses classical comput- ers [6], [33], [37], [50], [53], [57], [65]. The major problems in realizing FTQCs are their high error rates and the limited num- ber of available qubits. Quantum error correction (QEC) [56], [60] is a promising solution to reduce error rates by protecting qubits with error-correcting codes. Among the various types of quantum error-correcting codes, surface codes [17], [24], [42] have gained attention due to their high performance and practical implementability. Thus, most FTQC proposals",
+                "annotated_page": 1,
+                "annotated_bbox": [
+                  0.075686275,
+                  0.758787879,
+                  0.49607843100000004,
+                  0.91030303
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 0,
+                    "bbox": [
+                      0.075686275,
+                      0.758787879,
+                      0.49607843100000004,
+                      0.91030303
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 256
+          },
+          {
+            "id": "sciegqa-259",
+            "text": "In the locality-aware store for the line SAM when scanning multiple logical qubit cells for multi-qubit operations, which cells are moved to align with what, and where are the two data cells subsequently stored?",
+            "answer": "Empty cells align with the auxiliary line; same line.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20486/10/0.0784314,0.5009091,0.4909804,0.6951515",
+                "text": "We can also modify the line SAM to leverage the spatial locality by refining the store procedure when two data cells are sequentially stored in the same bank. If the reference patterns of quantum programs typically have spatial locality, we can expect a set of logical qubits on which a multi-qubit logical operation acts would be spatially close. Since the line SAM can quickly load the data cells in the same line, such data cells should be stored in the same or neighboring lines. In the locality-aware store for the line SAM, when scanning multiple logical qubit cells for multi-qubit operations, the empty cells in which logical qubits are stored are moved to align with the auxiliary line. Then, two data cells are stored in the same line (see the right four figures of Fig. 12b).",
+                "annotated_page": 10,
+                "annotated_bbox": [
+                  0.078431373,
+                  0.500909091,
+                  0.490980392,
+                  0.695151515
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 9,
+                    "bbox": [
+                      0.078431373,
+                      0.500909091,
+                      0.490980392,
+                      0.695151515
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 259
+          },
+          {
+            "id": "sciegqa-258",
+            "text": "In the described Fig. 14 setup, for each SAM layout, which ratio is varied, and across what range and increment are the dashed-line points generated?",
+            "answer": "f, from 0 to 1 by 0.05.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20486/12/0.5039216,0.4700000,0.9215686,0.6224242",
+                "text": "The results are summarized in Fig. 14. In addition to the benchmark results, their GEOMEAN is also shown to evaluate the average performance of LSQCA. The horizontal axis represents memory density, and the vertical axis represents the overhead in execution time compared to the conventional floorplan. For each SAM layout, the ratio f is varied from 0 to 1 by 0.05, and these points are connected with dashed lines. Note that the two endpoints f = 0 and f = 1 correspond to LSQCA without a hybrid floorplan and the baseline in the previous evaluation, respectively.",
+                "annotated_page": 12,
+                "annotated_bbox": [
+                  0.503921569,
+                  0.47,
+                  0.921568627,
+                  0.622424242
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 11,
+                    "bbox": [
+                      0.503921569,
+                      0.47,
+                      0.921568627,
+                      0.622424242
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 258
+          },
+          {
+            "id": "sciegqa-257",
+            "text": "Under the resource-restricted scenario, what memory density and execution-time increases are reported for the multiplier and SELECT circuits, respectively?",
+            "answer": "Multiplier: 87% and 6%; SELECT: 92% and 7%.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.20486/2/0.0913725,0.4778788,0.4909804,0.8266667",
+                "text": "Our contributions are as follows: • We propose a novel architecture named LSQCA, intro- ducing the concept of register-memory data movements to FTQC floorplan designs. • We propose an instruction set architecture of LSQCA and provide designs with CR and SAM. We provide two types of designs compatible with surface-code-based FTQC: point-SAM and line-SAM architectures, exhibiting differ- ent characteristics in terms of memory efficiency, latency, and the utilization of access localities. • The performance and the execution time overhead of LSQCA are evaluated by numerical simulations with realistic quantum programs and various configurations. The results show that LSQCA achieves higher memory density than conventional floorplans with a negligible or modest increase in execution time. • Under a resource-restricted scenario, LSQCA can achieve 87% and 92% memory density at the cost of 6% and 7% increase in execution time for multiplier and SELECT circuits compared to conventional floorplans, respectively, while conventional floorplans demand 50% of memory space to guarantee unit-time access to arbitrary logical qubits.",
+                "annotated_page": 2,
+                "annotated_bbox": [
+                  0.09137254900000001,
+                  0.477878788,
+                  0.490980392,
+                  0.8266666669999999
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 1,
+                    "bbox": [
+                      0.09137254900000001,
+                      0.477878788,
+                      0.490980392,
+                      0.8266666669999999
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 257
+          }
+        ]
+      },
+      {
+        "paper_id": "2412.09651",
+        "pdf_sha256": "889ac2fb275ed715f10e36cd903fbad8d193326b3613756d9c95f9f0182d9e97",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-final\\papers\\2412.09651.pdf",
+        "pages": 18,
+        "title": "Assisted morbidity coding the SISCOweb use case for identifying the main diagnosis in Hospital Discharge Records",
+        "archive_member": "PDF/cs/2412.09651_Assisted_morbidity_coding_the_SISCOweb_use_case_for_identifying_the_main_diagnosis_in_Hospital_Discharge_Records.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-119",
+            "text": "In the IMCM WUI (Fig. 7), which module selects the two code lists shown in the upper section, and during what process does the central section interact with the user?",
+            "answer": "TEM module; during the decision tree process.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.09651/12/0.0927046,0.6533637,0.9068924,0.7320410",
+                "text": "Regarding the second module focused on the identification of the main condition (IMCM) the WUI, illustrated in Fig. 7, consists of three main sections: the upper section displays the two lists of codes (for diagnoses and procedures) selected by the user in the TEM module; the central section interacts with the user during the decision tree process, and the lower section reveals the main diagnosis once it has been identified.",
+                "annotated_page": 12,
+                "annotated_bbox": [
+                  0.092704555,
+                  0.65336374,
+                  0.906892382,
+                  0.732041049
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 11,
+                    "bbox": [
+                      0.092704555,
+                      0.65336374,
+                      0.906892382,
+                      0.732041049
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 119
+          },
+          {
+            "id": "sciegqa-115",
+            "text": "In the item labeled \"3. Data layer\", besides data, what else does it house, and on what is the SISCO.web knowledge base stored?",
+            "answer": "Indexes and tables; Apache Lucene Index.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.09651/5/0.1209190,0.2867731,0.9068924,0.3343786",
+                "text": "3. Data layer: which is mainly devoted to data storage. In fact, it houses not only data but indexes and tables. Here the batch component is aimed to build the data resources, i.e., the SISCO.web knowledge base, which is stored on the Apache Lucene Index.",
+                "annotated_page": 5,
+                "annotated_bbox": [
+                  0.120918984,
+                  0.28677309,
+                  0.906892382,
+                  0.33437856299999996
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 4,
+                    "bbox": [
+                      0.120918984,
+                      0.28677309,
+                      0.906892382,
+                      0.33437856299999996
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 115
+          },
+          {
+            "id": "sciegqa-118",
+            "text": "When autonomously performing decision-tree steps, what three resources does the system utilize?",
+            "answer": "Previously provided info, formalized coding rules, KB-derived inferences.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.09651/13/0.0955260,0.5327822,0.9052801,0.6123147",
+                "text": "The central part of the page displays only a partial representation of the decision tree structure, including nodes requiring manual input, and the final three stages. This should help the user understand the operations performed by the rule engine to determine the main diagnosis. Nevertheless, the system can autonomously perform certain steps in the decision tree, utilizing previously provided information, the formalized coding rules, and inferences derived from the KB.",
+                "annotated_page": 13,
+                "annotated_bbox": [
+                  0.095525998,
+                  0.532782212,
+                  0.905280129,
+                  0.612314709
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 12,
+                    "bbox": [
+                      0.095525998,
+                      0.532782212,
+                      0.905280129,
+                      0.612314709
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 118
+          },
+          {
+            "id": "sciegqa-116",
+            "text": "In this excerpt, how is the main diagnosis characterized, including its context?",
+            "answer": "Most serious/resource-intensive during hospitalization or inpatient encounter.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2412.09651/15/0.0955260,0.5287913,0.9040709,0.6741733",
+                "text": "Given this overview, we can state that SISCO.web performances are comparable with most of the mentioned systems. Unlike existing systems and the most recent AI-based coding support, SISCO.web offers dual support. Firstly, it helps in finding the appropriate ICD-9-CM (or in the future ICD-10) code for a diagnosis or procedure by utilizing NLP techniques combined with the application of trustworthy coding rules, which are necessary to know when dealing with the selected classification system. Secondly, it assists in identifying the main diagnosis (the most serious and/or resource- intensive during hospitalization or the inpatient encounter) among multiple diagnoses, which is often a challenging and underestimated task. The advantages of this approach also stem from the integration of decision tree algorithms, which expand the system's functionalities.",
+                "annotated_page": 15,
+                "annotated_bbox": [
+                  0.095525998,
+                  0.528791334,
+                  0.9040709389999999,
+                  0.674173318
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 14,
+                    "bbox": [
+                      0.095525998,
+                      0.528791334,
+                      0.9040709389999999,
+                      0.674173318
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 116
+          }
+        ]
+      },
+      {
+        "paper_id": "2309.06983",
+        "pdf_sha256": "cb054290bb8d29eee4a8d833ad1b9f54b11f21d701583c935c04781470056ca9",
+        "pdf_path": "E:\\PaperLensCache\\pdf-domain-final\\papers\\2309.06983.pdf",
+        "pages": 18,
+        "title": "Creating Community in a Data Science Classroom",
+        "archive_member": "PDF/stat/2309.06983_Creating_Community_in_a_Data_Science_Classroom.pdf",
+        "questions": [
+          {
+            "id": "sciegqa-661",
+            "text": "How many hyphens appear in the term describing final project presentations?",
+            "answer": "Three.",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2309.06983/17/0.1309804,0.3678788,0.8694118,0.5290909",
+                "text": "Good teaching begins with community. If your students feel that they are part of a community, they will work harder and learn more. There is no single trick which creates a community. Instead, there are one hundred or so tricks, each of which has a small eﬀect on its own. The most important of these are knowing names, cold calling, classroom seating, a shallow learning curve, Recitations, Study Halls and rotating-one-on-one ﬁnal project presentations. No charisma required.",
+                "annotated_page": 17,
+                "annotated_bbox": [
+                  0.130980392,
+                  0.367878788,
+                  0.869411765,
+                  0.529090909
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 16,
+                    "bbox": [
+                      0.130980392,
+                      0.367878788,
+                      0.869411765,
+                      0.529090909
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 661
+          },
+          {
+            "id": "sciegqa-1237",
+            "text": "Across the two excerpts, what two different phrases describe how long until the final version is due?",
+            "answer": "another week or more; another week or so",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2309.06983/13/0.1309804,0.6209091,0.8694118,0.8293939",
+                "text": "However, we do grade the quality of the code and the other materials associated with the presentation. This forces students to have completed their projects, even though they have another week or more before the ﬁnal version is due. Arrive a few minutes early. We start on time! If, for some reason, you need to present in the ﬁrst slot, arrive 15 minutes early. Once you arrive, put your stuﬀ (backpack, coat) oﬀto the side of the room. Print your name clearly on the sign up sheet at the front of the room.",
+                "annotated_page": 13,
+                "annotated_bbox": [
+                  0.130980392,
+                  0.620909091,
+                  0.869411765,
+                  0.829393939
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 12,
+                    "bbox": [
+                      0.130980392,
+                      0.620909091,
+                      0.869411765,
+                      0.829393939
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2309.06983/13/0.1219608,0.3472727,0.8725490,0.6093939",
+                "text": "Although Demo Day is graded, the ﬁnal version of student projects are not due for another week or so. Without “guidance,” students will often not start to work on their projects till the last possible minute. By having Demo Day so far in advance of the ﬁnal due date, we enable/force students to spread out the work on their projects. Student presentations themselves are not graded. First, doing so is stressful to students. Second, it is hard for course staﬀto “see” every presentation, at least from start to ﬁnish. Third, because there are so many more students than staﬀ, we inevitably see some students during their ﬁrst presentation and other students for their 7th or 8th. The latter are much smoother and more comfortable than the former, unsurprisingly.",
+                "annotated_page": 13,
+                "annotated_bbox": [
+                  0.121960784,
+                  0.34727272699999995,
+                  0.87254902,
+                  0.609393939
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 12,
+                    "bbox": [
+                      0.121960784,
+                      0.34727272699999995,
+                      0.87254902,
+                      0.609393939
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 1237
+          },
+          {
+            "id": "sciegqa-665",
+            "text": "Which single word is split with a hyphen across lines in the Demo Day instructions?",
+            "answer": "Everything",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2309.06983/12/0.1231373,0.6154545,0.8717647,0.7739394",
+                "text": "The mechanics of the process are outlined in this example e-mail to students, interspersed with my comments. Below are details on the process for Demo Day. But, really, don’t sweat it. Every- thing just sort of works out. Just make sure you bring your (fully charged) laptop. Do not arrive late or points will be deducted.",
+                "annotated_page": 12,
+                "annotated_bbox": [
+                  0.123137255,
+                  0.6154545450000001,
+                  0.871764706,
+                  0.773939394
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 11,
+                    "bbox": [
+                      0.123137255,
+                      0.6154545450000001,
+                      0.871764706,
+                      0.773939394
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 665
+          },
+          {
+            "id": "sciegqa-1586",
+            "text": "Across the crops, what exact frequency phrases describe (1) where students sit and (2) how often to practice using the computer to work with data?",
+            "answer": "each day; every day",
+            "status": "answerable",
+            "evidence": [
+              {
+                "id": "2309.06983/2/0.1333333,0.1412121,0.8749020,0.7436364",
+                "text": "Community starts with names. If two people don’t know each other’s names, then it is hard to say that they really belong to the same “community.” The more that students know each other’s names, the tighter the classroom community will be. Learn all your students’ names. Is that easy? No! But all it takes is time and concentration. Few of us can become more charismatic. All of us can learn our students’ names. Most schools have a system for sharing student photos with their instructors. Make use of it. Of course, students do change their appearance over time. Changes in hair style and color are often tricky. As an instructor, I have two advantages. Since students (see below) sit in the same area of the classroom each day, I can use location as a cue. I can also study students during class while they work on in-class assignments. Use students’ names. Greet them when they come into the lecture hall. Will that freak them out? You bet! But it will also impress them, and please them, although they will never admit that to you. All of us want to be seen. Teach students each other’s names. The typical lecture classroom is a collection of strangers. Students come to class alone. They sit alone, often in the same seat or at least region of the classroom. If they have a friend in the class, they will often come into the class with that friend, sit with that friend, and then leave with that friend, never having interacted with another student in the class. If they have a couple of friends in the class — a common scenario for members of a sports team — they will travel and sit in a pack. They don’t mean to be unfriendly but other students will often perceive them to be. Breaking down these barriers between students is the single most important trick to creating a classroom community.",
+                "annotated_page": 2,
+                "annotated_bbox": [
+                  0.133333333,
+                  0.141212121,
+                  0.8749019610000001,
+                  0.743636364
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 1,
+                    "bbox": [
+                      0.133333333,
+                      0.141212121,
+                      0.8749019610000001,
+                      0.743636364
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "2309.06983/7/0.1298039,0.0857576,0.8670588,0.1384848",
+                "text": "should practice using the computer to work with data every day. You can always get better, even at something you already “know” how to do.)",
+                "annotated_page": 7,
+                "annotated_bbox": [
+                  0.129803922,
+                  0.085757576,
+                  0.867058824,
+                  0.138484848
+                ],
+                "mapping_status": "matched",
+                "locations": [
+                  {
+                    "page_index": 6,
+                    "bbox": [
+                      0.129803922,
+                      0.085757576,
+                      0.867058824,
+                      0.138484848
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source_row_zero_based": 1586
+          }
+        ]
+      }
+    ]
+  }
+}

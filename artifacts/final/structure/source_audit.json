@@ -1,0 +1,225 @@
+[
+  {
+    "paper": "Depth",
+    "blocks": 334,
+    "restored": [
+      {
+        "origin": "pdf_text_layer",
+        "glyph": "•",
+        "page_index": 15,
+        "bbox": [
+          0.22123693329056884,
+          0.7965574168195628,
+          0.2269344953150531,
+          0.8091364388514046
+        ],
+        "block_id": "b0015-0017",
+        "coordinate_space": "pdf-rotated-normalized-top-left",
+        "mineru_text": "(more precise) DIW is very noisy. For most pairs in DIW, we cannot decide the relative depth or hold the opposite opinion as the provided label. This can also be supported by MiDaS [7] that, better and larger models instead perform worse on DIW. In comparison, our DA-2K is precise, because we exclude many hard-to-decide or controversial pairs.",
+        "groups": [
+          {
+            "id": "ca-group-p0015-0016",
+            "parts": 1,
+            "tokens": 285,
+            "section": [
+              "C.2 Comparison with the DIW dataset"
+            ],
+            "blocks": [
+              "b0015-0016",
+              "b0015-0017",
+              "b0015-0018",
+              "b0016-0000",
+              "b0016-0001"
+            ],
+            "text": "Although DIW [11] and our DA-2K use the same annotation format (both sparse pixel pairs, we are inspired by DIW), our proposed DA-2K dataset is better in four aspects:\n• (more precise) DIW is very noisy. For most pairs in DIW, we cannot decide the relative depth or hold the opposite opinion as the provided label. This can also be supported by MiDaS [7] that, better and larger models instead perform worse on DIW. In comparison, our DA-2K is precise, because we exclude many hard-to-decide or controversial pairs.\n• (better organized) DIW randomly downloads images from Flickr, without carefully organizing. This would make users struggle to obtain straightforward insights from the evaluation results. In comparison, our DA-2K organizes all images by application scenarios, and thus can provide results for each individual application scenario.\n• (more diverse) DIW images are typically collected from real life. However, considering the widespread application of MDE models in AIGC [101, 39], we provide additional non-real images, such as AI-generated images, cartoon images, etc..\n• (high-resolution) Most images in DIW have a low resolution of around 300×500, while we provide mostly 1500×2000 high-resolution images."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "paper": "1809.09795",
+    "blocks": 80,
+    "restored": []
+  },
+  {
+    "paper": "1810.09774",
+    "blocks": 117,
+    "restored": []
+  },
+  {
+    "paper": "2002.12328",
+    "blocks": 167,
+    "restored": []
+  },
+  {
+    "paper": "1909.09986",
+    "blocks": 105,
+    "restored": []
+  },
+  {
+    "paper": "1910.11769",
+    "blocks": 124,
+    "restored": []
+  },
+  {
+    "paper": "1906.04571",
+    "blocks": 222,
+    "restored": []
+  },
+  {
+    "paper": "2001.06286",
+    "blocks": 179,
+    "restored": []
+  },
+  {
+    "paper": "1901.02262",
+    "blocks": 296,
+    "restored": []
+  },
+  {
+    "paper": "1808.03986",
+    "blocks": 211,
+    "restored": []
+  },
+  {
+    "paper": "1909.01638",
+    "blocks": 242,
+    "restored": []
+  },
+  {
+    "paper": "1606.07947",
+    "blocks": 258,
+    "restored": []
+  },
+  {
+    "paper": "1909.00091",
+    "blocks": 126,
+    "restored": []
+  },
+  {
+    "paper": "1906.04236",
+    "blocks": 177,
+    "restored": []
+  },
+  {
+    "paper": "1910.12203",
+    "blocks": 99,
+    "restored": []
+  },
+  {
+    "paper": "1808.07231",
+    "blocks": 100,
+    "restored": []
+  },
+  {
+    "paper": "1909.00871",
+    "blocks": 146,
+    "restored": []
+  },
+  {
+    "paper": "1910.01160",
+    "blocks": 68,
+    "restored": []
+  },
+  {
+    "paper": "1602.03483",
+    "blocks": 194,
+    "restored": []
+  },
+  {
+    "paper": "1906.01010",
+    "blocks": 153,
+    "restored": []
+  },
+  {
+    "paper": "1605.04278",
+    "blocks": 158,
+    "restored": []
+  },
+  {
+    "paper": "1611.04234",
+    "blocks": 128,
+    "restored": []
+  },
+  {
+    "paper": "1805.11598",
+    "blocks": 103,
+    "restored": []
+  },
+  {
+    "paper": "1708.05521",
+    "blocks": 103,
+    "restored": []
+  },
+  {
+    "paper": "2003.07568",
+    "blocks": 186,
+    "restored": []
+  },
+  {
+    "paper": "2412.16977",
+    "blocks": 111,
+    "restored": []
+  },
+  {
+    "paper": "2312.12645",
+    "blocks": 123,
+    "restored": []
+  },
+  {
+    "paper": "2412.18823",
+    "blocks": 510,
+    "restored": []
+  },
+  {
+    "paper": "2412.13786",
+    "blocks": 226,
+    "restored": []
+  },
+  {
+    "paper": "2407.10577",
+    "blocks": 104,
+    "restored": []
+  },
+  {
+    "paper": "2412.17966",
+    "blocks": 106,
+    "restored": []
+  },
+  {
+    "paper": "2501.00038",
+    "blocks": 119,
+    "restored": []
+  },
+  {
+    "paper": "2408.14349",
+    "blocks": 248,
+    "restored": []
+  },
+  {
+    "paper": "2412.18955",
+    "blocks": 165,
+    "restored": []
+  },
+  {
+    "paper": "2412.11719",
+    "blocks": 129,
+    "restored": []
+  },
+  {
+    "paper": "2409.14197",
+    "blocks": 81,
+    "restored": []
+  },
+  {
+    "paper": "2412.10296",
+    "blocks": 169,
+    "restored": []
+  },
+  {
+    "paper": "2412.20805",
+    "blocks": 145,
+    "restored": []
+  }
+]

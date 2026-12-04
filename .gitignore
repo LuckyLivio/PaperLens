@@ -73,3 +73,8 @@ artifacts/release/logs/*.log
 # regression captures remain available locally alongside their versioned steps.
 artifacts/v5/browser/regressions/**/*.png
 artifacts/v5/browser/extra/**/*.png
+# Keep representative final screenshots and all recorded browser checks.
+artifacts/final/browser/**/*.png
+!artifacts/final/browser/reading-final/query-*.png
+!artifacts/final/browser/linked/depth-q3-after.png
+!artifacts/final/browser/extra/lab-final12/architecture.png
