@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DocumentSummary, Location, Rect, SearchMethod } from './types.ts';
+import { usesReconstructedInput } from './workspace.ts';
 import './annotation.css';
 
 export type AnnotationRegion = { page_index: number; bbox: Rect };
@@ -247,7 +248,7 @@ function DocumentAnnotations({ docId, methods, method, reconstruction, region, o
       <select id="annotation-method" value={selectedMethod} onChange={event => setRanking(event.target.value)} disabled={busy}>
         {methods.filter(option => option.available).map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
       </select>
-      <p className="muted small">{reconstruction || selectedMethod === 'paperrank-v2-pdf' ? 'Reconstructed' : 'Original'} PDF candidates</p>
+      <p className="muted small">{reconstruction || usesReconstructedInput(selectedMethod) ? 'Reconstructed' : 'Original'} PDF candidates</p>
       {evaluating && <p className="muted small" role="status">Running local retrieval…</p>}
       {notes.map(note => <article className="annotation-note" key={note.id}>
         <h3>{note.question}</h3>

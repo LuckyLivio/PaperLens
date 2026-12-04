@@ -1,5 +1,8 @@
 export const preferenceKey = 'paperlens.workbench.v1';
 export const pdfMethod = 'paperrank-v2-pdf';
+export function usesReconstructedInput(method: string) {
+  return [pdfMethod, 'paperrank-hybrid', 'qwen-hybrid'].includes(method);
+}
 
 export interface WorkspacePreferences {
   theme: 'light' | 'dark';
@@ -58,6 +61,8 @@ const methodLabels: Record<string, string> = {
   'paperrank-v2': 'PaperRank V2',
   'paperrank-v2-uniform': 'PaperRank V2 uniform',
   [pdfMethod]: 'PaperRank V2 PDF',
+  'paperrank-hybrid': 'PaperRank Hybrid · Answer-aware',
+  'qwen-hybrid': 'BM25 + Qwen · Answer-aware control',
 };
 
 export function methodLabel(id: string, fallback?: string) {
@@ -76,6 +81,7 @@ export function methodOptionLabel(id: string, isDefault: boolean, fallback?: str
 }
 
 export function methodGroup(id: string) {
+  if (id === 'paperrank-hybrid' || id === 'qwen-hybrid') return 'Joint reranking · experimental';
   if (id === pdfMethod) return 'PDF policy';
   return id.startsWith('paperrank') || id === 'ablated' ? 'Learned ranking' : 'Baselines';
 }

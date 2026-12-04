@@ -66,7 +66,7 @@ export const api = {
       query: result.query,
       method: result.method,
       profile: result.reconstruction?.mode ?? 'raw',
-      results: result.results.map(({ paragraph_id, score, comparison }) => ({ paragraph_id, score, comparison })),
+      results: result.results.map(({ paragraph_id, score, comparison, retrieval }) => ({ paragraph_id, score, comparison, retrieval })),
     };
     const response = await request(`${documentPath(id)}/export/${format}`, jsonPost(body));
     await save(response, `paperlens-evidence.${format}`);

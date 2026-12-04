@@ -1,0 +1,349 @@
+{
+  "split": "external",
+  "created_utc": "2026-12-04T03:24:04+00:00",
+  "papers": 10,
+  "questions": 39,
+  "methods": {
+    "bm25": {
+      "mrr_at_30": 0.5513532763532764,
+      "hit_at_1": 0.4358974358974359,
+      "hit_at_3": 0.6666666666666666,
+      "hit_at_5": 0.6923076923076923,
+      "recall_at_10": 0.6410256410256411,
+      "recall_at_30": 0.6666666666666666,
+      "candidate_recall": 0.6794871794871795,
+      "candidate_hit": 0.7948717948717948,
+      "multi_complete_at_30": 0.3157894736842105,
+      "multi_questions": 19,
+      "p50_ms": 1.0525000034249388,
+      "p95_ms": 2.4383900039538275
+    },
+    "qwen": {
+      "mrr_at_30": 0.4479659229659229,
+      "hit_at_1": 0.358974358974359,
+      "hit_at_3": 0.5128205128205128,
+      "hit_at_5": 0.5641025641025641,
+      "recall_at_10": 0.5512820512820513,
+      "recall_at_30": 0.6410256410256411,
+      "candidate_recall": 0.7051282051282052,
+      "candidate_hit": 0.7692307692307693,
+      "multi_complete_at_30": 0.3157894736842105,
+      "multi_questions": 19,
+      "p50_ms": 28.23010000429349,
+      "p95_ms": 34.24369000495062
+    },
+    "ablated": {
+      "mrr_at_30": 0.41423668923668927,
+      "hit_at_1": 0.3076923076923077,
+      "hit_at_3": 0.46153846153846156,
+      "hit_at_5": 0.5641025641025641,
+      "recall_at_10": 0.6025641025641025,
+      "recall_at_30": 0.6538461538461539,
+      "candidate_recall": 0.7051282051282052,
+      "candidate_hit": 0.7692307692307693,
+      "multi_complete_at_30": 0.3157894736842105,
+      "multi_questions": 19,
+      "p50_ms": 28.362999997625593,
+      "p95_ms": 34.199459997034865
+    },
+    "uniform": {
+      "mrr_at_30": 0.45838513338513337,
+      "hit_at_1": 0.38461538461538464,
+      "hit_at_3": 0.46153846153846156,
+      "hit_at_5": 0.5897435897435898,
+      "recall_at_10": 0.5641025641025641,
+      "recall_at_30": 0.6538461538461539,
+      "candidate_recall": 0.6794871794871795,
+      "candidate_hit": 0.7692307692307693,
+      "multi_complete_at_30": 0.3157894736842105,
+      "multi_questions": 19,
+      "p50_ms": 29.1499999948428,
+      "p95_ms": 35.2534000063315
+    },
+    "raw_ablated": {
+      "mrr_at_30": 0.404010804010804,
+      "hit_at_1": 0.28205128205128205,
+      "hit_at_3": 0.48717948717948717,
+      "hit_at_5": 0.5641025641025641,
+      "recall_at_10": 0.6025641025641025,
+      "recall_at_30": 0.6538461538461539,
+      "candidate_recall": 0.6923076923076923,
+      "candidate_hit": 0.7435897435897436,
+      "multi_complete_at_30": 0.3157894736842105,
+      "multi_questions": 19,
+      "p50_ms": 28.65639999799896,
+      "p95_ms": 34.520850008993875
+    },
+    "rrf_qwen": {
+      "mrr_at_30": 0.5577285838155404,
+      "hit_at_1": 0.48717948717948717,
+      "hit_at_3": 0.5897435897435898,
+      "hit_at_5": 0.6666666666666666,
+      "recall_at_10": 0.6153846153846154,
+      "recall_at_30": 0.6794871794871795,
+      "candidate_recall": 0.7051282051282052,
+      "candidate_hit": 0.7948717948717948,
+      "multi_complete_at_30": 0.3684210526315789,
+      "multi_questions": 19,
+      "p50_ms": 29.429599999275524,
+      "p95_ms": 35.89331000184757
+    },
+    "ce_qwen": {
+      "mrr_at_30": 0.5865384615384615,
+      "hit_at_1": 0.5128205128205128,
+      "hit_at_3": 0.6410256410256411,
+      "hit_at_5": 0.6666666666666666,
+      "recall_at_10": 0.6538461538461539,
+      "recall_at_30": 0.7051282051282052,
+      "candidate_recall": 0.7051282051282052,
+      "candidate_hit": 0.7948717948717948,
+      "multi_complete_at_30": 0.42105263157894735,
+      "multi_questions": 19,
+      "p50_ms": 384.89800001116237,
+      "p95_ms": 452.5135100018815
+    },
+    "rrf_uniform": {
+      "mrr_at_30": 0.5338522588522588,
+      "hit_at_1": 0.4358974358974359,
+      "hit_at_3": 0.5897435897435898,
+      "hit_at_5": 0.6923076923076923,
+      "recall_at_10": 0.6410256410256411,
+      "recall_at_30": 0.6794871794871795,
+      "candidate_recall": 0.6923076923076923,
+      "candidate_hit": 0.7948717948717948,
+      "multi_complete_at_30": 0.3684210526315789,
+      "multi_questions": 19,
+      "p50_ms": 30.281299987109378,
+      "p95_ms": 36.660270001448225
+    },
+    "ce_uniform": {
+      "mrr_at_30": 0.5871905871905871,
+      "hit_at_1": 0.5128205128205128,
+      "hit_at_3": 0.6410256410256411,
+      "hit_at_5": 0.6666666666666666,
+      "recall_at_10": 0.6538461538461539,
+      "recall_at_30": 0.6923076923076923,
+      "candidate_recall": 0.6923076923076923,
+      "candidate_hit": 0.7948717948717948,
+      "multi_complete_at_30": 0.3684210526315789,
+      "multi_questions": 19,
+      "p50_ms": 382.15670000499813,
+      "p95_ms": 451.4108699935605
+    }
+  },
+  "paper_counts": [
+    {
+      "paper_id": "2412.16977",
+      "questions": 4,
+      "raw_candidates": 32,
+      "candidates": 29,
+      "index_seconds": 3.6724428000015905
+    },
+    {
+      "paper_id": "2312.12645",
+      "questions": 4,
+      "raw_candidates": 21,
+      "candidates": 22,
+      "index_seconds": 0.5155062000048929
+    },
+    {
+      "paper_id": "2412.18823",
+      "questions": 4,
+      "raw_candidates": 117,
+      "candidates": 114,
+      "index_seconds": 0.779644800000824
+    },
+    {
+      "paper_id": "2412.13786",
+      "questions": 4,
+      "raw_candidates": 67,
+      "candidates": 65,
+      "index_seconds": 0.6167484000034165
+    },
+    {
+      "paper_id": "2407.10577",
+      "questions": 4,
+      "raw_candidates": 31,
+      "candidates": 31,
+      "index_seconds": 0.24719159999949625
+    },
+    {
+      "paper_id": "2412.17966",
+      "questions": 4,
+      "raw_candidates": 32,
+      "candidates": 31,
+      "index_seconds": 0.41868090000207303
+    },
+    {
+      "paper_id": "2501.00038",
+      "questions": 3,
+      "raw_candidates": 37,
+      "candidates": 36,
+      "index_seconds": 0.3394082000013441
+    },
+    {
+      "paper_id": "2408.14349",
+      "questions": 4,
+      "raw_candidates": 151,
+      "candidates": 149,
+      "index_seconds": 0.7235988000029465
+    },
+    {
+      "paper_id": "2412.18955",
+      "questions": 4,
+      "raw_candidates": 41,
+      "candidates": 40,
+      "index_seconds": 0.4927467000015895
+    },
+    {
+      "paper_id": "2412.11719",
+      "questions": 4,
+      "raw_candidates": 98,
+      "candidates": 49,
+      "index_seconds": 0.6733281000051647
+    }
+  ],
+  "joint_encoder": {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "files_sha256": {
+      "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+      "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+      "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+      "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+    "max_length": 1024,
+    "batch_size": 8,
+    "padding": "left",
+    "attention": "sdpa",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "score": "last_position_logit_yes_minus_no_fp32_v1",
+    "loaded": true,
+    "load_seconds": 1.5959064999988186,
+    "last_score_seconds": 0.3352299999969546,
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "process_peak_allocated_bytes": 2756482048
+  },
+  "encoder": {
+    "load_seconds": 1.9966177999958745,
+    "lookup_seconds": 0.1464013999720919,
+    "inference_seconds": 6.756767400001991,
+    "cache_hits": 11416,
+    "cache_misses": 821
+  },
+  "candidate_overlap_jaccard": {
+    "30": 0.9178869570235795
+  },
+  "paired_cluster_bootstrap": [
+    {
+      "left": "ce_uniform",
+      "right": "raw_ablated",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.18317978317978317,
+      "ci95": [
+        0.09578449328449329,
+        0.2740183792815372
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_uniform",
+      "right": "ablated",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.17295389795389796,
+      "ci95": [
+        0.08923011363636364,
+        0.2642864699114699
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_uniform",
+      "right": "ce_qwen",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.0006521256521256521,
+      "ci95": [
+        0.0,
+        0.0016091364775575297
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_uniform",
+      "right": "rrf_uniform",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.053338328338328335,
+      "ci95": [
+        0.002558112026862026,
+        0.10702546296296295
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_qwen",
+      "right": "rrf_qwen",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.028809877722921203,
+      "ci95": [
+        -0.02762515262515263,
+        0.08902328284479315
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "rrf_uniform",
+      "right": "rrf_qwen",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": -0.023876324963281483,
+      "ci95": [
+        -0.06969111969111969,
+        0.015083788996832475
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "rrf_qwen",
+      "right": "qwen",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.10976266084961739,
+      "ci95": [
+        0.05822352878602878,
+        0.166282266101345
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "rrf_uniform",
+      "right": "uniform",
+      "papers": 10,
+      "questions": 39,
+      "mrr_delta": 0.07546712546712547,
+      "ci95": [
+        0.04116071428571429,
+        0.11600901054848423
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "split": "smoke",
+  "created_utc": "2026-12-04T03:25:06+00:00",
+  "papers": 2,
+  "questions": 7,
+  "methods": {
+    "bm25": {
+      "mrr_at_30": 0.7914285714285715,
+      "hit_at_1": 0.7142857142857143,
+      "hit_at_3": 0.8571428571428571,
+      "hit_at_5": 0.8571428571428571,
+      "recall_at_10": 0.6428571428571429,
+      "recall_at_30": 0.9523809523809523,
+      "candidate_recall": 0.9523809523809523,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 0.8,
+      "multi_questions": 5,
+      "p50_ms": 1.273499998205807,
+      "p95_ms": 1.755540000158362
+    },
+    "qwen": {
+      "mrr_at_30": 0.5171335200746966,
+      "hit_at_1": 0.42857142857142855,
+      "hit_at_3": 0.42857142857142855,
+      "hit_at_5": 0.7142857142857143,
+      "recall_at_10": 0.6547619047619048,
+      "recall_at_30": 0.9523809523809523,
+      "candidate_recall": 0.9523809523809523,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 0.8,
+      "multi_questions": 5,
+      "p50_ms": 5.4792000009911135,
+      "p95_ms": 11.713899995083915
+    },
+    "ablated": {
+      "mrr_at_30": 0.3168934240362811,
+      "hit_at_1": 0.14285714285714285,
+      "hit_at_3": 0.42857142857142855,
+      "hit_at_5": 0.42857142857142855,
+      "recall_at_10": 0.7142857142857143,
+      "recall_at_30": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 1.0,
+      "multi_questions": 5,
+      "p50_ms": 5.765000001701992,
+      "p95_ms": 11.65222999406978
+    },
+    "uniform": {
+      "mrr_at_30": 0.48400488400488406,
+      "hit_at_1": 0.42857142857142855,
+      "hit_at_3": 0.42857142857142855,
+      "hit_at_5": 0.5714285714285714,
+      "recall_at_10": 0.5119047619047619,
+      "recall_at_30": 0.8571428571428571,
+      "candidate_recall": 0.9285714285714286,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 0.8,
+      "multi_questions": 5,
+      "p50_ms": 6.9451000017579645,
+      "p95_ms": 12.692709995462787
+    },
+    "raw_ablated": {
+      "mrr_at_30": 0.3123582766439909,
+      "hit_at_1": 0.14285714285714285,
+      "hit_at_3": 0.42857142857142855,
+      "hit_at_5": 0.42857142857142855,
+      "recall_at_10": 0.7142857142857143,
+      "recall_at_30": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 1.0,
+      "multi_questions": 5,
+      "p50_ms": 5.681599999661557,
+      "p95_ms": 11.589779998757871
+    },
+    "rrf_qwen": {
+      "mrr_at_30": 0.662280701754386,
+      "hit_at_1": 0.5714285714285714,
+      "hit_at_3": 0.7142857142857143,
+      "hit_at_5": 0.8571428571428571,
+      "recall_at_10": 0.7857142857142857,
+      "recall_at_30": 0.9523809523809523,
+      "candidate_recall": 0.9523809523809523,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 0.8,
+      "multi_questions": 5,
+      "p50_ms": 6.739399999787565,
+      "p95_ms": 13.363059992843768
+    },
+    "ce_qwen": {
+      "mrr_at_30": 0.8571428571428571,
+      "hit_at_1": 0.7142857142857143,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_10": 0.9523809523809523,
+      "recall_at_30": 0.9523809523809523,
+      "candidate_recall": 0.9523809523809523,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 0.8,
+      "multi_questions": 5,
+      "p50_ms": 410.6804000039119,
+      "p95_ms": 2477.9606900003255
+    },
+    "rrf_uniform": {
+      "mrr_at_30": 0.6691176470588235,
+      "hit_at_1": 0.5714285714285714,
+      "hit_at_3": 0.7142857142857143,
+      "hit_at_5": 0.7142857142857143,
+      "recall_at_10": 0.7142857142857143,
+      "recall_at_30": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 1.0,
+      "multi_questions": 5,
+      "p50_ms": 8.15359999978682,
+      "p95_ms": 14.338999993196916
+    },
+    "ce_uniform": {
+      "mrr_at_30": 0.8571428571428571,
+      "hit_at_1": 0.7142857142857143,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_10": 0.9523809523809523,
+      "recall_at_30": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_hit": 1.0,
+      "multi_complete_at_30": 1.0,
+      "multi_questions": 5,
+      "p50_ms": 307.77350001153536,
+      "p95_ms": 414.1413100034697
+    }
+  },
+  "paper_counts": [
+    {
+      "paper_id": "bleu-acl.pdf",
+      "questions": 4,
+      "raw_candidates": 71,
+      "candidates": 70,
+      "index_seconds": 0.04838610000297194
+    },
+    {
+      "paper_id": "rouge-acl.pdf",
+      "questions": 3,
+      "raw_candidates": 61,
+      "candidates": 62,
+      "index_seconds": 0.08013850000133971
+    }
+  ],
+  "joint_encoder": {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "files_sha256": {
+      "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+      "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+      "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+      "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+    "max_length": 1024,
+    "batch_size": 8,
+    "padding": "left",
+    "attention": "sdpa",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "score": "last_position_logit_yes_minus_no_fp32_v1",
+    "loaded": true,
+    "load_seconds": 1.7927100999950198,
+    "last_score_seconds": 0.4050262000018847,
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "process_peak_allocated_bytes": 1334112768
+  },
+  "encoder": {
+    "load_seconds": 0.0,
+    "lookup_seconds": 0.059981099984725006,
+    "inference_seconds": 0.0,
+    "cache_hits": 2597,
+    "cache_misses": 0
+  },
+  "candidate_overlap_jaccard": {
+    "30": 0.9025450356095518
+  },
+  "paired_cluster_bootstrap": [
+    {
+      "left": "ce_uniform",
+      "right": "raw_ablated",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.5447845804988661,
+      "ci95": [
+        0.5089285714285714,
+        0.5925925925925926
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_uniform",
+      "right": "ablated",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.5402494331065759,
+      "ci95": [
+        0.5089285714285714,
+        0.582010582010582
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_uniform",
+      "right": "ce_qwen",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_uniform",
+      "right": "rrf_uniform",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.1880252100840336,
+      "ci95": [
+        0.125,
+        0.23529411764705882
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "ce_qwen",
+      "right": "rrf_qwen",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.1948621553884712,
+      "ci95": [
+        0.05555555555555558,
+        0.2993421052631579
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "rrf_uniform",
+      "right": "rrf_qwen",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.006836945304437569,
+      "ci95": [
+        -0.06944444444444443,
+        0.06404798761609908
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "rrf_qwen",
+      "right": "qwen",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.1451471816796894,
+      "ci95": [
+        0.03317423460612315,
+        0.29444444444444445
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    },
+    {
+      "left": "rrf_uniform",
+      "right": "uniform",
+      "papers": 2,
+      "questions": 7,
+      "mrr_delta": 0.18511276305393953,
+      "ci95": [
+        0.09269733534439417,
+        0.30833333333333335
+      ],
+      "replicates": 10000,
+      "cluster_key": "paper_id"
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "scope": "Library.search wall time, excluding HTTP/queue/parser. Default raw V1; reconstructed hybrids. Fresh process for each method and cache scenario. Results cache starts empty. Warm miss excludes first query; includes first access to later documents. New-paper scenario uses a separate empty vector store for the first development question.",
+  "methods": {
+    "ablated": {
+      "existing_vectors": {
+        "questions": 40,
+        "first_miss_ms": 497.75,
+        "warm_miss_ms": {
+          "p50": 5.9,
+          "p95": 12.975
+        },
+        "result_cache_hit_ms": {
+          "p50": 0.7,
+          "p95": 0.8459999999999996
+        },
+        "peak_cuda_allocated_bytes": 0,
+        "embedding_timing": {
+          "load_seconds": 0.0,
+          "lookup_seconds": 0.07234150000294903,
+          "inference_seconds": 0.0,
+          "cache_hits": 2703,
+          "cache_misses": 0
+        },
+        "rows": [
+          {
+            "paper_id": "1809.09795",
+            "question_id": "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+            "miss_ms": 497.75,
+            "hit_ms": 0.96
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "46570c8faaeefecc8232cfc2faab0005faaba35f",
+            "miss_ms": 5.12,
+            "hit_ms": 0.73
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "982d375378238d0adbc9a4c987d633ed16b7f98f",
+            "miss_ms": 4.97,
+            "hit_ms": 0.73
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "bbdb2942dc6de3d384e3a1b705af996a5341031b",
+            "miss_ms": 4.73,
+            "hit_ms": 0.69
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "4ec538e114356f72ef82f001549accefaf85e99c",
+            "miss_ms": 4.67,
+            "hit_ms": 0.67
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "b69897deb5fb80bf2adb44f9cbf6280d747271b3",
+            "miss_ms": 10.64,
+            "hit_ms": 0.69
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "ad1f230f10235413d1fe501e414358245b415476",
+            "miss_ms": 4.99,
+            "hit_ms": 0.68
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "0a521541b9e2b5c6d64fb08eb318778eba8ac9f7",
+            "miss_ms": 4.92,
+            "hit_ms": 0.68
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "d803b782023553bbf9b36551fbc888ad189b1f29",
+            "miss_ms": 13.2,
+            "hit_ms": 0.76
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "fc5f9604c74c9bb804064f315676520937131e17",
+            "miss_ms": 5.93,
+            "hit_ms": 0.68
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "b37fd665dfa5fad43977069d5623f4490a979305",
+            "miss_ms": 6.4,
+            "hit_ms": 0.69
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "56a3c9bd74c6573abce3805177cdebf941db0b71",
+            "miss_ms": 9.03,
+            "hit_ms": 0.81
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "73cd785d474bae7af974802715ef7ba5468d9139",
+            "miss_ms": 5.43,
+            "hit_ms": 0.7
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "65461516098ed63c45a567648e8e47c38ea7e58a",
+            "miss_ms": 4.87,
+            "hit_ms": 0.7
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "92d09654011d424cfef5691eec28ee934f88d954",
+            "miss_ms": 4.94,
+            "hit_ms": 0.67
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "8a94766f8251fa0bce0e09e5c69ce05761811a62",
+            "miss_ms": 4.86,
+            "hit_ms": 0.65
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "a4e66e842be1438e5cd8d7cb2a2c589f494aee27",
+            "miss_ms": 11.41,
+            "hit_ms": 0.78
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "cb78e280e3340b786e81636431834b75824568c3",
+            "miss_ms": 4.73,
+            "hit_ms": 0.69
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "2941874356e98eb2832ba22eae9cb08ec8ce0308",
+            "miss_ms": 4.54,
+            "hit_ms": 0.68
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "4e50e9965059899d15d3c3a0c0a2d73e0c5802a0",
+            "miss_ms": 4.57,
+            "hit_ms": 0.67
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "67d8e50ddcc870db71c94ad0ad7f8a59a6c67ca6",
+            "miss_ms": 4.58,
+            "hit_ms": 0.73
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+            "miss_ms": 12.55,
+            "hit_ms": 0.7
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "8255f74cae1352e5acb2144fb857758dda69be02",
+            "miss_ms": 7.31,
+            "hit_ms": 0.72
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "db62d5d83ec187063b57425affe73fef8733dd28",
+            "miss_ms": 6.17,
+            "hit_ms": 0.78
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "589be705a5cc73a23f30decba23ce58ec39d313b",
+            "miss_ms": 12.19,
+            "hit_ms": 0.75
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "6e962f1f23061f738f651177346b38fd440ff480",
+            "miss_ms": 6.38,
+            "hit_ms": 0.73
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "594a6bf37eab64a16c6a05c365acc100e38fcff1",
+            "miss_ms": 5.96,
+            "hit_ms": 0.7
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+            "miss_ms": 15.12,
+            "hit_ms": 0.75
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+            "miss_ms": 6.18,
+            "hit_ms": 0.74
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+            "miss_ms": 6.15,
+            "hit_ms": 0.98
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+            "miss_ms": 5.9,
+            "hit_ms": 0.69
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "cb8a6f5c29715619a137e21b54b29e9dd48dad7d",
+            "miss_ms": 5.96,
+            "hit_ms": 0.67
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "4698298d506bef02f02c80465867f2cd12d29182",
+            "miss_ms": 12.95,
+            "hit_ms": 0.71
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "4e2cb1677df949ee3d1d3cd10962b951da907105",
+            "miss_ms": 5.45,
+            "hit_ms": 0.68
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "9cc0fd3721881bd8e246d20fff5d15bd32365655",
+            "miss_ms": 5.57,
+            "hit_ms": 0.71
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "82c4863293a179fe5c0d9a1ff17d224bde952f54",
+            "miss_ms": 5.92,
+            "hit_ms": 0.76
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "88d9d32fb7a22943e1f4868263246731a1726e6e",
+            "miss_ms": 5.84,
+            "hit_ms": 0.84
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "c65b6470b7ed0a035548cc08e0bc541c2c4a95a7",
+            "miss_ms": 11.97,
+            "hit_ms": 0.74
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "6e2899c444baaeb0469599f65722780894f90f29",
+            "miss_ms": 5.74,
+            "hit_ms": 0.69
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "896e99d7f8f957f6217185ff787e94f84c136087",
+            "miss_ms": 5.81,
+            "hit_ms": 0.67
+          }
+        ]
+      },
+      "new_paper": {
+        "questions": 1,
+        "first_miss_ms": 6812.93,
+        "warm_miss_ms": null,
+        "result_cache_hit_ms": {
+          "p50": 0.8,
+          "p95": 0.8
+        },
+        "peak_cuda_allocated_bytes": 1447743488,
+        "embedding_timing": {
+          "load_seconds": 2.032034800002293,
+          "lookup_seconds": 0.002632900002936367,
+          "inference_seconds": 1.582173699993291,
+          "cache_hits": 0,
+          "cache_misses": 35
+        },
+        "rows": [
+          {
+            "paper_id": "1809.09795",
+            "question_id": "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+            "miss_ms": 6812.93,
+            "hit_ms": 0.8
+          }
+        ]
+      }
+    },
+    "qwen-hybrid": {
+      "existing_vectors": {
+        "questions": 40,
+        "first_miss_ms": 6588.58,
+        "warm_miss_ms": {
+          "p50": 367.92,
+          "p95": 490.885
+        },
+        "result_cache_hit_ms": {
+          "p50": 1.5550000000000002,
+          "p95": 1.9544999999999997
+        },
+        "peak_cuda_allocated_bytes": 1360937984,
+        "embedding_timing": {
+          "load_seconds": 0.0,
+          "lookup_seconds": 0.10267210000893101,
+          "inference_seconds": 0.0,
+          "cache_hits": 2621,
+          "cache_misses": 0
+        },
+        "rows": [
+          {
+            "paper_id": "1809.09795",
+            "question_id": "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+            "miss_ms": 6588.58,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "46570c8faaeefecc8232cfc2faab0005faaba35f",
+            "miss_ms": 342.29,
+            "hit_ms": 1.52
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "982d375378238d0adbc9a4c987d633ed16b7f98f",
+            "miss_ms": 334.42,
+            "hit_ms": 1.5
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "bbdb2942dc6de3d384e3a1b705af996a5341031b",
+            "miss_ms": 335.45,
+            "hit_ms": 1.49
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "4ec538e114356f72ef82f001549accefaf85e99c",
+            "miss_ms": 302.61,
+            "hit_ms": 1.95
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "b69897deb5fb80bf2adb44f9cbf6280d747271b3",
+            "miss_ms": 367.92,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "ad1f230f10235413d1fe501e414358245b415476",
+            "miss_ms": 348.3,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "0a521541b9e2b5c6d64fb08eb318778eba8ac9f7",
+            "miss_ms": 346.67,
+            "hit_ms": 1.51
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "d803b782023553bbf9b36551fbc888ad189b1f29",
+            "miss_ms": 483.36,
+            "hit_ms": 2.07
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "fc5f9604c74c9bb804064f315676520937131e17",
+            "miss_ms": 503.71,
+            "hit_ms": 1.54
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "b37fd665dfa5fad43977069d5623f4490a979305",
+            "miss_ms": 512.44,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "56a3c9bd74c6573abce3805177cdebf941db0b71",
+            "miss_ms": 395.71,
+            "hit_ms": 1.75
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "73cd785d474bae7af974802715ef7ba5468d9139",
+            "miss_ms": 401.0,
+            "hit_ms": 1.57
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "65461516098ed63c45a567648e8e47c38ea7e58a",
+            "miss_ms": 347.18,
+            "hit_ms": 1.59
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "92d09654011d424cfef5691eec28ee934f88d954",
+            "miss_ms": 427.97,
+            "hit_ms": 1.81
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "8a94766f8251fa0bce0e09e5c69ce05761811a62",
+            "miss_ms": 395.53,
+            "hit_ms": 1.58
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "a4e66e842be1438e5cd8d7cb2a2c589f494aee27",
+            "miss_ms": 220.78,
+            "hit_ms": 1.49
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "cb78e280e3340b786e81636431834b75824568c3",
+            "miss_ms": 206.98,
+            "hit_ms": 1.56
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "2941874356e98eb2832ba22eae9cb08ec8ce0308",
+            "miss_ms": 211.52,
+            "hit_ms": 1.7
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "4e50e9965059899d15d3c3a0c0a2d73e0c5802a0",
+            "miss_ms": 210.99,
+            "hit_ms": 2.04
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "67d8e50ddcc870db71c94ad0ad7f8a59a6c67ca6",
+            "miss_ms": 212.84,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+            "miss_ms": 406.43,
+            "hit_ms": 1.5
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "8255f74cae1352e5acb2144fb857758dda69be02",
+            "miss_ms": 367.78,
+            "hit_ms": 1.53
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "db62d5d83ec187063b57425affe73fef8733dd28",
+            "miss_ms": 378.89,
+            "hit_ms": 1.49
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "589be705a5cc73a23f30decba23ce58ec39d313b",
+            "miss_ms": 403.69,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "6e962f1f23061f738f651177346b38fd440ff480",
+            "miss_ms": 400.05,
+            "hit_ms": 1.56
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "594a6bf37eab64a16c6a05c365acc100e38fcff1",
+            "miss_ms": 367.44,
+            "hit_ms": 1.82
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+            "miss_ms": 273.35,
+            "hit_ms": 1.57
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+            "miss_ms": 286.34,
+            "hit_ms": 1.71
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+            "miss_ms": 260.81,
+            "hit_ms": 1.54
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+            "miss_ms": 300.0,
+            "hit_ms": 1.57
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "cb8a6f5c29715619a137e21b54b29e9dd48dad7d",
+            "miss_ms": 287.72,
+            "hit_ms": 1.49
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "4698298d506bef02f02c80465867f2cd12d29182",
+            "miss_ms": 489.46,
+            "hit_ms": 1.52
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "4e2cb1677df949ee3d1d3cd10962b951da907105",
+            "miss_ms": 489.29,
+            "hit_ms": 1.55
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "9cc0fd3721881bd8e246d20fff5d15bd32365655",
+            "miss_ms": 387.72,
+            "hit_ms": 1.57
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "82c4863293a179fe5c0d9a1ff17d224bde952f54",
+            "miss_ms": 377.1,
+            "hit_ms": 1.56
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "88d9d32fb7a22943e1f4868263246731a1726e6e",
+            "miss_ms": 383.02,
+            "hit_ms": 1.56
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "c65b6470b7ed0a035548cc08e0bc541c2c4a95a7",
+            "miss_ms": 413.22,
+            "hit_ms": 1.79
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "6e2899c444baaeb0469599f65722780894f90f29",
+            "miss_ms": 395.65,
+            "hit_ms": 1.52
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "896e99d7f8f957f6217185ff787e94f84c136087",
+            "miss_ms": 387.84,
+            "hit_ms": 1.59
+          }
+        ]
+      },
+      "new_paper": {
+        "questions": 1,
+        "first_miss_ms": 8847.47,
+        "warm_miss_ms": null,
+        "result_cache_hit_ms": {
+          "p50": 1.59,
+          "p95": 1.59
+        },
+        "peak_cuda_allocated_bytes": 2490315776,
+        "embedding_timing": {
+          "load_seconds": 2.039164100002381,
+          "lookup_seconds": 0.0026839999918593094,
+          "inference_seconds": 1.5441887000051793,
+          "cache_hits": 0,
+          "cache_misses": 33
+        },
+        "rows": [
+          {
+            "paper_id": "1809.09795",
+            "question_id": "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+            "miss_ms": 8847.47,
+            "hit_ms": 1.59
+          }
+        ]
+      }
+    },
+    "paperrank-hybrid": {
+      "existing_vectors": {
+        "questions": 40,
+        "first_miss_ms": 6558.58,
+        "warm_miss_ms": {
+          "p50": 388.72,
+          "p95": 492.63700000000006
+        },
+        "result_cache_hit_ms": {
+          "p50": 1.71,
+          "p95": 2.0115
+        },
+        "peak_cuda_allocated_bytes": 1360937984,
+        "embedding_timing": {
+          "load_seconds": 0.0,
+          "lookup_seconds": 0.09148429999913787,
+          "inference_seconds": 0.0,
+          "cache_hits": 2007,
+          "cache_misses": 0
+        },
+        "rows": [
+          {
+            "paper_id": "1809.09795",
+            "question_id": "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+            "miss_ms": 6558.58,
+            "hit_ms": 1.71
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "46570c8faaeefecc8232cfc2faab0005faaba35f",
+            "miss_ms": 338.05,
+            "hit_ms": 1.79
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "982d375378238d0adbc9a4c987d633ed16b7f98f",
+            "miss_ms": 299.65,
+            "hit_ms": 1.67
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "bbdb2942dc6de3d384e3a1b705af996a5341031b",
+            "miss_ms": 299.5,
+            "hit_ms": 1.7
+          },
+          {
+            "paper_id": "1809.09795",
+            "question_id": "4ec538e114356f72ef82f001549accefaf85e99c",
+            "miss_ms": 305.11,
+            "hit_ms": 1.69
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "b69897deb5fb80bf2adb44f9cbf6280d747271b3",
+            "miss_ms": 354.23,
+            "hit_ms": 1.65
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "ad1f230f10235413d1fe501e414358245b415476",
+            "miss_ms": 347.57,
+            "hit_ms": 1.71
+          },
+          {
+            "paper_id": "1810.09774",
+            "question_id": "0a521541b9e2b5c6d64fb08eb318778eba8ac9f7",
+            "miss_ms": 317.84,
+            "hit_ms": 1.72
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "d803b782023553bbf9b36551fbc888ad189b1f29",
+            "miss_ms": 506.38,
+            "hit_ms": 1.73
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "fc5f9604c74c9bb804064f315676520937131e17",
+            "miss_ms": 474.1,
+            "hit_ms": 1.73
+          },
+          {
+            "paper_id": "2002.12328",
+            "question_id": "b37fd665dfa5fad43977069d5623f4490a979305",
+            "miss_ms": 516.66,
+            "hit_ms": 1.69
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "56a3c9bd74c6573abce3805177cdebf941db0b71",
+            "miss_ms": 418.56,
+            "hit_ms": 1.67
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "73cd785d474bae7af974802715ef7ba5468d9139",
+            "miss_ms": 397.48,
+            "hit_ms": 1.75
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "65461516098ed63c45a567648e8e47c38ea7e58a",
+            "miss_ms": 423.78,
+            "hit_ms": 1.65
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "92d09654011d424cfef5691eec28ee934f88d954",
+            "miss_ms": 422.2,
+            "hit_ms": 1.68
+          },
+          {
+            "paper_id": "1909.09986",
+            "question_id": "8a94766f8251fa0bce0e09e5c69ce05761811a62",
+            "miss_ms": 413.62,
+            "hit_ms": 1.67
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "a4e66e842be1438e5cd8d7cb2a2c589f494aee27",
+            "miss_ms": 230.06,
+            "hit_ms": 1.92
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "cb78e280e3340b786e81636431834b75824568c3",
+            "miss_ms": 215.99,
+            "hit_ms": 2.11
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "2941874356e98eb2832ba22eae9cb08ec8ce0308",
+            "miss_ms": 214.48,
+            "hit_ms": 1.74
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "4e50e9965059899d15d3c3a0c0a2d73e0c5802a0",
+            "miss_ms": 213.96,
+            "hit_ms": 1.69
+          },
+          {
+            "paper_id": "1910.11769",
+            "question_id": "67d8e50ddcc870db71c94ad0ad7f8a59a6c67ca6",
+            "miss_ms": 217.1,
+            "hit_ms": 1.7
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "f7817b949605fb04b1e4fec9dd9ca8804fb92ae9",
+            "miss_ms": 392.56,
+            "hit_ms": 1.78
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "8255f74cae1352e5acb2144fb857758dda69be02",
+            "miss_ms": 388.72,
+            "hit_ms": 1.68
+          },
+          {
+            "paper_id": "1906.04571",
+            "question_id": "db62d5d83ec187063b57425affe73fef8733dd28",
+            "miss_ms": 405.39,
+            "hit_ms": 2.01
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "589be705a5cc73a23f30decba23ce58ec39d313b",
+            "miss_ms": 425.53,
+            "hit_ms": 1.71
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "6e962f1f23061f738f651177346b38fd440ff480",
+            "miss_ms": 370.81,
+            "hit_ms": 1.75
+          },
+          {
+            "paper_id": "2001.06286",
+            "question_id": "594a6bf37eab64a16c6a05c365acc100e38fcff1",
+            "miss_ms": 402.79,
+            "hit_ms": 1.71
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+            "miss_ms": 275.29,
+            "hit_ms": 2.0
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+            "miss_ms": 297.86,
+            "hit_ms": 1.81
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+            "miss_ms": 259.47,
+            "hit_ms": 1.95
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+            "miss_ms": 287.51,
+            "hit_ms": 1.71
+          },
+          {
+            "paper_id": "1901.02262",
+            "question_id": "cb8a6f5c29715619a137e21b54b29e9dd48dad7d",
+            "miss_ms": 287.04,
+            "hit_ms": 2.04
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "4698298d506bef02f02c80465867f2cd12d29182",
+            "miss_ms": 491.11,
+            "hit_ms": 1.61
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "4e2cb1677df949ee3d1d3cd10962b951da907105",
+            "miss_ms": 483.06,
+            "hit_ms": 1.92
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "9cc0fd3721881bd8e246d20fff5d15bd32365655",
+            "miss_ms": 454.55,
+            "hit_ms": 1.73
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "82c4863293a179fe5c0d9a1ff17d224bde952f54",
+            "miss_ms": 460.39,
+            "hit_ms": 1.72
+          },
+          {
+            "paper_id": "1808.03986",
+            "question_id": "88d9d32fb7a22943e1f4868263246731a1726e6e",
+            "miss_ms": 395.2,
+            "hit_ms": 1.69
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "c65b6470b7ed0a035548cc08e0bc541c2c4a95a7",
+            "miss_ms": 401.53,
+            "hit_ms": 1.68
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "6e2899c444baaeb0469599f65722780894f90f29",
+            "miss_ms": 374.96,
+            "hit_ms": 1.74
+          },
+          {
+            "paper_id": "1909.01638",
+            "question_id": "896e99d7f8f957f6217185ff787e94f84c136087",
+            "miss_ms": 396.79,
+            "hit_ms": 1.7
+          }
+        ]
+      },
+      "new_paper": {
+        "questions": 1,
+        "first_miss_ms": 8851.43,
+        "warm_miss_ms": null,
+        "result_cache_hit_ms": {
+          "p50": 1.79,
+          "p95": 1.79
+        },
+        "peak_cuda_allocated_bytes": 2490315776,
+        "embedding_timing": {
+          "load_seconds": 2.0271458999995957,
+          "lookup_seconds": 0.001924799995322246,
+          "inference_seconds": 1.5112611000004108,
+          "cache_hits": 0,
+          "cache_misses": 26
+        },
+        "rows": [
+          {
+            "paper_id": "1809.09795",
+            "question_id": "e196e2ce72eb8b2d50732c26e9bf346df6643f69",
+            "miss_ms": 8851.43,
+            "hit_ms": 1.79
+          }
+        ]
+      }
+    }
+  }
+}

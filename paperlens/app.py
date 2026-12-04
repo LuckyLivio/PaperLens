@@ -38,6 +38,7 @@ from .manual_annotations import (
 )
 from .pdf_domain.ranking import METHOD as PDF_METHOD
 from .rank_v2.runtime import ExperimentalRanker, METHOD as V2_METHOD, UNIFORM_METHOD
+from .ranking.hybrid import CONTROL, HYBRID, HYBRID_METHODS, RRF_K
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +57,8 @@ LABELS = {
     V2_METHOD: "PaperRank V2 (experimental)",
     UNIFORM_METHOD: "PaperRank V2 (uniform, experimental)",
     PDF_METHOD: "PaperRank V2 (PDF, experimental)",
+    HYBRID: "PaperRank Hybrid · Answer-aware",
+    CONTROL: "BM25 + Qwen · Answer-aware control",
 }
 
 
@@ -74,11 +77,22 @@ class RankComparison(BaseModel):
     residual: float
 
 
+class RetrievalTrace(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+    bm25_rank: int = Field(ge=1)
+    semantic_rank: int = Field(ge=1)
+    fusion_rank: int = Field(ge=1)
+    rrf_score: float
+    reranker_score: float
+    final_rank: int = Field(ge=1)
+
+
 class ExportHit(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
     paragraph_id: str = Field(max_length=240)
     score: float
     comparison: RankComparison | None = None
+    retrieval: RetrievalTrace | None = None
 
 
 class EvidenceExport(BaseModel):
@@ -145,7 +159,8 @@ def download(value, content_type, filename):
 
 class Library:
     def __init__(self, directory, tier, parser_python, model_dir, embeddings, cache_root, v2_model_dir,
-                 pdf_selection=ROOT / "artifacts" / "v3" / "selection.json"):
+                 pdf_selection=ROOT / "artifacts" / "v3" / "selection.json",
+                 hybrid_selection=ROOT / "artifacts" / "v4" / "selection.json"):
         self.directory = directory
         self.tier = tier
         self.parser_python = parser_python
@@ -153,6 +168,8 @@ class Library:
         self.embeddings = embeddings
         self.cache_root = cache_root
         self.pdf_selection = pdf_selection
+        self.hybrid_selection = hybrid_selection
+        self.cross_encoder = None
         self.directory.mkdir(parents=True, exist_ok=True)
         self.pdf_dir = self.directory / "pdf"
         self.pdf_dir.mkdir(exist_ok=True)
@@ -487,6 +504,17 @@ class Library:
                     info["v2_pdf"] = info["v2_uniform"] | {
                         "alpha": policy["alpha"], "profile": policy["profile"],
                     }
+        if info.get("semantic_method") == "qwen":
+            from .ranking.cross_encoder import INFERENCE_FILES
+            folder = self.reranker_directory()
+            if not self.hybrid_selection.is_file():
+                info["hybrid_notice"] = "The local hybrid retrieval policy is missing."
+            elif not self.qwen_ready() or not all((folder / name).is_file() for name in INFERENCE_FILES):
+                info["hybrid_notice"] = "Hybrid retrieval requires local Qwen embedding and reranker files. BM25 is available."
+            else:
+                info["available_methods"].append(CONTROL)
+                if "v2_uniform" in info:
+                    info["available_methods"].append(HYBRID)
         return info
 
     def qwen_ready(self):
@@ -532,6 +560,27 @@ class Library:
         stat = path.stat()
         return self.reconstructed(document["id"], (parser_profile, stat.st_mtime_ns, stat.st_size), profile)
 
+    @lru_cache(maxsize=8)
+    def search_inputs(self, doc_id, parser_profile, document_sha256, profile):
+        document = self.result(doc_id, parser_profile)
+        candidates = self.candidate_set(document, profile, parser_profile)
+        # Include section and order: V2 uses lexical features and relative ranks.
+        inputs = [(p["paragraph_id"], p["section_id"], p["section_path"], p["text"], p.get("context_text"))
+                  for p in candidates]
+        digest = hashlib.sha256(json.dumps(inputs, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+        return len(document["paragraphs"]), candidates, digest
+
+    def embedding_identity(self):
+        from .pdf_domain.ranking import local_encoder
+
+        encoder = local_encoder(self.ranker())
+        source = json.loads((ROOT / "artifacts/qwen_source.json").read_text(encoding="utf-8"))
+        names = ("model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json", "merges.txt", "vocab.json")
+        actual = {name: file_hash(Path(encoder.model_dir) / name) for name in names}
+        if source["revision"] != encoder.revision or any(source["sha256"][name] != actual[name] for name in names):
+            raise ValueError("Local embedding assets do not match the frozen Qwen revision")
+        return {"files_sha256": actual, "device": encoder.device, "namespace": json.loads(encoder.namespace)}
+
     def serving_config(self, method, policy):
         from .ranking.runtime import CHECKPOINTS
 
@@ -540,6 +589,14 @@ class Library:
         meta = ranker._metadata() or {}
         current = {"method": method, "embedding_revision": stable["embedding_revision"] if
                    method != "bm25" and stable.get("embedding_revision") else None}
+        if method in HYBRID_METHODS:
+            base = self.serving_config(UNIFORM_METHOD if method == HYBRID else "qwen", None)
+            if method == HYBRID and base["weights_sha256"] != policy["uniform_sha256"]:
+                raise ValueError("The selected PaperRank weights differ from the hybrid evaluation")
+            return base | current | policy | {
+                "feature_pipeline": "bm25-rrf-cross-encoder-v1", "semantic_method": base["method"],
+                "rrf_k": RRF_K,
+            }
         if method in CHECKPOINTS:
             name, width = CHECKPOINTS[method]
             checkpoint = self.model_dir / name
@@ -562,27 +619,63 @@ class Library:
             raise ValueError("The selected checkpoint does not match its manifest")
         return current
 
+    def reranker_directory(self):
+        from .ranking.cross_encoder import REVISION
+
+        default = self.cache_root / "models" / f"Qwen3-Reranker-0.6B-{REVISION}"
+        return Path(os.environ.get("PAPERLENS_RERANKER_DIR", default))
+
+    def reranker(self):
+        from .ranking.cross_encoder import QwenReranker
+
+        if self.cross_encoder is None:
+            self.cross_encoder = QwenReranker(model_dir=self.reranker_directory(), max_length=1024, batch_size=8)
+        return self.cross_encoder
+
+    def hybrid_policy(self):
+        from .ranking.cross_encoder import ANSWER_INSTRUCTION, DEFAULT_INSTRUCTION
+
+        selected = json.loads(self.hybrid_selection.read_text(encoding="utf-8"))
+        if selected["budget"] not in (20, 30) or selected["instruction_key"] not in ("official", "answer"):
+            raise ValueError("Invalid frozen hybrid retrieval policy")
+        instruction = ANSWER_INSTRUCTION if selected["instruction_key"] == "answer" else DEFAULT_INSTRUCTION
+        runtime = self.reranker().fingerprint()
+        checked = ("revision", "files_sha256", "template_sha256", "padding", "attention", "score", "max_length", "batch_size")
+        if (instruction != selected["instruction"] or selected["rrf_k"] != RRF_K
+                or any(runtime[key] != selected["scorer"][key] for key in checked)
+                or any(runtime[key] != selected[key] for key in ("max_length", "batch_size"))):
+            raise ValueError("Local reranking configuration differs from the frozen development selection")
+        return {"profile": "reconstructed", "budget": selected["budget"], "instruction": instruction,
+                "reranker": runtime, "uniform_sha256": selected["frozen_files"]["artifacts/v2/models/selected_random_only.pt"],
+                "selection_sha256": file_hash(self.hybrid_selection)}
+
     def search_arguments(self, row, method, reconstruction):
         policy = self.pdf_policy() if method == PDF_METHOD else None
+        if method in HYBRID_METHODS:
+            policy = self.hybrid_policy()
         if method == PDF_METHOD and policy is None:
             raise ValueError("The experimental PDF policy is unavailable")
         profile = policy["profile"] if policy else "reconstructed" if reconstruction else "raw"
         serving = self.serving_config(method, policy) | {"candidate_profile": profile, "parser_profile": row["profile"]}
+        if serving.get("embedding_revision"):
+            serving["embedding_runtime"] = self.embedding_identity()
+        if profile != "raw":
+            serving["reconstruction_sha256"] = file_hash(ROOT / "paperlens/pdf_domain/reconstruct.py")
         return policy, profile, serving
 
     def search(self, row, query, method, limit, reconstruction):
         started = time.perf_counter()
         policy, profile, serving = self.search_arguments(row, method, reconstruction)
         doc_id = row["id"]
-        stat = self.document_json(doc_id, row["profile"]).stat()
-        key = (doc_id, stat.st_mtime_ns, stat.st_size, query, limit, json.dumps(serving, sort_keys=True))
+        serving["document_json_sha256"] = file_hash(self.document_json(doc_id, row["profile"]))
+        raw_count, candidates, serving["candidate_sha256"] = self.search_inputs(
+            doc_id, row["profile"], serving["document_json_sha256"], profile)
+        key = (doc_id, query, limit, json.dumps(serving, sort_keys=True))
         cached = key in self.query_cache
         if cached:
             self.query_cache.move_to_end(key)
             payload = self.query_cache[key]
         else:
-            result = self.result(doc_id, row["profile"])
-            candidates = self.candidate_set(result, profile, row["profile"])
             by_id = {p["paragraph_id"]: p for p in candidates}
             hits = self.rank(query, method, limit, candidates, policy)
             for field in ("results", "qwen_results"):
@@ -590,7 +683,7 @@ class Library:
                     hits[field] = [by_id[hit["paragraph_id"]] | hit for hit in hits[field]]
             payload = {
                 "query": query, "method": method, "model": self.model_info(), "serving": serving,
-                "reconstruction": {"mode": profile, "raw_count": len(result["paragraphs"]),
+                "reconstruction": {"mode": profile, "raw_count": raw_count,
                                    "candidate_count": len(candidates)},
                 **hits,
             }
@@ -606,6 +699,13 @@ class Library:
             for p in paragraphs
         ]
         ranker = self.ranker()
+        if method in HYBRID_METHODS:
+            from .ranking.hybrid import search_hybrid
+
+            return search_hybrid(
+                ranker, self.experimental[UNIFORM_METHOD][1], self.reranker(), query, candidates, method,
+                budget=policy["budget"], instruction=policy["instruction"], limit=limit,
+            )
         if method == PDF_METHOD:
             from .pdf_domain.ranking import compare_pdf
 
@@ -688,9 +788,9 @@ def model_methods(info):
     if not isinstance(available, list):
         available = ["bm25"]
     available = {method for method in available if isinstance(method, str)} | {"bm25"}
-    order = ("bm25", "qwen", "tfidf", "paperrank", "fusion", "ablated", V2_METHOD, UNIFORM_METHOD, PDF_METHOD)
+    order = ("bm25", "qwen", "tfidf", "paperrank", "fusion", "ablated", V2_METHOD, UNIFORM_METHOD, PDF_METHOD, *HYBRID_METHODS)
     return [{"id": method, "label": LABELS[method], "available": method in available}
-            for method in order if method in available or method == "paperrank"]
+            for method in order if method in available or method == "paperrank" or method in HYBRID_METHODS]
 
 
 def evaluation_rows(metrics, names, score_name):
@@ -962,6 +1062,8 @@ def create_app(library_options=None, serve_ui=True):
                 return await asyncio.to_thread(lib().search, row, query, method, body.limit, body.reconstruction)
             except Exception as error:
                 LOG.exception("Rank failed for %s with %s", doc_id, method)
+                if method in HYBRID_METHODS:
+                    raise HTTPException(503, f"Hybrid retrieval failed. {error} Choose BM25 or V1 ablated to continue.") from error
                 raise HTTPException(503, "所选检索方法当前不可用。可切换到 BM25，或查看本地服务日志。") from error
 
     @app.get("/api/documents/{doc_id}/annotations")
@@ -1040,6 +1142,11 @@ def create_app(library_options=None, serve_ui=True):
                         f"Qwen 第 {comparison['qwen_rank']} 名 → PaperRank V2 第 {comparison['v2_rank']} 名"
                         f" · 余弦 {comparison['qwen_cosine']:.5f} · 残差 {comparison['residual']:+.5f}", "",
                     ]
+                if trace := hit.get("retrieval"):
+                    semantic = "PaperRank V2-B" if body.method == HYBRID else "Qwen"
+                    lines += [f"BM25 #{trace['bm25_rank']} · {semantic} #{trace['semantic_rank']} · "
+                              f"RRF #{trace['fusion_rank']} · yes−no logit {trace['reranker_score']:.5f} · "
+                              f"最终 #{trace['final_rank']}", ""]
                 lines += [markdown_escape(hit["text"]), ""]
                 if hit.get("reconstruction_rules"):
                     rules = ", ".join(hit["reconstruction_rules"])

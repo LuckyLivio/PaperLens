@@ -1,0 +1,758 @@
+{
+  "document": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "query": "How are potentially unreliable pseudo-labels handled during training?",
+  "steps": [
+    {
+      "name": "Open the existing PDF in the actual reader",
+      "result": {
+        "name": "2406.09414v2.pdf",
+        "pages": 30,
+        "parser": "MinerU"
+      },
+      "status": "pass",
+      "ms": 1112
+    },
+    {
+      "name": "Verify qwen-hybrid joint scores, shortlist, source and exports",
+      "result": {
+        "method": "qwen-hybrid",
+        "serving": {
+          "method": "qwen-hybrid",
+          "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "feature_pipeline": "bm25-rrf-cross-encoder-v1",
+          "profile": "reconstructed",
+          "budget": 30,
+          "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+          "reranker": {
+            "model": "Qwen/Qwen3-Reranker-0.6B",
+            "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+            "files_sha256": {
+              "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+              "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+              "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+              "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+              "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+            "max_length": 1024,
+            "batch_size": 8,
+            "padding": "left",
+            "attention": "sdpa",
+            "dtype": "torch.bfloat16",
+            "device": "cuda",
+            "score": "last_position_logit_yes_minus_no_fp32_v1"
+          },
+          "uniform_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "selection_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+          "semantic_method": "qwen",
+          "rrf_k": 60,
+          "candidate_profile": "reconstructed",
+          "parser_profile": "2752705c143ac1d1b30cf861",
+          "embedding_runtime": {
+            "files_sha256": {
+              "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+              "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+              "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            "device": "cuda",
+            "namespace": {
+              "dtype": "torch.bfloat16",
+              "max_tokens": 512,
+              "model": "Qwen/Qwen3-Embedding-0.6B",
+              "pooling": "last_leftpad_norm_fp32_v1",
+              "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+              "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+            }
+          },
+          "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+          "document_json_sha256": "caa2d36f03257081b2d6092ae6d74bb8cb744ad9b40d7429837552067a403381",
+          "candidate_sha256": "a322059371901c352f900351c19a31c0d55acc7142b4dcc7482244f34e91ab40"
+        },
+        "cache_hit": false,
+        "server_ms": 8009.26,
+        "gold_visible_rank": 1,
+        "gold_bbox": [
+          0.17099946120689655,
+          0.7639968774395004,
+          0.8279903017241379,
+          0.8899921935987509
+        ],
+        "gold_rank_in_shortlist": 1,
+        "distractor_rank_in_shortlist": 2,
+        "full_shortlist_results": [
+          {
+            "id": "p0005-0012",
+            "bm25_rank": 1,
+            "semantic_rank": 19,
+            "rrf_score": 0.029051670471052088,
+            "fusion_rank": 6,
+            "reranker_score": 6.625,
+            "final_rank": 1
+          },
+          {
+            "id": "p0009-0002",
+            "bm25_rank": 43,
+            "semantic_rank": 1,
+            "rrf_score": 0.02610218048702849,
+            "fusion_rank": 14,
+            "reranker_score": 2.875,
+            "final_rank": 2
+          },
+          {
+            "id": "p0015-0012",
+            "bm25_rank": 19,
+            "semantic_rank": 5,
+            "rrf_score": 0.02804284323271665,
+            "fusion_rank": 8,
+            "reranker_score": 2.5,
+            "final_rank": 3
+          },
+          {
+            "id": "p0015-0007",
+            "bm25_rank": 76,
+            "semantic_rank": 2,
+            "rrf_score": 0.023481973434535106,
+            "fusion_rank": 21,
+            "reranker_score": 2.4375,
+            "final_rank": 4
+          },
+          {
+            "id": "p0005-0009",
+            "bm25_rank": 25,
+            "semantic_rank": 3,
+            "rrf_score": 0.027637721755368813,
+            "fusion_rank": 11,
+            "reranker_score": 2,
+            "final_rank": 5
+          },
+          {
+            "id": "p0004-0008",
+            "bm25_rank": 8,
+            "semantic_rank": 6,
+            "rrf_score": 0.029857397504456328,
+            "fusion_rank": 3,
+            "reranker_score": 1.375,
+            "final_rank": 6
+          },
+          {
+            "id": "p0006-0009",
+            "bm25_rank": 10,
+            "semantic_rank": 11,
+            "rrf_score": 0.028370221327967807,
+            "fusion_rank": 7,
+            "reranker_score": 0.75,
+            "final_rank": 7
+          },
+          {
+            "id": "p0008-0013",
+            "bm25_rank": 4,
+            "semantic_rank": 7,
+            "rrf_score": 0.03055037313432836,
+            "fusion_rank": 2,
+            "reranker_score": 0.625,
+            "final_rank": 8
+          },
+          {
+            "id": "p0008-0012",
+            "bm25_rank": 68,
+            "semantic_rank": 10,
+            "rrf_score": 0.022098214285714284,
+            "fusion_rank": 29,
+            "reranker_score": 0.25,
+            "final_rank": 9
+          },
+          {
+            "id": "p0002-0023",
+            "bm25_rank": 9,
+            "semantic_rank": 14,
+            "rrf_score": 0.028006267136701922,
+            "fusion_rank": 9,
+            "reranker_score": -0.25,
+            "final_rank": 10
+          },
+          {
+            "id": "p0010-0005",
+            "bm25_rank": 38,
+            "semantic_rank": 15,
+            "rrf_score": 0.023537414965986395,
+            "fusion_rank": 20,
+            "reranker_score": -1.1875,
+            "final_rank": 11
+          },
+          {
+            "id": "p0003-0011",
+            "bm25_rank": 14,
+            "semantic_rank": 16,
+            "rrf_score": 0.02667140825035562,
+            "fusion_rank": 12,
+            "reranker_score": -1.6875,
+            "final_rank": 12
+          },
+          {
+            "id": "p0016-0009",
+            "bm25_rank": 2,
+            "semantic_rank": 4,
+            "rrf_score": 0.031754032258064516,
+            "fusion_rank": 1,
+            "reranker_score": -1.8125,
+            "final_rank": 13
+          },
+          {
+            "id": "p0002-0022",
+            "bm25_rank": 3,
+            "semantic_rank": 13,
+            "rrf_score": 0.029571646010002173,
+            "fusion_rank": 5,
+            "reranker_score": -2.125,
+            "final_rank": 14
+          },
+          {
+            "id": "p0002-0018",
+            "bm25_rank": 5,
+            "semantic_rank": 20,
+            "rrf_score": 0.027884615384615386,
+            "fusion_rank": 10,
+            "reranker_score": -2.5,
+            "final_rank": 15
+          },
+          {
+            "id": "p0011-0009",
+            "bm25_rank": 30,
+            "semantic_rank": 12,
+            "rrf_score": 0.025,
+            "fusion_rank": 17,
+            "reranker_score": -2.625,
+            "final_rank": 16
+          },
+          {
+            "id": "p0004-0007",
+            "bm25_rank": 39,
+            "semantic_rank": 18,
+            "rrf_score": 0.02292152292152292,
+            "fusion_rank": 25,
+            "reranker_score": -3,
+            "final_rank": 17
+          },
+          {
+            "id": "p0007-0008",
+            "bm25_rank": 7,
+            "semantic_rank": 32,
+            "rrf_score": 0.025794938351719664,
+            "fusion_rank": 15,
+            "reranker_score": -3.3125,
+            "final_rank": 18
+          },
+          {
+            "id": "p0009-0005",
+            "bm25_rank": 6,
+            "semantic_rank": 9,
+            "rrf_score": 0.02964426877470356,
+            "fusion_rank": 4,
+            "reranker_score": -4.5,
+            "final_rank": 19
+          },
+          {
+            "id": "p0014-0003",
+            "bm25_rank": 12,
+            "semantic_rank": 27,
+            "rrf_score": 0.025383141762452106,
+            "fusion_rank": 16,
+            "reranker_score": -4.6875,
+            "final_rank": 20
+          },
+          {
+            "id": "p0005-0008",
+            "bm25_rank": 60,
+            "semantic_rank": 8,
+            "rrf_score": 0.02303921568627451,
+            "fusion_rank": 24,
+            "reranker_score": -4.8125,
+            "final_rank": 21
+          },
+          {
+            "id": "p0013-0006",
+            "bm25_rank": 20,
+            "semantic_rank": 44,
+            "rrf_score": 0.022115384615384617,
+            "fusion_rank": 28,
+            "reranker_score": -6.3125,
+            "final_rank": 22
+          },
+          {
+            "id": "p0005-0002",
+            "bm25_rank": 11,
+            "semantic_rank": 23,
+            "rrf_score": 0.026132699813337858,
+            "fusion_rank": 13,
+            "reranker_score": -6.5625,
+            "final_rank": 23
+          },
+          {
+            "id": "p0003-0012",
+            "bm25_rank": 13,
+            "semantic_rank": 29,
+            "rrf_score": 0.024934585193166076,
+            "fusion_rank": 18,
+            "reranker_score": -7,
+            "final_rank": 24
+          },
+          {
+            "id": "p0008-0010",
+            "bm25_rank": 15,
+            "semantic_rank": 42,
+            "rrf_score": 0.023137254901960787,
+            "fusion_rank": 22,
+            "reranker_score": -7.375,
+            "final_rank": 25
+          },
+          {
+            "id": "p0002-0021",
+            "bm25_rank": 16,
+            "semantic_rank": 31,
+            "rrf_score": 0.024146905725853096,
+            "fusion_rank": 19,
+            "reranker_score": -7.875,
+            "final_rank": 26
+          },
+          {
+            "id": "p0012-0005",
+            "bm25_rank": 34,
+            "semantic_rank": 25,
+            "rrf_score": 0.022403003754693368,
+            "fusion_rank": 27,
+            "reranker_score": -8.1875,
+            "final_rank": 27
+          },
+          {
+            "id": "p0012-0009",
+            "bm25_rank": 18,
+            "semantic_rank": 51,
+            "rrf_score": 0.02182952182952183,
+            "fusion_rank": 30,
+            "reranker_score": -8.5625,
+            "final_rank": 28
+          },
+          {
+            "id": "p0012-0001",
+            "bm25_rank": 33,
+            "semantic_rank": 21,
+            "rrf_score": 0.02309836718438869,
+            "fusion_rank": 23,
+            "reranker_score": -9,
+            "final_rank": 29
+          },
+          {
+            "id": "p0004-0004",
+            "bm25_rank": 17,
+            "semantic_rank": 41,
+            "rrf_score": 0.022888003086022887,
+            "fusion_rank": 26,
+            "reranker_score": -9.65625,
+            "final_rank": 30
+          }
+        ]
+      },
+      "status": "pass",
+      "ms": 8881
+    },
+    {
+      "name": "Verify paperrank-hybrid joint scores, shortlist, source and exports",
+      "result": {
+        "method": "paperrank-hybrid",
+        "serving": {
+          "method": "paperrank-hybrid",
+          "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "checkpoint": "selected_random_only.pt",
+          "weights_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "feature_pipeline": "bm25-rrf-cross-encoder-v1",
+          "residual_alpha": 0.08,
+          "network": {
+            "variant": "b",
+            "alpha": 0.08,
+            "width": 64,
+            "projection": 32,
+            "dropout": 0.18,
+            "structure": false,
+            "residual": true
+          },
+          "profile": "reconstructed",
+          "budget": 30,
+          "instruction": "Given a question about a scientific paper, retrieve passages that directly provide evidence needed to answer the question, rather than passages that merely discuss the same topic.",
+          "reranker": {
+            "model": "Qwen/Qwen3-Reranker-0.6B",
+            "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+            "files_sha256": {
+              "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+              "generation_config.json": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db",
+              "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+              "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+              "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "chat_template.jinja": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+            "max_length": 1024,
+            "batch_size": 8,
+            "padding": "left",
+            "attention": "sdpa",
+            "dtype": "torch.bfloat16",
+            "device": "cuda",
+            "score": "last_position_logit_yes_minus_no_fp32_v1"
+          },
+          "uniform_sha256": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+          "selection_sha256": "20f4e831615760894c4ef30e7dfb561fd26a5935a5a30d35c66b5011e4f75c05",
+          "semantic_method": "paperrank-v2-uniform",
+          "rrf_k": 60,
+          "candidate_profile": "reconstructed",
+          "parser_profile": "2752705c143ac1d1b30cf861",
+          "embedding_runtime": {
+            "files_sha256": {
+              "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+              "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+              "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            "device": "cuda",
+            "namespace": {
+              "dtype": "torch.bfloat16",
+              "max_tokens": 512,
+              "model": "Qwen/Qwen3-Embedding-0.6B",
+              "pooling": "last_leftpad_norm_fp32_v1",
+              "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+              "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+            }
+          },
+          "reconstruction_sha256": "2976a919a6d6aa8eab000eede82a52bb6ab628f22ebdf15c9ab584530505b494",
+          "document_json_sha256": "caa2d36f03257081b2d6092ae6d74bb8cb744ad9b40d7429837552067a403381",
+          "candidate_sha256": "a322059371901c352f900351c19a31c0d55acc7142b4dcc7482244f34e91ab40"
+        },
+        "cache_hit": false,
+        "server_ms": 352.01,
+        "gold_visible_rank": 1,
+        "gold_bbox": [
+          0.17099946120689655,
+          0.7639968774395004,
+          0.8279903017241379,
+          0.8899921935987509
+        ],
+        "gold_rank_in_shortlist": 1,
+        "distractor_rank_in_shortlist": 2,
+        "full_shortlist_results": [
+          {
+            "id": "p0005-0012",
+            "bm25_rank": 1,
+            "semantic_rank": 19,
+            "rrf_score": 0.029051670471052088,
+            "fusion_rank": 6,
+            "reranker_score": 6.625,
+            "final_rank": 1
+          },
+          {
+            "id": "p0009-0002",
+            "bm25_rank": 43,
+            "semantic_rank": 1,
+            "rrf_score": 0.02610218048702849,
+            "fusion_rank": 13,
+            "reranker_score": 2.875,
+            "final_rank": 2
+          },
+          {
+            "id": "p0015-0012",
+            "bm25_rank": 19,
+            "semantic_rank": 5,
+            "rrf_score": 0.02804284323271665,
+            "fusion_rank": 8,
+            "reranker_score": 2.5,
+            "final_rank": 3
+          },
+          {
+            "id": "p0015-0007",
+            "bm25_rank": 76,
+            "semantic_rank": 2,
+            "rrf_score": 0.023481973434535106,
+            "fusion_rank": 21,
+            "reranker_score": 2.4375,
+            "final_rank": 4
+          },
+          {
+            "id": "p0005-0009",
+            "bm25_rank": 25,
+            "semantic_rank": 3,
+            "rrf_score": 0.027637721755368813,
+            "fusion_rank": 11,
+            "reranker_score": 2,
+            "final_rank": 5
+          },
+          {
+            "id": "p0004-0008",
+            "bm25_rank": 8,
+            "semantic_rank": 6,
+            "rrf_score": 0.029857397504456328,
+            "fusion_rank": 3,
+            "reranker_score": 1.375,
+            "final_rank": 6
+          },
+          {
+            "id": "p0006-0009",
+            "bm25_rank": 10,
+            "semantic_rank": 11,
+            "rrf_score": 0.028370221327967807,
+            "fusion_rank": 7,
+            "reranker_score": 0.75,
+            "final_rank": 7
+          },
+          {
+            "id": "p0008-0013",
+            "bm25_rank": 4,
+            "semantic_rank": 7,
+            "rrf_score": 0.03055037313432836,
+            "fusion_rank": 2,
+            "reranker_score": 0.625,
+            "final_rank": 8
+          },
+          {
+            "id": "p0008-0012",
+            "bm25_rank": 68,
+            "semantic_rank": 10,
+            "rrf_score": 0.022098214285714284,
+            "fusion_rank": 28,
+            "reranker_score": 0.25,
+            "final_rank": 9
+          },
+          {
+            "id": "p0002-0023",
+            "bm25_rank": 9,
+            "semantic_rank": 14,
+            "rrf_score": 0.028006267136701922,
+            "fusion_rank": 9,
+            "reranker_score": -0.25,
+            "final_rank": 10
+          },
+          {
+            "id": "p0010-0005",
+            "bm25_rank": 38,
+            "semantic_rank": 15,
+            "rrf_score": 0.023537414965986395,
+            "fusion_rank": 20,
+            "reranker_score": -1.1875,
+            "final_rank": 11
+          },
+          {
+            "id": "p0003-0011",
+            "bm25_rank": 14,
+            "semantic_rank": 16,
+            "rrf_score": 0.02667140825035562,
+            "fusion_rank": 12,
+            "reranker_score": -1.6875,
+            "final_rank": 12
+          },
+          {
+            "id": "p0016-0009",
+            "bm25_rank": 2,
+            "semantic_rank": 4,
+            "rrf_score": 0.031754032258064516,
+            "fusion_rank": 1,
+            "reranker_score": -1.8125,
+            "final_rank": 13
+          },
+          {
+            "id": "p0002-0022",
+            "bm25_rank": 3,
+            "semantic_rank": 13,
+            "rrf_score": 0.029571646010002173,
+            "fusion_rank": 5,
+            "reranker_score": -2.125,
+            "final_rank": 14
+          },
+          {
+            "id": "p0002-0018",
+            "bm25_rank": 5,
+            "semantic_rank": 20,
+            "rrf_score": 0.027884615384615386,
+            "fusion_rank": 10,
+            "reranker_score": -2.5,
+            "final_rank": 15
+          },
+          {
+            "id": "p0011-0009",
+            "bm25_rank": 30,
+            "semantic_rank": 12,
+            "rrf_score": 0.025,
+            "fusion_rank": 17,
+            "reranker_score": -2.625,
+            "final_rank": 16
+          },
+          {
+            "id": "p0004-0007",
+            "bm25_rank": 39,
+            "semantic_rank": 18,
+            "rrf_score": 0.02292152292152292,
+            "fusion_rank": 25,
+            "reranker_score": -3,
+            "final_rank": 17
+          },
+          {
+            "id": "p0007-0008",
+            "bm25_rank": 7,
+            "semantic_rank": 33,
+            "rrf_score": 0.025678061306371368,
+            "fusion_rank": 15,
+            "reranker_score": -3.3125,
+            "final_rank": 18
+          },
+          {
+            "id": "p0009-0005",
+            "bm25_rank": 6,
+            "semantic_rank": 9,
+            "rrf_score": 0.02964426877470356,
+            "fusion_rank": 4,
+            "reranker_score": -4.5,
+            "final_rank": 19
+          },
+          {
+            "id": "p0014-0003",
+            "bm25_rank": 12,
+            "semantic_rank": 28,
+            "rrf_score": 0.025252525252525252,
+            "fusion_rank": 16,
+            "reranker_score": -4.6875,
+            "final_rank": 20
+          },
+          {
+            "id": "p0005-0008",
+            "bm25_rank": 60,
+            "semantic_rank": 8,
+            "rrf_score": 0.02303921568627451,
+            "fusion_rank": 23,
+            "reranker_score": -4.8125,
+            "final_rank": 21
+          },
+          {
+            "id": "p0013-0006",
+            "bm25_rank": 20,
+            "semantic_rank": 46,
+            "rrf_score": 0.021933962264150945,
+            "fusion_rank": 29,
+            "reranker_score": -6.3125,
+            "final_rank": 22
+          },
+          {
+            "id": "p0005-0002",
+            "bm25_rank": 11,
+            "semantic_rank": 24,
+            "rrf_score": 0.025989268947015427,
+            "fusion_rank": 14,
+            "reranker_score": -6.5625,
+            "final_rank": 23
+          },
+          {
+            "id": "p0003-0012",
+            "bm25_rank": 13,
+            "semantic_rank": 30,
+            "rrf_score": 0.024809741248097414,
+            "fusion_rank": 18,
+            "reranker_score": -7,
+            "final_rank": 24
+          },
+          {
+            "id": "p0008-0010",
+            "bm25_rank": 15,
+            "semantic_rank": 44,
+            "rrf_score": 0.022948717948717952,
+            "fusion_rank": 24,
+            "reranker_score": -7.375,
+            "final_rank": 25
+          },
+          {
+            "id": "p0002-0021",
+            "bm25_rank": 16,
+            "semantic_rank": 32,
+            "rrf_score": 0.02402745995423341,
+            "fusion_rank": 19,
+            "reranker_score": -7.875,
+            "final_rank": 26
+          },
+          {
+            "id": "p0012-0005",
+            "bm25_rank": 34,
+            "semantic_rank": 27,
+            "rrf_score": 0.022132550745903645,
+            "fusion_rank": 27,
+            "reranker_score": -8.1875,
+            "final_rank": 27
+          },
+          {
+            "id": "p0012-0009",
+            "bm25_rank": 18,
+            "semantic_rank": 52,
+            "rrf_score": 0.021749084249084248,
+            "fusion_rank": 30,
+            "reranker_score": -8.5625,
+            "final_rank": 28
+          },
+          {
+            "id": "p0012-0001",
+            "bm25_rank": 33,
+            "semantic_rank": 21,
+            "rrf_score": 0.02309836718438869,
+            "fusion_rank": 22,
+            "reranker_score": -9,
+            "final_rank": 29
+          },
+          {
+            "id": "p0004-0004",
+            "bm25_rank": 17,
+            "semantic_rank": 43,
+            "rrf_score": 0.022695750851090657,
+            "fusion_rank": 26,
+            "reranker_score": -9.65625,
+            "final_rank": 30
+          }
+        ]
+      },
+      "status": "pass",
+      "ms": 991
+    },
+    {
+      "name": "Compare serving identities and verify a repeat query",
+      "result": {
+        "shortlist": 30,
+        "repeated_server_ms": 2.2
+      },
+      "status": "pass",
+      "ms": 36
+    },
+    {
+      "name": "Locate the reference even if a new method misses the first screen",
+      "result": {
+        "method": "paperrank-hybrid",
+        "page": 6,
+        "block": "b0005-0012",
+        "rendered_normalized_bbox": [
+          0.17099946120689655,
+          0.7639968774395004,
+          0.8279903017241379,
+          0.8899921935987509
+        ]
+      },
+      "status": "pass",
+      "ms": 93
+    }
+  ],
+  "console_errors": [],
+  "external": [],
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,174 @@
+{
+  "reviewer": "Codex assistant visual review; not a human reannotation",
+  "utc": "2026-12-04T03:22:36+00:00",
+  "method": "Review first question in frozen manifest order for each paper. Inspect every annotated region in its bitmap from the official paired PDF using PyMuPDF and independently read the answer from the crop. Compare with the published answer and the already frozen automatically extracted gold text. Crops use a two-point external margin. Reviewed without access to external model rankings.",
+  "scope": "Checks annotation location, answer support and text-layer limitations for the fixed 10 questions only. No original annotation changed. This does not validate model retrieval and is not student self-collected data.",
+  "manifest_sha256": "24a2e34393b657367341e1e5fbff093d92aa8739f55d3804a7d6443f454d92d6",
+  "papers_checked": 10,
+  "questions_checked": 10,
+  "regions_checked": 14,
+  "questions_supported_visually": 10,
+  "observed_misalignment": 0,
+  "counts_by_reason": {
+    "direct": 6,
+    "arithmetic": 1,
+    "math_layout": 3
+  },
+  "local_montages": ".local/phase10-mapping-audit/<qid>.png",
+  "records": [
+    {
+      "paper_id": "2412.16977",
+      "qid": "sciegqa-177",
+      "pdf_sha256": "b3256c04afecb31867c83f413958c187136cf3bfd81145c65050b15f042909ad",
+      "question": "In the 'other two scenarios,' which metric showed IDEA-TTS only on par with DiffRENT, and which metric did it surpass DiffRENT in?",
+      "expected_answer": "LSD on par; ViSQOL surpassed.",
+      "region_ids": [
+        "2412.16977/4/0.0796078,0.7439394,0.4921569,0.9072727"
+      ],
+      "crop_montage_sha256": "8417f4857fd568a821fc3c8c896c19bacad5e5ff54cc6da4d31227fabf7c1290",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "direct",
+      "observation": "Comparable LSD and higher ViSQOL are explicit within the crop. Text ends mid-sentence after the answer."
+    },
+    {
+      "paper_id": "2312.12645",
+      "qid": "sciegqa-677",
+      "pdf_sha256": "1303e13ccf6c233c208a6ec2e7e9206fd2e465c7a20cd86ee1e8857a6e17bf64",
+      "question": "According to the text, how many more independent runs were used for EXCH than PSO?",
+      "expected_answer": "9,860",
+      "region_ids": [
+        "2312.12645/4/0.2015316,0.3654504,0.7928255,0.4871722"
+      ],
+      "crop_montage_sha256": "28c620f4094e36721c57372160548e7605a4c9f7e2dc9ec6991ef64538cb9db1",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "arithmetic",
+      "observation": "EXCH 10,000 and PSO 140 are explicit. Subtraction yields 9,860. Text wraps the first number with internal spacing."
+    },
+    {
+      "paper_id": "2412.18823",
+      "qid": "sciegqa-903",
+      "pdf_sha256": "44baa36c0578e72fe4d9720fb453657163fbb669cf2f7b24d6088eecad3dbbcd",
+      "question": "Among the ceiling expressions in Corollary 1 and Theorem 3’s proof, which one includes an added +1 outside the ceiling, and what is its exact form?",
+      "expected_answer": "⌈(1+2ε) log log p⌉ + 1",
+      "region_ids": [
+        "2412.18823/8/0.2137255,0.1451515,0.7925490,0.1651515",
+        "2412.18823/8/0.2137255,0.1721212,0.8478431,0.4718182"
+      ],
+      "crop_montage_sha256": "859a33951b7ad3bb51bbd5c15a596d708f99fe1baf5541a80c3054f85dc8f790",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "math_layout",
+      "observation": "Corollary 1 has no trailing +1. The proof of Theorem 3 shows the ceiling followed by +1. The target line survives automatic extraction; superscript structure elsewhere is flattened."
+    },
+    {
+      "paper_id": "2412.13786",
+      "qid": "sciegqa-870",
+      "pdf_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "question": "What two hyphenated terms describe SongEditor’s editing granularity, and which two categories of evaluations were used?",
+      "expected_answer": "Segment-wise and track-wise; objective metrics and human evaluations.",
+      "region_ids": [
+        "2412.13786/2/0.0823529,0.3545455,0.4792157,0.5724242",
+        "2412.13786/2/0.0835294,0.5784848,0.4858824,0.6263636"
+      ],
+      "crop_montage_sha256": "37fc6cb32a4f53c801fd06ceed0340b5bd3da0e00d119ea96f964c3a95c0a5d2",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "direct",
+      "observation": "Region 1 names segment-wise and track-wise editing; region 2 explicitly names objective metrics and human evaluations."
+    },
+    {
+      "paper_id": "2407.10577",
+      "qid": "sciegqa-688",
+      "pdf_sha256": "41aa0355bd25d1e322c8e346fc8722668aee3e1c453598f0a61663de8eae1d4e",
+      "question": "In equation (1), what are the highest indices in the last product term of the denominator and numerator, respectively?",
+      "expected_answer": "n-1 and n",
+      "region_ids": [
+        "2407.10577/1/0.0842742,0.5249359,0.9153226,0.8999715"
+      ],
+      "crop_montage_sha256": "85f691f426bc7c9aaf8945a27e8c553eb185974a650fa70fa4539bcc48d2d8e2",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "math_layout",
+      "observation": "The denominator ends in X_(n-1) and numerator in X_n in equation (1). The crop clearly shows the fraction bar and indices. Word-center extraction serializes both lines and loses the fraction bar and subscripting, making the text alone ambiguous."
+    },
+    {
+      "paper_id": "2412.17966",
+      "qid": "sciegqa-887",
+      "pdf_sha256": "a9fff4245e2a63445d6f0a086c8b8a32ea32cb6945b32d72a4faeee309288aaa",
+      "question": "Which architecture is unified rate-and-temporal encoded and performs stochastic GEMM, and what are the two architecture variations introduced for the exact temporal compute design?",
+      "expected_answer": "uGEMM; serial and parallel.",
+      "region_ids": [
+        "2412.17966/1/0.5039216,0.2169697,0.9176471,0.4260606",
+        "2412.17966/1/0.5000000,0.6242424,0.9215686,0.8633333"
+      ],
+      "crop_montage_sha256": "e1569848ff217a9c10708f6440842a22af9c025e5ccd41bc5da76f6b29bde427",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "direct",
+      "observation": "Region 1 identifies uGEMM; region 2 names the serial and parallel variations of the proposed temporal architecture."
+    },
+    {
+      "paper_id": "2501.00038",
+      "qid": "sciegqa-275",
+      "pdf_sha256": "d36d83f975165d9b1b5a563e4b4df855002f02c35326f52f8d161a6fac4d052e",
+      "question": "According to the conclusion, which robot is targeted for deployment, and what is the optimal input audio length for effective recognition?",
+      "expected_answer": "Pepper; 6 to 7 seconds.",
+      "region_ids": [
+        "2501.00038/4/0.5113725,0.6921212,0.9227451,0.9072727"
+      ],
+      "crop_montage_sha256": "fac4d624ec20ea9fe68d6befc8db8d9707410d624cfa6bbb267ac07386c566ee",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "direct",
+      "observation": "Conclusion identifies the robot as Pepper and calls 6 to 7 seconds optimal, also distinguishing the 2-second minimum."
+    },
+    {
+      "paper_id": "2408.14349",
+      "qid": "sciegqa-58",
+      "pdf_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "question": "In the related work, what reference numbers are used for Truong and Minh-Tuan in their initial mention and in the later comparison?",
+      "expected_answer": "15 and 14",
+      "region_ids": [
+        "2408.14349/6/0.1149020,0.1821212,0.8345098,0.5781818"
+      ],
+      "crop_montage_sha256": "747aea0ff381b638779e1d5c2366ae2661ce26c8cf0678708418d45513ce6812",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "direct",
+      "observation": "In the related work the same authors are first marked [15] and later [14]. This reports printed identifiers, irrespective of bibliographic correctness."
+    },
+    {
+      "paper_id": "2412.18955",
+      "qid": "sciegqa-219",
+      "pdf_sha256": "d26c75f985b2cfc74abcd6e6ebe8a76b90838e9dfed575c2104484aacae90b83",
+      "question": "Which three LOEV++ subspaces are probed, and which symbols denote the averaged non-augmented and augmented chunk embeddings?",
+      "expected_answer": "V^i, V^p, V^t; z and z*.",
+      "region_ids": [
+        "2412.18955/3/0.5062745,0.7000000,0.9227451,0.9081818"
+      ],
+      "crop_montage_sha256": "66ab75ab740e9db5a08ca26f7a5b5cbbf6ffbb298dd0e807e974f17eac9bed75",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "math_layout",
+      "observation": "The original crop shows three script V symbols with superscripts i, p, t and embeddings z and z-star. Plain extracted text flattens the superscripts to Vi, Vp, Vt."
+    },
+    {
+      "paper_id": "2412.11719",
+      "qid": "sciegqa-859",
+      "pdf_sha256": "e0ad41fd948dc02d2bf3f82bdb0d0972cb0db871a1d9c7997a6b3292551111d2",
+      "question": "What approximate fractions are given for papers with foreign collaboration and for productive scientists reporting additional foreign affiliations during the war?",
+      "expected_answer": "About three-quarters; nearly a quarter.",
+      "region_ids": [
+        "2412.11719/9/0.1108424,0.6871970,0.8810963,0.8254919",
+        "2412.11719/9/0.1124547,0.3772455,0.8798871,0.5697177"
+      ],
+      "crop_montage_sha256": "9d9265df1db01b5f23dd3404eac44702dd6bf1dbdfeba366ad4677507bbeb9f7",
+      "original_region_visually_supports_answer": true,
+      "visible_coordinate_misalignment": false,
+      "review_type": "direct",
+      "observation": "One region says approximately three-quarters of papers have foreign collaborators; the other says nearly a quarter of scientists indicated additional foreign affiliations."
+    }
+  ]
+}

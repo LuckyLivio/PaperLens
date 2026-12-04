@@ -1,16 +1,20 @@
 {
   "schema_version": 1,
-  "phase": "09",
+  "phase": "10",
   "state": "done",
-  "updated_at_iso": "2026-12-04T02:02:50.6879761+00:00",
-  "last_success": "v1.0.0-rc.1 核心验收通过。48 项单测与前端生产构建通过，54 项录制浏览器检查通过，另完成真实未缓存 PDF 的本地解析；保留 342 项早期工件与稳定默认。",
+  "updated_at_iso": "2026-12-04T03:32:04.2914947+00:00",
+  "last_success": "Depth 原问题已在工作台将第 5.2 节排第 1 并正确高亮。外部 39 题 MRR@30 从 0.4040 到 0.5872；自主召回额外收益未确证。62 项单测、前端构建、35 项浏览器检查通过。",
   "evidence_paths": [
-    "PHASE09_REPORT.md",
-    "artifacts/release/default-runtime.json",
-    "artifacts/release/protection-check.json",
-    "artifacts/release/screenshot-manifest.json"
+    "PHASE10_REPORT.md",
+    "RETRIEVAL_FAILURE_DIAGNOSIS.md",
+    "EVALUATION_V4.md",
+    "HYBRID_RETRIEVAL_ARCHITECTURE.md",
+    "artifacts/v4/metric_audit.json",
+    "artifacts/v4/runtime_latency.json",
+    "artifacts/v4/browser/steps.json",
+    "artifacts/v4/protection.json"
   ],
-  "next_action": "通过 8765 使用本地候选版。本人后续完成自采与课堂讲演。",
+  "next_action": "正式 8765 工作台可手动选择两个联合重排实验选项；默认保留 ablated。",
   "blockers": [],
   "phases": {
     "04": {
@@ -148,6 +152,21 @@
       "state": "done",
       "updated_at_iso": "2026-12-04T00:22:55.0469758+08:00",
       "blockers": []
+    },
+    "10": {
+      "blockers": [],
+      "updated_at_iso": "2026-12-04T03:32:04.2914947+00:00",
+      "evidence_paths": [
+        "PHASE10_REPORT.md",
+        "RETRIEVAL_FAILURE_DIAGNOSIS.md",
+        "EVALUATION_V4.md",
+        "HYBRID_RETRIEVAL_ARCHITECTURE.md",
+        "artifacts/v4/metric_audit.json",
+        "artifacts/v4/runtime_latency.json",
+        "artifacts/v4/browser/steps.json",
+        "artifacts/v4/protection.json"
+      ],
+      "state": "done"
     }
   }
 }

@@ -1,0 +1,3 @@
+# These two pre-evaluation byte streams are referenced by SHA-256 in the sealed records.
+reranker_source.json -text whitespace=cr-at-eol
+depth/candidate_rankings.jsonl -text whitespace=cr-at-eol

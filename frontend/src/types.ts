@@ -53,6 +53,14 @@ export interface TableCell {
 
 export interface Evidence extends Paragraph {
   score: number;
+  retrieval?: {
+    bm25_rank: number;
+    semantic_rank: number;
+    fusion_rank: number;
+    rrf_score: number;
+    reranker_score: number;
+    final_rank: number;
+  };
   comparison?: {
     qwen_rank: number;
     v2_rank: number;
@@ -116,6 +124,7 @@ export interface SearchResponse {
   results: Evidence[];
   qwen_results?: Evidence[];
   candidate_count?: number;
+  shortlist_count?: number;
   model?: unknown;
   timing_ms?: number | Record<string, number>;
   cache_hit?: boolean;
@@ -130,6 +139,9 @@ export interface SearchResponse {
     feature_count?: number;
     residual_alpha?: number;
     network?: Record<string, unknown>;
+    budget?: number;
+    instruction?: string;
+    reranker?: { revision?: string };
   };
   reconstruction?: {
     mode: 'raw' | 'reconstructed' | 'context';

@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-04T03:33:34.8854188Z",
+  "status": "ok",
+  "default_method": "ablated",
+  "parser_tier": "standard",
+  "pdf_header": "%PDF-1.5",
+  "original_bytes": 47749421,
+  "results": [
+    {
+      "method": "paperrank-hybrid",
+      "first_id": "p0005-0012",
+      "page": 6,
+      "score": 6.625,
+      "shortlist": 30,
+      "cache_hit": true,
+      "time_ms": 2.2
+    },
+    {
+      "method": "qwen-hybrid",
+      "first_id": "p0005-0012",
+      "page": 6,
+      "score": 6.625,
+      "shortlist": 30,
+      "cache_hit": true,
+      "time_ms": 1.86
+    }
+  ]
+}

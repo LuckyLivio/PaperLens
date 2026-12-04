@@ -1,0 +1,149 @@
+...................................................                      [100%]
+============================== warnings summary ===============================
+.venv-rank\Lib\site-packages\starlette\testclient.py:51
+  D:\Projects\PaperLens\.venv-rank\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+51 passed, 6 warnings in 8.96s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.083s
+
+OK
+
+> paperlens-workbench@1.0.0-rc.1 test
+> node --test tests/*.test.mjs
+
+✔ evidence rectangles track quarter-turn user rotation of the original viewport (0.7726ms)
+✔ page-only or unknown locations have no fabricated rectangle (0.0911ms)
+✔ flattening a merged table leaves covered cells empty and keeps columns aligned (0.2771ms)
+✔ chart input preserves missing cells and requires a consistent unit (0.4385ms)
+✔ manual table entry preserves units and empty cells for verification (0.4318ms)
+✔ numeric column differences keep missing pairs missing and preserve signs (0.0865ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.9451
+
+> paperlens-workbench@1.0.0-rc.1 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2224 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                0.50 kB │ gzip:   0.31 kB
+dist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff                  4.42 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2                 4.92 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2                 5.20 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2                 5.46 kB
+dist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff                  5.98 kB
+dist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff                  6.18 kB
+dist/assets/KaTeX_Size1-Regular-C195tn64.woff                  6.49 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2           6.90 kB
+dist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2              6.91 kB
+dist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf                   7.58 kB
+dist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff            7.65 kB
+dist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff               7.71 kB
+dist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2                9.64 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2       10.25 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2            10.34 kB
+dist/assets/KaTeX_Size4-Regular-DWFBv043.ttf                  10.36 kB
+dist/assets/KaTeX_Script-Regular-D5yQViql.woff                10.58 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2        11.23 kB
+dist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2              11.31 kB
+dist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2                 11.34 kB
+dist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf                  11.50 kB
+dist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2             12.02 kB
+dist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2               12.21 kB
+dist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf                  12.22 kB
+dist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff             12.31 kB
+dist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf            12.34 kB
+dist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf               12.36 kB
+dist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff               13.20 kB
+dist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff                  13.29 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2           13.56 kB
+dist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff              14.11 kB
+dist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff                14.40 kB
+dist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff            16.02 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2              16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2                  16.44 kB
+dist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf                 16.64 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2              16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2                  16.98 kB
+dist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff               18.66 kB
+dist/assets/KaTeX_Math-Italic-DA0__PXp.woff                   18.74 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2         18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2            18.99 kB
+dist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff               19.41 kB
+dist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf              19.43 kB
+dist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf                19.57 kB
+dist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf                   19.58 kB
+dist/assets/KaTeX_Main-Italic-BMLOBm91.woff                   19.67 kB
+dist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf               22.36 kB
+dist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf                 24.50 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2                    25.32 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2     25.96 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2                 26.27 kB
+dist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf             27.55 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2                  28.07 kB
+dist/assets/KaTeX_Main-Bold-Jm3AIy58.woff                     29.91 kB
+dist/assets/KaTeX_Main-Regular-Dr94JaBh.woff                  30.77 kB
+dist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf                31.19 kB
+dist/assets/KaTeX_Math-Italic-flOr_0UB.ttf                    31.30 kB
+dist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf                32.96 kB
+dist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff                   33.51 kB
+dist/assets/KaTeX_Main-Italic-3WenGoN9.ttf                    33.58 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2            48.25 kB
+dist/assets/KaTeX_Main-Bold-waoOVXN0.ttf                      51.33 kB
+dist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf                   53.58 kB
+dist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf                    63.63 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2        85.06 kB
+dist/assets/pdf.worker-CIqJB0yW.js                         1,271.91 kB
+dist/assets/index-B326KR79.css                                66.76 kB │ gzip:  16.38 kB
+dist/assets/index-BMLJuLyx.js                              1,021.46 kB │ gzip: 308.89 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 370ms

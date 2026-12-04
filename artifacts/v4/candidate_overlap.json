@@ -1,0 +1,38 @@
+{
+  "historical": {
+    "bm25|qwen": 0.7198239318833005,
+    "bm25|uniform": 0.7109473865872487,
+    "bm25|rrf_qwen": 0.8337591052571658,
+    "bm25|rrf_uniform": 0.825342286874553,
+    "qwen|uniform": 0.8907063183070906,
+    "qwen|rrf_qwen": 0.8303522070928877,
+    "qwen|rrf_uniform": 0.806551704025311,
+    "uniform|rrf_qwen": 0.8034425677499761,
+    "uniform|rrf_uniform": 0.8294552318349607,
+    "rrf_qwen|rrf_uniform": 0.9184359953319983
+  },
+  "smoke": {
+    "bm25|qwen": 0.5966636492952283,
+    "bm25|uniform": 0.593412176118943,
+    "bm25|rrf_qwen": 0.7751335138160836,
+    "bm25|rrf_uniform": 0.751136818363709,
+    "qwen|uniform": 0.8445347347150004,
+    "qwen|rrf_qwen": 0.7605269380479465,
+    "qwen|rrf_uniform": 0.745607333842628,
+    "uniform|rrf_qwen": 0.7375677543744771,
+    "uniform|rrf_uniform": 0.7736549165120594,
+    "rrf_qwen|rrf_uniform": 0.9025450356095517
+  },
+  "external": {
+    "bm25|qwen": 0.6904656739439682,
+    "bm25|uniform": 0.6944413924527183,
+    "bm25|rrf_qwen": 0.8155546822049866,
+    "bm25|rrf_uniform": 0.81098742774231,
+    "qwen|uniform": 0.875346013405092,
+    "qwen|rrf_qwen": 0.8064589073633086,
+    "qwen|rrf_uniform": 0.7892047856461379,
+    "uniform|rrf_qwen": 0.7885506367355231,
+    "uniform|rrf_uniform": 0.8126371722783864,
+    "rrf_qwen|rrf_uniform": 0.9178869570235794
+  }
+}

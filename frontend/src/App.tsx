@@ -10,7 +10,7 @@ import { LibraryPanel, StatusPill } from './LibraryPanel.tsx';
 import { ModelLaboratory } from './ModelLaboratory.tsx';
 import { PdfViewer } from './PdfViewer.tsx';
 import { PaneHandle } from './WorkbenchChrome.tsx';
-import { bounded, defaultPreferences, methodGroup, methodLabel, methodOptionLabel, pdfMethod, preferenceKey, readPreferences } from './workspace.ts';
+import { bounded, defaultPreferences, methodGroup, methodLabel, methodOptionLabel, preferenceKey, readPreferences, usesReconstructedInput } from './workspace.ts';
 import type { DocumentDetail, DocumentSummary, Health, Location, SampleInfo, SearchResponse } from './types.ts';
 
 const selectionKey = 'paperlens.lastDocument';
@@ -305,7 +305,7 @@ export function App() {
     setComparisonResults([]);
     setComparisonNotice('');
     const question = query.trim();
-    const useReconstructed = reconstruct || method === pdfMethod;
+    const useReconstructed = reconstruct || usesReconstructedInput(method);
     const entry = { query: question, method, reconstruction: useReconstructed };
     setQueryHistory(current => [entry, ...current.filter(item => item.query !== question || item.method !== method
       || item.reconstruction !== useReconstructed)].slice(0, 20));
@@ -382,6 +382,9 @@ export function App() {
     && 'embedding_notice' in health.model && typeof health.model.embedding_notice === 'string'
     ? health.model.embedding_notice : '';
   const showingQwen = Boolean(result?.qwen_results && rankingView === 'qwen');
+  const hybridNotice = typeof health?.model === 'object' && health.model !== null
+    && 'hybrid_notice' in health.model && typeof health.model.hybrid_notice === 'string'
+    ? health.model.hybrid_notice : '';
   const visibleResults = (showingQwen ? result?.qwen_results : displayedResult?.results) ?? [];
   const displayedMethod = showingQwen ? 'qwen' : displayedResult?.method;
   const activeMethodLabel = displayedMethod ? methodLabel(displayedMethod, health?.methods.find(item => item.id === displayedMethod)?.label) : '';
@@ -391,7 +394,7 @@ export function App() {
   const rightMax = Math.max(304, Math.min(680, windowWidth - leftWidth - 450));
   const rightWidth = bounded(preferences.rightWidth, 304, rightMax);
   const paneStyles = {'--library-width': `${leftWidth}px`, '--inspection-width': `${rightWidth}px`} as CSSProperties;
-  const methodGroups = ['Baselines', 'Learned ranking', 'PDF policy'].map(group =>
+  const methodGroups = ['Baselines', 'Learned ranking', 'PDF policy', 'Joint reranking · experimental'].map(group =>
     [group, health?.methods.filter(option => methodGroup(option.id) === group) ?? []] as const);
 
   // Merge live details for installations that still serve the basic document list shape.
@@ -520,8 +523,8 @@ export function App() {
                   </button>
                 </div>
                 <label className="reconstruction-option">
-                  <input type="checkbox" checked={reconstruct || method === pdfMethod}
-                    disabled={!canSearch || searching || method === pdfMethod}
+                  <input type="checkbox" checked={reconstruct || usesReconstructedInput(method)}
+                    disabled={!canSearch || searching || usesReconstructedInput(method)}
                     onChange={event => { setReconstruct(event.target.checked); setResult(undefined); setHighlights([]); }} />
                   <span>Reconstruct PDF paragraphs</span>
                 </label>
@@ -534,6 +537,7 @@ export function App() {
               {comparisonProgress && <p className="small muted" role="status">{comparisonProgress}</p>}
               {comparisonNotice && <p className="notice">{comparisonNotice}</p>}
               {localEmbeddingNotice && <p className="notice">{localEmbeddingNotice}</p>}
+              {hybridNotice && <p className="small muted">{hybridNotice}</p>}
               {!method && selected?.state === 'ready' && <p className="notice">No ranking method is available.</p>}
               {searchError && <p className="notice error" role="alert">{searchError}</p>}
             </div>
@@ -545,6 +549,7 @@ export function App() {
                   {displayedResult.reconstruction.mode === 'raw' ? 'Original PDF segments' :
                     displayedResult.reconstruction.mode === 'context' ? 'Reconstructed passages with context' : 'Reconstructed passages'}
                   {' · '}{displayedResult.reconstruction.candidate_count} candidates
+                  {displayedResult.shortlist_count != null && ` · ${displayedResult.shortlist_count} jointly scored`}
                   {displayedResult.reconstruction.mode !== 'raw' && ` · ${displayedResult.reconstruction.raw_count} original`}
                   {displayedResult.cache_hit === true && ' · Cached result'}
                 </p>
@@ -575,6 +580,10 @@ export function App() {
                       {showingQwen ? ` · V2 final ${(comparison.qwen_cosine + comparison.residual).toFixed(5)}`
                         : ` · Final ${passage.score.toFixed(5)}`}
                     </span>
+                  </span>}
+                  {passage.retrieval && <span className="rank-comparison" data-testid="hybrid-trace">
+                    <span>BM25 #{passage.retrieval.bm25_rank} · {displayedMethod === 'paperrank-hybrid' ? 'PaperRank V2-B' : 'Qwen'} #{passage.retrieval.semantic_rank}</span>
+                    <span>Fusion #{passage.retrieval.fusion_rank} → Final #{passage.retrieval.final_rank} · Yes−no logit {passage.retrieval.reranker_score.toFixed(3)}</span>
                   </span>}
                   <span className="evidence-text">{passage.text}</span>
                   <span className="evidence-source">{sourcePages.length ? <>{sourcePages.length > 1 ? 'Pages' : 'Page'} {sourcePages.join(', ')} <ArrowUpRight size={13} /></> : 'Source unavailable'}</span>
@@ -634,7 +643,7 @@ export function App() {
               : <p className="muted">Extracted tables appear after a paper is parsed.</p>}
           </section>}
           {tab === 'annotations' && <AnnotationPanel key={selectedId} document={selected} methods={health?.methods ?? []}
-            method={method} reconstruction={reconstruct || method === pdfMethod} region={annotationRegion}
+            method={method} reconstruction={reconstruct || usesReconstructedInput(method)} region={annotationRegion}
             onRequestSelection={() => { setAnnotationRegion(undefined); setSelectingRegion(true); setCompactView('reader'); }}
             onLocate={locate} evidenceSources={highlights.filter(source => source.bbox)} />}
         </div>
@@ -652,6 +661,9 @@ function SearchDetails({ result, model, sharedQwen }: { result?: SearchResponse;
     ['Checkpoint SHA-256', serving?.weights_sha256],
     ['Embedding revision', serving?.embedding_revision],
     ['Feature pipeline', serving?.feature_pipeline],
+    ['Joint reranker revision', serving?.reranker?.revision],
+    ['Candidate budget', serving?.budget],
+    ['Reranking instruction', serving?.instruction],
     ['Candidate profile', serving?.candidate_profile],
     ['Parser profile', serving?.parser_profile],
     ['Features', serving?.feature_count],

@@ -25,7 +25,8 @@ if (origin.hostname !== '127.0.0.1' || origin.protocol !== 'http:' || !pdf || !q
 if (phase08Tag && !/^[a-zA-Z0-9-]+$/.test(phase08Tag)) throw new Error('Invalid Phase 08 output tag.');
 
 const mode = cacheOnly ? 'restart-cache' : resume ? 'resume-upload' : 'fresh-upload';
-const output = phase08Tag ? resolve(project, 'artifacts', 'v3', 'browser', phase08Tag) : isV2
+const output = process.env.PAPERLENS_E2E_OUT ? resolve(process.env.PAPERLENS_E2E_OUT)
+  : phase08Tag ? resolve(project, 'artifacts', 'v3', 'browser', phase08Tag) : isV2
   ? resolve(project, 'artifacts', 'v2', 'browser', uniform ? `${mode}-uniform` : mode)
   : resolve(project, 'artifacts', cacheOnly ? 'browser-cache' : resume ? 'browser-resumed' : 'browser');
 const temporary = resolve(process.env.PAPERLENS_BROWSER_TEMP || join(project, '.browser-temp'));

@@ -1,0 +1,67 @@
+{
+  "source_commit": "9a0d8ee",
+  "document_sha256": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+  "query": "How are potentially unreliable pseudo-labels handled during training?",
+  "profile": "raw",
+  "candidates": 83,
+  "results": {
+    "bm25": {
+      "p0005-0012": {
+        "rank": 1,
+        "score": 1.0
+      },
+      "p0009-0002": {
+        "rank": 43,
+        "score": 0.09918028116226196
+      }
+    },
+    "qwen": {
+      "p0009-0002": {
+        "rank": 1,
+        "score": 0.6940364837646484
+      },
+      "p0005-0012": {
+        "rank": 19,
+        "score": 0.5420674085617065
+      }
+    },
+    "ablated": {
+      "p0016-0009": {
+        "rank": 1,
+        "score": 0.38274478912353516
+      },
+      "p0005-0012": {
+        "rank": 11,
+        "score": 0.35242336988449097
+      },
+      "p0009-0002": {
+        "rank": 12,
+        "score": 0.3459109961986542
+      }
+    },
+    "paperrank-v2-uniform": {
+      "p0009-0002": {
+        "rank": 1,
+        "score": 0.6141165494918823,
+        "comparison": {
+          "qwen_rank": 1,
+          "v2_rank": 1,
+          "qwen_cosine": 0.6940364837646484,
+          "residual": -0.07991994917392731
+        }
+      },
+      "p0005-0012": {
+        "rank": 19,
+        "score": 0.46504324674606323,
+        "comparison": {
+          "qwen_rank": 19,
+          "v2_rank": 19,
+          "qwen_cosine": 0.5420674085617065,
+          "residual": -0.07702415436506271
+        }
+      }
+    }
+  },
+  "cache_misses": 0,
+  "encoder_forward_seconds": 0.0
+}

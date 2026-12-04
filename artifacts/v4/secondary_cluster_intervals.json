@@ -1,0 +1,278 @@
+{
+  "historical": {
+    "ce_uniform-raw_ablated/hit_at_1": {
+      "delta": 0.1774193548387097,
+      "ci95": [
+        0.04838709677419355,
+        0.3114754098360656
+      ],
+      "questions": 62,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/hit_at_1": {
+      "delta": -0.016129032258064516,
+      "ci95": [
+        -0.05084745762711865,
+        0.0
+      ],
+      "questions": 62,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/hit_at_1": {
+      "delta": 0.0,
+      "ci95": [
+        -0.06557377049180328,
+        0.06349206349206349
+      ],
+      "questions": 62,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-raw_ablated/candidate_recall": {
+      "delta": -0.0008064516129032274,
+      "ci95": [
+        -0.01475409836065574,
+        0.016393442622950817
+      ],
+      "questions": 62,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/candidate_recall": {
+      "delta": -0.008870967741935484,
+      "ci95": [
+        -0.03230769230769231,
+        0.013118916495901576
+      ],
+      "questions": 62,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/candidate_recall": {
+      "delta": -0.008870967741935484,
+      "ci95": [
+        -0.03230769230769231,
+        0.013118916495901576
+      ],
+      "questions": 62,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-raw_ablated/multi_complete_at_30": {
+      "delta": 0.0,
+      "ci95": [
+        -0.09090909090909091,
+        0.08333333333333333
+      ],
+      "questions": 34,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/multi_complete_at_30": {
+      "delta": -0.058823529411764705,
+      "ci95": [
+        -0.15625,
+        0.0
+      ],
+      "questions": 34,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/multi_complete_at_30": {
+      "delta": -0.029411764705882353,
+      "ci95": [
+        -0.1,
+        0.0
+      ],
+      "questions": 34,
+      "papers": 14,
+      "draws_with_defined_denominator": 10000
+    }
+  },
+  "smoke": {
+    "ce_uniform-raw_ablated/hit_at_1": {
+      "delta": 0.5714285714285714,
+      "ci95": [
+        0.5,
+        0.6666666666666666
+      ],
+      "questions": 7,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/hit_at_1": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "questions": 7,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/hit_at_1": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "questions": 7,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-raw_ablated/candidate_recall": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "questions": 7,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/candidate_recall": {
+      "delta": 0.04761904761904762,
+      "ci95": [
+        0.0,
+        0.08333333333333334
+      ],
+      "questions": 7,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/candidate_recall": {
+      "delta": 0.04761904761904762,
+      "ci95": [
+        0.0,
+        0.08333333333333334
+      ],
+      "questions": 7,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-raw_ablated/multi_complete_at_30": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "questions": 5,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/multi_complete_at_30": {
+      "delta": 0.2,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "questions": 5,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/multi_complete_at_30": {
+      "delta": 0.2,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "questions": 5,
+      "papers": 2,
+      "draws_with_defined_denominator": 10000
+    }
+  },
+  "external": {
+    "ce_uniform-raw_ablated/hit_at_1": {
+      "delta": 0.23076923076923078,
+      "ci95": [
+        0.125,
+        0.35135135135135137
+      ],
+      "questions": 39,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/hit_at_1": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "questions": 39,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/hit_at_1": {
+      "delta": -0.05128205128205128,
+      "ci95": [
+        -0.125,
+        0.0
+      ],
+      "questions": 39,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-raw_ablated/candidate_recall": {
+      "delta": 0.0,
+      "ci95": [
+        -0.05128205128205128,
+        0.05128205128205128
+      ],
+      "questions": 39,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/candidate_recall": {
+      "delta": -0.01282051282051282,
+      "ci95": [
+        -0.038461538461538464,
+        0.0
+      ],
+      "questions": 39,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/candidate_recall": {
+      "delta": -0.01282051282051282,
+      "ci95": [
+        -0.038461538461538464,
+        0.0
+      ],
+      "questions": 39,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-raw_ablated/multi_complete_at_30": {
+      "delta": 0.05263157894736842,
+      "ci95": [
+        0.0,
+        0.13636363636363635
+      ],
+      "questions": 19,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "ce_uniform-ce_qwen/multi_complete_at_30": {
+      "delta": -0.05263157894736842,
+      "ci95": [
+        -0.2,
+        0.0
+      ],
+      "questions": 19,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    },
+    "rrf_uniform-rrf_qwen/multi_complete_at_30": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "questions": 19,
+      "papers": 10,
+      "draws_with_defined_denominator": 10000
+    }
+  }
+}

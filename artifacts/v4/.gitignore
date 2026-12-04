@@ -1,0 +1,3 @@
+# Keep original per-paper checkpoints locally; the byte-exact archive travels with the release.
+/*_records/
+!/paper_records.zip
