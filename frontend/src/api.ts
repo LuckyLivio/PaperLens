@@ -78,6 +78,18 @@ export const api = {
   pdf(id: string) {
     return `/api${documentPath(id)}/pdf`;
   },
+  async checkPdf(url: string, signal: AbortSignal): Promise<boolean> {
+    const response = await fetch(url, { method: 'HEAD', cache: 'no-store', signal });
+    if (response.status === 409 && response.headers.get('X-PaperLens-PDF-State') === 'pending') return false;
+    if (response.status !== 200) {
+      throw Object.assign(new Error(`Checking the original PDF returned HTTP ${response.status}.`), { status: response.status });
+    }
+    const size = Number(response.headers.get('Content-Length'));
+    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/pdf' || !Number.isSafeInteger(size) || size <= 0) {
+      throw new Error('The preview did not receive a nonempty PDF. Reload the preview to try again.');
+    }
+    return true;
+  },
 };
 
 async function save(response: Response, fallback: string) {

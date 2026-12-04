@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import {
   AnnotationMode, getDocument, GlobalWorkerOptions,
   type PDFDocumentProxy, type RenderTask,
@@ -64,6 +64,19 @@ function boxStyle([left, top, right, bottom]: Rect) {
   return { left: `${left * 100}%`, top: `${top * 100}%`, width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%` };
 }
 
+function pdfStatus(reason: unknown) {
+  return reason && typeof reason === 'object' && 'status' in reason ? reason.status : undefined;
+}
+
+function pdfErrorMessage(reason: unknown) {
+  switch (pdfStatus(reason)) {
+    case 204: return 'The preview received an empty response. Reload the PDF to try again.';
+    case 404: return 'The original PDF is missing from the local library. Restore the original file, then reload the preview.';
+    case 503: return 'The local service cannot read the original PDF right now. Reload the preview to try again.';
+    default: return errorMessage(reason);
+  }
+}
+
 function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onToggleBoxes,
   selectingRegion, onCancelSelection, onRegionSelected }: ActiveProps) {
   const [pdf, setPdf] = useState<PDFDocumentProxy>();
@@ -77,38 +90,87 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
   const [drawnRotation, setDrawnRotation] = useState(0);
   const [draft, setDraft] = useState<Rect>();
   const [request, setRequest] = useState(0);
-  const [loadError, setLoadError] = useState(false);
+  const [waiting, setWaiting] = useState(false);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
   const scrollerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const firstHighlight = useRef<HTMLDivElement>(null);
   const selectionStart = useRef<{x: number; y: number; pointer: number} | null>(null);
+  const retriedEmpty = useRef(false);
+
+  const loadAgain = useCallback(() => {
+    setPdf(undefined);
+    setDimensions(undefined);
+    setDrawnPage(undefined);
+    setWaiting(false);
+    setBusy(true);
+    setError('');
+    setRequest(value => value + 1);
+  }, []);
+
+  const reload = useCallback(() => {
+    retriedEmpty.current = false;
+    loadAgain();
+  }, [loadAgain]);
+
+  const handlePdfError = useCallback((reason: unknown) => {
+    if (pdfStatus(reason) === 204 && !retriedEmpty.current) {
+      retriedEmpty.current = true;
+      loadAgain();
+      return;
+    }
+    setBusy(false);
+    if (pdfStatus(reason) === 409) {
+      setWaiting(true);
+      return;
+    }
+    setError(pdfErrorMessage(reason));
+  }, [loadAgain]);
 
   useEffect(() => {
-    const source = getDocument({
-      url: api.pdf(id),
-      enableXfa: false,
-      useWasm: false,
-      cMapUrl: '/pdf-assets/cmaps/',
-      standardFontDataUrl: '/pdf-assets/standard_fonts/',
-      iccUrl: '/pdf-assets/iccs/',
-    });
-    let current = true;
-    source.promise.then(result => {
-      if (current) setPdf(result);
-    }).catch(reason => {
-      if (current) {
+    const controller = new AbortController();
+    const url = api.pdf(id) + (request ? `?previewRetry=${Date.now()}-${request}` : '');
+    let source: ReturnType<typeof getDocument> | undefined;
+    let timer: number | undefined;
+    const load = async () => {
+      const available = await api.checkPdf(url, controller.signal);
+      if (controller.signal.aborted) return;
+      if (!available) {
+        setWaiting(true);
         setBusy(false);
-        setLoadError(true);
-        setError(errorMessage(reason));
+        timer = window.setTimeout(open, 1500);
+        return;
       }
-    });
-    return () => {
-      current = false;
-      void source.destroy().catch(() => undefined);
+      setWaiting(false);
+      setBusy(true);
+      source = getDocument({
+        url,
+        httpHeaders: { 'Cache-Control': 'no-cache' },
+        enableXfa: false,
+        useWasm: false,
+        cMapUrl: '/pdf-assets/cmaps/',
+        standardFontDataUrl: '/pdf-assets/standard_fonts/',
+        iccUrl: '/pdf-assets/iccs/',
+      });
+      const result = await source.promise;
+      if (!controller.signal.aborted) setPdf(result);
     };
-  }, [id, request]);
+    function open() {
+      void load().catch(reason => {
+        if (!controller.signal.aborted) {
+          setWaiting(false);
+          handlePdfError(reason);
+        }
+      });
+    }
+    open();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+      void source?.destroy().catch(() => undefined);
+    };
+  }, [id, request, handlePdfError]);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -181,16 +243,13 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
       setBusy(false);
     };
     render().catch(reason => {
-      if (current) {
-        setError(errorMessage(reason));
-        setBusy(false);
-      }
+      if (current) handlePdfError(reason);
     });
     return () => {
       current = false;
       task?.cancel();
     };
-  }, [pdf, page, zoom, rotation, view.width, view.height, fit]);
+  }, [pdf, page, zoom, rotation, view.width, view.height, fit, handlePdfError]);
 
   function updatePage() {
     const next = Number(pageInput);
@@ -278,15 +337,13 @@ function ActivePdf({ id, title, page, onPage, highlights, blocks, showBoxes, onT
       </div>}
       <div className="pdf-scroll" ref={scrollerRef} aria-busy={busy}>
         {error && <div className="notice error" role="alert">{error}
-          {loadError && <button className="button compact" onClick={() => {
-            setPdf(undefined);
-            setError('');
-            setBusy(true);
-            setLoadError(false);
-            setRequest(value => value + 1);
-          }}><RefreshCw size={13} /> Reload PDF</button>}
+          <button className="button compact" onClick={reload}><RefreshCw size={13} /> Reload PDF</button>
         </div>}
-        {busy && <div className="render-status" role="status"><LoaderCircle size={15} className="spinner" /> Rendering page</div>}
+        {waiting && <div className="notice" role="status">Saving the original PDF. Preview is available as soon as the file is saved.
+          <button className="button compact" onClick={reload}><RefreshCw size={13} /> Reload PDF</button>
+        </div>}
+        {busy && <div className="render-status" role="status"><LoaderCircle size={15} className="spinner" />
+          {pdf ? 'Rendering page' : 'Checking original PDF'}</div>}
         <div className={`pdf-page${selectingRegion && overlayReady ? ' selecting-region' : ''}`} data-testid="pdf-page"
           data-page={page + 1} style={dimensions}
           onPointerDown={event => {

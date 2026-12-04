@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+from stat import S_ISREG
 import subprocess
 import tempfile
 import threading
@@ -108,6 +109,14 @@ def fingerprint(path, _mtime, _size):
 def file_hash(path):
     stat = path.stat()
     return fingerprint(path, stat.st_mtime_ns, stat.st_size)
+
+
+def pdf_source_stat(path):
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return None
+    return info if info.st_size > 0 and S_ISREG(info.st_mode) else None
 
 
 def utc_now():
@@ -339,6 +348,8 @@ class Library:
             with self.connect() as db:
                 existing = db.execute("SELECT * FROM documents WHERE id=?", (doc_id,)).fetchone()
                 if existing is not None:
+                    if pdf_source_stat(self.pdf_path(doc_id)) is None:
+                        os.replace(temp, self.pdf_path(doc_id))
                     reused = existing["state"] == "ready"
                     if reused:
                         db.execute("UPDATE documents SET cached=1 WHERE id=?", (doc_id,))
@@ -887,10 +898,22 @@ def create_app(library_options=None, serve_ui=True):
         lib().queue.put_nowait(doc_id)
         return lib().summary(lib().row(doc_id))
 
-    @app.get("/api/documents/{doc_id}/pdf")
+    @app.api_route("/api/documents/{doc_id}/pdf", methods=["GET", "HEAD"])
     async def pdf(doc_id: str):
         row = lib().row(doc_id)
-        return FileResponse(lib().pdf_path(doc_id), media_type="application/pdf",
+        path = lib().pdf_path(doc_id)
+        headers = {"Cache-Control": "private, no-store"}
+        try:
+            info = pdf_source_stat(path)
+        except OSError as error:
+            raise HTTPException(503, "原始 PDF 暂时无法读取。", headers=headers) from error
+        if info is None:
+            pending = row["state"] in {"queued", "parsing"}
+            headers["X-PaperLens-PDF-State"] = "pending" if pending else "missing"
+            raise HTTPException(409 if pending else 404,
+                                "正在等待原始 PDF 文件。" if pending else "原始 PDF 文件缺失或为空。",
+                                headers=headers)
+        return FileResponse(path, media_type="application/pdf", headers=headers, stat_result=info,
                             filename=row["name"], content_disposition_type="inline")
 
     @app.post("/api/documents/{doc_id}/search")

@@ -1,13 +1,16 @@
 """API geometry, persistent library, and local request checks with synthetic fixtures."""
+import asyncio
 import hashlib
 import io
 import json
 from pathlib import Path
 import sys
+from threading import Event
 import time
 
 from fastapi.testclient import TestClient
 import pymupdf
+import pytest
 
 from paperlens.app import create_app, csv_cell, export_rows
 from paperlens.parsing import COORDINATE_SPACE
@@ -76,6 +79,16 @@ def test_native_queue_and_restart(tmp_path):
         assert api.post(f"{path}/open", content=b"").json()["last_opened_at"]
         assert api.patch(path, json={"name": "Paper, revised"}).json()["name"] == "Paper, revised.pdf"
         assert api.patch(path, json={"name": "../unrelated"}).status_code == 422
+        cache_file = api.app.state.library.document_json(digest)
+        parsed_before = cache_file.read_bytes()
+        (tmp_path / "pdf" / f"{digest}.pdf").unlink()
+        assert api.get(f"{path}/pdf").status_code == 404
+        restored_source = api.post("/api/documents", files={"file": ("replacement.pdf", data, "application/pdf")})
+        assert restored_source.status_code == 201
+        assert {key: restored_source.json()[key] for key in ("id", "name", "state", "cache_hit")} == {
+            "id": digest, "name": "Paper, revised.pdf", "state": "ready", "cache_hit": True,
+        }
+        assert api.get(f"{path}/pdf").content == data and cache_file.read_bytes() == parsed_before
         query = {"query": "What does the fixture contain?", "method": "bm25"}
         first = api.post(f"{path}/search", json=query).json()
         repeated = api.post(f"{path}/search", json=query).json()
@@ -85,6 +98,104 @@ def test_native_queue_and_restart(tmp_path):
         assert api.delete(path).status_code == 204
         assert api.get(path).status_code == 404
         assert (tmp_path / "pdf" / f"{digest}.pdf").read_bytes() == data
+
+
+def test_original_pdf_is_available_during_queue_parse_and_failure(tmp_path, monkeypatch):
+    from paperlens.app import Library
+
+    allow_parsing = asyncio.Event()
+    allow_failure = asyncio.Event()
+    queued, parsing, failed = Event(), Event(), Event()
+
+    async def held_parse(library, doc_id):
+        queued.set()
+        await allow_parsing.wait()
+        library.update(doc_id, "parsing")
+        parsing.set()
+        await allow_failure.wait()
+        library.update(doc_id, "failed", "Synthetic parser failure")
+        failed.set()
+
+    monkeypatch.setattr(Library, "parse", held_parse)
+    data = fixture_pdf()
+    doc_id = hashlib.sha256(data).hexdigest()
+    document_url = f"/api/documents/{doc_id}"
+    url = document_url + "/pdf"
+    with client(tmp_path) as api:
+        upload = api.post("/api/documents", files={"file": ("preview.pdf", data, "application/pdf")})
+        assert upload.status_code == 201 and queued.wait(5)
+        assert upload.json()["state"] == "queued"
+        first = api.get(url)
+        assert first.status_code == 200 and first.content == data
+        assert first.headers["content-type"] == "application/pdf"
+        assert first.headers["accept-ranges"] == "bytes"
+        assert first.headers["content-length"] == str(len(data))
+        assert "no-store" in first.headers["cache-control"]
+
+        head = api.head(url)
+        assert head.status_code == 200 and head.content == b""
+        assert head.headers["content-type"] == "application/pdf"
+        assert head.headers["content-length"] == str(len(data))
+        assert head.headers["accept-ranges"] == "bytes"
+        assert "no-store" in head.headers["cache-control"]
+
+        api.portal.call(allow_parsing.set)
+        assert parsing.wait(5)
+        assert api.get(document_url).json()["state"] == "parsing"
+        partial = api.get(url, headers={"Range": "bytes=0-7"})
+        assert partial.status_code == 206 and partial.content == data[:8]
+        assert partial.headers["content-type"] == "application/pdf"
+        assert partial.headers["content-range"] == f"bytes 0-7/{len(data)}"
+        assert "no-store" in partial.headers["cache-control"]
+        tail = api.get(url, headers={"Range": "bytes=-16"})
+        assert tail.status_code == 206 and tail.content == data[-16:]
+        assert tail.headers["content-range"] == f"bytes {len(data) - 16}-{len(data) - 1}/{len(data)}"
+        assert api.get(url, headers={"Range": f"bytes={len(data)}-"}).status_code == 416
+
+        api.portal.call(allow_failure.set)
+        assert failed.wait(5)
+        assert api.get(document_url).json()["state"] == "failed"
+        original = api.get(url)
+        assert original.status_code == 200 and original.content == data
+
+
+@pytest.mark.parametrize(("parse_state", "status", "pdf_state"), [
+    ("queued", 409, "pending"),
+    ("parsing", 409, "pending"),
+    ("ready", 404, "missing"),
+    ("failed", 404, "missing"),
+])
+@pytest.mark.parametrize("empty", [False, True], ids=["missing-file", "empty-file"])
+def test_unavailable_original_pdf_returns_explicit_state(tmp_path, monkeypatch, parse_state, status, pdf_state, empty):
+    from paperlens.app import Library
+
+    async def held_parse(_library, _doc_id):
+        await asyncio.Future()
+
+    monkeypatch.setattr(Library, "parse", held_parse)
+    data = fixture_pdf()
+    doc_id = hashlib.sha256(data).hexdigest()
+    url = f"/api/documents/{doc_id}/pdf"
+    with client(tmp_path) as api:
+        upload = api.post("/api/documents", files={"file": ("preview.pdf", data, "application/pdf")})
+        assert upload.status_code == 201
+        library = api.app.state.library
+        library.update(doc_id, parse_state)
+        original = library.pdf_path(doc_id)
+        if empty:
+            original.write_bytes(b"")
+        else:
+            original.unlink()
+
+        response = api.get(url, headers={"Range": "bytes=0-7"})
+        assert response.status_code == status
+        assert response.headers["x-paperlens-pdf-state"] == pdf_state
+        assert response.json()["detail"]
+        assert "no-store" in response.headers["cache-control"]
+        head = api.head(url)
+        assert head.status_code == status and head.content == b""
+        assert head.headers["x-paperlens-pdf-state"] == pdf_state
+        assert "no-store" in head.headers["cache-control"]
 
 
 def test_table_export_preserves_spans_and_missing():
