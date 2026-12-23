@@ -28,6 +28,7 @@ class Run(Body):
     topic: str | None = Field(default=None, min_length=1, max_length=512)
     section: str | None = None
     full: bool = False
+    generative: bool = False
     model: bool = False
     online: bool = False
     adaptive: bool = False
@@ -43,6 +44,9 @@ class Edit(Body):
 
 def rebuild(p):
     p["charts"] = figures(p["papers"], p["evidence"], p["claims"], p["charts"])
+    from .measures import charts
+
+    p["charts"] = list(charts(p.get("insights", []))) + p["charts"]
     p["synthesis"] = summarize(p)
 
 
@@ -50,6 +54,9 @@ def detach(p, paper):
     p["papers"] = [x for x in p["papers"] if x["id"] != paper]
     for k in ("comparison", "claims", "evidence"):
         p[k] = [x for x in p[k] if x["paper_id"] != paper]
+    p["insights"] = [r for r in p.get("insights", []) if paper not in r.get("dependencies", [])]
+    p["measurements"] = [r for r in p.get("measurements", []) if paper != r["paper_id"]]
+    p["gaps"] = []
     p["sections"] = [x for x in p["sections"] if x["id"] != section_id(paper)]
     p.get("fingerprints", {}).pop(paper, None)
     rebuild(p)

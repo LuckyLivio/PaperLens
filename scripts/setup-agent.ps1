@@ -18,6 +18,8 @@ try {
         }
     }
     if ($Planner) {
+        & $py -m scripts.agent_nli
+        if ($LASTEXITCODE) { throw 'Could not verify NLI weights' }
         & $py -m scripts.agent_models chat
         if ($LASTEXITCODE) { throw 'Could not verify planner weights' }
     }

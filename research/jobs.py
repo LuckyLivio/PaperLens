@@ -96,7 +96,12 @@ class Jobs:
                         self.store.save(p)
                     start = perf_counter()
                     payload = None if snapshot.values else initial(p, p["settings"])
-                    locked = self.device is not None and node in ("planner", "evidence_agent")
+                    locked = self.device is not None and node in (
+                        "planner",
+                        "evidence_agent",
+                        "writing",
+                        "verification",
+                    )
                     if locked:
                         asyncio.run_coroutine_threadsafe(self.device.acquire(), self.loop).result()
                     try:
@@ -139,6 +144,10 @@ class Jobs:
     def publish(self, p, result):
         for k in (
             "papers",
+            "insights",
+            "gaps",
+            "objectives",
+            "measurements",
             "plan",
             "claims",
             "sections",

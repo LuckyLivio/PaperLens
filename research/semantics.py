@@ -137,7 +137,13 @@ def guard(premise, claim):
         return "insufficient", "引文不足以支持因果关系"
     if STRONG.search(c) and not STRONG.search(p):
         return "insufficient", "不能从有限实验外推普遍结论"
-    if HEDGE.search(p) and not HEDGE.search(c):
+    # A local qualifier on an omitted attribute does not qualify the rest of the sentence.
+    hedged = re.sub(
+        r"\b(?:possibly|potentially)\s+([a-z]+(?:ed|ive|al|ous|ful))\b",
+        lambda m: m[0] if re.search(r"\b" + re.escape(m[1]) + r"\b", c) else "",
+        p,
+    )
+    if HEDGE.search(hedged) and not HEDGE.search(c):
         return "insufficient", "陈述省略了原文的不确定性"
     quantities = set(numbers(c))
 

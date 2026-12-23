@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from langgraph.graph import END, START, StateGraph
 
-from . import checks, ranking, reading
+from . import checks, ranking, reading, intent, measures, synthesis
 from .documents import MAX_PAPERS, abstract_cards, ingest, key
 
 
@@ -62,10 +62,19 @@ class State(TypedDict, total=False):
     detail: str
     provider: str
     saved_plan: dict
+    insights: list[dict]
+    gaps: list[str]
+    measurements: list[dict]
+    objectives: dict
+    query_gap: str
 
 
 def initial(project, settings, method="full"):
     return State(
+        insights=project.get("insights", []) if settings.get("generative") else [],
+        gaps=[],
+        measurements=[],
+        query_gap="",
         saved_plan=project.get("saved_plan", {}),
         id=project.get("id", "eval"),
         run_id=project.get("run_id", uuid4().hex),
@@ -78,7 +87,14 @@ def initial(project, settings, method="full"):
         warnings=[],
         feedback=[],
         attempted=[],
-        budget=Budget(calls=0, max_calls=64, tokens=0, max_tokens=2048, retries=0, elapsed=0.0),
+        budget=Budget(
+            calls=0,
+            max_calls=64,
+            tokens=0,
+            max_tokens=12288 if settings.get("generative") else 2048,
+            retries=0,
+            elapsed=0.0,
+        ),
     )
 
 
@@ -95,6 +111,7 @@ def grouped(rows):
 
 def plan(s):
     topic = s["topic"]
+    spec = intent.objective(topic) if s["settings"].get("generative") else {}
     names = [x.strip() for x in re.split(r"\s+(?:vs\.?|versus|and)\s+|[;；]", topic, flags=re.I) if x.strip()]
     rewritten = " ".join(
         dict.fromkeys(w for w in re.findall(r"[\w-]+", topic) if w.lower() not in checks.STOP)
@@ -113,6 +130,7 @@ def plan(s):
             and saved.get("identity") == identity()
         ):
             return dict(
+                objectives=spec,
                 queries=saved["queries"],
                 plan=saved["plan"],
                 provider=saved["provider"],
@@ -125,10 +143,13 @@ def plan(s):
         queries = result.queries
         names = result.facets
     plan_items = ["检索 · " + x for x in (names[:3] if len(names) > 1 else queries[:1])]
+    if spec:
+        plan_items.extend("核对 · " + f for f in spec["facets"])
     plan_items += ["对齐方法、数据集、结果与局限", "检查逐条引文、冲突及证据缺口"]
     if s["settings"].get("model"):
         saved = dict(plan=plan_items, queries=queries, topic=topic, provider=provider, identity=identity())
     return dict(
+        objectives=spec,
         plan=plan_items,
         queries=queries,
         provider=provider,
@@ -148,7 +169,15 @@ def retrieval(s):
     warnings = list(s["warnings"])
     attempted = list(s["attempted"])
     # Never build a public query from the text of an uploaded document.
+    if s["settings"].get("generative") and papers and not budget["retries"] and s["settings"]["adaptive"]:
+        return dict(detail="先核验已有来源，再对未解决的条件发起定向检索")
     queries = [q for q in s["queries"] if q not in attempted]
+    if budget["retries"] and s.get("query_gap"):
+        queries = [s["query_gap"]]
+    elif s["settings"].get("generative") and not s["settings"].get("model"):
+        entities = s.get("objectives", {}).get("entities", [])
+        if entities:
+            queries = entities + queries
     query = queries[0] if queries else s["topic"][:180] + " experimental results"
     if query in attempted or len(papers) >= MAX_PAPERS:
         return dict(detail="无新增检索式或项目容量已满")
@@ -168,7 +197,12 @@ def retrieval(s):
     normalized = lambda title: re.sub(r"\W+", "", title.lower())
     titles = {normalized(p["title"]) for p in papers}
     fresh = []
-    for raw in sorted(results["papers"], key=lambda p: (not p["pdf_available"], not p["abstract"])):
+    pool = results["papers"]
+    if s.get("query_gap"):
+        exact = [r for r in pool if query.lower() in r["title"].lower()]
+        if exact:
+            pool = exact
+    for raw in sorted(pool, key=lambda p: (not p["pdf_available"], not p["abstract"])):
         pid = key(raw["id"])
         title = normalized(raw["title"])
         if pid in existing or title in titles:
@@ -226,6 +260,7 @@ def evidence(s, index):
             pid,
             p["version"],
             opts.get("model"),
+            opts.get("generative", False),
             s.get("queries"),
             p.get("digest") or p.get("abstract", ""),
             opts["ranker"],
@@ -235,6 +270,8 @@ def evidence(s, index):
         fingerprints[pid] = fingerprint
         if budget["retries"]:
             dirty = pid in s["feedback"] or pid not in s["fingerprints"]
+            if s.get("gaps") and not any(a["id"] not in s["fingerprints"] for a in s["papers"]):
+                dirty = True
         else:
             dirty = (
                 opts.get("full")
@@ -249,11 +286,13 @@ def evidence(s, index):
         if not blocks:
             continue
         budget["calls"] += 1
-        query = s["topic"]
+        query = intent.searchable(s["topic"]) if opts.get("generative") else s["topic"]
         if opts.get("model") and s.get("queries"):
             query = " ".join(s["queries"])[:512]
         if budget["retries"]:
-            query = (s["queries"][1] if len(s["queries"]) > 1 else query) + " results measurements"
+            query = (
+                s.get("query_gap") or (s["queries"][1] if len(s["queries"]) > 1 else query)
+            ) + " results measurements"
         ranked = ranking.rank(query, blocks, opts["ranker"], index)
         k = (4 if budget["retries"] else 2) if not p.get("has_pdf") else (16 if budget["retries"] else 8)
         chosen = (
@@ -265,6 +304,22 @@ def evidence(s, index):
             table = next((b for b in blocks if b.get("aligned")), None)
             if table and not any(x["id"] == table["id"] for x in chosen):
                 chosen = chosen[: k - 1] + [table]
+        if opts.get("generative") and p.get("has_pdf"):
+            extras = measures.table_cards(s["topic"], blocks)
+            intro = next(
+                (
+                    b
+                    for b in blocks
+                    if b["kind"] == "text"
+                    and b["page"] == 1
+                    and re.search(r"\b(?:we|our)\b", b["text"], re.I)
+                    and synthesis.extract(p["title"], b, True)
+                ),
+                None,
+            )
+            if intro:
+                extras.append(intro)
+            chosen = list({e["id"]: e for e in extras + chosen}.values())
         candidates.extend(chosen)
     return dict(
         evidence=candidates,
@@ -295,8 +350,11 @@ def analysis(s):
         if not pool[pid]
         or (checks.MEASURE.search(s["topic"]) and not any(checks.numeric(e["text"]) for e in pool[pid]))
     ]
+    result = dict(picks=picks, quotes=quotes, conflicts=sorted(conflicts), missing=missing)
+    if s["settings"].get("generative"):
+        result["synthesis_plan"] = synthesis.analyze(s)
     return dict(
-        analysis=dict(picks=picks, quotes=quotes, conflicts=sorted(conflicts), missing=missing),
+        analysis=result,
         comparison=matrix,
         feedback=gaps,
         detail=f"逐篇比对 5 个维度 · {len(conflicts)} 条潜在冲突 · {sum(missing.values())} 个维度缺少引文",
@@ -339,10 +397,13 @@ def writing(s):
                 )
             )
         sections.append(dict(id=sid, title=p["title"], claim_ids=ids, version=rev))
+    extra = synthesis.compose(s) if s["settings"].get("generative") else {}
+    detail = extra.pop("detail", "")
     return dict(
+        **extra,
         claims=claims,
         sections=sections,
-        detail=f"从原文生成 {len(s['affected'])} 节 · 总计 {len(claims)} 条陈述",
+        detail=detail or f"从原文生成 {len(s['affected'])} 节 · 总计 {len(claims)} 条陈述",
     )
 
 
@@ -362,6 +423,10 @@ def verify(s):
             if status != "supported":
                 feedback.add(c["paper_id"])
         claims.append(c)
+    if s["settings"].get("generative"):
+        return dict(
+            claims=claims, measurements=s["analysis"]["synthesis_plan"]["measurements"], **synthesis.verify(s)
+        )
     return dict(
         claims=claims,
         feedback=sorted(feedback),
@@ -372,7 +437,7 @@ def verify(s):
 def supervisor(s):
     budget = dict(s["budget"])
     options = s["settings"]
-    missing = bool(s["feedback"]) or (options["online"] and len(s["papers"]) < 2)
+    missing = bool(s.get("gaps")) or bool(s["feedback"]) or (options["online"] and len(s["papers"]) < 2)
     retry = (
         missing
         and options["adaptive"]
@@ -382,10 +447,20 @@ def supervisor(s):
     if retry:
         budget["retries"] += 1
     route = "retrieval" if retry else "visualization"
+    targeted = (
+        intent.gap_query(s["topic"], s["papers"], s.get("attempted", []))
+        if retry and options.get("generative")
+        else ""
+    )
     return dict(
+        query_gap=targeted,
         route=route,
         budget=budget,
-        detail="改写查询并扩大缺证文献的候选范围" if retry else "结束检索，保留未解决的核验状态",
+        detail=("补证 · " + " / ".join(s.get("gaps", []))[:180] + " · 查询 " + targeted)
+        if targeted
+        else "改写查询并扩大缺证文献的候选范围"
+        if retry
+        else "结束检索，保留未解决的核验状态",
     )
 
 
@@ -409,6 +484,8 @@ def summarize(s):
 
 def visualize(s):
     charts = checks.figures(s["papers"], s["evidence"], s["claims"], s["charts"])
+    if s["settings"].get("generative"):
+        charts = list(measures.charts(s.get("insights", []))) + charts
     detail = "已生成来源覆盖统计" if charts else "可比较的已核验来源不足，不生成图表"
     return dict(charts=charts, synthesis=summarize(s), detail=detail)
 

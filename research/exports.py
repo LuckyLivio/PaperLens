@@ -1,4 +1,5 @@
 """Render one saved research snapshot without network or filesystem lookups."""
+
 import csv
 import html
 from io import BytesIO, StringIO
@@ -8,8 +9,7 @@ from urllib.parse import urlsplit
 from .documents import PDF_LOCK
 
 
-FACETS = {"method": "方法", "dataset": "数据集", "result": "结果",
-          "limitation": "局限", "conclusion": "结论"}
+FACETS = {"method": "方法", "dataset": "数据集", "result": "结果", "limitation": "局限", "conclusion": "结论"}
 ACCESS = {"abstract": "仅摘要", "metadata": "仅元数据", "fulltext": "全文"}
 STATUS = {"supported": "原文支持", "insufficient": "证据不足", "conflict": "潜在冲突", "unchecked": "未核验"}
 SOURCES = {"doi.org", "arxiv.org", "aclanthology.org", "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov"}
@@ -59,9 +59,16 @@ def blocks(project):
     yield "h1", project.get("title") or project["topic"]
     if project.get("title") and project["title"] != project["topic"]:
         yield "p", project["topic"]
-    yield "note", f"PaperLens Agent 2.0   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    yield "note", f"PaperLens Agent 2.1   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
     if project.get("synthesis"):
         yield "p", project["synthesis"]
+    if project.get("insights"):
+        yield "h2", "跨文献综合与核验"
+        for item in project["insights"]:
+            labels_for_item = [cite(eid) for eid in refs(item)]
+            yield "h3", item["title"] + " · " + STATUS[item["status"]]
+            yield "p", item["text"] + " " + " ".join(f"[{eid}]" for eid in labels_for_item)
+            yield "note", item["reason"] + " · " + item["scope"] + " · " + identity(item)
     if project.get("warnings"):
         yield "h2", "检索与核验限制"
         for warning in dict.fromkeys(project["warnings"]):
@@ -97,8 +104,9 @@ def blocks(project):
         for point in chart["values"]:
             ids = refs(point)
             valid = ids and all(i in evidence for i in ids)
-            rows.append([point["label"], str(point["value"]) if valid else "缺少出处",
-                         " ".join(cite(i) for i in ids)])
+            rows.append(
+                [point["label"], str(point["value"]) if valid else "缺少出处", " ".join(cite(i) for i in ids)]
+            )
         yield "table", rows
         yield "note", "图表数据 " + identity(chart)
 
@@ -147,9 +155,32 @@ def markdown(project):
 def csv_bytes(project):
     # Long-form rows keep section, citation and chart joins lossless.
     stream = StringIO(newline="")
-    fields = ["project_id", "run_id", "type", "id", "version", "paper_id", "text", "status", "reason",
-              "claim_ids", "evidence_ids", "facet", "kind", "page", "bbox", "score", "source", "year", "url",
-              "access", *FACETS, "label", "unit", "value"]
+    fields = [
+        "project_id",
+        "run_id",
+        "type",
+        "id",
+        "version",
+        "paper_id",
+        "text",
+        "status",
+        "reason",
+        "claim_ids",
+        "evidence_ids",
+        "facet",
+        "kind",
+        "page",
+        "bbox",
+        "score",
+        "source",
+        "year",
+        "url",
+        "access",
+        *FACETS,
+        "label",
+        "unit",
+        "value",
+    ]
     writer = csv.DictWriter(stream, fieldnames=fields)
     writer.writeheader()
 
@@ -174,6 +205,8 @@ def csv_bytes(project):
         add("paper", row, text=row["title"], url=source_url(row))
     for row in project.get("sections", []):
         add("section", row, text=row["title"], claim_ids=" ".join(row["claim_ids"]))
+    for row in project.get("insights", []):
+        add("insight", row, evidence_ids=" ".join(refs(row)), facet=row["title"])
     for row in project.get("claims", []):
         add("claim", row, evidence_ids=" ".join(refs(row)))
     for row in project.get("evidence", []):
@@ -182,8 +215,14 @@ def csv_bytes(project):
         add("comparison", row)
     for chart in project.get("charts", []):
         for point in chart["values"]:
-            add("chart", chart, text=chart["title"], label=point["label"], value=point["value"],
-                evidence_ids=" ".join(refs(point)))
+            add(
+                "chart",
+                chart,
+                text=chart["title"],
+                label=point["label"],
+                value=point["value"],
+                evidence_ids=" ".join(refs(point)),
+            )
     return stream.getvalue().encode("utf-8-sig")
 
 
@@ -298,8 +337,12 @@ def pdf(project):
         story = fitz.Story("".join(parts), user_css=CSS)
         with story.write_with_links(rectfn) as document:
             for page in document:
-                page.insert_text((52, 814), f"PaperLens Agent   /   {page.number + 1} of {len(document)}",
-                                 fontsize=8, color=(0.31, 0.41, 0.55))
+                page.insert_text(
+                    (52, 814),
+                    f"PaperLens Agent   /   {page.number + 1} of {len(document)}",
+                    fontsize=8,
+                    color=(0.31, 0.41, 0.55),
+                )
             document.subset_fonts()
             return document.tobytes(garbage=4, deflate=True)
 
