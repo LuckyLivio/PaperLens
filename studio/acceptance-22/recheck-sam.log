@@ -1,0 +1,6 @@
+before 31431f28a64949a4a1cf5a972bc7a734 58e45823b2d24459a8dbaa5394b7e89b failed papers 2 insights undefined tokens 219
+x  1 tests\synthesis.spec.ts:198:1 › cross-paper synthesis from an incomplete collection, public retry and table audit (7.2s)
+Error: evidence_agent · KeyError · 检查 Qwen 权重与显存，或以 BM25 重新运行
+Expected: "completed"
+Received: "failed"
+1 failed

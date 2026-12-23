@@ -1,0 +1,7 @@
+ok 1 tests\compat.spec.ts:6:1 › new and legacy projects preserve distinct defaults (5ms)
+ok 2 tests\compat.spec.ts:22:1 › review opt-in respects writing mode on desktop and mobile (934ms)
+ok 3 tests\compat.spec.ts:66:1 › read archived pre-synthesis project and its citations (462ms)
+ok 4 tests\compat.spec.ts:100:1 › inspect saved synthesis and translation results without generating new output (1.2s)
+Checked 11 paper mappings without writes in project 850fcd5dfe1d4eb48f76c11fa5dfcf22
+ok 5 tests\compat.spec.ts:157:1 › map generated paper letters to each insight in first-citation order (666ms)
+5 passed (3.9s)

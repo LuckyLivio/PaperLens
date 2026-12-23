@@ -1,0 +1,15 @@
+quant project 1baff0398fd64e22bcf8c44d3c6ab9e3 run 942a581f64054fa9abb83bf4eb21fcb1 completed ms 18843 tokens 1408
+quant references 4 sources 2 model 2 extract 2 gaps 0
+added project 1baff0398fd64e22bcf8c44d3c6ab9e3 run b3c02281df734b53aaf7e62814b7cad6 completed ms 3446 tokens 1739
+added references 4 sources 3 model 1 extract 3 gaps 0
+Incremental unchanged sections 2 reused facts 2 new paper facts 2
+ok 1 tests\quality22.spec.ts:179:1 › quantization, same-question incremental addition and archived version (35.1s)
+forecast project f6a823acb51548919756b8b1a79cfe5d run 8e477b5e8a9e4affbc2c080758f5637a completed ms 25537 tokens 1331
+forecast references 3 sources 2 model 2 extract 1 gaps 1
+ok 2 tests\quality22.spec.ts:207:1 › forecasting with different input lengths (27.4s)
+image project d83bb931557146b4abf9d901e023a5de run 2194552b424a4282808d90ea22ce4a77 completed ms 5668 tokens 1352
+image references 4 sources 2 model 3 extract 1 gaps 0
+energy project d83bb931557146b4abf9d901e023a5de run b7c63e9db13f47f3860cb872fe6e1f8b completed ms 869 tokens 0
+energy references 0 sources 0 model 0 extract 0 gaps 1
+ok 3 tests\quality22.spec.ts:211:1 › super-resolution methods, then an unsupported device measurement (8.2s)
+3 passed (1.2m)

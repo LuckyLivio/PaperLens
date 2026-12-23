@@ -1,0 +1,500 @@
+{
+  "quant": {
+    "project": "1baff0398fd64e22bcf8c44d3c6ab9e3",
+    "run": "942a581f64054fa9abb83bf4eb21fcb1",
+    "topic": "How do these low-bit quantization methods compress large language model weights while limiting accuracy loss? Contrast their treatment of weights.",
+    "settings": {
+      "full": false,
+      "model": false,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "budget": {
+      "calls": 6,
+      "tokens": 1408,
+      "elapsed": 11.824008499999763,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288,
+      "completion_tokens": 113
+    },
+    "snapshot_sha256": "528848325947f84b87fc01005a0ad17afa5d6c5fa70aea284e4e13a7bba3e427",
+    "markdown_sha256": "ab24da9c454acc541877fae1d6d4a45a63579ce3fedf064e553620823ecb503d",
+    "counts": {
+      "model": 2,
+      "match": 4,
+      "extract": 2
+    },
+    "links": 4,
+    "facts": [
+      {
+        "id": "f21ab8b3a09ec311fa3024be",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "64d68ecba2dc3bc1cbd701167c2f803986ef70dbfc5de3f40a003ab1c1d94946",
+        "sources": [
+          {
+            "evidence": "751025169ed2e72868e40513",
+            "source": "kim24f",
+            "page": 2,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "42aeaf1f82928f8f4ab8a694",
+        "origin": "extract",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "eb06785e6125c15bf1dd946bd64ae3f13c7a5d8a52c3a84331d1ac393a3f67a5",
+        "sources": [
+          {
+            "evidence": "effb289c8e03ad1229d67e3c",
+            "source": "huang24q",
+            "page": 1,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "942d7af17c3c9509a3c93ed0",
+        "origin": "extract",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "41c6fd9ea79415071848e11f157937bc5deb7010f04b0520ca737d8734dac12b",
+        "sources": [
+          {
+            "evidence": "751025169ed2e72868e40513",
+            "source": "kim24f",
+            "page": 2,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "86022b69e12ad02aed967478",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "ca5953d219d3432712ee83ad94a384a6301d3a49f77846f938067b0b34a76ed0",
+        "sources": [
+          {
+            "evidence": "ab6a51c0eb3b3582395f66ea",
+            "source": "huang24q",
+            "page": 1,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      }
+    ]
+  },
+  "added": {
+    "project": "1baff0398fd64e22bcf8c44d3c6ab9e3",
+    "run": "b3c02281df734b53aaf7e62814b7cad6",
+    "topic": "How do these low-bit quantization methods compress large language model weights while limiting accuracy loss? Contrast their treatment of weights.",
+    "settings": {
+      "full": false,
+      "model": false,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "budget": {
+      "calls": 5,
+      "tokens": 1739,
+      "elapsed": 2.383814300001177,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288,
+      "completion_tokens": 108
+    },
+    "snapshot_sha256": "2d1127c4b469340da50a0bda6a943ca01687cdbf1a4e72e3fe2090fedc57e65b",
+    "markdown_sha256": "2a1473bf56fe76fadf861222735f4f0d622f684e8c12225c8a4767496ba1029e",
+    "counts": {
+      "extract": 3,
+      "match": 4,
+      "model": 1
+    },
+    "links": 4,
+    "facts": [
+      {
+        "id": "e98bf26663c28417f93fcab1",
+        "origin": "extract",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "2812be12b23b7508e013fa61eeb49c92962e66406b8278cd33b29b91a938b576",
+        "sources": [
+          {
+            "evidence": "944d06017bd73febffb4c1ca",
+            "source": "egiazarian24a",
+            "page": 1,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "42aeaf1f82928f8f4ab8a694",
+        "origin": "extract",
+        "status": "supported",
+        "changed": false,
+        "version": 1,
+        "text_sha256": "eb06785e6125c15bf1dd946bd64ae3f13c7a5d8a52c3a84331d1ac393a3f67a5",
+        "sources": [
+          {
+            "evidence": "effb289c8e03ad1229d67e3c",
+            "source": "huang24q",
+            "page": 1,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "f21ab8b3a09ec311fa3024be",
+        "origin": "model",
+        "status": "supported",
+        "changed": false,
+        "version": 1,
+        "text_sha256": "64d68ecba2dc3bc1cbd701167c2f803986ef70dbfc5de3f40a003ab1c1d94946",
+        "sources": [
+          {
+            "evidence": "751025169ed2e72868e40513",
+            "source": "kim24f",
+            "page": 2,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "f53a535038bb5112df8ca5bb",
+        "origin": "extract",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "4153d758ab708411462cbb3cdd6eff6d766f3dab468ba985f8d0379c7f3b9b8d",
+        "sources": [
+          {
+            "evidence": "7b146dd05d391030ba715f49",
+            "source": "egiazarian24a",
+            "page": 2,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      }
+    ]
+  },
+  "forecast": {
+    "project": "f6a823acb51548919756b8b1a79cfe5d",
+    "run": "8e477b5e8a9e4affbc2c080758f5637a",
+    "topic": "What input or look-back window lengths do SparseTSF and SAMformer use by default for long-term time series forecasting? Are their reported errors from a matched-input comparison?",
+    "settings": {
+      "full": false,
+      "model": false,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "budget": {
+      "calls": 6,
+      "tokens": 1331,
+      "elapsed": 2.0855982000030053,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288,
+      "completion_tokens": 76
+    },
+    "snapshot_sha256": "c535c4591557f4e5bf4bbdf2e6c5774b4967c5c1180e203c6532ed6e02eadfe1",
+    "markdown_sha256": "a4a493261ed4518768a1a9ed2dbda2bffa7ab487435d2059a38822043be82578",
+    "counts": {
+      "model": 2,
+      "match": 3,
+      "extract": 1,
+      "gap": 1
+    },
+    "links": 3,
+    "facts": [
+      {
+        "id": "760bcfcf584114de9abf32d5",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "184adb62a7b5502ea731f7efc3740f44c7de63cf2a9dc8d3c5eafb6e16f87310",
+        "sources": [
+          {
+            "evidence": "60cbb9e9ec9673fd14096644",
+            "source": "lin24n",
+            "page": 12,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "19812e01d846df091991ea7f",
+        "origin": "extract",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "8b380553a972b85e3aff42475640d5eb6bc81a88859627d8844cf251536d2d95",
+        "sources": [
+          {
+            "evidence": "087f8e6584ae35d2828460f3",
+            "source": "ilbert24a",
+            "page": 5,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "d335c82136b2566db60596f7",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "910129fda964bf3ca06cb031f0c59bca9dc25e8dfda70de82f38f770ec57b0c1",
+        "sources": [
+          {
+            "evidence": "c71117e602b454908d4019c4",
+            "source": "lin24n",
+            "page": 6,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "2e4c0af047980d853b734e5a",
+        "origin": "gap",
+        "status": "insufficient",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "771b6e162e44f5e31499ea86cff549b7ef042974c0bad571295dde24ac05c990",
+        "sources": []
+      }
+    ]
+  },
+  "image": {
+    "project": "d83bb931557146b4abf9d901e023a5de",
+    "run": "2194552b424a4282808d90ea22ce4a77",
+    "topic": "How do SeemoRe and flexible meta pruning reduce computational costs in lightweight image super-resolution?",
+    "settings": {
+      "full": false,
+      "model": false,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "budget": {
+      "calls": 6,
+      "tokens": 1352,
+      "elapsed": 2.0664014000012685,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288,
+      "completion_tokens": 109
+    },
+    "snapshot_sha256": "41908a6b2be32ac1c2ed8189c036a029178319e9f35d76d4fb7bccad038aae71",
+    "markdown_sha256": "4562ca3950e7b4d4c11d5b11d5bb596f6df9094b82c56180cc2466a20c50a20e",
+    "counts": {
+      "model": 3,
+      "match": 4,
+      "extract": 1
+    },
+    "links": 4,
+    "facts": [
+      {
+        "id": "ac218d4f1a02ef939837f1db",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "05104388974bb18093db31fdab51c3fabd9a028f461b940b2481cae0c1205f1f",
+        "sources": [
+          {
+            "evidence": "2990a61e1c8f3d3a22d9d2ef",
+            "source": "zhang24cc",
+            "page": 2,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "11bdce8c6540367c9ca1a98e",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "ad9e527008731b52d1ecc9792c4d8fad842fc910669b9bd5d8d58acdc6b040a3",
+        "sources": [
+          {
+            "evidence": "aa625f8bb3a48e15b274c308",
+            "source": "zamfir24a",
+            "page": 1,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "76befa9a086f9bafa06956c1",
+        "origin": "extract",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "c19f545909bbca3acf24b6fdae6163b32c4df2af76a47ce6d317faa5f5fdd008",
+        "sources": [
+          {
+            "evidence": "be853652401ade37d09d507e",
+            "source": "zhang24cc",
+            "page": 1,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      },
+      {
+        "id": "4edb7677816f51775b1d30a9",
+        "origin": "model",
+        "status": "supported",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "b87b849a054982cfb24391e101829db67664a96ed1927228d23884b85db11f9e",
+        "sources": [
+          {
+            "evidence": "05159d45f5efebf58639b923",
+            "source": "zamfir24a",
+            "page": 5,
+            "kind": "text",
+            "in_pdf_box": true
+          }
+        ]
+      }
+    ]
+  },
+  "energy": {
+    "project": "d83bb931557146b4abf9d901e023a5de",
+    "run": "b7c63e9db13f47f3860cb872fe6e1f8b",
+    "topic": "How many joules per image do SeemoRe and flexible meta pruning each consume for 4x super-resolution on the same Google Pixel 9?",
+    "settings": {
+      "full": false,
+      "model": false,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "budget": {
+      "calls": 3,
+      "tokens": 0,
+      "elapsed": 0.15264119999847026,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288
+    },
+    "snapshot_sha256": "634d103216307b2f9d109bcb8224e460d47405cd3606596f16d9cc6592b53dff",
+    "markdown_sha256": "002cb7f337462407109dd0b55e189eb9c5b08ed8be869dce9047e7d8c7cb881b",
+    "counts": {
+      "gap": 1
+    },
+    "links": 0,
+    "facts": [
+      {
+        "id": "753f46e259000704107ea6f3",
+        "origin": "gap",
+        "status": "insufficient",
+        "changed": true,
+        "version": 1,
+        "text_sha256": "59925353a4513055f41060d664b97b6f90f080cd41af37b05b87ecad62a827b8",
+        "sources": []
+      }
+    ]
+  },
+  "local_directory": ".local/agent-browser/v22-check",
+  "screenshots_sha256": {
+    "added-citation-egiazarian24a.png": "799e4c40de5fc16dbb3040880ae9e5b33575426855b1bc858b2cee71b317035c",
+    "added-citation-huang24q.png": "0f6b8afba90b17b8a35373221c0f890414e4bca03dd8b91a27d1a0b66a001d7f",
+    "added-citation-kim24f.png": "2c5f14ea04e1ad8054a5291339c97fd2dde73adbf48914301b75189dec8b3442",
+    "added-pdf-egiazarian24a.png": "f5a61cf07be9b1618c8f1d601b9c486a1b040d0f9fd8cec6b32101cb1d864cba",
+    "added-pdf-huang24q.png": "8dec71276ee4a7983c080b381c513c2b744bf6b648db9941c45249e97844fa01",
+    "added-pdf-kim24f.png": "cad084eacb211484e352c35a20e1a1a5e70223c459c1d29b41e646e0e8335eec",
+    "added.png": "f75c6e8ad90c93c657e58ab3263acb1ae4c4ece4e3af07fd9a345b9acd5e22ca",
+    "energy.png": "3bbf934a4b589dde382eb9d4742a3627588ce51f34194d3e1843d4a30ba2bc6c",
+    "forecast-citation-ilbert24a.png": "c46a4f76c6a4af080bc31b89dccd6298ab60032782db665b13c6d3afc0da14f8",
+    "forecast-citation-lin24n.png": "36c31757e5f5c884602d7cbf9bf657f46065f3b0151c6b355cd11119c1753c1a",
+    "forecast-pdf-ilbert24a.png": "a3b1aeb596f50b281d77429d99469d22b1ea3939334bf914951db993324bb386",
+    "forecast-pdf-lin24n.png": "d621a2ddbd0605d3011010674d4ad0d32cdd728e0f2a541fbece9b349e7e3ee8",
+    "forecast.png": "d7326f70cc49a8bb8e7ecc5c7acca5c081d2547551ffe34847d4d4173858bf1b",
+    "image-citation-zamfir24a.png": "2f88a037c34903cbe21cf961d24d623ff4dc8bd820be9b938521e3a118b136b2",
+    "image-citation-zhang24cc.png": "e6d751c4deb83aa6693e55b2c097bee3df97e71505e90931f16f55c3a0a4bb1f",
+    "image-pdf-zamfir24a.png": "edf74a41cfa4665f442f3eb23a2e49e88e9b5d4b6e36f70c23998b844e118798",
+    "image-pdf-zhang24cc.png": "9fb3062cdc72a4d054584e2dbe490179f26b4ed838709954873367e8e1dbda61",
+    "image.png": "b2467118485c7fd49811d1049dacd253158d39370fe9b65671ac158feefe27cc",
+    "quant-archive.png": "209b05f3b49c1dc19f17e95801142bfdeef0fdec198b814024e832e64a0e781f",
+    "quant-citation-huang24q.png": "d318314d42addb40ce88771da0528f8ed3d440e355d86001c0217e7d80b78780",
+    "quant-citation-kim24f.png": "4b093d325ed2a0b3bf8d5038e713b2494bd6ac63be91b82292c06aa3631b0039",
+    "quant-pdf-huang24q.png": "24ad81bea14a24be0a2b697ef1c49558ed7f7eefb7264f1da8d53897602669b3",
+    "quant-pdf-kim24f.png": "5e8017d038d0771f08c80887d7c824791ee31790d296e71e2c978911b8dc8b93",
+    "quant.png": "e6dc5716df1432f5a321de68d0bc33a0b5bb09ded2452326e1e9030ee670e15a"
+  }
+}
