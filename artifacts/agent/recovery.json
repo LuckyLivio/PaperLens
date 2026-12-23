@@ -1,0 +1,30 @@
+{
+  "schema": "check_643b609fae48410fb232b9092f7e541e",
+  "time": "2026-12-23T07:44:19.875819+00:00",
+  "first_pid": 23976,
+  "stopped_during": "evidence_agent",
+  "before_restart": [
+    "planner",
+    "retrieval",
+    "evidence_agent"
+  ],
+  "second_pid": 11448,
+  "nodes": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "recovery",
+    "analysis_agent",
+    "writing",
+    "verification",
+    "supervisor",
+    "visualization"
+  ],
+  "run_id": "192ecb6559f84ea8959a3fed2953252a",
+  "claims": 3,
+  "papers": 1,
+  "chunks": 160,
+  "distinct_chunks": 160,
+  "checkpoints": 10,
+  "status": "completed"
+}

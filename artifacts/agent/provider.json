@@ -1,0 +1,43 @@
+[
+  {
+    "topic": "Compare dense passage retrieval and late interaction for passage ranking.",
+    "seconds": 9.454516499999954,
+    "plan": {
+      "queries": [
+        "dense passage retrieval",
+        "late interaction for passage ranking"
+      ],
+      "facets": [
+        "passage ranking",
+        "retrieval methods",
+        "interaction timing"
+      ]
+    },
+    "total_tokens": 421,
+    "provider": "Qwen3-1.7B",
+    "stream_chunks": 21,
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tool": "research_plan",
+    "peak_cuda_bytes": 3513658880
+  },
+  {
+    "topic": "How do BERT and SciBERT pretrain language models for scientific text?",
+    "seconds": 1.2040796999999657,
+    "plan": {
+      "queries": [
+        "BERT and SciBERT pretraining for scientific text",
+        "pretraining methods for BERT and SciBERT in scientific contexts"
+      ],
+      "facets": [
+        "pretraining techniques",
+        "scientific text analysis"
+      ]
+    },
+    "total_tokens": 433,
+    "provider": "Qwen3-1.7B",
+    "stream_chunks": 28,
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tool": "research_plan",
+    "peak_cuda_bytes": 3514250752
+  }
+]

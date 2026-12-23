@@ -1009,7 +1009,7 @@ def evaluation_summary():
     return result
 
 
-def create_app(library_options=None, serve_ui=True):
+def create_app(library_options=None, serve_ui=True, *, research=False):
     @asynccontextmanager
     async def lifespan(instance):
         cache = Path(os.environ.get("PAPERLENS_CACHE", r"E:\PaperLensCache"))
@@ -1029,10 +1029,15 @@ def create_app(library_options=None, serve_ui=True):
         options.update(library_options or {})
         library = Library(**options)
         instance.state.library = library
+        if research:
+            from research.jobs import Jobs
+            instance.state.research = await asyncio.to_thread(Jobs)
         task = asyncio.create_task(library.worker())
         try:
             yield
         finally:
+            if research:
+                await asyncio.to_thread(instance.state.research.close)
             library.stopping = True
             task.cancel()
             with suppress(asyncio.CancelledError):
@@ -1055,8 +1060,9 @@ def create_app(library_options=None, serve_ui=True):
                 origin and origin != f"{request.url.scheme}://{request.url.netloc}"
             ):
                 return JSONResponse({"detail": "仅允许同源写入"}, status_code=403)
-        if request.method in {"POST", "PATCH"}:
-            is_pdf = request.url.path == "/api/documents"
+        if request.method in {"POST", "PATCH", "PUT"}:
+            is_pdf = request.url.path == "/api/documents" or (research and bool(
+                re.fullmatch(r"/api/research/projects/[a-f0-9]{32}/papers(?:/[a-f0-9]{24})?", request.url.path)))
             if "transfer-encoding" in request.headers or "content-length" not in request.headers:
                 return JSONResponse({"detail": "请提供请求长度"}, status_code=411)
             try:
@@ -1104,7 +1110,7 @@ def create_app(library_options=None, serve_ui=True):
         except Exception:
             LOG.exception("Could not inspect rank checkpoints")
             info = {"error": "无法读取排序检查点"}
-        return {"status": "ok", "version": __version__, "methods": model_methods(info), "model": info,
+        return {"status": "ok", "version": "2.0.0" if research else __version__, "research": research, "methods": model_methods(info), "model": info,
                 "default_method": info.get("default_method", "bm25"), "parser_tier": lib().tier,
                 "parser_device_requested": lib().parser_device}
 
@@ -1346,6 +1352,12 @@ def create_app(library_options=None, serve_ui=True):
         stream = io.StringIO(newline="")
         csv.writer(stream).writerows([[csv_cell(cell) for cell in row] for row in rows])
         return download("\ufeff" + stream.getvalue(), "text/csv", "table.csv")
+
+    if research:
+        from research.api import install
+        install(app)
+        if serve_ui:
+            app.mount("/research", StaticFiles(directory=ROOT / "studio/dist", html=True), name="research")
 
     dist = ROOT / "frontend" / "dist"
     if serve_ui and dist.is_dir():

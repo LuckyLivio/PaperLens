@@ -6,8 +6,8 @@ from pathlib import Path
 import uvicorn
 
 
-async def run(port, stop_file):
-    config = uvicorn.Config("paperlens.app:app", host="127.0.0.1", port=port,
+async def run(port, stop_file, app="paperlens.app:app"):
+    config = uvicorn.Config(app, host="127.0.0.1", port=port,
                             timeout_graceful_shutdown=15, proxy_headers=False)
     server = uvicorn.Server(config)
 

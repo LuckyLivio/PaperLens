@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import threading
+import unicodedata
 import pymupdf
 from . import HOME
 
@@ -53,7 +54,7 @@ def ingest(project, data, name, meta=None):
             for b in page.get_text('blocks',sort=True):
                 if b[6] != 0:
                     continue
-                text = ' '.join(re.sub(r'(?<=\w)-\n(?=[a-z])','',b[4]).split())
+                text = ' '.join(re.sub(r'(?<=\w)-\n(?=[a-z])','',unicodedata.normalize('NFKC',b[4].replace('\x00',' '))).split())
                 if len(text)<36 or text in seen:
                     continue
                 seen.add(text)
@@ -63,8 +64,10 @@ def ingest(project, data, name, meta=None):
                     raise ValueError("超过 3000 个文本块，请缩小页码范围")
             if page.number<35 and re.search(r'\bTable\s+\d',page.get_text(),re.I):
                 try:
+                    from .tables import aligned
+                    rows.extend(aligned(page,pid,version))
                     for t in page.find_tables(strategy="lines_strict").tables[:6]:
-                        cells = [[(v or '')[:180] for v in row[:16]] for row in t.extract()[:50]]
+                        cells = [[(v or '').replace('\x00',' ')[:180] for v in row[:16]] for row in t.extract()[:50]]
                         if len(cells)>=2:
                             rows.append(card(pid,'\n'.join(' | '.join(r) for r in cells),
                                              page.number+1,box(page,t.bbox),'table',version,cells=cells))
@@ -76,7 +79,7 @@ def ingest(project, data, name, meta=None):
     dest.parent.mkdir(parents=True,exist_ok=True)
     if not dest.exists():
         dest.write_bytes(data)
-    return dict(year='',url='',source='local',abstract='',**{}) | meta | dict(
-        id=pid,title=' '.join(title.split())[:400],has_pdf=True,access='fulltext',digest=digest,
+    return dict(year='',url='',source='local',abstract='') | meta | dict(
+        id=pid,title=' '.join(title.replace('\x00',' ').split())[:400],has_pdf=True,access='fulltext',digest=digest,
         version=version,blocks=list({r['id']:r for r in rows}.values()))
 

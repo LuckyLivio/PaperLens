@@ -51,12 +51,13 @@ def check(text, ids, lookup):
     if not claim or len(words(claim))<2:
         return 'insufficient','缺少可核对的完整陈述'
     for src in sources:
-        if claim == src:
+        sentences=re.split(r'(?<=[.!?])\s+(?=[A-Z])',src)
+        if claim == src or claim in sentences:
             continue
         mask = lambda s: NUMBER.sub('#',s).lower()
-        if mask(claim) == mask(src) and NUMBER.findall(claim)!=NUMBER.findall(src):
+        if any(mask(claim)==mask(t) and NUMBER.findall(claim)!=NUMBER.findall(t) for t in [src,*sentences]):
             return 'conflict','数字或单位与原文不一致'
-        if re.sub(r'\b(?:not |never )','',claim.lower()) == re.sub(r'\b(?:not |never )','',src.lower()):
+        if any(re.sub(r'\b(?:not |never )','',claim.lower()) == re.sub(r'\b(?:not |never )','',t.lower()) for t in [src,*sentences]):
             if claim.lower()!=src.lower():
                 return 'conflict','否定关系与原文不一致'
         return 'insufficient','未能逐句确认语境或支持关系，请对照原文'
@@ -88,9 +89,11 @@ def figures(papers, evidence, claims, previous):
         ids = [e['id'] for e in evidence if e['id'] in valid and e['paper_id']==p['id']]
         if ids:
             items.append(dict(label=p['title'][:60],value=len(set(ids)),evidence_id=ids[0],evidence_ids=ids))
+    from .tables import plots
+    extra=list(plots(papers,evidence,claims))
     if len(items)<2:
-        return []
+        return extra
     chart = dict(id=key('coverage'),title='各文献已核验的引用数（非论文性能）',unit='条',values=items)
     old = previous[0] if previous else {}
     chart['version'] = old.get('version',0)+int(old.get('values')!=items)
-    return [chart]
+    return [chart,*extra]
