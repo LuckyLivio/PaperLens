@@ -4,13 +4,22 @@ import re
 import subprocess
 from time import perf_counter
 
-from . import engine, inquiry, matrix_graph, project_matrix, quality, ranking
+from . import (
+    engine,
+    inquiry,
+    matrix_graph,
+    project_matrix,
+    quality,
+    ranking,
+    strong_focus,
+    strong_read,
+)
 from . import strong_runtime as rt
 from .strong_answer import fit, parse, sections
 from .strong_verify import verify, with_gaps
 
-POLICY = "direct"
-EXPAND = False
+POLICY = "focus"
+EXPAND = True
 
 
 class State(matrix_graph.State, total=False):
@@ -86,19 +95,35 @@ def write(s):
     if not rt.capability()["available"]:
         return fallback("本地增强未安装或已禁用，已回退到 2.3")
     budget = dict(s["budget"])
-    if budget["calls"] >= budget["max_calls"] or budget["tokens"] + rt.CTX > budget["max_tokens"]:
+    allowance = 2 if POLICY in {"focus", "read"} else 1
+    if (
+        budget["calls"] + allowance > budget["max_calls"]
+        or budget["tokens"] + allowance * rt.CTX > budget["max_tokens"]
+    ):
         return fallback("本轮已无增强预算，已回退到 2.3")
     ev = s["shortlist"]
     if EXPAND:
-        ev = sections(ev, [e for p in s["papers"] for e in p.get("blocks", [])])
+        pool = [e for p in s["papers"] for e in p.get("blocks", [])]
+        if POLICY == "focus":
+            ev = strong_focus.compact(s["slot_plan"], ev, pool, 48)
+        elif POLICY == "read":
+            ev = strong_read.context(s["slot_plan"], ev, pool)
+        else:
+            ev = sections(ev, pool)
     old = retain(s)
     base = engine.writing(quality.as_extract(s))
+    client = None
     try:
         with ranking.gpu:
             rt.release()
             with rt.server() as client:
-                ev, prompt, _ = fit(client, s["topic"], s["papers"], ev, POLICY, s["slot_plan"], old)
-                answer, usage = client.complete(prompt)
+                if POLICY in {"focus", "read"}:
+                    ev, answer, usage = strong_read.read(
+                        client, s["topic"], s["papers"], ev, s["slot_plan"], old, focused=POLICY == "focus"
+                    )
+                else:
+                    ev, prompt, _ = fit(client, s["topic"], s["papers"], ev, POLICY, s["slot_plan"], old)
+                    answer, usage = client.complete(prompt)
         new, gaps, invalid = parse(answer, ev, s["papers"], s["slot_plan"])
     except (
         OSError,
@@ -109,8 +134,15 @@ def write(s):
         IndexError,
         subprocess.SubprocessError,
     ) as exc:
-        return fallback("本地增强推理失败，已回退到 2.3 · " + type(exc).__name__)
-    budget["calls"] += 1
+        alt = fallback("本地增强推理失败，已回退到 2.3 · " + type(exc).__name__)
+        if client and getattr(client, "last", None):
+            cost = client.last
+            alt["budget"]["calls"] += 1
+            alt["budget"]["tokens"] += cost["input"] + cost["output"]
+            alt["budget"]["completion_tokens"] = alt["budget"].get("completion_tokens", 0) + cost["output"]
+            alt["strong"]["attempt"] = cost
+        return alt
+    budget["calls"] += usage.get("calls", 1)
     budget["tokens"] += usage["input"] + usage["output"]
     budget["completion_tokens"] = budget.get("completion_tokens", 0) + usage["output"]
     if not new and not gaps:
@@ -124,6 +156,8 @@ def write(s):
         indexed.setdefault(e["id"], e)
     info = f"输入 {usage['input']} · 输出 {usage['output']} tokens · 读取 {len(ev)} 段 · 保留 {len(old)} 条 · 新写 {len(new)} 条"
     warnings = s["warnings"] + ([f"{len(invalid)} 行无有效引用，未纳入回答"] if invalid else [])
+    if usage.get("review", {}).get("error"):
+        warnings = warnings + ["逐句模型复读失败，仅保留独立语义检查"]
     return base | dict(
         insights=items,
         evidence=list(indexed.values()),
@@ -147,7 +181,7 @@ def check(s):
         return project_matrix.check(s)
     base = engine.verify(quality.as_extract(s))
     plan = s["slot_plan"]
-    checked = verify(s["insights"], s["evidence"], s["papers"])
+    checked = verify(s["insights"], s["evidence"], s["papers"], s["strong"]["usage"].get("decisions"))
     coverage = inquiry.report(plan, checked, s["papers"], [])
     alerts = project_matrix.assess(plan, checked)
     rounds = s["rounds"] + [inquiry.snapshot(plan, checked, coverage, s["budget"])]

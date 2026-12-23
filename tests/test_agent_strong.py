@@ -107,6 +107,9 @@ def test_incremental_maintains_edits_and_expires_old_sources():
 
 
 def test_project_graph_serializes_actual_call(monkeypatch):
+    monkeypatch.setattr(graph, "POLICY", "direct")
+    monkeypatch.setattr(graph, "EXPAND", False)
+
     @contextmanager
     def server():
         class Client:
@@ -159,3 +162,46 @@ def test_regenerated_claim_cannot_invent_a_source():
     rows, _, _ = parse("[E1] Regional sampling supports forty partitions.")
     item = rows[0] | dict(passages=["A new text not in the source."])
     assert check.verify([item], EV, DOCS)[0]["status"] == "insufficient"
+
+
+def test_review_does_not_clear_numerical_mismatch_or_contradiction(monkeypatch):
+    monkeypatch.setattr(check.semantics, "predict", lambda pairs: [[0.98, 0.01, 0.01] for _ in pairs])
+    items, _, _ = parse("[E1] Coverage was 67%.\n[E2] Authors sample by location.")
+    results = check.verify(items, EV, DOCS, {i["id"]: True for i in items})
+    assert all(r["status"] == "conflict" for r in results)
+
+
+def test_user_edit_does_not_inherit_positive_review(monkeypatch):
+    monkeypatch.setattr(check.semantics, "predict", lambda pairs: [[0.01, 0.1, 0.89] for _ in pairs])
+    items, _, _ = parse("[E1] We use regional sampling by region for dev coverage.")
+    before = check.verify(items, EV, DOCS, {items[0]["id"]: True})[0]
+    assert before["editor"]
+    after = check.validate(PLAN, [before | dict(edited=True)], EV, DOCS)[0]
+    assert after["status"] == "insufficient" and "editor" not in after
+
+
+def test_editor_decisions_closed_set():
+    from research.strong_read import review
+
+    items, _, _ = parse("[E1] Authors sample using regions.\n[E2] Authors sample by luminance.")
+
+    class Local:
+        def count(self, prompt):
+            return 30
+
+        def complete(self, prompt):
+            return "[C1] YES\n[C42] YES\n[C2] NO\n[C2] YES", {"output": 12}
+
+    decisions, _ = review(Local(), QUESTION, items, DOCS, EV)
+    assert decisions == {items[0]["id"]: True, items[1]["id"]: False}
+
+
+def test_compact_context_avoids_unselected_sources():
+    from research.strong_focus import compact
+
+    source = EV + [
+        EV[0] | dict(id="more", text="Sampling methods by region."),
+        EV[0] | dict(id="outside", paper_id="other"),
+    ]
+    linked = compact(PLAN, EV, source)
+    assert [x["id"] for x in linked] == ["x", "y", "more"]

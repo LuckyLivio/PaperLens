@@ -1,0 +1,162 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 621.24, 16303 MiB",
+  "model": "gpt-oss-20b-MXFP4",
+  "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+  "context": 16384,
+  "output_cap": 2560,
+  "reasoning_effort": "low",
+  "tests": [
+    {
+      "tokenized": 99,
+      "usage": {
+        "input": 99,
+        "output": 28,
+        "seconds": 0.375,
+        "load_seconds": 6.625,
+        "decode_tps": 169.39688435211966,
+        "prompt_tps": 466.34760325595414,
+        "reasoning_separated": true,
+        "finish": "stop",
+        "final_tokens": 6
+      },
+      "marker_correct": true
+    },
+    {
+      "tokenized": 13636,
+      "usage": {
+        "input": 13636,
+        "output": 31,
+        "seconds": 2.86,
+        "load_seconds": 0.0,
+        "decode_tps": 122.29025183639196,
+        "prompt_tps": 5244.851402928517,
+        "reasoning_separated": true,
+        "finish": "stop",
+        "final_tokens": 6
+      },
+      "marker_correct": true
+    }
+  ],
+  "device_samples_seconds_MiB": [
+    [
+      0.063,
+      1886
+    ],
+    [
+      0.547,
+      2062
+    ],
+    [
+      1.032,
+      2060
+    ],
+    [
+      1.516,
+      2060
+    ],
+    [
+      1.985,
+      13010
+    ],
+    [
+      2.469,
+      13005
+    ],
+    [
+      2.938,
+      13005
+    ],
+    [
+      3.407,
+      13009
+    ],
+    [
+      3.875,
+      13010
+    ],
+    [
+      4.36,
+      13010
+    ],
+    [
+      4.844,
+      13010
+    ],
+    [
+      5.328,
+      13026
+    ],
+    [
+      5.813,
+      13027
+    ],
+    [
+      6.282,
+      13027
+    ],
+    [
+      6.766,
+      13441
+    ],
+    [
+      7.25,
+      13444
+    ],
+    [
+      7.75,
+      13444
+    ],
+    [
+      8.25,
+      13416
+    ],
+    [
+      8.735,
+      13423
+    ],
+    [
+      9.235,
+      13428
+    ],
+    [
+      9.719,
+      13428
+    ],
+    [
+      10.219,
+      1891
+    ],
+    [
+      10.703,
+      1891
+    ],
+    [
+      11.188,
+      1886
+    ],
+    [
+      11.672,
+      1886
+    ],
+    [
+      12.141,
+      1931
+    ]
+  ],
+  "peak_device_MiB": 13444,
+  "after_release_MiB": 1931,
+  "startup": [
+    "0.00.132.060 I   Device 0: NVIDIA GeForce RTX 5080 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 16275 MiB",
+    "0.00.149.475 I cmn  common_param: common_params_print_info: build 13656 (0b144e87c) with Clang 22.1.8 for Windows x86_64",
+    "0.00.632.196 I llama_model_loader: - type mxfp4:   72 tensors",
+    "0.00.632.198 I print_info: file type   = MXFP4 MoE",
+    "0.00.835.878 I print_info: n_layer               = 24",
+    "0.00.835.900 I print_info: n_expert_used         = 4",
+    "0.01.859.641 I load_tensors: offloaded 25/25 layers to GPU",
+    "0.01.859.645 I load_tensors:        CUDA0 model buffer size = 10949.38 MiB",
+    "0.06.420.225 I llama_context: flash_attn            = enabled",
+    "0.06.424.247 I llama_kv_cache:      CUDA0 KV buffer size =   204.00 MiB",
+    "0.06.425.324 I llama_kv_cache:      CUDA0 KV buffer size =     6.38 MiB",
+    "0.06.434.074 I sched_reserve:      CUDA0 compute buffer size =    75.20 MiB"
+  ]
+}

@@ -50,7 +50,7 @@ def scope(premise, claim):
     return semantics.guard(number_format(premise), number_format(claim))
 
 
-def verify(items, cards, docs):
+def verify(items, cards, docs, decisions=None):
     lookup = {e["id"]: e for e in cards}
     titles = {p["id"]: p["title"] for p in docs}
     checked = []
@@ -66,10 +66,17 @@ def verify(items, cards, docs):
         if not e or [e["paper_id"]] != item["dependencies"] or item["passages"][0] not in e["text"]:
             item.update(status="insufficient", locator=False, reason="引文或归属已失效")
             continue
+        if item.get("edited"):
+            item.pop("editor", None)
+        elif decisions and item["id"] in decisions:
+            item["editor"] = decisions[item["id"]]
         if item["origin"] == "extract" and semantics.canonical(item["text"]).strip(
             '“”" .'
         ) in semantics.canonical(e["text"]):
-            item.update(status="supported", reason="仅确认原文位置和摘录")
+            if item.get("editor") is False:
+                item.update(status="insufficient", reason="原文可查，复读未确认能回答问题")
+            else:
+                item.update(status="supported", reason="仅确认原文位置和摘录")
             continue
         title = titles[e["paper_id"]][:180]
         assertion = item["text"]
@@ -91,8 +98,16 @@ def verify(items, cards, docs):
             item.update(status="insufficient", reason="未完成独立语义检查")
             continue
         s = scores[i]
+        body = item["passages"][0]
+        words = slots.terms(item["text"])
+        overlap = len(words & slots.terms(body)) / max(1, len(words))
+        item["term_overlap"] = round(overlap, 4)
         if s[0] >= 0.82:
             status, why = "conflict", "独立蕴涵模型提示可能矛盾，需对照条件"
+        elif item.get("editor") is False:
+            status, why = "insufficient", "逐句复读无法确认引文切题且支持全部陈述"
+        elif item.get("editor") and s[1] < 0.65 and s[0] < 0.20 and overlap >= 0.50 and len(words) >= 3:
+            status, why = "supported", "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文"
         elif s[1] < 0.65:
             status, why = "insufficient", "原文可查，但语义支持未达到阈值"
         else:

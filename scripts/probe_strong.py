@@ -81,7 +81,7 @@ def main():
                 s,
                 re.I,
             )
-            and not re.search(r"(?i)key|auth|request|prompt|[/\\]", s)
+            and not re.search(r"(?i)key|auth|request|prompt|[\\]", s)
         ]
         path = ROOT / "artifacts/agent24/hardware.json"
         if (

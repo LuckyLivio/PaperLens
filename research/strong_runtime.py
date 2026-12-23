@@ -32,7 +32,7 @@ def capability():
         available=available,
         model=MODEL,
         info=(
-            "本地推理 · 16K 上下文 · 按需加载并释放"
+            "16K 上下文 · 中等推理强度 · 逐句复读 · 按需加载并释放"
             if available
             else "服务已禁用本地增强"
             if not enabled
@@ -95,8 +95,10 @@ class Client:
             raise RuntimeError(f"Local model HTTP {r.status_code}")
         return r.json()
 
+    effort = EFFORT
+
     def count(self, messages):
-        text = self.post("/apply-template", dict(messages=messages, reasoning_effort=EFFORT))["prompt"]
+        text = self.post("/apply-template", dict(messages=messages, reasoning_effort=self.effort))["prompt"]
         return len(
             self.post("/tokenize", dict(content=text, parse_special=True, add_special=False))["tokens"]
         )
@@ -112,7 +114,7 @@ class Client:
                 seed=240,
                 stream=False,
                 max_tokens=OUTPUT,
-                reasoning_effort=EFFORT,
+                reasoning_effort=self.effort,
                 cache_prompt=False,
             ),
         )
@@ -197,6 +199,9 @@ def server(diagnostic=None):
             "--reasoning-effort",
             EFFORT,
         ]
+        if diagnostic:
+            # Only the synthetic smoke test requests backend allocation information.
+            cmd += ["-lv", "4"]
         env = {
             k: v
             for k, v in os.environ.items()

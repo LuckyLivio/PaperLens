@@ -21,7 +21,7 @@ def screen(q, docs, score, row):
     items, gaps, rejected = parse(row["raw"], ev, docs, row["slot_plan"], row["local_name"])
     draft = [i | {"status": "supported"} for i in items]
     old = score(q, ev, with_gaps(q["topic"], draft, gaps) if draft or gaps else [])
-    checks = verify(items, ev, docs)
+    checks = verify(items, ev, docs, row["usage"].get("decisions"))
     published = with_gaps(q["topic"], checks, gaps) if checks or gaps else []
     elapsed = perf_counter() - start
     row = row | dict(
@@ -80,6 +80,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("split", choices=["dev", "heldout"])
     p.add_argument("dest", type=Path)
-    p.add_argument("tracks", nargs="+", choices=["matrix", "small", "large", "large-context", "oss"])
+    p.add_argument(
+        "tracks",
+        nargs="+",
+        choices=["matrix", "small", "large", "large-context", "oss", "oss-read", "oss-focus", "oss-low"],
+    )
     args = p.parse_args()
     screen_all(args.split, args.tracks, args.dest)

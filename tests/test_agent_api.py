@@ -306,3 +306,24 @@ def test_live_atomic_edit_reuse_and_delete(api):
     assert all(pid not in r["dependencies"] for r in removed["insights"])
     assert all(pid != r["paper_id"] for r in removed["chosen_pointers"])
     assert "rounds" not in removed and "coverage" not in removed
+
+
+@pytest.mark.skipif(os.getenv("PAPERLENS_SYNTHESIS_E2E") != "1", reason="requires local Qwen, NLI and PDF inputs")
+def test_live_enhanced_fallback(api, monkeypatch):
+    monkeypatch.setenv("PAPERLENS_STRONG", "off")
+    setup = api.get("/api/research/strong").raise_for_status().json()
+    assert not setup["available"] and not setup["default"]
+    path = new(api, "How do dense retrieval methods represent passages?")
+    assert api.post(path + "/run", json={"strong": True}).status_code == 422
+    upload(api, path, "DPR.pdf")
+    payload = dict(ranker="bm25", generative=True, quality=True, matrix=True, strong=True)
+    api.post(path + "/run", json=payload).raise_for_status()
+    data = wait(api, path)
+    assert data["strong"]["status"] == "fallback"
+    assert data["strong"]["model"] != setup["model"] and data["warnings"]
+    assert data["strong"]["info"] in data["warnings"] and data["matrix"]["cells"]
+    assert any(r["node"]=="writing" and "回退" in r["detail"] for r in data["trace"])
+    ordinary = run(api, path)
+    assert "strong" not in ordinary
+    archived = api.get(path + "/revisions/" + data["run_id"]).raise_for_status().json()
+    assert archived["strong"] == data["strong"]

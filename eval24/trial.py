@@ -103,6 +103,14 @@ def measured(q, docs, pool, base, arm, model, client):
     if "pages" in arm:
         ev = sections(ev, pool)
     plan = base["slot_plan"]
+    if arm.startswith(("read", "focus")):
+        from research.strong_read import context, read
+
+        ev = context(plan, base["evidence"], pool) if "pages" in arm else base["evidence"]
+    if arm in ("focus", "focus-low"):
+        from research.strong_focus import compact
+
+        ev = compact(plan, ev, pool, 48)
     policy = "guided" if arm.endswith("guided") else "direct"
     warnings = []
     raw = ""
@@ -110,8 +118,21 @@ def measured(q, docs, pool, base, arm, model, client):
     n = None
     client.last = {}
     try:
-        ev, prompt, n = fit(client, q["topic"], docs, ev, policy, plan)
-        raw, usage = client.complete(prompt)
+        if arm.startswith(("read", "focus")):
+            policy = "read"
+            ev, raw, usage = read(
+                client,
+                q["topic"],
+                docs,
+                ev,
+                plan,
+                focused=arm.startswith("focus"),
+                effort="low" if arm == "focus-low" else "medium",
+            )
+            n = usage["input"]
+        else:
+            ev, prompt, n = fit(client, q["topic"], docs, ev, policy, plan)
+            raw, usage = client.complete(prompt)
     except (ValueError, RuntimeError) as exc:
         warnings = [type(exc).__name__]
         usage = client.last
@@ -120,9 +141,11 @@ def measured(q, docs, pool, base, arm, model, client):
     b = dict(
         tokens=usage.get("input", 0) + usage.get("output", 0),
         completion_tokens=usage.get("output", 0),
-        calls=base["budget"]["calls"] - int(base["budget"]["tokens"] > 0) + int(bool(usage)),
+        calls=base["budget"]["calls"]
+        - int(base["budget"]["tokens"] > 0)
+        + usage.get("calls", int(bool(usage))),
         max_calls=64,
-        max_tokens=rt.CTX,
+        max_tokens=2 * rt.CTX if policy == "read" else rt.CTX,
         retries=0,
     )
     return dict(
@@ -156,6 +179,9 @@ def run(split, track, resume):
             "small": ["small"],
             "large": ["large"],
             "oss": ["oss", "oss-guided", "oss-pages", "oss-oracle"],
+            "oss-low": ["focus-low"],
+            "oss-focus": ["focus"],
+            "oss-read": ["read", "read-pages"],
             "large-context": ["large-pages", "large-oracle"],
         }[track]
     matrix = OUT / f"{split}-matrix.jsonl.gz"
@@ -186,7 +212,7 @@ def run(split, track, resume):
         if len(prefix) > len(order):
             raise ValueError("Unexpected extra rows")
         with (
-            rt.server() if track == "oss" else nullcontext(None if track == "matrix" else Qwen(TAGS[runner]))
+            rt.server() if runner == "oss" else nullcontext(None if track == "matrix" else Qwen(TAGS[runner]))
         ) as client:
             for i, (q, arm) in enumerate(order[len(prefix) :], len(prefix)):
                 if track == "matrix":
@@ -196,7 +222,7 @@ def run(split, track, resume):
                     base = bases[q["id"]]
                     assert base["topic"] == q["topic"] and base["seal"] == seal
                     data = measured(q, docs, pool, base, arm, TAGS[runner], client)
-                if track != "oss":
+                if runner != "oss":
                     import torch
 
                     data["torch_peak_MiB"] = round(torch.cuda.max_memory_allocated() / 1024**2)
@@ -220,7 +246,9 @@ def run(split, track, resume):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "heldout"])
-    parser.add_argument("track", choices=["matrix", *TAGS, "large-context"])
+    parser.add_argument(
+        "track", choices=["matrix", *TAGS, "large-context", "oss-read", "oss-focus", "oss-low"]
+    )
     parser.add_argument("--resume", action="store_true")
     a = parser.parse_args()
     run(a.split, a.track, a.resume)

@@ -14,9 +14,19 @@ from .trial import digest
 MANIFEST = "a250edd31a84e2482f49313d4135781ef9940d3df196c4299ac94298cc43877a"
 SEAL = OUT / "seal.json"
 PRIMARY = (
-    "oss" + ("-pages" if production.EXPAND else "") + ("-guided" if production.POLICY == "guided" else "")
+    production.POLICY
+    if production.POLICY == "focus"
+    else (
+        ("read" if production.POLICY == "read" else "oss")
+        + ("-pages" if production.EXPAND else "")
+        + ("-guided" if production.POLICY == "guided" else "")
+    )
 )
-ARMS = {"matrix": ["matrix"], "small": ["small"], "oss": list(dict.fromkeys(["oss", "oss-guided", PRIMARY]))}
+ARMS = {
+    "matrix": ["matrix"],
+    "small": ["small"],
+    "oss": list(dict.fromkeys(["oss", "oss-guided", "read", PRIMARY])),
+}
 
 
 def fp():
