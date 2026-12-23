@@ -15,7 +15,7 @@ from research.strong_verify import verify, with_gaps
 
 from .corpus import LOCAL, OUT, benchmark, inference, rows
 
-ARMS = ["v24", "rag", "layer", "flat", "plain"]
+ARMS = ["v24", "rag", "core", "anchor", "pages", "solo-pages"]
 
 
 def retrieve(topic, docs, pool):
@@ -213,7 +213,7 @@ if __name__ == "__main__":
         "--arms",
         nargs="+",
         choices=ARMS
-        + ["joint", "brief", "short", "base", "edit", "draft", "classic", "core", "anchor", "pages"],
+        + ["layer", "flat", "plain", "joint", "brief", "short", "base", "edit", "draft", "classic", "solo"],
         default=ARMS,
     )
     a = parser.parse_args()

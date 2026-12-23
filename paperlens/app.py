@@ -1110,7 +1110,11 @@ def create_app(library_options=None, serve_ui=True, *, research=False):
         except Exception:
             LOG.exception("Could not inspect rank checkpoints")
             info = {"error": "无法读取排序检查点"}
-        return {"status": "ok", "version": "2.4.0" if research else __version__, "research": research, "methods": model_methods(info), "model": info,
+        if research:
+            from research import VERSION as app_version
+        else:
+            app_version = __version__
+        return {"status": "ok", "version": app_version, "research": research, "methods": model_methods(info), "model": info,
                 "managed_db": research and not os.getenv("PAPERLENS_DSN"),
                 "default_method": info.get("default_method", "bm25"), "parser_tier": lib().tier,
                 "parser_device_requested": lib().parser_device}

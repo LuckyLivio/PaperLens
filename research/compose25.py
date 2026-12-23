@@ -9,7 +9,7 @@ from . import strong_answer as answer
 from . import strong_read as legacy
 from . import strong_runtime as rt
 
-POLICY = "layer"
+POLICY = "core"
 MAX_OUTPUT = 5120
 TOTAL = 2 * rt.CTX
 MAX_CALLS = 5

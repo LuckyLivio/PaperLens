@@ -8,7 +8,7 @@ from eval24 import seal as old
 
 from .corpus import BASE, OUT, ROOT
 
-PRIMARY = "layer"
+PRIMARY = "core"
 SEAL = OUT / "seal.json"
 
 
