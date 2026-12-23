@@ -1,0 +1,24 @@
+{"case":"comparison-01","targets":["yes","yes","partial"],"complete":false,"reason":"① ARDL 明确提供协整边界检验。② gravity 解释双边流量及其影响因素。③ 只说某类模型适用于状态变换的时间序列，未点明马尔可夫切换。"}
+{"case":"comparison-02","targets":["yes","yes","partial"],"complete":false,"reason":"① acousticDE 用扩散方程模拟室内声场。② beamshapes 生成声源指向性。③ AeroAcoustics.jl 列出波束形成等声成像技术，未说明用麦克风阵列成像。"}
+{"case":"comparison-03","targets":["partial","no","no"],"complete":false,"reason":"① GREOPy 两处引文合起来说明发射端到观测端的光传播及引力效应，未交代两端的运动条件。② 未答 Krang 的黑洞光线追踪。③ 未答 KerrGeoPy 的类时轨迹。"}
+{"case":"comparison-04","targets":["yes","yes","partial"],"complete":false,"reason":"① 第二处 acousticDE 引文明示室内声学扩散方程仿真。② beamshapes 实现多种声源指向图。③ 列出 AeroAcoustics.jl 成像算法及其他工具的范围，未说明麦克风阵列的作用。"}
+{"case":"comparison-05","targets":["partial","yes","no","no"],"complete":false,"reason":"① Rescal-snow 模拟雪丘和雪波形成及移动，漏掉元胞自动机和颗粒相互作用。② SatRbedo 从光学多光谱影像反演冰雪反照率。③ 未给 SWEpy 被动微波输入。④ 未交代这些观测用于雪水当量分析。"}
+{"case":"comparison-06","targets":["no","yes","yes"],"complete":false,"reason":"① 引文提到抗几何混叠，回答只介绍 TactileVAD 的模型、传感器和轨迹，未说混叠及不同触点信号相似。② T-DEX 用视觉和触觉分别支撑粗细操作。③ T-NT 明列找线尾、插线尾两阶段。"}
+{"case":"comparison-07","targets":["no","partial","partial"],"complete":false,"reason":"① 没有 cellpy 的格式统一步骤。② PyProBE 将流程拆为 Experiment 对象，但回答和引文都未指明 PyBaMM 格式。③ liionpack 被识别为开源电池组模拟工具，未说明串并联连接。"}
+{"case":"comparison-08","targets":["no","yes","no"],"complete":false,"reason":"① STL 的几何收敛和熵估计未给出梯度方差控制结果。② S-ADVI 借样条提高后验近似灵活性，原文支持。③ 小尺度建模动机和强凸性变化均未说明尺度缩小时光滑常数下降。"}
+{"case":"comparison-09","targets":["partial","no","yes"],"complete":false,"reason":"① GREOPy 的光信号模拟和发射者到观测者问题均有出处，未说明两端运动。② 缺 Krang 对克尔黑洞的光线追踪。③ KerrGeoPy 计算稳定和坠入两类类时测地线，原文明示。"}
+{"case":"comparison-10","targets":["partial","yes","no","no"],"complete":false,"reason":"① 说明 Rescal-snow 模拟雪地形，未解释元胞自动机如何模拟颗粒。② SatRbedo 用多光谱卫星影像估算冰雪反照率，引文确认光学来源。③ 缺 SWEpy 的被动微波观测输入。④ 缺雪水当量分析用途。"}
+{"case":"comparison-11","targets":["partial","yes","partial"],"complete":false,"reason":"① D2S 的网页管理和共享有依据，未明确归档功能。② Leafmap 支持 Jupyter 交互制图。③ GeoWombat 的栅格处理有依据，但规模化只见于引文，回答中多瓦片拼接未说明可扩展性。"}
+{"case":"comparison-12","targets":["no","no","no"],"complete":false,"reason":"① 缺 ScaML-GP 的多任务核与分层拟合。② 未答交替投影逐次访问核矩阵子块，还把更早达到 0.01 容差的方法从交替投影错写成 CG。③ 缺 TQFF 的非高斯求积。"}
+{"case":"comparison-13","targets":["partial","yes","yes"],"complete":false,"reason":"① D2S 的网页端数据管理与共享有据，未说明归档。② Leafmap 在 Jupyter 交互展示地理数据，符合制图用途。③ GeoWombat 处理大规模栅格数据，并给出超内存处理依据。"}
+{"case":"comparison-14","targets":["partial","partial","partial"],"complete":false,"reason":"① ScaML-GP 指出按任务数扩展，漏掉多任务核与分层训练。② 交替投影用于稠密核系统，但未说明迭代只访问子块。③ TQFF 的傅里叶专用三角求积有据，未交代非高斯性质。"}
+{"case":"comparison-15","targets":["yes","yes","no"],"complete":false,"reason":"① orbitize! 对可分辨双星轨道参数做贝叶斯拟合。② OrbDot 用凌星等观测拟合长期轨道演化。③ commensurability 只谈安装依赖，未给轨道占据的环面体积。"}
+{"case":"comparison-16","targets":["yes","partial","yes"],"complete":false,"reason":"① PyPO 的反射器系统仿真有据。② FluxOptics.jl 分别提到传播自动微分和约束逆向设计，未说明以梯度优化光学元件。③ prysm 的系统建模和纳入探测器可由同篇两条回答相互补足。"}
+{"case":"comparison-17","targets":["yes","partial","no"],"complete":false,"reason":"① orbitize! 从时间序列贝叶斯建模可分辨双星轨道。② OrbDot 对应长期动力学研究，但未说明拟合长期演化模型。③ 无 commensurability 及环面占据体积估计。"}
+{"case":"comparison-18","targets":["no","partial","yes"],"complete":false,"reason":"① 无 SayTap 的语言到足接触模式接口。② GOSAFEOPT 用上下文优化多种步态，未说明步态参数本身充当上下文。③ 导盲机器人估计外力大小和方向来选择人机协同导航动作。"}
+{"case":"comparison-19","targets":["partial","yes","yes"],"complete":false,"reason":"① TactileVAD 明说抗几何混叠，未解释不同接触位置产生相似触觉信号。② T-DEX 明确融合粗操作视觉和细操作触觉。③ T-NT 按序给出找线尾与插线尾。"}
+{"case":"comparison-20","targets":["no","no","partial"],"complete":false,"reason":"① 只讲循环测试价值，未给 cellpy 统一格式的功能。② PyProBE 简化处理并未说明以 PyBaMM Experiment 格式记录流程。③ liionpack 涉及电池组仿真及电流和热传输，未给串并联拓扑。"}
+{"case":"comparison-21","targets":["partial","yes","no"],"complete":false,"reason":"① STL 满足插值条件，所引特例在最优点梯度方差为零，但回答未阐明梯度方差界。② S-ADVI 用样条提高后验灵活性。③ 附录图轴文字未说明尺度收缩对光滑常数的影响。"}
+{"case":"comparison-22","targets":["no","no","partial"],"complete":false,"reason":"① 步态研究背景未将 SayTap 的足接触模式与语言指令、控制器联系起来。② 只报新步态收敛表现，未指明哪些参数作为上下文。③ 导盲机器人能检测外力方向，但未说明如何据此选择导航动作。"}
+{"case":"comparison-23","targets":["yes","yes","yes"],"complete":true,"reason":"① ARDL 的协整边界检验和长期水平关系均有引用。② gravity 明确解释双边流量。③ MarSwitching.jl 估计马尔可夫切换模型，适用于状态变化的时间序列。三种分析与工具逐一对应。"}
+{"case":"comparison-24","targets":["yes","partial","no"],"complete":false,"reason":"① PyPO 仿真光学反射器有据。② FluxOptics.jl 可以对光场传播自动微分，但未交代基于梯度的元件逆向设计。③ prysm 只介绍一般光学建模，未给探测器建模依据。"}

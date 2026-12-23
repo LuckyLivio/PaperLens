@@ -1,0 +1,118 @@
+{
+  "blind_task_mix": {
+    "survey": 12,
+    "comparison": 1
+  },
+  "checks": {
+    "all": {
+      "supported": {
+        "matrix": {
+          "macro": 0.9423076923076923,
+          "hits": 59,
+          "n": 62
+        },
+        "v22": {
+          "macro": 0.8461538461538461,
+          "hits": 40,
+          "n": 47
+        },
+        "paired": {
+          "mean": 0.09615384615384616,
+          "wins": 5,
+          "losses": 2,
+          "ties": 6,
+          "ci95": [
+            -0.03846153846153847,
+            0.2371794871794872
+          ]
+        }
+      },
+      "supported_relevant": {
+        "matrix": {
+          "macro": 0.7307692307692307,
+          "hits": 46,
+          "n": 62
+        },
+        "v22": {
+          "macro": 0.5064102564102564,
+          "hits": 24,
+          "n": 47
+        },
+        "paired": {
+          "mean": 0.22435897435897434,
+          "wins": 10,
+          "losses": 2,
+          "ties": 1,
+          "ci95": [
+            0.0641025641025641,
+            0.38461538461538464
+          ]
+        }
+      }
+    },
+    "same_count_prefix": {
+      "supported": {
+        "matrix": {
+          "macro": 0.9551282051282052,
+          "hits": 42,
+          "n": 44
+        },
+        "v22": {
+          "macro": 0.8461538461538461,
+          "hits": 37,
+          "n": 44
+        },
+        "paired": {
+          "mean": 0.10897435897435896,
+          "wins": 4,
+          "losses": 1,
+          "ties": 8,
+          "ci95": [
+            -0.019230769230769232,
+            0.25
+          ]
+        }
+      },
+      "supported_relevant": {
+        "matrix": {
+          "macro": 0.8076923076923077,
+          "hits": 35,
+          "n": 44
+        },
+        "v22": {
+          "macro": 0.48717948717948717,
+          "hits": 21,
+          "n": 44
+        },
+        "paired": {
+          "mean": 0.3205128205128205,
+          "wins": 10,
+          "losses": 1,
+          "ties": 2,
+          "ci95": [
+            0.1474358974358974,
+            0.5
+          ]
+        }
+      }
+    }
+  },
+  "answer_lengths_all60": {
+    "v22": {
+      "average_words": 59.833333333333336,
+      "total_words": 3590
+    },
+    "matrix": {
+      "average_words": 87.11666666666666,
+      "total_words": 5227
+    },
+    "single": {
+      "average_words": 22.766666666666666,
+      "total_words": 1366
+    },
+    "one": {
+      "average_words": 53.13333333333333,
+      "total_words": 3188
+    }
+  }
+}

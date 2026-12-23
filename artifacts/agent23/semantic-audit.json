@@ -1,0 +1,300 @@
+{
+  "totals": {
+    "matrix": {
+      "n": 13,
+      "empty": 0,
+      "by_status": {
+        "partial": 3,
+        "supported": 59
+      },
+      "fully_supported_nonempty": 10,
+      "at_least_one_pertinent_supported": 13,
+      "pertinent_supported_per_question": 3.5384615384615383,
+      "statements": 62,
+      "supported": 59,
+      "relevant": 48,
+      "both": 46
+    },
+    "v22": {
+      "n": 13,
+      "empty": 0,
+      "by_status": {
+        "supported": 40,
+        "partial": 5,
+        "contradicted": 1,
+        "insufficient": 1
+      },
+      "fully_supported_nonempty": 8,
+      "at_least_one_pertinent_supported": 12,
+      "pertinent_supported_per_question": 1.8461538461538463,
+      "statements": 47,
+      "supported": 40,
+      "relevant": 29,
+      "both": 24
+    }
+  },
+  "samples": [
+    {
+      "case": "sample-01",
+      "id": "held23-15",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 4,
+      "both": 4
+    },
+    {
+      "case": "sample-02",
+      "id": "held23-57",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-03",
+      "id": "held23-29",
+      "arm": "v22",
+      "statements": 2,
+      "supported": 2,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-04",
+      "id": "held23-34",
+      "arm": "matrix",
+      "statements": 6,
+      "supported": 5,
+      "relevant": 5,
+      "both": 4
+    },
+    {
+      "case": "sample-05",
+      "id": "held23-24",
+      "arm": "matrix",
+      "statements": 5,
+      "supported": 5,
+      "relevant": 5,
+      "both": 5
+    },
+    {
+      "case": "sample-06",
+      "id": "held23-57",
+      "arm": "matrix",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-07",
+      "id": "held23-15",
+      "arm": "matrix",
+      "statements": 3,
+      "supported": 2,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-08",
+      "id": "held23-20",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 2,
+      "relevant": 4,
+      "both": 2
+    },
+    {
+      "case": "sample-09",
+      "id": "held23-06",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-10",
+      "id": "held23-11",
+      "arm": "matrix",
+      "statements": 3,
+      "supported": 3,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-11",
+      "id": "held23-43",
+      "arm": "matrix",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 4,
+      "both": 4
+    },
+    {
+      "case": "sample-12",
+      "id": "held23-24",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-13",
+      "id": "held23-11",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-14",
+      "id": "held23-20",
+      "arm": "matrix",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 6,
+      "both": 6
+    },
+    {
+      "case": "sample-15",
+      "id": "held23-47",
+      "arm": "matrix",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 6,
+      "both": 6
+    },
+    {
+      "case": "sample-16",
+      "id": "held23-38",
+      "arm": "matrix",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-17",
+      "id": "held23-52",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 3,
+      "both": 2
+    },
+    {
+      "case": "sample-18",
+      "id": "held23-52",
+      "arm": "matrix",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 5,
+      "both": 5
+    },
+    {
+      "case": "sample-19",
+      "id": "held23-34",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 3,
+      "both": 2
+    },
+    {
+      "case": "sample-20",
+      "id": "held23-01",
+      "arm": "matrix",
+      "statements": 3,
+      "supported": 3,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-21",
+      "id": "held23-43",
+      "arm": "v22",
+      "statements": 2,
+      "supported": 1,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-22",
+      "id": "held23-01",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-23",
+      "id": "held23-06",
+      "arm": "matrix",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-24",
+      "id": "held23-47",
+      "arm": "v22",
+      "statements": 4,
+      "supported": 2,
+      "relevant": 2,
+      "both": 1
+    },
+    {
+      "case": "sample-25",
+      "id": "held23-29",
+      "arm": "matrix",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 4,
+      "both": 3
+    },
+    {
+      "case": "sample-26",
+      "id": "held23-38",
+      "arm": "v22",
+      "statements": 3,
+      "supported": 3,
+      "relevant": 1,
+      "both": 1
+    }
+  ],
+  "by_origin": {
+    "v22-model": {
+      "n": 34,
+      "supported": 28,
+      "both": 19,
+      "partial": 5,
+      "contradicted": 1
+    },
+    "v22-extract": {
+      "n": 13,
+      "supported": 12,
+      "both": 5,
+      "insufficient": 1
+    },
+    "matrix-model": {
+      "n": 45,
+      "partial": 3,
+      "both": 33,
+      "supported": 42
+    },
+    "matrix-extract": {
+      "n": 17,
+      "supported": 17,
+      "both": 13
+    }
+  },
+  "input_sha256": "ad47b3cf902a72ab6531c105a31dd8ce214738998bdea41a60c9d7359d140fe2",
+  "review_sha256": "f3077f87c67bc86e5dab4a249b51af42c8e4ef5fd662d2da44b7e50f4baae43e"
+}
