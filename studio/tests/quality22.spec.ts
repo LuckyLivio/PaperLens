@@ -1,16 +1,11 @@
 import { test, expect, type Page } from '@playwright/test'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { readFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
-import { join, resolve } from 'node:path'
-import { insightVerdict, type Project, type Evidence } from '../src/api'
+import { mkdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { insightVerdict, type Project } from '../src/api'
 import { checkWindows } from './forecast22'
+import { browserFiles, timeout } from './qualityBrowser'
 
-type Source = { id:string; title:string; pages:number; sha256:string }
-const sources:Source[] = JSON.parse(readFileSync(resolve('tests/quality22-sources.json'),'utf8'))
-const folder = process.env.PAPERLENS_E2E_RUN || 'v22-'+Date.now()
-if (!/^[\w-]+$/.test(folder)) throw new Error('Invalid run label')
-const root = resolve('../.local/agent-browser',folder)
+const {root, save, capture, file, inspectPdf, identify, sources} = browserFiles('22')
 const mode = {matrix:false,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
 const questions = {
   quant: 'How do these low-bit quantization methods compress large language model weights while limiting accuracy loss? Contrast their treatment of weights.',
@@ -18,10 +13,6 @@ const questions = {
   image: 'How do SeemoRe and flexible meta pruning reduce computational costs in lightweight image super-resolution?',
   energy: 'How many joules per image do SeemoRe and flexible meta pruning each consume for 4x super-resolution on the same Google Pixel 9?',
 }
-const digest = (data:Buffer) => createHash('sha256').update(data).digest('hex')
-const save = (name:string,data:unknown) => writeFile(join(root,name+'.json'),JSON.stringify(data,null,2)+'\n',{flag:'wx'})
-const capture = (page:Page,name:string) => page.screenshot({path:join(root,name+'.png'),animations:'disabled'})
-const timeout = 650_000
 const errors:string[] = []
 
 test.beforeEach(async ({page,baseURL})=>{
@@ -49,41 +40,8 @@ test.beforeEach(async ({page,baseURL})=>{
 })
 test.afterEach(()=>expect(errors).toEqual([]))
 
-async function file(id:string) {
-  const path=resolve('../.local/quality22',id+'.pdf')
-  expect(digest(await readFile(path))).toBe(sources.find(s=>s.id===id)!.sha256)
-  return path
-}
-
-async function inspectPdf(page:Page,e:Evidence,source:Source,name:string) {
-  await page.locator('.inspector .card.selected').getByRole('button',{name:'定位原文'}).click()
-  const mark=page.getByTestId('highlight')
-  await expect(mark).toBeVisible({timeout:120_000})
-  await expect(page.locator('.pdf-tools span')).toHaveText(e.page+' / '+source.pages)
-  const box=await mark.evaluate(el=>{
-    const parent=el.parentElement!.getBoundingClientRect(),r=el.getBoundingClientRect()
-    return [(r.x-parent.x)/parent.width,(r.y-parent.y)/parent.height,
-      (r.right-parent.x)/parent.width,(r.bottom-parent.y)/parent.height]
-  })
-  expect(e.bbox).toHaveLength(4)
-  e.bbox.forEach((v,i)=>expect(box[i]).toBeCloseTo(v,3))
-  await capture(page,name+'-pdf-'+source.id)
-  await page.getByRole('button',{name:'关闭原文'}).click()
-  await expect(page.getByRole('dialog',{name:'PDF 原文'})).toHaveCount(0)
-}
-
 async function inspect(page:Page,p:Project,name:string,ids:string[]) {
-  const files=new Map<string,Source>()
-  for (const paper of p.papers) {
-    const pdf=await page.request.get('/api/research/projects/'+p.id+'/papers/'+paper.id+'/pdf',{timeout:120_000})
-    expect(pdf.ok()).toBe(true)
-    const hash=digest(await pdf.body())
-    const source=sources.find(s=>s.sha256===hash)!
-    expect(source,hash).toBeDefined()
-    expect(paper.digest).toBe(hash)
-    files.set(paper.id,source)
-  }
-  expect([...files.values()].map(f=>f.id).sort()).toEqual([...ids].sort())
+  const files=await identify(page,p,ids)
   const opened=new Set<string>()
   const facts=p.insights ?? []
   await expect(page.locator('.insight')).toHaveCount(facts.length)

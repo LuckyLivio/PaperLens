@@ -107,6 +107,8 @@ test('read archived pre-synthesis project and its citations', async ({page}) => 
   await expect(page.getByLabel('综合写作')).not.toBeChecked()
   await expect(page.getByLabel('2.2 逐事实核验')).not.toBeChecked()
   await expect(page.getByLabel('2.2 逐事实核验')).toBeDisabled()
+  await expect(page.getByLabel('2.3 证据矩阵')).toBeDisabled()
+  await expect(page.getByLabel('2.3 证据矩阵')).not.toBeChecked()
   await expect(page.locator('.report-section')).toHaveCount(project.sections.length)
   await expect(page.locator('.insight')).toHaveCount(0)
   await page.locator('.claim .cite').first().click()
@@ -139,6 +141,7 @@ test('inspect saved synthesis and translation results without generating new out
     await page.goto('/research/#project/'+p.id)
     await expect(page.getByLabel('综合写作')).toBeChecked()
     await expect(page.getByLabel('2.2 逐事实核验')).not.toBeChecked()
+    await expect(page.getByLabel('2.3 证据矩阵')).not.toBeChecked()
     const count = p.insights?.length ?? 0
     expect(count).toBeGreaterThan(0)
     await expect(page.locator('.insight')).toHaveCount(count)
@@ -189,6 +192,7 @@ test('map generated paper letters to each insight in first-citation order',async
   page.on('request',r=>{ if (r.method()!=='GET') writes.push(r.method()) })
   await page.goto('/research/#project/'+p.id)
   await expect(page.getByLabel('分项综述')).toBeChecked()
+  await expect(page.getByLabel('2.3 证据矩阵')).not.toBeChecked()
   await mkdir(join(root,output),{recursive:true})
   let mapped=0
   for (const [index,item] of (p.insights??[]).entries()) {
@@ -214,4 +218,28 @@ test('map generated paper letters to each insight in first-citation order',async
   expect(mapped).toBeGreaterThan(0)
   expect(writes).toEqual([])
   console.log('Checked',mapped,'paper mappings without writes in project',p.id)
+})
+
+test('reopen 2.2 without opting into matrix mode or changing a saved report',async({page})=>{
+  const label=process.env.PAPERLENS_E2E_OLD22
+  test.skip(!label,'Requires the unchanged public 2.2 forecast acceptance project')
+  if (!label || !/^[\w-]+$/.test(label)) throw new Error('Invalid run label')
+  const p:Project=JSON.parse(await readFile(resolve('../.local/agent-browser',label,'forecast.json'),'utf8'))
+  expect(p.id).toMatch(/^[a-f0-9]{32}$/)
+  expect(p.settings.quality).toBe(true)
+  expect(p.settings.matrix).toBeUndefined()
+  const writes:string[]=[]
+  page.on('request',r=>{if(r.method()!=='GET') writes.push(r.method())})
+  await page.goto('/research/#project/'+p.id)
+  await expect(page.getByLabel('继续提问或修改范围')).toHaveValue(p.topic)
+  await expect(page.getByLabel('2.2 逐事实核验')).toBeChecked()
+  await expect(page.getByLabel('2.3 证据矩阵')).not.toBeChecked()
+  await expect(page.getByRole('button',{name:'查看证据矩阵'})).toHaveCount(0)
+  await expect(page.locator('.insight')).toHaveCount(p.insights!.length)
+  await page.getByRole('button',{name:'文献比较'}).click()
+  await expect(page.locator('.matrix')).toHaveCount(0)
+  await expect(page.locator('table tbody button').first()).toBeVisible()
+  await page.locator('table tbody button').first().click()
+  await expect(page.locator('.inspector .card.selected')).toBeVisible()
+  expect(writes).toEqual([])
 })

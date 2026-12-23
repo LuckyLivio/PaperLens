@@ -1,0 +1,229 @@
+import { test, expect, type Page } from '@playwright/test'
+import { mkdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { insightVerdict, type Project } from '../src/api'
+import { browserFiles, timeout } from './qualityBrowser'
+
+const {root, save, capture, file, inspectPdf, identify, digest} = browserFiles('23')
+const mode = {matrix:true,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
+const questions = {
+  survey:'Compare the three Gaussian splatting studies. How do their methods address camera alignment, tracking and mapping, or adaptive densification?',
+  video:'Do F-16 and ∞-Video both use the same fixed 16 FPS setting? Compare their approaches to retaining temporal information and assess whether this is a matched comparison.',
+  proof:'Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play?',
+}
+const errors:string[] = []
+
+test.beforeEach(async ({page,baseURL})=>{
+  test.skip(process.env.PAPERLENS_E2E_QUALITY23!=='1','Explicit local GPU acceptance only')
+  test.setTimeout(2_000_000)
+  await mkdir(root,{recursive:true})
+  errors.length=0
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('request',r=>{
+    const u=new URL(r.url())
+    if (u.protocol.startsWith('http') && u.origin!==baseURL) errors.push('External origin '+u.origin)
+  })
+  await page.goto('/research/')
+  await expect(page.locator('.brand')).toContainText('Agent 2.3')
+  await expect(page.getByLabel('综合写作')).toBeChecked()
+  await expect(page.getByLabel('联网检索')).not.toBeChecked()
+  await expect(page.getByLabel('分项综述')).not.toBeChecked()
+  await expect(page.getByLabel('自适应检索')).not.toBeChecked()
+  await page.locator('.options summary').click()
+  await expect(page.getByLabel('2.3 证据矩阵')).toBeChecked()
+  await expect(page.getByLabel('证据排序')).toHaveValue('paperrank')
+  await expect(page.getByLabel('本地模型规划')).not.toBeChecked()
+  await expect(page.getByLabel('2.2 逐事实核验')).toBeChecked()
+  await page.locator('.options summary').click()
+})
+test.afterEach(()=>expect(errors).toEqual([]))
+
+async function inspect(page:Page,p:Project,name:string,ids:string[]) {
+  const files=await identify(page,p,ids)
+  const matrix=p.matrix!
+  expect(matrix,'Matrix required for these text questions').toBeTruthy()
+  expect(matrix.papers.slice().sort()).toEqual([...files.keys()].sort())
+  expect(matrix.dimensions.length).toBeGreaterThan(0)
+  expect(matrix.cells).toHaveLength(matrix.dimensions.length*matrix.papers.length)
+  const facts=p.insights ?? []
+  await expect(page.locator('.insight')).toHaveCount(facts.length)
+  for (const item of facts) {
+    const card=page.locator('.insight[data-insight-id="'+item.id+'"]')
+    await expect(card.locator('p').first()).toContainText(item.text)
+    await expect(card.locator('.head .tag')).toHaveText(insightVerdict(item))
+    if (item.origin==='model' || item.origin==='extract') {
+      expect.soft(item.evidence_ids,item.id).toHaveLength(1)
+    }
+    for(const eid of new Set(item.evidence_ids)) {
+      const index=p.evidence.findIndex(e=>e.id===eid)
+      expect(index,eid).toBeGreaterThanOrEqual(0)
+      const number='['+(index+1)+']'
+      await card.getByRole('button',{name:number,exact:true}).click()
+      await expect(page.locator('.inspector .card.selected .meta b')).toHaveText(number)
+    }
+  }
+  await page.getByRole('button',{name:'查看证据矩阵'}).click()
+  const table=page.getByRole('table',{name:'证据矩阵'})
+  await expect(table).toBeVisible()
+  await expect(table.locator('td')).toHaveCount(matrix.cells.length)
+  await expect(table.locator('thead .doc-title')).toHaveCount(files.size)
+  await capture(page,name+'-matrix')
+  for(const [index,pid] of matrix.papers.entries()) {
+    await table.locator('thead .doc-title').nth(index).click()
+    await expect(page.locator('.inspector .card.selected h3')).toHaveText(p.papers.find(doc=>doc.id===pid)!.title)
+  }
+  const links:unknown[]=[]
+  const opened=new Set<string>()
+  const labels={supported:'核验支持',extract:'原文摘录',insufficient:'证据不足',conflict:'存在冲突'}
+  for (const dim of matrix.dimensions) {
+    for (const pid of matrix.papers) {
+      const source=files.get(pid)!
+      const c=matrix.cells.find(cell=>cell.paper_id===pid && cell.dimension===dim.id)!
+      expect(c,source.id+' / '+dim.id).toBeDefined()
+      const cell=table.locator('td[data-paper="'+pid+'"][data-dimension="'+dim.id+'"]')
+      await expect(cell.locator('.tag')).toHaveText(labels[c.status])
+      await expect(cell.locator('.cite')).toHaveCount(c.evidence_ids.length)
+      if (c.status==='supported' || c.status==='extract') {
+        expect.soft(c.evidence_ids.length,c.dimension+' / '+source.id).toBeGreaterThan(0)
+      }
+      if (c.status==='insufficient' || c.status==='conflict') {
+        expect.soft(c.reason.length,'Gap reason').toBeGreaterThan(0)
+        await expect(cell).toContainText(c.reason)
+      }
+      const claims = c.claim_ids.map(cid=>facts.find(f=>f.id===cid)!)
+      for (const claim of claims) {
+        expect(claim,source.id+' / '+dim.id).toBeDefined()
+        await expect(cell).toContainText(claim.text)
+        for(const eid of claim.evidence_ids) expect.soft(c.evidence_ids,claim.id).toContain(eid)
+        const ref=c.evidence_ids.find(eid=>claim.evidence_ids.includes(eid))
+        if(ref) {
+          await cell.locator('button[data-claim="'+claim.id+'"]').click()
+          await expect(cell.locator('[data-eid="'+ref+'"]')).toHaveClass(/chosen/)
+        }
+      }
+      const evidence=c.evidence_ids.map(id=>p.evidence.find(e=>e.id===id)!)
+      links.push({source:source.id,dimension:dim,cell:c,claims,evidence})
+      for (const e of evidence) {
+        expect(e).toBeDefined()
+        expect(e.paper_id,e.id).toBe(pid)
+        const btn=cell.locator('[data-eid="'+e.id+'"]')
+        await btn.click()
+        await expect(btn).toHaveClass(/chosen/)
+        await expect(cell).toHaveClass(/chosen/)
+        const selected=page.locator('.inspector .card.selected')
+        await expect(selected.locator('.meta b')).toHaveText('['+(p.evidence.indexOf(e)+1)+']')
+        await expect(selected.locator('.doc-title')).toHaveText(p.papers.find(doc=>doc.id===pid)!.title)
+        if(e.kind!=='table' || !e.cells?.length) {
+          await expect(selected.locator('blockquote')).toHaveText(e.text)
+          if(claims.some(f=>f.passages?.some(text=>text && e.text.includes(text)))) {
+            await expect(selected.locator('blockquote mark').first()).toBeVisible()
+          }
+        }
+        if(!opened.has(pid)) {
+          await capture(page,name+'-matrix-'+source.id)
+          await inspectPdf(page,e,source,name)
+          opened.add(pid)
+        }
+      }
+    }
+  }
+  await save(name+'-links',{run:p.run_id,synthesis:p.synthesis,assessment:matrix.assessment,gaps:p.gaps,links})
+  console.log(name,'cells',links.length,'model',facts.filter(f=>f.origin==='model').length,
+    'extract',facts.filter(f=>f.origin==='extract').length,'PDFs opened',opened.size)
+  expect.soft(opened.size,'Source PDFs reachable through matrix citations').toBe(files.size)
+  const saveMd=page.waitForEvent('download',{timeout:120_000})
+  await page.locator('.downloads summary').click()
+  await page.getByRole('button',{name:'Markdown',exact:true}).click()
+  const path=join(root,name+'.md')
+  await (await saveMd).saveAs(path)
+  const md=await readFile(path,'utf8')
+  expect.soft(md).toContain('PaperLens Agent 2.3')
+  expect.soft(md).toContain('证据矩阵')
+}
+
+async function run(page:Page,name:string,topic:string,ids:string[],initial=false) {
+  await save(name+'-input',{topic,ids,mode})
+  const launched=page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/run'),{timeout})
+  const start=Date.now()
+  await page.getByRole('button',{name:initial?'开始研究':/^(更新研究|运行研究)$/}).click()
+  const response=await launched
+  expect(response.ok(),await response.text()).toBe(true)
+  const body=response.request().postDataJSON()
+  expect(body).toMatchObject({...mode,topic})
+  expect(body.full).not.toBe(true)
+  const pending:Project=await response.json()
+  await save(name+'-request',{body,id:pending.id,run:pending.run_id})
+  await expect(page.locator('.toast')).toHaveCount(0,{timeout})
+  await expect(page.getByTestId('status')).toHaveText(/已完成|运行失败/,{timeout})
+  const duration=Date.now()-start
+  const data:Project=await (await page.request.get('/api/research/projects/'+pending.id)).json()
+  await save(name,data)
+  await save(name+'-timing',{durationMs:duration,budget:data.budget,status:data.status})
+  await capture(page,name)
+  console.log(name,'project',data.id,'run',data.run_id,data.status,'ms',duration,'tokens',data.budget.tokens)
+  expect(data.run_id).toBe(pending.run_id)
+  expect(data.settings).toMatchObject(mode)
+  expect(data.status,data.error).toBe('completed')
+  await inspect(page,data,name,ids)
+  return data
+}
+
+async function create(page:Page,name:keyof typeof questions,ids:string[]) {
+  await page.getByLabel('项目名称').fill('2.3 矩阵验收 · '+ids.join(' / '))
+  await page.getByLabel('研究问题').fill(questions[name])
+  await page.locator('input[type=file]').setInputFiles(await Promise.all(ids.map(file)))
+  return run(page,name,questions[name],ids,true)
+}
+
+test('three Gaussian splatting studies',async({page})=>{
+  await create(page,'survey',['hong25c','hu25h','zhou25s'])
+})
+
+test('video understanding with an unsupported shared condition',async({page})=>{
+  await create(page,'video',['li25cg','santos25a'])
+})
+
+test('formal proof methods, incremental addition, archival citations',async({page})=>{
+  const ids=['dong25h','liu25bp']
+  const p=await create(page,'proof',ids)
+  await page.reload()
+  await expect(page.getByLabel('继续提问或修改范围')).toHaveValue(p.topic)
+  await expect(page.getByLabel('2.3 证据矩阵')).toBeChecked()
+  const added='wang25cb'
+  const upload=page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/papers'),{timeout})
+  await page.locator('input[type=file][multiple]').setInputFiles(await file(added))
+  expect((await upload).ok()).toBe(true)
+  await expect(page.getByLabel('全量重新生成')).not.toBeChecked()
+  const next=await run(page,'added',p.topic,[...ids,added])
+  expect(next.id).toBe(p.id)
+  expect(next.run_id).not.toBe(p.run_id)
+  const unchanged=next.sections.filter(s=>p.sections.some(old=>old.id===s.id && old.version===s.version))
+  const reused=next.insights?.filter(i=>!i.changed && p.insights?.some(old=>old.id===i.id && old.version===i.version && old.text===i.text))
+  const newId=next.papers.find(s=>!p.papers.some(old=>old.id===s.id))!.id
+  const fresh=next.insights?.filter(i=>i.dependencies?.includes(newId))
+  await save('delta',{old:p.run_id,updated:next.run_id,unchanged,reused,fresh,previous:p.matrix,current:next.matrix})
+  console.log('Incremental unchanged sections',unchanged.length,'reused facts',reused?.length,'new paper facts',fresh?.length)
+  expect.soft(fresh?.length ?? 0,'New paper used in synthesis').toBeGreaterThan(0)
+  await page.getByRole('button',{name:'研究记忆'}).click()
+  await page.locator('.record').filter({hasText:p.run_id}).getByRole('button',{name:'查看运行版本'}).click()
+  await expect(page.locator('.archive .insight')).toHaveCount(p.insights!.length)
+  for (const i of p.insights || []) await expect(page.locator('.archive')).toContainText(i.text)
+  await page.locator('.archive').getByText('查看该版本证据矩阵').click()
+  const archive=page.locator('.archive .matrix')
+  await expect(archive.locator('td')).toHaveCount(p.matrix!.cells.length)
+  const verified=new Set<string>()
+  for (const c of p.matrix!.cells) {
+    for (const eid of c.evidence_ids) {
+      const e=p.evidence.find(row=>row.id===eid)!
+      const href='/api/research/projects/'+p.id+'/revisions/'+p.run_id+'/papers/'+e.paper_id+'/pdf#page='+e.page
+      await expect(archive.locator('a[href="'+href+'"]').first()).toBeVisible()
+      if(!verified.has(e.paper_id)) {
+        const pdf=await page.request.get(href,{timeout:120_000})
+        expect(pdf.ok()).toBe(true)
+        expect(digest(await pdf.body())).toBe(p.papers.find(doc=>doc.id===e.paper_id)!.digest)
+        verified.add(e.paper_id)
+      }
+    }
+  }
+  await capture(page,'proof-archive')
+})
