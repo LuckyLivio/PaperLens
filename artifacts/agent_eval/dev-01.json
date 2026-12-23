@@ -1,0 +1,379 @@
+{
+  "methods": {
+    "original": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 12,
+        "complete": 4,
+        "correct_refusal": 0,
+        "false_refusal": 0,
+        "claims": 24,
+        "cited": 24,
+        "links": 24,
+        "copied": 24,
+        "relevant": 12,
+        "failures": 0,
+        "calls": 24,
+        "tokens": 0,
+        "retries": 0,
+        "negatives": 2
+      },
+      "paired_completion": 0.4,
+      "reference_recall": 0.6,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 0.5,
+      "correct_refusal": 0.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.013328,
+      "median_seconds": 0.006882,
+      "mean_changed": 2,
+      "encoder": {
+        "lookup_seconds": 0.0018387999934930122,
+        "cache_hits": 155,
+        "inference_seconds": 0.07165139999960957,
+        "cache_misses": 11
+      },
+      "failed_tasks": [
+        "dev-02",
+        "dev-03",
+        "dev-04",
+        "dev-06",
+        "dev-07",
+        "dev-08",
+        "dev-missing-01",
+        "dev-missing-02"
+      ]
+    },
+    "single": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 6,
+        "complete": 1,
+        "correct_refusal": 0,
+        "false_refusal": 0,
+        "claims": 24,
+        "cited": 24,
+        "links": 24,
+        "copied": 24,
+        "relevant": 6,
+        "failures": 0,
+        "calls": 24,
+        "tokens": 0,
+        "retries": 0,
+        "negatives": 2
+      },
+      "paired_completion": 0.1,
+      "reference_recall": 0.3,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 0.25,
+      "correct_refusal": 0.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.004397,
+      "median_seconds": 0.004314,
+      "mean_changed": 2,
+      "encoder": {},
+      "failed_tasks": [
+        "dev-01",
+        "dev-02",
+        "dev-03",
+        "dev-04",
+        "dev-05",
+        "dev-06",
+        "dev-07",
+        "dev-08",
+        "dev-09",
+        "dev-missing-01",
+        "dev-missing-02"
+      ]
+    },
+    "fixed": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 19,
+        "complete": 9,
+        "correct_refusal": 0,
+        "false_refusal": 0,
+        "claims": 24,
+        "cited": 24,
+        "links": 24,
+        "copied": 24,
+        "relevant": 19,
+        "failures": 0,
+        "calls": 24,
+        "tokens": 0,
+        "retries": 0,
+        "negatives": 2
+      },
+      "paired_completion": 0.9,
+      "reference_recall": 0.95,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 0.791667,
+      "correct_refusal": 0.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.032606,
+      "median_seconds": 0.007173,
+      "mean_changed": 2,
+      "encoder": {
+        "lookup_seconds": 0.006328000004941714,
+        "cache_hits": 121,
+        "inference_seconds": 0.2818980999963969,
+        "cache_misses": 45
+      },
+      "failed_tasks": [
+        "dev-04",
+        "dev-missing-01",
+        "dev-missing-02"
+      ]
+    },
+    "full": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 20,
+        "complete": 10,
+        "correct_refusal": 2,
+        "false_refusal": 0,
+        "claims": 20,
+        "cited": 20,
+        "links": 20,
+        "copied": 20,
+        "relevant": 20,
+        "failures": 0,
+        "calls": 29,
+        "tokens": 0,
+        "retries": 3,
+        "negatives": 2
+      },
+      "paired_completion": 1.0,
+      "reference_recall": 1.0,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 1.0,
+      "correct_refusal": 1.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.01409,
+      "median_seconds": 0.007482,
+      "mean_changed": 2,
+      "encoder": {
+        "lookup_seconds": 0.0018945000019812142,
+        "cache_hits": 199,
+        "inference_seconds": 0.062057100000856735,
+        "cache_misses": 3
+      },
+      "failed_tasks": []
+    },
+    "no_rank": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 19,
+        "complete": 9,
+        "correct_refusal": 2,
+        "false_refusal": 0,
+        "claims": 19,
+        "cited": 19,
+        "links": 19,
+        "copied": 19,
+        "relevant": 19,
+        "failures": 0,
+        "calls": 35,
+        "tokens": 0,
+        "retries": 7,
+        "negatives": 2
+      },
+      "paired_completion": 0.9,
+      "reference_recall": 0.95,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 1.0,
+      "correct_refusal": 1.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.00573,
+      "median_seconds": 0.006099,
+      "mean_changed": 2,
+      "encoder": {},
+      "failed_tasks": [
+        "dev-07"
+      ]
+    },
+    "no_adaptive": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 19,
+        "complete": 9,
+        "correct_refusal": 2,
+        "false_refusal": 0,
+        "claims": 19,
+        "cited": 19,
+        "links": 19,
+        "copied": 19,
+        "relevant": 19,
+        "failures": 0,
+        "calls": 24,
+        "tokens": 0,
+        "retries": 0,
+        "negatives": 2
+      },
+      "paired_completion": 0.9,
+      "reference_recall": 0.95,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 1.0,
+      "correct_refusal": 1.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.022381,
+      "median_seconds": 0.007601,
+      "mean_changed": 2,
+      "encoder": {
+        "lookup_seconds": 0.003947499994865211,
+        "cache_hits": 136,
+        "inference_seconds": 0.16339640000023792,
+        "cache_misses": 30
+      },
+      "failed_tasks": [
+        "dev-04"
+      ]
+    },
+    "no_verify": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 20,
+        "complete": 10,
+        "correct_refusal": 0,
+        "false_refusal": 0,
+        "claims": 24,
+        "cited": 24,
+        "links": 24,
+        "copied": 24,
+        "relevant": 20,
+        "failures": 0,
+        "calls": 25,
+        "tokens": 0,
+        "retries": 1,
+        "negatives": 2
+      },
+      "paired_completion": 1.0,
+      "reference_recall": 1.0,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 0.833333,
+      "correct_refusal": 0.0,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.013807,
+      "median_seconds": 0.00722,
+      "mean_changed": 2,
+      "encoder": {
+        "lookup_seconds": 0.0018670000035854173,
+        "cache_hits": 156,
+        "inference_seconds": 0.0708280000008017,
+        "cache_misses": 16
+      },
+      "failed_tasks": [
+        "dev-missing-01",
+        "dev-missing-02"
+      ]
+    }
+  },
+  "full_vs_fixed": {
+    "wins": 1,
+    "ties": 9,
+    "losses": 0,
+    "p": 1.0
+  },
+  "incremental": {
+    "pairs": 10,
+    "valid": 10,
+    "identical": 10,
+    "lost": 0,
+    "gained": 0,
+    "full": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 20,
+        "complete": 10,
+        "correct_refusal": 0,
+        "false_refusal": 0,
+        "claims": 20,
+        "cited": 20,
+        "links": 20,
+        "copied": 20,
+        "relevant": 20,
+        "failures": 0,
+        "calls": 21,
+        "tokens": 0,
+        "retries": 1
+      },
+      "paired_completion": 1.0,
+      "reference_recall": 1.0,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 1.0,
+      "correct_refusal": null,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.007655,
+      "median_seconds": 0.007253,
+      "mean_changed": 2
+    },
+    "update": {
+      "counts": {
+        "slots": 20,
+        "positives": 10,
+        "found": 20,
+        "complete": 10,
+        "correct_refusal": 0,
+        "false_refusal": 0,
+        "claims": 20,
+        "cited": 20,
+        "links": 20,
+        "copied": 20,
+        "relevant": 20,
+        "failures": 0,
+        "calls": 11,
+        "tokens": 0,
+        "retries": 1
+      },
+      "paired_completion": 1.0,
+      "reference_recall": 1.0,
+      "quote_support": 1.0,
+      "citation_coverage": 1.0,
+      "target_precision": 1.0,
+      "correct_refusal": null,
+      "false_refusal": 0.0,
+      "mean_seconds": 0.011248,
+      "median_seconds": 0.006023,
+      "mean_changed": 1
+    }
+  },
+  "initial_seconds": 0.113397,
+  "cold_warm": {
+    "cold": {
+      "seconds": 16.000781,
+      "encoder": {
+        "load_seconds": 2.933632100000068,
+        "lookup_seconds": 0.00277159999950527,
+        "inference_seconds": 1.7799843000011606,
+        "cache_hits": 1,
+        "cache_misses": 15
+      }
+    },
+    "warm": {
+      "seconds": 0.009284,
+      "encoder": {
+        "load_seconds": 0.0,
+        "lookup_seconds": 4.070000159117626e-05,
+        "inference_seconds": 0.0,
+        "cache_hits": 16,
+        "cache_misses": 0
+      }
+    }
+  }
+}

@@ -10,10 +10,10 @@ from .run import OUTPUT, METHODS, read_log, load, write
 from .source_audit import SAMPLE
 
 NAMES = ["V2 per paper", "BM25 single", "Fixed", "Full",
-         "No PaperRank", "No adaptation", "No verification"]
+         "BM25 agents", "No adaptation", "No verification"]
 
 
-def plot(agg, path):
+def plot(agg, path, split):
     os.environ.setdefault("MPLCONFIGDIR", str(CACHE/"mpl"))
     import matplotlib
     matplotlib.use("Agg")
@@ -31,7 +31,8 @@ def plot(agg, path):
     fig, axes = plt.subplots(1, 3, figsize=(12, 5.6), width_ratios=[1.4, 1, 1], sharey=True)
     fig.subplots_adjust(left=.16, right=.975, top=.72, bottom=.18, wspace=.16)
     fig.text(.04, .91, "Extractive evidence across SemEval system papers", weight="bold", fontsize=18)
-    fig.text(.04, .845, f"Holdout   /   {n} answerable pairs   ·   {neg} missing-measurement questions   ·   abstracts only", fontsize=11)
+    label = {"test": "Holdout", "dev": "Development"}[split]
+    fig.text(.04, .845, f"{label}   /   {n} answerable pairs   ·   {neg} missing-measurement questions   ·   abstracts only", fontsize=11)
     axes[0].set_yticks(xs, labels=NAMES)
     panels = [("Paired completion", "paired_completion"), ("Target precision", "target_precision"),
               ("Correct refusal", "correct_refusal")]
@@ -90,7 +91,7 @@ def main():
     meta, rows = read_log("test")
     qs = {c["id"]:c for c in cases(meta["split"])}
     agg = load(OUTPUT / "test.json")
-    plot(agg, OUTPUT/"results.png")
+    plot(agg, OUTPUT/"results.png", meta["split"])
     review(qs, rows)
     with (OUTPUT / "per-question.csv").open("w", encoding="utf-8", newline="") as f:
         writer = None
