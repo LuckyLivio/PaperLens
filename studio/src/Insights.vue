@@ -1,10 +1,22 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { CircleHelp, Combine, LocateFixed } from '@lucide/vue'
-import { api, cellTarget, insightVerdict, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
+import { computed, ref, watch } from 'vue'
+import { CircleHelp, Combine, LocateFixed, Pencil } from '@lucide/vue'
+import { api, cellTarget, editableInsight, insightOrigin, insightVerdict, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
 
-const props = defineProps<{ project: Project; focus?: string; archived?: boolean }>()
+const props = defineProps<{
+  project: Project; focus?: string; archived?: boolean; locked?:boolean
+  revise?:(id:string,text:string)=>Promise<boolean|undefined>
+}>()
 defineEmits<{ select: [string, string?]; pdf: [Paper,PdfTarget] }>()
+const editing = ref('')
+const draft = ref('')
+watch(() => props.project.run_id,() => { editing.value = ''; draft.value = '' })
+const editable = (i:Insight) => !props.archived && !!props.revise && props.project.status==='completed' && editableInsight(i)
+async function submit(item:Insight) {
+  const text = draft.value.trim()
+  if (!editable(item) || props.locked || !text || text===item.text || text.length>650) return
+  if (await props.revise!(item.id,text)) editing.value = ''
+}
 const papers = computed(() => new Map(props.project.papers.map(p => [p.id,p])))
 const evidence = computed(() => new Map(props.project.evidence.map((e,i) => [
   e.id, { ...e, number:i+1, paper:papers.value.get(e.paper_id) },
@@ -29,11 +41,11 @@ const items = computed(() => (props.project.insights ?? []).map(item => ({
   references:[...new Set(item.evidence_ids)].map(id => ({ id, card:evidence.value.get(id) })),
   documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
 })))
-const summary = computed(() => (Object.keys(origins) as Insight['origin'][]).flatMap(origin => {
-  const group = items.value.filter(i => i.origin===origin)
+const summary = computed(() => [...Object.values(origins),'人工修订'].flatMap(label => {
+  const group = items.value.filter(i => insightOrigin(i)===label)
   if (!group.length) return []
-  if (origin==='gap' || origin==='extract') return [origins[origin]+' '+group.length+' 条']
-  return [origins[origin]+'通过 '+group.filter(i=>i.status==='supported').length+'/'+group.length]
+  if (label===origins.gap || label===origins.extract) return [label+' '+group.length+' 条']
+  return [label+'通过 '+group.filter(i=>i.status==='supported').length+'/'+group.length]
 }).join(' · '))
 function locatorText(item: Insight) {
   const refs = item.evidence_ids.map(id => evidence.value.get(id))
@@ -74,12 +86,22 @@ function locatorText(item: Insight) {
       </div>
       <small v-if="item.missing" class="missing"><b>缺失条件</b> {{ item.missing }}</small>
       <div class="byline">
-        <span>{{ origins[item.origin] }}</span>
+        <span :class="{ 'human-edit':item.edited }">{{ insightOrigin(item) }}</span>
         <span class="locator"><LocateFixed/>{{ locatorText(item) }}</span>
         <span v-if="typeof item.nli==='number' && Number.isFinite(item.nli)"
           title="模型对证据与结论之间蕴涵关系的评分，未校准为概率。">语义支持分 {{ item.nli.toFixed(3) }}</span>
         <span>v{{ item.version }}{{ item.changed ? item.version>1 ? ' · 本轮更新' : ' · 本轮新增' : '' }}</span>
+        <button v-if="editable(item) && editing!==item.id" class="text" :disabled="locked || !!editing"
+          @click="draft=item.text; editing=item.id"><Pencil/>人工修订</button>
       </div>
+      <form v-if="editable(item) && editing===item.id" class="edit-insight" @submit.prevent="submit(item)">
+        <textarea aria-label="修订综合结论" v-model="draft" rows="5" maxlength="650" :disabled="locked"/>
+        <small>使用原引用重新核验英文陈述，保留运行时的历史版本。{{ draft.length }} / 650</small>
+        <div class="row">
+          <button class="primary" :disabled="locked || !draft.trim() || draft.trim()===item.text || draft.length>650">保存并核验</button>
+          <button type="button" :disabled="locked" @click="editing=''">取消</button>
+        </div>
+      </form>
       <details class="rationale" :open="item.status!=='supported'">
         <summary>核验依据</summary>
         <small>{{ item.reason || '未提供核验说明' }}</small>
@@ -125,6 +147,10 @@ function locatorText(item: Insight) {
 .byline { display:flex; gap:3px 14px; flex-wrap:wrap; margin-top:9px; font-size:12px; color:var(--muted) }
 .locator { display:flex; gap:4px; align-items:center }
 .locator svg { height:13px; width:13px }
+.byline button { margin-left:auto }
+.human-edit { color:#724991; font-weight:620 }
+.edit-insight { margin:10px 0; padding:12px; border:1px solid var(--line); border-radius:8px; background:white }
+.edit-insight small { margin:6px 0 10px }
 .rationale { font-size:12px; color:var(--accent); margin:4px 0 0 }
 .rationale summary::after { content:'＋' }
 .rationale[open] summary::after { content:'−' }

@@ -98,7 +98,7 @@ def brief(item):
 
 
 def main():
-    keys = ("before", "retrieved", "manual", "translation", "complete", "detached", "rechecked")
+    keys = ("before", "retrieved", "manual", "translation", "complete", "detached", "rechecked", "machine", "revised")
     result = {
         "local_directory": ".local/agent-browser/" + NAME,
         "snapshots": {key: snapshot(key) for key in keys if (ROOT / (key + ".json")).exists()},
@@ -106,8 +106,14 @@ def main():
         "exports": {},
         "screenshots_sha256": {f.name: digest(f) for f in sorted(ROOT.glob("*.png"))},
     }
-    for stem, key in [("synthesis", "manual" if "manual" in result["snapshots"] else "retrieved"),
-                      ("translation", "translation")]:
+    exports = []
+    if "translation" in result["snapshots"]:
+        exports.extend([("synthesis", "manual" if "manual" in result["snapshots"] else "retrieved"),
+                        ("translation", "translation")])
+    if "revised" in result["snapshots"]:
+        exports.append(("revised", "revised"))
+    check(exports, "No completed synthesis or revision export")
+    for stem, key in exports:
         result["exports"][stem] = audit(stem, load(key))
         if (ROOT / (stem + "-inputs.json")).exists():
             result["inputs"][stem] = load(stem + "-inputs")

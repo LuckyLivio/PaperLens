@@ -64,13 +64,15 @@ export type Insight = {
   id: string; version: number; title: string; text: string; evidence_ids: string[]
   status: Exclude<keyof typeof verdicts, 'unchecked'>; reason: string
   origin: keyof typeof origins; locator: boolean; scope: string; changed: boolean
-  nli?: number | null; dependencies?: string[]; missing?: string
+  nli?: number | null; dependencies?: string[]; missing?: string; edited?: boolean
   coordinate?: {
     eid: string; scope: string; names: string[]; values: number[]; raw: string[]; rows: number[]; column: number
   }
 }
 export const insightVerdict = (item: Insight) =>
   item.origin==='extract' && item.status==='supported' ? '引文已核对' : verdicts[item.status]
+export const insightOrigin = (item: Insight) => item.edited ? '人工修订' : origins[item.origin]
+export const editableInsight = (item:Insight) => item.origin==='model' && item.scope!=='同表对照'
 export type DataPoint = {
   label: string; value: number; evidence_id: string; evidence_ids?: string[]; row?: number; col?: number
 }
@@ -151,6 +153,8 @@ export const api = {
   control: (id: string, action: Control) => json<Project>(path(id) + '/' + action, post()),
   edit: (id: string, cid: string, text: string) => json<Project>(path(id) + '/claims/' +
     encodeURIComponent(cid), { ...post({ text }), method: 'PATCH' }),
+  editInsight: (id:string, cid:string, text:string) => json<Project>(path(id) + '/insights/' +
+    encodeURIComponent(cid), { ...post({text}), method:'PATCH' }),
   events: (id: string) => new EventSource(path(id) + '/events'),
   async download(id: string, format: string) {
     const response = await request(path(id) + '/export/' + format)

@@ -100,8 +100,8 @@ function download(format: string) {
   downloads.value!.open = false
   props.save('导出 ' + format.toUpperCase(), () => api.download(id, format))
 }
-async function revise(cid: string, text: string) {
-  const saved = await props.save('保存并核验引用', () => api.edit(id, cid, text))
+async function revise(cid: string, text: string, insight = false) {
+  const saved = await props.save('保存并核验引用', () => insight ? api.editInsight(id,cid,text) : api.edit(id,cid,text))
   await nextTick()
   return saved
 }

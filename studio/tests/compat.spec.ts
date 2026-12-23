@@ -52,6 +52,10 @@ test('inspect saved synthesis and translation results without generating new out
   test.skip(!label,'Read-only visual regression requires completed synthesis projects')
   if (!label || !/^[\w-]+$/.test(label)) throw new Error('Invalid run label')
   const root = resolve('../.local/agent-browser',label)
+  const output = process.env.PAPERLENS_E2E_RUN ?? 'review-'+Date.now()
+  if (!/^[\w-]+$/.test(output) || output===label) throw new Error('Use a separate output label')
+  const shots = resolve('../.local/agent-browser',output)
+  await mkdir(shots,{recursive:true})
   const errors:string[] = []
   page.on('request',r => { if (r.method()!=='GET') errors.push(r.method()) })
   page.on('pageerror',e => errors.push(e.message))
@@ -65,12 +69,23 @@ test('inspect saved synthesis and translation results without generating new out
     for (const [i,item] of p.insights!.entries()) {
       const card = page.locator('.insight').nth(i)
       await expect(card).toContainText(item.text)
+      const edit = card.getByRole('button',{name:'人工修订'})
+      if (item.origin==='model' && item.scope!=='同表对照') {
+        await edit.click()
+        const input = card.getByLabel('修订综合结论')
+        await expect(input).toHaveValue(item.text)
+        await expect(card.getByRole('button',{name:'保存并核验'})).toBeDisabled()
+        await input.fill('')
+        await expect(card.getByRole('button',{name:'保存并核验'})).toBeDisabled()
+        await card.getByRole('button',{name:'取消'}).click()
+        await expect(card).toContainText(item.text)
+      } else await expect(edit).toHaveCount(0)
       if (item.origin==='extract') {
         await expect(card.locator('p.quote')).toBeVisible()
         if (item.status==='supported') await expect(card.locator('.tag')).toHaveText('引文已核对')
       }
     }
-    await page.screenshot({path:join(root,key+'-review.png'),animations:'disabled'})
+    await page.screenshot({path:join(shots,key+'-review.png'),animations:'disabled'})
     if (key==='retrieved') {
       const original = page.getByTitle('定位单元格与表头').first()
       await original.click()

@@ -6,7 +6,7 @@ import Insights from './Insights.vue'
 
 const props = defineProps<{
   project: Project; locked: boolean; focus: string
-  revise: (cid: string, text: string) => Promise<boolean | undefined>
+  revise: (cid: string, text: string, insight?:boolean) => Promise<boolean | undefined>
 }>()
 defineEmits<{ select: [string,string?]; run: [string]; charts: []; pdf: [Paper,PdfTarget] }>()
 const editing = ref('')
@@ -27,7 +27,8 @@ async function submit() {
 <template>
   <article>
     <h1>{{ published || project.topic }}</h1>
-    <Insights :project="project" :focus="focus" @select="(eid,pid) => $emit('select',eid,pid)" @pdf="(p,e) => $emit('pdf',p,e)"/>
+    <Insights :project="project" :focus="focus" :locked="locked || !!editing" :revise="(id,text) => revise(id,text,true)"
+      @select="(eid,pid) => $emit('select',eid,pid)" @pdf="(p,e) => $emit('pdf',p,e)"/>
     <h2 v-if="sections.length && (project.insights?.length || project.gaps?.length)" class="article-heading">逐篇原文摘录</h2>
     <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
     <div class="report-stats" v-if="project.claims.length">

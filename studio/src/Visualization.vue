@@ -156,7 +156,7 @@ onBeforeUnmount(dispose)
   <div v-if="ready" ref="host" :style="{height:height+'px'}" data-testid="plot"/>
   <template v-if="view==='graph' && overview">
     <div v-for="(item,i) in project.insights" :key="item.id" class="data-row graph-insight">
-      <strong>I{{ i+1 }}</strong><span>{{ item.title }}</span><b class="tag" :class="item.status">{{ insightVerdict(item) }}</b>
+      <strong>I{{ i+1 }}</strong><span>{{ item.title }}{{ item.edited ? ' · 人工修订' : '' }}</span><b class="tag" :class="item.status">{{ insightVerdict(item) }}</b>
       <template v-for="(e,j) in project.evidence" :key="e.id">
         <button v-if="item.evidence_ids.includes(e.id)" class="cite" @click="emit('select',e.id)">[{{ j+1 }}]</button>
       </template>

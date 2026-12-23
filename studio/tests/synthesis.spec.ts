@@ -215,6 +215,44 @@ test('cross-domain technical question on translation metrics',async ({page}) => 
   await inspect(page,p,'translation')
 })
 
+test('human revision rechecks existing citations without rewriting the run archive', async ({page}) => {
+  test.skip(process.env.PAPERLENS_E2E_REVISION!=='1','Opt in to a separate local model run')
+  const p = await create(page,'machine',mtQuestion,['BLEURT','COMET'])
+  const model = p.insights!.find(i=>i.origin==='model' && i.scope!=='同表对照')!
+  const passage = p.insights!.find(i=>i.origin==='extract' && i.evidence_ids.some(id=>model.evidence_ids.includes(id)))!
+  const text = passage.text.split(/(?<=\.)\s+/)[0]
+  expect(text).not.toBe(model.text)
+  expect(text.length).toBeLessThanOrEqual(650)
+  const card = page.locator('[data-insight-id="'+model.id+'"]')
+  await card.getByRole('button',{name:'人工修订'}).click()
+  await card.getByLabel('修订综合结论').fill(text)
+  await shot(page,'editing')
+  const patched = page.waitForResponse(r => r.request().method()==='PATCH' && r.url().endsWith('/insights/'+model.id),common)
+  await card.getByRole('button',{name:'保存并核验'}).click()
+  const res = await patched
+  expect(res.status()).toBe(200)
+  const result:Project = await res.json()
+  await json('revised',result)
+  const edited = result.insights!.find(i=>i.id===model.id)!
+  expect(edited).toMatchObject({text,edited:true,version:model.version+1,evidence_ids:model.evidence_ids})
+  expect(result.run_id).toBe(p.run_id)
+  expect(result.trace.some(t=>t.node==='verification' && t.detail.includes(model.id))).toBe(true)
+  await expect(card.locator('.human-edit')).toHaveText('人工修订')
+  await expect(card).toContainText(text)
+  await page.reload()
+  await expect(card.locator('.human-edit')).toHaveText('人工修订')
+  await shot(page,'revised')
+  await exportsFor(page,'revised')
+  expect(await readFile(join(root,'revised.md'),'utf8')).toContain('人工修订')
+  await page.getByRole('button',{name:'研究记忆'}).click()
+  await page.getByRole('button',{name:'查看运行版本'}).click()
+  await expect(page.locator('.archive .insight').first()).toContainText(model.text)
+  await expect(page.locator('.archive').getByRole('button',{name:'人工修订'})).toHaveCount(0)
+  await expect(page.locator('.archive .human-edit')).toHaveCount(0)
+  await shot(page,'machine-archive')
+  console.log('Manual revision',model.id,'v'+edited.version,edited.status,'citations',edited.evidence_ids.length)
+})
+
 test('a new browser session removes a source, invalidates dependents and rechecks the gap',async ({page,browser,baseURL}) => {
   const p = await create(page,'complete',samQuestion,['SAM','MobileSAM','EdgeSAM'])
   const target = p.papers.find(d => /edge\s*sam/i.test(d.title))!
