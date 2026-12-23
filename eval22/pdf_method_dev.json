@@ -1,0 +1,1571 @@
+{
+  "python": "3.12.10",
+  "pymupdf": "1.26.3",
+  "hashes": {
+    "dev_papers.jsonl": "ee15e3c81cf0a6ef568e10f6d7d73634529fedf01e0e8d137086cf5ad25c275e",
+    "dev.jsonl": "fc3f56cef0deda3d4e61f4f2304101df6cec3648036d9d782ab1936e4b476af7",
+    "pdf_method_dev.py": "3843aa1c5c7a0b032dd65d92bf6e974ef0a8d20e464b8b1929fa0ca98678d7e5",
+    "reading.py": "f9ebaadf73a74b45a2bd34926dac0f9b6e0521a1eab995b196cfd33be81d1300",
+    "features.py": "e0bd76b52f53d6448e63c25cb0dd0fd67876c409a814bd1484b8d93e5a96bbae"
+  },
+  "totals": {
+    "reader": {
+      "strict": 3,
+      "aliases": 3,
+      "complete": 0,
+      "selected": 80
+    },
+    "contribution": {
+      "strict": 5,
+      "aliases": 5,
+      "complete": 0,
+      "selected": 81
+    },
+    "plus_page_one": {
+      "strict": 7,
+      "aliases": 7,
+      "complete": 0,
+      "selected": 81
+    }
+  },
+  "denominators": {
+    "selected": 81,
+    "refs": 20,
+    "questions": 9
+  },
+  "scores": {
+    "dev-02": {
+      "reader": [
+        {
+          "paper": "gadhikar23a",
+          "answer": "fixed random mask",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "benbaki23a",
+          "answer": "combinatorial optimization",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "gadhikar23a",
+          "answer": "fixed random mask",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "benbaki23a",
+          "answer": "combinatorial optimization",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "gadhikar23a",
+          "answer": "fixed random mask",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "benbaki23a",
+          "answer": "combinatorial optimization",
+          "strict": false,
+          "aliases": false
+        }
+      ]
+    },
+    "dev-03": {
+      "reader": [
+        {
+          "paper": "gadhikar23a",
+          "answer": "do not rely",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "nova23a",
+          "answer": "unlabeled data",
+          "strict": true,
+          "aliases": true
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "gadhikar23a",
+          "answer": "do not rely",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "nova23a",
+          "answer": "unlabeled data",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "gadhikar23a",
+          "answer": "do not rely",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "nova23a",
+          "answer": "unlabeled data",
+          "strict": false,
+          "aliases": false
+        }
+      ]
+    },
+    "dev-04": {
+      "reader": [
+        {
+          "paper": "nova23a",
+          "answer": "DistilBERT",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "benbaki23a",
+          "answer": "Optimal Brain Surgeon",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "nova23a",
+          "answer": "DistilBERT",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "benbaki23a",
+          "answer": "Optimal Brain Surgeon",
+          "strict": true,
+          "aliases": true
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "nova23a",
+          "answer": "DistilBERT",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "benbaki23a",
+          "answer": "Optimal Brain Surgeon",
+          "strict": true,
+          "aliases": true
+        }
+      ]
+    },
+    "dev-05": {
+      "reader": [
+        {
+          "paper": "jiang23b",
+          "answer": "multimodal prompts",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "dense rewards",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "seo23a",
+          "answer": "masked autoencoder",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "jiang23b",
+          "answer": "multimodal prompts",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "dense rewards",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "seo23a",
+          "answer": "masked autoencoder",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "jiang23b",
+          "answer": "multimodal prompts",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "dense rewards",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "seo23a",
+          "answer": "masked autoencoder",
+          "strict": false,
+          "aliases": false
+        }
+      ]
+    },
+    "dev-06": {
+      "reader": [
+        {
+          "paper": "jiang23b",
+          "answer": "autoregressively",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "dense rewards",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "jiang23b",
+          "answer": "autoregressively",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "dense rewards",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "jiang23b",
+          "answer": "autoregressively",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "ma23b",
+          "answer": "dense rewards",
+          "strict": false,
+          "aliases": false
+        }
+      ]
+    },
+    "dev-07": {
+      "reader": [
+        {
+          "paper": "jiang23b",
+          "answer": "T5",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "EpicKitchen",
+          "strict": true,
+          "aliases": true
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "jiang23b",
+          "answer": "T5",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "EpicKitchen",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "jiang23b",
+          "answer": "T5",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "ma23b",
+          "answer": "EpicKitchen",
+          "strict": true,
+          "aliases": true
+        }
+      ]
+    },
+    "dev-09": {
+      "reader": [
+        {
+          "paper": "bhatnagar23a",
+          "answer": "strongly adaptive regret",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "humbert23a",
+          "answer": "one round",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "bhatnagar23a",
+          "answer": "strongly adaptive regret",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "humbert23a",
+          "answer": "one round",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "bhatnagar23a",
+          "answer": "strongly adaptive regret",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "humbert23a",
+          "answer": "one round",
+          "strict": false,
+          "aliases": false
+        }
+      ]
+    },
+    "dev-10": {
+      "reader": [
+        {
+          "paper": "zaffran23a",
+          "answer": "under-cover",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "bhatnagar23a",
+          "answer": "approximately valid coverage",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "zaffran23a",
+          "answer": "under-cover",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "bhatnagar23a",
+          "answer": "approximately valid coverage",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "zaffran23a",
+          "answer": "under-cover",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "bhatnagar23a",
+          "answer": "approximately valid coverage",
+          "strict": false,
+          "aliases": false
+        }
+      ]
+    },
+    "dev-11": {
+      "reader": [
+        {
+          "paper": "zaffran23a",
+          "answer": "missing data augmentation",
+          "strict": true,
+          "aliases": true
+        },
+        {
+          "paper": "humbert23a",
+          "answer": "quantile-of-quantiles",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "bhatnagar23a",
+          "answer": "strongly adaptive regret",
+          "strict": false,
+          "aliases": false
+        }
+      ],
+      "contribution": [
+        {
+          "paper": "zaffran23a",
+          "answer": "missing data augmentation",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "humbert23a",
+          "answer": "quantile-of-quantiles",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "bhatnagar23a",
+          "answer": "strongly adaptive regret",
+          "strict": true,
+          "aliases": true
+        }
+      ],
+      "plus_page_one": [
+        {
+          "paper": "zaffran23a",
+          "answer": "missing data augmentation",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "humbert23a",
+          "answer": "quantile-of-quantiles",
+          "strict": false,
+          "aliases": false
+        },
+        {
+          "paper": "bhatnagar23a",
+          "answer": "strongly adaptive regret",
+          "strict": true,
+          "aliases": true
+        }
+      ]
+    }
+  },
+  "choices": {
+    "dev-02": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 6,
+        "reader": "d7abf11ea14fc96093a69329",
+        "contribution": "72f73ecff93a4ccbf69a1a9d",
+        "plus_page_one": "72f73ecff93a4ccbf69a1a9d"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 10,
+        "reader": null,
+        "contribution": "0a2f6acc721f4e2391ec126e",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "273aa68565fa4f7780128b98",
+        "contribution": "73f6fda7c2728315cf9a1154",
+        "plus_page_one": "73f6fda7c2728315cf9a1154"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "ee2e8fdf7163e1063547aa51",
+        "contribution": "e56402ea9afee5d80aa10fef",
+        "plus_page_one": "e56402ea9afee5d80aa10fef"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "8d4ff68f79d7c7c890471cd4",
+        "contribution": "39545fcf623bfa6cd19b3ac4",
+        "plus_page_one": "39545fcf623bfa6cd19b3ac4"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "0e39b8794f7cc109594aadb5",
+        "contribution": "ba65756b54e616f938347958",
+        "plus_page_one": "ba65756b54e616f938347958"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "6b350f0c3981e148a235b842",
+        "contribution": "01b41c8d891a15a82bd17343",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "459997ab328a8f046661707b",
+        "contribution": "a444e18a7b2b3d49bca50e1e",
+        "plus_page_one": "a444e18a7b2b3d49bca50e1e"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "7ff1353195dbf9d31815a014",
+        "contribution": "f17a2813bd4f25f450b82a9a",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    },
+    "dev-03": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 7,
+        "reader": "0156d144bf054f3982db90b2",
+        "contribution": "0156d144bf054f3982db90b2",
+        "plus_page_one": "0156d144bf054f3982db90b2"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 11,
+        "reader": "2e3dbb947f4dc615bd0ae37d",
+        "contribution": "bb45880b1ea85b563a03deb2",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "719cf85891c5443140cb5b3a",
+        "contribution": "719cf85891c5443140cb5b3a",
+        "plus_page_one": "719cf85891c5443140cb5b3a"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 11,
+        "reader": "122733139a7668570e11652b",
+        "contribution": "122733139a7668570e11652b",
+        "plus_page_one": "676bff327f5f6c25fd0f92d4"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "f2a332d0702186073e9b6a1b",
+        "contribution": "f2a332d0702186073e9b6a1b",
+        "plus_page_one": "e65886a2d1eff32c7a01d9a3"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 9,
+        "reader": "2616a51f649931a99f097bc4",
+        "contribution": "2616a51f649931a99f097bc4",
+        "plus_page_one": "ab735b98c39d639d2bf75eaa"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "badbdcbafeb11f999090736f",
+        "contribution": "962ce88b3c533784174004d0",
+        "plus_page_one": "962ce88b3c533784174004d0"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "c2df14cf8f3d5d68c23ac83f",
+        "contribution": "c2df14cf8f3d5d68c23ac83f",
+        "plus_page_one": "c2df14cf8f3d5d68c23ac83f"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "da3654abce6b5ba589d1ba3d",
+        "contribution": "da3654abce6b5ba589d1ba3d",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    },
+    "dev-04": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 6,
+        "reader": "b650f90fd6b81cc637fd49d0",
+        "contribution": "72f73ecff93a4ccbf69a1a9d",
+        "plus_page_one": "72f73ecff93a4ccbf69a1a9d"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "7c6c059950ff18c2dcbcda19",
+        "contribution": "60acf9682ddea67c2d34d902",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "719cf85891c5443140cb5b3a",
+        "contribution": "719cf85891c5443140cb5b3a",
+        "plus_page_one": "719cf85891c5443140cb5b3a"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "6bb764dee42e1d563c3d3a3d",
+        "contribution": "676bff327f5f6c25fd0f92d4",
+        "plus_page_one": "ee2e8fdf7163e1063547aa51"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "dacd130ef3ed7ca06ef2b3de",
+        "contribution": "39545fcf623bfa6cd19b3ac4",
+        "plus_page_one": "e65886a2d1eff32c7a01d9a3"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 9,
+        "reader": "b87517619640d6ccb25aee7f",
+        "contribution": "16047acec8047c8241977952",
+        "plus_page_one": "2616a51f649931a99f097bc4"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "01b41c8d891a15a82bd17343",
+        "contribution": "01b41c8d891a15a82bd17343",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "fc5ffc2876da360003d2f26b",
+        "contribution": "c2df14cf8f3d5d68c23ac83f",
+        "plus_page_one": "c2df14cf8f3d5d68c23ac83f"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "30efd3a15169fed6fc3a36d1",
+        "contribution": "30efd3a15169fed6fc3a36d1",
+        "plus_page_one": "20562950f4c32afb62ac84f5"
+      }
+    },
+    "dev-05": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 7,
+        "reader": "b650f90fd6b81cc637fd49d0",
+        "contribution": "b650f90fd6b81cc637fd49d0",
+        "plus_page_one": "0156d144bf054f3982db90b2"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "f4a11b975d99d96c46aea359",
+        "contribution": "60acf9682ddea67c2d34d902",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "719cf85891c5443140cb5b3a",
+        "contribution": "719cf85891c5443140cb5b3a",
+        "plus_page_one": "719cf85891c5443140cb5b3a"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "ee2e8fdf7163e1063547aa51",
+        "contribution": "ee2e8fdf7163e1063547aa51",
+        "plus_page_one": "ee2e8fdf7163e1063547aa51"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "f939b328028b5192ccbd1d56",
+        "contribution": "e65886a2d1eff32c7a01d9a3",
+        "plus_page_one": "e65886a2d1eff32c7a01d9a3"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 7,
+        "reader": "a84428730e82ebd46194aec7",
+        "contribution": "fef2a7635f445612f6519371",
+        "plus_page_one": "fef2a7635f445612f6519371"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "01b41c8d891a15a82bd17343",
+        "contribution": "01b41c8d891a15a82bd17343",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "5d7c80e9b7d94da1f0f8fe8a",
+        "contribution": "5d7c80e9b7d94da1f0f8fe8a",
+        "plus_page_one": "5d7c80e9b7d94da1f0f8fe8a"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "bc4ac6a045abe0a9a5ed3f5d",
+        "contribution": "f17a2813bd4f25f450b82a9a",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    },
+    "dev-06": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 6,
+        "reader": "b6568cfc921f67ac96c93259",
+        "contribution": "ba47a8be9a3fb3bb6f338fab",
+        "plus_page_one": "0156d144bf054f3982db90b2"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "83a6457df92e7b5288bb9428",
+        "contribution": "60acf9682ddea67c2d34d902",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "273aa68565fa4f7780128b98",
+        "contribution": "719cf85891c5443140cb5b3a",
+        "plus_page_one": "719cf85891c5443140cb5b3a"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "285e5b3f9e149f1ff0aa0466",
+        "contribution": "d1e7f42a1b8e41744be9cdc8",
+        "plus_page_one": "e56402ea9afee5d80aa10fef"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "6c5afcaf5f18a05bf7786222",
+        "contribution": "0d695d93e7f2fa1bafd1d34a",
+        "plus_page_one": "7c6c6b9fa6ba89315bb887fc"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 9,
+        "reader": "b87517619640d6ccb25aee7f",
+        "contribution": "1c13c86725be2373954abdb1",
+        "plus_page_one": "1c13c86725be2373954abdb1"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "4f93657d489a218e3b110872",
+        "contribution": "01b41c8d891a15a82bd17343",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "b5bc16d9a73e2eb55f64522e",
+        "contribution": "5d7c80e9b7d94da1f0f8fe8a",
+        "plus_page_one": "5d7c80e9b7d94da1f0f8fe8a"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "bc4ac6a045abe0a9a5ed3f5d",
+        "contribution": "bc4ac6a045abe0a9a5ed3f5d",
+        "plus_page_one": "20562950f4c32afb62ac84f5"
+      }
+    },
+    "dev-07": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 6,
+        "reader": "0156d144bf054f3982db90b2",
+        "contribution": "0156d144bf054f3982db90b2",
+        "plus_page_one": "0156d144bf054f3982db90b2"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 11,
+        "reader": "2e3dbb947f4dc615bd0ae37d",
+        "contribution": "d83ca5ef99f84f27c8a8a9e7",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "b0fe54fd79faf18d18dac4ed",
+        "contribution": "7f8c4fca0c68accd344ac74e",
+        "plus_page_one": "73f6fda7c2728315cf9a1154"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "4b60ab4cc8789dd814e28437",
+        "contribution": "4b60ab4cc8789dd814e28437",
+        "plus_page_one": "676bff327f5f6c25fd0f92d4"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "bdf0f4a90ba2d5ab72a59636",
+        "contribution": "7c6c6b9fa6ba89315bb887fc",
+        "plus_page_one": "7c6c6b9fa6ba89315bb887fc"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 9,
+        "reader": "39a3e6af1dbc64de18ea2f65",
+        "contribution": "a84428730e82ebd46194aec7",
+        "plus_page_one": "ab735b98c39d639d2bf75eaa"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "962ce88b3c533784174004d0",
+        "contribution": "962ce88b3c533784174004d0",
+        "plus_page_one": "962ce88b3c533784174004d0"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "f59a39e38ebcf99ab91ad9fe",
+        "contribution": "a444e18a7b2b3d49bca50e1e",
+        "plus_page_one": "a444e18a7b2b3d49bca50e1e"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "c7458b3f63bee43b414a3ac8",
+        "contribution": "c3dbafbd419163e011af4cc8",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    },
+    "dev-09": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 7,
+        "reader": "344ae1aea232f1ce2f4565cf",
+        "contribution": "b650f90fd6b81cc637fd49d0",
+        "plus_page_one": "0156d144bf054f3982db90b2"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "0f7ea6c56604b08d7e0970e8",
+        "contribution": "60acf9682ddea67c2d34d902",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "73f6fda7c2728315cf9a1154",
+        "contribution": "73f6fda7c2728315cf9a1154",
+        "plus_page_one": "73f6fda7c2728315cf9a1154"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "ee2e8fdf7163e1063547aa51",
+        "contribution": "e56402ea9afee5d80aa10fef",
+        "plus_page_one": "e56402ea9afee5d80aa10fef"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "c355be90ed42d2b07a43caa1",
+        "contribution": "bde6b1f8bcebea35e9550a4c",
+        "plus_page_one": "e65886a2d1eff32c7a01d9a3"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "a3bc1b11afbbaf7ee876c81d",
+        "contribution": "745b6bdc44f49ab9ad1445b8",
+        "plus_page_one": "2616a51f649931a99f097bc4"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "01b41c8d891a15a82bd17343",
+        "contribution": "01b41c8d891a15a82bd17343",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "459997ab328a8f046661707b",
+        "contribution": "3a6a81b3060e635857fe5503",
+        "plus_page_one": "3a6a81b3060e635857fe5503"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 7,
+        "reader": "20562950f4c32afb62ac84f5",
+        "contribution": "ee63126c2d7bb9d09ea02dd4",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    },
+    "dev-10": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "344ae1aea232f1ce2f4565cf",
+        "contribution": "344ae1aea232f1ce2f4565cf",
+        "plus_page_one": "344ae1aea232f1ce2f4565cf"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "0f7ea6c56604b08d7e0970e8",
+        "contribution": "09acee4eb2a54b64fc97e8e1",
+        "plus_page_one": "09acee4eb2a54b64fc97e8e1"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "10a76e28caebb7b13f5934e7",
+        "contribution": "10a76e28caebb7b13f5934e7",
+        "plus_page_one": "10a76e28caebb7b13f5934e7"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "ee2e8fdf7163e1063547aa51",
+        "contribution": "ee2e8fdf7163e1063547aa51",
+        "plus_page_one": "ee2e8fdf7163e1063547aa51"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 11,
+        "reader": "1cf9d1d1bf7150da8841cdb3",
+        "contribution": "a8a1d9b1d1ee634cff8b8300",
+        "plus_page_one": "e65886a2d1eff32c7a01d9a3"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "3b0705c872978a687500de1c",
+        "contribution": "3b0705c872978a687500de1c",
+        "plus_page_one": "2616a51f649931a99f097bc4"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 11,
+        "reader": "e88ff8ed0617bc35bfed1ef9",
+        "contribution": "e88ff8ed0617bc35bfed1ef9",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "b29d42a256bd98d5a05e3d80",
+        "contribution": "c2df14cf8f3d5d68c23ac83f",
+        "plus_page_one": "c2df14cf8f3d5d68c23ac83f"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 8,
+        "reader": "f188f345a25f05544eb2a905",
+        "contribution": "ee63126c2d7bb9d09ea02dd4",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    },
+    "dev-11": {
+      "benbaki23a": {
+        "extra_page_one_blocks": 6,
+        "reader": "0156d144bf054f3982db90b2",
+        "contribution": "0156d144bf054f3982db90b2",
+        "plus_page_one": "0156d144bf054f3982db90b2"
+      },
+      "bhatnagar23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "1c7ccd6d77d243cea6e7ad05",
+        "contribution": "60acf9682ddea67c2d34d902",
+        "plus_page_one": "60acf9682ddea67c2d34d902"
+      },
+      "gadhikar23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "7a9fd459040a7cf4d52f93af",
+        "contribution": "a3fb4c2740ad0b2390b90e04",
+        "plus_page_one": "73f6fda7c2728315cf9a1154"
+      },
+      "humbert23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "ee2e8fdf7163e1063547aa51",
+        "contribution": "ee2e8fdf7163e1063547aa51",
+        "plus_page_one": "ee2e8fdf7163e1063547aa51"
+      },
+      "jiang23b": {
+        "extra_page_one_blocks": 11,
+        "reader": "d8ff551a348f0baf1f1bc71e",
+        "contribution": "d8ff551a348f0baf1f1bc71e",
+        "plus_page_one": "e65886a2d1eff32c7a01d9a3"
+      },
+      "ma23b": {
+        "extra_page_one_blocks": 10,
+        "reader": "975381ddd3d30ca16e833ce2",
+        "contribution": "16047acec8047c8241977952",
+        "plus_page_one": "2616a51f649931a99f097bc4"
+      },
+      "nova23a": {
+        "extra_page_one_blocks": 9,
+        "reader": "01b41c8d891a15a82bd17343",
+        "contribution": "01b41c8d891a15a82bd17343",
+        "plus_page_one": "01b41c8d891a15a82bd17343"
+      },
+      "seo23a": {
+        "extra_page_one_blocks": 10,
+        "reader": "ef8c454fcb463fbaa7304f56",
+        "contribution": "7f70e9057a89baeaeb606f96",
+        "plus_page_one": "7f70e9057a89baeaeb606f96"
+      },
+      "zaffran23a": {
+        "extra_page_one_blocks": 7,
+        "reader": "94a700c729f52faa9b4950f7",
+        "contribution": "ee63126c2d7bb9d09ea02dd4",
+        "plus_page_one": "ee63126c2d7bb9d09ea02dd4"
+      }
+    }
+  },
+  "quotes": {
+    "d7abf11ea14fc96093a69329": {
+      "paper": "benbaki23a",
+      "page": 1,
+      "block": "e229318195654c643c267251",
+      "text": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art."
+    },
+    "72f73ecff93a4ccbf69a1a9d": {
+      "paper": "benbaki23a",
+      "page": 1,
+      "block": "e229318195654c643c267251",
+      "text": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimizationbased approaches for network pruning."
+    },
+    "0a2f6acc721f4e2391ec126e": {
+      "paper": "bhatnagar23a",
+      "page": 5,
+      "block": "55c47367f316caabec07690e",
+      "text": "Also, in terms of algorithm styles, while both SAOCP and FACI are meta-algorithms that maintain multiple experts (base algorithms), a main difference between them is that all experts in FACI differ in their learning rates and are all active over [T], whereas experts in SAOCP differ in their active intervals (cf. (8))."
+    },
+    "60acf9682ddea67c2d34d902": {
+      "paper": "bhatnagar23a",
+      "page": 1,
+      "block": "2b5ef43676f94958ff961523",
+      "text": "We develop new online conformal prediction methods that minimize the strongly adaptive regret, which measures the worst-case regret over all intervals of a fixed length."
+    },
+    "273aa68565fa4f7780128b98": {
+      "paper": "gadhikar23a",
+      "page": 1,
+      "block": "ed40bdf79b4f6a35df8882f4",
+      "text": "The resulting sparse networks can often compete with dense architectures and stateof-the-art lottery ticket pruning algorithms, even though they do not rely on computationally expensive prune-train iterations and can be drawn initially without significant computational overhead."
+    },
+    "73f6fda7c2728315cf9a1154": {
+      "paper": "gadhikar23a",
+      "page": 1,
+      "block": "ed40bdf79b4f6a35df8882f4",
+      "text": "At moderate to high sparsity levels, however, our results imply that sparser networks are contained within random source networks so that any dense-to-sparse training scheme can be turned into a computationally more efficient sparse to sparse one by constraining the search to a fixed random mask."
+    },
+    "ee2e8fdf7163e1063547aa51": {
+      "paper": "humbert23a",
+      "page": 1,
+      "block": "f0be8f42d722470638c55b22",
+      "text": "In this paper, we introduce a conformal prediction method to construct prediction sets in a oneshot federated learning setting."
+    },
+    "e56402ea9afee5d80aa10fef": {
+      "paper": "humbert23a",
+      "page": 1,
+      "block": "f0be8f42d722470638c55b22",
+      "text": "Overall, these results demonstrate that our method is particularly well-suited to perform conformal predictions in a one-shot federated learning setting."
+    },
+    "8d4ff68f79d7c7c890471cd4": {
+      "paper": "jiang23b",
+      "page": 39,
+      "block": "380b13eab4b3ad4efe401aa6",
+      "text": "To ensure all methods are fairly pre-trained on the same amount of data (i.e., they have roughly the same amount of built-in information, thus the x-axis in Fig. 4 faithfully corresponds to the extra bits of information seen during further training), we initialize variants that directly learn from raw pixels with MVP pre-trained ViT (Xiao et al., 2022; Radosavovic et al., 2022)."
+    },
+    "39545fcf623bfa6cd19b3ac4": {
+      "paper": "jiang23b",
+      "page": 1,
+      "block": "efd622d88b2450fa64c82d4f",
+      "text": "Accordingly, we develop a new simulation benchmark that consists of thousands of procedurally-generated tabletop tasks with multimodal prompts, 600K+ expert trajectories for imitation learning, and a four-level evaluation protocol for systematic generalization."
+    },
+    "0e39b8794f7cc109594aadb5": {
+      "paper": "ma23b",
+      "page": 7,
+      "block": "a5249139bf0bc4f54809cef8",
+      "text": "At a high level, we perform language-conditioned behavior cloning (LCBC), where a single multi-task policy, which takes concatenated current observation embedding and language task embedding as input, is trained for all tasks within an environment using the given environment dataset."
+    },
+    "ba65756b54e616f938347958": {
+      "paper": "ma23b",
+      "page": 17,
+      "block": "d483bf332f1d0bc3fb403b2e",
+      "text": "To this end, in addition to the base CLIP model we consider in the main text, we also include pre-trained LIV as well as a Random model (i.e., randomly initialized weights on the same CLIP architecture) as base models to be fine-tuned."
+    },
+    "6b350f0c3981e148a235b842": {
+      "paper": "nova23a",
+      "page": 1,
+      "block": "3e3e2409973ddd1533090978",
+      "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a 4% accuracy loss across all tasks considered."
+    },
+    "01b41c8d891a15a82bd17343": {
+      "paper": "nova23a",
+      "page": 1,
+      "block": "3e3e2409973ddd1533090978",
+      "text": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data."
+    },
+    "459997ab328a8f046661707b": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "5cf7b566173d84bc6764b621",
+      "text": "We then train actor and critic with imaginary trajectories from the world model (Hafner et al., 2021)."
+    },
+    "a444e18a7b2b3d49bca50e1e": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "5cf7b566173d84bc6764b621",
+      "text": "Our autoencoder consists of a synergistic combination of view-masking: which masks viewpoints at random, and video autoencoding: which reconstructs video frames of both masked and unmasked viewpoints."
+    },
+    "7ff1353195dbf9d31815a014": {
+      "paper": "zaffran23a",
+      "page": 7,
+      "block": "291b1a35983d5950e52ed95d",
+      "text": "For the vanilla QR, we use both the training and calibration sets for training."
+    },
+    "f17a2813bd4f25f450b82a9a": {
+      "paper": "zaffran23a",
+      "page": 23,
+      "block": "2a38bd986f87ee5265abb734",
+      "text": "We use the pinball loss to estimate the conditional quantiles, with a dropout regularization of rate 0.1."
+    },
+    "ee63126c2d7bb9d09ea02dd4": {
+      "paper": "zaffran23a",
+      "page": 1,
+      "block": "c033bcb3b2ef414dd2b1f72f",
+      "text": "However, we emphasize that the average coverage varies depending on the pattern of missing values: conformal methods tend to construct prediction intervals that under-cover the response conditionally to some missing patterns."
+    },
+    "0156d144bf054f3982db90b2": {
+      "paper": "benbaki23a",
+      "page": 1,
+      "block": "e229318195654c643c267251",
+      "text": "In this work, we propose a novel optimization-based pruning framework that considers the combined effect of pruning (and updating) multiple weights subject to a sparsity constraint."
+    },
+    "2e3dbb947f4dc615bd0ae37d": {
+      "paper": "bhatnagar23a",
+      "page": 3,
+      "block": "a4f0cb7741b29a360f15f025",
+      "text": "The family (Ct)t∈[T ] is typically defined through base predictors bft (for example, bft ≡f can be a fixed pretrained model)."
+    },
+    "bb45880b1ea85b563a03deb2": {
+      "paper": "bhatnagar23a",
+      "page": 2,
+      "block": "090da746840cb789c30e5764",
+      "text": "We consider standard learning problems in which we observe examples (x, y) ∈X ×Y and wish to predict a label y from input x."
+    },
+    "719cf85891c5443140cb5b3a": {
+      "paper": "gadhikar23a",
+      "page": 1,
+      "block": "ed40bdf79b4f6a35df8882f4",
+      "text": "We demonstrate the feasibility of this approach in experiments for different pruning methods and propose particularly effective choices of initial layer-wise sparsity ratios of the random source network."
+    },
+    "122733139a7668570e11652b": {
+      "paper": "humbert23a",
+      "page": 4,
+      "block": "a4f75c0966e11ec84a321dfe",
+      "text": "The form of our quantile-of-quantiles estimator does not allow us to extend the proof techniques of the centralized framework and obtain a theoretical upper bound similar to the one of Theorem 2.1."
+    },
+    "676bff327f5f6c25fd0f92d4": {
+      "paper": "humbert23a",
+      "page": 1,
+      "block": "87e2ddaa3ac165c4a61d99d1",
+      "text": "Formally, given some data stored by multiple agents and an additional test point (X, Y ), we want to construct a marginally valid set which is likely to contain the unknown response Y ."
+    },
+    "f2a332d0702186073e9b6a1b": {
+      "paper": "jiang23b",
+      "page": 6,
+      "block": "e26a6910bc5501f3b358bb09",
+      "text": "Our empirical results demonstrate that VIMA’s choice of object tokens combined with cross-attention conditioning is the most effective recipe among the model designs we consider."
+    },
+    "e65886a2d1eff32c7a01d9a3": {
+      "paper": "jiang23b",
+      "page": 1,
+      "block": "52aa45d81f676031f8930986",
+      "text": "To enable a single agent with all these capabilities, we make three key contributions in this work: 1) a novel multimodal prompting formulation that converts a wide spectrum of robot manipulation tasks into one sequence modeling problem; 2) a large-scale benchmark with diverse tasks to systematically evaluate an agent’s scalability and generalization; and 3) a multimodal-prompted robot agent capable of multi-task and zero-shot generalization."
+    },
+    "2616a51f649931a99f097bc4": {
+      "paper": "ma23b",
+      "page": 1,
+      "block": "bb0c5705fa1029c52cdec745",
+      "text": "Our third criterion for our vision-language representation then is that: (3) It must permit both extensive domain-generic pre-training as well as domain-specific fine-tuning on small datasets."
+    },
+    "ab735b98c39d639d2bf75eaa": {
+      "paper": "ma23b",
+      "page": 1,
+      "block": "9e87e61dddfcdca2f15c5b00",
+      "text": "We use LIV to pre-train the first control-centric vision-language representation from large human video datasets such as EpicKitchen."
+    },
+    "badbdcbafeb11f999090736f": {
+      "paper": "nova23a",
+      "page": 1,
+      "block": "7723213eb0f192d2a1909472",
+      "text": "Even though knowledge distillation (Sun et al., 2020; Jiao et al., 2019; Sanh et al., 2019) trains a student model with unlabeled data, it still requires a large amount of unlabeled data and is expensive to train."
+    },
+    "962ce88b3c533784174004d0": {
+      "paper": "nova23a",
+      "page": 1,
+      "block": "b493d6c1afae56de1bcec77e",
+      "text": "In this work, we propose Kernelized Convex Masking (KCM), a gradient-free framework (Figure 1) that only requires the trained model and sampled raw data to compress the model."
+    },
+    "c2df14cf8f3d5d68c23ac83f": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "acfa1e3238680da11e1452dd",
+      "text": "Instead, we aim to develop a simple multi-view representation learning method effective for more diverse setups."
+    },
+    "da3654abce6b5ba589d1ba3d": {
+      "paper": "zaffran23a",
+      "page": 2,
+      "block": "676ad9b0e9316557c9c14589",
+      "text": "Lastly, we support our proposal using both (semi)-synthetic experiments and real medical data (Section 7)."
+    },
+    "b650f90fd6b81cc637fd49d0": {
+      "paper": "benbaki23a",
+      "page": 1,
+      "block": "9d9bc80ec59070a76c967349",
+      "text": "In this work, we propose CHITA (Combinatorial Hessianfree Iterative Thresholding Algorithm), an efficient optimization-based framework for network pruning at scale."
+    },
+    "7c6c059950ff18c2dcbcda19": {
+      "paper": "bhatnagar23a",
+      "page": 7,
+      "block": "8ffd5ee1d18aad3fec22998d",
+      "text": "ARIMA(10, d⋆, 10): The classical AutoRegressive Integrated Moving Average stochastic process model for a time series, where the difference order d⋆is chosen by KPSS stationarity test (Kwiatkowski et al., 1992). 3."
+    },
+    "6bb764dee42e1d563c3d3a3d": {
+      "paper": "humbert23a",
+      "page": 2,
+      "block": "3e8fd52ff3cf5f4940f94c4d",
+      "text": "We show in the next sections that by considering a quantile-of-quantiles instead of an average of quantiles, the method we propose addresses these limitations."
+    },
+    "dacd130ef3ed7ca06ef2b3de": {
+      "paper": "jiang23b",
+      "page": 42,
+      "block": "b86e1b3874c2d926c0ae1aec",
+      "text": "Our well-trained model exhibits minimal performance decrease when evaluated on masked prompts and minor decrease on corrupted prompts."
+    },
+    "b87517619640d6ccb25aee7f": {
+      "paper": "ma23b",
+      "page": 18,
+      "block": "72bd0906ebe650af9338cbc6",
+      "text": "On MetaWorld, we use a cross-entropy Method (CEM) (Rubinstein & Kroese, 2004) planner to propose action sequences and employ the open-sourced SV2P (Babaeizadeh et al., 2017) visual dynamics model trained on the demonstration data to rollout the action sequences for optimization."
+    },
+    "16047acec8047c8241977952": {
+      "paper": "ma23b",
+      "page": 19,
+      "block": "081a360b18df566ee915f325",
+      "text": "Upon investigating this outcome however, we find that this result is an artifact of the specific way in which R3M was trained."
+    },
+    "fc5ffc2876da360003d2f26b": {
+      "paper": "seo23a",
+      "page": 2,
+      "block": "4a4ef365b5c858c37fc189f0",
+      "text": "We present Multi-View Masked World Models (MV-MWM), a reinforcement learning framework that learns multi-view representations and utilize them for visual robotic manipulation."
+    },
+    "30efd3a15169fed6fc3a36d1": {
+      "paper": "zaffran23a",
+      "page": 9,
+      "block": "e40ed336655b1c3e4f4904fa",
+      "text": "We show that missing values introduce heteroskedasticity in the prediction task."
+    },
+    "20562950f4c32afb62ac84f5": {
+      "paper": "zaffran23a",
+      "page": 1,
+      "block": "c033bcb3b2ef414dd2b1f72f",
+      "text": "Moreover, we examine the case of a linear model, which demonstrates the importance of our proposal in overcoming the heteroskedasticity induced by missing values."
+    },
+    "f4a11b975d99d96c46aea359": {
+      "paper": "bhatnagar23a",
+      "page": 8,
+      "block": "6b62bf17641080aabd413786",
+      "text": "To determine whether these results hold for different interval lengths, we report LCEk for the LGBM model on the M4 Daily dataset for k ∈{10, 20, 30, 40, 50, 60} (Table 3)."
+    },
+    "f939b328028b5192ccbd1d56": {
+      "paper": "jiang23b",
+      "page": 7,
+      "block": "ca60b7da48b8087e19144539",
+      "text": "We compare the performance of VIMA-200M model across different visual tokenizers."
+    },
+    "a84428730e82ebd46194aec7": {
+      "paper": "ma23b",
+      "page": 1,
+      "block": "72bfc1ee3f9d365d5642df61",
+      "text": "To achieve all three criteria, we propose Language-Image Value Learning (LIV), a unified objective for joint visionlanguage representation and reward learning."
+    },
+    "fef2a7635f445612f6519371": {
+      "paper": "ma23b",
+      "page": 1,
+      "block": "9e87e61dddfcdca2f15c5b00",
+      "text": "In our experiments on several simulated and real-world robot environments, LIV models consistently outperform the best prior input state representations for imitation learning, as well as reward specification methods for policy synthesis."
+    },
+    "5d7c80e9b7d94da1f0f8fe8a": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "9f9603795b4898fe513fd811",
+      "text": "We demonstrate the effectiveness of our method in a range of scenarios, including multi-view control and single-view control with auxiliary cameras for representation learning."
+    },
+    "bc4ac6a045abe0a9a5ed3f5d": {
+      "paper": "zaffran23a",
+      "page": 1,
+      "block": "eef61e0837a7a8aa4a70068f",
+      "text": "The drawback of this “impute-then-predict” approach is that single imputation can distort the joint and marginal distribution of the data."
+    },
+    "b6568cfc921f67ac96c93259": {
+      "paper": "benbaki23a",
+      "page": 6,
+      "block": "8eabb743ca63a7c728268dbb",
+      "text": "This solution can then be further finetuned using SGD or we can plug it into the gradual pruning framework, something we explore in Section 4.2."
+    },
+    "ba47a8be9a3fb3bb6f338fab": {
+      "paper": "benbaki23a",
+      "page": 6,
+      "block": "8eabb743ca63a7c728268dbb",
+      "text": "In contrast, our proposed multi-stage method is a one-shot pruning method and only requires constructing and solving Problem (8) several times, resulting in an efficient and accurate solution."
+    },
+    "83a6457df92e7b5288bb9428": {
+      "paper": "bhatnagar23a",
+      "page": 25,
+      "block": "786170ea51a8b9240b9fb1a1",
+      "text": "This approach puts the other methods on even footing with EnbPI, because EnbPI removes the need for a train/calibration split and changes the underlying model from a single learner to a more accurate ensemble."
+    },
+    "285e5b3f9e149f1ff0aa0466": {
+      "paper": "humbert23a",
+      "page": 1,
+      "block": "67adc07f3199887f9dace7e2",
+      "text": "In this paper, we present an intuitive one-shot FL method based on Conformal Prediction (CP) (Vovk et al., 2005; Papadopoulos et al., 2002) to construct distribution-free prediction sets satisfying (1)."
+    },
+    "d1e7f42a1b8e41744be9cdc8": {
+      "paper": "humbert23a",
+      "page": 1,
+      "block": "73e28806775b42920d2fd01b",
+      "text": "So far, the design of FL algorithms has mainly focused on the training phase of machine learning: the goal is to fit models on decentralized data sets while minimizing the amount of communication or optimizing the privacy-utility trade-off (see e.g."
+    },
+    "6c5afcaf5f18a05bf7786222": {
+      "paper": "jiang23b",
+      "page": 3,
+      "block": "6827d86c2a3383a037e87d0d",
+      "text": "For example, a task may introduce a previously unseen verb (Novel Concept) by showing a video demonstration, or combine goal reaching with visual reasoning."
+    },
+    "0d695d93e7f2fa1bafd1d34a": {
+      "paper": "jiang23b",
+      "page": 4,
+      "block": "e98f3820f2ad81006091c821",
+      "text": "We encode multimodal prompts via a frozen pre-trained language model and decode robot waypoint commands conditioned on the encoded prompts via cross-attention layers."
+    },
+    "7c6c6b9fa6ba89315bb887fc": {
+      "paper": "jiang23b",
+      "page": 1,
+      "block": "efd622d88b2450fa64c82d4f",
+      "text": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively."
+    },
+    "1c13c86725be2373954abdb1": {
+      "paper": "ma23b",
+      "page": 1,
+      "block": "9e87e61dddfcdca2f15c5b00",
+      "text": "We present Language-Image Value learning (LIV), a unified objective for vision-language representation and reward learning from action-free videos with text annotations."
+    },
+    "4f93657d489a218e3b110872": {
+      "paper": "nova23a",
+      "page": 7,
+      "block": "9f359d498c48e4b107d0d030",
+      "text": "Here we would like to discuss what if we have a limited labeled data and how our approach can be extended to leverage that."
+    },
+    "b5bc16d9a73e2eb55f64522e": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "9f9603795b4898fe513fd811",
+      "text": "Specifically, we train a multi-view masked autoencoder which reconstructs pixels of randomly masked viewpoints and then learn a world model operating on the representations from the autoencoder."
+    },
+    "d83ca5ef99f84f27c8a8a9e7": {
+      "paper": "bhatnagar23a",
+      "page": 3,
+      "block": "5599a8d4c59b976117841ff3",
+      "text": "We study the problem of learning prediction sets in the online setting, in which the data (X1, Y1), . . . , (XT , YT ) arrive sequentially."
+    },
+    "b0fe54fd79faf18d18dac4ed": {
+      "paper": "gadhikar23a",
+      "page": 21,
+      "block": "300638a0ad81c39475244feb",
+      "text": "We train two popular architectures, VGG16 (Simonyan & Zisserman, 2015) and ResNet18 (He et al., 2016), to classify images in the CIFAR10 dataset."
+    },
+    "7f8c4fca0c68accd344ac74e": {
+      "paper": "gadhikar23a",
+      "page": 21,
+      "block": "300638a0ad81c39475244feb",
+      "text": "On the larger CIFAR100 dataset, we use VGG19 and ResNet50."
+    },
+    "4b60ab4cc8789dd814e28437": {
+      "paper": "humbert23a",
+      "page": 6,
+      "block": "dd8cd23a72e301e5e6731230",
+      "text": "To select γ automatically for any given ε > 0, we propose a grid-search strategy."
+    },
+    "bdf0f4a90ba2d5ab72a59636": {
+      "paper": "jiang23b",
+      "page": 2,
+      "block": "9098c61b856ab4e2ad1fa762",
+      "text": "We introduce VIMA, an embodied agent capable of processing mulitimodal prompts (left) and controlling a robot arm to solve the task (right)."
+    },
+    "39a3e6af1dbc64de18ea2f65": {
+      "paper": "ma23b",
+      "page": 4,
+      "block": "7f7fe1919b6ce6d8768e3fe3",
+      "text": "Initialized with CLIP weights, we pre-train LIV on EpicKitchen (Damen et al., 2018), a text-annotated ego-centric video dataset of humans completing tasks in diverse household kitchens; this dataset consists of 90k video segments, totalling 20M frames and 20k unique text annotations, and offers diverse camera views and action-centric videos, making it an ideal choice for vision-language pre-training."
+    },
+    "f59a39e38ebcf99ab91ad9fe": {
+      "paper": "seo23a",
+      "page": 3,
+      "block": "ef526ae921118f998880a919",
+      "text": "Specifically, our encoder processes a sequence of unmasked features from all viewpoints and video frames through a series of vision transformer (ViT; Dosovitskiy et al. 2021) layers."
+    },
+    "c7458b3f63bee43b414a3ac8": {
+      "paper": "zaffran23a",
+      "page": 5,
+      "block": "fa34d9294faae278cec9ef97",
+      "text": "To obtain a MCV procedure, we suggest modifying the calibration set according to the mask of the test point, while the training step is unchanged."
+    },
+    "c3dbafbd419163e011af4cc8": {
+      "paper": "zaffran23a",
+      "page": 25,
+      "block": "6b3cabfa9d2acf5d51faf729",
+      "text": "We present synthetic experiments where the proportion of MCAR missing values is of 40% (instead of 20% in Figure 3)."
+    },
+    "344ae1aea232f1ce2f4565cf": {
+      "paper": "benbaki23a",
+      "page": 4,
+      "block": "b276cc6dc3186e1e4758c707",
+      "text": "In Section 3.3, we propose a sequential version of the singlestep method that we call the multi-stage framework—this sequentially refines the local quadratic approximation and optimizes it (under sparsity constraints)."
+    },
+    "0f7ea6c56604b08d7e0970e8": {
+      "paper": "bhatnagar23a",
+      "page": 3,
+      "block": "62340b2acddba6957500ed8a",
+      "text": "This framework for learning prediction sets in the online setting achieves coverage guarantees even under distribution shift."
+    },
+    "c355be90ed42d2b07a43caa1": {
+      "paper": "jiang23b",
+      "page": 37,
+      "block": "defd0887e82e235932f788b2",
+      "text": "The detection model agrees well with ground-truth objects."
+    },
+    "bde6b1f8bcebea35e9550a4c": {
+      "paper": "jiang23b",
+      "page": 1,
+      "block": "3b1db39eee41c657946cbb34",
+      "text": "What does such an interface for robot learning look like?"
+    },
+    "a3bc1b11afbbaf7ee876c81d": {
+      "paper": "ma23b",
+      "page": 17,
+      "block": "d483bf332f1d0bc3fb403b2e",
+      "text": "As such, we have demonstrated that both terms in the LIV are indispensable for effective fine-tuning, and LIV is uniquely effective at fine-tuning vision-language models under varying pre-training objectives, pre-trained model qualities, and fine-tuning dataset sizes."
+    },
+    "745b6bdc44f49ab9ad1445b8": {
+      "paper": "ma23b",
+      "page": 8,
+      "block": "521f1626866fb6299a5e2953",
+      "text": "Furthermore, given that TCN and CLIP do not bear natural connection to one another, we find their combination to be quite sensitive to the weighting parameter α; see Appendix E.2 for the numerical results for a comprehensive sweep over α for TCN+CLIP."
+    },
+    "3a6a81b3060e635857fe5503": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "5cf7b566173d84bc6764b621",
+      "text": "We find our autoencoder effectively learns representations that capture useful information of the current viewpoint but also the cross-view information from different viewpoints."
+    },
+    "09acee4eb2a54b64fc97e8e1": {
+      "paper": "bhatnagar23a",
+      "page": 9,
+      "block": "25bf923d2574e569dda17747",
+      "text": "Our work opens up many questions for future work, such as obtaining stronger coverage guarantees, or characterizing the optimality of the learned radii under various settings with distribution shift."
+    },
+    "10a76e28caebb7b13f5934e7": {
+      "paper": "gadhikar23a",
+      "page": 12,
+      "block": "07f471d00f92a88e88324cbf",
+      "text": "We propose two methods to achieve flow preservation, which guarantees that every neuron (or filter) has at least in-degree and out-degree 1."
+    },
+    "1cf9d1d1bf7150da8841cdb3": {
+      "paper": "jiang23b",
+      "page": 39,
+      "block": "d6f670e63a36aa52eea59f06",
+      "text": "On the hardest L4, our method shows the most significant relative improvement with a model size of 20M."
+    },
+    "a8a1d9b1d1ee634cff8b8300": {
+      "paper": "jiang23b",
+      "page": 41,
+      "block": "3c931ede492d7980a1512d34",
+      "text": "This indicates that our agent has learned a reasonably robust policy against objects that are irrelevant to the task."
+    },
+    "3b0705c872978a687500de1c": {
+      "paper": "ma23b",
+      "page": 8,
+      "block": "06bb87e9a9277bdab0082f41",
+      "text": "On RealRobot, we find that LIV fine-tuning remains effective and significantly improves the already strong base LIV model, validating its efficacy for real-world usage in both the pre-training and the fine-tuning stages. in Appendix G, we compare the embedding distance curves of LIV before and after LIV fine-tuning and show that LIV finetuning indeed acquires a smoother multi-modal representation."
+    },
+    "e88ff8ed0617bc35bfed1ef9": {
+      "paper": "nova23a",
+      "page": 15,
+      "block": "a412e8b5ce5a8a3ee8b3bc17",
+      "text": "We ran new experiments with a new dataset called new-Wiki to further evaluate the effectiveness of the proposed method under training-test data discrepancy."
+    },
+    "b29d42a256bd98d5a05e3d80": {
+      "paper": "seo23a",
+      "page": 14,
+      "block": "68669df22174021a86813bd3",
+      "text": "We do not introduce separate parameters for randomized viewpoints in our viewpoint-robust control experiments."
+    },
+    "f188f345a25f05544eb2a905": {
+      "paper": "zaffran23a",
+      "page": 2,
+      "block": "9d9180d29f7a049492935de2",
+      "text": "After setting background in Section 2, our first contribution is showing that CP on impute-then-predict is marginally valid regardless of the model, missingness distribution, and imputation function (Section 3)."
+    },
+    "1c7ccd6d77d243cea6e7ad05": {
+      "paper": "bhatnagar23a",
+      "page": 2,
+      "block": "e3482f6cadc2aaaf50b78e79",
+      "text": "Gibbs & Cand`es (2022) address this issue partially by proposing the Fully Adaptive Conformal Inference (FACI) algorithm, a meta-algorithm that aggregates multiple experts (base learners) that are OGD instances with different learning rates."
+    },
+    "7a9fd459040a7cf4d52f93af": {
+      "paper": "gadhikar23a",
+      "page": 13,
+      "block": "41cf533ece21850e83d5ab25",
+      "text": "Flow preservation is able to address this partially so that a clear improvement is visible for the pyramidal method at sparsities 0.99 and 0.995."
+    },
+    "a3fb4c2740ad0b2390b90e04": {
+      "paper": "gadhikar23a",
+      "page": 15,
+      "block": "43f89605099a1955160a2d76",
+      "text": "Second, we have to analyze how the construction of each following target layer is affected by randomly missing edges in the source network."
+    },
+    "d8ff551a348f0baf1f1bc71e": {
+      "paper": "jiang23b",
+      "page": 39,
+      "block": "d2a763e2682efc218c43eb51",
+      "text": "We utilize DDP (distributed data parallel) to accelerate the training."
+    },
+    "975381ddd3d30ca16e833ce2": {
+      "paper": "ma23b",
+      "page": 7,
+      "block": "8696b98a24e915ed9b239116",
+      "text": "As shown, our pre-trained LIV model, without any in-domain fine-tuning, performs best in all environments."
+    },
+    "ef8c454fcb463fbaa7304f56": {
+      "paper": "seo23a",
+      "page": 6,
+      "block": "32d08dc2c7ee158639b18282",
+      "text": "To address this, we propose to utilize multi-view representation learning by generating multiple randomized viewpoints and learn representations with them (see Figure 1 for illustration)."
+    },
+    "7f70e9057a89baeaeb606f96": {
+      "paper": "seo23a",
+      "page": 1,
+      "block": "5cf7b566173d84bc6764b621",
+      "text": "In this paper, we present Multi-View Masked World Model (MV-MWM), a reinforcement learning framework that trains a multi-view masked autoencoder for representation learning and a world model to solve visual manipulation tasks."
+    },
+    "94a700c729f52faa9b4950f7": {
+      "paper": "zaffran23a",
+      "page": 1,
+      "block": "c033bcb3b2ef414dd2b1f72f",
+      "text": "This motivates our novel generalized conformalized quantile regression framework, missing data augmentation, which yields prediction intervals that are valid conditionally to the patterns of missing values, despite their exponential number."
+    }
+  },
+  "files": {
+    "benbaki23a": {
+      "sha256": "37d76c459eab828f91781bbdd9fea9a6f0b90ee9e1d48a54a7055640887b2245",
+      "blocks": 225,
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html"
+    },
+    "bhatnagar23a": {
+      "sha256": "c6c9f9e3f0159d091cf804060b5e040d8add3530614980966a0256465b1ea20b",
+      "blocks": 387,
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html"
+    },
+    "gadhikar23a": {
+      "sha256": "bdccb6e249271caa2aafff50aeaf6f74a5d6265881d2a169e870c24b243f8be2",
+      "blocks": 358,
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html"
+    },
+    "humbert23a": {
+      "sha256": "2fc7a18494bce85427c092d4b6825b7f1e43cc4f4e11e5690cd2a9e3dba1f547",
+      "blocks": 311,
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html"
+    },
+    "jiang23b": {
+      "sha256": "bbd044f3d0cf9025430c9595086eaa2eccd69488c3c3d0d7b661eb19e8459e50",
+      "blocks": 529,
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html"
+    },
+    "ma23b": {
+      "sha256": "d508f9ffaf438f3c8e0f69f5b99fab121694d51c704c7e50a19f1f9641863108",
+      "blocks": 241,
+      "url": "https://proceedings.mlr.press/v202/ma23b.html"
+    },
+    "nova23a": {
+      "sha256": "3b266884223e2d09fa7e33638788c66ec7904c140d6184ba2a6ef47eafc4b337",
+      "blocks": 224,
+      "url": "https://proceedings.mlr.press/v202/nova23a.html"
+    },
+    "seo23a": {
+      "sha256": "6cc37e7ff8011f2ddf6865b9c4c7288a1ef2dd94a3bcd413da6fc9f32c717ab6",
+      "blocks": 225,
+      "url": "https://proceedings.mlr.press/v202/seo23a.html"
+    },
+    "zaffran23a": {
+      "sha256": "80d2a6482a415d424e8cc77f4bcac0da0a4e45413cf77c2d60f00e858e0d5a15",
+      "blocks": 454,
+      "url": "https://proceedings.mlr.press/v202/zaffran23a.html"
+    }
+  }
+}
