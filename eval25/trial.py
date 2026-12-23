@@ -50,7 +50,7 @@ def retrieve(topic, docs, pool):
 def writer(base, docs, pool, client, arm):
     t = perf_counter()
     plan = base["slot_plan"]
-    cards = reading25.select(plan, base["seed"], pool, arm not in ("v24", "rag", "plain"))
+    cards = reading25.allocate(plan, base["seed"], pool, arm)
     result = compose25.compose(client, plan, docs, cards, arm)
     usage = result["usage"]
     initial = base["budget"]
@@ -162,6 +162,14 @@ def screen(split, tag, dest):
     if formal:
         assert len(set(variants)) == len(variants) == len(ARMS) * len(qs)
         assert set(variants) == {(q["id"], a) for q in qs for a in ARMS}
+    reference = (
+        PRIMARY
+        if formal
+        else next(
+            (k for k in ("layer", "brief", "short", "joint", "edit") if any(a == k for _, a in variants)),
+            PRIMARY,
+        )
+    )
     with benchmark(split) as (qs, score):
         by_id = {q["id"]: q for q in qs}
         data = []
@@ -169,7 +177,7 @@ def screen(split, tag, dest):
             q = by_id[row["id"]]
             assert row["topic"] == q["topic"] and (not formal or row["seal"] == seal)
             data.append(assess(row, q, docs, score))
-            if row["arm"] == PRIMARY:
+            if row["arm"] == reference:
                 data.append(assess(row, q, docs, score, "old-check"))
     with gzip.open(path, "xt", encoding="utf8", newline="\n") as stream:
         for r in data:
@@ -197,9 +205,16 @@ if __name__ == "__main__":
     parser.add_argument("--tag")
     parser.add_argument("--dest")
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--arms", nargs="+", choices=ARMS + ["joint"], default=ARMS)
+    parser.add_argument(
+        "--arms",
+        nargs="+",
+        choices=ARMS + ["joint", "brief", "short", "base", "edit", "draft", "classic"],
+        default=ARMS,
+    )
     a = parser.parse_args()
     tag = a.tag or a.split
+    if a.split == "dev" and "heldout" in {tag.lower(), (a.dest or "").lower()}:
+        parser.error("Cannot reserve a formal artifact for development")
     if not tag.isalnum() or (a.dest and not a.dest.isalnum()):
         parser.error("invalid label")
     if a.kind == "screen":

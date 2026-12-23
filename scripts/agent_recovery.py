@@ -55,7 +55,9 @@ def read_snapshot(url, state):
     """Read through the same graph as Jobs.work, without executing a node."""
     from langgraph.checkpoint.postgres import PostgresSaver
 
-    if state["settings"].get("strong"):
+    if state["settings"].get("composer") == "2.5":
+        from research.desk25 import workflow
+    elif state["settings"].get("strong"):
         from research.live_sources import workflow
     elif state["settings"].get("matrix"):
         from research.project_matrix import workflow
@@ -120,7 +122,14 @@ def check_resume(before, snapshot, prior, final, after):
     assert [r["node"] for r in trace[start:]] == resumed + ["verification", "supervisor", "visualization"]
     assert final["chosen_pointers"] == s["phase"]["picks"]
     if before["settings"].get("strong"):
-        assert final["strong"] == s["strong"]
+        if before["settings"].get("composer") == "2.5":
+            from research.desk25 import coverage
+
+            assert final["strong"] == s["strong"] | dict(
+                coverage=coverage(s["strong"]["aspects"], final["insights"])
+            )
+        else:
+            assert final["strong"] == s["strong"]
         assert final["matrix"]["cells"] and final["budget"]["retries"] == 0
         assert final["budget"]["tokens"] == s["budget"]["tokens"] == sum(r["tokens"] for r in trace)
         assert final["budget"]["completion_tokens"] == s["budget"]["completion_tokens"]
@@ -291,7 +300,9 @@ def main():
                 client.post(
                     route,
                     json={
-                        "topic": survey["topic"] if survey else (
+                        "topic": survey["topic"]
+                        if survey
+                        else (
                             "Compare DPR and ColBERTv2. How is the question represented, how are matches scored, and which information can each scoring method use? Synthesize the contrast in your own words."
                             if args.comparison
                             else "How do dense retrievers encode questions?"
@@ -396,7 +407,9 @@ def main():
         ROOT
         / "artifacts"
         / (
-            "agent24"
+            "agent25"
+            if args.strong and state["settings"].get("composer") == "2.5"
+            else "agent24"
             if args.strong
             else "agent23"
             if args.matrix

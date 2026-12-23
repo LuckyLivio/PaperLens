@@ -162,14 +162,17 @@ def report(split, tag, folder):
     data = rows(path)
     with benchmark(split) as (qs, score):
         verify(data, qs, score, split)
-        parts = {
-            (p["id"], b["page"]): b.get("part", "unknown") if b["page"] else "abstract"
-            for p in rows(BASE / split / "papers.jsonl")
-            for b in p["blocks"]
-        }
+        blocks = {p["id"]: p["blocks"] for p in rows(BASE / split / "papers.jsonl")}
         for q in qs:
             for ref in q["refs"]:
-                ref["part"] = parts[ref["paper_id"], ref["page"]]
+                ref["part"] = next(
+                    (
+                        b.get("part", "unknown") if b["page"] else "abstract"
+                        for b in blocks[ref["paper_id"]]
+                        if b["page"] == ref["page"] and ref["quote"] in b["text"]
+                    ),
+                    "unknown",
+                )
         summary, samples, targets, groups = metrics.calculate(data, qs, score, PRIMARY, split)
     costs = ledger(data)
     summary.update(
@@ -239,8 +242,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("split", choices=["heldout", "dev"])
     p.add_argument("--tag")
+    p.add_argument("--development-primary")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
+    if a.development_primary:
+        if a.split != "dev":
+            p.error("Primary frozen")
+        PRIMARY = a.development_primary
     label = a.tag or a.split
     if not label.isalnum():
         p.error("Invalid tag")

@@ -17,11 +17,18 @@ def digest(p):
 
 
 def fingerprint():
-    from research.compose25 import MAX_CALLS, MAX_OUTPUT, TOTAL
+    from research.compose25 import MAX_CALLS, MAX_OUTPUT, POLICY, TOTAL
     from research.strong_runtime import CTX, MODEL
 
     from .trial import ARMS
 
+    if PRIMARY not in ARMS or PRIMARY != POLICY or len(set(ARMS)) != len(ARMS):
+        raise ValueError("Primary mode differs from production")
+    if (
+        digest(BASE / "heldout" / "manifest.json")
+        != "987a0558cae0af44dbe2fb08391435f215a2383b2b9fb45d19e1811a576d64cd"
+    ):
+        raise ValueError("Data seal changed")
     inputs = [
         p
         for p in (BASE / "heldout").iterdir()

@@ -1,6 +1,7 @@
 """Loopback FastAPI endpoints for persistent research projects."""
 
 import asyncio
+import os
 from typing import Literal
 from uuid import uuid4
 
@@ -69,6 +70,10 @@ def rebuild(p):
             from .strong_project import render
 
             p["synthesis"] = render(p)
+            if p.get("settings", {}).get("composer") == "2.5":
+                from .desk25 import coverage
+
+                p["strong"]["coverage"] = coverage(p["strong"].get("aspects", []), p["insights"])
     else:
         p["synthesis"] = summarize(p)
 
@@ -82,6 +87,7 @@ def detach(p, paper):
     p["gaps"] = []
     p.pop("rounds", None)
     p.pop("matrix", None)
+    p.pop("strong", None)
     p["chosen_pointers"] = [row for row in p.get("chosen_pointers", []) if row["paper_id"] != paper]
     if p.get("slot_plan"):
         p["insights"] = [i for i in p["insights"] if i["origin"] != "gap"]
@@ -113,7 +119,7 @@ def install(app):
     def strong():
         from .strong_runtime import capability
 
-        return capability()
+        return capability() | {"composer": "2.4" if os.getenv("PAPERLENS_COMPOSER") == "2.4" else "2.5"}
 
     @router.get("/projects")
     def projects():
@@ -177,6 +183,7 @@ def install(app):
                 raise HTTPException(422, "请至少选择一个公开文献来源")
             if opts.section and not any(s["id"] == opts.section for s in p["sections"]):
                 missing()
+            previous = p.get("settings", {})
             p.update(
                 run_id=uuid4().hex,
                 topic=opts.topic or p["topic"],
@@ -188,6 +195,16 @@ def install(app):
                 attempts=0,
                 active_node="planner",
             )
+            if opts.strong and os.getenv("PAPERLENS_COMPOSER") != "2.4":
+                p["settings"]["composer"] = "2.5"
+            if (
+                previous.get("strong")
+                and opts.strong
+                and previous.get("composer") != p["settings"].get("composer")
+            ):
+                # Keep manual revisions. Do not carry automatic drafts across composers.
+                p["settings"]["reset_composer"] = True
+                p["warnings"].append("综合策略已切换，自动陈述将按新版本重写。")
             p.pop("strong", None)
             p["budget"] = initial(p, p["settings"])["budget"]
             p["history"].append(dict(run_id=p["run_id"], at=now(), topic=p["topic"], status="queued"))
@@ -332,7 +349,10 @@ def install(app):
         async with jobs().device:
             if current.get("atom_id"):
                 if current.get("writer"):
-                    from .live_sources import validate
+                    if old["settings"].get("composer") == "2.5":
+                        from .desk25 import validate
+                    else:
+                        from .live_sources import validate
                 elif old.get("matrix"):
                     from .matrix_write import validate
                 else:

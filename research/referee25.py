@@ -3,8 +3,8 @@
 import re
 import unicodedata
 
+from . import binding25, slots
 from . import semantics as sem
-from . import slots
 from . import strong_verify as prior
 from .documents import key
 
@@ -53,6 +53,7 @@ def table_check(card, claim):
     words = slots.terms(claim)
     hits = []
     for i, row in enumerate(cells[1:], 1):
+        context = card.get("row_context", {}).get(str(i), "")
         label = slots.terms(str(row[0]))
         if not label or not label <= words:
             continue
@@ -63,16 +64,21 @@ def table_check(card, claim):
                 continue
             nums = sem.numbers(str(c))
             if len(nums) == 1:
-                hits.append((i, j, nums[0]))
+                hits.append((i, j, nums[0], context))
+    if hits and any(h[3] for h in hits):
+        scoped = [h for h in hits if h[3] and normalize(h[3]).strip(": ").lower() in normalize(claim).lower()]
+        if len(scoped) != 1:
+            i, j, _, _ = hits[0]
+            return "insufficient", "缺少唯一的表格分组条件", i, j
+        hits = scoped
     if len(hits) != 1:
         return None
-    i, j, value = hits[0]
+    i, j, value, _ = hits[0]
     if value not in values:
         # A unit in a column header may bind a bare cell value.
-        amount = re.match(r"[-+]?\d+(?:\.\d+)?", value)
-        if not amount or not any(
-            re.fullmatch(re.escape(amount.group()) + r"(?:%|ms|fps|s)", v) for v in values
-        ):
+        amount = re.fullmatch(r"[-+]?\d+(?:\.\d+)?", value)
+        units = set(re.findall(r"(?<!\w)(?:%|ms|fps|s)(?!\w)", str(cells[0][j]).lower()))
+        if not amount or len(units) != 1 or value + next(iter(units)) not in values:
             return "conflict", "数值与同一表格的指定行列不符", i, j
     return "match", "正文指标与原表行列中的值对应", i, j
 
@@ -90,13 +96,18 @@ def extra_guard(item, card, titles):
     if COMPARISON.search(text) and not COMPARISON.search(body):
         return "insufficient", "引用没有给出该方向的比较或排名"
     units = lambda t: {(v, u.lower()) for v, u in MEASURE.findall(sem.canonical(t))}
-    if not units(text) <= units(body) and not card.get("cells"):
+    if wrong := binding25.flat_column(body, text):
+        return wrong
+    alignment = binding25.labelled_time(body, text)
+    if alignment and alignment[0] == "conflict":
+        return alignment
+    if not units(text) <= units(body) and not card.get("cells") and not alignment:
         return "conflict", "测量值与单位无法同时对应"
     cell = table_check(card, text)
     if cell:
         result, why, i, j = cell
         item["cell_match"] = dict(row=i, column=j, reason=why)
-        if result == "conflict":
+        if result != "match":
             return result, why
     return "", ""
 
@@ -106,6 +117,7 @@ def verify(items, cards, docs, decisions=None, *, extract=True):
     lookup = {e["id"]: e for e in cards}
     titles = {p["id"]: p["title"] for p in docs}
     work = []
+    repairs = []
     for row in checked:
         if row["origin"] != "model" or not row.get("locator") or not row["evidence_ids"]:
             continue
@@ -115,7 +127,12 @@ def verify(items, cards, docs, decisions=None, *, extract=True):
         if status:
             row.update(status=status, reason=reason)
             continue
-        if row["status"] == "supported" or row.get("nli") is None:
+        if row["status"] == "supported":
+            continue
+        if row.get("nli") is None:
+            body = normalize(row["passages"][0])
+            if fix := binding25.candidate(row, body, normalize(row["text"])):
+                repairs.append((row, body, *fix))
             continue
         # Exclude contradictions, failed reviewer votes, and all hard guards.
         if row["status"] == "conflict" or row.get("editor") is False:
@@ -160,4 +177,19 @@ def verify(items, cards, docs, decisions=None, *, extract=True):
             status="supported",
             reason="改写未通过，展示同一引文的原句。仅确认位置，需核对原意",
         )
+    if repairs:
+        pairs = [(body, claim) for row, body, claim, why in repairs]
+        try:
+            scores = sem.predict(pairs)
+        except (RuntimeError, OSError, ImportError, ValueError):
+            scores = []
+        for (row, body, claim, why), score in zip(repairs, scores):
+            row["recheck"] = dict(
+                criterion=why, entailment=round(score[1], 5), contradiction=round(score[0], 5)
+            )
+            if score[0] < 0.20 and (
+                score[1] >= 0.65
+                or (why.startswith("同表") and len(slots.terms(claim) & slots.terms(body)) >= 3)
+            ):
+                row.update(status="supported", reason=why + "已复核，保留原引用")
     return checked

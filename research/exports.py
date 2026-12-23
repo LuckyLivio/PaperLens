@@ -2,12 +2,11 @@
 
 import csv
 import html
-from io import BytesIO, StringIO
 import re
+from io import BytesIO, StringIO
 from urllib.parse import urlsplit
 
 from .documents import PDF_LOCK
-
 
 FACETS = {"method": "方法", "dataset": "数据集", "result": "结果", "limitation": "局限", "conclusion": "结论"}
 ACCESS = {"abstract": "仅摘要", "metadata": "仅元数据", "fulltext": "全文"}
@@ -59,7 +58,7 @@ def blocks(project):
     yield "h1", project.get("title") or project["topic"]
     if project.get("title") and project["title"] != project["topic"]:
         yield "p", project["topic"]
-    yield "note", f"PaperLens Agent 2.4   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    yield "note", f"PaperLens Agent 2.5   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
     enhanced = project.get("strong", {}).get("status") == "ready"
     if enhanced:
         yield "note", project["strong"]["model"] + " · " + project["strong"]["info"]
@@ -295,10 +294,10 @@ def csv_bytes(project):
 
 def word(project):
     from docx import Document
-    from docx.shared import Pt, Inches, RGBColor
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
-    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    from docx.shared import Inches, Pt, RGBColor
 
     doc = Document()
     section = doc.sections[0]
@@ -451,7 +450,10 @@ def _pdf_document(project):
                     continue
                 # A single oversized row cannot be paginated as a table by
                 # Story. Keep its labelled values, including all references.
-                draw(caption + "".join(f"<p><b>{esc(k)}</b> {esc(v)}</p>" for k, v in zip(rows[0], rows[start])))
+                draw(
+                    caption
+                    + "".join(f"<p><b>{esc(k)}</b> {esc(v)}</p>" for k, v in zip(rows[0], rows[start]))
+                )
                 caption = ""
                 start += 1
 

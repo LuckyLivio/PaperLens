@@ -32,7 +32,9 @@ def event(p, node, detail, ms=0, tokens=0):
             detail=detail,
             ms=round(ms, 2),
             tokens=tokens,
-            cost=0 if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4", "gpt-oss-20b-MXFP4"} else None,
+            cost=0
+            if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4", "gpt-oss-20b-MXFP4"}
+            else None,
         )
     )
     emit(p, p["trace"][-1])
@@ -79,7 +81,10 @@ class Jobs:
                 enhanced = options.get("generative") and options.get("quality")
                 agent = project_matrix if options.get("matrix") else quality
                 if options.get("strong"):
-                    from . import live_sources as agent
+                    if options.get("composer") == "2.5":
+                        from . import desk25 as agent
+                    else:
+                        from . import live_sources as agent
                 build = agent.workflow if enhanced else workflow
                 app = build(saver, partial(self.store.index, pid))
                 while not self.closing.is_set():
@@ -104,7 +109,12 @@ class Jobs:
                         self.store.save(p)
                     start = perf_counter()
                     if enhanced:
-                        payload = None if snapshot.values else agent.initial(p, p["settings"])
+                        inputs = p
+                        if options.get("reset_composer") and not snapshot.values:
+                            inputs = p | dict(
+                                insights=[r for r in p.get("insights", []) if r.get("edited")], matrix={}
+                            )
+                        payload = None if snapshot.values else agent.initial(inputs, p["settings"])
                     else:
                         payload = (
                             prepare(snapshot.values, node) if snapshot.values else initial(p, p["settings"])

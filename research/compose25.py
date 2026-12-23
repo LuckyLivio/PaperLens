@@ -9,6 +9,7 @@ from . import strong_answer as answer
 from . import strong_read as legacy
 from . import strong_runtime as rt
 
+POLICY = "layer"
 MAX_OUTPUT = 5120
 TOTAL = 2 * rt.CTX
 MAX_CALLS = 5
@@ -55,6 +56,9 @@ class Meter(rt.Client):
 
     def complete(self, messages):
         n = self.count(messages)
+        if self.name == "2.4 起草":
+            body = messages[-1]["content"].split("\nEvidence:\n", 1)[-1].split("\nEnd of evidence.", 1)[0]
+            self.legacy_count = len(re.findall(r"(?m)^\[E\d+\] P\d+ ", body))
         self.limit = min(
             self.cap, MAX_OUTPUT - self.generated, rt.CTX - n - 128, TOTAL - self.spent - n - 128
         )
@@ -177,7 +181,7 @@ def valid_lines(text, allowed):
 def assemble(text, proposals, count):
     result = []
     for line in text.splitlines():
-        m = re.fullmatch(r"\s*(?:[-*]\s*)?\[C(\d{1,3})\](?:\s*\.?|\s+\[E\d+\].*)\s*", line, re.I)
+        m = re.fullmatch(r"\s*(?:[-*]\s*)?\[C(\d{1,3})\]\s*\.?\s*", line, re.I)
         if m and 1 <= int(m[1]) <= len(proposals):
             result.append(proposals[int(m[1]) - 1])
         elif line.strip().upper().startswith("GAP:"):
@@ -212,8 +216,10 @@ def first_pass(meter, plan, docs, cards, retained, split, tables):
     return list(dict.fromkeys(lines))[:18], missing
 
 
-def compose(client, plan, docs, cards, arm, retained=()):
+def compose(client, plan, docs, cards, arm, retained=(), *, stages=None):
     meter = Meter(client)
+    if stages is not None:
+        meter.stages = stages
     decisions = {}
     rejected = []
     observations = []
@@ -225,10 +231,19 @@ def compose(client, plan, docs, cards, arm, retained=()):
             cards, text, usage = legacy.read(meter, question, docs, cards, plan, retained, focused=True)
             decisions = usage.get("decisions", {})
         except ValueError:
-            pass
+            # Legacy returns a prefix; preserve the sent prefix on a truncated draft too.
+            cards = cards[: getattr(meter, "legacy_count", 0)]
     elif arm == "rag":
         cards, msg, _ = answer.fit(meter, question, docs, cards, "direct", plan, retained)
         text = meter.call("直接回答", msg, MAX_OUTPUT)
+    elif arm in ("edit", "classic", "draft"):
+        from . import edit25
+
+        cards, text, observations = edit25.read(meter, plan, docs, cards, retained, arm)
+    elif arm in ("brief", "short", "base"):
+        from . import brief25
+
+        cards, text, observations = brief25.read(meter, plan, docs, cards, retained, arm)
     else:
         tables = arm != "plain"
         cards = pack(meter, plan, docs, cards, retained, tables)
@@ -255,6 +270,7 @@ def compose(client, plan, docs, cards, arm, retained=()):
         elif arm == "flat" and missing:
             final = final + missing[:1]
         text = "\n".join(final)
+    if arm not in ("v24", "rag"):
         items, _, _ = answer.parse(text, cards, docs, plan)
         if items:
             meter.name = "逐项复读"

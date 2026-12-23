@@ -135,6 +135,14 @@ def select(plan, short, pool, enhanced):
     return fields(plan, short, pool) if enhanced else strong_focus.compact(plan, short, pool, CAP)
 
 
+def allocate(plan, short, pool, arm):
+    if arm in ("brief", "short", "edit", "draft"):
+        from .context25 import expand
+
+        return expand(plan, short, pool)
+    return select(plan, short, pool, arm not in ("v24", "rag", "plain", "base", "classic"))
+
+
 def lanes(cards):
     """One reading per primary paper. Further candidates share the last lane."""
     groups = defaultdict(list)
@@ -158,6 +166,10 @@ def passage(card):
     if len(labels) < 2 or not all(labels[1:]) or len(set(labels)) != len(labels):
         return text
     records = []
-    for row in cells[1:]:
-        records.append(" | ".join(f"{name}={value}" for name, value in zip(labels, row, strict=True)))
+    for i, row in enumerate(cells[1:], 1):
+        context = card.get("row_context", {}).get(str(i), "")
+        records.append(
+            (context + " " if context else "")
+            + " | ".join(f"{name}={value}" for name, value in zip(labels, row, strict=True))
+        )
     return caption + "\n" + "\n".join(records)
