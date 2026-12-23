@@ -1,0 +1,43 @@
+{
+  "n": 12,
+  "ledger_score": {
+    "cited_recall": 0.68333,
+    "target_precision": 0.35,
+    "complete": 0.41667,
+    "correct_refusal": 0,
+    "grounded": 15,
+    "asserted": 40
+  },
+  "draft_score": {
+    "cited_recall": 0.68333,
+    "target_precision": 0.35,
+    "complete": 0.33333,
+    "correct_refusal": 0,
+    "grounded": 15,
+    "asserted": 40
+  },
+  "model_score": {
+    "cited_recall": 0.65,
+    "target_precision": 0.35833,
+    "complete": 0.25,
+    "correct_refusal": 0,
+    "grounded": 14,
+    "asserted": 36
+  },
+  "score": {
+    "cited_recall": 0.68333,
+    "target_precision": 0.35,
+    "complete": 0.5,
+    "correct_refusal": 1,
+    "grounded": 15,
+    "asserted": 40
+  },
+  "tokens": 14579,
+  "generated": 1088,
+  "seconds": 20.5381,
+  "max_memory_mib": 5170.47,
+  "model": "Qwen3-1.7B",
+  "configured_context": 40960,
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "torch": "2.8.0+cu128"
+}

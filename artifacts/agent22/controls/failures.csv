@@ -1,0 +1,48 @@
+﻿id,arm,kind,domain,cluster,failure,missing_cited_refs,refs,retrieved,answered,grounded,model_grounded
+dev-01,single,numeric,machine_learning,pruning,answer,0 1,3,3,1,1,1
+dev-02,v21,comparison,machine_learning,pruning,answer,0 1,2,2,0,0,0
+dev-02,single,comparison,machine_learning,pruning,answer,0,2,2,1,1,1
+dev-03,nli,conflict,machine_learning,pruning,conflict,,2,2,2,2,2
+dev-03,no_semantic,conflict,machine_learning,pruning,conflict,,2,2,2,2,2
+dev-03,no_plan,conflict,machine_learning,pruning,answer,1,2,2,1,1,0
+dev-03,v21,conflict,machine_learning,pruning,citation,1,2,2,2,1,0
+dev-04,v21,fact,machine_learning,pruning,citation,0,2,2,2,1,0
+dev-05,nli,survey,robotics,robotics,retrieval,0 2,3,2,1,1,1
+dev-05,no_semantic,survey,robotics,robotics,retrieval,0 2,3,2,1,1,1
+dev-05,no_plan,survey,robotics,robotics,retrieval,0 2,3,2,1,1,0
+dev-05,global,survey,robotics,robotics,retrieval,0 2,3,2,1,1,0
+dev-05,full,survey,robotics,robotics,retrieval,0 2,3,2,1,1,0
+dev-05,fixed,survey,robotics,robotics,retrieval,0 1 2,3,2,0,0,0
+dev-05,single,survey,robotics,robotics,retrieval,1 2,3,2,1,1,1
+dev-05,v21,survey,robotics,robotics,retrieval,2,3,2,2,2,2
+dev-06,v21,comparison,robotics,robotics,answer,1,2,2,1,1,1
+dev-07,nli,fact,robotics,robotics,answer,0,2,2,1,1,1
+dev-07,no_semantic,fact,robotics,robotics,answer,0,2,2,1,1,1
+dev-07,no_plan,fact,robotics,robotics,answer,0,2,2,1,1,1
+dev-07,global,fact,robotics,robotics,answer,0,2,2,1,1,1
+dev-07,full,fact,robotics,robotics,answer,0,2,2,1,1,1
+dev-07,fixed,fact,robotics,robotics,answer,0,2,2,1,1,1
+dev-07,v21,fact,robotics,robotics,answer,0 1,2,2,1,0,0
+dev-09,nli,comparison,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-09,no_semantic,comparison,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-09,no_plan,comparison,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-09,global,comparison,machine_learning,conformal,retrieval,0 1,2,1,0,0,0
+dev-09,full,comparison,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-09,fixed,comparison,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-09,single,comparison,machine_learning,conformal,retrieval,1,2,1,2,1,1
+dev-09,v21,comparison,machine_learning,conformal,citation,0 1,2,2,2,0,0
+dev-10,single,conflict,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-10,fixed,conflict,machine_learning,conformal,answer,1,2,2,1,1,1
+dev-10,full,conflict,machine_learning,conformal,answer,1,2,2,1,1,1
+dev-10,global,conflict,machine_learning,conformal,answer,1,2,2,1,1,1
+dev-10,no_plan,conflict,machine_learning,conformal,answer,0 1,2,2,0,0,0
+dev-10,no_semantic,conflict,machine_learning,conformal,answer,1,2,2,1,1,1
+dev-10,nli,conflict,machine_learning,conformal,answer,1,2,2,1,1,1
+dev-11,nli,survey,machine_learning,conformal,retrieval,2,3,2,2,2,2
+dev-11,no_semantic,survey,machine_learning,conformal,retrieval,2,3,2,2,2,2
+dev-11,no_plan,survey,machine_learning,conformal,retrieval,0 1 2,3,2,0,0,0
+dev-11,global,survey,machine_learning,conformal,retrieval,2,3,2,2,2,2
+dev-11,full,survey,machine_learning,conformal,retrieval,2,3,2,2,2,2
+dev-11,fixed,survey,machine_learning,conformal,retrieval,2,3,2,2,2,2
+dev-11,single,survey,machine_learning,conformal,retrieval,1 2,3,2,1,1,1
+dev-11,v21,survey,machine_learning,conformal,answer,0 1 2,3,3,0,0,0
