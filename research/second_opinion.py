@@ -67,7 +67,15 @@ def reread(project, row, source):
             meter.name = "单句复核"
             meter.cap = rt.OUTPUT
             # One original source and question, no previous verdict, generated report or other claims.
-            original = row | dict(passages=[source["text"]])
+            original = {
+                k: row[k] for k in ("id", "text", "origin", "dependencies", "evidence_ids", "locator")
+            }
+            original.update(
+                scope=next(p["title"] for p in project["papers"] if p["id"] == source["paper_id"])[:130],
+                passages=[source["text"]],
+                question=project["topic"],
+                status="insufficient",
+            )
             try:
                 votes, _ = strong_read.review(
                     meter, project["topic"], [original], project["papers"], [source]
@@ -84,10 +92,31 @@ def reread(project, row, source):
             candidate = live_sources.guard(checked, project["papers"], [source])[0]
             if (
                 candidate["status"] == "supported"
+                and candidate.get("editor") is True
+                and candidate.get("locator")
+                and all(
+                    candidate[k] == row[k] for k in ("id", "text", "origin", "dependencies", "evidence_ids")
+                )
+                and candidate.get("passages")
+                and candidate["passages"][0]
+                and candidate["passages"][0] in source["text"]
                 and (candidate.get("nli") or 0) >= 0.8
-                and candidate.get("contradiction", 1) < 0.10
+                and candidate.get("contradiction") is not None
+                and candidate["contradiction"] < 0.10
             ):
-                result = candidate
+                result = {
+                    k: v
+                    for k, v in row.items()
+                    if k
+                    not in {
+                        "first_verdict",
+                        "local_nli",
+                        "local_contradiction",
+                        "recheck",
+                        "term_overlap",
+                        "cell_match",
+                    }
+                } | candidate
         if row["id"] not in votes:
             reason = "单句复核没有返回有效投票，保留原判"
         elif not yes:
@@ -119,6 +148,16 @@ def apply(p, checked, rebuild):
     cid = checked["id"]
     strong = p["strong"]
     strong["rereads"] = strong.get("rereads", 0) + 1
+    strong.setdefault("reread_log", []).append(
+        dict(
+            claim=cid,
+            version=checked["version"],
+            status=checked["status"],
+            evidence_ids=checked["evidence_ids"],
+            reason=checked["reason"],
+            usage=cost,
+        )
+    )
     strong["reread_tokens"] = strong.get("reread_tokens", 0) + cost["tokens"]
     p["insights"] = [checked if r["id"] == cid else r for r in p["insights"]]
     plan = p["slot_plan"]
@@ -140,8 +179,12 @@ def apply(p, checked, rebuild):
 def register(router, jobs, get, save, rebuild):
     @router.post("/projects/{pid}/insights/{cid}/reread")
     async def one(pid: str, cid: str):
+        initial = await asyncio.to_thread(get, pid, True)
+        eligible(initial, cid)
         async with jobs().device:
             original = await asyncio.to_thread(get, pid, True)
+            if initial["run_id"] != original["run_id"] or initial["updated_at"] != original["updated_at"]:
+                raise HTTPException(409, "等待期间项目已变化，请刷新后再复核")
             row, source = eligible(original, cid)
             if not rt.capability()["available"]:
                 raise HTTPException(503, "本地增强不可用")

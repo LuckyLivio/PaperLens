@@ -67,7 +67,8 @@ def test_respects_run_limit():
 
 
 @pytest.mark.parametrize(
-    "vote,nli,accepted", [(True, 0.94, True), (True, 0.7, False), (False, 0.94, False), (None, 0.99, False)]
+    "vote,nli,accepted",
+    [(True, 0.94, True), (True, 0.7, False), (True, 0.96, False), (False, 0.94, False), (None, 0.99, False)],
 )
 def test_separate_verdict(monkeypatch, vote, nli, accepted):
     p = project()
@@ -84,7 +85,11 @@ def test_separate_verdict(monkeypatch, vote, nli, accepted):
 
     def verify(items, cards, docs, votes, extract):
         assert not extract
-        return [items[0] | dict(status="supported", nli=nli, editor=True)]
+        assert not any(k in items[0] for k in ("nli", "editor", "contradiction", "reason"))
+        return [
+            items[0]
+            | dict(status="supported", nli=nli, contradiction=0.01 if nli != 0.96 else None, editor=True)
+        ]
 
     monkeypatch.setattr(review.rt, "release", lambda: None)
     monkeypatch.setattr(review.rt, "server", server)
