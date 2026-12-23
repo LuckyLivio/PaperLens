@@ -1,0 +1,659 @@
+{
+  "local_directory": ".local/agent-browser/v21-final",
+  "snapshots": {
+    "before": {
+      "id": "065f25c2f52b4fda856b4c4d593839c5",
+      "run_id": "8459b0e939ef4d968afc113adc2a308c",
+      "updated_at": "2026-12-23T08:37:00.692475+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 5,
+        "tokens": 219,
+        "elapsed": 9.936222299998917,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 27
+      },
+      "gaps": [
+        "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+      ],
+      "sha256": "64d95da03cb4eb9d70b32d3ea3a6d189621476117568dcd7ffee4f0fd3792c6f",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 37,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "gap",
+          "status": "insufficient",
+          "locator": false,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [],
+          "text": "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 1 条 · 复用 0 条 · 219 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 37 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "retrieved": {
+      "id": "065f25c2f52b4fda856b4c4d593839c5",
+      "run_id": "eaacf35f2c784d9bb9f720671d357b93",
+      "updated_at": "2026-12-23T08:37:04.120880+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": true,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 5,
+        "tokens": 356,
+        "elapsed": 2.5566852000019935,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 39
+      },
+      "gaps": [],
+      "sha256": "95348ccdacd93e800381eb158fb67f547036630dd16b85417b999ac0417fb6e4",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "aee20aa1fde6dc5b10fcd202",
+          "source": "arxiv",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 58,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.03501,
+          "version": 2,
+          "evidence_ids": [
+            "d0bf42d9b33784dd807f0aad",
+            "e22ee1e296d3e00a80af6ad7",
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "跨条件改写未通过核验，请以下方同列复算结果为准。"
+        },
+        {
+          "id": "c6c097a7f362da880453fbe1",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "d0bf42d9b33784dd807f0aad"
+          ],
+          "text": "FPS / iPhone 14 条件下，EdgeSAM 为 38.7，MobileSAM 为 4.9，EdgeSAM 更快。"
+        },
+        {
+          "id": "94a7b4497e211a3f19cbc3ea",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "e22ee1e296d3e00a80af6ad7",
+            "d0bf42d9b33784dd807f0aad",
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "COCO / Center · mIoU 条件下，EdgeSAM 为 48.0，MobileSAM 为 50.9，MobileSAM 得分更高。该条件提供了反例，速度优势不保证更高的精度。"
+        },
+        {
+          "id": "f7724039927bb413ed492084",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "SA-1K / Box · mIoU 条件下，EdgeSAM 为 83.0，MobileSAM 为 82.0，EdgeSAM 得分更高。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "先核验已有来源，再对未解决的条件发起定向检索",
+        "paperrank · 37 条 · 0 篇重排 · 2 篇复用",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "MCP literature_search · EdgeSAM · 0 请求 · 1 缓存 · 1 新文献 · 1 次 open_pdf",
+        "paperrank · 58 条 · 2 篇重排 · 1 篇复用",
+        "模型写作 1 条 · 复用 1 条 · 356 tokens",
+        "已定位 5 条 · 语义核验 2 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "translation": {
+      "id": "e8bac3c0f5244696af3f5a648caf2f4f",
+      "run_id": "cb726cc0c2b44bf0afd1eafe74c8fc5d",
+      "updated_at": "2026-12-23T08:37:11.569287+00:00",
+      "status": "completed",
+      "topic": "How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 3,
+        "tokens": 490,
+        "elapsed": 1.15021329999945,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 37
+      },
+      "gaps": [],
+      "sha256": "6a7ba7d2cc89aa0da7dcd5220ceeb53b70214816a47bb9af964deef460eb1a80",
+      "papers": [
+        {
+          "id": "eb1e72dd696858aa5dc5daf9",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "b852d8db07905ed912366d06",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 22,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.99357,
+          "version": 1,
+          "evidence_ids": [
+            "73104fe865ab180ba2053d74",
+            "3827e0c7ba3d5bb4433af5f0",
+            "f7302ac508dc6566a73de913"
+          ],
+          "text": "BLEURT uses a pre-training scheme with millions of synthetic examples to model human judgments, while COMET leverages cross-lingual pretrained language models to generate predictions of human judgments."
+        },
+        {
+          "id": "b63731e73d4a6b4d33e8676f",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "73104fe865ab180ba2053d74"
+          ],
+          "text_sha256": "5bc31c28dfc27ef67c3c4952fecc96d3b2d66bf35be778da0d57d4a11588e622"
+        },
+        {
+          "id": "3b4609eb23b5d31ea4b55b25",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "3827e0c7ba3d5bb4433af5f0"
+          ],
+          "text_sha256": "4355688a72ad2e55f721caad5f24d174d8df062964125d3120183e07c0066042"
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 1 条 · 复用 0 条 · 490 tokens",
+        "已定位 3 条 · 语义核验 1 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "complete": {
+      "id": "1d601a44789542e5a6f387a857bfaf2f",
+      "run_id": "41f1b6a860de458cad0ae6df72874493",
+      "updated_at": "2026-12-23T08:37:21.018765+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 4,
+        "tokens": 575,
+        "elapsed": 1.487251999998989,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 66
+      },
+      "gaps": [],
+      "sha256": "8a501f122327a866983bc6b8d19dd24b1e69c438ccae162044ec07a578a28b0c",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "6497b7b62fd33d833f848cee",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 35,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.03501,
+          "version": 1,
+          "evidence_ids": [
+            "48a2325a34cff6dd5b153f31",
+            "a5be4cf3a240c4c89e4f3fc7",
+            "1dce79142435199e2146343c"
+          ],
+          "text": "跨条件改写未通过核验，请以下方同列复算结果为准。"
+        },
+        {
+          "id": "c6c097a7f362da880453fbe1",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "48a2325a34cff6dd5b153f31"
+          ],
+          "text": "FPS / iPhone 14 条件下，EdgeSAM 为 38.7，MobileSAM 为 4.9，EdgeSAM 更快。"
+        },
+        {
+          "id": "94a7b4497e211a3f19cbc3ea",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "a5be4cf3a240c4c89e4f3fc7",
+            "48a2325a34cff6dd5b153f31",
+            "1dce79142435199e2146343c"
+          ],
+          "text": "COCO / Center · mIoU 条件下，EdgeSAM 为 48.0，MobileSAM 为 50.9，MobileSAM 得分更高。该条件提供了反例，速度优势不保证更高的精度。"
+        },
+        {
+          "id": "f7724039927bb413ed492084",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "1dce79142435199e2146343c"
+          ],
+          "text": "SA-1K / Box · mIoU 条件下，EdgeSAM 为 83.0，MobileSAM 为 82.0，EdgeSAM 得分更高。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 3 篇文献",
+        "paperrank · 35 条 · 3 篇重排 · 0 篇复用",
+        "模型写作 2 条 · 复用 0 条 · 575 tokens",
+        "已定位 5 条 · 语义核验 2 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "detached": {
+      "id": "1d601a44789542e5a6f387a857bfaf2f",
+      "run_id": "41f1b6a860de458cad0ae6df72874493",
+      "updated_at": "2026-12-23T08:37:21.916237+00:00",
+      "status": "idle",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 4,
+        "tokens": 575,
+        "elapsed": 1.487251999998989,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 66
+      },
+      "gaps": [],
+      "sha256": "7a5d8ce1d58926599c1734948b72f5cae7fc2bff0966e0506ba46327dec5796d",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 22,
+      "insights": [
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 3 篇文献",
+        "paperrank · 35 条 · 3 篇重排 · 0 篇复用",
+        "模型写作 2 条 · 复用 0 条 · 575 tokens",
+        "已定位 5 条 · 语义核验 2 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "rechecked": {
+      "id": "1d601a44789542e5a6f387a857bfaf2f",
+      "run_id": "f2c04df311234598b5b8c8b04c042b50",
+      "updated_at": "2026-12-23T08:37:22.907269+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 2,
+        "tokens": 0,
+        "elapsed": 0.0806166000002122,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288
+      },
+      "gaps": [
+        "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+      ],
+      "sha256": "e604e8326f2d657028fc01771e7d477050170aba6bcfd0521432df254ba13a16",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 37,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "gap",
+          "status": "insufficient",
+          "locator": false,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [],
+          "text": "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 0 篇重排 · 2 篇复用",
+        "模型写作 0 条 · 复用 1 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 37 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    }
+  },
+  "inputs": {
+    "synthesis": [
+      {
+        "id": "c6ca524e47200c3e542587ca",
+        "name": "SAM",
+        "url": "https://arxiv.org/abs/2304.02643v1",
+        "sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb"
+      },
+      {
+        "id": "499874fda6321c8e9171e9bc",
+        "name": "MobileSAM",
+        "url": "https://arxiv.org/abs/2306.14289v2",
+        "sha256": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+      },
+      {
+        "id": "aee20aa1fde6dc5b10fcd202",
+        "name": "EdgeSAM",
+        "url": "https://arxiv.org/abs/2312.06660v3",
+        "sha256": "6497b7b62fd33d833f848cee05eed775f48c7fad44a006c0771b255897c35563"
+      }
+    ],
+    "translation": [
+      {
+        "id": "eb1e72dd696858aa5dc5daf9",
+        "name": "BLEURT",
+        "url": "https://aclanthology.org/2020.acl-main.704.pdf",
+        "sha256": "eb1e72dd696858aa5dc5daf9eab76813895e25f7e9cd6d19157a295b2d787efc"
+      },
+      {
+        "id": "b852d8db07905ed912366d06",
+        "name": "COMET",
+        "url": "https://aclanthology.org/2020.emnlp-main.213.pdf",
+        "sha256": "b852d8db07905ed912366d06e898a40388bc7de5abb0a9ce310bac0e5b8947b3"
+      }
+    ]
+  },
+  "exports": {
+    "synthesis": {
+      "pdf_pages": 6,
+      "csv_records": 91,
+      "verified_distinct_citations": 9,
+      "sha256": {
+        "csv": "bcee6b268fce6e5366d1b5162a632df77b7167903ade6ae8920eeeb99e2782a4",
+        "md": "7fa08017df2a645fb0584dbc3cde8ef18442e0b7b069d794af21f69fb2ea1ac2",
+        "pdf": "260b209329da0cffd24f1548e837c6baee9b53e9bb6ede491c9e7763b49e26ee",
+        "docx": "8c0fd9ad465a0f1da9c0bafe75896c93249a6fba55f3d6b378b4fb92c40cb827"
+      }
+    },
+    "translation": {
+      "pdf_pages": 5,
+      "csv_records": 41,
+      "verified_distinct_citations": 6,
+      "sha256": {
+        "csv": "4647a77928bd248db50319a90c93d4e4b44eb81afc4772356204459b1d3570cf",
+        "md": "4ebd0ea7b10cf4e4c3fbc4fcf3dfc40c7970f27305b6a3b946282bfd87f246fc",
+        "pdf": "dc730d712d256e6b0d8c78e31c6ce4008f0c0dbb6a58bcc2d3b0a64478332b10",
+        "docx": "6ef462ce3c2d699dd1ea49c7b05e41d0c1d65f6ec820c224cdac26d77de21591"
+      }
+    }
+  },
+  "screenshots_sha256": {
+    "before.png": "4feb1c836e4f350c8404cd2bfb1ff4a8a3b9ca0dd6ba91b0884d2a5137b541b5",
+    "complete.png": "5ae6347a78e00149952d79168dcca7b6eb34b765a74a90f71ce256603e532c53",
+    "detached.png": "60e08a9c8be1ddf8c23b84a2597d829316f72805bf614539db2bb031b3f65159",
+    "legacy-version.png": "7e24ae779e1e18ab08412901a667c15f5eb3dadef7c4c8d2cedf64071e56dfd9",
+    "previous-version.png": "545824e4c8906cbb896eaa79a1aaa65fca151c2e8856bbfea41b655a3e7bfa34",
+    "quality-cell.png": "a584c6553f6d777ab374ad2be329bec7d2e710d8b150aa1ffc6d04531302aacb",
+    "quality-chart.png": "de9898e771cbd5218a4fb28b5c7bb52503573b3b83ce87ceab68e6299f57bee1",
+    "quality-table.png": "2f0e50adca8f6fd70157a022cd47ca8d09fcbfbd487e79609d9003afcd7ca76b",
+    "rechecked.png": "5d1877d749a86f7c5c175e725579d634b7aeac61590dc5b70c8d28bb4cea779f",
+    "retrieved.png": "fb47083148a97ad1edce61c8f91b3a44f9abe4a850c86294cc625255bb33c989",
+    "speed-cell.png": "1264042de9157cec811f21727456e45b0c42667b74335fbacffc7e39f52675f4",
+    "speed-chart.png": "e2e2363395a70e45f7d34b9897bb46cb4b0854792260320cd3c61a794f32b277",
+    "speed-table.png": "420a7745b5f052ebee9514ca4742057a143b8ca342238819cc8af5b1241dbce9",
+    "synthesis-citations.png": "da3dd327a729f615cbbbf75ae598a90eef41c0d4258a18a9b7ecc76a7bb945bc",
+    "synthesis-graph.png": "f2a243313202947134c394815edfe920dc86aa06623269163a9aec09909b0cba",
+    "synthesis-trace.png": "6613ac8599bd51e1464e0cc8cb64982e1a7c912662ee671bb12c80be19834f4a",
+    "translation-citations.png": "2daaa7164260343fb792feb87be85771f555cacf72eccf0f50a21e0044d6bbb1",
+    "translation-graph.png": "1171ec72b844b6c88450edf86b831928019c9edb7399fbc4f7451d95569cb5be",
+    "translation-trace.png": "28c8d0b5ad5a710abbecc1a1ec92dfd6ac691fbc34635f35d136aa79f55f2674",
+    "translation.png": "7724d559125c3ecaca0dd5073efb378b99f5b0375c03b8bb87550ac8f98edf28"
+  }
+}

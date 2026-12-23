@@ -51,18 +51,37 @@ $env:PAPERLENS_E2E_SYNTHESIS = '1'
 $env:PAPERLENS_LIVE = '1'
 # 本机仍保有 2.0 验收快照和原数据库时可选
 $env:PAPERLENS_E2E_LEGACY = 'verification'
+# 本机仍保有上轮综合写作项目时可选，仅用于只读界面检查
+$env:PAPERLENS_E2E_VIEW = 'v21-verify'
 npm.cmd run test:e2e -- compat.spec.ts synthesis.spec.ts
 Pop-Location
 if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.py }
 ```
 
-验收需先启动本地服务及模型。未设置 `PAPERLENS_E2E_LEGACY` 时跳过旧数据库只读检查。导出审计读取 PDF、DOCX、Markdown 中的运行、综合结论和引文 ID，核对 CSV 中的证据集合、引文映射和核验状态。在 `.local/agent-browser/<PAPERLENS_E2E_RUN>/` 生成 `audit.json`，与原始文件一起保留。本测试衡量软件流程与出处一致性，回答质量需单独评判。
+验收需先启动本地服务及模型。全新部署请省略两个历史项目变量，对应检查将跳过。导出审计读取 PDF、DOCX、Markdown 中的运行、综合结论和引文 ID，核对 CSV 中的证据集合、引文映射和核验状态。在 `.local/agent-browser/<PAPERLENS_E2E_RUN>/` 生成 `audit.json`，与原始文件一起保留。本测试衡量软件流程与出处一致性，回答质量需单独评判。
+
+### 2.1 Chrome 最终验收（2026-12-23）
+
+[终端日志](acceptance-21/playwright.log)记录 6 项检查连续通过，共 40.4 秒。覆盖默认选项、2.0 原数据库兼容性、已保存综合项目的只读检查、定向补证、翻译评价和独立跨会话删除。新运行均使用 PaperRank、确定性规划、综合写作和自适应检索。[审计摘要](acceptance-21/summary.json)包含运行 ID、项目 ID、每轮开销、核验状态、输入与产物 SHA-256。原始文件保留于 `.local/agent-browser/v21-final/`，可直接查看以下各组截图。
+
+| 操作 | 浏览器耗时 | 生成模型总 tokens | 实测结果 |
+| --- | ---: | ---: | --- |
+| 两篇离线，再启用 arXiv | 22.5 秒 | 219 + 356 | 先报告缺证，再定向查询 EdgeSAM，命中 1 次检索缓存，新增 1 份全文，校验为 v3。3 条表格复算通过，2 条模型归纳未通过。 |
+| 翻译评价，两篇离线 | 4.8 秒 | 490 | 1 条模型归纳通过，另有 2 条原文摘录。 |
+| 三篇离线，跨会话移除关键论文 | 10.6 秒 | 575 + 0 | 删除后相关引文和图表失效。再运行时执行 1 次扩检，复用已有文本，重新提示缺证，历史版本可查。 |
+
+- `before.png` 与 `retrieved.png` 对照显示缺证与补证。两张性能图和相应表格见 `speed-chart.png`、`quality-chart.png`、`speed-cell.png`、`quality-cell.png`。已逐项对照 [EdgeSAM v3 的表 1、2、3](https://arxiv.org/pdf/2312.06660v3#page=7)。速度较高时，COCO 中心点提示的结果较低，SA-1K 框提示的结果较高，须保留具体评测条件。
+- [翻译评价报告](acceptance-21/translation.png)与[图谱](acceptance-21/translation-graph.png)分开标出模型归纳和引文核对。该轮综合句涉及 BLEURT 的合成样本预训练及 COMET 的跨语言预训练，省略了 COMET 的人工评分类型。自动语义支持分为 0.99357，未校准为概率。
+- `detached.png`、`rechecked.png`、`previous-version.png` 记录更新和回看。移除后的零新增 tokens 表示复用既有文本。两次运行的文献数量不同，不能据此推断同条件下的节省比例。
+- 两组报告分别保存为 `synthesis` 和 `translation` 的四种格式。审计核对 9 个和 6 个独立引文 ID，PDF 为 6 页和 5 页，CSV 有 91 和 41 条记录。现场演示样例经过多轮开发复核，不能当成盲测结果。
 
 ### 首轮复核发现的问题
 
 [首轮终端记录](acceptance-21/first.log)与[审计明细](acceptance-21/first.json)保留了两项工作流的初次结果，标签为 `v21-first`。首轮尚未加入移除与跨会话专项。手机组联网更新命中一次 MCP 检索缓存，取到一份全文。对照 [Zhou 等的 EdgeSAM v3](https://arxiv.org/abs/2312.06660v3) 第 7 页表 1 和第 8 页表 3，iPhone 14 上分别为 38.7 和 4.9 FPS，COCO 中心点提示下分别为 48.0 和 50.9 mIoU。模型综合句的多组数值与表格相符，但语义模型给出潜在冲突。三条单独的计算结论通过了对应原表核对。原始截图保存为 `speed-cell.png`、`quality-cell.png`。
 
 [翻译评价组首轮截图](acceptance-21/first-translation.png)中，自动核验通过了三条陈述。实际对照 [BLEURT 第 7 页](https://aclanthology.org/2020.acl-main.704.pdf#page=7)，三分之一 WebNLG 数据描述另一项数据到文本任务中的基线，没有支撑机器翻译评价中的预训练要求。首条语义支持分 0.97857 仍发生误判，不能用作正确率。[COMET 第 1 页](https://aclanthology.org/2020.emnlp-main.213.pdf#page=1)说明了跨语言预训练与多类人工判断的训练方式，首轮回答侧重基准比较，未充分解释机制。
+
+中间轮 `v21-verify` 的[终端记录](acceptance-21/development.log)和[审计明细](acceptance-21/development.json)也已保留。这一轮翻译组的模型归纳因省略不确定性被标为证据不足。另有 4 条原文摘录，其中包含一条偏题的 WebNLG 基线描述。最终界面将原文核对与模型归纳的统计分开。
 
 ## 2.0 逐篇摘录与增量研究演示
 
