@@ -815,5 +815,252 @@
       "R@20": 0.6398809523809524,
       "nDCG@20": 0.4757557352004761
     }
+  },
+  "semantic": {
+    "all": [
+      {
+        "stage": "reference",
+        "count": 182,
+        "denominator": 182,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 128,
+        "denominator": 182,
+        "rate": 0.7032967032967034,
+        "lost": 54,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 106,
+        "denominator": 182,
+        "rate": 0.5824175824175825,
+        "lost": 22,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 80,
+        "denominator": 182,
+        "rate": 0.43956043956043955,
+        "lost": 26,
+        "recovered": 0
+      }
+    ],
+    "table": [
+      {
+        "stage": "reference",
+        "count": 28,
+        "denominator": 28,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 12,
+        "denominator": 28,
+        "rate": 0.42857142857142855,
+        "lost": 16,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 4,
+        "denominator": 28,
+        "rate": 0.14285714285714285,
+        "lost": 8,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 1,
+        "denominator": 28,
+        "rate": 0.03571428571428571,
+        "lost": 3,
+        "recovered": 0
+      }
+    ],
+    "comparison": [
+      {
+        "stage": "reference",
+        "count": 43,
+        "denominator": 43,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 37,
+        "denominator": 43,
+        "rate": 0.8604651162790697,
+        "lost": 6,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 33,
+        "denominator": 43,
+        "rate": 0.7674418604651163,
+        "lost": 4,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 22,
+        "denominator": 43,
+        "rate": 0.5116279069767442,
+        "lost": 11,
+        "recovered": 0
+      }
+    ],
+    "conflict": [
+      {
+        "stage": "reference",
+        "count": 26,
+        "denominator": 26,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 15,
+        "denominator": 26,
+        "rate": 0.5769230769230769,
+        "lost": 11,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 14,
+        "denominator": 26,
+        "rate": 0.5384615384615384,
+        "lost": 1,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 12,
+        "denominator": 26,
+        "rate": 0.46153846153846156,
+        "lost": 2,
+        "recovered": 0
+      }
+    ],
+    "fact": [
+      {
+        "stage": "reference",
+        "count": 25,
+        "denominator": 25,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 19,
+        "denominator": 25,
+        "rate": 0.76,
+        "lost": 6,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 19,
+        "denominator": 25,
+        "rate": 0.76,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 14,
+        "denominator": 25,
+        "rate": 0.56,
+        "lost": 5,
+        "recovered": 0
+      }
+    ],
+    "numeric": [
+      {
+        "stage": "reference",
+        "count": 32,
+        "denominator": 32,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 16,
+        "denominator": 32,
+        "rate": 0.5,
+        "lost": 16,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 8,
+        "denominator": 32,
+        "rate": 0.25,
+        "lost": 8,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 4,
+        "denominator": 32,
+        "rate": 0.125,
+        "lost": 4,
+        "recovered": 0
+      }
+    ],
+    "survey": [
+      {
+        "stage": "reference",
+        "count": 56,
+        "denominator": 56,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_mentions",
+        "count": 41,
+        "denominator": 56,
+        "rate": 0.7321428571428571,
+        "lost": 15,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_draft_supported",
+        "count": 32,
+        "denominator": 56,
+        "rate": 0.5714285714285714,
+        "lost": 9,
+        "recovered": 0
+      },
+      {
+        "stage": "ai_published_supported",
+        "count": 28,
+        "denominator": 56,
+        "rate": 0.5,
+        "lost": 4,
+        "recovered": 0
+      }
+    ]
+  },
+  "semantic_completions": 14,
+  "agreement": {
+    "0/1": 18,
+    "0/0": 100,
+    "1/1": 62,
+    "1/0": 2
   }
 }

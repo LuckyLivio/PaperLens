@@ -1,0 +1,118 @@
+{
+  "audit": {
+    "agreement": {
+      "0/1": 18,
+      "0/0": 100,
+      "1/1": 62,
+      "1/0": 2
+    },
+    "differences": {
+      "paraphrase": 5,
+      "alternative_passage": 13,
+      "legacy_rejected_or_gap": 2,
+      "anchor_without_relation": 2
+    },
+    "visible": {
+      "P": 41,
+      "S": 96,
+      "C": 2
+    },
+    "flags": {
+      "incomplete": 46,
+      "unsupported_or_partial": 25,
+      "explicit_refusal": 9,
+      "complete": 5,
+      "off_topic": 4,
+      "contradicted": 2,
+      "format_loss": 4,
+      "missing_correction": 2
+    },
+    "mentions": 82,
+    "coverage": 80,
+    "reference_complete": 10,
+    "strict": 14
+  },
+  "control": {
+    "types": {
+      "K_draft_survey": 3,
+      "K_legacy_survey": 3,
+      "K_visible_survey": 3,
+      "A_draft_survey": 9,
+      "A_legacy_survey": 5,
+      "A_visible_survey": 5,
+      "B_draft_survey": 3,
+      "B_legacy_survey": 3,
+      "B_visible_survey": 3,
+      "C_draft_survey": 5,
+      "C_legacy_survey": 1,
+      "C_visible_survey": 1,
+      "K_draft_comparison": 4,
+      "K_legacy_comparison": 2,
+      "K_visible_comparison": 2,
+      "A_draft_comparison": 10,
+      "A_legacy_comparison": 7,
+      "A_visible_comparison": 7,
+      "B_draft_comparison": 5,
+      "B_legacy_comparison": 3,
+      "B_visible_comparison": 3,
+      "C_draft_comparison": 7,
+      "C_legacy_comparison": 4,
+      "C_visible_comparison": 4,
+      "K_draft_numeric": 3,
+      "K_legacy_numeric": 0,
+      "K_visible_numeric": 0,
+      "A_draft_numeric": 5,
+      "A_legacy_numeric": 0,
+      "A_visible_numeric": 0,
+      "B_draft_numeric": 3,
+      "B_legacy_numeric": 0,
+      "B_visible_numeric": 0,
+      "C_draft_numeric": 8,
+      "C_legacy_numeric": 0,
+      "C_visible_numeric": 0,
+      "K_draft_conflict": 3,
+      "K_legacy_conflict": 3,
+      "K_visible_conflict": 2,
+      "A_draft_conflict": 6,
+      "A_legacy_conflict": 6,
+      "A_visible_conflict": 1,
+      "B_draft_conflict": 3,
+      "B_legacy_conflict": 3,
+      "B_visible_conflict": 2,
+      "C_draft_conflict": 3,
+      "C_legacy_conflict": 3,
+      "C_visible_conflict": 2,
+      "K_draft_fact": 3,
+      "K_legacy_fact": 3,
+      "K_visible_fact": 3,
+      "A_draft_fact": 6,
+      "A_legacy_fact": 6,
+      "A_visible_fact": 6,
+      "B_draft_fact": 3,
+      "B_legacy_fact": 3,
+      "B_visible_fact": 3,
+      "C_draft_fact": 6,
+      "C_legacy_fact": 5,
+      "C_visible_fact": 5
+    },
+    "fixed": {
+      "context_B_eq_K": 53,
+      "draft_B_eq_K": 53,
+      "all_calls_B_eq_K": 53,
+      "scored_B_eq_K": 53,
+      "draft_H_eq_K": 4,
+      "draft_H_eq_B": 4
+    },
+    "changed": [
+      "held25-31",
+      "held25-44",
+      "held25-45"
+    ],
+    "means": {
+      "K": 4.7013,
+      "A": 2.4705,
+      "B": 4.8103,
+      "C": 3.0505
+    }
+  }
+}
