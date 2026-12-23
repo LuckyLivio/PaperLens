@@ -76,11 +76,14 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .project-name { display:flex; color:var(--muted); padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid #edf0f6 }
 .project-name input { flex:1; outline:none }
 .project-name:focus-within { color:var(--accent) }
-.compose-controls { margin-top:12px; display:flex; align-items:flex-start; gap:20px }
+.compose-controls { margin-top:12px; display:flex; align-items:flex-start; gap:12px }
+.compose-controls .scope .row { gap:8px 10px }
 .compose-controls .primary { margin-left:auto; font-size:14px; gap:12px; padding-inline:18px }
 .scope { min-width:0 }
 .scope .row { min-height:37px; flex-wrap:wrap; gap:16px; color:#485570 }
 .switch { gap:5px }
+.switch.inactive { opacity:.54; cursor:not-allowed }
+.switch input:disabled { cursor:not-allowed }
 .switch input { appearance:none; width:30px; height:18px; border-radius:10px; background:#cbd2df; margin-right:3px }
 .switch input:before { content:''; display:block; margin:3px; width:12px; height:12px; background:white; border-radius:50% }
 .switch input:checked { background:var(--accent) }

@@ -4,14 +4,43 @@ import { readFile, mkdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 
 test('new and legacy projects preserve distinct defaults', () => {
-  expect(defaults()).toMatchObject({generative:true,online:false,model:false,adaptive:false})
-  expect(settingsFor({})).toMatchObject({generative:false,online:false,model:false,adaptive:false})
+  expect(defaults()).toMatchObject({generative:true,online:false,model:false,adaptive:false,review:false})
+  expect(settingsFor({})).toMatchObject({generative:false,online:false,model:false,adaptive:false,review:false})
   const old = { settings:{model:true, ranker:'bm25' as const, sources:['arxiv' as const]} }
   const input = settingsFor(old)
   expect(input).toMatchObject({generative:false,model:true,ranker:'bm25',sources:['arxiv']})
   input.sources.push('crossref')
   expect(old.settings.sources).toEqual(['arxiv'])
   expect(settingsFor({settings:{generative:true}})).toMatchObject({generative:true,model:false,online:false})
+  expect(settingsFor({settings:{generative:false,review:true}}).review).toBe(false)
+  expect(settingsFor({settings:{generative:true,review:true}}).review).toBe(true)
+})
+
+test('review opt-in respects writing mode on desktop and mobile',async ({page}) => {
+  await page.goto('/research/')
+  const review = page.getByLabel('分项综述')
+  const writing = page.getByLabel('综合写作')
+  await expect(review).not.toBeChecked()
+  await expect(review).toBeEnabled()
+  await review.check()
+  await expect(page.locator('.scope')).toContainText('增加 token 用量')
+  await writing.uncheck()
+  await expect(review).toBeDisabled()
+  await expect(review).not.toBeChecked()
+  await writing.check()
+  await expect(review).not.toBeChecked()
+  await review.check()
+  const output = process.env.PAPERLENS_E2E_RUN ?? 'review-'+Date.now()
+  if (!/^[\w-]+$/.test(output)) throw new Error('Invalid output label')
+  const root = resolve('../.local/agent-browser',output)
+  await mkdir(root,{recursive:true})
+  for(const width of [1500,920,390]) {
+    await page.setViewportSize({width,height:950})
+    const composer=page.locator('.composer')
+    expect(await composer.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+    await expect(page.getByRole('button',{name:'开始研究'})).toBeInViewport()
+    await composer.screenshot({path:join(root,'review-'+width+'.png')})
+  }
 })
 
 // Use a real 2.0 acceptance snapshot. Never mutate the original project.

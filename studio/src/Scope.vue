@@ -8,7 +8,11 @@ const settings = defineModel<Settings>({ required: true })
   <section class="scope">
     <div class="row">
       <label class="switch" title="使用本地模型和已提取的证据生成跨文献综合报告">
-        <input type="checkbox" v-model="settings.generative"/><NotebookPen/>综合写作
+        <input type="checkbox" v-model="settings.generative" @change="!settings.generative && (settings.review=false)"/><NotebookPen/>综合写作
+      </label>
+      <label class="switch review" :class="{ inactive:!settings.generative }"
+        title="需开启综合写作。根据研究问题和原文特征选择方法、结果与局限，分项撰写并独立核验，将增加 token 用量。">
+        <input type="checkbox" v-model="settings.review" :disabled="!settings.generative"/>分项综述
       </label>
       <label class="switch" title="证据不足时扩展检索。未开启联网时只使用本项目文献。">
         <input type="checkbox" v-model="settings.adaptive"/>自适应检索
@@ -28,6 +32,7 @@ const settings = defineModel<Settings>({ required: true })
         </div>
       </details>
     </div>
+    <small v-if="settings.review">按证据分项撰写并独立核验，增加 token 用量。</small>
     <small v-if="settings.adaptive && !settings.online">缺证时仅在本项目内扩大检索。</small>
     <div v-if="settings.online" class="providers">
       <label v-for="(name, id) in sourceNames" :key="id">
