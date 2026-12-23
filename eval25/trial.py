@@ -197,7 +197,7 @@ if __name__ == "__main__":
     parser.add_argument("--tag")
     parser.add_argument("--dest")
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--arms", nargs="+", choices=ARMS, default=ARMS)
+    parser.add_argument("--arms", nargs="+", choices=ARMS + ["joint"], default=ARMS)
     a = parser.parse_args()
     tag = a.tag or a.split
     if not tag.isalnum() or (a.dest and not a.dest.isalnum()):
