@@ -1,0 +1,88 @@
+{
+  "purpose": "same-source ScholarQA-CS regression; no new holdout",
+  "schema": 1,
+  "questions_sha256": "3dbf05410c8f4d8301ee2b92f8afd32bef64023a0295afa4e59d04136b0056cf",
+  "catalog_sha256": "78d158db07dbd77dc4f1da06414e635aa1199f9b2c59f3b07517f5d2cf929cd3",
+  "cases": [
+    {
+      "id": "scholar-000",
+      "paper_ids": [
+        "arxiv:2104.04706",
+        "arxiv:2307.09163",
+        "arxiv:2507.22086",
+        "arxiv:2106.14316",
+        "arxiv:2611.14879",
+        "arxiv:2604.05067",
+        "arxiv:2105.03595",
+        "arxiv:2101.04470"
+      ],
+      "num_cards": 83,
+      "ordered_cards_sha256": "e7777709b7cae183c151435a8be29e3484935eaf6aedba53fdf5dface8161e64",
+      "rubric_items": 5
+    },
+    {
+      "id": "scholar-032",
+      "paper_ids": [
+        "arxiv:2012.02028",
+        "arxiv:2107.10326",
+        "arxiv:1708.04587",
+        "arxiv:2609.17291",
+        "arxiv:1601.01887",
+        "arxiv:2204.00203",
+        "doi:10.70675/5843c57fz6729z4c8fzbbd4zbbb636b02630",
+        "arxiv:2011.04521"
+      ],
+      "num_cards": 75,
+      "ordered_cards_sha256": "336a4a0a4b635f49d5c71ad5b2aa90dd2ce93f0db71c26e6a670a87c56734e68",
+      "rubric_items": 6
+    },
+    {
+      "id": "scholar-039",
+      "paper_ids": [
+        "arxiv:2104.03057",
+        "arxiv:2406.01391",
+        "arxiv:2605.18410",
+        "arxiv:2405.15739",
+        "arxiv:2212.04214",
+        "arxiv:2404.13865",
+        "arxiv:2202.06671",
+        "arxiv:2410.03761"
+      ],
+      "num_cards": 68,
+      "ordered_cards_sha256": "31eab0fa736787c0f8c201cbb63d9a70591d7c760d13df58cd2c647ce66de527",
+      "rubric_items": 4
+    },
+    {
+      "id": "scholar-062",
+      "paper_ids": [
+        "arxiv:2305.05658",
+        "arxiv:2307.06135",
+        "arxiv:2312.13545",
+        "arxiv:2404.11267",
+        "arxiv:2303.00438",
+        "arxiv:2310.07263",
+        "arxiv:2506.17486",
+        "arxiv:2209.11302"
+      ],
+      "num_cards": 54,
+      "ordered_cards_sha256": "8b0a8b18ab9cece689e4d3d8e192d50a94d1f7c0f46cb34d110173d64229cbc4",
+      "rubric_items": 4
+    },
+    {
+      "id": "scholar-108",
+      "paper_ids": [
+        "arxiv:2412.07207",
+        "arxiv:2402.08114",
+        "arxiv:2406.10023",
+        "arxiv:1504.06329",
+        "arxiv:2509.22287",
+        "arxiv:2212.11680",
+        "arxiv:2412.12178",
+        "arxiv:2312.12141"
+      ],
+      "num_cards": 65,
+      "ordered_cards_sha256": "f1a5dbd6834b30d4c90cbf3fa2e61e59d175719e7e310309e3bc205eca41f0df",
+      "rubric_items": 3
+    }
+  ]
+}
