@@ -1,0 +1,63 @@
+{
+  "frozen": "2026-12-23T07:39:52.247558+00:00",
+  "dev": "dev-01",
+  "snapshot": {
+    "versions": {
+      "python": "3.12.10",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.53.3",
+      "numpy": "2.2.6",
+      "langgraph": "1.3.6",
+      "langgraph-checkpoint": "4.4.2",
+      "pydantic": "2.14.4"
+    },
+    "files": {
+      "agent_eval/dev.jsonl": "f3dad602f2ef904b037dfb9702cc67eeed8ba5f3e079f424483b1b51eef064c7",
+      "agent_eval/test.jsonl": "e4b713afb26deab5293a229b88d7fde052b36524b0e3a6f9d329b802b12b25a6",
+      "agent_eval/pairs.txt": "eafb45d7d6b24396293046fc7171aee15ac5376028ba0c79a74e5e67e239f0fc",
+      "agent_eval/protocol.md": "73e85a5b4fc48a70430a5d38b258377ef957ca02ff8b3758e0c9d241bdbbf4ce",
+      "agent_eval/data.py": "74e655aa22f19e544bd0277990ab6ffed00770c3008bd4e0469c0e2c986f6cb5",
+      "agent_eval/metrics.py": "3317861c53dc4163a5ac407164953df96ea07b90b5dc15128930958559304b02",
+      "agent_eval/run.py": "9caca39b17aa60186c4f60a4a3b433aa3dc3e7321255b2b185b5b84b5d12eabb",
+      "research/engine.py": "c382da842d2a82978795a419e78f4104892a4b35a7f2817cfd23925f39e24b60",
+      "research/checks.py": "262dbae5982d6b03ec3ca0443c94e70e9c6fd844021429b0283a32d0b4db5196",
+      "research/ranking.py": "dabdb56dc50457c6c3235ded7f5f7ee288744b5c5d8974dc99ad304eb51cdc03",
+      "research/documents.py": "dd6acdf56eb4e25d9fc1ac8cd96cc98abf246b7a9598a528341254b3049271f1",
+      "research/__init__.py": "c9c13dce743493dd4a0575ff28025099a76af8d23f353121dba026844404bcf7",
+      "artifacts/qwen_source.json": "3d917c6012336a1b397f589b467aab12b0dff77d11bc044c5f87f2d59b4bf2ff",
+      "artifacts/v2/models/challenger.json": "006a41748063d66804410c9437db2d3d8ba535d109953f27f4b1342aa0bc1868",
+      "artifacts/v2/models/selected.json": "29c7ccb4954a399355ee07651e6a239992ef6eb17c2b2a59ad73c52d21da1ccf",
+      "artifacts/model/model.json": "96010c601c0543c825aeabb5a367598bc8f60f34422795423f5d0e7c80cf4c4a",
+      "paperlens/rank_v2/confirmation.py": "1029fa78f8a7c383750c00ed93c3ea2ab997f28364fb4b0eab266ad15297dd5c",
+      "paperlens/rank_v2/data.py": "befa95f29506e657681c62e97dbe908ba466f2e369ebf07bca1907e3b5f7f2ae",
+      "paperlens/rank_v2/diagnose.py": "67481e32ebcfbbe2fed95e705ff89c5236505e1c9ec18883a842a79bb272c806",
+      "paperlens/rank_v2/experiment.py": "99406a8a3f2e7de1bf8491d06b4f0e0e8746047ab1dc5009794491d3a190d303",
+      "paperlens/rank_v2/features.py": "ee1a5309b6a58c2e74c88bf277d5a4f437bcbf3ca5b59097900a124446715dc1",
+      "paperlens/rank_v2/mining.py": "98394c6eb5cabaca89bc6344eb174909976e73940e550b9d5811456476dfa4ea",
+      "paperlens/rank_v2/model.py": "4a9d8c1ebd79e609ac01573c4669b5f5370f0478ce90fd05820ff4c5d68f508a",
+      "paperlens/rank_v2/reporting.py": "06efe21672ef63a4050d5452ef93a8d0aa33e84d745956a69868c64beb1e4cb1",
+      "paperlens/rank_v2/runtime.py": "0438788f898512b591b653d5933f936707d69f8910d67f249c1dd7b4662c8209",
+      "paperlens/ranking/__init__.py": "78789ef7d7ccb218574b9c21abc450fff9078300bd88eade122d62a3d035fb89",
+      "paperlens/ranking/answer_coverage.py": "48986ba20a7b9036292f915c617dfd2946fda5fadfdfefd63dab78b47eae382b",
+      "paperlens/ranking/cross_encoder.py": "834c1d77154e30a5b24003063057639c9ea7f687cb30573ab6f16c003fdd5849",
+      "paperlens/ranking/encoders.py": "ecb2582a4180e462f43ad3159ab52033c177bb5b9bc5d6a224949a8ecf22e52b",
+      "paperlens/ranking/experiment.py": "935eed81a66e59567216ce1b267387b03d8cd12fad8abcb322148d85b6020d33",
+      "paperlens/ranking/features.py": "e0bd76b52f53d6448e63c25cb0dd0fd67876c409a814bd1484b8d93e5a96bbae",
+      "paperlens/ranking/hybrid.py": "a0e24c1eda16f2d94e6ba39d5f326000439db429610e8182c01b0dfe7edd111c",
+      "paperlens/ranking/model.py": "9cc153901bb9544adf4c74769bbd3703e508efb755c017fb018b38986b5bdfc1",
+      "paperlens/ranking/qasper.py": "fb0c058e6e566a2495bd874190e1a7564aa611d2e0d9622635c91d795c66f146",
+      "paperlens/ranking/reporting.py": "085dcb0b38e5f956d46ef55ecb450a3578d576de527943f5f51f6fcae84d638e",
+      "paperlens/ranking/runtime.py": "f518d7302e37a5d73e3689999f0fcb158d5be6a95a9ea0a565d16133ab992092"
+    },
+    "methods": [
+      "original",
+      "single",
+      "fixed",
+      "full",
+      "no_rank",
+      "no_adaptive",
+      "no_verify"
+    ]
+  },
+  "dev_sha256": "9cd436ba2247d89896b9f5044199533bdef821080b3c61230303674f32cacdec"
+}
