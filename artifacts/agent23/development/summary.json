@@ -1,0 +1,610 @@
+{
+  "split": "development",
+  "sha256_lf": {
+    "dev22.jsonl": "bbc1234849060c1933284bb86a4b80e8b3155925d8f522a31a7d28943dc6c6fc",
+    "oracle.jsonl": "c9231cb23b84a81fd24c74b62e8760418790093f94cd2394a8c4db667a23acaf",
+    "calibrate.json": "2e8b11779491fb2f7024ec39ea378292913ede08a0c2391bac778dff2ea54967",
+    "small2.jsonl": "71b8f90ebb804803e11712d2ef1e67a9161b117782602c4919de7cbcc114ee5c",
+    "large2.jsonl": "2bdf4c7a90f58d84f05ec212154d2fecdd2429870b91d74f5a9e96ef8490fa04",
+    "select1.jsonl": "accf6ebbddc1594137f6547f26b32e8e3bd53abb8e7adf1ef3f3eecf22a154e5",
+    "select2.jsonl": "82f5149319ab829e0b19b3bad33217ee572f57226150a30acdfc4d0b2e4ca492",
+    "scan1.jsonl": "ff913dc9f9c825d57d81c9788b9946fef972b87ff26d5e5f03113ad7ccb4d622",
+    "scan2.jsonl": "92e0d9fa55d1565d61920c53bc6b849adad2ef382f5d7dcd82b35ca01972d351",
+    "scan3.jsonl": "f9a787fbba86822e5d563d7d891b08d232944e9ff76361d049a0cc687f19858b",
+    "end1.jsonl": "161a8d41b95e1b9051510366e25137d1f072d4df709d29cb39282fbf98989247",
+    "lead.jsonl": "84607a1fb68048f9d783d17a77580130aa893ac8de3631ff6f8116530f2bd747"
+  },
+  "flow": {
+    "dev22": {
+      "questions": 16,
+      "answerable": 12,
+      "targets": 28,
+      "retrieved": 19,
+      "final": 11,
+      "model": 8,
+      "complete": 4,
+      "complete_positive": 2,
+      "passed_ids": [
+        "dev23-06",
+        "dev23-07",
+        "dev23-08",
+        "dev23-12"
+      ],
+      "refused": 2,
+      "conflict_questions": 2,
+      "conflict_hits": 1,
+      "relevant_links": 11,
+      "links": 48,
+      "claims": 49,
+      "model_claims": 36,
+      "supported": 48,
+      "cited": 48,
+      "retries": 0,
+      "calls": 74,
+      "tokens": 21967,
+      "input": 20588,
+      "output": 1379,
+      "seconds": 42.2327905999955,
+      "first_seconds": 20.627321299998584,
+      "later_median_seconds": 1.4401275999989593,
+      "later_mean_seconds": 1.4403646199997941,
+      "warnings": 0,
+      "not_retrieved": 9,
+      "selected": 13,
+      "lost_at_selection": 6,
+      "lost_after_selection": 2,
+      "other_final": 3
+    },
+    "end1": {
+      "questions": 16,
+      "answerable": 12,
+      "targets": 28,
+      "retrieved": 25,
+      "final": 22,
+      "model": 12,
+      "complete": 11,
+      "complete_positive": 7,
+      "passed_ids": [
+        "dev23-04",
+        "dev23-05",
+        "dev23-06",
+        "dev23-07",
+        "dev23-08",
+        "dev23-10",
+        "dev23-11",
+        "dev23-12",
+        "dev23-13",
+        "dev23-15",
+        "dev23-16"
+      ],
+      "refused": 4,
+      "conflict_questions": 2,
+      "conflict_hits": 2,
+      "relevant_links": 22,
+      "links": 52,
+      "claims": 52,
+      "model_claims": 28,
+      "supported": 52,
+      "cited": 52,
+      "retries": 0,
+      "calls": 60,
+      "tokens": 9848,
+      "input": 7898,
+      "output": 1950,
+      "seconds": 49.91067000001567,
+      "first_seconds": 15.005419200002507,
+      "later_median_seconds": 2.8514457999990555,
+      "later_mean_seconds": 2.3270167200008776,
+      "warnings": 0,
+      "not_retrieved": 3,
+      "selected": 22,
+      "lost_at_selection": 3,
+      "lost_after_selection": 0,
+      "other_final": 10
+    }
+  },
+  "oracle": {
+    "questions": 12,
+    "refs": 28,
+    "selected_given_blocks": 22,
+    "sentence": {
+      "before": 23,
+      "after": 23,
+      "generated": 18,
+      "origins": {
+        "model": 22,
+        "extract": 5,
+        "gap": 1
+      }
+    },
+    "atom": {
+      "before": 28,
+      "after": 28,
+      "generated": 20,
+      "origins": {
+        "model": 20,
+        "extract": 8
+      }
+    }
+  },
+  "selection": [
+    {
+      "trial": "select1",
+      "policy": "all",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 19,
+      "complete_positive": 5,
+      "relevant": 22,
+      "links": 468
+    },
+    {
+      "trial": "select1",
+      "policy": "lexical",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 13,
+      "complete_positive": 2,
+      "relevant": 13,
+      "links": 72
+    },
+    {
+      "trial": "select1",
+      "policy": "one",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 9,
+      "complete_positive": 2,
+      "relevant": 9,
+      "links": 36
+    },
+    {
+      "trial": "select1",
+      "policy": "plain",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 16,
+      "complete_positive": 4,
+      "relevant": 16,
+      "links": 72
+    },
+    {
+      "trial": "select1",
+      "policy": "matrix",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 14,
+      "complete_positive": 3,
+      "relevant": 14,
+      "links": 66
+    },
+    {
+      "trial": "select2",
+      "policy": "all",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 19,
+      "complete_positive": 5,
+      "relevant": 22,
+      "links": 461
+    },
+    {
+      "trial": "select2",
+      "policy": "lexical",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 13,
+      "complete_positive": 2,
+      "relevant": 13,
+      "links": 61
+    },
+    {
+      "trial": "select2",
+      "policy": "one",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 14,
+      "complete_positive": 4,
+      "relevant": 14,
+      "links": 31
+    },
+    {
+      "trial": "select2",
+      "policy": "plain",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 16,
+      "complete_positive": 4,
+      "relevant": 16,
+      "links": 61
+    },
+    {
+      "trial": "select2",
+      "policy": "matrix",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 19,
+      "selected": 16,
+      "complete_positive": 4,
+      "relevant": 16,
+      "links": 53
+    },
+    {
+      "trial": "scan1",
+      "policy": "all",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 23,
+      "selected": 23,
+      "complete_positive": 7,
+      "relevant": 27,
+      "links": 398
+    },
+    {
+      "trial": "scan1",
+      "policy": "lexical",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 23,
+      "selected": 16,
+      "complete_positive": 3,
+      "relevant": 16,
+      "links": 62
+    },
+    {
+      "trial": "scan1",
+      "policy": "one",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 23,
+      "selected": 13,
+      "complete_positive": 3,
+      "relevant": 13,
+      "links": 31
+    },
+    {
+      "trial": "scan1",
+      "policy": "plain",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 23,
+      "selected": 19,
+      "complete_positive": 4,
+      "relevant": 19,
+      "links": 62
+    },
+    {
+      "trial": "scan1",
+      "policy": "matrix",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 23,
+      "selected": 20,
+      "complete_positive": 5,
+      "relevant": 20,
+      "links": 56
+    },
+    {
+      "trial": "scan2",
+      "policy": "all",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 24,
+      "selected": 24,
+      "complete_positive": 8,
+      "relevant": 28,
+      "links": 405
+    },
+    {
+      "trial": "scan2",
+      "policy": "lexical",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 24,
+      "selected": 15,
+      "complete_positive": 3,
+      "relevant": 15,
+      "links": 58
+    },
+    {
+      "trial": "scan2",
+      "policy": "one",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 24,
+      "selected": 15,
+      "complete_positive": 3,
+      "relevant": 15,
+      "links": 28
+    },
+    {
+      "trial": "scan2",
+      "policy": "plain",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 24,
+      "selected": 20,
+      "complete_positive": 6,
+      "relevant": 20,
+      "links": 58
+    },
+    {
+      "trial": "scan2",
+      "policy": "matrix",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 24,
+      "selected": 20,
+      "complete_positive": 6,
+      "relevant": 20,
+      "links": 52
+    },
+    {
+      "trial": "scan3",
+      "policy": "all",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 25,
+      "selected": 25,
+      "complete_positive": 9,
+      "relevant": 29,
+      "links": 403
+    },
+    {
+      "trial": "scan3",
+      "policy": "lexical",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 25,
+      "selected": 16,
+      "complete_positive": 3,
+      "relevant": 16,
+      "links": 58
+    },
+    {
+      "trial": "scan3",
+      "policy": "one",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 25,
+      "selected": 17,
+      "complete_positive": 4,
+      "relevant": 17,
+      "links": 28
+    },
+    {
+      "trial": "scan3",
+      "policy": "plain",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 25,
+      "selected": 21,
+      "complete_positive": 6,
+      "relevant": 21,
+      "links": 58
+    },
+    {
+      "trial": "scan3",
+      "policy": "matrix",
+      "answerable": 12,
+      "trials_with_warnings": 0,
+      "retrieved": 25,
+      "selected": 22,
+      "complete_positive": 7,
+      "relevant": 22,
+      "links": 52
+    }
+  ],
+  "writer": [
+    {
+      "file": "small2",
+      "style": "brief",
+      "model_name": "Qwen3-1.7B",
+      "first_in_process": true,
+      "peak_allocated_MiB": 4006,
+      "sentences": 53,
+      "questions": 12,
+      "answerable": 12,
+      "targets": 28,
+      "retrieved": 19,
+      "final": 12,
+      "model": 9,
+      "complete": 2,
+      "complete_positive": 2,
+      "passed_ids": [
+        "dev23-06",
+        "dev23-07"
+      ],
+      "refused": 0,
+      "conflict_questions": 2,
+      "conflict_hits": 2,
+      "relevant_links": 12,
+      "links": 52,
+      "claims": 52,
+      "model_claims": 39,
+      "supported": 52,
+      "cited": 52,
+      "retries": 0,
+      "calls": 12,
+      "tokens": 8504,
+      "input": 7219,
+      "output": 1285,
+      "seconds": 22.134848400004557,
+      "first_seconds": 8.968030399999407,
+      "later_median_seconds": 1.0908636999993178,
+      "later_mean_seconds": 1.1969834545459228,
+      "warnings": 0
+    },
+    {
+      "file": "small2",
+      "style": "faithful",
+      "model_name": "Qwen3-1.7B",
+      "first_in_process": false,
+      "peak_allocated_MiB": 4026,
+      "sentences": 53,
+      "questions": 12,
+      "answerable": 12,
+      "targets": 28,
+      "retrieved": 19,
+      "final": 16,
+      "model": 10,
+      "complete": 4,
+      "complete_positive": 4,
+      "passed_ids": [
+        "dev23-06",
+        "dev23-07",
+        "dev23-10",
+        "dev23-15"
+      ],
+      "refused": 0,
+      "conflict_questions": 2,
+      "conflict_hits": 2,
+      "relevant_links": 16,
+      "links": 53,
+      "claims": 53,
+      "model_claims": 32,
+      "supported": 53,
+      "cited": 53,
+      "retries": 0,
+      "calls": 12,
+      "tokens": 9821,
+      "input": 7908,
+      "output": 1913,
+      "seconds": 21.13036910000301,
+      "first_seconds": 2.051990299998579,
+      "later_median_seconds": 1.8678779000001668,
+      "later_mean_seconds": 1.7343980727276753,
+      "warnings": 0
+    },
+    {
+      "file": "large2",
+      "style": "faithful",
+      "model_name": "Qwen3-8B-NF4",
+      "first_in_process": true,
+      "peak_allocated_MiB": 6920,
+      "sentences": 53,
+      "questions": 12,
+      "answerable": 12,
+      "targets": 28,
+      "retrieved": 19,
+      "final": 16,
+      "model": 13,
+      "complete": 4,
+      "complete_positive": 4,
+      "passed_ids": [
+        "dev23-06",
+        "dev23-07",
+        "dev23-10",
+        "dev23-15"
+      ],
+      "refused": 0,
+      "conflict_questions": 2,
+      "conflict_hits": 2,
+      "relevant_links": 16,
+      "links": 53,
+      "claims": 53,
+      "model_claims": 37,
+      "supported": 53,
+      "cited": 53,
+      "retries": 0,
+      "calls": 12,
+      "tokens": 9956,
+      "input": 7908,
+      "output": 2048,
+      "seconds": 73.33191110000189,
+      "first_seconds": 27.101991499999713,
+      "later_median_seconds": 4.231600700000854,
+      "later_mean_seconds": 4.202719963636562,
+      "warnings": 0
+    }
+  ],
+  "calibration": {
+    "positive": {
+      "n": 28,
+      "status": {
+        "insufficient": 9,
+        "supported": 18,
+        "conflict": 1
+      },
+      "reasons": {
+        "结论中的具名对象未在所属来源中确认": 4,
+        "来源匹配，整句及各项事实均通过原文语义核验": 18,
+        "原文未给出相同设备、子任务或数据集条件": 1,
+        "原文可查，但语义支持未达到阈值": 4,
+        "谓词的否定极性相反": 1
+      },
+      "nli_only": {
+        "0.5": 22,
+        "0.7": 21,
+        "0.8": 21,
+        "0.9": 21,
+        "0.95": 20
+      }
+    },
+    "negated": {
+      "n": 28,
+      "status": {
+        "insufficient": 6,
+        "conflict": 22
+      },
+      "reasons": {
+        "结论中的具名对象未在所属来源中确认": 4,
+        "独立蕴涵模型提示可能矛盾，需对照条件": 21,
+        "原文未给出相同设备、子任务或数据集条件": 1,
+        "原文可查，但语义支持未达到阈值": 1,
+        "谓词的否定极性相反": 1
+      },
+      "nli_only": {
+        "0.5": 0,
+        "0.7": 0,
+        "0.8": 0,
+        "0.9": 0,
+        "0.95": 0
+      }
+    },
+    "swapped": {
+      "n": 28,
+      "status": {
+        "insufficient": 27,
+        "conflict": 1
+      },
+      "reasons": {
+        "结论中的具名对象未在所属来源中确认": 21,
+        "原文未给出相同设备、子任务或数据集条件": 3,
+        "独立蕴涵模型提示可能矛盾，需对照条件": 1,
+        "原文可查，但语义支持未达到阈值": 3
+      },
+      "nli_only": {
+        "0.5": 0,
+        "0.7": 0,
+        "0.8": 0,
+        "0.9": 0,
+        "0.95": 0
+      }
+    }
+  },
+  "lead": {
+    "tasks": 12,
+    "drafts": 28,
+    "retained_text": 2,
+    "supported": 11,
+    "reasons": {
+      "原文未给出相同设备、子任务或数据集条件": 2,
+      "结论中的具名对象未在所属来源中确认": 10,
+      "来源匹配，整句及各项事实均通过原文语义核验": 11,
+      "原文可查，但语义支持未达到阈值": 3,
+      "时间或实验阶段没有同条件依据": 2
+    },
+    "tokens": 5929,
+    "completion_tokens": 621
+  }
+}
