@@ -19,9 +19,12 @@ $env:PAPERLENS_E2E_RUN = 'v22-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
 $env:PAPERLENS_E2E_QUALITY22 = '1'
 npm.cmd run test:e2e -- quality22.spec.ts
 Pop-Location
+.\.venv-agent\Scripts\python.exe -X utf8 studio\tests\audit_quality22.py
 ```
 
 Chrome 在本机单工作线程运行，默认访问 [工作台](http://127.0.0.1:8770/research/)。运行目录为 `.local/agent-browser/<PAPERLENS_E2E_RUN>/`。按 quant、added、forecast、image、energy 查询原始项目 JSON、界面截图、Markdown 导出与 `-links.json` 记录。追加前后的数据留在 `delta.json`。测试会逐条点击综合事实引用，核对证据卡正文和文献归属。每份被引 PDF 至少打开一处定位，比对文件哈希、页码及归一化高亮框。普通章节的引用另做 ID 完整性检查。
+
+离线复核脚本读取原始 PDF 的文本层，对综合引用的正文框外扩 0.6 PDF 点后截取文字。匹配时统一 Unicode 形式并去除空白和标点，记录所选原文是否包含在框内。此检查不验证标点、数学符号、表格或图像。另外比对浏览器点击记录与 Markdown 的运行、结论及证据 ID，结果写入本地 `audit.json`。
 
 机械检查能确认引用链能否回到原件。两篇以上的支持来源可包含已核对引文，模型改写另计。通过按钮和链接断言不能证明回答完整或语义正确，尤其不能证明跨条件比较有效。上述问题的回答质量须另按原文复核。脚本单独记录每次开始运行到显示完成的毫秒数，首轮计时包含创建与上传，追加任务的补传在开始运行之前。
 
