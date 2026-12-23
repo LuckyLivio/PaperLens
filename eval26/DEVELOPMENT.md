@@ -26,3 +26,7 @@ NUM04 在另一组 10 道开发计算题上命中 23/28 项原文事实、0/15 �
 .venv-agent\Scripts\python.exe -B -X utf8 -m eval26.context_audit 26-R04 26-Q01 26-Q02
 .venv-agent\Scripts\python.exe -B -X utf8 -m eval26.development_scores 26-NUM04 26-Q01 26-Q02 26-C01 26-C02
 ```
+
+## 隔离工作台小样本
+
+`26-NATIVE01` 走 2.6 的 FastAPI 上传、真实任务队列、隔离 PostgreSQL 和最终检查点，6/6 完成且无执行错误。严格自动答全 1/6，原文事实 11/18，派生量 0/4；任务阶段平均 43.298 秒，整批墙钟 298.392 秒，按题记录的整卡显存样本最高 9,985 MiB。此次未跑 2.5 同题对照，不用于估计版本收益，也不替代真实浏览器验收。
