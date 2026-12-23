@@ -1,10 +1,16 @@
-# PaperLens Agent 2.4
+# PaperLens Agent 2.5
 
 A local workbench for comparing English papers with traceable model summaries, excerpts and matched measurements. [Chinese guide](README.md) · [Setup](docs/AGENT-SETUP.md) · [Browser walkthrough](studio/README.md) · [2.1 evaluation](artifacts/agent21/test/report.md) · [2.0 experiments](agent_eval/RESULTS.md)
 
 On the configured Windows workstation, double-click **start-agent.cmd** or run **.\start-agent.ps1** with PowerShell 7. Open [Research](http://127.0.0.1:8770/research/), [Reader](http://127.0.0.1:8770/) or [Model lab](http://127.0.0.1:8770/#lab). Stop the combined server from another terminal with **.\stop-agent.ps1**. The original standalone reader is available through **.\start.ps1** on port 8765.
 
 On the configured GPU workstation, double-click [start-strong.cmd](start-strong.cmd) to select local **gpt-oss-20b MXFP4** for new projects. On a new machine follow [setup](docs/AGENT-SETUP.md) first, then run `.\scripts\strong.ps1 -Install` from PowerShell 7. Only final answers, source links and usage counts are exposed. Check the actual writer, elapsed time and fallback notices on each run. The standard launcher keeps the original matrix default. Compare source passages before using generated statements.
+
+**2.5 results and limitations.** Joint reading with per-claim review is the enhanced default. The study compared six local generation strategies with a paired verification control. Under the original automatic criteria, 2.4 and 2.5 completed 14 and 16 of 65 tasks (paired p=0.6875). Mean time with a resident generator fell from 14.83 to 5.84 seconds. Both completed only one of 14 comparisons and none of nine numeric questions. Masked AI review found 5/27 complete for both. Covered targets increased from 21 to 41 of 81, while full citation support fell from 31/35 to 53/75 statements. All three additional live browser cases were incomplete. Inspect original evidence before relying on any conclusion.
+
+[2.5 protocol](eval25/PROTOCOL.md) · [Frozen choice](eval25/CHOICE.md) · [Reproduction](eval25/REPLAY.md) · [Results and failures](eval25/RESULTS.md) · [Raw data](artifacts/agent25/heldout.jsonl.gz) · [Browser review](studio/acceptance-25/first/REVIEW.md)
+
+### 2.4 baseline
 
 [Runtime and GPU setup](docs/AGENT24.md) · [Development checks](eval24/DEVELOPMENT.md) · [Protocol](eval24/PROTOCOL.md) · [Corpus](eval24/heldout/README.md) · [Sealed comparison](eval24/RESULTS.md) · [Browser checks](studio/acceptance-24/README.md)
 

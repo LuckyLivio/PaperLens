@@ -1,10 +1,18 @@
-# PaperLens Agent 2.4
+# PaperLens Agent 2.5
 
 [English](README.en.md) · [单篇工作台说明](README-v1.md) · [架构与复试讲解](docs/AGENT21.md) · [浏览器演示](studio/README.md) · [跨领域实验](general_eval/RESULTS21.md) · [2.0 架构](docs/AGENT.md)
 
 输入中文或英文研究问题，检索公开英文论文、导入 PDF 或复用单篇库的 MinerU 解析。增强模式用本机 gpt-oss-20b 综合带编号的原文证据，普通模式保留 Qwen3-1.7B。可点击引用核查原文页、表格单元或摘要。自动蕴涵检查、同列计算、原文定位分别显示。修订模型句会保留证据并重新核验。支持增删与替换文献、断点恢复和 Markdown、PDF、DOCX、CSV 导出。原有单篇问答、Precision/Hybrid、标注和模型实验室继续可用。
 
-## 2.4 本地增强
+## 2.5 本地增强
+
+运行 `.\start-strong.cmd` 后打开[研究工作台](http://127.0.0.1:8770/research/)。默认联合阅读英文全文候选，逐句复读并独立核验。可在同一工作台使用分篇合并、原句索引和同篇局部修订等实验策略。Trace 显示实际调用、用量与结束原因。对独立蕴涵高度支持而批次复读否决的句子，可手动单独复核，每次运行至多三条，额外成本单列。
+
+**实测适合找证据和写待核草稿。** 在新封存的 34 篇论文、65 题上，2.4 与 2.5 按原标准答全 14 与 16 题，p=0.6875。综述 0→2/14，比较均 1/14，数值均 0/9，缺证拒答均 9/9。常驻推理试验均时 14.83→5.84 秒。独立 AI 匿名核查 27 题，两版均答全 5 题。目标覆盖 21→41/81，但整句支持由 31/35 降至 53/75。另三组真实浏览器任务均未答全。未达到可靠自动综述的目标，使用前请逐句核对原文。
+
+[技术说明和启动](docs/AGENT25.md) · [数据许可](eval25/heldout/README.md) · [正式成绩与失败分析](eval25/RESULTS.md) · [复现](eval25/REPLAY.md) · [原始结果](artifacts/agent25/heldout.jsonl.gz) · [浏览器截图](studio/acceptance-25/first/REVIEW.md) · [附加单句复核](studio/acceptance-25/opinion/README.md)
+
+## 2.4 基线与环境
 
 在本机双击 [start-strong.cmd](start-strong.cmd) 并打开[研究工作台](http://127.0.0.1:8770/research/)。导入有文本层的英文论文，提出比较问题，运行后核对报告中的模型、耗时、出处和缺失项。新机器需先[配置原版环境](docs/AGENT-SETUP.md)，再运行 `.\scripts\strong.ps1 -Install`。增强模式在 RTX 5080 Laptop 上用 CUDA 运行一份本地 MXFP4 权重。服务只发布最终答案和引用，不显示模型思考过程。模型未就绪、写作失败或表格有专用处理时，检查实际执行路径。普通启动保持 2.3 的矩阵默认值。
 
