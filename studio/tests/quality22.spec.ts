@@ -26,7 +26,7 @@ test.beforeEach(async ({page,baseURL})=>{
     if (u.protocol.startsWith('http') && u.origin!==baseURL) errors.push('External origin '+u.origin)
   })
   await page.goto('/research/')
-  await expect(page.locator('.brand')).toContainText('Agent 2.3')
+  await expect(page.locator('.brand')).toContainText('Agent 2.4')
   await expect(page.getByLabel('综合写作')).toBeChecked()
   await expect(page.getByLabel('联网检索')).not.toBeChecked()
   await expect(page.getByLabel('分项综述')).not.toBeChecked()
@@ -101,7 +101,7 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
   await page.getByRole('button',{name:'Markdown',exact:true}).click()
   const path=join(root,name+'.md')
   await (await saveMd).saveAs(path)
-  expect(await readFile(path,'utf8')).toContain('PaperLens Agent 2.3')
+  expect(await readFile(path,'utf8')).toContain('PaperLens Agent 2.4')
 }
 
 async function run(page:Page,name:string,topic:string,ids:string[],initial=false) {

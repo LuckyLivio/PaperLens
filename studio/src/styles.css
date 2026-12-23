@@ -154,7 +154,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .activity { color:var(--accent); background:var(--tint); border-radius:7px; padding:8px 12px; margin-bottom:16px; font-size:13px }
 .eyebrow { font-weight:520; letter-spacing:.02em }
 .article-heading { margin:26px 0 12px }
-.synthesis { background:var(--base); border-left:3px solid #93a4df; padding:10px 14px; margin:0 0 18px; font-size:13px; color:#404e68 }
+.synthesis { background:var(--base); border-left:3px solid #93a4df; padding:10px 14px; margin:0 0 18px; font-size:13px; color:#404e68; white-space:pre-line }
 .report-stats { color:#4c6089; display:flex; align-items:center; gap:8px; font-size:13px; margin:-6px 0 24px }
 .report-stats button { margin-left:auto }
 .report-section { padding-top:21px; margin-top:16px; border-top:1px solid var(--line) }

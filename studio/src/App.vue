@@ -3,7 +3,7 @@ import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { ArrowUpRight, BookOpen, FlaskConical, LoaderCircle, Microscope, TriangleAlert, X } from '@lucide/vue'
 import Home from './Home.vue'
 import Workspace from './Workspace.vue'
-import { api, inFlight, message, type Project, type Run, type Summary } from './api'
+import { api, inFlight, message, type Project, type Run, type Summary, type Enhancement } from './api'
 
 function outsideMenu(event: Event) {
   document.querySelectorAll<HTMLDetailsElement>('details.options[open],details.downloads[open]').forEach(menu => {
@@ -16,6 +16,7 @@ const loading = ref(false)
 const busy = ref('')
 const error = ref('')
 const disconnected = ref(false)
+const enhancement = ref<Enhancement>({ available:false, default:false, model:'', info:'' })
 let epoch = 0
 
 async function route() {
@@ -26,13 +27,14 @@ async function route() {
   disconnected.value = false
   error.value = ''
   try {
-    if (id) {
-      const data = await api.project(id)
-      if (epoch === current) project.value = data
-    } else {
-      const data = await api.list()
-      if (epoch === current) list.value = data
-    }
+    const capability = api.enhancement().catch(e => ({
+      available:false, default:false, model:'', info:'无法读取本地增强配置。'+message(e),
+    }))
+    const [data, config] = await Promise.all([id ? api.project(id) : api.list(), capability])
+    if (epoch !== current) return
+    enhancement.value = config
+    if (Array.isArray(data)) list.value = data
+    else project.value = data
   } catch (e) {
     if (epoch === current) error.value = message(e)
   } finally {
@@ -133,7 +135,7 @@ function launch(args: Run, files: File[], reader:string[], title?: string) {
         <g stroke="white" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
           <path d="M7 12l10-5 10 5-10 5zM7 17l10 5 10-5M7 22l10 5 10-5"/>
         </g>
-      </svg>PaperLens <small>Agent 2.3</small>
+      </svg>PaperLens <small>Agent 2.4</small>
     </a>
     <nav>
       <a href="#" aria-current="page"><Microscope/>深度研究</a>
@@ -150,6 +152,6 @@ function launch(args: Run, files: File[], reader:string[], title?: string) {
     <button aria-label="关闭提示" @click="error=''"><X/></button>
   </div>
   <div v-if="loading" class="placeholder"><LoaderCircle class="spin"/>读取项目中</div>
-  <Workspace v-else-if="project" :key="project.id" :project="project" :busy="!!busy" :save="save" :upload="upload"/>
-  <Home v-else :list="list" :busy="!!busy" @launch="launch"/>
+  <Workspace v-else-if="project" :key="project.id" :project="project" :busy="!!busy" :enhancement="enhancement" :save="save" :upload="upload"/>
+  <Home v-else :list="list" :busy="!!busy" :enhancement="enhancement" @launch="launch"/>
 </template>

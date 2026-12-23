@@ -4,7 +4,7 @@ import {
   Activity, ArrowLeft, BookOpen, ChartColumn, ChevronDown, Download, FilePlus2, FileText, History, ListChecks,
   LoaderCircle, Network, Pause, PanelLeft, PanelRight, Play, RotateCw, Square, Table2, X,
 } from '@lucide/vue'
-import { api, dateTime, settingsFor, inFlight, isLocked, nodeName, states, type Control, type PdfTarget, type Paper, type Project } from './api'
+import { api, dateTime, settingsFor, inFlight, isLocked, nodeName, states, type Control, type PdfTarget, type Paper, type Project, type Enhancement } from './api'
 import Scope from './Scope.vue'
 import Inspector from './Inspector.vue'
 import Report from './Report.vue'
@@ -14,7 +14,7 @@ import ReaderPicker from './ReaderPicker.vue'
 const PdfDialog = defineAsyncComponent(() => import('./PdfDialog.vue'))
 const Visualization = defineAsyncComponent(() => import('./Visualization.vue'))
 const props = defineProps<{
-  project: Project; busy: boolean
+  project: Project; busy: boolean; enhancement:Enhancement
   save: (label: string, request: () => Promise<Project | void>) => Promise<boolean | undefined>
   upload: (id: string, files: File[]) => Promise<Project | undefined>
 }>()
@@ -134,7 +134,7 @@ async function revise(cid: string, text: string, insight = false) {
         <div class="head"><h2><BookOpen/>研究范围</h2><button class="mobile" aria-label="收起计划" @click="panel=''"><X/></button></div>
         <fieldset :disabled="locked">
           <textarea rows="4" maxlength="512" v-model="topic" aria-label="继续提问或修改范围"/>
-          <Scope v-model="options"/>
+          <Scope v-model="options" :enhancement="enhancement"/>
           <label v-if="project.sections.length" class="full"><input type="checkbox" v-model="full"/>全量重新生成</label>
         </fieldset>
         <div class="row controls">

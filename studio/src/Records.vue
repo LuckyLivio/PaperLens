@@ -67,7 +67,7 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
           <EvidenceMatrix :project="revision" :matrix="revision.matrix" archived/>
         </details>
         <Insights :project="revision" archived/>
-        <p>{{ revision.synthesis }}</p>
+        <p class="synthesis" v-if="revision.synthesis">{{ revision.synthesis }}</p>
         <section v-for="s in revision.sections" :key="s.id">
           <h3>{{ s.title }} · v{{ s.version }}</h3>
           <div v-for="c in revision.claims.filter(c => s.claim_ids.includes(c.id))" :key="c.id">

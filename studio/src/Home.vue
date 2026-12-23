@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { ArrowRight, ArrowUpRight, BookCopy, FileText, FolderClock, FolderPen, LoaderCircle, Paperclip, Search, X } from '@lucide/vue'
-import { access, api, dateTime, defaults, message, states, type LibraryItem, type ReaderItem, type Run, type Summary } from './api'
+import { access, api, dateTime, defaults, message, states, type LibraryItem, type ReaderItem, type Run, type Summary, type Enhancement } from './api'
 import Scope from './Scope.vue'
 import ReaderPicker from './ReaderPicker.vue'
 
-const props = defineProps<{ list: Summary[]; busy: boolean }>()
+const props = defineProps<{ list: Summary[]; busy: boolean; enhancement:Enhancement }>()
 const emit = defineEmits<{ launch: [Run, File[], string[], string?] }>()
-const settings = ref(defaults())
+const settings = ref(defaults(props.enhancement))
 const files = ref<File[]>([])
 const reader = ref<ReaderItem[]>([])
 const topic = ref('')
@@ -82,7 +82,7 @@ function choose(doc:ReaderItem) {
         <input ref="input" hidden type="file" accept="application/pdf,.pdf" multiple @change="add(input!.files)"/>
         <button class="secondary" @click="input?.click()"><Paperclip/>导入 PDF</button>
         <ReaderPicker :locked="busy" creating @add="choose"/>
-        <Scope v-model="settings"/>
+        <Scope v-model="settings" :enhancement="enhancement"/>
         <button class="primary" :disabled="!canRun || busy" @click="launch">开始研究<ArrowRight/></button>
       </div>
     </div>

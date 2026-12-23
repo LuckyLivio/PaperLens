@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { Globe2, HardDrive, NotebookPen, SlidersHorizontal } from '@lucide/vue'
-import { sourceNames, type Settings } from './api'
+import { sourceNames, type Settings, type Enhancement } from './api'
+defineProps<{enhancement:Enhancement}>()
 const settings = defineModel<Settings>({ required: true })
-function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix') {
+function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'strong') {
   const s = settings.value
   if (!s.generative) s.review = s.quality = s.matrix = false
   else if (changed==='review' && s.review) s.quality = s.matrix = false
+  else if (changed==='strong' && s.strong) { s.quality = s.matrix = true; s.review = false }
   else if (changed==='matrix' && s.matrix) { s.quality = true; s.review = false }
   else if (changed==='quality') {
     if (s.quality) s.review = false
     else s.matrix = false
   }
+  if (!s.matrix) s.strong=false
 }
 </script>
 
@@ -32,7 +35,7 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix') {
         <Globe2 v-if="settings.online"/><HardDrive v-else/>联网检索
       </label>
       <details class="options" @keydown.esc="($event.currentTarget as HTMLDetailsElement).open=false">
-        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.matrix ? ' · 矩阵' : '' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
+        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.strong ? ' · 本地增强' : settings.matrix ? ' · 矩阵' : '' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
         <div class="option-body">
           <label>证据排序
             <select v-model="settings.ranker">
@@ -48,6 +51,14 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix') {
             <input type="checkbox" v-model="settings.matrix" :disabled="!settings.generative"
               @change="syncWritingOptions('matrix')"/>2.3 证据矩阵
           </label>
+          <div class="enhancement">
+            <label title="使用本地增强模型，同时启用证据矩阵和逐事实核验。取消后沿用 2.3。">
+              <input type="checkbox" v-model="settings.strong" :disabled="!settings.generative || (!enhancement.available && !settings.strong)"
+                @change="syncWritingOptions('strong')"/>2.4 本地增强
+            </label>
+            <small>{{ enhancement.available ? enhancement.model : '暂不可用' }}</small>
+            <small v-if="enhancement.info">{{ enhancement.info }}</small>
+          </div>
         </div>
       </details>
     </div>
@@ -61,3 +72,9 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix') {
     </div>
   </section>
 </template>
+
+<style scoped>
+.enhancement { border-top:1px solid var(--line); padding-top:8px; max-width:205px }
+.enhancement small { margin-left:20px; white-space:normal; line-height:1.5 }
+.scope .option-body { max-height:min(370px,56vh); overflow:auto }
+</style>

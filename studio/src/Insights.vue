@@ -92,6 +92,14 @@ function locatorText(item: Insight) {
 </script>
 
 <template>
+  <div v-if="project.strong?.status" class="enhancement-result" :class="project.strong.status">
+    <span class="tag" :class="project.strong.status==='ready' ? 'supported' : 'insufficient'">
+      {{ project.strong.status==='ready' ? '本地增强' : '增强已回退' }}
+    </span>
+    <span>{{ project.strong.model }}</span>
+    <span v-if="Number.isFinite(project.strong.seconds)">{{ project.strong.seconds.toFixed(1) }} 秒</span>
+    <small v-if="project.strong.info">{{ project.strong.info }}</small>
+  </div>
   <section v-if="items.length || unresolved.length" class="insights" aria-label="综合研究结论">
     <div v-if="items.length" class="head">
       <h2><Combine/>综合结论</h2>
@@ -190,6 +198,10 @@ function locatorText(item: Insight) {
 </template>
 
 <style scoped>
+.enhancement-result { display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; margin:10px 0;
+  font-size:12px; color:var(--muted); overflow-wrap:anywhere }
+.enhancement-result small { flex-basis:100%; white-space:pre-line }
+.enhancement-result.fallback small { color:#8b4d18 }
 .insights { margin:18px 0 26px }
 .insights h2 { font-size:16px }
 .insights h2 svg { color:var(--accent) }

@@ -20,6 +20,8 @@ export const nodeName = (name: string) => ({
 } as Record<string,string>)[name] || name
 export type Status = keyof typeof states
 export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
+export type Enhancement = { available:boolean; model:string; info:string; default:boolean }
+export type EnhancementResult = { model:string; seconds:number; status:'ready'|'fallback'; info:string }
 export type Settings = {
   online: boolean
   adaptive: boolean
@@ -27,6 +29,7 @@ export type Settings = {
   generative: boolean
   quality: boolean
   matrix: boolean
+  strong: boolean
   review: boolean
   ranker: 'paperrank' | 'bm25'
   sources: (keyof typeof sourceNames)[]
@@ -104,6 +107,7 @@ export type Project = Summary & {
   error: string; plan: string[]; run_id: string; settings: Settings
   papers: Paper[]; evidence: Evidence[]; claims: Claim[]; charts: Chart[]
   insights?: Insight[]; gaps?: string[]; matrix?: Matrix | null
+  strong?: EnhancementResult | null
   sections: { id: string; title: string; claim_ids: string[]; version: number }[]
   comparison: ({ paper_id: string } & Record<keyof typeof dimensions, string>)[]
   trace: { node: string; run_id: string; detail: string; ms: number; tokens: number; cost: number | null; at: string }[]
@@ -112,8 +116,9 @@ export type Project = Summary & {
   warnings: string[]; synthesis?: string; active_node?: string; provider?: string; attempted?: string[]
 }
 
-export function defaults(): Settings {
-  return { online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
+export function defaults(enhancement?:Enhancement): Settings {
+  const strong = enhancement?.available===true && enhancement.default===true
+  return { online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true, strong, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
 }
 export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
@@ -122,6 +127,7 @@ export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const quality = generative && p.settings?.quality === true
   const matrix = quality && p.settings?.matrix === true
   return { online, adaptive, model, ranker, sources:[...sources], generative, quality, matrix,
+    strong:matrix && p.settings?.strong===true,
     review:generative && !quality && p.settings?.review===true }
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
@@ -155,6 +161,7 @@ async function json<T>(url: string, options?: RequestInit): Promise<T> {
   return (await request(url, options)).json()
 }
 export const api = {
+  enhancement: () => json<Enhancement>('/api/research/strong', { signal:AbortSignal.timeout(5000) }),
   list: () => json<Summary[]>('/api/research/projects'),
   library: () => json<LibraryItem[]>('/api/research/library'),
   reader: () => json<ReaderItem[]>('/api/research/reader'),

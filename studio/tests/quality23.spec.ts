@@ -5,7 +5,7 @@ import { insightVerdict, type Project } from '../src/api'
 import { browserFiles, timeout } from './qualityBrowser'
 
 const {root, save, capture, file, inspectPdf, identify, digest} = browserFiles('23')
-const mode = {matrix:true,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
+const mode = {strong:false,matrix:true,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
 const questions = {
   survey:'Compare the three Gaussian splatting studies. How do their methods address camera alignment, tracking and mapping, or adaptive densification?',
   video:'Do F-16 and ∞-Video both use the same fixed 16 FPS setting? Compare their approaches to retaining temporal information and assess whether this is a matched comparison.',
@@ -24,12 +24,14 @@ test.beforeEach(async ({page,baseURL})=>{
     if (u.protocol.startsWith('http') && u.origin!==baseURL) errors.push('External origin '+u.origin)
   })
   await page.goto('/research/')
-  await expect(page.locator('.brand')).toContainText('Agent 2.3')
+  await expect(page.locator('.brand')).toContainText('Agent 2.4')
   await expect(page.getByLabel('综合写作')).toBeChecked()
   await expect(page.getByLabel('联网检索')).not.toBeChecked()
   await expect(page.getByLabel('分项综述')).not.toBeChecked()
   await expect(page.getByLabel('自适应检索')).not.toBeChecked()
   await page.locator('.options summary').click()
+  const strong=page.getByLabel('2.4 本地增强')
+  if (await strong.isChecked()) await strong.uncheck()
   await expect(page.getByLabel('2.3 证据矩阵')).toBeChecked()
   await expect(page.getByLabel('证据排序')).toHaveValue('paperrank')
   await expect(page.getByLabel('本地模型规划')).not.toBeChecked()
@@ -177,7 +179,7 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
     await expect(page.locator('.toast')).toHaveCount(0)
   }
   const md=await readFile(join(root,name+'.md'),'utf8')
-  expect.soft(md).toContain('PaperLens Agent 2.3')
+  expect.soft(md).toContain('PaperLens Agent 2.4')
   expect.soft(md).toContain('证据矩阵')
   expect.soft(md).toContain(p.run_id)
   console.log(name,'downloaded Markdown, CSV, DOCX and PDF')
