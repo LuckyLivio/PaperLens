@@ -93,3 +93,10 @@ def test_attribution_of_repeated_object():
     row["text"] = "AAA outputs motor commands, while BBB generates motor commands from visual goals."
     row["passages"] = ["AAA computes motor commands.", "BBB generates motor commands."]
     assert not review.cross_assigned(row, owners)
+
+
+def test_malformed_extract_is_not_a_finding():
+    assert not review.complete_excerpt("Previous work has focused on the same network architec-")
+    assert not review.complete_excerpt("One approach to learning from data")
+    assert not review.complete_excerpt("Figure 4. Model training conditions.")
+    assert review.complete_excerpt("We report retrieval performance across four datasets.")

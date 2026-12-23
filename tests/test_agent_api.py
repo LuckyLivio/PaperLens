@@ -237,3 +237,37 @@ def test_network_failure_is_visible(api, monkeypatch):
     assert any("TimeoutError" in s for s in data["warnings"])
     assert not data["papers"] and not data["claims"] and not data["charts"]
     assert data["budget"]["retries"] <= 1
+
+
+@pytest.mark.skipif(os.getenv("PAPERLENS_SYNTHESIS_E2E") != "1", reason="requires local Qwen, NLI and PDF inputs")
+def test_live_cross_paper_edit_and_reuse(api):
+    """A deliberately unsupported edit must not inherit the original verdict or alter history."""
+    route = new(api, "How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?")
+    for name in ("BLEURT.pdf", "COMET.pdf"):
+        upload(api, route, name)
+    settings = {"ranker": "paperrank", "generative": True, "review": True}
+    api.post(route + "/run", json=settings).raise_for_status()
+    first = wait(api, route)
+    assert first["budget"]["completion_tokens"] > 0
+    model = [i for i in first["insights"] if i["origin"] == "model"]
+    assert len(model) > 1 and not first["warnings"]
+    joint = next(i for i in model if len(i["dependencies"]) == 2)
+    path = route + "/insights/" + joint["id"]
+    edited_text = joint["text"] + " The methods achieved exactly 987654321% accuracy."
+    for invalid in ({"text": "   "}, {"text": "x" * 651}, {"text": edited_text, "evidence_ids": []}):
+        assert api.patch(path, json=invalid).status_code == 422
+    edited = api.patch(path, json={"text": edited_text}).raise_for_status().json()
+
+    def find(project):
+        return next(i for i in project["insights"] if i["id"] == joint["id"])
+
+    current = find(edited)
+    assert current["locator"] and current["edited"] and current["status"] == "conflict"
+    assert current["version"] == joint["version"] + 1 and current["evidence_ids"] == joint["evidence_ids"]
+    archive = api.get(route + "/revisions/" + first["run_id"]).raise_for_status().json()
+    assert find(archive)["text"] == joint["text"] and "edited" not in find(archive)
+    api.post(route + "/run", json=settings).raise_for_status()
+    again = wait(api, route)
+    assert again["budget"]["tokens"] == 0
+    assert find(again)["text"] == edited_text and find(again)["status"] == "conflict"
+    assert find(again)["version"] == current["version"]
