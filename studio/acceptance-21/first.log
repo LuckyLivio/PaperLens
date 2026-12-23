@@ -1,0 +1,16 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test synthesis.spec.ts
+
+
+Running 2 tests using 1 worker
+
+(node:25288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+before 52b9a4fa82994edbbbfadffcfb531781 6048fc389e1d46079668c1e3af8e41d5 completed papers 2 insights 2 tokens 268
+retrieved 52b9a4fa82994edbbbfadffcfb531781 97e54dd8bf3b4f2b9676464bd31bc704 completed papers 3 insights 5 tokens 408
+  ok 1 tests\synthesis.spec.ts:150:1 › cross-paper synthesis from an incomplete collection, public retry and table audit (30.5s)
+translation c34ca8d27d8949fd9279b30ad9ee85e6 ed01c3ca7606423a9c2ecca9e150c81d completed papers 2 insights 3 tokens 3106
+  ok 2 tests\synthesis.spec.ts:177:1 › cross-domain technical question on translation metrics (11.4s)
+
+  2 passed (42.5s)

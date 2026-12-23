@@ -1,4 +1,4 @@
-# PaperLens Agent 2.0 工作区
+# PaperLens Agent 2.1 工作区
 
 [本地研究首页](http://127.0.0.1:8770/research/) · [单篇工作台](http://127.0.0.1:8770/) · [模型实验室](http://127.0.0.1:8770/#lab)
 
@@ -23,14 +23,50 @@ $env:PAPERLENS_E2E_URL = 'http://127.0.0.1:8770'
 $env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
 $env:PAPERLENS_LIVE = '1'
 $env:PAPERLENS_E2E_MODEL = '1'
-npm.cmd run test:e2e
+npm.cmd run test:e2e -- research.spec.ts
 if ($LASTEXITCODE -eq 0) { node tests/summary.mjs }
 Pop-Location
 ```
 
 默认在 Chrome 以 1500 × 950 视口串行执行，使用 PaperRank 和确定性规划。设置 PAPERLENS_E2E_MODEL=1 后，第二项研究还会实际调用本地模型进行规划并检查 token 用量。可用进程变量 `PAPERLENS_BROWSER=msedge` 改用 Edge，或用 `PAPERLENS_E2E_RANKER=bm25` 改用 BM25 做本地测试。每次验收在 `.local/agent-browser/<PAPERLENS_E2E_RUN>/` 保存实际 API 快照、浏览器截图及下载文件。这个目录包含引文与运行标识，不应整体提交或分享。
 
-## 现场演示
+## 2.1 综合研究与验收
+
+新项目默认开启综合写作，规划、联网检索和自适应检索分别控制。关闭综合写作可使用原有逐篇摘录流程。2.0 旧项目缺少写作字段时保持关闭。未开联网时自适应检索仅在项目内扩大候选范围。
+
+1. 输入「在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？」导入 SAM 与 MobileSAM，开启自适应检索，保持离线。检查未解决的问题和 Trace 的补证记录。
+2. 在同一项目启用联网，只选择 arXiv，点击**更新研究**。核对 Trace 中的请求、缓存、全文获取和后续核验。若未获取全文，可切回离线并手动导入 EdgeSAM，重新运行。手动补充的结果单独记录。
+3. 点击综合结论的方括号编号，右侧查看文献、页码、表格和标注。点击数值或图表下的**原表**，橙色框标出该值，蓝色框标出行名和列标题。原文定位、自动核验状态和语义支持分分别展示。高分依然需要复核实验条件。
+4. 检查图谱和研究记忆。另开项目导入三篇论文，再在新浏览器会话移除含关键表格的论文，重新运行，检查当前结论和历史版本。自动化仅在测试新建的项目上移除材料。
+5. 使用两篇新的公开论文，离线提问 `How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?`。核查引文是否真正回答了预训练与人工评分的作用。
+
+在仓库根目录准备[五份固定输入](tests/synthesis-sources.json)。三个预印本用于本机研究，勿直接分发 PDF、原文截图和含原文的导出。翻译评价组采用 [Sellam 等的 BLEURT](https://aclanthology.org/2020.acl-main.704/) 与 [Rei 等的 COMET](https://aclanthology.org/2020.emnlp-main.213/)。两篇按 [ACL 的许可说明](https://aclanthology.org/faq/copyright/)使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。工作台对公开原文提取、整理、重新排版，截图保留实际输出。
+
+```powershell
+.\.venv-agent\Scripts\python.exe -m scripts.agent_table_demos
+Push-Location studio
+node tests/fetch-translation.mjs
+$env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
+$env:PAPERLENS_E2E_SYNTHESIS = '1'
+$env:PAPERLENS_LIVE = '1'
+# 本机仍保有 2.0 验收快照和原数据库时可选
+$env:PAPERLENS_E2E_LEGACY = 'verification'
+npm.cmd run test:e2e -- compat.spec.ts synthesis.spec.ts
+Pop-Location
+if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.py }
+```
+
+验收需先启动本地服务及模型。未设置 `PAPERLENS_E2E_LEGACY` 时跳过旧数据库只读检查。导出审计读取 PDF、DOCX、Markdown 中的运行、综合结论和引文 ID，核对 CSV 中的证据集合、引文映射和核验状态。在 `.local/agent-browser/<PAPERLENS_E2E_RUN>/` 生成 `audit.json`，与原始文件一起保留。本测试衡量软件流程与出处一致性，回答质量需单独评判。
+
+### 首轮复核发现的问题
+
+[首轮终端记录](acceptance-21/first.log)与[审计明细](acceptance-21/first.json)保留了两项工作流的初次结果，标签为 `v21-first`。首轮尚未加入移除与跨会话专项。手机组联网更新命中一次 MCP 检索缓存，取到一份全文。对照 [Zhou 等的 EdgeSAM v3](https://arxiv.org/abs/2312.06660v3) 第 7 页表 1 和第 8 页表 3，iPhone 14 上分别为 38.7 和 4.9 FPS，COCO 中心点提示下分别为 48.0 和 50.9 mIoU。模型综合句的多组数值与表格相符，但语义模型给出潜在冲突。三条单独的计算结论通过了对应原表核对。原始截图保存为 `speed-cell.png`、`quality-cell.png`。
+
+[翻译评价组首轮截图](acceptance-21/first-translation.png)中，自动核验通过了三条陈述。实际对照 [BLEURT 第 7 页](https://aclanthology.org/2020.acl-main.704.pdf#page=7)，三分之一 WebNLG 数据描述另一项数据到文本任务中的基线，没有支撑机器翻译评价中的预训练要求。首条语义支持分 0.97857 仍发生误判，不能用作正确率。[COMET 第 1 页](https://aclanthology.org/2020.emnlp-main.213.pdf#page=1)说明了跨语言预训练与多类人工判断的训练方式，首轮回答侧重基准比较，未充分解释机制。
+
+## 2.0 逐篇摘录与增量研究演示
+
+以下示例请关闭**综合写作**以复现原版流程。
 
 1. 在研究首页输入 `Compare dense passage retrieval and late interaction for passage ranking.`，导入 DPR.pdf 与 ColBERTv2.pdf。保持本地模式并开始。左侧展示实际任务规划、节点和预算。点击正文中方括号编号，在右侧核对出处，再点击 **定位原文**。页面高亮对应 PDF 文本块，句级高亮可在右侧核对。切换 **文献比较**、**图表** 和 **证据图谱**。有依据的来源统计按不同证据计数，不能据此判断论文性能排名。
 2. 新开项目，输入 `How do BERT and SciBERT pretrain language models for scientific text?`，导入 BERT.pdf 和 SciBERT.pdf。检查**编辑**和**保存并核验**，修改会触发后端检查。使用**重做本节**刷新一篇论文的章节。在**研究记忆**打开任务完成时的快照，查看引文及原证据。运行快照和后续手动修改分别保留。
@@ -45,7 +81,7 @@ Pop-Location
 - 标签页刷新恢复已提交项目与运行状态。未保存的编辑框文本不会写入浏览器持久缓存。已完成任务的历史快照按运行 ID 读取，可从历史引用打开对应版本的 PDF 页面。
 - 在不超过 1060 像素的视口，用项目栏左右分栏按钮展开计划和证据。桌面三栏适合现场演示。
 
-## 2026-12-23 Chrome 验收
+## 2.0 Chrome 验收记录（2026-12-23）
 
 [原始终端日志](acceptance/playwright.log)记录 6 项连续通过，用时 37.7 秒，单浏览器串行执行。运行标签为 `verification`，在 PowerShell 设置 `PAPERLENS_LIVE=1`、`PAPERLENS_E2E_MODEL=1`。[运行摘要](acceptance/summary.json)来自后端快照，包含项目、运行、节点、调用、token、各节版本、引用状态和文件摘要。原始快照、导出文件和更多截图保留于 `.local/agent-browser/verification/`。这些示例仅用于检查工作流，不能替代独立测试集。
 

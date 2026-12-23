@@ -1,0 +1,360 @@
+{
+  "local_directory": ".local/agent-browser/v21-first",
+  "snapshots": {
+    "before": {
+      "id": "52b9a4fa82994edbbbfadffcfb531781",
+      "run_id": "6048fc389e1d46079668c1e3af8e41d5",
+      "updated_at": "2026-12-23T08:27:12.065401+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 5,
+        "tokens": 268,
+        "elapsed": 15.022620100000495,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 47
+      },
+      "gaps": [
+        "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+      ],
+      "sha256": "a8e643570321cf3927d4a79e0b8469674de5d555eea8829962f97b82b18f7da4",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 37,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "gap",
+          "status": "insufficient",
+          "locator": false,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [],
+          "text": "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.98677,
+          "version": 1,
+          "evidence_ids": [
+            "b9bc120678f3093263630213"
+          ],
+          "text": "The method contribution is to introduce a foundation model for segmentation with three components: a promptable segmentation task, a segmentation model (SAM) for data annotation and zero-shot transfer, and a data engine for collecting SA-1B."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 1 条 · 复用 0 条 · 268 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 37 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 0 条 · 缺口 1 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "retrieved": {
+      "id": "52b9a4fa82994edbbbfadffcfb531781",
+      "run_id": "97e54dd8bf3b4f2b9676464bd31bc704",
+      "updated_at": "2026-12-23T08:27:18.439672+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": true,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 6,
+        "tokens": 408,
+        "elapsed": 4.947623600001862,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 98
+      },
+      "gaps": [],
+      "sha256": "a1fb4df6d9ae990da32341f5eabfb775f03963ac76d525fcbd0bcf0698a1f4be",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "aee20aa1fde6dc5b10fcd202",
+          "source": "arxiv",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 58,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "conflict",
+          "locator": true,
+          "nli": 0.00465,
+          "version": 2,
+          "evidence_ids": [
+            "d0bf42d9b33784dd807f0aad",
+            "e22ee1e296d3e00a80af6ad7",
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "EdgeSAM 在 iPhone 14 上的 FPS 为 38.7，比 MobileSAM 的 4.9 快，但 COCO / Center mIoU 下 EdgeSAM 的 mIoU 为 48.0，低于 MobileSAM 的 50.9，且 SA-1K / Box mIoU 下 EdgeSAM 的 mIoU 为 83.0，高于 MobileSAM 的 82.0。"
+        },
+        {
+          "id": "c6c097a7f362da880453fbe1",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "d0bf42d9b33784dd807f0aad"
+          ],
+          "text": "FPS / iPhone 14 条件下，EdgeSAM 为 38.7，MobileSAM 为 4.9，EdgeSAM 更快。"
+        },
+        {
+          "id": "94a7b4497e211a3f19cbc3ea",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "e22ee1e296d3e00a80af6ad7",
+            "d0bf42d9b33784dd807f0aad",
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "COCO / Center · mIoU 条件下，EdgeSAM 为 48.0，MobileSAM 为 50.9，MobileSAM 得分更高。该条件提供了反例，速度优势不保证更高的精度。"
+        },
+        {
+          "id": "f7724039927bb413ed492084",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "SA-1K / Box · mIoU 条件下，EdgeSAM 为 83.0，MobileSAM 为 82.0，EdgeSAM 得分更高。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.98677,
+          "version": 1,
+          "evidence_ids": [
+            "b9bc120678f3093263630213"
+          ],
+          "text": "The method contribution is to introduce a foundation model for segmentation with three components: a promptable segmentation task, a segmentation model (SAM) for data annotation and zero-shot transfer, and a data engine for collecting SA-1B."
+        }
+      ],
+      "steps": [
+        "先核验已有来源，再对未解决的条件发起定向检索",
+        "paperrank · 37 条 · 0 篇重排 · 2 篇复用",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 0 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "MCP literature_search · EdgeSAM · 0 请求 · 1 缓存 · 1 新文献 · 1 次 open_pdf",
+        "paperrank · 58 条 · 3 篇重排 · 0 篇复用",
+        "模型写作 1 条 · 复用 1 条 · 408 tokens",
+        "已定位 5 条 · 语义核验 1 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "translation": {
+      "id": "c34ca8d27d8949fd9279b30ad9ee85e6",
+      "run_id": "ed01c3ca7606423a9c2ecca9e150c81d",
+      "updated_at": "2026-12-23T08:27:32.187531+00:00",
+      "status": "completed",
+      "topic": "How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 6,
+        "tokens": 3106,
+        "elapsed": 7.745124799999758,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 277
+      },
+      "gaps": [],
+      "sha256": "abde463e302f1907af628b6e12bafe71c6ed4f1055a4586fa4a46884357a25b6",
+      "papers": [
+        {
+          "id": "eb1e72dd696858aa5dc5daf9",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "b852d8db07905ed912366d06",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 39,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.97857,
+          "version": 2,
+          "evidence_ids": [
+            "a9f40d6db71abd58d247436d",
+            "3827e0c7ba3d5bb4433af5f0",
+            "ac9c6df37adc2c869cf1e166",
+            "6c9d6ba1d2b87b883f4a5dbb",
+            "562f0d4a38f786d25d935dcb",
+            "a458c05a03ef7ef5f4043e3a"
+          ],
+          "text": "BLEURT and COMET use pretraining and human judgments by leveraging the WMT 2019 Metrics Shared Task setup to evaluate machine translation, with COMET achieving state-of-the-art correlation with human judgments, while BLEURT is evaluated on three data-to-text tasks using a pretraining approach that requires a third of the WebNLG data."
+        },
+        {
+          "id": "25aa79e4db9bbc97b565befe",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.98329,
+          "version": 2,
+          "evidence_ids": [
+            "a9f40d6db71abd58d247436d",
+            "3827e0c7ba3d5bb4433af5f0",
+            "ac9c6df37adc2c869cf1e166"
+          ],
+          "text": "The relevant finding is that COMET uses pretraining and human judgments to evaluate machine translation by comparing its results with state-of-the-art metrics like BLEURT and BERTSCORE, using the WMT 2019 metrics setup."
+        },
+        {
+          "id": "f1a025af2a55f5ea015c3135",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.95083,
+          "version": 2,
+          "evidence_ids": [
+            "6c9d6ba1d2b87b883f4a5dbb",
+            "562f0d4a38f786d25d935dcb",
+            "a458c05a03ef7ef5f4043e3a"
+          ],
+          "text": "BLEURT uses pretraining and human judgments to evaluate machine translation by leveraging a third of the WebNLG data to compare with baselines and assessing agreement between BLEURT and human ratings."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 3 条 · 复用 0 条 · 1052 tokens",
+        "已定位 3 条 · 语义核验 3 条 · 缺口 2 项",
+        "补证 · 陈述省略了原文的不确定性 / 原文可查，但语义支持未达到阈值 · 查询 BLEURT",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 39 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 3 条 · 复用 0 条 · 2054 tokens",
+        "已定位 3 条 · 语义核验 3 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    }
+  },
+  "inputs": {},
+  "exports": {
+    "synthesis": {
+      "pdf_pages": 7,
+      "csv_records": 91,
+      "verified_distinct_citations": 10,
+      "sha256": {
+        "csv": "15fc11a265cff97a8ec005702e621b1dad82abd322ea10f5306108ef3fc1d902",
+        "md": "670d91e96ea2b43094badd04164397a729bb09c3f54b246d8cd63ca81b6be524",
+        "pdf": "7e965d3dc95c745117e81500c53c13e8a5bd34298a53380baad9cb0bc90048ce",
+        "docx": "557eadf2027cadab8d651c3b0ec5c430de4e25303ec369bb406421407be86fac"
+      }
+    },
+    "translation": {
+      "pdf_pages": 5,
+      "csv_records": 58,
+      "verified_distinct_citations": 9,
+      "sha256": {
+        "csv": "68b735b0074836507bf5d32ac7d91c140e483daf10c6642aec9b4803f9fccdc3",
+        "md": "dfd4a38fd34a9060e085624e4e78940ad35c11b2f4d45d64d3c08bc0bfaf4124",
+        "pdf": "61443d3e2a9774ac00ad2cd415a43ee7ebfa927aea851dc47cf77f21f7f0dc8f",
+        "docx": "228eb2c3e7d4b2f9c8cc68461e2f94b27052cb223245784435aaaa3a8a60f114"
+      }
+    }
+  },
+  "screenshots_sha256": {
+    "before.png": "6f93d8f53176a2edee881a56dcd7ed2ead6fb0c0dbbcdfe30b59d388242db6a2",
+    "quality-cell.png": "40a82dc133125a7eb716d31173418fa2d070948a3f465a98d0b7e327aaa08e7a",
+    "quality-chart.png": "1a9e6dde2fd7f7880faf37c9d9ec1be55c96a822c9ec574196705387b10fca4c",
+    "quality-table.png": "744cc4ce358a0f46ed526b0b03d1c8ce8096c7e2268ef828ffd6f6539f82f327",
+    "retrieved.png": "7b84309ae0719c494a9ade2366fed5de577137d361d89ad07fa0fc6f6df102da",
+    "speed-cell.png": "40f126d2f1cf41402d3f57967df47dd234532dca1510551b8d4d9ba80d07f8e4",
+    "speed-chart.png": "41f0f410a0bbffe5e686e26321ab8046095cfc8fec925adaead0e00e3c8e0898",
+    "speed-table.png": "9f767f8c576cfd2c79447a09bc3a55f394b0011ddfbb955920b7a050a7f70ec1",
+    "synthesis-citations.png": "89a0668b49e1def6ca71c06f396f1f6e350e3afc5e3d8031ee9b2a9fe38b4801",
+    "synthesis-graph.png": "805103f063a01e8c216bd7a261d557d792228b94bbbfa05425c0838852f1661f",
+    "synthesis-trace.png": "97b53ad1ba8a3724ca60f88b58e74354fed9e9398816ac1f53c41e9500b75483",
+    "translation-citations.png": "c618526197c62689bddd23dadb5bda91005faaa4bb0d91c0eb24d99fff9ba80f",
+    "translation-graph.png": "4c6fb47fc32e848d70f9a0809e394baeab010484cb8619fce8711e5ce9d98ab5",
+    "translation-trace.png": "16025776ca5aabdd22059430fc128addb7deeda8036d9ae2bb0c85b5c233dd43",
+    "translation.png": "9328c1dacf6f00da89a5d9d87475b154aac35180ea844486171df2dc52cc561a"
+  }
+}
