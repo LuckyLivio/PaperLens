@@ -1,0 +1,26 @@
+[
+  {
+    "review": false,
+    "questions": 12,
+    "kept": 1,
+    "all_complete": 1,
+    "model_complete": 0,
+    "tokens": 5689,
+    "generated": 556,
+    "seconds": 15.11768579999989,
+    "model_score_cited_recall": 0.0,
+    "score_cited_recall": 0.2962962962962963
+  },
+  {
+    "review": true,
+    "questions": 12,
+    "kept": 7,
+    "all_complete": 1,
+    "model_complete": 0,
+    "tokens": 24368,
+    "generated": 2813,
+    "seconds": 23.175977700004296,
+    "model_score_cited_recall": 0.23888888888888887,
+    "score_cited_recall": 0.45370370370370366
+  }
+]
