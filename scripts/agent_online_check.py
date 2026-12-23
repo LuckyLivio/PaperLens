@@ -43,6 +43,7 @@ def inspect_sources(api, route, project):
             with pymupdf.open(stream=data, filetype="pdf") as document:
                 out["pages"] = len(document)
                 located = 0
+                table_checks = []
                 for row in selected:
                     assert 1 <= row["page"] <= len(document)
                     page = document[row["page"] - 1]
@@ -53,7 +54,17 @@ def inspect_sources(api, route, project):
                     # Text order may differ in multi-column blocks. Record the
                     # conservative contiguous-match count instead of a fuzzy pass.
                     text = compact(row["text"])
-                    located += bool(text and text in compact(page.get_textbox(region)))
+                    raw = page.get_textbox(region)
+                    located += bool(text and text in compact(raw))
+                    if row["kind"] == "table":
+                        # Merged cells may be emitted column-first. Check every token
+                        # including duplicate numbers, independently of reading order.
+                        expected = Counter(token for line in row["cells"] for cell in line for token in cell.split())
+                        observed = Counter(raw.split())
+                        table_checks.append(dict(evidence_id=row["id"], page=row["page"],
+                            tokens=sum(expected.values()), missing_tokens=sum((expected-observed).values()),
+                            extra_tokens=sum((observed-expected).values())))
+                out["table_token_checks"] = table_checks
                 out["matching_boxes"] = located
         else:
             assert pdf.status_code == 404 and not p["has_pdf"]

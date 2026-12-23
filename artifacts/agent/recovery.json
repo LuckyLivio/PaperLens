@@ -1,14 +1,14 @@
 {
-  "schema": "check_643b609fae48410fb232b9092f7e541e",
-  "time": "2026-12-23T07:44:19.875819+00:00",
-  "first_pid": 23976,
+  "schema": "check_6615d4e1b55346808d43910713b4d0ec",
+  "time": "2026-12-23T08:00:52.638861+00:00",
+  "first_pid": 5764,
   "stopped_during": "evidence_agent",
   "before_restart": [
     "planner",
     "retrieval",
     "evidence_agent"
   ],
-  "second_pid": 11448,
+  "second_pid": 3324,
   "nodes": [
     "planner",
     "retrieval",
@@ -20,11 +20,11 @@
     "supervisor",
     "visualization"
   ],
-  "run_id": "192ecb6559f84ea8959a3fed2953252a",
+  "run_id": "08d4938a0414474cafd9b9dec3f53e46",
   "claims": 3,
   "papers": 1,
-  "chunks": 160,
-  "distinct_chunks": 160,
+  "chunks": 161,
+  "distinct_chunks": 161,
   "checkpoints": 10,
   "status": "completed"
 }

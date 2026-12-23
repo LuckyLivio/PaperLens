@@ -25,7 +25,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 
 from paperlens.app import create_app
 from research import ROOT, documents
-from research.store import SCHEMA, dsn
+from research.store import SCHEMA, Store, dsn
 
 
 PROJECTS = "/api/research/projects"
@@ -99,6 +99,16 @@ def run(api, route, **kwargs):
     return row
 
 
+def test_only_one_worker_per_project_table(api):
+    assert api.get("/api/health").json()["managed_db"] is False
+    store = Store()
+    try:
+        with pytest.raises(RuntimeError, match="已有运行"):
+            store.acquire_worker()
+    finally:
+        store.pool.close()
+
+
 def test_inputs_and_empty_project(api):
     for invalid in ({"topic": " "}, {"topic": "a" * 513}, {"topic": "ok", "path": "not-a-field"}):
         assert api.post(PROJECTS, json=invalid).status_code == 422
@@ -130,6 +140,8 @@ def test_project_and_revision_isolation(api):
     changed, = update["papers"]
     assert changed["version"] == 2 and changed["id"] == doc["id"] and changed["digest"] != doc["digest"]
     assert not update["claims"] and not update["evidence"]
+    assert api.get(a+"/export/md").status_code==409
+    assert sha256(api.get(a+rev+src+"/pdf").raise_for_status().content).hexdigest()==doc["digest"]
     assert api.get(a + rev).json()["papers"][0]["digest"] == doc["digest"]
     assert sha256(api.get(a + src + "/pdf").content).hexdigest() == changed["digest"]
     current = run(api, a)

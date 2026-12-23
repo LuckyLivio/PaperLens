@@ -1,0 +1,151 @@
+{
+  "id": "aaec6e64445d48e6bf524fde054bb1d8",
+  "run_id": "6735887b1b85446b8e0db116ab136e97",
+  "topic": "dense passage retrieval",
+  "settings": {
+    "full": false,
+    "model": false,
+    "online": true,
+    "ranker": "bm25",
+    "section": null,
+    "sources": [
+      "arxiv"
+    ],
+    "adaptive": false
+  },
+  "budget": {
+    "calls": 7,
+    "tokens": 0,
+    "elapsed": 2.0431099000006725,
+    "retries": 0,
+    "max_calls": 64,
+    "max_tokens": 2048
+  },
+  "status": "completed",
+  "warnings": [],
+  "checked_utc": "2026-12-23T07:55:36.587346+00:00",
+  "trace": [
+    {
+      "node": "planner",
+      "detail": "deterministic · 3 项 · bm25",
+      "ms": 6.43
+    },
+    {
+      "node": "retrieval",
+      "detail": "MCP literature_search · dense passage retrieval · 0 请求 · 1 缓存 · 4 新文献 · 2 次 open_pdf",
+      "ms": 2042.43
+    },
+    {
+      "node": "evidence_agent",
+      "detail": "bm25 · 20 条 · 4 篇重排 · 0 篇复用",
+      "ms": 13.04
+    },
+    {
+      "node": "analysis_agent",
+      "detail": "逐篇比对 5 个维度 · 0 条潜在冲突 · 6 个维度缺少引文",
+      "ms": 7.24
+    },
+    {
+      "node": "writing",
+      "detail": "从原文生成 4 节 · 总计 10 条陈述",
+      "ms": 4.81
+    },
+    {
+      "node": "verification",
+      "detail": "引用、数量与条件 · 0 篇存在缺口或冲突",
+      "ms": 4.18
+    },
+    {
+      "node": "supervisor",
+      "detail": "结束检索，保留未解决的核验状态",
+      "ms": 4.01
+    },
+    {
+      "node": "visualization",
+      "detail": "已生成来源覆盖统计",
+      "ms": 3.85
+    }
+  ],
+  "sources": [
+    {
+      "id": "58dc24a8b925152ac43c04ae",
+      "title": "PAIR: Leveraging Passage-Centric Similarity Relation for Improving Dense Passage Retrieval",
+      "url": "https://arxiv.org/abs/2108.06027v2",
+      "access": "fulltext",
+      "external_id": "arxiv:2108.06027",
+      "cards": 8,
+      "sha256": "2919e5f004f6dab6808ce7cb58f3bf2b4e2153b20e3c77b13e07b3e438aabd90",
+      "pages": 11,
+      "table_token_checks": [],
+      "matching_boxes": 8
+    },
+    {
+      "id": "4e4b09ce126745f9d4506b50",
+      "title": "LIDER: An Efficient High-dimensional Learned Index for Large-scale Dense Passage Retrieval",
+      "url": "https://arxiv.org/abs/2205.00970v3",
+      "access": "fulltext",
+      "external_id": "arxiv:2205.00970",
+      "cards": 8,
+      "sha256": "a6975bddbe0fdd399bce3ef66e4aef345873d6ce8aee36f92c03878f2d7dfcb3",
+      "pages": 13,
+      "table_token_checks": [
+        {
+          "evidence_id": "1123b2e9057ada5be18138e5",
+          "page": 10,
+          "tokens": 103,
+          "missing_tokens": 1,
+          "extra_tokens": 29
+        }
+      ],
+      "matching_boxes": 7
+    },
+    {
+      "id": "f9af686354272ee64214684b",
+      "title": "Improving Dense Passage Retrieval with Multiple Positive Passages",
+      "url": "https://arxiv.org/abs/2508.09534v1",
+      "access": "abstract",
+      "external_id": "arxiv:2508.09534",
+      "cards": 2,
+      "matching_abstracts": 2
+    },
+    {
+      "id": "68ef8fb81dbdca57b49cbb78",
+      "title": "Cohort Retrieval using Dense Passage Retrieval",
+      "url": "https://arxiv.org/abs/2507.01049v1",
+      "access": "abstract",
+      "external_id": "arxiv:2507.01049",
+      "cards": 2,
+      "matching_abstracts": 2
+    }
+  ],
+  "claims": {
+    "supported": 10
+  },
+  "sections": 4,
+  "charts": 1,
+  "exports": [
+    {
+      "format": "md",
+      "bytes": 14396,
+      "sha256": "283e312aff866de346fcd9e4f81810a3280f5be9b7c3c3b09beb4207becd86dd"
+    },
+    {
+      "format": "docx",
+      "bytes": 43040,
+      "sha256": "1c11f298c3506c667a53b43ac3b192e8527fc41ea07716ce2fa3729ce2d0f93f",
+      "tables": 2
+    },
+    {
+      "format": "pdf",
+      "bytes": 66174,
+      "sha256": "dc33a4fb8db7c19145c1eb3d65832adffaad3d8af4ed410b6728049edd30fc63",
+      "pages": 5
+    },
+    {
+      "format": "csv",
+      "bytes": 24489,
+      "sha256": "dbb8e53ef0085746397eea3f236c31c4959aa559e3da0a81f3e4c1d713306022",
+      "rows": 48
+    }
+  ]
+}

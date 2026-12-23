@@ -3,7 +3,12 @@ param([switch]$SkipFrontend)
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 $oldReranker = $env:PAPERLENS_RERANKER_DIR
+$oldCache = $env:PAPERLENS_CACHE
+$oldUtf8 = $env:PYTHONUTF8
 try {
+    if (!$oldCache -and (Test-Path "$PSScriptRoot\.local\cache\models")) {
+        $env:PAPERLENS_CACHE = Join-Path $PSScriptRoot '.local\cache'
+    }
     $rankPath = Join-Path $PSScriptRoot '.local\cache\models\Qwen3-Reranker-0.6B-e61197ed45024b0ed8a2d74b80b4d909f1255473'
     if (!$oldReranker -and (Test-Path "$rankPath\model.safetensors")) {
         $env:PAPERLENS_RERANKER_DIR = $rankPath
@@ -22,4 +27,9 @@ try {
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         } finally { Pop-Location }
     }
-} finally { $env:PAPERLENS_RERANKER_DIR = $oldReranker; Pop-Location }
+} finally {
+    $env:PAPERLENS_RERANKER_DIR = $oldReranker
+    $env:PAPERLENS_CACHE = $oldCache
+    $env:PYTHONUTF8 = $oldUtf8
+    Pop-Location
+}

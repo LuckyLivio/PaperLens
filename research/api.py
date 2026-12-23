@@ -1,222 +1,294 @@
 """Loopback FastAPI endpoints for persistent research projects."""
+
 import asyncio
-import re
-import time
 from typing import Literal
 from uuid import uuid4
-from fastapi import APIRouter, HTTPException, UploadFile, Request
-from fastapi.responses import FileResponse,Response,StreamingResponse
-from pydantic import BaseModel,ConfigDict,Field
-from .jobs import Jobs,ACTIVE,status,event
-from .documents import ingest,pdf_path,MAX_PAPERS,PDF_LIMIT,PDF_LOCK
-from .engine import initial,section_id,summarize
-from .checks import check,figures
-from .store import public,now
+
+from fastapi import APIRouter, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, Response, StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+from .checks import adjudicate, contradictions, figures
+from .documents import MAX_PAPERS, PDF_LIMIT, PDF_LOCK, ingest, pdf_path
+from .engine import initial, section_id, summarize
+from .jobs import ACTIVE, event, status
+from .store import now, public
 
 
 class Body(BaseModel):
-    model_config=ConfigDict(extra='forbid',str_strip_whitespace=True,str_pattern=r"^[^\x00]*$")
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, str_pattern=r"^[^\x00]*$")
 
 
 class Create(Body):
-    topic:str=Field(min_length=1,max_length=512)
-    title:str|None=Field(default=None,min_length=1,max_length=240)
+    topic: str = Field(min_length=1, max_length=512)
+    title: str | None = Field(default=None, min_length=1, max_length=240)
 
 
 class Run(Body):
-    topic:str|None=Field(default=None,min_length=1,max_length=512)
-    section:str|None=None
-    full:bool=False
-    model:bool=False
-    online:bool=False
-    adaptive:bool=False
-    ranker:Literal['paperrank','bm25']='paperrank'
-    sources:list[Literal['arxiv','crossref','pubmed']]=Field(default=['arxiv','crossref','pubmed'],max_length=3)
+    topic: str | None = Field(default=None, min_length=1, max_length=512)
+    section: str | None = None
+    full: bool = False
+    model: bool = False
+    online: bool = False
+    adaptive: bool = False
+    ranker: Literal["paperrank", "bm25"] = "paperrank"
+    sources: list[Literal["arxiv", "crossref", "pubmed"]] = Field(
+        default=["arxiv", "crossref", "pubmed"], max_length=3
+    )
 
 
 class Edit(Body):
-    text:str=Field(min_length=1,max_length=12000)
+    text: str = Field(min_length=1, max_length=12000)
 
 
 def rebuild(p):
-    p['charts']=figures(p['papers'],p['evidence'],p['claims'],p['charts'])
-    p['synthesis']=summarize(p)
+    p["charts"] = figures(p["papers"], p["evidence"], p["claims"], p["charts"])
+    p["synthesis"] = summarize(p)
 
 
-def detach(p,paper):
-    p['papers']=[x for x in p['papers'] if x['id']!=paper]
-    for k in ('comparison','claims','evidence'):
-        p[k]=[x for x in p[k] if x['paper_id']!=paper]
-    p['sections']=[x for x in p['sections'] if x['id']!=section_id(paper)]
-    p.get('fingerprints',{}).pop(paper,None)
+def detach(p, paper):
+    p["papers"] = [x for x in p["papers"] if x["id"] != paper]
+    for k in ("comparison", "claims", "evidence"):
+        p[k] = [x for x in p[k] if x["paper_id"] != paper]
+    p["sections"] = [x for x in p["sections"] if x["id"] != section_id(paper)]
+    p.get("fingerprints", {}).pop(paper, None)
     rebuild(p)
 
 
 def install(app):
-    router=APIRouter(prefix='/api/research')
+    router = APIRouter(prefix="/api/research")
+
     def jobs():
         return app.state.research
 
-    def get(pid,editable=False):
-        p=jobs().store.get(pid)
+    def get(pid, editable=False):
+        p = jobs().store.get(pid)
         if not p:
-            raise HTTPException(404,'研究项目不存在')
-        if editable and p['status'] in ACTIVE|{'paused'}:
-            raise HTTPException(409,'请先结束或取消当前研究')
+            raise HTTPException(404, "研究项目不存在")
+        if editable and p["status"] in ACTIVE | {"paused"}:
+            raise HTTPException(409, "请先结束或取消当前研究")
         return p
 
     def save(p):
         jobs().store.save(p)
         return public(p)
 
-    @router.get('/projects')
+    @router.get("/projects")
     def projects():
-        return [{k:p[k] for k in ('id','title','topic','status','updated_at')} | dict(paper_count=len(p['papers']))
-                for p in jobs().store.all()]
+        return jobs().store.summaries()
 
-    @router.get('/library')
+    @router.get("/library")
     def library():
-        return [row | dict(project_id=p['id'],project_title=p['title']) for p in jobs().store.all()
-                for row in public(p)['papers']]
+        return [
+            row | dict(project_id=p["id"], project_title=p["title"])
+            for p in jobs().store.all()
+            for row in public(p)["papers"]
+        ]
 
-    @router.post('/projects')
-    def create(body:Create):
-        return save(dict(id=uuid4().hex,title=body.title or body.topic[:100],topic=body.topic,
-                         status='idle',run_id='',error='',trace=[],plan=[],papers=[],history=[],claims=[],
-                         sections=[],comparison=[],evidence=[],charts=[],warnings=[],settings=Run().model_dump(),
-                         budget=dict(calls=0,max_calls=64,tokens=0,max_tokens=2048,retries=0)))
+    @router.post("/projects")
+    def create(body: Create):
+        return save(
+            dict(
+                id=uuid4().hex,
+                title=body.title or body.topic[:100],
+                topic=body.topic,
+                status="idle",
+                run_id="",
+                error="",
+                trace=[],
+                plan=[],
+                papers=[],
+                history=[],
+                claims=[],
+                sections=[],
+                comparison=[],
+                evidence=[],
+                charts=[],
+                warnings=[],
+                settings=Run().model_dump(),
+                budget=dict(calls=0, max_calls=64, tokens=0, max_tokens=2048, retries=0),
+            )
+        )
 
-    @router.get('/projects/{pid}')
-    def read(pid:str):
+    @router.get("/projects/{pid}")
+    def read(pid: str):
         return public(get(pid))
 
-    @router.get('/projects/{pid}/revisions/{rid}')
-    def revision(pid:str,rid:str):
-        return jobs().store.revision(pid,rid) or missing()
+    @router.get("/projects/{pid}/revisions/{rid}")
+    def revision(pid: str, rid: str):
+        return jobs().store.revision(pid, rid) or missing()
 
     def missing():
-        raise HTTPException(404,'资料或版本不存在')
+        raise HTTPException(404, "资料或版本不存在")
 
-    @router.post('/projects/{pid}/run')
-    def run(pid:str,opts:Run):
+    @router.post("/projects/{pid}/run")
+    def run(pid: str, opts: Run):
         with jobs().guard:
-            p=get(pid,True)
+            p = get(pid, True)
             if opts.online and not opts.sources:
-                raise HTTPException(422,'请至少选择一个公开文献来源')
-            if opts.section and not any(s['id']==opts.section for s in p['sections']):
+                raise HTTPException(422, "请至少选择一个公开文献来源")
+            if opts.section and not any(s["id"] == opts.section for s in p["sections"]):
                 missing()
-            p.update(run_id=uuid4().hex,topic=opts.topic or p['topic'],settings=opts.model_dump(exclude={'topic'}),
-                     error='',warnings=[],plan=[],status='queued',attempts=0,active_node='planner')
-            p['budget']=initial(p,p['settings'])['budget']
-            p['history'].append(dict(run_id=p['run_id'],at=now(),topic=p['topic'],status='queued'))
-            result=save(p)
+            p.update(
+                run_id=uuid4().hex,
+                topic=opts.topic or p["topic"],
+                settings=opts.model_dump(exclude={"topic"}),
+                error="",
+                warnings=[],
+                plan=[],
+                status="queued",
+                attempts=0,
+                active_node="planner",
+            )
+            p["budget"] = initial(p, p["settings"])["budget"]
+            p["history"].append(dict(run_id=p["run_id"], at=now(), topic=p["topic"], status="queued"))
+            result = save(p)
             jobs().schedule(p)
             return result
 
-    @router.post('/projects/{pid}/papers')
-    @router.put('/projects/{pid}/papers/{paper}')
-    def upload(pid:str,file:UploadFile,paper:str|None=None):
-        project=get(pid,True)
-        if not paper and len(project['papers'])>=MAX_PAPERS:
-            raise HTTPException(409,'单项目最多 24 篇文献')
-        old=next((p for p in project['papers'] if p['id']==paper),None)
+    @router.post("/projects/{pid}/papers")
+    @router.put("/projects/{pid}/papers/{paper}")
+    def upload(pid: str, file: UploadFile, paper: str | None = None):
+        project = get(pid, True)
+        if not paper and len(project["papers"]) >= MAX_PAPERS:
+            raise HTTPException(409, "单项目最多 24 篇文献")
+        old = next((p for p in project["papers"] if p["id"] == paper), None)
         if paper and not old:
             missing()
         try:
-            row=ingest(pid,file.file.read(PDF_LIMIT+1),file.filename or '',
-                       dict(id=paper,version=old['version']+1) if old else None)
+            row = ingest(
+                pid,
+                file.file.read(PDF_LIMIT + 1),
+                file.filename or "",
+                dict(id=paper, version=old["version"] + 1) if old else None,
+            )
         except Exception:
-            raise HTTPException(422,'需要可提取文本的未加密 PDF，最多 150 页、48 MiB。扫描件请使用单篇 MinerU。')
+            raise HTTPException(
+                422, "需要可提取文本的未加密 PDF，最多 150 页、48 MiB。扫描件请使用单篇 MinerU。"
+            )
         with jobs().guard:
-            p=get(pid,True)
-            if any(r.get('digest')==row['digest'] for r in p['papers']):
+            p = get(pid, True)
+            if any(r.get("digest") == row["digest"] for r in p["papers"]):
                 return public(p)
             if paper:
-                detach(p,paper)
-                jobs().store.forget(pid,paper)
-            if len(p['papers'])>=MAX_PAPERS:
-                raise HTTPException(409,'单项目最多 24 篇文献')
-            p['papers'].append(row)
-            p['warnings']=['资料有更新，请运行研究以核验相关章节']
-            p['status']='idle'
+                if old != next((r for r in p["papers"] if r["id"] == paper), None):
+                    raise HTTPException(409, "文献已被其他操作更新，请刷新")
+                detach(p, paper)
+                jobs().store.forget(pid, paper)
+            if len(p["papers"]) >= MAX_PAPERS:
+                raise HTTPException(409, "单项目最多 24 篇文献")
+            p["papers"].append(row)
+            p["warnings"] = ["资料有更新，请运行研究以核验相关章节"]
+            p["status"] = "idle"
             return save(p)
 
-    @router.get('/projects/{pid}/papers/{paper}/pdf')
-    def pdf(pid:str,paper:str):
-        source=next((r for r in get(pid)['papers'] if r['id']==paper and r['has_pdf']),None)
+    @router.get("/projects/{pid}/papers/{paper}/pdf")
+    @router.get("/projects/{pid}/revisions/{rid}/papers/{paper}/pdf")
+    def pdf(pid: str, paper: str, rid: str | None = None):
+        version = revision(pid, rid) if rid else get(pid)
+        source = next((r for r in version["papers"] if r["id"] == paper and r["has_pdf"]), None)
         if not source:
             missing()
-        return FileResponse(pdf_path(pid,source['digest']),media_type='application/pdf')
+        return FileResponse(pdf_path(pid, source["digest"]), media_type="application/pdf")
 
-    @router.delete('/projects/{pid}/papers/{paper}')
-    def delete(pid:str,paper:str):
+    @router.delete("/projects/{pid}/papers/{paper}")
+    def delete(pid: str, paper: str):
         with jobs().guard:
-            p=get(pid,True)
-            if not any(x['id']==paper for x in p['papers']):
+            p = get(pid, True)
+            if not any(x["id"] == paper for x in p["papers"]):
                 missing()
-            detach(p,paper)
-            jobs().store.forget(pid,paper)
-            p['status']='idle'
-            p['warnings']=['已移出文献及其引用。再次运行可核验其他来源是否仍有冲突。']
+            detach(p, paper)
+            jobs().store.forget(pid, paper)
+            p["status"] = "idle"
+            p["warnings"] = ["已移出文献及其引用。再次运行可核验其他来源是否仍有冲突。"]
             return save(p)
 
-    @router.patch('/projects/{pid}/claims/{cid}')
-    def edit(pid:str,cid:str,body:Edit):
+    @router.patch("/projects/{pid}/claims/{cid}")
+    def edit(pid: str, cid: str, body: Edit):
         with jobs().guard:
-            p=get(pid,True)
-            item=next((c for c in p['claims'] if c['id']==cid),None)
+            p = get(pid, True)
+            item = next((c for c in p["claims"] if c["id"] == cid), None)
             if not item:
                 missing()
-            verdict,reason=check(body.text,item['evidence_ids'],{e['id']:e for e in p['evidence']})
-            item.update(text=body.text,version=item['version']+1,status=verdict,reason=reason)
-            for section in p['sections']:
-                if cid in section['claim_ids']:
-                    section['version']+=1
+            subject = next(
+                (h["topic"] for h in reversed(p["history"]) if h["status"] == "completed"), p["topic"]
+            )
+            verdict, reason = adjudicate(
+                subject,
+                body.text,
+                item["evidence_ids"],
+                {e["id"]: e for e in p["evidence"]},
+                contradictions(p["evidence"]),
+            )
+            item.update(text=body.text, version=item["version"] + 1, status=verdict, reason=reason)
+            for section in p["sections"]:
+                if cid in section["claim_ids"]:
+                    section["version"] += 1
             rebuild(p)
-            event(p,'verification',f"编辑后核验 {cid} · {reason}")
+            event(p, "verification", f"编辑后核验 {cid} · {reason}")
             return save(p)
 
-    @router.get('/projects/{pid}/events')
-    async def events(pid:str,request:Request):
-        await asyncio.to_thread(get,pid)
+    @router.get("/projects/{pid}/events")
+    async def events(pid: str, request: Request):
+        await asyncio.to_thread(get, pid)
+
         async def stream():
-            seen=''
+            seen = ""
             while not await request.is_disconnected():
-                item=await asyncio.to_thread(get,pid)
-                if seen!=item['updated_at']:
-                    seen=item['updated_at']
+                updated, state = await asyncio.to_thread(jobs().store.signal, pid)
+                if seen != updated:
+                    seen = updated
                     yield f"data: {seen}\n\n"
                 else:
-                    yield ': ping\n\n'
-                await asyncio.sleep(.55 if item['status'] in ACTIVE else 2)
-        return StreamingResponse(stream(),media_type='text/event-stream',headers={'Cache-Control':'no-store'})
+                    yield ": ping\n\n"
+                await asyncio.sleep(0.55 if state in ACTIVE else 2)
 
-    @router.get('/projects/{pid}/export/{fmt}')
-    def export(pid:str,fmt:Literal['md','csv','pdf','docx']):
+        return StreamingResponse(
+            stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"}
+        )
+
+    @router.get("/projects/{pid}/export/{fmt}")
+    def export(pid: str, fmt: Literal["md", "csv", "pdf", "docx"]):
         from .exports import render
-        mime=dict(md='text/markdown',csv='text/csv',pdf='application/pdf',
-                  docx='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-        with PDF_LOCK:
-            return Response(render(public(get(pid)),fmt),media_type=mime[fmt],
-                            headers={'Content-Disposition':f'attachment; filename="PaperLens.{fmt}"'})
 
-    @router.post('/projects/{pid}/{action}')
-    def control(pid:str,action:Literal['pause','resume','retry','cancel']):
+        mime = dict(
+            md="text/markdown",
+            csv="text/csv",
+            pdf="application/pdf",
+            docx="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+        project = get(pid)
+        if project["status"] != "completed":
+            raise HTTPException(409, "当前运行尚无已完成报告。请更新研究后再导出。")
+        with PDF_LOCK:
+            return Response(
+                render(public(project), fmt),
+                media_type=mime[fmt],
+                headers={"Content-Disposition": f'attachment; filename="PaperLens.{fmt}"'},
+            )
+
+    @router.post("/projects/{pid}/{action}")
+    def control(pid: str, action: Literal["pause", "resume", "retry", "cancel"]):
         with jobs().guard:
-            p=get(pid)
-            allowed=dict(pause={'queued','running'},cancel=ACTIVE|{'paused','failed'},retry={'failed'},resume={'paused'})
-            if p['status'] not in allowed[action]:
-                raise HTTPException(409,'当前状态不允许执行此操作')
-            if action=='retry':
-                if p['attempts']>=2:
-                    raise HTTPException(409,'已重试两次，请调整配置后重新运行')
-                p['attempts']+=1
-            status(p,dict(pause='pausing',cancel='cancelled',resume='queued',retry='queued')[action])
-            p['error']=''
-            event(p,action,p['status'])
-            result=save(p)
-            if action in ('retry','resume'):
+            p = get(pid)
+            allowed = dict(
+                pause={"queued", "running"},
+                cancel=ACTIVE | {"paused", "failed"},
+                retry={"failed"},
+                resume={"paused"},
+            )
+            if p["status"] not in allowed[action]:
+                raise HTTPException(409, "当前状态不允许执行此操作")
+            if action == "retry":
+                if p["attempts"] >= 2:
+                    raise HTTPException(409, "已重试两次，请调整配置后重新运行")
+                p["attempts"] += 1
+            status(p, dict(pause="pausing", cancel="cancelled", resume="queued", retry="queued")[action])
+            p["error"] = ""
+            event(p, action, p["status"])
+            result = save(p)
+            if action in ("retry", "resume"):
                 jobs().schedule(p)
             return result
-    app.include_router(router)
 
+    app.include_router(router)

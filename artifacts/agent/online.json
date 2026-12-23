@@ -1,6 +1,6 @@
 {
-  "id": "96710442a9164bcb9194105f03d15d7a",
-  "run_id": "c1088f4ed81f47208b792df16a8e53c3",
+  "id": "fe94cd93257c4bedb1971ed17beef3b5",
+  "run_id": "d48c812cde314926bf2f3e24532f8868",
   "topic": "dense passage retrieval",
   "settings": {
     "full": false,
@@ -16,54 +16,54 @@
   "budget": {
     "calls": 7,
     "tokens": 0,
-    "elapsed": 11.436999999999898,
+    "elapsed": 2.4197736000005534,
     "retries": 0,
     "max_calls": 64,
     "max_tokens": 2048
   },
   "status": "completed",
   "warnings": [],
-  "checked_utc": "2026-12-23T07:43:00.274269+00:00",
+  "checked_utc": "2026-12-23T07:56:17.311039+00:00",
   "trace": [
     {
       "node": "planner",
       "detail": "deterministic · 3 项 · bm25",
-      "ms": 16.0
+      "ms": 8.12
     },
     {
       "node": "retrieval",
-      "detail": "MCP literature_search · dense passage retrieval · 1 请求 · 0 缓存 · 4 新文献 · 2 次 open_pdf",
-      "ms": 11453.0
+      "detail": "MCP literature_search · dense passage retrieval · 0 请求 · 1 缓存 · 4 新文献 · 2 次 open_pdf",
+      "ms": 2415.55
     },
     {
       "node": "evidence_agent",
       "detail": "bm25 · 20 条 · 4 篇重排 · 0 篇复用",
-      "ms": 16.0
+      "ms": 14.51
     },
     {
       "node": "analysis_agent",
       "detail": "逐篇比对 5 个维度 · 0 条潜在冲突 · 6 个维度缺少引文",
-      "ms": 0.0
+      "ms": 67.79
     },
     {
       "node": "writing",
       "detail": "从原文生成 4 节 · 总计 10 条陈述",
-      "ms": 0.0
+      "ms": 4.19
     },
     {
       "node": "verification",
       "detail": "引用、数量与条件 · 0 篇存在缺口或冲突",
-      "ms": 0.0
+      "ms": 3.83
     },
     {
       "node": "supervisor",
       "detail": "结束检索，保留未解决的核验状态",
-      "ms": 0.0
+      "ms": 3.68
     },
     {
       "node": "visualization",
       "detail": "已生成来源覆盖统计",
-      "ms": 0.0
+      "ms": 3.92
     }
   ],
   "sources": [
@@ -76,6 +76,7 @@
       "cards": 8,
       "sha256": "2919e5f004f6dab6808ce7cb58f3bf2b4e2153b20e3c77b13e07b3e438aabd90",
       "pages": 11,
+      "table_token_checks": [],
       "matching_boxes": 8
     },
     {
@@ -87,7 +88,16 @@
       "cards": 8,
       "sha256": "a6975bddbe0fdd399bce3ef66e4aef345873d6ce8aee36f92c03878f2d7dfcb3",
       "pages": 13,
-      "matching_boxes": 8
+      "table_token_checks": [
+        {
+          "evidence_id": "03b1e314cad144e641d6d1a1",
+          "page": 10,
+          "tokens": 131,
+          "missing_tokens": 0,
+          "extra_tokens": 0
+        }
+      ],
+      "matching_boxes": 7
     },
     {
       "id": "f9af686354272ee64214684b",
@@ -116,25 +126,25 @@
   "exports": [
     {
       "format": "md",
-      "bytes": 15447,
-      "sha256": "0e1578da97d50b3b4e5a7a4d548dc7bbe6bde767527872eceaf513bb522704d7"
+      "bytes": 14396,
+      "sha256": "efe42ed403219a1dfdb60e9aa3930376c913580b6e19060fa4cf3b1617ae1ce6"
     },
     {
       "format": "docx",
-      "bytes": 42298,
-      "sha256": "0abee372bd56e412454e66ee2aa2f12603dd0ddd456a83cbabb1e20dd11c9ed0",
+      "bytes": 43039,
+      "sha256": "eb6d6bda90317422b4d2b8929938a66015ca19bdaf743980c376a1e427cdd355",
       "tables": 2
     },
     {
       "format": "pdf",
-      "bytes": 65693,
-      "sha256": "9fa9fab5397763e8a92fb2b59061fc044406012758e05e1d7b389713eed34001",
+      "bytes": 66172,
+      "sha256": "173caa6b5bd796b68b31c90575ad285ac3a22067e7dbf2de9ad62c2c964b39ae",
       "pages": 5
     },
     {
       "format": "csv",
-      "bytes": 26971,
-      "sha256": "6e21a51cf719b9f78a54f28d4d355bbf37ef42874f6808d2083a1e7940881082",
+      "bytes": 24685,
+      "sha256": "f0e8fa44048d67afc2c3788825c653deedf3f001f249fe576b083b8e6fd69f28",
       "rows": 48
     }
   ]
