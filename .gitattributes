@@ -3,6 +3,8 @@
 *.jsonl text eol=lf
 *.md text eol=lf
 *.svg text eol=lf
+artifacts/agent26/*.csv text eol=lf
+eval26/**/*.yaml text eol=lf
 # The experimental seals include the raw bytes of these annotation files.
 eval*/heldout/*.txt text eol=lf
 # The Phase 11 evaluation froze the exact bytes before testing the holdout.
