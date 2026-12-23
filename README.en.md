@@ -1,8 +1,10 @@
-# PaperLens Agent 2.1
+# PaperLens Agent 2.2
 
 A local workbench for comparing English papers with traceable model summaries, excerpts and matched measurements. [Chinese guide](README.md) · [Setup](docs/AGENT-SETUP.md) · [Browser walkthrough](studio/README.md) · [2.1 evaluation](artifacts/agent21/test/report.md) · [2.0 experiments](agent_eval/RESULTS.md)
 
 On the configured Windows workstation, double-click **start-agent.cmd** or run **.\start-agent.ps1** with PowerShell 7. Open [Research](http://127.0.0.1:8770/research/), [Reader](http://127.0.0.1:8770/) or [Model lab](http://127.0.0.1:8770/#lab). Stop the combined server from another terminal with **.\stop-agent.ps1**. The original standalone reader is available through **.\start.ps1** on port 8765.
+
+New projects select evidence per question facet and paper. Local writing uses short, source-specific premises. A failed paraphrase can fall back to a labeled quotation. Follow the evidence links to review attribution and experimental conditions. The original multi-aspect review is available separately. See the [2.2 method and reproduction guide](docs/AGENT22.md), [development and model comparison](eval22/DEVELOPMENT.md), [independent cohort](eval22/heldout/README.md) and [browser checks](studio/acceptance-22/README.md).
 
 For a new topic, enable local planning for Chinese queries. The local Qwen3-1.7B writer produces English summaries. Inspect each claim against its sources and distinguish text matching, PDF coordinates and semantic checks. A separate English DeBERTa model and deterministic guards can still miss incorrect attribution. The optional aspect review adds a small number of comparisons and per-source claims. Editing a summary triggers another check with its citations held fixed. See the [three-paper walkthrough](studio/README.md).
 

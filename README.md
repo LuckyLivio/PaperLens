@@ -1,8 +1,12 @@
-# PaperLens Agent 2.1
+# PaperLens Agent 2.2
 
 [English](README.en.md) · [单篇工作台说明](README-v1.md) · [架构与复试讲解](docs/AGENT21.md) · [浏览器演示](studio/README.md) · [跨领域实验](general_eval/RESULTS21.md) · [2.0 架构](docs/AGENT.md)
 
 输入中文或英文研究问题，检索公开英文论文、导入 PDF 或复用单篇库的 MinerU 解析。工作台用本地 Qwen3-1.7B 综合选中的证据。可点击引用核查原文页、表格单元或摘要。自动蕴涵检查、同列计算、原文定位分别显示。修订模型句会保留证据并重新核验。支持增删与替换文献、断点恢复和 Markdown、PDF、DOCX、CSV 导出。原有单篇问答、Precision/Hybrid、标注和模型实验室继续可用。
+
+**2.2 新项目默认逐事实核验**。先从多篇原文选取独立证据，再分别改写并核对。改写不能通过时会明确显示原句或待补证。检查报告时请同时看来源、原句、实验条件和核验原因。新版本仍可能漏掉关键事实。勾选分项综述可切回 2.1 的分项写作，关闭综合写作可使用 2.0 摘录模式。
+
+[复现与技术说明](docs/AGENT22.md) · [开发诊断及 8B 对照](eval22/DEVELOPMENT.md) · [独立论文和许可](eval22/heldout/README.md) · [浏览器验收及失败记录](studio/acceptance-22/README.md)
 
 ## 在已配置的 Windows 工作区启动
 
