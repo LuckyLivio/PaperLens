@@ -1,0 +1,75 @@
+{
+  "legacy": {
+    "log": ".local/test-legacy-checked.log",
+    "sha256": "cf3ccf1671f56543544dbe98d1b70bb89747c238c085b9419dd0c2cf7925c635",
+    "summary": [
+      "83 passed, 6 warnings in 8.43s",
+      "Ran 5 tests in 0.076s",
+      "OK",
+      "ℹ pass 9",
+      "ℹ fail 0",
+      "✓ built in 338ms"
+    ]
+  },
+  "research": {
+    "log": ".local/test-agent-release.log",
+    "sha256": "33f9d1f20940cc2d2b129b51662b095fc49184a7444337f62efc50a9e5ff25e1",
+    "summary": [
+      "55 passed, 5 warnings in 19.82s"
+    ]
+  },
+  "chrome": {
+    "log": "studio/acceptance/playwright.log",
+    "sha256": "e66df904fa9a8321ccbc63c338dcba74a60bbf2f8f5a331309f459b6b4020c72",
+    "summary": [
+      "6 passed (37.7s)"
+    ]
+  },
+  "earlier_legacy_failure": {
+    "log": ".local/test-legacy-release.log",
+    "sha256": "51662d8ed161613d25f6cf6af2c7eb9ca4f6b50331ae7952ab05ac8408ea099f",
+    "summary": [
+      "FAILED tests/test_app.py::test_reconstructed_api_preserves_both_source_pages_in_search_and_export",
+      "FAILED tests/test_context_serving.py::test_assembly_api_cache_sources_and_export",
+      "2 failed, 81 passed, 6 warnings in 8.49s"
+    ]
+  },
+  "fix": "test.ps1 now selects the repository cache for Qwen in fresh shells and restores environment on return.",
+  "commands": "docs/AGENT-SETUP.md and studio/README.md",
+  "integration_flags": {
+    "PAPERLENS_TEST_PG": "1",
+    "PAPERLENS_LIVE": "1",
+    "PAPERLENS_E2E_MODEL": "1"
+  },
+  "health": {
+    "status": "ok",
+    "version": "2.0.0",
+    "research": true,
+    "managed_db": true,
+    "parser_tier": "standard"
+  },
+  "demo_projects": {
+    "incremental": {
+      "id": "771a69750acd4d84bafcf04137607f6c",
+      "run": "844d4290a5cb4f92a76806624ab2b1d4",
+      "papers": 3,
+      "claims": 6,
+      "charts": 5
+    },
+    "local-revision": {
+      "id": "017add9661e541cbb5047dc1289d64cc",
+      "run": "e95bb56ad8874aa083e0c2191e468522",
+      "papers": 2,
+      "claims": 4,
+      "charts": 1
+    },
+    "public-search": {
+      "id": "c835ead728a64bf0a8690603a35e018d",
+      "run": "1701dff139ab42449c8c741009fc8755",
+      "papers": 4,
+      "claims": 9,
+      "charts": 1
+    }
+  },
+  "checked_utc": "2026-12-23T08:04:57.162190+00:00"
+}

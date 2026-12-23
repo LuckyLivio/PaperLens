@@ -66,6 +66,8 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
             <details v-for="e in revision.evidence.filter(e => c.evidence_ids.includes(e.id))" :key="e.id">
               <summary>{{ e.page ? 'p. '+e.page : '摘要' }} · {{ e.id }}</summary>
               <p>{{ e.text }}</p>
+              <a v-if="e.page" target="_blank" rel="noreferrer"
+                :href="'/api/research/projects/'+project.id+'/revisions/'+h.run_id+'/papers/'+e.paper_id+'/pdf#page='+e.page">打开此版本 PDF · p.{{ e.page }}</a>
             </details>
           </div>
         </section>

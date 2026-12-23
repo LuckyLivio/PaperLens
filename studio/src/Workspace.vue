@@ -110,7 +110,7 @@ async function revise(cid: string, text: string) {
         <button class="secondary" :disabled="locked" @click="input?.click()"><FilePlus2/>补充 PDF</button>
         <input type="file" ref="input" hidden accept="application/pdf,.pdf" multiple @change="upload"/>
         <input type="file" ref="replacement" hidden accept="application/pdf,.pdf" aria-label="替换 PDF" @change="replace"/>
-        <details class="downloads" ref="downloads" v-if="project.sections.length" @keydown.esc="downloads!.open=false">
+        <details class="downloads" ref="downloads" v-if="project.sections.length && project.status==='completed'" @keydown.esc="downloads!.open=false">
           <summary class="primary"><Download/>导出<ChevronDown/></summary>
           <div class="option-body">
             <button v-for="ext in ['md','pdf','docx','csv']" :key="ext" @click="download(ext)" :disabled="busy">{{ ext === 'md' ? 'Markdown' : ext.toUpperCase() }}</button>

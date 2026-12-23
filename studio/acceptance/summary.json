@@ -1,11 +1,11 @@
 {
-  "folder": ".local/agent-browser/final",
+  "folder": ".local/agent-browser/verification",
   "snapshots": {
     "retrieval": {
-      "sha256": "a91b110969deeee0cdaac90fec9405ad34cfc4dddab935733d445111c9e657c1",
-      "project": "768f521c974542b3a675afbd267b2ee4",
-      "run": "5c69e2cd354b46f7b04f2197757787bc",
-      "at": "2026-12-23T07:51:18.446631+00:00",
+      "sha256": "c4bf9836f78cf28a7bc8d874ac8faa2bbccd92431d7f0b0f59911afa6bbf4fca",
+      "project": "771a69750acd4d84bafcf04137607f6c",
+      "run": "3c4bd0d3773f4b028a2688bcb9aaa2c8",
+      "at": "2026-12-23T08:02:30.350893+00:00",
       "status": "completed",
       "provider": "deterministic",
       "ranker": "paperrank",
@@ -44,10 +44,10 @@
       "charts": 5
     },
     "incremental": {
-      "sha256": "96bd557ed42ee4d449b67bcc3661ed9b507b10ecc44b0f7be491a41724dcce59",
-      "project": "768f521c974542b3a675afbd267b2ee4",
-      "run": "abccdbc3f09748fd9ee168969b80cd3a",
-      "at": "2026-12-23T07:51:22.381399+00:00",
+      "sha256": "344208c4941fae0b9e60b5f3afc0262b75c71d1e59974e3ef66c8bc461897cd8",
+      "project": "771a69750acd4d84bafcf04137607f6c",
+      "run": "844d4290a5cb4f92a76806624ab2b1d4",
+      "at": "2026-12-23T08:02:34.315169+00:00",
       "status": "completed",
       "provider": "deterministic",
       "ranker": "paperrank",
@@ -85,15 +85,15 @@
         "supported",
         "supported",
         "supported",
-        "supported"
+        "insufficient"
       ],
       "charts": 5
     },
     "pretraining": {
-      "sha256": "2b649d2b547b43d236f833a199d1822715e7c3f077d0d8f251ef69dae071ca19",
-      "project": "cc31d6a65c7f42929cc91a1f903ff5d9",
-      "run": "18bd314fbd934114976feb1ef62b3b1e",
-      "at": "2026-12-23T07:51:38.023289+00:00",
+      "sha256": "aaa2282010e1a752ca480b117534d21c951f0cf0472aa32d77c57e8e57193658",
+      "project": "017add9661e541cbb5047dc1289d64cc",
+      "run": "b418fa43cebf47ccbd453b885af05612",
+      "at": "2026-12-23T08:02:45.310243+00:00",
       "status": "completed",
       "provider": "Qwen3-1.7B",
       "ranker": "paperrank",
@@ -132,10 +132,10 @@
       "charts": 1
     },
     "negation": {
-      "sha256": "0683b1a0f04ec7bda0418a9acbec8527387abfb08359766551b22024d3d9d990",
-      "project": "cc31d6a65c7f42929cc91a1f903ff5d9",
-      "run": "18bd314fbd934114976feb1ef62b3b1e",
-      "at": "2026-12-23T07:51:38.489768+00:00",
+      "sha256": "b792b9c50cf6ff21bec2a9563aa12e484f9aba6d55524cc4cd8df8eb2dbbaa2d",
+      "project": "017add9661e541cbb5047dc1289d64cc",
+      "run": "b418fa43cebf47ccbd453b885af05612",
+      "at": "2026-12-23T08:02:45.959493+00:00",
       "status": "completed",
       "provider": "Qwen3-1.7B",
       "ranker": "paperrank",
@@ -175,10 +175,10 @@
       "charts": 0
     },
     "local-revision": {
-      "sha256": "503dacee030986e4350878f0d44a46155dfffa5ac85a248eca8f8a988cce3a2b",
-      "project": "cc31d6a65c7f42929cc91a1f903ff5d9",
-      "run": "c181d50dd7d34cfc9ba7a76a6214fe63",
-      "at": "2026-12-23T07:51:38.867505+00:00",
+      "sha256": "ab8a3b36b8a40e8e8f1d372e40d0f6932e74a6aae33f0ab341521da648f19e7f",
+      "project": "017add9661e541cbb5047dc1289d64cc",
+      "run": "e95bb56ad8874aa083e0c2191e468522",
+      "at": "2026-12-23T08:02:46.414961+00:00",
       "status": "completed",
       "provider": "Qwen3-1.7B",
       "ranker": "paperrank",
@@ -217,10 +217,10 @@
       "charts": 1
     },
     "resumed": {
-      "sha256": "da3b212928209a9b684172848ec2d2ae55d1c17800bfdd443bae97d0894a8c49",
-      "project": "9eefd36cd8e7443b9aa1077b2a8a4da0",
-      "run": "fd6143f872164f5cb1d3fc8cb11a6638",
-      "at": "2026-12-23T07:51:43.302850+00:00",
+      "sha256": "0056bf95d0682b2d67db268fa0536d5ab54e4db78d4bfe4bbb003c1bc726363a",
+      "project": "a18f9df3a45f4ea099a80a7ce10a8462",
+      "run": "8ea3839d9cdd47f3a926da868d47b6ff",
+      "at": "2026-12-23T08:02:50.690876+00:00",
       "status": "completed",
       "provider": "deterministic",
       "ranker": "paperrank",
@@ -262,10 +262,10 @@
       "charts": 5
     },
     "cancelled": {
-      "sha256": "3673a54af4948225a7033284e6166cc1c2a54486b51c5e629227c91790414efb",
-      "project": "9eefd36cd8e7443b9aa1077b2a8a4da0",
-      "run": "7a08f9dd5ae949e4b6485c35969de578",
-      "at": "2026-12-23T07:51:43.652338+00:00",
+      "sha256": "4c37bc5cf540afe4b879d578128f0104edcfdff43f02936c6a327a3cdc2ba8d7",
+      "project": "a18f9df3a45f4ea099a80a7ce10a8462",
+      "run": "c1603b1d2aa147f8b19a74c7cbea4772",
+      "at": "2026-12-23T08:02:51.146506+00:00",
       "status": "cancelled",
       "provider": "deterministic",
       "ranker": "paperrank",
@@ -293,10 +293,10 @@
       "charts": 5
     },
     "source-added": {
-      "sha256": "6a6ac70e29203f007c1bcde78bdbabc504dcacd9e70258ca20f9e3226521ae22",
-      "project": "db1e9bb5dfae4b84825e6746b3dba5fc",
+      "sha256": "c1148057aa61959df7bcbba2eb91574f5aba8e97d51ef0111104a9feb682907b",
+      "project": "5e1812fad900486ea6932e17a8327868",
       "run": "",
-      "at": "2026-12-23T07:51:49.789467+00:00",
+      "at": "2026-12-23T08:02:58.441788+00:00",
       "status": "idle",
       "ranker": "paperrank",
       "nodes": [],
@@ -312,10 +312,10 @@
       "charts": 0
     },
     "source-replaced": {
-      "sha256": "c2ba0682564caba1f7a7ebc9949055cd6624a68e2288cd49370396850b136ed2",
-      "project": "db1e9bb5dfae4b84825e6746b3dba5fc",
+      "sha256": "f8ea0261ea0ff1192e983ff2c5de994634c44e939c3d3d120b2410caf618d5ff",
+      "project": "5e1812fad900486ea6932e17a8327868",
       "run": "",
-      "at": "2026-12-23T07:51:51.778059+00:00",
+      "at": "2026-12-23T08:03:00.307485+00:00",
       "status": "idle",
       "ranker": "paperrank",
       "nodes": [],
@@ -331,10 +331,10 @@
       "charts": 0
     },
     "public-search": {
-      "sha256": "b7766a26e9cda2a4a556be3cd91b267aa64a70897946a1789c8fc56c654bfa86",
-      "project": "ab7e61938c5046daba4bf97ebacfe451",
-      "run": "a6f91602e07346f5b22e673652a945e3",
-      "at": "2026-12-23T07:51:47.779277+00:00",
+      "sha256": "d3ff95933734b08aaa60da99c2fb21c0cc8a622d9f468bbdb5e970c2e8f3501d",
+      "project": "c835ead728a64bf0a8690603a35e018d",
+      "run": "1701dff139ab42449c8c741009fc8755",
+      "at": "2026-12-23T08:02:56.440516+00:00",
       "status": "completed",
       "provider": "deterministic",
       "ranker": "paperrank",
@@ -385,19 +385,19 @@
   "downloads": {
     "csv": {
       "bytes": 21288,
-      "sha256": "3740147897388c4cfa680c00aad800720620c65487fbd4a7558fa8f7685def3b"
+      "sha256": "2b3c00b3bb2a553a1c68d6b78416abff5697f624389c36c1a1df6c7c224f9d24"
     },
     "md": {
       "bytes": 12072,
-      "sha256": "cd4f78714039d37cab106f74247eb3491ede225af43e49a9d0fa9522bc0772f0"
+      "sha256": "6c2380cb267201de7d1ea94f8f1f833ba4a1625ae717259a68a15df994fcc50a"
     },
     "pdf": {
-      "bytes": 60856,
-      "sha256": "252ef68dda815d299c84dad011603d7873bc948244b1c03b3251e4c492d0157d"
+      "bytes": 60854,
+      "sha256": "389fdedebf26da15a6060f894309134280a510983467d3418376b44a2db4d2f4"
     },
     "docx": {
-      "bytes": 42783,
-      "sha256": "727fbd141b56970866581e699717b3869ac755d855615dd45370f058c43eb321"
+      "bytes": 42785,
+      "sha256": "f6a21faadd2ade74777ea5b361570da5951467a8e11421c39eadd9a6ff750f04"
     }
   },
   "reused_sections": 2,

@@ -5,23 +5,23 @@
 
 Running 6 tests using 1 worker
 
-(node:12596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:3528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-retrieval completed 768f521c974542b3a675afbd267b2ee4 5c69e2cd354b46f7b04f2197757787bc sections 2 claims 4
-incremental completed 768f521c974542b3a675afbd267b2ee4 abccdbc3f09748fd9ee168969b80cd3a sections 3 claims 6
-  ok 1 tests\research.spec.ts:149:1 › retrieval methods, evidence coordinates, exports and incremental follow-up (12.0s)
-pretraining completed cc31d6a65c7f42929cc91a1f903ff5d9 18bd314fbd934114976feb1ef62b3b1e sections 2 claims 4
-negation completed cc31d6a65c7f42929cc91a1f903ff5d9 18bd314fbd934114976feb1ef62b3b1e sections 2 claims 4
-local-revision completed cc31d6a65c7f42929cc91a1f903ff5d9 c181d50dd7d34cfc9ba7a76a6214fe63 sections 2 claims 4
-  ok 2 tests\research.spec.ts:179:1 › scientific pretraining, claim edit, conflict check and section refresh (16.0s)
-resumed completed 9eefd36cd8e7443b9aa1077b2a8a4da0 fd6143f872164f5cb1d3fc8cb11a6638 sections 2 claims 4
-cancelled cancelled 9eefd36cd8e7443b9aa1077b2a8a4da0 7a08f9dd5ae949e4b6485c35969de578 sections 2 claims 4
+retrieval completed 771a69750acd4d84bafcf04137607f6c 3c4bd0d3773f4b028a2688bcb9aaa2c8 sections 2 claims 4
+incremental completed 771a69750acd4d84bafcf04137607f6c 844d4290a5cb4f92a76806624ab2b1d4 sections 3 claims 6
+  ok 1 tests\research.spec.ts:149:1 › retrieval methods, evidence coordinates, exports and incremental follow-up (11.5s)
+pretraining completed 017add9661e541cbb5047dc1289d64cc b418fa43cebf47ccbd453b885af05612 sections 2 claims 4
+negation completed 017add9661e541cbb5047dc1289d64cc b418fa43cebf47ccbd453b885af05612 sections 2 claims 4
+local-revision completed 017add9661e541cbb5047dc1289d64cc e95bb56ad8874aa083e0c2191e468522 sections 2 claims 4
+  ok 2 tests\research.spec.ts:179:1 › scientific pretraining, claim edit, conflict check and section refresh (11.9s)
+resumed completed a18f9df3a45f4ea099a80a7ce10a8462 8ea3839d9cdd47f3a926da868d47b6ff sections 2 claims 4
+cancelled cancelled a18f9df3a45f4ea099a80a7ce10a8462 c1603b1d2aa147f8b19a74c7cbea4772 sections 2 claims 4
   ok 3 tests\research.spec.ts:208:1 › execution controls and project reopen (4.2s)
-  ok 4 tests\research.spec.ts:224:1 › local form validation and navigation to legacy reader and lab (600ms)
-public-search completed ab7e61938c5046daba4bf97ebacfe451 a6f91602e07346f5b22e673652a945e3 sections 4 claims 9
-  ok 5 tests\research.spec.ts:235:1 › online MCP lookup from a public question (4.3s)
-source-added idle db1e9bb5dfae4b84825e6746b3dba5fc  sections 0 claims 0
-source-replaced idle db1e9bb5dfae4b84825e6746b3dba5fc  sections 0 claims 0
+  ok 4 tests\research.spec.ts:224:1 › local form validation and navigation to legacy reader and lab (605ms)
+public-search completed c835ead728a64bf0a8690603a35e018d 1701dff139ab42449c8c741009fc8755 sections 4 claims 9
+  ok 5 tests\research.spec.ts:235:1 › online MCP lookup from a public question (5.3s)
+source-added idle 5e1812fad900486ea6932e17a8327868  sections 0 claims 0
+source-replaced idle 5e1812fad900486ea6932e17a8327868  sections 0 claims 0
   ok 6 tests\research.spec.ts:255:1 › invalid PDF recovery, deduplication, replacement and removal (3.4s)
 
-  6 passed (41.3s)
+  6 passed (37.7s)

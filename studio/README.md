@@ -42,12 +42,12 @@ Pop-Location
 
 - 只处理有公开许可或用户有权使用的论文。RAG 预印本仅供本地研究，勿重新分发。旧版 MinerU 和新版 PDF 内嵌文本入口不同。扫描件建议先在单篇工作台使用 MinerU。
 - 没有可比、可追溯的数据时图表为空。引文支持状态来自后端规则，仍需人工判断问题相关性、实验条件和因果推论。报告使用 Vue 转义文本和固定图表类型，不执行论文里的 HTML、脚本或指令。
-- 标签页刷新恢复已提交项目与运行状态。未保存的编辑框文本不会写入浏览器持久缓存。已完成任务的历史快照按运行 ID 读取，历史引用直接查看原摘录，避免误跳到替换后的新版 PDF。
+- 标签页刷新恢复已提交项目与运行状态。未保存的编辑框文本不会写入浏览器持久缓存。已完成任务的历史快照按运行 ID 读取，可从历史引用打开对应版本的 PDF 页面。
 - 在不超过 1060 像素的视口，用项目栏左右分栏按钮展开计划和证据。桌面三栏适合现场演示。
 
 ## 2026-12-23 Chrome 验收
 
-[原始终端日志](acceptance/playwright.log)记录 6 项连续通过，用时 41.3 秒，单浏览器串行执行。运行标签为 `final`，在 PowerShell 设置 `PAPERLENS_LIVE=1`、`PAPERLENS_E2E_MODEL=1`。[运行摘要](acceptance/summary.json)来自后端快照，包含项目、运行、节点、调用、token、各节版本、引用状态和文件摘要。原始快照、导出文件和更多截图保留于 `.local/agent-browser/final/`。这些示例仅用于检查工作流，不能替代独立测试集。
+[原始终端日志](acceptance/playwright.log)记录 6 项连续通过，用时 37.7 秒，单浏览器串行执行。运行标签为 `verification`，在 PowerShell 设置 `PAPERLENS_LIVE=1`、`PAPERLENS_E2E_MODEL=1`。[运行摘要](acceptance/summary.json)来自后端快照，包含项目、运行、节点、调用、token、各节版本、引用状态和文件摘要。原始快照、导出文件和更多截图保留于 `.local/agent-browser/verification/`。这些示例仅用于检查工作流，不能替代独立测试集。
 
 - [检索报告](acceptance/report.png)初次为两篇、两节、4 条结论。追加 RAG 后为三篇、三节、6 条结论。旧两节保留原 ID、版本和结论 ID，Trace 记录重排 1 篇，复用 2 篇。该任务启用了 PaperRank，采用确定性规划。另测 390 像素窄屏点击引文。
 - [研究图谱](acceptance/graph.png)显示第一节与相关表格、图表的关系。点击 [Top-20 图表](acceptance/table-chart.png)后的证据链接，已对照 [DPR 原文第 12 页表 5](acceptance/table-pdf.png)核实 Gold 78.1 和 Dist. Sup. 77.1。这是 DPR 论文在 Natural Questions 开发集上报告的数据，不能用作 PaperLens 评测成绩。
