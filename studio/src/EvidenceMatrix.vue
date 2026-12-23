@@ -98,7 +98,7 @@ th details small { display:block; line-height:1.5; font-weight:400; width:130px;
 td { line-height:1.65; min-width:195px }
 td.chosen { box-shadow:inset 0 0 0 2px var(--accent); background:#f8faff }
 td small,td details { display:block; margin-top:8px; font-size:12px }
-.matrix-text { margin:8px 0 6px; line-height:1.65; overflow-wrap:anywhere }
+.matrix-text { margin:8px 0 6px; max-height:none; overflow:visible; line-height:1.65; overflow-wrap:anywhere }
 button.matrix-text:hover { color:var(--accent) }
 .cite { margin:3px 4px 0 0; font-size:11px }
 @media (max-width:650px) {

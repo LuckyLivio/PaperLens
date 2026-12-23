@@ -195,7 +195,8 @@ function locatorText(item: Insight) {
 .insights h2 svg { color:var(--accent) }
 .lead { margin-top:15px; border:1px solid #d9e0f4; border-radius:9px; overflow:hidden }
 .lead h3 { margin:0; padding:10px 15px; color:#314378; background:#f0f4ff }
-.lead .insight { padding:12px 15px 10px; margin:0; border-radius:0 }
+.lead .insight { padding:12px 15px 10px }
+.lead .insight.chosen { margin-inline:0; border-radius:0; box-shadow:inset 3px 0 var(--accent) }
 .lead .insight:last-child { border-bottom:none }
 .lead .insight .head { align-items:center; gap:8px }
 .lead .paper-no { font-size:12px; color:var(--accent); font-weight:720; flex:none }
