@@ -74,14 +74,18 @@ def fingerprint():
 
 def build_pool(source):
     papers, rows = [], []
+    occurrences = {}
     for p in records(source):
         pid = p["id"]
         papers.append({"id": pid, "title": p["title"]})
         for b in p["blocks"]:
             # Only the page, kind and source text are exposed. No gold occurrence indicators.
+            anchor = key(pid, b["page"], b["text"])
+            n = occurrences.get(anchor, 0)
+            occurrences[anchor] = n + 1
             rows.append(
                 dict(
-                    id=key(pid, b["page"], b["text"]),
+                    id=anchor if n == 0 else key(anchor, n),
                     paper_id=pid,
                     version=1,
                     publisher_excerpt=True,
@@ -90,6 +94,8 @@ def build_pool(source):
                     kind=b["kind"],
                 )
             )
+    if len({r["id"] for r in rows}) != len(rows):
+        raise ValueError("Duplicate block identity")
     return papers, rows
 
 
