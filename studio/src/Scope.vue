@@ -52,9 +52,9 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'st
               @change="syncWritingOptions('matrix')"/>2.3 证据矩阵
           </label>
           <div class="enhancement">
-            <label title="使用本地增强模型，同时启用证据矩阵和逐事实核验。取消后沿用 2.3。">
+            <label title="按本地增强模型当前配置生成，同时启用证据矩阵和逐事实核验。取消后沿用 2.3。">
               <input type="checkbox" v-model="settings.strong" :disabled="!settings.generative || (!enhancement.available && !settings.strong)"
-                @change="syncWritingOptions('strong')"/>2.4 本地增强
+                @change="syncWritingOptions('strong')"/>本地增强
             </label>
             <small>{{ enhancement.available ? enhancement.model : '暂不可用' }}</small>
             <small v-if="enhancement.info">{{ enhancement.info }}</small>

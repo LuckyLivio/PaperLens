@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { CircleHelp, Combine, LocateFixed, Pencil } from '@lucide/vue'
 import { api, cellTarget, editableInsight, insightOrigin, insightVerdict, orderedSynthesis, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
+import WriterStages from './WriterStages.vue'
 
 const props = defineProps<{
   project: Project; focus?: string; archived?: boolean; locked?:boolean
@@ -88,6 +89,26 @@ const groups = computed(() => {
     { kind:'additional', heading:'补充依据与缺口', rows:extra },
   ].filter(g=>g.rows.length)
 })
+const report = ref<HTMLElement>()
+const coverage = computed(() => {
+  const links=props.project.strong?.coverage
+  if (!links?.length) return []
+  // Do not present a link from a previous revision as fresh support after an edit.
+  const current = groups.value.flatMap(g=>g.rows).filter(item=>
+    item.status==='supported' && item.origin!=='gap' && !item.edited &&
+    item.references.length && item.references.every(r=>r.card?.paper))
+  return links.map(link => ({
+    aspect:link.aspect,
+    matches:link.state==='linked' ? current.filter(i=>link.claim_ids.includes(i.id)) : [],
+  }))
+})
+const openCount = computed(() => coverage.value.filter(c=>!c.matches.length).length)
+function jump(id:string) {
+  const rows = report.value?.querySelectorAll<HTMLElement>('[data-insight-id]') ?? []
+  const target = Array.from(rows).find(row=>row.dataset.insightId===id)
+  target?.focus({preventScroll:true})
+  target?.scrollIntoView({block:'center'})
+}
 const summary = computed(() => [...Object.values(origins),'人工修订'].flatMap(label => {
   const group = items.value.filter(i => insightOrigin(i)===label)
   if (!group.length) return []
@@ -113,8 +134,23 @@ function locatorText(item: Insight) {
     <span>{{ project.strong.model }}</span>
     <span v-if="Number.isFinite(project.strong.seconds)">{{ project.strong.seconds.toFixed(1) }} 秒</span>
     <small v-if="project.strong.info">{{ project.strong.info }}</small>
+    <WriterStages :stages="project.strong.stages"/>
+    <details class="aspect-links" v-if="coverage.length">
+      <summary>问题核对 · {{ coverage.length }} 项<span v-if="openCount">{{ openCount }} 项未关联</span></summary>
+      <small>按关键词关联自动核验通过的结论。请逐项核对是否答全。人工修订后需自行复核。</small>
+      <ol>
+        <li v-for="({aspect,matches},i) in coverage" :key="i">
+          {{ aspect }}
+          <span v-if="!matches.length">未关联</span>
+          <button v-for="(item,k) in matches" :key="item.id" class="text"
+            :title="item.text" @click="jump(item.id)">
+            结论 {{ k+1 }}{{ item.number ? ' · P'+item.number : '' }}
+          </button>
+        </li>
+      </ol>
+    </details>
   </div>
-  <section v-if="items.length || unresolved.length" class="insights" aria-label="综合研究结论">
+  <section v-if="items.length || unresolved.length" ref="report" class="insights" aria-label="综合研究结论">
     <div v-if="items.length" class="head">
       <h2><Combine/>综合结论</h2>
       <small title="自动核验仍可能有误，请结合原文复核。">{{ summary }}</small>
@@ -122,7 +158,7 @@ function locatorText(item: Insight) {
     <small v-if="items.some(item=>item.origin==='model')">自动核验可能漏掉归因和条件错误。请逐篇核对研究对象、实验条件和结论。</small>
     <div v-for="group in groups" :key="group.kind" :class="group.kind">
       <h3 v-if="group.heading">{{ group.heading }}</h3>
-      <div v-for="(item,k) in group.rows" :key="item.id" class="insight"
+      <div v-for="(item,k) in group.rows" :key="item.id" class="insight" tabindex="-1"
         :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
         <div class="head">
           <template v-if="(group.kind==='lead' || group.kind==='ordered') && item.source">
@@ -222,6 +258,14 @@ function locatorText(item: Insight) {
   font-size:12px; color:var(--muted); overflow-wrap:anywhere }
 .enhancement-result small { flex-basis:100%; white-space:pre-line }
 .enhancement-result.fallback small { color:#8b4d18 }
+.aspect-links { flex-basis:100% }
+.aspect-links summary { color:var(--accent) }
+.aspect-links summary::before { content:'＋'; width:14px }
+.aspect-links[open] summary::before { content:'−' }
+.aspect-links span { color:#8b4d18; margin-left:5px }
+.aspect-links ol { margin:4px 0; padding-left:22px; color:var(--ink); line-height:1.7 }
+.aspect-links li { margin-bottom:4px }
+.aspect-links button { margin-left:6px }
 .ordered { margin-top:10px }
 .ordered .page-label { font-size:12px; white-space:nowrap }
 .insights { margin:18px 0 26px }

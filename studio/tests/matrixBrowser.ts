@@ -22,13 +22,13 @@ export function matrixSession(version:'23'|'24') {
       if (u.protocol.startsWith('http') && u.origin!==baseURL) errors.push('External origin '+u.origin)
     })
     await page.goto('/research/')
-    await expect(page.locator('.brand')).toContainText('Agent 2.4')
+    await expect(page.locator('.brand')).toContainText('Agent 2.5')
     await expect(page.getByLabel('综合写作')).toBeChecked()
     await expect(page.getByLabel('联网检索')).not.toBeChecked()
     await expect(page.getByLabel('分项综述')).not.toBeChecked()
     await expect(page.getByLabel('自适应检索')).not.toBeChecked()
     await page.locator('.options summary').click()
-    const strong=page.getByLabel('2.4 本地增强')
+    const strong=page.getByLabel('本地增强')
     if(mode.strong) {
       const config=await (await page.request.get('/api/research/strong')).json()
       expect(config.available,config.info).toBe(true)
@@ -215,7 +215,7 @@ export function matrixSession(version:'23'|'24') {
       await expect(page.locator('.toast')).toHaveCount(0)
     }
     const md=await readFile(join(root,name+'.md'),'utf8')
-    expect.soft(md).toContain('PaperLens Agent 2.4')
+    expect.soft(md).toContain('PaperLens Agent 2.5')
     expect.soft(md).toContain('证据矩阵')
     expect.soft(md).toContain(p.run_id)
     console.log(name,'downloaded Markdown, CSV, DOCX and PDF')
@@ -270,7 +270,7 @@ export function matrixSession(version:'23'|'24') {
     await page.reload()
     await expect(page.getByLabel('继续提问或修改范围')).toHaveValue(p.topic)
     await expect(page.getByLabel('2.3 证据矩阵')).toBeChecked()
-    expect(await page.getByLabel('2.4 本地增强').isChecked()).toBe(mode.strong)
+    expect(await page.getByLabel('本地增强').isChecked()).toBe(mode.strong)
     const added=task.added!
     const upload=page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/papers'),{timeout})
     await page.locator('input[type=file][multiple]').setInputFiles(await file(added))

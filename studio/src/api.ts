@@ -21,7 +21,15 @@ export const nodeName = (name: string) => ({
 export type Status = keyof typeof states
 export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
 export type Enhancement = { available:boolean; model:string; info:string; default:boolean }
-export type EnhancementResult = { model:string; seconds:number; status:'ready'|'fallback'; info:string }
+export type StageUsage = {
+  name:string; input:number; output:number; final_tokens:number; reasoning_tokens?:number
+  seconds:number; finish:string
+}
+export type AspectLink = { aspect:string; claim_ids:string[]; state:'linked'|'open' }
+export type EnhancementResult = {
+  model:string; seconds:number; status:'ready'|'fallback'; info:string
+  stages?:StageUsage[]; aspects?:string[]; coverage?:AspectLink[]
+}
 export type Settings = {
   online: boolean
   adaptive: boolean
