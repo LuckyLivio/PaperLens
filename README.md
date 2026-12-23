@@ -1,10 +1,20 @@
-# PaperLens Agent 2.3
+# PaperLens Agent 2.4
 
 [English](README.en.md) · [单篇工作台说明](README-v1.md) · [架构与复试讲解](docs/AGENT21.md) · [浏览器演示](studio/README.md) · [跨领域实验](general_eval/RESULTS21.md) · [2.0 架构](docs/AGENT.md)
 
-输入中文或英文研究问题，检索公开英文论文、导入 PDF 或复用单篇库的 MinerU 解析。工作台用本地 Qwen3-1.7B 综合选中的证据。可点击引用核查原文页、表格单元或摘要。自动蕴涵检查、同列计算、原文定位分别显示。修订模型句会保留证据并重新核验。支持增删与替换文献、断点恢复和 Markdown、PDF、DOCX、CSV 导出。原有单篇问答、Precision/Hybrid、标注和模型实验室继续可用。
+输入中文或英文研究问题，检索公开英文论文、导入 PDF 或复用单篇库的 MinerU 解析。增强模式用本机 gpt-oss-20b 综合带编号的原文证据，普通模式保留 Qwen3-1.7B。可点击引用核查原文页、表格单元或摘要。自动蕴涵检查、同列计算、原文定位分别显示。修订模型句会保留证据并重新核验。支持增删与替换文献、断点恢复和 Markdown、PDF、DOCX、CSV 导出。原有单篇问答、Precision/Hybrid、标注和模型实验室继续可用。
 
-**2.3 新项目默认开启证据矩阵。** 先查看同一维度的跨论文对照，再打开单元格检查原句、页框、核验理由与缺失项。新增 PDF 后重新运行，Trace 会记录原有依据的复用。取消矩阵可切回 2.2，历史项目按原设置打开。
+## 2.4 本地增强
+
+在本机双击 [start-strong.cmd](start-strong.cmd) 并打开[研究工作台](http://127.0.0.1:8770/research/)。导入有文本层的英文论文，提出比较问题，运行后核对报告中的模型、耗时、出处和缺失项。新机器需先[配置原版环境](docs/AGENT-SETUP.md)，再运行 `.\scripts\strong.ps1 -Install`。增强模式在 RTX 5080 Laptop 上用 CUDA 运行一份本地 MXFP4 权重。服务只发布最终答案和引用，不显示模型思考过程。模型未就绪、写作失败或表格有专用处理时，检查实际执行路径。普通启动保持 2.3 的矩阵默认值。
+
+[本地模型与复试讲解](docs/AGENT24.md) · [开发诊断](eval24/DEVELOPMENT.md) · [预登记](eval24/PROTOCOL.md) · [论文与授权](eval24/heldout/README.md) · [正式评测](eval24/RESULTS.md) · [浏览器核查](studio/acceptance-24/README.md)
+
+**新 54 题对照**　2.3 完成 7/54，20B 增强完成 23/54。数值题从 1/9 增到 7/9，综述均为 1/12。独立匿名 AI 复核 18 题，语义答全由 2 题增到 7 题，双侧 p=0.0625。未做人工评判。模型、证据量与推理预算同时变化，自动整题分不能视为真实准确率。[原始输出](artifacts/agent24/heldout.jsonl.gz) · [对照图](artifacts/agent24/report/overview.png) · [逐题判定](artifacts/agent24/anonymous-decisions.jsonl)
+
+## 旧版入口与历史结果
+
+**2.3 的证据矩阵继续可用。** 先查看同一维度的跨论文对照，再打开单元格检查原句、页框、核验理由与缺失项。新增 PDF 后重新运行，Trace 会记录原有依据的复用。取消矩阵可切回 2.2，历史项目按原设置打开。
 
 38 篇陌生论文的 60 道封存问题中，2.3 按自动规则完成 12 题，2.2 为 9 题，差异不显著。综述均为 0/12。匿名 AI 抽查中有据且切题的陈述增加，但模型改写的带出处目标召回下降。适合用来定位和核对多篇证据，需要研究者复核整题是否答全。
 

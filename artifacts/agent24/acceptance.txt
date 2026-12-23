@@ -1,0 +1,27 @@
+PowerShell 7   .\scripts\test-agent24.ps1 -Live -Legacy -Recovery
+Selected non-private suite results, in execution order
+299 passed, 19 warnings in 54.71s
+83 passed, 6 warnings in 8.55s
+Ran 5 tests in 0.117s
+OK
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+ℹ skipped 0
+✓ built in 466ms
+
+Recovery smoke test input and assertions are recorded in recovery.json.
+Backend built for loopback 127.0.0.1:8770 with start-strong.cmd.
+The two primary browser logs are in studio/acceptance-24/first and second.
+
+After the scoped increment change at cc308ec
+PowerShell 7   .\scripts\test-agent24.ps1 -Live -Legacy
+310 passed, 19 warnings in 54.02s
+83 passed, 6 warnings in 8.90s
+Ran 5 tests in 0.114s
+OK
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+ℹ skipped 0
+✓ built in 403ms

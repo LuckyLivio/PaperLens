@@ -1,8 +1,16 @@
-# PaperLens Agent 2.3
+# PaperLens Agent 2.4
 
 A local workbench for comparing English papers with traceable model summaries, excerpts and matched measurements. [Chinese guide](README.md) · [Setup](docs/AGENT-SETUP.md) · [Browser walkthrough](studio/README.md) · [2.1 evaluation](artifacts/agent21/test/report.md) · [2.0 experiments](agent_eval/RESULTS.md)
 
 On the configured Windows workstation, double-click **start-agent.cmd** or run **.\start-agent.ps1** with PowerShell 7. Open [Research](http://127.0.0.1:8770/research/), [Reader](http://127.0.0.1:8770/) or [Model lab](http://127.0.0.1:8770/#lab). Stop the combined server from another terminal with **.\stop-agent.ps1**. The original standalone reader is available through **.\start.ps1** on port 8765.
+
+On the configured GPU workstation, double-click [start-strong.cmd](start-strong.cmd) to select local **gpt-oss-20b MXFP4** for new projects. On a new machine follow [setup](docs/AGENT-SETUP.md) first, then run `.\scripts\strong.ps1 -Install` from PowerShell 7. Only final answers, source links and usage counts are exposed. Check the actual writer, elapsed time and fallback notices on each run. The standard launcher keeps the original matrix default. Compare source passages before using generated statements.
+
+[Runtime and GPU setup](docs/AGENT24.md) · [Development checks](eval24/DEVELOPMENT.md) · [Protocol](eval24/PROTOCOL.md) · [Corpus](eval24/heldout/README.md) · [Sealed comparison](eval24/RESULTS.md) · [Browser checks](studio/acceptance-24/README.md)
+
+On 54 fresh questions over 33 papers, automated completion rose from 7/54 with 2.3 to 23/54 with enhanced reading. Numeric tasks rose from 1/9 to 7/9. Surveys stayed at 1/12. In a masked AI review of 18 paired questions, semantic completion rose from 2 to 7 (two-sided p=0.0625). No human adjudication was performed. Context, model and budget changed together. [All 324 outputs](artifacts/agent24/heldout.jsonl.gz) · [Paired outcomes](artifacts/agent24/report/overview.png) · [Semantic audit](artifacts/agent24/semantic.json)
+
+## Historical comparisons and other workflows
 
 **2.3 opens new projects with a source-by-dimension evidence matrix.** Check the main comparison and supporting claims, click through to the original page, and inspect empty cells. Add a PDF and run the project again to see reused facts and revised cells. Turn off the matrix to use 2.2. Older projects retain their workflow.
 
