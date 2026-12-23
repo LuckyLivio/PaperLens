@@ -78,3 +78,7 @@ artifacts/final/browser/**/*.png
 !artifacts/final/browser/reading-final/query-*.png
 !artifacts/final/browser/linked/depth-q3-after.png
 !artifacts/final/browser/extra/lab-final12/architecture.png
+
+.env
+.env.*
+!.env.example

@@ -30,7 +30,7 @@ $stopName = 'stop-' + [Guid]::NewGuid().ToString('N')
 $stopFile = Join-Path $run $stopName
 $stdout = Join-Path $log ($stopName + '.out.log')
 $stderr = Join-Path $log ($stopName + '.err.log')
-$cache = if ($env:PAPERLENS_CACHE) { $env:PAPERLENS_CACHE } else { 'E:\PaperLensCache' }
+$cache = if ($env:PAPERLENS_CACHE) { $env:PAPERLENS_CACHE } elseif (Test-Path "$repo\.local\cache\models") { "$repo\.local\cache" } else { 'E:\PaperLensCache' }
 $temp = Join-Path $cache 'temp'
 New-Item -ItemType Directory -Force -Path $temp | Out-Null
 $settings = @{
