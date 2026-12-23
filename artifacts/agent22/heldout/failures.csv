@@ -1,0 +1,253 @@
+﻿id,arm,kind,domain,cluster,failure,missing_cited_refs,refs,retrieved,answered,grounded,model_grounded
+heldout-01,v21,survey,seismology,seismic,retrieval,2,3,2,2,2,0
+heldout-01,single,survey,seismology,seismic,retrieval,0 1 2,3,2,0,0,0
+heldout-01,fixed,survey,seismology,seismic,retrieval,1 2,3,1,1,1,1
+heldout-01,full,survey,seismology,seismic,retrieval,1 2,3,2,1,1,1
+heldout-02,single,numeric,seismology,seismic,answer,0 1 2 3,4,4,1,0,0
+heldout-02,fixed,numeric,seismology,seismic,answer,2 3,4,4,2,2,1
+heldout-02,full,numeric,seismology,seismic,answer,0 2 3,4,4,1,1,0
+heldout-02,v21,numeric,seismology,seismic,answer,0 2 3,4,4,1,1,1
+heldout-03,fixed,comparison,seismology,seismic,retrieval,0,3,2,2,2,2
+heldout-03,full,comparison,seismology,seismic,retrieval,0,3,2,2,2,2
+heldout-03,v21,comparison,seismology,seismic,retrieval,0 1 2,3,2,0,0,0
+heldout-03,single,comparison,seismology,seismic,retrieval,0 1 2,3,2,0,0,0
+heldout-04,v21,conflict,seismology,seismic,answer,1,2,2,1,1,0
+heldout-04,single,conflict,seismology,seismic,answer,0 1,2,2,0,0,0
+heldout-04,fixed,conflict,seismology,seismic,answer,0,2,2,1,1,0
+heldout-05,v21,survey,water_resources,hydrology,retrieval,0 1 2,3,1,1,0,0
+heldout-05,single,survey,water_resources,hydrology,retrieval,1 2,3,1,1,1,1
+heldout-05,fixed,survey,water_resources,hydrology,retrieval,0 1 2,3,1,0,0,0
+heldout-05,full,survey,water_resources,hydrology,retrieval,0 1 2,3,2,0,0,0
+heldout-06,single,fact,water_resources,hydrology,answer,0 1 2,3,3,0,0,0
+heldout-06,fixed,fact,water_resources,hydrology,retrieval,0 1,3,1,1,1,1
+heldout-06,full,fact,water_resources,hydrology,retrieval,0 1,3,1,1,1,1
+heldout-06,v21,fact,water_resources,hydrology,answer,0 1 2,3,3,0,0,0
+heldout-07,fixed,comparison,water_resources,hydrology,answer,2 3,4,4,2,2,2
+heldout-07,full,comparison,water_resources,hydrology,answer,2 3,4,4,2,2,2
+heldout-07,v21,comparison,water_resources,hydrology,answer,0 1 2 3,4,4,0,0,0
+heldout-07,single,comparison,water_resources,hydrology,abstention,0 1 2 3,4,4,0,0,0
+heldout-08,full,fact,water_resources,hydrology,retrieval,0 1 2 3,4,2,0,0,0
+heldout-08,v21,fact,water_resources,hydrology,retrieval,0 1 2 3,4,2,0,0,0
+heldout-08,single,fact,water_resources,hydrology,retrieval,0 1 2 3,4,2,0,0,0
+heldout-08,fixed,fact,water_resources,hydrology,retrieval,0 1 2 3,4,2,0,0,0
+heldout-09,v21,unanswerable,water_resources,hydrology,refusal,,0,0,0,0,0
+heldout-09,full,unanswerable,water_resources,hydrology,refusal,,0,0,0,0,0
+heldout-10,single,survey,physical_oceanography,ocean,retrieval,0 1 2,3,2,0,0,0
+heldout-10,fixed,survey,physical_oceanography,ocean,retrieval,0 1 2,3,2,0,0,0
+heldout-10,full,survey,physical_oceanography,ocean,retrieval,0 1 2,3,2,0,0,0
+heldout-10,v21,survey,physical_oceanography,ocean,retrieval,1 2,3,2,1,1,0
+heldout-11,v21,numeric,physical_oceanography,ocean,citation,0,2,2,2,1,0
+heldout-11,single,numeric,physical_oceanography,ocean,retrieval,0 1,2,1,0,0,0
+heldout-12,full,fact,physical_oceanography,ocean,answer,0,2,2,1,1,1
+heldout-12,fixed,fact,physical_oceanography,ocean,answer,0,2,2,1,1,1
+heldout-13,v21,conflict,physical_oceanography,ocean,answer,1,2,2,1,1,0
+heldout-13,single,conflict,physical_oceanography,ocean,answer,0 1,2,2,0,0,0
+heldout-13,fixed,conflict,physical_oceanography,ocean,answer,1,2,2,1,1,1
+heldout-13,full,conflict,physical_oceanography,ocean,answer,1,2,2,1,1,1
+heldout-14,fixed,unanswerable,physical_oceanography,ocean,refusal,,0,0,0,0,0
+heldout-14,full,unanswerable,physical_oceanography,ocean,refusal,,0,0,0,0,0
+heldout-14,v21,unanswerable,physical_oceanography,ocean,refusal,,0,0,0,0,0
+heldout-15,fixed,survey,wind_energy,wind,citation,0,3,3,3,2,2
+heldout-15,full,survey,wind_energy,wind,citation,0,3,3,3,2,2
+heldout-15,v21,survey,wind_energy,wind,citation,0,3,3,3,2,1
+heldout-15,single,survey,wind_energy,wind,answer,1,3,3,2,2,2
+heldout-16,full,comparison,wind_energy,wind,answer,1 2 3,4,4,1,1,1
+heldout-16,v21,comparison,wind_energy,wind,answer,0,4,4,3,3,3
+heldout-16,single,comparison,wind_energy,wind,answer,0 1 2 3,4,4,0,0,0
+heldout-16,fixed,comparison,wind_energy,wind,answer,1 2 3,4,4,1,1,1
+heldout-17,single,fact,wind_energy,wind,answer,0 1,3,3,1,1,1
+heldout-18,single,comparison,wind_energy,wind,answer,0 1 2,3,3,1,0,0
+heldout-19,fixed,unanswerable,wind_energy,wind,refusal,,0,0,0,0,0
+heldout-19,full,unanswerable,wind_energy,wind,refusal,,0,0,0,0,0
+heldout-19,v21,unanswerable,wind_energy,wind,refusal,,0,0,0,0,0
+heldout-20,full,survey,solar_energy,solar,retrieval,1 2,3,2,2,1,1
+heldout-20,v21,survey,solar_energy,solar,retrieval,1 2,3,2,1,1,0
+heldout-20,single,survey,solar_energy,solar,retrieval,0 1 2,3,1,0,0,0
+heldout-20,fixed,survey,solar_energy,solar,retrieval,1 2,3,1,1,1,1
+heldout-21,v21,numeric,solar_energy,solar,citation,0,3,3,3,2,0
+heldout-21,fixed,numeric,solar_energy,solar,answer,0 1,3,3,1,1,1
+heldout-21,full,numeric,solar_energy,solar,answer,0 1,3,3,1,1,1
+heldout-22,single,comparison,solar_energy,solar,retrieval,0 1 2,3,0,0,0,0
+heldout-22,fixed,comparison,solar_energy,solar,retrieval,0 1 2,3,0,0,0,0
+heldout-22,full,comparison,solar_energy,solar,retrieval,0 1 2,3,1,0,0,0
+heldout-22,v21,comparison,solar_energy,solar,retrieval,0 1 2,3,0,3,0,0
+heldout-23,fixed,conflict,solar_energy,solar,answer,0 1,2,2,0,0,0
+heldout-23,full,conflict,solar_energy,solar,answer,0 1,2,2,0,0,0
+heldout-23,v21,conflict,solar_energy,solar,conflict,,2,2,2,2,1
+heldout-23,single,conflict,solar_energy,solar,answer,0,2,2,1,1,1
+heldout-24,full,survey,music_theory,music,answer,2,3,3,2,2,2
+heldout-24,v21,survey,music_theory,music,answer,0 2,3,3,2,1,0
+heldout-24,single,survey,music_theory,music,answer,0 2,3,3,1,1,1
+heldout-24,fixed,survey,music_theory,music,answer,2,3,3,2,2,2
+heldout-25,fixed,fact,music_theory,music,abstention,0 1 2,3,3,0,0,0
+heldout-25,full,fact,music_theory,music,answer,0 1,3,3,1,1,1
+heldout-26,single,comparison,music_theory,music,retrieval,0 1 2,3,2,0,0,0
+heldout-26,fixed,comparison,music_theory,music,retrieval,0 1 2,3,0,0,0,0
+heldout-26,full,comparison,music_theory,music,answer,0 1 2,3,3,0,0,0
+heldout-26,v21,comparison,music_theory,music,retrieval,0 1 2,3,2,1,0,0
+heldout-27,v21,unanswerable,music_theory,music,refusal,,0,0,0,0,0
+heldout-27,single,unanswerable,music_theory,music,refusal,,0,0,0,0,0
+heldout-28,full,survey,archaeology,archaeology,answer,0 1 2,3,3,1,0,0
+heldout-28,v21,survey,archaeology,archaeology,citation,0,3,3,3,2,0
+heldout-28,single,survey,archaeology,archaeology,answer,2,3,3,2,2,2
+heldout-28,fixed,survey,archaeology,archaeology,answer,0 1 2,3,3,1,0,0
+heldout-29,v21,fact,archaeology,archaeology,retrieval,0 1,2,1,0,0,0
+heldout-29,single,fact,archaeology,archaeology,retrieval,0 1,2,1,0,0,0
+heldout-30,single,comparison,archaeology,archaeology,abstention,0 1,2,2,0,0,0
+heldout-30,v21,comparison,archaeology,archaeology,answer,0 1,2,2,0,0,0
+heldout-31,fixed,conflict,archaeology,archaeology,answer,0,2,2,1,1,0
+heldout-31,full,conflict,archaeology,archaeology,answer,0,2,2,1,1,0
+heldout-31,single,conflict,archaeology,archaeology,answer,1,2,2,1,1,1
+heldout-32,full,unanswerable,archaeology,archaeology,refusal,,0,0,0,0,0
+heldout-32,v21,unanswerable,archaeology,archaeology,refusal,,0,0,0,0,0
+heldout-32,fixed,unanswerable,archaeology,archaeology,refusal,,0,0,0,0,0
+heldout-33,v21,survey,materials_science,diffraction,retrieval,0 2,3,1,1,1,1
+heldout-33,single,survey,materials_science,diffraction,retrieval,0 2,3,1,1,1,1
+heldout-33,fixed,survey,materials_science,diffraction,retrieval,0 1 2,3,1,1,0,0
+heldout-33,full,survey,materials_science,diffraction,retrieval,0 1 2,3,1,1,0,0
+heldout-34,single,numeric,materials_science,diffraction,retrieval,0,3,2,2,2,2
+heldout-34,fixed,numeric,materials_science,diffraction,retrieval,0,3,2,2,2,2
+heldout-34,full,numeric,materials_science,diffraction,answer,0,3,3,2,2,2
+heldout-34,v21,numeric,materials_science,diffraction,retrieval,0,3,2,2,2,2
+heldout-35,v21,fact,materials_science,diffraction,answer,2,3,3,2,2,2
+heldout-35,single,fact,materials_science,diffraction,answer,2,3,3,2,2,2
+heldout-37,v21,unanswerable,materials_science,diffraction,refusal,,0,0,0,0,0
+heldout-38,single,survey,transportation,traffic,retrieval,0 1,3,1,2,1,1
+heldout-38,fixed,survey,transportation,traffic,answer,0 2,3,3,2,1,1
+heldout-38,full,survey,transportation,traffic,answer,0 2,3,3,2,1,1
+heldout-38,v21,survey,transportation,traffic,retrieval,0 1 2,3,1,1,0,0
+heldout-39,fixed,comparison,transportation,traffic,answer,2,3,3,2,2,2
+heldout-39,full,comparison,transportation,traffic,answer,2,3,3,2,2,2
+heldout-39,v21,comparison,transportation,traffic,answer,0,3,3,2,2,2
+heldout-39,single,comparison,transportation,traffic,answer,0 2,3,3,1,1,1
+heldout-40,full,fact,transportation,traffic,citation,0,3,3,3,2,2
+heldout-40,v21,fact,transportation,traffic,retrieval,0,3,2,3,2,0
+heldout-40,single,fact,transportation,traffic,retrieval,0 1,3,2,1,1,1
+heldout-40,fixed,fact,transportation,traffic,citation,0,3,3,3,2,2
+heldout-41,v21,conflict,transportation,traffic,retrieval,1,2,1,1,1,0
+heldout-41,single,conflict,transportation,traffic,retrieval,0 1,2,1,0,0,0
+heldout-41,fixed,conflict,transportation,traffic,answer,0 1,2,2,0,0,0
+heldout-41,full,conflict,transportation,traffic,answer,0 1,2,2,0,0,0
+heldout-42,single,unanswerable,transportation,traffic,refusal,,0,0,0,0,0
+heldout-42,fixed,unanswerable,transportation,traffic,refusal,,0,0,0,0,0
+heldout-42,full,unanswerable,transportation,traffic,refusal,,0,0,0,0,0
+heldout-42,v21,unanswerable,transportation,traffic,refusal,,0,0,0,0,0
+heldout-43,fixed,survey,climatology,climate,retrieval,0 1,3,2,2,1,0
+heldout-43,full,survey,climatology,climate,answer,0 1,3,3,2,1,0
+heldout-43,v21,survey,climatology,climate,citation,0,3,3,3,2,2
+heldout-43,single,survey,climatology,climate,abstention,0 1 2,3,3,0,0,0
+heldout-44,full,numeric,climatology,climate,answer,0,3,3,2,2,2
+heldout-44,v21,numeric,climatology,climate,answer,1 2,3,3,1,1,0
+heldout-44,single,numeric,climatology,climate,answer,0 1 2,3,3,0,0,0
+heldout-44,fixed,numeric,climatology,climate,answer,0,3,3,2,2,2
+heldout-45,single,comparison,climatology,climate,retrieval,1 2,3,1,1,1,1
+heldout-45,fixed,comparison,climatology,climate,answer,2,3,3,2,2,2
+heldout-45,full,comparison,climatology,climate,answer,2,3,3,2,2,2
+heldout-46,single,conflict,climatology,climate,retrieval,1,2,1,1,1,1
+heldout-46,fixed,conflict,climatology,climate,answer,0 1,2,2,0,0,0
+heldout-46,full,conflict,climatology,climate,answer,0 1,2,2,0,0,0
+heldout-46,v21,conflict,climatology,climate,retrieval,1,2,1,1,1,1
+heldout-47,fixed,survey,numerical_optimization,optimization,retrieval,0,3,2,2,2,1
+heldout-47,full,survey,numerical_optimization,optimization,retrieval,0,3,2,2,2,1
+heldout-47,v21,survey,numerical_optimization,optimization,retrieval,0 1,3,2,1,1,0
+heldout-47,single,survey,numerical_optimization,optimization,retrieval,0 1,3,1,1,1,1
+heldout-48,full,fact,numerical_optimization,optimization,answer,0 1,3,3,1,1,1
+heldout-48,v21,fact,numerical_optimization,optimization,retrieval,0 1 2,3,1,1,0,0
+heldout-48,single,fact,numerical_optimization,optimization,retrieval,0 1,3,1,1,1,1
+heldout-48,fixed,fact,numerical_optimization,optimization,answer,0 1,3,3,1,1,1
+heldout-49,v21,numeric,numerical_optimization,optimization,retrieval,0 1,3,2,1,1,0
+heldout-49,single,numeric,numerical_optimization,optimization,retrieval,0,3,2,2,2,2
+heldout-49,fixed,numeric,numerical_optimization,optimization,answer,0 2,3,3,1,1,1
+heldout-49,full,numeric,numerical_optimization,optimization,answer,0 1 2,3,3,0,0,0
+heldout-50,single,comparison,numerical_optimization,optimization,answer,0 2,3,3,1,1,1
+heldout-50,fixed,comparison,numerical_optimization,optimization,answer,0 1,3,3,2,1,0
+heldout-50,full,comparison,numerical_optimization,optimization,answer,0 1,3,3,2,1,0
+heldout-50,v21,comparison,numerical_optimization,optimization,answer,0 2,3,3,1,1,0
+heldout-51,fixed,unanswerable,numerical_optimization,optimization,refusal,,0,0,0,0,0
+heldout-51,full,unanswerable,numerical_optimization,optimization,refusal,,0,0,0,0,0
+heldout-51,v21,unanswerable,numerical_optimization,optimization,refusal,,0,0,0,0,0
+heldout-52,full,survey,computational_linguistics,coreference,retrieval,0 1 2,3,1,0,0,0
+heldout-52,v21,survey,computational_linguistics,coreference,retrieval,0 2,3,1,1,1,0
+heldout-52,single,survey,computational_linguistics,coreference,retrieval,0 1 2,3,1,0,0,0
+heldout-52,fixed,survey,computational_linguistics,coreference,retrieval,0 1 2,3,1,0,0,0
+heldout-53,v21,numeric,computational_linguistics,coreference,answer,0 1 2,3,3,0,0,0
+heldout-53,single,numeric,computational_linguistics,coreference,retrieval,0 1 2,3,1,0,0,0
+heldout-53,full,numeric,computational_linguistics,coreference,answer,0,3,3,2,2,2
+heldout-54,single,comparison,computational_linguistics,coreference,retrieval,0 1 2 3 4,5,1,0,0,0
+heldout-54,fixed,comparison,computational_linguistics,coreference,retrieval,0 1 2 3 4,5,1,1,0,0
+heldout-54,full,comparison,computational_linguistics,coreference,retrieval,0 1 2 3 4,5,1,1,0,0
+heldout-54,v21,comparison,computational_linguistics,coreference,retrieval,0 1 2 3 4,5,1,0,0,0
+heldout-55,fixed,fact,computational_linguistics,coreference,answer,0 1 2,3,3,0,0,0
+heldout-55,full,fact,computational_linguistics,coreference,answer,0 1 2,3,3,0,0,0
+heldout-55,v21,fact,computational_linguistics,coreference,answer,1 2,3,3,1,1,0
+heldout-55,single,fact,computational_linguistics,coreference,retrieval,1 2,3,1,1,1,1
+heldout-56,full,unanswerable,computational_linguistics,coreference,refusal,,0,0,0,0,0
+heldout-56,v21,unanswerable,computational_linguistics,coreference,refusal,,0,0,0,0,0
+heldout-56,single,unanswerable,computational_linguistics,coreference,refusal,,0,0,0,0,0
+heldout-56,fixed,unanswerable,computational_linguistics,coreference,refusal,,0,0,0,0,0
+heldout-57,v21,survey,computational_linguistics,word_senses,retrieval,0 1 2 3,4,2,0,0,0
+heldout-57,single,survey,computational_linguistics,word_senses,retrieval,0 1 2 3,4,1,0,0,0
+heldout-57,fixed,survey,computational_linguistics,word_senses,retrieval,0 1 2 3,4,2,0,0,0
+heldout-57,full,survey,computational_linguistics,word_senses,answer,0 1 2 3,4,4,0,0,0
+heldout-58,single,numeric,computational_linguistics,word_senses,retrieval,0 1 2,3,2,0,0,0
+heldout-58,fixed,numeric,computational_linguistics,word_senses,answer,2,3,3,2,2,2
+heldout-58,full,numeric,computational_linguistics,word_senses,answer,2,3,3,2,2,2
+heldout-58,v21,numeric,computational_linguistics,word_senses,answer,0 1,3,3,1,1,0
+heldout-59,fixed,comparison,computational_linguistics,word_senses,retrieval,0 1 2,3,1,0,0,0
+heldout-59,full,comparison,computational_linguistics,word_senses,retrieval,0 1 2,3,1,0,0,0
+heldout-59,v21,comparison,computational_linguistics,word_senses,retrieval,0 1 2,3,0,0,0,0
+heldout-59,single,comparison,computational_linguistics,word_senses,retrieval,0 1 2,3,0,0,0,0
+heldout-60,full,conflict,computational_linguistics,word_senses,answer,0 1,2,2,1,0,0
+heldout-60,v21,conflict,computational_linguistics,word_senses,retrieval,0 1,2,1,0,0,0
+heldout-60,single,conflict,computational_linguistics,word_senses,retrieval,0 1,2,1,0,0,0
+heldout-60,fixed,conflict,computational_linguistics,word_senses,answer,0 1,2,2,1,0,0
+heldout-61,v21,survey,machine_learning,tabular,answer,0 1,3,3,1,1,0
+heldout-61,single,survey,machine_learning,tabular,retrieval,0 1 2,3,2,0,0,0
+heldout-61,fixed,survey,machine_learning,tabular,retrieval,0 1 2,3,2,0,0,0
+heldout-61,full,survey,machine_learning,tabular,retrieval,0 1,3,2,1,1,1
+heldout-62,single,fact,machine_learning,tabular,answer,0 1 2 3,4,4,2,0,0
+heldout-62,fixed,fact,machine_learning,tabular,answer,0 1 2 3,4,4,1,0,0
+heldout-62,full,fact,machine_learning,tabular,answer,0 1 2 3,4,4,1,0,0
+heldout-62,v21,fact,machine_learning,tabular,answer,0 1 2 3,4,4,1,0,0
+heldout-63,fixed,numeric,machine_learning,tabular,retrieval,0,3,2,3,2,0
+heldout-63,full,numeric,machine_learning,tabular,retrieval,0,3,2,3,2,0
+heldout-63,v21,numeric,machine_learning,tabular,retrieval,0,3,2,2,2,0
+heldout-63,single,numeric,machine_learning,tabular,retrieval,0,3,2,2,2,2
+heldout-64,full,comparison,machine_learning,tabular,answer,3,4,4,3,3,3
+heldout-64,v21,comparison,machine_learning,tabular,answer,3,4,4,3,3,0
+heldout-64,single,comparison,machine_learning,tabular,answer,0 1 2 3,4,4,0,0,0
+heldout-64,fixed,comparison,machine_learning,tabular,answer,3,4,4,3,3,3
+heldout-65,v21,unanswerable,machine_learning,tabular,refusal,,0,0,0,0,0
+heldout-65,single,unanswerable,machine_learning,tabular,refusal,,0,0,0,0,0
+heldout-65,fixed,unanswerable,machine_learning,tabular,refusal,,0,0,0,0,0
+heldout-65,full,unanswerable,machine_learning,tabular,refusal,,0,0,0,0,0
+heldout-66,single,survey,computer_vision,view_synthesis,retrieval,0 1 2 3,4,3,0,0,0
+heldout-66,fixed,survey,computer_vision,view_synthesis,retrieval,0 1,4,3,2,2,2
+heldout-66,full,survey,computer_vision,view_synthesis,retrieval,0 1,4,3,2,2,2
+heldout-66,v21,survey,computer_vision,view_synthesis,retrieval,0 1 2 3,4,3,1,0,0
+heldout-67,fixed,numeric,computer_vision,view_synthesis,answer,1,4,4,3,3,3
+heldout-67,full,numeric,computer_vision,view_synthesis,answer,1,4,4,3,3,3
+heldout-67,v21,numeric,computer_vision,view_synthesis,retrieval,0 1,4,2,2,2,0
+heldout-67,single,numeric,computer_vision,view_synthesis,retrieval,0 1 2 3,4,2,0,0,0
+heldout-68,v21,fact,computer_vision,view_synthesis,retrieval,0 1 2,3,0,0,0,0
+heldout-68,single,fact,computer_vision,view_synthesis,retrieval,0 1 2,3,0,2,0,0
+heldout-69,v21,conflict,computer_vision,view_synthesis,answer,1,2,2,1,1,1
+heldout-69,single,conflict,computer_vision,view_synthesis,answer,0 1,2,2,0,0,0
+heldout-69,fixed,conflict,computer_vision,view_synthesis,conflict,,2,2,2,2,1
+heldout-69,full,conflict,computer_vision,view_synthesis,conflict,,2,2,2,2,1
+heldout-70,single,survey,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,0,0,0
+heldout-70,fixed,survey,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,0,0,0
+heldout-70,full,survey,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,0,0,0
+heldout-70,v21,survey,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,0,0,0
+heldout-71,fixed,numeric,ml_systems,memory_scheduling,retrieval,0 1 2 3,4,2,0,0,0
+heldout-71,full,numeric,ml_systems,memory_scheduling,answer,0 1 2 3,4,4,0,0,0
+heldout-71,v21,numeric,ml_systems,memory_scheduling,retrieval,0 1,4,2,2,2,0
+heldout-71,single,numeric,ml_systems,memory_scheduling,retrieval,0 1 2 3,4,2,0,0,0
+heldout-72,full,comparison,ml_systems,memory_scheduling,retrieval,2 3 4,5,2,3,2,0
+heldout-72,v21,comparison,ml_systems,memory_scheduling,retrieval,0 1 2 3 4,5,0,1,0,0
+heldout-72,single,comparison,ml_systems,memory_scheduling,retrieval,0 1 2 3 4,5,0,1,0,0
+heldout-72,fixed,comparison,ml_systems,memory_scheduling,retrieval,2 3 4,5,2,3,2,0
+heldout-73,v21,fact,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,1,0,0
+heldout-73,single,fact,ml_systems,memory_scheduling,retrieval,0 1,3,1,1,1,1
+heldout-73,fixed,fact,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,1,0,0
+heldout-73,full,fact,ml_systems,memory_scheduling,retrieval,0 1 2,3,1,1,0,0

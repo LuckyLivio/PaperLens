@@ -33,8 +33,9 @@ def test_round_costs_and_lost_references():
 
 
 def test_masked_review_keeps_empty_responses_in_denominator():
-    from eval22.semantic_audit import result
     import pytest
+
+    from eval22.semantic_audit import result
 
     inputs = [dict(case="a", items=[1, 2]), dict(case="b", items=[])]
     pair = {"a": ["sample1", "arm"], "b": ["sample2", "arm"]}
@@ -53,3 +54,17 @@ def test_masked_review_keeps_empty_responses_in_denominator():
     assert counts["supported"] == counts["relevant"] == 1 and counts["both"] == 0
     with pytest.raises(ValueError):
         result(inputs, decisions[:1], pair)
+
+
+def test_identical_blocks_on_same_page_have_distinct_stable_ids(tmp_path):
+    import json
+
+    from eval22.sealed import build_pool
+    path = tmp_path / "pool.jsonl"
+    block = {"page": 1, "kind": "text", "text": "Repeated caption text."}
+    paper = {"id": "p", "title": "Paper", "blocks": [block, block]}
+    path.write_text(json.dumps(paper) + "\n", encoding="utf8")
+    first = build_pool(path)
+    assert first == build_pool(path)
+    left, right = first[1]
+    assert left["text"] == right["text"] and left["id"] != right["id"]

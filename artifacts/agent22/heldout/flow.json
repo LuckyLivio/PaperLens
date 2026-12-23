@@ -1,0 +1,96 @@
+{
+  "v21": {
+    "supported_by_origin": {
+      "extract": 296,
+      "model": 22
+    },
+    "warnings": 0,
+    "words_per_query": 144.7,
+    "output_tokens": 6234,
+    "all_tokens": 65988,
+    "total_seconds": 156.15,
+    "max_charged_tokens": 1643,
+    "max_calls": 4,
+    "answers_with_assertions": 73
+  },
+  "single": {
+    "supported_by_origin": {
+      "model": 52
+    },
+    "warnings": 0,
+    "words_per_query": 22.6,
+    "output_tokens": 4349,
+    "all_tokens": 48034,
+    "total_seconds": 98.0,
+    "max_charged_tokens": 1028,
+    "max_calls": 2,
+    "answers_with_assertions": 52
+  },
+  "fixed": {
+    "supported_by_origin": {
+      "model": 166,
+      "extract": 55
+    },
+    "warnings": 0,
+    "words_per_query": 59.7,
+    "output_tokens": 6658,
+    "all_tokens": 114689,
+    "total_seconds": 112.36,
+    "max_charged_tokens": 2266,
+    "max_calls": 5,
+    "answers_with_assertions": 67,
+    "retained_counts": {
+      "retrieved": 145,
+      "selected": 80,
+      "draft": 70,
+      "final": 75
+    },
+    "first_break": {
+      "linked": 75,
+      "retrieval": 45,
+      "selection": 65,
+      "writing": 5
+    },
+    "rejected_rewrites": 49,
+    "verbatim": 2
+  },
+  "full": {
+    "supported_by_origin": {
+      "model": 180,
+      "extract": 58
+    },
+    "warnings": 0,
+    "words_per_query": 63.1,
+    "output_tokens": 8083,
+    "all_tokens": 169471,
+    "total_seconds": 159.43,
+    "max_charged_tokens": 3552,
+    "max_calls": 10,
+    "answers_with_assertions": 69,
+    "retained_counts": {
+      "retrieved": 158,
+      "selected": 80,
+      "draft": 70,
+      "final": 75
+    },
+    "first_break": {
+      "linked": 75,
+      "selection": 78,
+      "retrieval": 32,
+      "writing": 5
+    },
+    "rejected_rewrites": 51,
+    "verbatim": 3
+  },
+  "feedback": {
+    "n": 45,
+    "wins": 1,
+    "losses": 2,
+    "retrieval_diff": 13,
+    "new_targets": 3,
+    "lost_targets": 3,
+    "new_statements": 33,
+    "lost_statements": 16,
+    "tokens_extra": 54782
+  }
+}
