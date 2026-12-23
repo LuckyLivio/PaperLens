@@ -35,12 +35,21 @@ function cells(item: Insight) {
     return [{ paper, target, name:location.names[i], text, row }]
   })
 }
-const items = computed(() => (props.project.insights ?? []).map(item => ({
-  ...item,
-  cells:cells(item),
-  references:[...new Set(item.evidence_ids)].map(id => ({ id, card:evidence.value.get(id) })),
-  documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
-})))
+const items = computed(() => (props.project.insights ?? []).map(item => {
+  const references=[...new Set(item.evidence_ids)].map(id => ({ id, card:evidence.value.get(id) }))
+  // The writing node gives each source a fresh letter in first-citation order per insight.
+  const lettered = item.origin==='model' && item.scope!=='同表对照' &&
+    /\bPaper\s+[A-Z]\b/.test(item.text) && references.every(r=>r.card?.paper)
+  const aliases = lettered ? [...new Set(references.map(r=>r.card!.paper!))].map((paper,index)=>({
+    paper, label:'Paper '+String.fromCharCode(65+index),
+    citations:references.filter(ref=>ref.card?.paper_id===paper.id),
+  })) : []
+  const showScope = item.scope && item.scope!==aliases.map(a=>a.paper.title).join(' / ')
+  return {
+    ...item, cells:cells(item), references, aliases, showScope,
+    documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
+  }
+}))
 const summary = computed(() => [...Object.values(origins),'人工修订'].flatMap(label => {
   const group = items.value.filter(i => insightOrigin(i)===label)
   if (!group.length) return []
@@ -71,14 +80,28 @@ function locatorText(item: Insight) {
         <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span>
       </div>
       <p :class="{ quote:item.origin==='extract' }">{{ item.text }}
-        <template v-if="!archived">
+        <template v-if="!archived && !item.aliases.length">
           <button class="cite" v-for="{id,card} in item.references" :key="id"
             :class="{ chosen: focus===id }" :disabled="!card"
             :title="card ? card.paper?.title + (card.page ? ' · p.'+card.page : ' · 摘要') : '引用已失效'"
             @click="$emit('select',id)">[{{ card?.number ?? '?' }}]</button>
         </template>
       </p>
-      <small v-if="item.scope" class="boundary"><b>适用范围</b> {{ item.scope }}</small>
+      <template v-if="item.aliases.length">
+        <small>字母按本条引用中的论文顺序排列</small>
+        <div class="aliases">
+          <div v-for="{paper,label,citations} in item.aliases" :key="paper.id">
+            <strong>{{ label }}</strong>
+            <span v-if="archived">{{ paper.title }}</span>
+            <button v-else class="text source-name" :title="paper.title" @click="$emit('select','',paper.id)">{{ paper.title }}</button>
+            <template v-if="!archived">
+              <button class="cite" v-for="{id,card} in citations" :key="id" :class="{ chosen: focus===id }"
+                :title="paper.title + (card?.page ? ' · p.'+card.page : ' · 摘要')" @click="$emit('select',id)">[{{ card?.number }}]</button>
+            </template>
+          </div>
+        </div>
+      </template>
+      <small v-if="item.showScope" class="boundary"><b>适用范围</b> {{ item.scope }}</small>
       <div v-if="item.cells.length" class="byline">
         <button v-for="cell in item.cells" :key="cell.row" class="text" title="定位单元格与表头" @click="$emit('pdf',cell.paper,cell.target)">
           <LocateFixed/>{{ cell.name }} · {{ cell.text }}
@@ -106,7 +129,7 @@ function locatorText(item: Insight) {
         <summary>核验依据</summary>
         <small>{{ item.reason || '未提供核验说明' }}</small>
         <small v-if="item.nli!=null">语义支持分衡量文本之间的蕴涵关系，未校准为概率。</small>
-        <div v-for="{id,paper} in item.documents" :key="id">
+        <div v-for="{id,paper} in (item.aliases.length ? [] : item.documents)" :key="id">
           <button v-if="paper && !archived" class="text" @click="$emit('select','',id)">{{ paper.title }}</button>
           <small v-else>{{ paper?.title || '缺少文献 · '+id }}</small>
         </div>
@@ -141,6 +164,9 @@ function locatorText(item: Insight) {
 .insight strong { overflow-wrap:anywhere }
 .insight p { margin:6px 0; line-height:1.8; white-space:pre-line; font-size:15px }
 .insight p.quote { border-left:3px solid #cbd3ec; padding-left:12px; color:#455576; font-size:14px }
+.aliases { display:flex; flex-wrap:wrap; gap:5px 16px; margin:4px 0 8px }
+.aliases>div { display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:12px; color:var(--muted); min-width:0 }
+.source-name { white-space:normal; text-align:left; overflow-wrap:anywhere }
 .boundary,.missing { margin:4px 0; color:#445475; font-size:13px }
 .boundary b,.missing b { margin-right:5px; font-size:12px }
 .missing { color:#8b4d18 }

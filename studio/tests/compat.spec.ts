@@ -128,3 +128,41 @@ test('inspect saved synthesis and translation results without generating new out
   }
   expect(errors).toEqual([])
 })
+
+test('map generated paper letters to each insight in first-citation order',async ({page}) => {
+  const label=process.env.PAPERLENS_E2E_REVIEW_VIEW
+  test.skip(!label,'Requires a saved facet review in the same local research database')
+  const output=process.env.PAPERLENS_E2E_RUN ?? 'letters-'+Date.now()
+  if (!label || !/^[\w-]+$/.test(label) || !/^[\w-]+$/.test(output) || output===label) throw new Error('Invalid run labels')
+  const root=resolve('../.local/agent-browser')
+  const p:Project=JSON.parse(await readFile(join(root,label,'review.json'),'utf8'))
+  const writes:string[]=[]
+  page.on('request',r=>{ if (r.method()!=='GET') writes.push(r.method()) })
+  await page.goto('/research/#project/'+p.id)
+  await expect(page.getByLabel('分项综述')).toBeChecked()
+  await mkdir(join(root,output),{recursive:true})
+  let mapped=0
+  for (const [index,item] of (p.insights??[]).entries()) {
+    if (item.origin!=='model'||!/\bPaper\s+[A-Z]\b/.test(item.text)) continue
+    const references=item.evidence_ids.map(eid=>p.evidence.find(e=>e.id===eid)!)
+    const ids = [...new Set(references.map(e=>e.paper_id))]
+    const group = page.locator('.insight').nth(index).locator('.aliases>div')
+    await expect(group).toHaveCount(ids.length)
+    for (const [i,id] of ids.entries()) {
+      const row=group.nth(i)
+      const paper=p.papers.find(d=>d.id===id)!
+      await expect(row.locator('strong')).toHaveText('Paper '+String.fromCharCode(65+i))
+      await expect(row.locator('.source-name')).toHaveText(paper.title)
+      const current=references.filter(e=>e.paper_id===id)
+      await expect(row.locator('.cite')).toHaveCount(current.length)
+      await row.locator('.cite').first().click()
+      await expect(page.locator('.card.selected .doc-title')).toHaveText(paper.title)
+      await expect(page.locator('.card.selected blockquote')).toHaveText(current[0].text)
+      mapped++
+    }
+    if (index===0) await page.screenshot({path:join(root,output,'lettered.png'),animations:'disabled'})
+  }
+  expect(mapped).toBeGreaterThan(0)
+  expect(writes).toEqual([])
+  console.log('Checked',mapped,'paper mappings without writes in project',p.id)
+})

@@ -104,7 +104,7 @@ def brief(item):
 
 
 def main():
-    keys = ("before", "retrieved", "manual", "translation", "complete", "detached", "rechecked", "machine", "revised")
+    keys = ("before", "retrieved", "manual", "translation", "complete", "detached", "rechecked", "machine", "revised", "review")
     result = {
         "local_directory": ".local/agent-browser/" + NAME,
         "snapshots": {key: snapshot(key) for key in keys if (ROOT / (key + ".json")).exists()},
@@ -118,6 +118,8 @@ def main():
                         ("translation", "translation")])
     if "revised" in result["snapshots"]:
         exports.append(("revised", "revised"))
+    if "review" in result["snapshots"]:
+        exports.append(("review", "review"))
     check(exports, "No completed synthesis or revision export")
     for stem, key in exports:
         result["exports"][stem] = audit(stem, load(key))

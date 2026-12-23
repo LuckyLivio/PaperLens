@@ -46,7 +46,7 @@ async function inputs(names:string[]) {
 const shot = (p:Page,label:string) => p.screenshot({path:join(root,label+'.png'),animations:'disabled'})
 const json = (label:string,data:unknown) => writeFile(join(root,label+'.json'),JSON.stringify(data,null,2)+'\n')
 
-async function run(page:Page, label:string, create=false) {
+async function run(page:Page, label:string, create=false, adaptive=true) {
   const post = page.waitForResponse(r => r.request().method()==='POST' && r.url().endsWith('/run'),common)
   await page.getByRole('button',{name:create?'开始研究':/^(运行研究|更新研究)$/}).click()
   const response = await post
@@ -60,7 +60,7 @@ async function run(page:Page, label:string, create=false) {
   expect(data.run_id).toBe(pending.run_id)
   expect(data.settings.generative).toBe(true)
   expect(data.settings.model).toBe(false)
-  expect(data.settings.adaptive).toBe(true)
+  expect(data.settings.adaptive).toBe(adaptive)
   await shot(page,label)
   return data
 }
@@ -89,8 +89,16 @@ async function exportsFor(page:Page,label:string) {
     if (ext==='docx') expect(bytes.toString('ascii',0,2)).toBe('PK')
   }
 }
+async function developmentFiles() {
+  const lines=(await readFile(resolve('../general_eval/dev_papers.jsonl'),'utf8')).trim().split(/\r?\n/)
+  const docs=lines.map(line=>JSON.parse(line))
+  return ['jiang23b','ma23b','seo23a'].map(name=>{
+    const entry=docs.find(d=>d.id===name)
+    return {name,sha256:entry.sha256,origin:entry.url}
+  })
+}
 async function verifySources(page:Page,p:Project,label:string) {
-  const manifest = JSON.parse(await readFile(resolve('tests/synthesis-sources.json'),'utf8'))
+  const manifest = label==='review' ? await developmentFiles() : JSON.parse(await readFile(resolve('tests/synthesis-sources.json'),'utf8'))
   const papers = []
   for (const paper of p.papers.filter(d => d.has_pdf)) {
     const pdf = await page.request.get('/api/research/projects/'+p.id+'/papers/'+paper.id+'/pdf',{timeout:180_000})
@@ -213,6 +221,40 @@ test('cross-paper synthesis from an incomplete collection, public retry and tabl
 test('cross-domain technical question on translation metrics',async ({page}) => {
   const p = await create(page,'translation',mtQuestion,['BLEURT','COMET'])
   await inspect(page,p,'translation')
+})
+
+test('facet review on three public robotics development PDFs',async ({page}) => {
+  test.skip(process.env.PAPERLENS_E2E_REVIEW!=='1','Opt in to longer local generation on dev-05')
+  const records=(await readFile(resolve('../general_eval/dev.jsonl'),'utf8')).trim().split(/\r?\n/)
+  const topic=records.map(line=>JSON.parse(line)).find(r=>r.id==='dev-05').topic
+  const files=[]
+  for(const entry of await developmentFiles()) {
+    const target=resolve('../artifacts/general_eval/cache',entry.name+'.pdf')
+    expect(sha(await readFile(target))).toBe(entry.sha256)
+    files.push(target)
+  }
+  await page.getByLabel('项目名称').fill('浏览器验收 · 视觉机器人控制 · dev-05')
+  await page.getByLabel('研究问题').fill(topic)
+  await page.getByLabel('自适应检索').uncheck()
+  await page.getByLabel('分项综述').check()
+  await expect(page.getByLabel('联网检索')).not.toBeChecked()
+  await page.locator('input[type=file]').setInputFiles(files)
+  const p = await run(page,'review',true,false)
+  expect(p.status,p.error).toBe('completed')
+  expect(p.settings).toMatchObject({review:true,online:false,ranker:'paperrank'})
+  expect(p.papers).toHaveLength(3)
+  await expect(page.getByLabel('分项综述')).toBeChecked()
+  console.log('dev-05',p.insights?.map(i=>i.title+' '+i.status+' ('+i.evidence_ids.length+')').join(' / '))
+  const facet=(p.insights??[]).findIndex(i=>i.title.includes('对照')||i.title.includes('单篇归纳'))
+  if (facet>=0) {
+    const card=page.locator('.insight').nth(facet)
+    await card.evaluate(el=>el.scrollIntoView({block:'start'}))
+    if (await card.locator('.cite:enabled').count()) await card.locator('.cite:enabled').first().click()
+    await shot(page,'review-facets')
+  }
+  await inspect(page,p,'review')
+  await page.reload()
+  await expect(page.getByLabel('分项综述')).toBeChecked()
 })
 
 test('human revision rechecks existing citations without rewriting the run archive', async ({page}) => {

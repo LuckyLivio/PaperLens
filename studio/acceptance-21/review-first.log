@@ -1,0 +1,14 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test synthesis.spec.ts -g facet review on three
+
+
+Running 1 test using 1 worker
+
+(node:20532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+review 38fab2d6412d407bac6b254449bc0961 dc95f93c7ff242e0aaed06f3c255999a completed papers 3 insights 12 tokens 2206
+dev-05 跨文献综合 insufficient (6) / 方法与前提对照 insufficient (3) / 主要发现对照 supported (2) / 研究依据 · 单篇归纳 insufficient (1) / 研究依据 · 单篇归纳 supported (1) / 研究依据 · 单篇归纳 supported (1) / 来源依据 supported (1) / 来源依据 supported (1) / 来源依据 supported (1) / 来源依据 supported (1) / 来源依据 supported (1) / 来源依据 supported (1)
+  ok 1 tests\synthesis.spec.ts:226:1 › facet review on three public robotics development PDFs (25.1s)
+
+  1 passed (25.8s)
