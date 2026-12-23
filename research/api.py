@@ -32,6 +32,7 @@ class Run(Body):
     generative: bool = False
     quality: bool = False
     matrix: bool = False
+    strong: bool = False
     review: bool = False
     model: bool = False
     online: bool = False
@@ -64,6 +65,10 @@ def rebuild(p):
                 p["matrix"].get("alerts", []),
             )
         )
+        if p.get("strong", {}).get("status") == "ready":
+            from .strong_project import render
+
+            p["synthesis"] = render(p)
     else:
         p["synthesis"] = summarize(p)
 
@@ -103,6 +108,12 @@ def install(app):
     def save(p):
         jobs().store.save(p)
         return public(p)
+
+    @router.get("/strong")
+    def strong():
+        from .strong_runtime import capability
+
+        return capability()
 
     @router.get("/projects")
     def projects():
@@ -156,6 +167,8 @@ def install(app):
     def run(pid: str, opts: Run):
         with jobs().guard:
             p = get(pid, True)
+            if opts.strong and not opts.matrix:
+                raise HTTPException(422, "本地增强需要证据矩阵和逐事实核验")
             if opts.matrix and not opts.quality:
                 raise HTTPException(422, "证据矩阵需要启用逐事实核验")
             if opts.quality and (opts.review or not opts.generative):
@@ -175,6 +188,7 @@ def install(app):
                 attempts=0,
                 active_node="planner",
             )
+            p.pop("strong", None)
             p["budget"] = initial(p, p["settings"])["budget"]
             p["history"].append(dict(run_id=p["run_id"], at=now(), topic=p["topic"], status="queued"))
             result = save(p)
@@ -317,7 +331,9 @@ def install(app):
         started = perf_counter()
         async with jobs().device:
             if current.get("atom_id"):
-                if old.get("matrix"):
+                if current.get("writer"):
+                    from .strong_verify import validate
+                elif old.get("matrix"):
                     from .matrix_write import validate
                 else:
                     from .inquiry import validate

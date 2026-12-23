@@ -165,9 +165,9 @@ def review(alerts, items):
     return [a for a in alerts if credible(a)]
 
 
-def workflow(saver=None, index=None):
+def workflow(saver=None, index=None, *, state=graph.State, overrides=None):
     """Keep the eight checkpoint names, single worker and all existing nodes."""
-    builder = StateGraph(graph.State)
+    builder = StateGraph(state)
     steps = {
         "planner": graph.planner,
         "retrieval": engine.retrieval,
@@ -178,6 +178,8 @@ def workflow(saver=None, index=None):
         "supervisor": graph.route,
         "visualization": lambda s: graph.finish(s, True),
     }
+
+    steps.update(overrides or {})
 
     def measured(fn):
         def run(s):

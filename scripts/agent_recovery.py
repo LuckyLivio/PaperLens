@@ -55,7 +55,9 @@ def read_snapshot(url, state):
     """Read through the same graph as Jobs.work, without executing a node."""
     from langgraph.checkpoint.postgres import PostgresSaver
 
-    if state["settings"].get("matrix"):
+    if state["settings"].get("strong"):
+        from research.strong_project import workflow
+    elif state["settings"].get("matrix"):
         from research.project_matrix import workflow
     else:
         from research.quality import workflow
@@ -85,6 +87,11 @@ def check_selection(before, snapshot, stored):
     assert [r["node"] for r in trace] == (nodes + ["writing"] if matrix else nodes)
     assert s["budget"] == before["budget"]
     picks = s["phase"]["picks"]
+    if before["settings"].get("strong"):
+        assert s["strong"]["status"] == "ready"
+        assert trace[-1]["tokens"] == s["budget"]["tokens"] > 0
+        assert s["strong"]["usage"]["output"] == s["budget"]["completion_tokens"] > 0
+        return
     if before["settings"].get("matrix"):
         assert not picks and s["phase"]["ledger"] and s["candidates"]
         assert trace[-1]["tokens"] == s["budget"]["tokens"] > 0
@@ -112,6 +119,17 @@ def check_resume(before, snapshot, prior, final, after):
     resumed = ["recovery"] if matrix else ["recovery", "writing"]
     assert [r["node"] for r in trace[start:]] == resumed + ["verification", "supervisor", "visualization"]
     assert final["chosen_pointers"] == s["phase"]["picks"]
+    if before["settings"].get("strong"):
+        assert final["strong"] == s["strong"]
+        assert final["matrix"]["cells"] and final["budget"]["retries"] == 0
+        assert final["budget"]["tokens"] == s["budget"]["tokens"] == sum(r["tokens"] for r in trace)
+        assert final["budget"]["completion_tokens"] == s["budget"]["completion_tokens"]
+        drafts = {i["id"]: i["text"] for i in s["insights"]}
+        assert drafts and drafts == {i["id"]: i["text"] for i in final["insights"]}
+        assert any(i["origin"] == "model" for i in final["insights"])
+        return {"stop_mode": "graceful_node_boundary", "model": s["strong"]["model"], "usage":s["strong"]["usage"],
+                "next_at_restart":list(snapshot.next), "storage_before":prior, "storage_after":after,
+                "insight_ids": list(drafts), "trace": trace, "tokens": final["budget"]["tokens"]}
     ledger = s["phase"]["ledger"]
     facts = {r["id"]: r for r in ledger}
     written = [r for r in final["insights"] if r.get("atom_id")]
@@ -174,7 +192,9 @@ def main():
     modes.add_argument("--synthesis", action="store_true")
     modes.add_argument("--quality", action="store_true")
     modes.add_argument("--matrix", action="store_true")
+    modes.add_argument("--strong", action="store_true")
     args = parser.parse_args()
+    args.matrix = args.matrix or args.strong
     synthesis, quality = args.synthesis, args.quality or args.matrix
     generative = synthesis or quality
     stop_node = (
@@ -260,6 +280,7 @@ def main():
                         "generative": generative,
                         "quality": quality,
                         "matrix": args.matrix,
+                        "strong": args.strong,
                     },
                 )
                 .raise_for_status()
@@ -336,7 +357,7 @@ def main():
     target = (
         ROOT
         / "artifacts"
-        / ("agent23" if args.matrix else "agent22" if quality else "agent21" if synthesis else "agent")
+        / ("agent24" if args.strong else "agent23" if args.matrix else "agent22" if quality else "agent21" if synthesis else "agent")
     )
     target.mkdir(parents=True, exist_ok=True)
     path = target / "recovery.json"

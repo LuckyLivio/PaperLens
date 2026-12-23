@@ -59,15 +59,18 @@ def blocks(project):
     yield "h1", project.get("title") or project["topic"]
     if project.get("title") and project["title"] != project["topic"]:
         yield "p", project["topic"]
-    yield "note", f"PaperLens Agent 2.3   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
-    if project.get("synthesis"):
+    yield "note", f"PaperLens Agent 2.4   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    enhanced = project.get("strong", {}).get("status") == "ready"
+    if enhanced:
+        yield "note", project["strong"]["model"] + " · " + project["strong"]["info"]
+    if project.get("synthesis") and not enhanced:
         yield "p", project["synthesis"]
     if project.get("insights"):
         yield "h2", "跨文献综合与核验"
         if any(item["origin"] == "model" for item in project["insights"]):
             yield "note", "自动核验可能漏掉归因和条件错误。请逐篇核对研究对象、实验条件和结论。"
         matrix = project.get("matrix", {})
-        first = matrix.get("leads", [])
+        first = [] if enhanced else matrix.get("leads", [])
         headings = {d["id"]: d["label"] for d in matrix.get("dimensions", [])}
         if first:
             yield "h3", "直接对照 · " + headings[matrix["lead_dimension"]]

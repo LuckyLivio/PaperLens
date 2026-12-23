@@ -32,7 +32,7 @@ def event(p, node, detail, ms=0, tokens=0):
             detail=detail,
             ms=round(ms, 2),
             tokens=tokens,
-            cost=0 if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4"} else None,
+            cost=0 if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4", "gpt-oss-20b-MXFP4"} else None,
         )
     )
     emit(p, p["trace"][-1])
@@ -78,6 +78,8 @@ class Jobs:
                 options = self.store.get(pid)["settings"]
                 enhanced = options.get("generative") and options.get("quality")
                 agent = project_matrix if options.get("matrix") else quality
+                if options.get("strong"):
+                    from . import strong_project as agent
                 build = agent.workflow if enhanced else workflow
                 app = build(saver, partial(self.store.index, pid))
                 while not self.closing.is_set():
@@ -126,6 +128,8 @@ class Jobs:
                         if p["run_id"] != rid or p["status"] not in ACTIVE:
                             return
                         p["provider"] = result.get("provider", "")
+                        if "strong" in result:
+                            p["strong"] = result["strong"]
                         event(
                             p,
                             node,
@@ -154,7 +158,7 @@ class Jobs:
                 self.store.save(p)
 
     def publish(self, p, result):
-        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds", "matrix"):
+        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds", "matrix", "strong"):
             if k not in result:
                 p.pop(k, None)
         for k in (
@@ -179,6 +183,7 @@ class Jobs:
             "fingerprints",
             "synthesis",
             "matrix",
+            "strong",
             "attempted",
             "provider",
         ):

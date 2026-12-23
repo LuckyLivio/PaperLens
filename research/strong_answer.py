@@ -50,7 +50,9 @@ def fit(client, question, docs, cards, policy, plan, retained=()):
         n = client.count(prompt)
         if n <= LIMIT:
             return cards, prompt, n
-        cards = cards[: max(0, min(len(cards) - 1, int(len(cards) * LIMIT / n)))]
+        if len(cards) == 1:
+            break
+        cards = cards[: max(1, min(len(cards) - 1, int(len(cards) * LIMIT / n)))]
     raise ValueError("No passage fits context")
 
 
@@ -82,6 +84,7 @@ TAG = re.compile(r"^\s*(?:[-*]\s*)?\[E(\d{1,3})\]\s*[:\-–—]?\s*(.+)$", re.I)
 
 def parse(text, cards, docs, plan, model=MODEL):
     titles = {p["id"]: p["title"] for p in docs}
+    pids = list(dict.fromkeys(e["paper_id"] for e in cards))
     items = []
     invalid = []
     gaps = []
@@ -99,7 +102,19 @@ def parse(text, cards, docs, plan, model=MODEL):
         e = cards[int(match[1]) - 1]
         pid = e["paper_id"]
         content = match[2].strip()
-        if len(content) > 900 or re.search(r"(?i)\[E\d|<\||</?\w+>|(?:https?|file):|javascript:", content):
+        # Smaller models sometimes copy the card header. Remove it only after confirming both labels.
+        header = re.match(r"^P(\d+)\s+(p\.\d+|abstract)\s*\|\s*", content)
+        if header:
+            loc = "p." + str(e["page"]) if e.get("page") else "abstract"
+            if int(header[1]) != pids.index(pid) + 1 or header[2] != loc:
+                invalid.append("incorrect source header")
+                continue
+            content = content[header.end() :].strip()
+        if (
+            not content
+            or len(content) > 900
+            or re.search(r"(?i)\[E\d|<\||</?\w+>|(?:https?|file):|javascript:", content)
+        ):
             invalid.append("unsafe or ambiguous")
             continue
         canonical = semantics.canonical(content)
