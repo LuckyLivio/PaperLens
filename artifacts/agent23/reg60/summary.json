@@ -1,0 +1,1061 @@
+{
+  "questions": 60,
+  "main_rows": 120,
+  "excluded_updates": {},
+  "missing": {},
+  "reference": "matrix",
+  "arms": {
+    "v22": {
+      "n": 60,
+      "passed": 17,
+      "failed": 43,
+      "macro": {
+        "hit_at_1": 0.64,
+        "mrr": 0.7576839826839827,
+        "recall_at_5": 0.6466666666666667,
+        "recall_at_10": 0.7933333333333333,
+        "paper_recall": 1.0,
+        "evidence_recall": 0.8416666666666667,
+        "answer_recall": 0.5666666666666667,
+        "cited_recall": 0.5133333333333333,
+        "target_precision": 0.30392156862745096,
+        "citation_support": 0.9630718954248366,
+        "citation_coverage": 0.9777777777777777,
+        "correct_refusal": 0.6,
+        "conflict_detected": 0.14285714285714285,
+        "complete": 0.2833333333333333,
+        "answerable_complete": 0.22,
+        "abstained": 0.15,
+        "model_answer_recall": 0.395,
+        "model_cited_recall": 0.36,
+        "model_target_precision": 0.28014184397163117,
+        "model_citation_support": 0.973404255319149,
+        "model_citation_coverage": 1.0,
+        "seconds": 1.459946443333259,
+        "tokens": 1343.6,
+        "completion_tokens": 92.48214285714286,
+        "retries": 0.0,
+        "calls": 4.716666666666667,
+        "generated": null,
+        "rewritten": null,
+        "warning_count": 0.0
+      },
+      "valid_n": {
+        "hit_at_1": 50,
+        "mrr": 50,
+        "recall_at_5": 50,
+        "recall_at_10": 50,
+        "paper_recall": 50,
+        "evidence_recall": 50,
+        "answer_recall": 50,
+        "cited_recall": 50,
+        "target_precision": 51,
+        "citation_support": 51,
+        "citation_coverage": 51,
+        "correct_refusal": 10,
+        "conflict_detected": 7,
+        "complete": 60,
+        "answerable_complete": 50,
+        "abstained": 60,
+        "model_answer_recall": 50,
+        "model_cited_recall": 50,
+        "model_target_precision": 47,
+        "model_citation_support": 47,
+        "model_citation_coverage": 47,
+        "seconds": 60,
+        "tokens": 60,
+        "completion_tokens": 56,
+        "retries": 60,
+        "calls": 60,
+        "generated": 0,
+        "rewritten": 0,
+        "warning_count": 60
+      },
+      "pooled": {
+        "evidence_recall": {
+          "numerator": 110,
+          "denominator": 131,
+          "rate": 0.8396946564885496
+        },
+        "answer_recall": {
+          "numerator": 74,
+          "denominator": 131,
+          "rate": 0.5648854961832062
+        },
+        "model_answer_recall": {
+          "numerator": 51,
+          "denominator": 131,
+          "rate": 0.3893129770992366
+        },
+        "cited_recall": {
+          "numerator": 67,
+          "denominator": 131,
+          "rate": 0.5114503816793893
+        },
+        "model_cited_recall": {
+          "numerator": 46,
+          "denominator": 131,
+          "rate": 0.3511450381679389
+        },
+        "target_precision": {
+          "numerator": 56,
+          "denominator": 179,
+          "rate": 0.3128491620111732
+        },
+        "model_target_precision": {
+          "numerator": 39,
+          "denominator": 131,
+          "rate": 0.29770992366412213
+        },
+        "citation_support": {
+          "numerator": 176,
+          "denominator": 184,
+          "rate": 0.9565217391304348
+        },
+        "model_citation_support": {
+          "numerator": 128,
+          "denominator": 131,
+          "rate": 0.9770992366412213
+        },
+        "citation_coverage": {
+          "numerator": 179,
+          "denominator": 184,
+          "rate": 0.9728260869565217
+        },
+        "model_citation_coverage": {
+          "numerator": 131,
+          "denominator": 131,
+          "rate": 1.0
+        }
+      },
+      "median_seconds": 1.2890009000002465,
+      "p95_seconds": 2.005470399999467,
+      "cost_totals": {
+        "seconds": 87.59678659999554,
+        "tokens": 80616,
+        "completion_tokens": 5179,
+        "retries": 0,
+        "calls": 283,
+        "generated": null,
+        "rewritten": null,
+        "warning_count": 0
+      },
+      "failures": {
+        "answer": 14,
+        "retrieval": 19,
+        "refusal": 4,
+        "abstention": 3,
+        "conflict": 1,
+        "citation": 2
+      },
+      "complete_without_model_target_coverage": 7
+    },
+    "matrix": {
+      "n": 60,
+      "passed": 13,
+      "failed": 47,
+      "macro": {
+        "hit_at_1": 0.5,
+        "mrr": 0.6540238095238096,
+        "recall_at_5": 0.6716666666666667,
+        "recall_at_10": 0.815,
+        "paper_recall": 1.0,
+        "evidence_recall": 0.8383333333333333,
+        "answer_recall": 0.6483333333333333,
+        "cited_recall": 0.4116666666666666,
+        "target_precision": 0.2678787878787879,
+        "citation_support": 0.9654545454545455,
+        "citation_coverage": 0.9745454545454546,
+        "correct_refusal": 0.4,
+        "conflict_detected": 0.14285714285714285,
+        "complete": 0.21666666666666667,
+        "answerable_complete": 0.18,
+        "abstained": 0.08333333333333333,
+        "model_answer_recall": 0.38333333333333336,
+        "model_cited_recall": 0.21333333333333332,
+        "model_target_precision": 0.25062893081761006,
+        "model_citation_support": 0.9905660377358491,
+        "model_citation_coverage": 1.0,
+        "seconds": 1.85739343000029,
+        "tokens": 554.1333333333333,
+        "completion_tokens": 117.23636363636363,
+        "retries": 0.0,
+        "calls": 3.9166666666666665,
+        "generated": null,
+        "rewritten": null,
+        "warning_count": 0.0
+      },
+      "valid_n": {
+        "hit_at_1": 50,
+        "mrr": 50,
+        "recall_at_5": 50,
+        "recall_at_10": 50,
+        "paper_recall": 50,
+        "evidence_recall": 50,
+        "answer_recall": 50,
+        "cited_recall": 50,
+        "target_precision": 55,
+        "citation_support": 55,
+        "citation_coverage": 55,
+        "correct_refusal": 10,
+        "conflict_detected": 7,
+        "complete": 60,
+        "answerable_complete": 50,
+        "abstained": 60,
+        "model_answer_recall": 50,
+        "model_cited_recall": 50,
+        "model_target_precision": 53,
+        "model_citation_support": 53,
+        "model_citation_coverage": 53,
+        "seconds": 60,
+        "tokens": 60,
+        "completion_tokens": 55,
+        "retries": 60,
+        "calls": 60,
+        "generated": 0,
+        "rewritten": 0,
+        "warning_count": 60
+      },
+      "pooled": {
+        "evidence_recall": {
+          "numerator": 110,
+          "denominator": 131,
+          "rate": 0.8396946564885496
+        },
+        "answer_recall": {
+          "numerator": 86,
+          "denominator": 131,
+          "rate": 0.6564885496183206
+        },
+        "model_answer_recall": {
+          "numerator": 50,
+          "denominator": 131,
+          "rate": 0.3816793893129771
+        },
+        "cited_recall": {
+          "numerator": 53,
+          "denominator": 131,
+          "rate": 0.40458015267175573
+        },
+        "model_cited_recall": {
+          "numerator": 27,
+          "denominator": 131,
+          "rate": 0.20610687022900764
+        },
+        "target_precision": {
+          "numerator": 46,
+          "denominator": 181,
+          "rate": 0.2541436464088398
+        },
+        "model_target_precision": {
+          "numerator": 24,
+          "denominator": 115,
+          "rate": 0.20869565217391303
+        },
+        "citation_support": {
+          "numerator": 180,
+          "denominator": 186,
+          "rate": 0.967741935483871
+        },
+        "model_citation_support": {
+          "numerator": 114,
+          "denominator": 115,
+          "rate": 0.991304347826087
+        },
+        "citation_coverage": {
+          "numerator": 181,
+          "denominator": 186,
+          "rate": 0.9731182795698925
+        },
+        "model_citation_coverage": {
+          "numerator": 115,
+          "denominator": 115,
+          "rate": 1.0
+        }
+      },
+      "median_seconds": 1.74309865000032,
+      "p95_seconds": 2.5712306999994325,
+      "cost_totals": {
+        "seconds": 111.4436058000174,
+        "tokens": 33248,
+        "completion_tokens": 6448,
+        "retries": 0,
+        "calls": 235,
+        "generated": null,
+        "rewritten": null,
+        "warning_count": 0
+      },
+      "failures": {
+        "answer": 14,
+        "citation": 5,
+        "retrieval": 19,
+        "refusal": 6,
+        "conflict": 2,
+        "abstention": 1
+      },
+      "complete_without_model_target_coverage": 7
+    }
+  },
+  "bootstrap": {
+    "unit": "cluster",
+    "seed": 20260222,
+    "replicates": 10000,
+    "method": "paired percentile 95%"
+  },
+  "paired": [
+    {
+      "left": "matrix",
+      "right": "v22",
+      "metric": "complete",
+      "prefer": "higher",
+      "paired": 60,
+      "mean_delta": -0.06666666666666667,
+      "wins": 5,
+      "ties": 46,
+      "losses": 9,
+      "n_eff": 14,
+      "p_two_sided": 0.4239501953125,
+      "clusters": 15,
+      "ci_low": -0.18333333333333332,
+      "ci_high": 0.06666666666666667
+    },
+    {
+      "left": "matrix",
+      "right": "v22",
+      "metric": "cited_recall",
+      "prefer": "higher",
+      "paired": 50,
+      "mean_delta": -0.10166666666666666,
+      "wins": 9,
+      "ties": 23,
+      "losses": 18,
+      "n_eff": 27,
+      "p_two_sided": 0.12207812070846558,
+      "clusters": 15,
+      "ci_low": -0.24673202614379083,
+      "ci_high": 0.04833333333333334
+    },
+    {
+      "left": "matrix",
+      "right": "v22",
+      "metric": "model_cited_recall",
+      "prefer": "higher",
+      "paired": 50,
+      "mean_delta": -0.14666666666666667,
+      "wins": 7,
+      "ties": 23,
+      "losses": 20,
+      "n_eff": 27,
+      "p_two_sided": 0.0191572904586792,
+      "clusters": 15,
+      "ci_low": -0.2673611111111111,
+      "ci_high": -0.02124183006535947
+    },
+    {
+      "left": "matrix",
+      "right": "v22",
+      "metric": "target_precision",
+      "prefer": "higher",
+      "paired": 50,
+      "mean_delta": -0.042,
+      "wins": 15,
+      "ties": 14,
+      "losses": 21,
+      "n_eff": 36,
+      "p_two_sided": 0.40503224614076316,
+      "clusters": 15,
+      "ci_low": -0.13074145299145296,
+      "ci_high": 0.038544437056737546
+    }
+  ],
+  "groups": [
+    {
+      "arm": "v22",
+      "split_by": "all",
+      "group": "all",
+      "expected": 60,
+      "n": 60,
+      "missing": 0,
+      "passed": 17,
+      "failed": 43,
+      "complete": 0.2833333333333333
+    },
+    {
+      "arm": "matrix",
+      "split_by": "all",
+      "group": "all",
+      "expected": 60,
+      "n": 60,
+      "missing": 0,
+      "passed": 13,
+      "failed": 47,
+      "complete": 0.21666666666666667
+    },
+    {
+      "arm": "v22",
+      "split_by": "scope",
+      "group": "answerable",
+      "expected": 50,
+      "n": 50,
+      "missing": 0,
+      "passed": 11,
+      "failed": 39,
+      "complete": 0.22
+    },
+    {
+      "arm": "matrix",
+      "split_by": "scope",
+      "group": "answerable",
+      "expected": 50,
+      "n": 50,
+      "missing": 0,
+      "passed": 9,
+      "failed": 41,
+      "complete": 0.18
+    },
+    {
+      "arm": "v22",
+      "split_by": "scope",
+      "group": "unanswerable",
+      "expected": 10,
+      "n": 10,
+      "missing": 0,
+      "passed": 6,
+      "failed": 4,
+      "complete": 0.6
+    },
+    {
+      "arm": "matrix",
+      "split_by": "scope",
+      "group": "unanswerable",
+      "expected": 10,
+      "n": 10,
+      "missing": 0,
+      "passed": 4,
+      "failed": 6,
+      "complete": 0.4
+    },
+    {
+      "arm": "v22",
+      "split_by": "kind",
+      "group": "comparison",
+      "expected": 13,
+      "n": 13,
+      "missing": 0,
+      "passed": 2,
+      "failed": 11,
+      "complete": 0.15384615384615385
+    },
+    {
+      "arm": "matrix",
+      "split_by": "kind",
+      "group": "comparison",
+      "expected": 13,
+      "n": 13,
+      "missing": 0,
+      "passed": 3,
+      "failed": 10,
+      "complete": 0.23076923076923078
+    },
+    {
+      "arm": "v22",
+      "split_by": "kind",
+      "group": "conflict",
+      "expected": 7,
+      "n": 7,
+      "missing": 0,
+      "passed": 1,
+      "failed": 6,
+      "complete": 0.14285714285714285
+    },
+    {
+      "arm": "matrix",
+      "split_by": "kind",
+      "group": "conflict",
+      "expected": 7,
+      "n": 7,
+      "missing": 0,
+      "passed": 1,
+      "failed": 6,
+      "complete": 0.14285714285714285
+    },
+    {
+      "arm": "v22",
+      "split_by": "kind",
+      "group": "fact",
+      "expected": 11,
+      "n": 11,
+      "missing": 0,
+      "passed": 4,
+      "failed": 7,
+      "complete": 0.36363636363636365
+    },
+    {
+      "arm": "matrix",
+      "split_by": "kind",
+      "group": "fact",
+      "expected": 11,
+      "n": 11,
+      "missing": 0,
+      "passed": 2,
+      "failed": 9,
+      "complete": 0.18181818181818182
+    },
+    {
+      "arm": "v22",
+      "split_by": "kind",
+      "group": "numeric",
+      "expected": 7,
+      "n": 7,
+      "missing": 0,
+      "passed": 4,
+      "failed": 3,
+      "complete": 0.5714285714285714
+    },
+    {
+      "arm": "matrix",
+      "split_by": "kind",
+      "group": "numeric",
+      "expected": 7,
+      "n": 7,
+      "missing": 0,
+      "passed": 3,
+      "failed": 4,
+      "complete": 0.42857142857142855
+    },
+    {
+      "arm": "v22",
+      "split_by": "kind",
+      "group": "survey",
+      "expected": 12,
+      "n": 12,
+      "missing": 0,
+      "passed": 0,
+      "failed": 12,
+      "complete": 0.0
+    },
+    {
+      "arm": "matrix",
+      "split_by": "kind",
+      "group": "survey",
+      "expected": 12,
+      "n": 12,
+      "missing": 0,
+      "passed": 0,
+      "failed": 12,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "kind",
+      "group": "unanswerable",
+      "expected": 10,
+      "n": 10,
+      "missing": 0,
+      "passed": 6,
+      "failed": 4,
+      "complete": 0.6
+    },
+    {
+      "arm": "matrix",
+      "split_by": "kind",
+      "group": "unanswerable",
+      "expected": 10,
+      "n": 10,
+      "missing": 0,
+      "passed": 4,
+      "failed": 6,
+      "complete": 0.4
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "acoustics",
+      "expected": 8,
+      "n": 8,
+      "missing": 0,
+      "passed": 3,
+      "failed": 5,
+      "complete": 0.375
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "acoustics",
+      "expected": 8,
+      "n": 8,
+      "missing": 0,
+      "passed": 0,
+      "failed": 8,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "astronomy",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "astronomy",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "computer_vision",
+      "expected": 12,
+      "n": 12,
+      "missing": 0,
+      "passed": 4,
+      "failed": 8,
+      "complete": 0.3333333333333333
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "computer_vision",
+      "expected": 12,
+      "n": 12,
+      "missing": 0,
+      "passed": 4,
+      "failed": 8,
+      "complete": 0.3333333333333333
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "machine_learning",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "machine_learning",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "natural_language_processing",
+      "expected": 16,
+      "n": 16,
+      "missing": 0,
+      "passed": 4,
+      "failed": 12,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "natural_language_processing",
+      "expected": 16,
+      "n": 16,
+      "missing": 0,
+      "passed": 6,
+      "failed": 10,
+      "complete": 0.375
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "scientific_computing",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "scientific_computing",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "domain",
+      "group": "systems_databases",
+      "expected": 12,
+      "n": 12,
+      "missing": 0,
+      "passed": 3,
+      "failed": 9,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "domain",
+      "group": "systems_databases",
+      "expected": 12,
+      "n": 12,
+      "missing": 0,
+      "passed": 3,
+      "failed": 9,
+      "complete": 0.25
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "astronomy",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "astronomy",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "database",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "database",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 3,
+      "failed": 1,
+      "complete": 0.75
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "detection",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "detection",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "gnn",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "gnn",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "grammar",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "grammar",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "parallel",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "parallel",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "pde",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "pde",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "retrieval",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "retrieval",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "segmentation",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "segmentation",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "sound",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "sound",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "speech",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "speech",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "storage",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "storage",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "summary",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 0,
+      "failed": 4,
+      "complete": 0.0
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "summary",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "translation",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 1,
+      "failed": 3,
+      "complete": 0.25
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "translation",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "v22",
+      "split_by": "cluster",
+      "group": "vision-transformers",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    },
+    {
+      "arm": "matrix",
+      "split_by": "cluster",
+      "group": "vision-transformers",
+      "expected": 4,
+      "n": 4,
+      "missing": 0,
+      "passed": 2,
+      "failed": 2,
+      "complete": 0.5
+    }
+  ],
+  "source": "reg60.jsonl.gz",
+  "sha256": "131ae78f1b9d7d8604e6ceeb9bd33e20a1445f906f383cafe423113139252885",
+  "archived_source": "regression.jsonl.gz",
+  "archived_sha256": "734a157aa78483431f8083a9d29121303fb134f4be1228b0c9f4d4beb85fa733",
+  "questions_source": "test.jsonl",
+  "questions_sha256": "5df97cbd3e4ae2a64d0dd4c3df414543ab736b89e31e8de0077020cfdded21cf"
+}

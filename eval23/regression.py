@@ -1,6 +1,7 @@
 """Use archived 2.2 outputs and new 2.3 runs. Never call a model or mix the two older cohorts."""
 
 import gzip
+from hashlib import sha256
 import json
 
 from eval22 import report as base, sealed
@@ -23,6 +24,16 @@ def summarize(n):
     if len(old) != len(new) or len(new) != len(questions) or len(new) != n:
         raise ValueError("Missing comparison")
     data, samples, groups = base.calculate(old + new, questions, "matrix")
+    latest = OUT / f"reg{n}.jsonl.gz"
+    qpath = sealed.DATA / "questions.jsonl" if n == 73 else run21.BASE / "test.jsonl"
+    data.update(
+        source=latest.name,
+        sha256=sha256(latest.read_bytes()).hexdigest(),
+        archived_source=original.name,
+        archived_sha256=sha256(original.read_bytes()).hexdigest(),
+        questions_source=qpath.name,
+        questions_sha256=sha256(qpath.read_bytes()).hexdigest(),
+    )
     if data["missing"]:
         raise ValueError("Missing rows")
     base.write_csv(folder / "samples.csv", samples, ["id", "arm"])
