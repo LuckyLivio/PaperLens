@@ -139,15 +139,22 @@ def intact(item, lookup, papers):
     ):
         return False
     links = item.get("bindings", [])
-    if not links or item.get("evidence_ids") != [link["evidence_id"] for link in links]:
+    if (
+        not links
+        or item.get("evidence_ids") != [link.get("evidence_id") for link in links]
+        or item.get("dependencies")
+        != list(dict.fromkeys(link.get("paper_id") for link in links))
+        or item.get("evidence_id") != links[0].get("evidence_id")
+        or item.get("paper_id") != links[0].get("paper_id")
+    ):
         return False
     for link in links:
         e = lookup.get(link["evidence_id"])
         if (
             not e
-            or e.get("version", 1) != versions.get(link["paper_id"])
+            or not link.get("supporting_quote")
+            or e.get("version", 1) != versions.get(link.get("paper_id"))
             or physical(e) | {"supporting_quote": link["supporting_quote"]} != link
-            or not link["supporting_quote"]
             or norm(link["supporting_quote"]) not in norm(e["text"])
         ):
             return False
