@@ -1,0 +1,26 @@
+[
+  {
+    "source": "lin24n",
+    "method": "SparseTSF",
+    "length": 720,
+    "evidence": [
+      {
+        "fact": "760bcfcf584114de9abf32d5",
+        "evidence": "5aac982d751c9585d474330a",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "source": "ilbert24a",
+    "method": "SAMformer",
+    "length": 512,
+    "evidence": [
+      {
+        "fact": "19812e01d846df091991ea7f",
+        "evidence": "087f8e6584ae35d2828460f3",
+        "page": 5
+      }
+    ]
+  }
+]

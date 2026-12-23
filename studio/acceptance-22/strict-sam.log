@@ -1,0 +1,4 @@
+before 0dc11ca9e56d4f4db18b4947bc8e4495 dbd33cbc0e5747a88016b09ec4604f4e completed papers 2 insights 2 tokens 219
+retrieved 0dc11ca9e56d4f4db18b4947bc8e4495 dbe72d36d13b4bf1b1dc542d7497c1d5 completed papers 3 insights 5 tokens 356
+ok 1 tests\synthesis.spec.ts:198:1 › cross-paper synthesis from an incomplete collection, public retry and table audit (15.3s)
+1 passed (15.9s)

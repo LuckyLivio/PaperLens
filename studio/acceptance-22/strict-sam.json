@@ -1,0 +1,322 @@
+{
+  "local_directory": ".local/agent-browser/v22-strict-sam",
+  "snapshots": {
+    "before": {
+      "id": "0dc11ca9e56d4f4db18b4947bc8e4495",
+      "run_id": "dbd33cbc0e5747a88016b09ec4604f4e",
+      "updated_at": "2026-12-23T10:10:23.573118+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "review": false,
+        "quality": true,
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 7,
+        "tokens": 219,
+        "elapsed": 1.2287451999964105,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 27
+      },
+      "gaps": [
+        "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+      ],
+      "sha256": "12debbb3d73d301ae03d5c5b5675eab5d4d847c1df01e9a6b70e291cdc345767",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 41,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "gap",
+          "status": "insufficient",
+          "locator": false,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [],
+          "text": "缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用 · 新增 12 条 · 逐项候选 12 条",
+        "模型写作 1 条 · 复用 0 条 · 219 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 37 条 · 2 篇重排 · 0 篇复用 · 新增 12 条 · 逐项候选 24 条",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "retrieved": {
+      "id": "0dc11ca9e56d4f4db18b4947bc8e4495",
+      "run_id": "dbe72d36d13b4bf1b1dc542d7497c1d5",
+      "updated_at": "2026-12-23T10:10:28.039715+00:00",
+      "status": "completed",
+      "topic": "在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": true,
+        "ranker": "paperrank",
+        "review": false,
+        "quality": true,
+        "section": null,
+        "sources": [
+          "arxiv"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 7,
+        "tokens": 356,
+        "elapsed": 3.004092999999557,
+        "retries": 1,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 39
+      },
+      "gaps": [],
+      "sha256": "fefb4674bd59223794636764caf124c4840bdb3f44400ab5721fc9789ab25dbd",
+      "papers": [
+        {
+          "id": "c6ca524e47200c3e542587ca",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "499874fda6321c8e9171e9bc",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "aee20aa1fde6dc5b10fcd202",
+          "source": "arxiv",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 65,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.03501,
+          "version": 2,
+          "evidence_ids": [
+            "d0bf42d9b33784dd807f0aad",
+            "e22ee1e296d3e00a80af6ad7",
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "跨条件改写未通过核验，请以下方同列复算结果为准。"
+        },
+        {
+          "id": "c6c097a7f362da880453fbe1",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "d0bf42d9b33784dd807f0aad"
+          ],
+          "text": "FPS / iPhone 14 条件下，EdgeSAM 为 38.7，MobileSAM 为 4.9，EdgeSAM 更快。"
+        },
+        {
+          "id": "94a7b4497e211a3f19cbc3ea",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "e22ee1e296d3e00a80af6ad7",
+            "d0bf42d9b33784dd807f0aad",
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "COCO / Center · mIoU 条件下，EdgeSAM 为 48.0，MobileSAM 为 50.9，MobileSAM 得分更高。该条件提供了反例，速度优势不保证更高的精度。"
+        },
+        {
+          "id": "f7724039927bb413ed492084",
+          "origin": "calculation",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "f8405f36e49e2abc476ff7e3"
+          ],
+          "text": "SA-1K / Box · mIoU 条件下，EdgeSAM 为 83.0，MobileSAM 为 82.0，EdgeSAM 得分更高。"
+        },
+        {
+          "id": "941523886a5e6ca8d3d57775",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.1077,
+          "version": 1,
+          "evidence_ids": [
+            "a2c9b50ada610dc608fd2db7"
+          ],
+          "text": "Paper A (SAM) introduces the Segment Anything (SA) project, a new task, model, and dataset for image segmentation."
+        }
+      ],
+      "steps": [
+        "先核验已有来源，再对未解决的条件发起定向检索",
+        "paperrank · 41 条 · 0 篇重排 · 2 篇复用 · 新增 12 条 · 逐项候选 12 条",
+        "模型写作 0 条 · 复用 2 条 · 0 tokens",
+        "已定位 1 条 · 语义核验 1 条 · 缺口 1 项",
+        "补证 · 缺少 iPhone 14 上相同条件的实测值，其他设备或单个组件的耗时不能替代。 · 查询 EdgeSAM",
+        "MCP literature_search · EdgeSAM · 0 请求 · 1 缓存 · 1 新文献 · 1 次 open_pdf",
+        "paperrank · 58 条 · 2 篇重排 · 1 篇复用 · 新增 12 条 · 逐项候选 24 条",
+        "模型写作 1 条 · 复用 1 条 · 356 tokens",
+        "已定位 5 条 · 语义核验 2 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    }
+  },
+  "inputs": {
+    "synthesis": [
+      {
+        "id": "c6ca524e47200c3e542587ca",
+        "name": "SAM",
+        "url": "https://arxiv.org/abs/2304.02643v1",
+        "sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb"
+      },
+      {
+        "id": "499874fda6321c8e9171e9bc",
+        "name": "MobileSAM",
+        "url": "https://arxiv.org/abs/2306.14289v2",
+        "sha256": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+      },
+      {
+        "id": "aee20aa1fde6dc5b10fcd202",
+        "name": "EdgeSAM",
+        "url": "https://arxiv.org/abs/2312.06660v3",
+        "sha256": "6497b7b62fd33d833f848cee05eed775f48c7fad44a006c0771b255897c35563"
+      }
+    ]
+  },
+  "exports": {
+    "synthesis": {
+      "pdf_pages": 6,
+      "csv_records": 98,
+      "verified_distinct_citations": 9,
+      "sha256": {
+        "csv": "8e35b3d86a0e777e0a3ee3e6f76692bd0568c37f4e7189fc5ec2a8a6dbedaa21",
+        "md": "d82e6c3a1ecf421ba4568f9a94e354e65c4ee0726b17de52d530e8381cb2a83e",
+        "pdf": "c72520e0f8ac8381eb47473fbde5894b35fbd14c5aba8b99d010b3e20c89b769",
+        "docx": "df1454a5fe91b3cdd826b538d3f15eba1deb367a1b997e396ec3ef3a939f403d"
+      }
+    }
+  },
+  "screenshots_sha256": {
+    "before.png": "fe22e25b0fef8db38a433e9a8aa9e83a938455cfbf6cbdd7f01ef2e7778f2449",
+    "quality-cell.png": "183f2f54584d6225be528971c88bf40d21f4e302b8b3d3dcaad89008f963b3e6",
+    "quality-chart.png": "ce08b1f7ae4f81721ec71851b561df7f6628d0313a4cdbd1b8a8a453d923149c",
+    "quality-table.png": "10173a3ead59b1a1b028eb312be230f510b70fd19388b0dc110df74d6a1f032c",
+    "retrieved.png": "c482be322471a43b6e1dbb9127454b544075ebefb45ad93b8a4184373af9a9f7",
+    "speed-cell.png": "1972c128174a797bdefbc41eb833e8fa9ad3b571082aad1e0c8b6fbfeb50bc74",
+    "speed-chart.png": "6839489e03f92888d7ce1b95c910d39aa18c3b117cddc0b1d0b5b447a4116eaa",
+    "speed-table.png": "8dc0227d2a8a529658c2abdaf80be0b1fd36df662c1594c7a4992cc704eb534c",
+    "synthesis-citations.png": "3978fb039868a2d74fb94ba6cff13f49dae12aa75a0278850ec47a29596b3a11",
+    "synthesis-graph.png": "a6fbb389a3f4f744e8cfe1936304bd987755b5fec0ff3642ecc2c774816c6b20",
+    "synthesis-trace.png": "fdb75fc019f9beb2a221dbb3660c131f9956646cdec9f41ff110739e4a881b47"
+  },
+  "source_cells": [
+    {
+      "name": "EdgeSAM",
+      "value": "38.7",
+      "scope": "FPS / iPhone 14",
+      "evidence": "d0bf42d9b33784dd807f0aad",
+      "page": 7,
+      "row": 5,
+      "column": 2
+    },
+    {
+      "name": "MobileSAM",
+      "value": "4.9",
+      "scope": "FPS / iPhone 14",
+      "evidence": "d0bf42d9b33784dd807f0aad",
+      "page": 7,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "name": "EdgeSAM",
+      "value": "48.0",
+      "scope": "COCO / Center · mIoU",
+      "evidence": "e22ee1e296d3e00a80af6ad7",
+      "page": 8,
+      "row": 4,
+      "column": 4
+    },
+    {
+      "name": "MobileSAM",
+      "value": "50.9",
+      "scope": "COCO / Center · mIoU",
+      "evidence": "e22ee1e296d3e00a80af6ad7",
+      "page": 8,
+      "row": 2,
+      "column": 4
+    },
+    {
+      "name": "EdgeSAM",
+      "value": "83.0",
+      "scope": "SA-1K / Box · mIoU",
+      "evidence": "f8405f36e49e2abc476ff7e3",
+      "page": 7,
+      "row": 4,
+      "column": 1
+    },
+    {
+      "name": "MobileSAM",
+      "value": "82.0",
+      "scope": "SA-1K / Box · mIoU",
+      "evidence": "f8405f36e49e2abc476ff7e3",
+      "page": 7,
+      "row": 2,
+      "column": 1
+    }
+  ]
+}
