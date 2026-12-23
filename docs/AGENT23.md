@@ -44,6 +44,8 @@ flowchart LR
 
 ## 复现
 
+[联合回归日志](../artifacts/agent23/acceptance.txt)记录 252 项 Agent、83 项旧排序及后端、5 项解析与 9 项原版前端测试通过。项目适配后的[再次恢复](../artifacts/agent23/recovery-f03c6b908430412992cbc6d0044261b1.json)也已完成。测试通过只表示对应的工程约束成立。
+
 先按[环境说明](AGENT-SETUP.md)配置。沿用当前锁定依赖与本地模型，无需采购服务。所有命令在项目根目录的 PowerShell 7 运行。分开执行会占用 GPU 的步骤。
 
 ~~~powershell

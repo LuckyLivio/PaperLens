@@ -1,0 +1,177 @@
+{
+  "schema": "check_cb503b5577cc4e01a7683e5314179a38",
+  "time": "2026-12-23T12:16:23.466536+00:00",
+  "first_pid": 12368,
+  "stopped_during": "writing",
+  "before_restart": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing"
+  ],
+  "second_pid": 25460,
+  "stop_mode": "graceful_node_boundary",
+  "model": "Qwen3-1.7B",
+  "topic": "How do dense retrievers encode questions?",
+  "next_at_restart": [
+    "verification"
+  ],
+  "storage_before": {
+    "chunks": 408,
+    "chunk_versions_sha256": "3159cd42ddd110cf5698feedd035ebced4fee33b95812eb2e3b33a541ef5517b",
+    "revisions": [],
+    "checkpoints": [
+      "1f1fecaa-fc71-6d12-bfff-881c2478aa6f",
+      "1f1fecaa-fc81-614e-8000-a5608a2e0b58",
+      "1f1fecaa-fcb2-61a3-8001-54c1fa9cacba",
+      "1f1fecaa-fcf0-6720-8002-0c579e577923",
+      "1f1fecab-4f13-617f-8003-b48cb99f3cc9",
+      "1f1fecab-4f81-6c48-8004-160f03372042",
+      "1f1fecab-77b8-64c6-8005-760c4095ae51"
+    ]
+  },
+  "storage_after": {
+    "chunks": 408,
+    "chunk_versions_sha256": "3159cd42ddd110cf5698feedd035ebced4fee33b95812eb2e3b33a541ef5517b",
+    "revisions": [
+      "f03c6b908430412992cbc6d0044261b1"
+    ],
+    "checkpoints": [
+      "1f1fecaa-fc71-6d12-bfff-881c2478aa6f",
+      "1f1fecaa-fc81-614e-8000-a5608a2e0b58",
+      "1f1fecaa-fcb2-61a3-8001-54c1fa9cacba",
+      "1f1fecaa-fcf0-6720-8002-0c579e577923",
+      "1f1fecab-4f13-617f-8003-b48cb99f3cc9",
+      "1f1fecab-4f81-6c48-8004-160f03372042",
+      "1f1fecab-77b8-64c6-8005-760c4095ae51",
+      "1f1fecab-d128-6976-8006-71787cbc6c0c",
+      "1f1fecab-d173-650f-8007-0ffff0c602fa",
+      "1f1fecab-d1bf-623f-8008-31193b992d54"
+    ]
+  },
+  "analysis_tokens": 0,
+  "analysis_generated": 0,
+  "writing_tokens": 704,
+  "writing_generated": 128,
+  "tokens": 704,
+  "generated": 128,
+  "node_usage": [
+    {
+      "node": "planner",
+      "tokens": 0,
+      "ms": 30.02,
+      "at": "2026-12-23T12:16:31.142969+00:00"
+    },
+    {
+      "node": "retrieval",
+      "tokens": 0,
+      "ms": 6.91,
+      "at": "2026-12-23T12:16:31.171230+00:00"
+    },
+    {
+      "node": "evidence_agent",
+      "tokens": 0,
+      "ms": 8596.13,
+      "at": "2026-12-23T12:16:39.787383+00:00"
+    },
+    {
+      "node": "analysis_agent",
+      "tokens": 0,
+      "ms": 19.5,
+      "at": "2026-12-23T12:16:39.826929+00:00"
+    },
+    {
+      "node": "writing",
+      "tokens": 704,
+      "ms": 4198.05,
+      "at": "2026-12-23T12:16:44.044650+00:00"
+    },
+    {
+      "node": "recovery",
+      "tokens": 0,
+      "ms": 0,
+      "at": "2026-12-23T12:16:47.313570+00:00"
+    },
+    {
+      "node": "verification",
+      "tokens": 0,
+      "ms": 6028.49,
+      "at": "2026-12-23T12:16:53.421194+00:00"
+    },
+    {
+      "node": "supervisor",
+      "tokens": 0,
+      "ms": 8.39,
+      "at": "2026-12-23T12:16:53.450236+00:00"
+    },
+    {
+      "node": "visualization",
+      "tokens": 0,
+      "ms": 11.88,
+      "at": "2026-12-23T12:16:53.482344+00:00"
+    }
+  ],
+  "atom_ids": [
+    "024eb54e6ab43baf5d0fc1a3",
+    "a0c48a081b7a6321966a45bd",
+    "95189cbf053ba833820b523a",
+    "d44bf23e700ed260e6cfef29"
+  ],
+  "insights": [
+    {
+      "id": "01a6fa1710ca38f39d397a5d",
+      "atom_id": "024eb54e6ab43baf5d0fc1a3",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "6126452fd9aad46654a1d033"
+      ]
+    },
+    {
+      "id": "4ebd4656755c44a489034ee3",
+      "atom_id": "a0c48a081b7a6321966a45bd",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "1a5d43ac8b102af4ec8250e3"
+      ]
+    },
+    {
+      "id": "dfe0895d4efc211487ffe4a5",
+      "atom_id": "95189cbf053ba833820b523a",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "f72012bff64737954caff15f"
+      ]
+    },
+    {
+      "id": "aa7dcde29be076bcf8164347",
+      "atom_id": "d44bf23e700ed260e6cfef29",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "b8717535c657b5bd8257e1e5"
+      ]
+    }
+  ],
+  "nodes": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing",
+    "recovery",
+    "verification",
+    "supervisor",
+    "visualization"
+  ],
+  "run_id": "f03c6b908430412992cbc6d0044261b1",
+  "claims": 6,
+  "papers": 2,
+  "chunks": 408,
+  "distinct_chunks": 408,
+  "checkpoints": 10,
+  "status": "completed"
+}

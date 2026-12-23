@@ -1,10 +1,16 @@
-# PaperLens Agent 2.2
+# PaperLens Agent 2.3
 
 [English](README.en.md) · [单篇工作台说明](README-v1.md) · [架构与复试讲解](docs/AGENT21.md) · [浏览器演示](studio/README.md) · [跨领域实验](general_eval/RESULTS21.md) · [2.0 架构](docs/AGENT.md)
 
 输入中文或英文研究问题，检索公开英文论文、导入 PDF 或复用单篇库的 MinerU 解析。工作台用本地 Qwen3-1.7B 综合选中的证据。可点击引用核查原文页、表格单元或摘要。自动蕴涵检查、同列计算、原文定位分别显示。修订模型句会保留证据并重新核验。支持增删与替换文献、断点恢复和 Markdown、PDF、DOCX、CSV 导出。原有单篇问答、Precision/Hybrid、标注和模型实验室继续可用。
 
-**2.2 新项目默认逐事实核验**。先从多篇原文选取独立证据，再分别改写并核对。改写不能通过时会明确显示原句或待补证。检查报告时请同时看来源、原句、实验条件和核验原因。新版本仍可能漏掉关键事实。勾选分项综述可切回 2.1 的分项写作，关闭综合写作可使用 2.0 摘录模式。
+**2.3 新项目默认开启证据矩阵。** 先查看同一维度的跨论文对照，再打开单元格检查原句、页框、核验理由与缺失项。新增 PDF 后重新运行，Trace 会记录原有依据的复用。取消矩阵可切回 2.2，历史项目按原设置打开。
+
+38 篇陌生论文的 60 道封存问题中，2.3 按自动规则完成 12 题，2.2 为 9 题，差异不显著。综述均为 0/12。匿名 AI 抽查中有据且切题的陈述增加，但模型改写的带出处目标召回下降。适合用来定位和核对多篇证据，需要研究者复核整题是否答全。
+
+[2.3 结果和失败分析](eval23/RESULTS.md) · [复试与复现](docs/AGENT23.md) · [开发集和模型对照](eval23/DEVELOPMENT.md) · [留出题与来源](eval23/heldout/README.md) · [浏览器验收](studio/acceptance-23/README.md) · [原始输出](artifacts/agent23/heldout.jsonl.gz)
+
+系统先从多篇原文选取独立证据，再分别改写并核对。改写不能通过时会明确显示原句或待补证。检查报告时请同时看来源、原句、实验条件和核验原因。新版本仍可能漏掉关键事实。勾选分项综述可切回 2.1 的分项写作，关闭综合写作可使用 2.0 摘录模式。
 
 [2.2 正式结果与失败分析](eval22/RESULTS.md) · [复现与技术说明](docs/AGENT22.md) · [开发诊断及 8B 对照](eval22/DEVELOPMENT.md) · [独立论文和许可](eval22/heldout/README.md) · [浏览器验收及失败记录](studio/acceptance-22/README.md)
 
@@ -25,6 +31,7 @@ Invoke-RestMethod http://127.0.0.1:8770/api/health
 # 同时关闭项目专属数据库可改用 .\stop-agent.ps1 -StopDatabase
 ~~~
 
+- **2.3 现场操作**　使用[已登记的 ICML 2025 论文和问题](studio/acceptance-23/README.md)，在矩阵中点选同一行的不同来源，回看 PDF 原文。再补传一篇，查看更新前后的依据和版本，打开导出的 Markdown、PDF、DOCX 或 CSV。
 - **2.1 多篇演示**　选择 [三篇视觉控制论文](studio/README.md)，开启综合写作与分项综述。检查机器人控制中任务指定、奖励和多视角输入的差别，尤其关注训练和部署条件。[真实截图](studio/acceptance-21/verdicts.png)
 - **2.1 补证演示**　[手机推理与质量比较](docs/AGENT21.md)展示本地资料缺证后，如何经授权找到新论文、对齐同列数据和复用背景。
 - **2.0 离线演示**　输入 “Compare dense passage retrieval and late interaction for passage ranking.”，选择 .local/agent-demos 中的 DPR.pdf 和 ColBERTv2.pdf，检查方法与实验结果，切换至数据图表，查看 DPR 第 12 页的 Top-20。再追加 RAG.pdf，更新研究，在 Trace 核对重排和复用数量。[来源和下载方法](docs/agent-literature.md)
@@ -38,6 +45,9 @@ Invoke-RestMethod http://127.0.0.1:8770/api/health
 
 | 评测 | 实测 | 适用范围 |
 |---|---|---|
+| [2.3 新留出](artifacts/agent23/report/report.md) | 2.2 为 9/60，2.3 为 12/60，其中有据 10/52，缺证 2/8 | 13 个主题，p=0.453。仅模型带出处召回 30.13% → 27.08% |
+| [2.3 匿名 AI 复核](artifacts/agent23/semantic-audit.json) | 13 题中获原文支持的陈述 40/47 → 59/62，支持且切题 24/47 → 46/62 | 12 道综述、1 道比较，未经人工验证 |
+| [2.3 历史回归](eval23/RESULTS.md) | 73 题 12 → 17，60 题 17 → 13 | 两组变化均未达显著，不能当作独立新题 |
 | [2.2 独立留出](artifacts/agent22/heldout/report.md) | 2.1 完整 7/73，单次 10/73，2.2 默认 12/73，补检 11/73 | 48 篇、16 主题。整题差异未确认，配对 p=0.267，综述 0/16 |
 | [2.2 既有 60 题回归](artifacts/agent22/regression/report.md) | 12/60 到 17/60，生成内容有出处目标宏召回 12.33% 到 36% | 已知题，不算新留出 |
 | [2.2 摘要专家要求复核](eval22/SCHOLAR22_RESULTS.md) | 只计模型归纳 4/22，含摘录 6/22 | 五题均未全部达标，AI 复核 |

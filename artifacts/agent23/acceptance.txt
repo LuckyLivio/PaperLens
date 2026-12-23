@@ -1,0 +1,457 @@
+OK 80a9fb15813f99adbf07cf5cff679824b368e7e607957cde55a5a1352b2fcfdb
+{
+  "separation": {
+    "qasper_titles": 1585,
+    "previous_titles": 283,
+    "previous_cross_paper_prompts": 173,
+    "overlap": 0
+  },
+  "papers": 38,
+  "pages": 425,
+  "text_pages": 352,
+  "publications": {
+    "Journal of Open Source Software": 24,
+    "CoRL 2023, PMLR 229": 6,
+    "AISTATS 2024, PMLR 238": 8
+  },
+  "years": {
+    "2018": 2,
+    "2019": 2,
+    "2021": 1,
+    "2022": 3,
+    "2023": 7,
+    "2024": 14,
+    "2025": 4,
+    "2026": 5
+  },
+  "blocks": {
+    "body": 1614,
+    "abstract": 30,
+    "appendix": 751
+  },
+  "body_at_least_100_chars": 2347,
+  "questions": 60,
+  "clusters": {
+    "battery": 5,
+    "optics": 5,
+    "orbital": 4,
+    "snow": 5,
+    "geospatial": 4,
+    "econometrics": 5,
+    "geodesy": 5,
+    "acoustics": 4,
+    "transport": 5,
+    "gaussian": 4,
+    "variational": 5,
+    "touch": 5,
+    "walking": 4
+  },
+  "kinds": {
+    "survey": 12,
+    "comparison": 13,
+    "numeric": 10,
+    "conflict": 7,
+    "unanswerable": 8,
+    "fact": 10
+  },
+  "papers_per_question": {
+    "3": 12,
+    "2": 40,
+    "0": 8
+  },
+  "anchors": {
+    "body": 121,
+    "abstract": 26,
+    "appendix": 3
+  },
+  "unique_blocks_cited": 96,
+  "sha256": {
+    "sources.py": "47a832f4ecde81161af58c6fa579939c8853728a5e4451fa964d8c563cb9d007",
+    "extract.py": "8e983a8bd47ec40392e16101541e06b37ae87a40249e7c474bf3b807d767422e",
+    "audit.py": "f37bd5598aa4f35a0bd67cd2437caa553e44602d7d09546c4ccbb7abe4f56bb9",
+    "annotations.txt": "bf05120e02c25df73116417963ddddb91bbcf143188a69f9427ef0bf95c3abaf",
+    "atoms.txt": "a493d82d09959d33b47d54b6ec8a8818d225d49edd1ca4933d61935eefaa985c",
+    "papers.jsonl": "5be822d90993c06abb7497a738d0c5e92e39a03cf515af991c590d7a99465fa9",
+    "joss_records.json": "374d0df29da7230c45809238110d8c0a4bc7a27018708c28c7e5a5daddc99ae4",
+    "qasper_titles.sha256": "f458cea217326d6ac97a66b0f1900199e1e2e0809ba6b3e94df7facf47c6aecb",
+    "NOTICES.md": "be660d6384dab908effedfd6051e2e655cd4dfa7204bb79cd93ca8aa1a0b5fea",
+    "questions.jsonl": "d1f4a64408ca38b2621a7d494c8431ce9229fff7259e5dde299460563a4d6132",
+    "locators.jsonl": "07ada282e5eb132d7987441a4daa1d5aa0c3e1d180d5375ccca05c3ad6b4391a",
+    "SOURCES.md": "43741bae0aed9b6543881ea6be969001be18433fe8cfa41e291481054af26260"
+  }
+}
+........................................................................ [ 28%]
+........................................................................ [ 57%]
+........................................................................ [ 85%]
+....................................                                     [100%]
+============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+  D:\Projects\PaperLens\.venv-rank\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+  D:\Projects\PaperLens\.venv-rank\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+  D:\Projects\PaperLens\.venv-rank\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_eval22_report.py::test_two_arms_missing_and_denominators
+  D:\Projects\PaperLens\.venv-rank\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+252 passed, 19 warnings in 57.10s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+........................................................................ [ 86%]
+...........                                                              [100%]
+============================== warnings summary ===============================
+.venv-rank\Lib\site-packages\starlette\testclient.py:51
+  D:\Projects\PaperLens\.venv-rank\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+83 passed, 6 warnings in 10.26s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.119s
+
+OK
+
+> paperlens-workbench@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ the cited occurrence includes the original units, condition and negation after a supplementary character (0.8091ms)
+✔ unverifiable or invalid offsets do not produce a highlight (0.0885ms)
+✔ linked evidence requires a current explicit choice while other saved preferences survive migration (0.4922ms)
+✔ evidence rectangles track quarter-turn user rotation of the original viewport (0.647ms)
+✔ page-only or unknown locations have no fabricated rectangle (0.0785ms)
+✔ flattening a merged table leaves covered cells empty and keeps columns aligned (0.2111ms)
+✔ chart input preserves missing cells and requires a consistent unit (0.3721ms)
+✔ manual table entry preserves units and empty cells for verification (0.4365ms)
+✔ numeric column differences keep missing pairs missing and preserve signs (0.1726ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.6093
+
+> paperlens-workbench@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2227 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                0.50 kB │ gzip:   0.31 kB
+dist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff                  4.42 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2                 4.92 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2                 5.20 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2                 5.46 kB
+dist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff                  5.98 kB
+dist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff                  6.18 kB
+dist/assets/KaTeX_Size1-Regular-C195tn64.woff                  6.49 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2           6.90 kB
+dist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2              6.91 kB
+dist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf                   7.58 kB
+dist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff            7.65 kB
+dist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff               7.71 kB
+dist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2                9.64 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2       10.25 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2            10.34 kB
+dist/assets/KaTeX_Size4-Regular-DWFBv043.ttf                  10.36 kB
+dist/assets/KaTeX_Script-Regular-D5yQViql.woff                10.58 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2        11.23 kB
+dist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2              11.31 kB
+dist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2                 11.34 kB
+dist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf                  11.50 kB
+dist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2             12.02 kB
+dist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2               12.21 kB
+dist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf                  12.22 kB
+dist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff             12.31 kB
+dist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf            12.34 kB
+dist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf               12.36 kB
+dist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff               13.20 kB
+dist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff                  13.29 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2           13.56 kB
+dist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff              14.11 kB
+dist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff                14.40 kB
+dist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff            16.02 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2              16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2                  16.44 kB
+dist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf                 16.64 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2              16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2                  16.98 kB
+dist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff               18.66 kB
+dist/assets/KaTeX_Math-Italic-DA0__PXp.woff                   18.74 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2         18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2            18.99 kB
+dist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff               19.41 kB
+dist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf              19.43 kB
+dist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf                19.57 kB
+dist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf                   19.58 kB
+dist/assets/KaTeX_Main-Italic-BMLOBm91.woff                   19.67 kB
+dist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf               22.36 kB
+dist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf                 24.50 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2                    25.32 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2     25.96 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2                 26.27 kB
+dist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf             27.55 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2                  28.07 kB
+dist/assets/KaTeX_Main-Bold-Jm3AIy58.woff                     29.91 kB
+dist/assets/KaTeX_Main-Regular-Dr94JaBh.woff                  30.77 kB
+dist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf                31.19 kB
+dist/assets/KaTeX_Math-Italic-flOr_0UB.ttf                    31.30 kB
+dist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf                32.96 kB
+dist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff                   33.51 kB
+dist/assets/KaTeX_Main-Italic-3WenGoN9.ttf                    33.58 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2            48.25 kB
+dist/assets/KaTeX_Main-Bold-waoOVXN0.ttf                      51.33 kB
+dist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf                   53.58 kB
+dist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf                    63.63 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2        85.06 kB
+dist/assets/pdf.worker-CIqJB0yW.js                         1,271.91 kB
+dist/assets/index-CwrzxCID.css                                69.44 kB │ gzip:  16.87 kB
+dist/assets/index-DoAHIEng.js                              1,033.26 kB │ gzip: 312.53 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 426ms
+{
+  "schema": "check_cb503b5577cc4e01a7683e5314179a38",
+  "time": "2026-12-23T12:16:23.466536+00:00",
+  "first_pid": 12368,
+  "stopped_during": "writing",
+  "before_restart": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing"
+  ],
+  "second_pid": 25460,
+  "stop_mode": "graceful_node_boundary",
+  "model": "Qwen3-1.7B",
+  "topic": "How do dense retrievers encode questions?",
+  "next_at_restart": [
+    "verification"
+  ],
+  "storage_before": {
+    "chunks": 408,
+    "chunk_versions_sha256": "3159cd42ddd110cf5698feedd035ebced4fee33b95812eb2e3b33a541ef5517b",
+    "revisions": [],
+    "checkpoints": [
+      "1f1fecaa-fc71-6d12-bfff-881c2478aa6f",
+      "1f1fecaa-fc81-614e-8000-a5608a2e0b58",
+      "1f1fecaa-fcb2-61a3-8001-54c1fa9cacba",
+      "1f1fecaa-fcf0-6720-8002-0c579e577923",
+      "1f1fecab-4f13-617f-8003-b48cb99f3cc9",
+      "1f1fecab-4f81-6c48-8004-160f03372042",
+      "1f1fecab-77b8-64c6-8005-760c4095ae51"
+    ]
+  },
+  "storage_after": {
+    "chunks": 408,
+    "chunk_versions_sha256": "3159cd42ddd110cf5698feedd035ebced4fee33b95812eb2e3b33a541ef5517b",
+    "revisions": [
+      "f03c6b908430412992cbc6d0044261b1"
+    ],
+    "checkpoints": [
+      "1f1fecaa-fc71-6d12-bfff-881c2478aa6f",
+      "1f1fecaa-fc81-614e-8000-a5608a2e0b58",
+      "1f1fecaa-fcb2-61a3-8001-54c1fa9cacba",
+      "1f1fecaa-fcf0-6720-8002-0c579e577923",
+      "1f1fecab-4f13-617f-8003-b48cb99f3cc9",
+      "1f1fecab-4f81-6c48-8004-160f03372042",
+      "1f1fecab-77b8-64c6-8005-760c4095ae51",
+      "1f1fecab-d128-6976-8006-71787cbc6c0c",
+      "1f1fecab-d173-650f-8007-0ffff0c602fa",
+      "1f1fecab-d1bf-623f-8008-31193b992d54"
+    ]
+  },
+  "analysis_tokens": 0,
+  "analysis_generated": 0,
+  "writing_tokens": 704,
+  "writing_generated": 128,
+  "tokens": 704,
+  "generated": 128,
+  "node_usage": [
+    {
+      "node": "planner",
+      "tokens": 0,
+      "ms": 30.02,
+      "at": "2026-12-23T12:16:31.142969+00:00"
+    },
+    {
+      "node": "retrieval",
+      "tokens": 0,
+      "ms": 6.91,
+      "at": "2026-12-23T12:16:31.171230+00:00"
+    },
+    {
+      "node": "evidence_agent",
+      "tokens": 0,
+      "ms": 8596.13,
+      "at": "2026-12-23T12:16:39.787383+00:00"
+    },
+    {
+      "node": "analysis_agent",
+      "tokens": 0,
+      "ms": 19.5,
+      "at": "2026-12-23T12:16:39.826929+00:00"
+    },
+    {
+      "node": "writing",
+      "tokens": 704,
+      "ms": 4198.05,
+      "at": "2026-12-23T12:16:44.044650+00:00"
+    },
+    {
+      "node": "recovery",
+      "tokens": 0,
+      "ms": 0,
+      "at": "2026-12-23T12:16:47.313570+00:00"
+    },
+    {
+      "node": "verification",
+      "tokens": 0,
+      "ms": 6028.49,
+      "at": "2026-12-23T12:16:53.421194+00:00"
+    },
+    {
+      "node": "supervisor",
+      "tokens": 0,
+      "ms": 8.39,
+      "at": "2026-12-23T12:16:53.450236+00:00"
+    },
+    {
+      "node": "visualization",
+      "tokens": 0,
+      "ms": 11.88,
+      "at": "2026-12-23T12:16:53.482344+00:00"
+    }
+  ],
+  "atom_ids": [
+    "024eb54e6ab43baf5d0fc1a3",
+    "a0c48a081b7a6321966a45bd",
+    "95189cbf053ba833820b523a",
+    "d44bf23e700ed260e6cfef29"
+  ],
+  "insights": [
+    {
+      "id": "01a6fa1710ca38f39d397a5d",
+      "atom_id": "024eb54e6ab43baf5d0fc1a3",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "6126452fd9aad46654a1d033"
+      ]
+    },
+    {
+      "id": "4ebd4656755c44a489034ee3",
+      "atom_id": "a0c48a081b7a6321966a45bd",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "1a5d43ac8b102af4ec8250e3"
+      ]
+    },
+    {
+      "id": "dfe0895d4efc211487ffe4a5",
+      "atom_id": "95189cbf053ba833820b523a",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "f72012bff64737954caff15f"
+      ]
+    },
+    {
+      "id": "aa7dcde29be076bcf8164347",
+      "atom_id": "d44bf23e700ed260e6cfef29",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "b8717535c657b5bd8257e1e5"
+      ]
+    }
+  ],
+  "nodes": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing",
+    "recovery",
+    "verification",
+    "supervisor",
+    "visualization"
+  ],
+  "run_id": "f03c6b908430412992cbc6d0044261b1",
+  "claims": 6,
+  "papers": 2,
+  "chunks": 408,
+  "distinct_chunks": 408,
+  "checkpoints": 10,
+  "status": "completed"
+}

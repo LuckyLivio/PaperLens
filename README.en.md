@@ -1,8 +1,14 @@
-# PaperLens Agent 2.2
+# PaperLens Agent 2.3
 
 A local workbench for comparing English papers with traceable model summaries, excerpts and matched measurements. [Chinese guide](README.md) · [Setup](docs/AGENT-SETUP.md) · [Browser walkthrough](studio/README.md) · [2.1 evaluation](artifacts/agent21/test/report.md) · [2.0 experiments](agent_eval/RESULTS.md)
 
 On the configured Windows workstation, double-click **start-agent.cmd** or run **.\start-agent.ps1** with PowerShell 7. Open [Research](http://127.0.0.1:8770/research/), [Reader](http://127.0.0.1:8770/) or [Model lab](http://127.0.0.1:8770/#lab). Stop the combined server from another terminal with **.\stop-agent.ps1**. The original standalone reader is available through **.\start.ps1** on port 8765.
+
+**2.3 opens new projects with a source-by-dimension evidence matrix.** Check the main comparison and supporting claims, click through to the original page, and inspect empty cells. Add a PDF and run the project again to see reused facts and revised cells. Turn off the matrix to use 2.2. Older projects retain their workflow.
+
+In the [sealed 38-paper comparison](eval23/RESULTS.md), automated task completion was 12/60 for 2.3 and 9/60 for 2.2 (paired p=0.453). Both missed all 12 complete surveys under the original anchor-based scorer. A [masked AI review](artifacts/agent23/semantic-audit.json) found 46/62 supported and responsive statements versus 24/47 on 13 tasks. Generated-only cited recall dropped from 30.13% to 27.08%. These results require independent human validation. Use the workbench to inspect sources and revise draft findings.
+
+[Technical guide](docs/AGENT23.md) · [Development diagnostics](eval23/DEVELOPMENT.md) · [Corpus and attribution](eval23/heldout/README.md) · [Browser acceptance](studio/acceptance-23/README.md) · [All 240 outputs](artifacts/agent23/heldout.jsonl.gz)
 
 New projects select evidence per question facet and paper. Local writing uses short, source-specific premises. A failed paraphrase can fall back to a labeled quotation. Follow the evidence links to review attribution and experimental conditions. The original multi-aspect review is available separately. See the [2.2 method and reproduction guide](docs/AGENT22.md), [development and model comparison](eval22/DEVELOPMENT.md), [independent cohort](eval22/heldout/README.md) and [browser checks](studio/acceptance-22/README.md).
 
