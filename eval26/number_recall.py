@@ -11,13 +11,14 @@ from .ledger import OUT, ROOT, event, experiment, read, sha
 LIMITS = (8, 16, 32, 64, 96, 128, 160, 240)
 
 
-def run(tag):
+def run(tag, mode):
     activate("dev")
     from research.accuracy import sources, values
 
     docs = papers()
     raw = prompts("extra")
     cfg = {
+        "mode": mode,
         "data": sha(SUPPLEMENT / "prompts.jsonl"),
         "device": "CPU",
         "limits": list(LIMITS),
@@ -42,7 +43,7 @@ def run(tag):
             mapping = {
                 p["id"]: pid for pid, p in zip(row["paper_ids"], group, strict=True)
             }
-            order = values.ranking(row["topic"], group, material)
+            order = values.ranking(row["topic"], group, material, mode=mode)
             positions = {e.id: j for j, e in enumerate(order, 1)}
             selected = {
                 k: [positions[e.id] for e in values.select(order, k)] for k in LIMITS
@@ -128,5 +129,8 @@ def score(tag):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("tag")
+    p.add_argument(
+        "--mode", default="units", choices=["initial", "deduplicated", "units"]
+    )
     args = p.parse_args()
-    run(args.tag)
+    run(args.tag, args.mode)

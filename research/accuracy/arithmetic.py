@@ -80,6 +80,26 @@ class Unavailable(ValueError):
     """The supplied sources are insufficient or incommensurate."""
 
 
+def mentioned_units(text):
+    """Literal unit cues for retrieval only. They cannot assign a unit to an unlabeled cell."""
+    text = unicodedata.normalize("NFKC", text)
+    result = set()
+    for alias, canonical in _ALIAS.items():
+        if len(alias) == 1 and alias.islower():
+            continue
+        if alias.isascii() and alias.isalpha():
+            seen = re.search(
+                r"(?<![a-zA-Z])" + re.escape(alias) + r"(?![a-zA-Z])",
+                text,
+                flags=re.IGNORECASE if len(alias) > 4 else 0,
+            )
+        else:
+            seen = alias in text
+        if seen:
+            result.add(canonical)
+    return result
+
+
 def unit(value):
     u = " ".join(unicodedata.normalize("NFKC", str(value)).split())
     if len(u) > 60 or any(c in u for c in "<>[]{}|\x60"):

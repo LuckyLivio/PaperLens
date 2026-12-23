@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from math import log
 
-from .arithmetic import Unavailable, decimal
+from .arithmetic import Unavailable, decimal, mentioned_units, unit
 from .retrieval import TABLE_REF
 from .runtime import clean
 from .sources import header
@@ -168,25 +168,26 @@ class Entry:
         return self.view["paper_id"]
 
 
-def ranking(topic, papers, rows, *, hints=(), preferred=()):
+def ranking(topic, papers, rows, *, hints=(), preferred=(), mode="units"):
     """Score captions, rows, columns and adjacent controls with the same document-level IDF."""
     names = {p["id"]: p["title"] for p in papers}
     target = factors(" ".join([topic, *hints]))
     refs = _partial_matches(topic)
+    requested = mentioned_units(" ".join([topic, *hints]))
     panel, labels, headers, neighbors = {}, {}, {}, defaultdict(list)
     possible = []
     freq = Counter()
-    grouped = {}
+    value_matches = {}
     for view in rows:
         gid = view.get("table_id")
         if not gid:
             continue
-        grouped[gid] = view
         panel.setdefault(gid, factors(header(view)))
         for c in view["observations"]:
             if _num(c) is None:
                 continue
             neighbors[_row_key(view, c)].append(c)
+            value_matches[c["cell_id"]] = bool(factors(c["value"]) & target)
             r = labels.setdefault((gid, c["row"]), factors(c["row"]))
             col = headers.setdefault((gid, c["column"]), factors(c["column"]))
             possible.append((view, c, r, col))
@@ -205,18 +206,23 @@ def ranking(topic, papers, rows, *, hints=(), preferred=()):
     for view, c, r, col in possible:
         gid = view["table_id"]
         row = neighbors[_row_key(view, c)]
-        controls = [x for x in row if x != c and factors(x.get("value", "")) & target]
+        controls = [x for x in row if x != c and value_matches[x["cell_id"]]]
         hits = utility(r | col)
         direct = utility((r | col) & panel[gid])
         scope = utility(panel[gid])
         relevance = (
             hits
-            + 0.22 * direct
-            + 0.62 * scope
+            + (
+                (0.22 * direct + 0.62 * scope)
+                if mode == "initial"
+                else 0.68 * (scope - direct)
+            )
             + 0.12 * study[view["paper_id"]]
             + (5 if str(view["table_number"]).casefold() in refs else 0)
             + (2.5 if view["id"] in preferred else 0)
         )
+        if mode == "units" and c.get("unit") and unit(c["unit"]) in requested:
+            relevance += 7.0
         # A matching parameter in the same row is evidence about its setting, not a target value.
         relevance += min(5.0, 1.65 * len(controls))
         out.append(Entry(view, c, relevance, controls))
