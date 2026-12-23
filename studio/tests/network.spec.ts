@@ -36,7 +36,7 @@ test('arXiv abstract citation and browser offline fault injection with real retr
   const queued = page.waitForResponse(r => r.request().method()==='POST' && r.url().endsWith('/run'))
   await page.getByRole('button',{name:'开始研究'}).click()
   const response = await queued
-  const settings = {ranker:'bm25',online:true,model:false,generative:false,quality:false,adaptive:false,sources:['arxiv']}
+  const settings = {ranker:'bm25',online:true,model:false,generative:false,quality:false,matrix:false,adaptive:false,sources:['arxiv']}
   expect(response.request().postDataJSON()).toMatchObject(settings)
   expect(response.ok()).toBe(true)
   const id = (await response.json()).id

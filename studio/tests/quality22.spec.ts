@@ -11,7 +11,7 @@ const sources:Source[] = JSON.parse(readFileSync(resolve('tests/quality22-source
 const folder = process.env.PAPERLENS_E2E_RUN || 'v22-'+Date.now()
 if (!/^[\w-]+$/.test(folder)) throw new Error('Invalid run label')
 const root = resolve('../.local/agent-browser',folder)
-const mode = {quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
+const mode = {matrix:false,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
 const questions = {
   quant: 'How do these low-bit quantization methods compress large language model weights while limiting accuracy loss? Contrast their treatment of weights.',
   forecast: 'What input or look-back window lengths do SparseTSF and SAMformer use by default for long-term time series forecasting? Are their reported errors from a matched-input comparison?',
@@ -35,12 +35,13 @@ test.beforeEach(async ({page,baseURL})=>{
     if (u.protocol.startsWith('http') && u.origin!==baseURL) errors.push('External origin '+u.origin)
   })
   await page.goto('/research/')
-  await expect(page.locator('.brand')).toContainText('Agent 2.2')
+  await expect(page.locator('.brand')).toContainText('Agent 2.3')
   await expect(page.getByLabel('综合写作')).toBeChecked()
   await expect(page.getByLabel('联网检索')).not.toBeChecked()
   await expect(page.getByLabel('分项综述')).not.toBeChecked()
   await expect(page.getByLabel('自适应检索')).not.toBeChecked()
   await page.locator('.options summary').click()
+  await page.getByLabel('2.3 证据矩阵').uncheck()
   await expect(page.getByLabel('证据排序')).toHaveValue('paperrank')
   await expect(page.getByLabel('本地模型规划')).not.toBeChecked()
   await expect(page.getByLabel('2.2 逐事实核验')).toBeChecked()
@@ -142,7 +143,7 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
   await page.getByRole('button',{name:'Markdown',exact:true}).click()
   const path=join(root,name+'.md')
   await (await saveMd).saveAs(path)
-  expect(await readFile(path,'utf8')).toContain('PaperLens Agent 2.2')
+  expect(await readFile(path,'utf8')).toContain('PaperLens Agent 2.3')
 }
 
 async function run(page:Page,name:string,topic:string,ids:string[],initial=false) {

@@ -26,6 +26,7 @@ export type Settings = {
   model: boolean
   generative: boolean
   quality: boolean
+  matrix: boolean
   review: boolean
   ranker: 'paperrank' | 'bm25'
   sources: (keyof typeof sourceNames)[]
@@ -87,10 +88,20 @@ export type Chart = {
   id: string; title: string; unit: string; version: number
   values: DataPoint[]
 }
+export type MatrixCell = {
+  paper_id:string; dimension:string
+  status:'supported' | 'extract' | 'insufficient' | 'conflict'
+  claim_ids:string[]; evidence_ids:string[]; reason:string
+}
+export type Matrix = {
+  id:string; version:number; assessment:string; papers:string[]
+  dimensions:{ id:string; label:string; query:string }[]
+  cells:MatrixCell[]
+}
 export type Project = Summary & {
   error: string; plan: string[]; run_id: string; settings: Settings
   papers: Paper[]; evidence: Evidence[]; claims: Claim[]; charts: Chart[]
-  insights?: Insight[]; gaps?: string[]
+  insights?: Insight[]; gaps?: string[]; matrix?: Matrix | null
   sections: { id: string; title: string; claim_ids: string[]; version: number }[]
   comparison: ({ paper_id: string } & Record<keyof typeof dimensions, string>)[]
   trace: { node: string; run_id: string; detail: string; ms: number; tokens: number; cost: number | null; at: string }[]
@@ -100,14 +111,16 @@ export type Project = Summary & {
 }
 
 export function defaults(): Settings {
-  return { online: false, adaptive: false, model:false, generative:true, quality:true, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
+  return { online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
 }
 export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
   // Older projects retain their original run mode until explicitly upgraded.
   const generative = p.settings?.generative === true
-  return { online, adaptive, model, ranker, sources:[...sources], generative,
-    quality:generative && p.settings?.quality===true, review:generative && p.settings?.review===true }
+  const quality = generative && p.settings?.quality === true
+  const matrix = quality && p.settings?.matrix === true
+  return { online, adaptive, model, ranker, sources:[...sources], generative, quality, matrix,
+    review:generative && !quality && p.settings?.review===true }
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
 export const isLocked = (s: Status) => inFlight(s) || s === 'paused'

@@ -65,6 +65,7 @@ async function finish(page: Page, name: string) {
   expect(result.status,result.error).toBe('completed')
   expect(result.settings.ranker).toBe(ranker)
   expect(result.settings.quality).toBe(false)
+  expect(result.settings.matrix).toBe(false)
   expect(result.trace.length).toBeGreaterThan(0)
   expect(result.claims.some(c => c.status==='supported')).toBe(true)
   return result

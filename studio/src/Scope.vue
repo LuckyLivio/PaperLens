@@ -2,10 +2,14 @@
 import { Globe2, HardDrive, NotebookPen, SlidersHorizontal } from '@lucide/vue'
 import { sourceNames, type Settings } from './api'
 const settings = defineModel<Settings>({ required: true })
-function syncWritingOptions() {
-  if (!settings.value.generative) {
-    settings.value.review = false
-    settings.value.quality = false
+function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix') {
+  const s = settings.value
+  if (!s.generative) s.review = s.quality = s.matrix = false
+  else if (changed==='review' && s.review) s.quality = s.matrix = false
+  else if (changed==='matrix' && s.matrix) { s.quality = true; s.review = false }
+  else if (changed==='quality') {
+    if (s.quality) s.review = false
+    else s.matrix = false
   }
 }
 </script>
@@ -14,12 +18,12 @@ function syncWritingOptions() {
   <section class="scope">
     <div class="row">
       <label class="switch" title="使用本地模型和已提取的证据生成跨文献综合报告">
-        <input type="checkbox" v-model="settings.generative" @change="syncWritingOptions"/><NotebookPen/>综合写作
+        <input type="checkbox" v-model="settings.generative" @change="syncWritingOptions('generative')"/><NotebookPen/>综合写作
       </label>
       <label class="switch review" :class="{ inactive:!settings.generative }"
-        title="需开启综合写作。选择 2.1 分项综述会关闭 2.2 逐事实核验。按方法、结果与局限分项撰写并核验，将增加 token 用量。">
+        title="需开启综合写作。选择 2.1 分项综述会关闭证据矩阵与逐事实核验。按方法、结果与局限分项撰写并核验，将增加 token 用量。">
         <input type="checkbox" v-model="settings.review" :disabled="!settings.generative"
-          @change="settings.review && (settings.quality=false)"/>分项综述
+          @change="syncWritingOptions('review')"/>分项综述
       </label>
       <label class="switch" title="证据不足时扩展检索。未开启联网时只使用本项目文献。">
         <input type="checkbox" v-model="settings.adaptive"/>自适应检索
@@ -28,7 +32,7 @@ function syncWritingOptions() {
         <Globe2 v-if="settings.online"/><HardDrive v-else/>联网检索
       </label>
       <details class="options" @keydown.esc="($event.currentTarget as HTMLDetailsElement).open=false">
-        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
+        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.matrix ? ' · 矩阵' : '' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
         <div class="option-body">
           <label>证据排序
             <select v-model="settings.ranker">
@@ -36,9 +40,13 @@ function syncWritingOptions() {
             </select>
           </label>
           <label><input type="checkbox" v-model="settings.model"/>本地模型规划</label>
-          <label title="需开启综合写作。逐项绑定事实与来源，开启时关闭 2.1 分项综述，取消勾选可沿用 2.1。">
+          <label title="需开启综合写作。逐项绑定事实与来源，开启时关闭 2.1 分项综述。取消勾选会同时关闭矩阵。">
             <input type="checkbox" v-model="settings.quality" :disabled="!settings.generative"
-              @change="settings.quality && (settings.review=false)"/>2.2 逐事实核验
+              @change="syncWritingOptions('quality')"/>2.2 逐事实核验
+          </label>
+          <label title="按论文和研究维度核对证据。开启时同时启用逐事实核验并关闭分项综述。取消后沿用 2.2。">
+            <input type="checkbox" v-model="settings.matrix" :disabled="!settings.generative"
+              @change="syncWritingOptions('matrix')"/>2.3 证据矩阵
           </label>
         </div>
       </details>
