@@ -9,7 +9,8 @@ from research import ROOT
 
 from .runtime import GEMMA, GPT, available
 
-NAME = "accuracy-26a"
+NAME = "accuracy-30a"
+LEGACY = "accuracy-26a"
 RANK_HOME = ROOT / ".local/agent26/rank/full"
 
 
@@ -39,7 +40,7 @@ class Policy:
         return asdict(self)
 
     def __post_init__(self):
-        if self.revision != NAME:
+        if self.revision not in (NAME, LEGACY):
             raise ValueError("Incompatible run profile")
         if not (
             self.model == GEMMA

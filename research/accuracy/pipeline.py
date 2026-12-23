@@ -8,6 +8,7 @@ from time import perf_counter
 from research import ranking
 
 from . import (
+    alignment,
     claims,
     compute,
     context,
@@ -145,6 +146,14 @@ def select_numbers(client, topic, papers, rows, plan, policy):
         if policy.cell_review:
             choice = compute.pick(client, body, previous=choice)
             trials.append(choice)
+        if policy.revision == "accuracy-30a":
+            original = choice
+            choice = alignment.candidate(topic, book, choice)
+            report["alignment"] = {
+                "version": "physical-axis-v1",
+                "changed": choice != original,
+                "choice": choice,
+            }
         report.update(compute.execute(topic, papers, book, choice, client.name))
     except (ValueError, TypeError, ArithmeticError) as exc:
         report["issues"].append("表格选择未完成 · " + type(exc).__name__)
