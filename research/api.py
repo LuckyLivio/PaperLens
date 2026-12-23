@@ -31,6 +31,7 @@ class Run(Body):
     full: bool = False
     generative: bool = False
     quality: bool = False
+    matrix: bool = False
     review: bool = False
     model: bool = False
     online: bool = False
@@ -50,7 +51,21 @@ def rebuild(p):
     from .measures import charts
 
     p["charts"] = list(charts(p.get("insights", []))) + p["charts"]
-    p["synthesis"] = summarize(p)
+    if p.get("matrix"):
+        from .matrix_report import materialize
+
+        p.update(
+            materialize(
+                p["slot_plan"],
+                p["papers"],
+                p["insights"],
+                p["evidence"],
+                p["matrix"],
+                p["matrix"].get("alerts", []),
+            )
+        )
+    else:
+        p["synthesis"] = summarize(p)
 
 
 def detach(p, paper):
@@ -61,6 +76,7 @@ def detach(p, paper):
     p["measurements"] = [r for r in p.get("measurements", []) if paper != r["paper_id"]]
     p["gaps"] = []
     p.pop("rounds", None)
+    p.pop("matrix", None)
     p["chosen_pointers"] = [row for row in p.get("chosen_pointers", []) if row["paper_id"] != paper]
     if p.get("slot_plan"):
         p["insights"] = [i for i in p["insights"] if i["origin"] != "gap"]
@@ -140,6 +156,8 @@ def install(app):
     def run(pid: str, opts: Run):
         with jobs().guard:
             p = get(pid, True)
+            if opts.matrix and not opts.quality:
+                raise HTTPException(422, "证据矩阵需要启用逐事实核验")
             if opts.quality and (opts.review or not opts.generative):
                 raise HTTPException(422, "逐事实核验需要综合写作，请先取消 2.1 分项综述")
             if opts.online and not opts.sources:
@@ -299,12 +317,23 @@ def install(app):
         started = perf_counter()
         async with jobs().device:
             if current.get("atom_id"):
-                from .inquiry import validate
+                if old.get("matrix"):
+                    from .matrix_write import validate
+                else:
+                    from .inquiry import validate
 
                 checked_items = await asyncio.to_thread(
                     validate, old["slot_plan"], [revised], old["evidence"], old["papers"]
                 )
                 result = {"insights": checked_items, "warnings": old.get("warnings", [])}
+                if old.get("matrix"):
+                    from .matrix_report import assess
+
+                    result["alerts"] = await asyncio.to_thread(
+                        assess,
+                        old["slot_plan"],
+                        [checked_items[0] if i["id"] == cid else i for i in old["insights"]],
+                    )
             else:
                 result = await asyncio.to_thread(verify, state)
         if not current.get("atom_id") and state.get("settings", {}).get("review"):
@@ -334,6 +363,9 @@ def install(app):
                     p["synthesis"] = (
                         explain(plan, p["insights"], p["coverage"]) + " " + summarize(p)
                     ).strip()
+                if "alerts" in result:
+                    p["matrix"]["alerts"] = result["alerts"]
+                    rebuild(p)
                 p["warnings"] = result["warnings"]
                 event(
                     p,

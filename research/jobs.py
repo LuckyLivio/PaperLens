@@ -8,7 +8,7 @@ from time import perf_counter
 
 from langgraph.checkpoint.postgres import PostgresSaver
 
-from . import quality
+from . import matrix_graph, quality
 from .engine import initial, workflow
 from .observability import emit
 from .review import prepare
@@ -77,7 +77,8 @@ class Jobs:
             with PostgresSaver.from_conn_string(self.store.url) as saver:
                 options = self.store.get(pid)["settings"]
                 enhanced = options.get("generative") and options.get("quality")
-                build = quality.workflow if enhanced else workflow
+                agent = matrix_graph if options.get("matrix") else quality
+                build = agent.workflow if enhanced else workflow
                 app = build(saver, partial(self.store.index, pid))
                 while not self.closing.is_set():
                     # A broken session releases the database lock. Do not resume its work.
@@ -101,7 +102,7 @@ class Jobs:
                         self.store.save(p)
                     start = perf_counter()
                     if enhanced:
-                        payload = None if snapshot.values else quality.initial(p, p["settings"])
+                        payload = None if snapshot.values else agent.initial(p, p["settings"])
                     else:
                         payload = (
                             prepare(snapshot.values, node) if snapshot.values else initial(p, p["settings"])
@@ -153,7 +154,7 @@ class Jobs:
                 self.store.save(p)
 
     def publish(self, p, result):
-        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds"):
+        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds", "matrix"):
             if k not in result:
                 p.pop(k, None)
         for k in (
@@ -177,6 +178,7 @@ class Jobs:
             "rounds",
             "fingerprints",
             "synthesis",
+            "matrix",
             "attempted",
             "provider",
         ):

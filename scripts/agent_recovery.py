@@ -55,7 +55,10 @@ def read_snapshot(url, state):
     """Read through the same graph as Jobs.work, without executing a node."""
     from langgraph.checkpoint.postgres import PostgresSaver
 
-    from research.quality import workflow
+    if state["settings"].get("matrix"):
+        from research.matrix_graph import workflow
+    else:
+        from research.quality import workflow
 
     cfg = {"configurable": {"thread_id": state["id"] + ":" + state["run_id"]}}
     with PostgresSaver.from_conn_string(url) as saver:
@@ -73,13 +76,19 @@ def check_selection(before, snapshot, stored):
     s = snapshot.values
     assert before["status"] == "running" and before["run_id"] == s["run_id"]
     assert before["id"] == s["id"] and before["settings"]["quality"] and not s["table_mode"]
-    assert tuple(snapshot.next) == ("writing",), "Checkpoint did not stop immediately before writing"
+    matrix = before["settings"].get("matrix")
+    assert tuple(snapshot.next) == (("verification",) if matrix else ("writing",))
     assert snapshot.config["configurable"]["checkpoint_id"] in stored["checkpoints"]
     assert not stored["revisions"]
     trace = before["trace"]
-    assert [r["node"] for r in trace] == ["planner", "retrieval", "evidence_agent", "analysis_agent"]
+    nodes = ["planner", "retrieval", "evidence_agent", "analysis_agent"]
+    assert [r["node"] for r in trace] == (nodes + ["writing"] if matrix else nodes)
     assert s["budget"] == before["budget"]
     picks = s["phase"]["picks"]
+    if before["settings"].get("matrix"):
+        assert not picks and s["phase"]["ledger"] and s["candidates"]
+        assert trace[-1]["tokens"] == s["budget"]["tokens"] > 0
+        return
     assert picks == s["chosen_pointers"] and picks and s["phase"]["ledger"]
     assert not any(p.get("fallback") or p["reused"] for p in picks)
     tokens, generated = usage(picks)
@@ -99,13 +108,9 @@ def check_resume(before, snapshot, prior, final, after):
     assert all(r["run_id"] == rid for r in trace)
     start = len(before["trace"])
     assert trace[:start] == before["trace"]
-    assert [r["node"] for r in trace[start:]] == [
-        "recovery",
-        "writing",
-        "verification",
-        "supervisor",
-        "visualization",
-    ]
+    matrix = before["settings"].get("matrix")
+    resumed = ["recovery"] if matrix else ["recovery", "writing"]
+    assert [r["node"] for r in trace[start:]] == resumed + ["verification", "supervisor", "visualization"]
     assert final["chosen_pointers"] == s["phase"]["picks"]
     ledger = s["phase"]["ledger"]
     facts = {r["id"]: r for r in ledger}
@@ -120,10 +125,22 @@ def check_resume(before, snapshot, prior, final, after):
         assert item["evidence_ids"] == [source["id"]]
         assert item["passages"] == [fact["premise"]] and fact["premise"] in source["text"]
     tokens, generated = usage(written)
-    assert trace[start + 1]["tokens"] == tokens > 0 and generated > 0
+    assert trace[start - 1 if matrix else start + 1]["tokens"] == tokens > 0 and generated > 0
     budget = final["budget"]
-    assert budget["tokens"] == sum(r["tokens"] for r in trace) == before["budget"]["tokens"] + tokens
-    assert budget["completion_tokens"] == before["budget"]["completion_tokens"] + generated
+    assert (
+        budget["tokens"]
+        == sum(r["tokens"] for r in trace)
+        == before["budget"]["tokens"] + (0 if matrix else tokens)
+    )
+    if matrix:
+        assert before["budget"]["completion_tokens"] == generated
+        originals = {x["id"]: x["text"] for x in s["insights"]}
+        assert all(originals[y["id"]] in (y["text"], y.get("draft")) for y in written)
+    if before["settings"].get("matrix"):
+        assert final["matrix"]["cells"]
+        assert budget["completion_tokens"] == generated
+    else:
+        assert budget["completion_tokens"] == before["budget"]["completion_tokens"] + generated
     assert budget["retries"] == 0 and len(final["rounds"]) == 1
     return {
         "stop_mode": "graceful_node_boundary",
@@ -132,8 +149,8 @@ def check_resume(before, snapshot, prior, final, after):
         "next_at_restart": list(snapshot.next),
         "storage_before": prior,
         "storage_after": after,
-        "analysis_tokens": before["budget"]["tokens"],
-        "analysis_generated": before["budget"]["completion_tokens"],
+        "analysis_tokens": 0 if matrix else before["budget"]["tokens"],
+        "analysis_generated": 0 if matrix else before["budget"].get("completion_tokens", 0),
         "writing_tokens": tokens,
         "writing_generated": generated,
         "tokens": budget["tokens"],
@@ -156,10 +173,17 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--synthesis", action="store_true")
     modes.add_argument("--quality", action="store_true")
+    modes.add_argument("--matrix", action="store_true")
     args = parser.parse_args()
-    synthesis, quality = args.synthesis, args.quality
+    synthesis, quality = args.synthesis, args.quality or args.matrix
     generative = synthesis or quality
-    stop_node = "analysis_agent" if quality else ("writing" if synthesis else "evidence_agent")
+    stop_node = (
+        "writing"
+        if args.matrix
+        else "analysis_agent"
+        if quality
+        else ("writing" if synthesis else "evidence_agent")
+    )
     schema = "check_" + uuid4().hex
     url = dsn()
     with psycopg.connect(url) as db:
@@ -231,7 +255,12 @@ def main():
             run = (
                 client.post(
                     path + "/run",
-                    json={"ranker": "paperrank", "generative": generative, "quality": quality},
+                    json={
+                        "ranker": "paperrank",
+                        "generative": generative,
+                        "quality": quality,
+                        "matrix": args.matrix,
+                    },
                 )
                 .raise_for_status()
                 .json()
@@ -304,7 +333,11 @@ def main():
         finally:
             shutdown(p)
     print(json.dumps(evidence, indent=2))
-    target = ROOT / "artifacts" / ("agent22" if quality else "agent21" if synthesis else "agent")
+    target = (
+        ROOT
+        / "artifacts"
+        / ("agent23" if args.matrix else "agent22" if quality else "agent21" if synthesis else "agent")
+    )
     target.mkdir(parents=True, exist_ok=True)
     (target / "recovery.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 

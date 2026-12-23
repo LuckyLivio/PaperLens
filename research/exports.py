@@ -59,14 +59,21 @@ def blocks(project):
     yield "h1", project.get("title") or project["topic"]
     if project.get("title") and project["title"] != project["topic"]:
         yield "p", project["topic"]
-    yield "note", f"PaperLens Agent 2.2   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    yield "note", f"PaperLens Agent 2.3   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
     if project.get("synthesis"):
         yield "p", project["synthesis"]
     if project.get("insights"):
         yield "h2", "跨文献综合与核验"
         if any(item["origin"] == "model" for item in project["insights"]):
             yield "note", "自动核验可能漏掉归因和条件错误。请逐篇核对研究对象、实验条件和结论。"
-        for item in project["insights"]:
+        matrix = project.get("matrix", {})
+        first = matrix.get("leads", [])
+        headings = {d["id"]: d["label"] for d in matrix.get("dimensions", [])}
+        if first:
+            yield "h3", "直接对照 · " + headings[matrix["lead_dimension"]]
+        for index, item in enumerate(sorted(project["insights"], key=lambda i: i["id"] not in first)):
+            if first and index == len(first):
+                yield "h3", "补充依据与未解决的问题"
             labels_for_item = [cite(eid) for eid in refs(item)]
             label = {
                 "model": "模型归纳",
@@ -90,6 +97,14 @@ def blocks(project):
                     for i, pid in enumerate(ordered)
                 )
             yield "note", item["reason"] + " · " + item["scope"] + " · " + identity(item)
+    if matrix := project.get("matrix"):
+        yield "h2", "证据矩阵 · " + identity(matrix)
+        dims = {d["id"]: d["label"] for d in matrix["dimensions"]}
+        for cell in matrix["cells"]:
+            where = names.get(cell["paper_id"], "来源已变更")
+            state = {"extract": "原句定位", **STATUS}.get(cell["status"], "待核验")
+            links = " ".join(f"[{cite(v)}]" for v in cell["evidence_ids"])
+            yield "p", f'{where} · {dims[cell["dimension"]]} · {state} {links}'
     if project.get("warnings"):
         yield "h2", "检索与核验限制"
         for warning in dict.fromkeys(project["warnings"]):

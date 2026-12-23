@@ -1,0 +1,30 @@
+{
+  "baseline": "e1fa3a14f495fe629387766693f764ab8cbf4907af0969958fcf1db205cc5f30",
+  "hashes": {
+    "eval23/heldout/papers.jsonl": "5be822d90993c06abb7497a738d0c5e92e39a03cf515af991c590d7a99465fa9",
+    "eval23/heldout/questions.jsonl": "d1f4a64408ca38b2621a7d494c8431ce9229fff7259e5dde299460563a4d6132",
+    "eval23/heldout/locators.jsonl": "07ada282e5eb132d7987441a4daa1d5aa0c3e1d180d5375ccca05c3ad6b4391a",
+    "eval23/heldout/manifest.json": "680f4861ee73b367bf97e62ce252e9e88eb6bf6b3e12498a27695ddf1b081efb",
+    "eval23/heldout/atoms.txt": "a493d82d09959d33b47d54b6ec8a8818d225d49edd1ca4933d61935eefaa985c",
+    "eval23/heldout/annotations.txt": "bf05120e02c25df73116417963ddddb91bbcf143188a69f9427ef0bf95c3abaf",
+    "eval23/PROTOCOL.md": "138a7f6a99aff040b557421fc7faf1d1ab7ec4ad14c9e2cf33058fd0dc6c5f43",
+    "eval23/corpus.py": "97d8916545c46586e2d80dbf3ca35fabf8514ec181a3a4f215f33640604c82c8",
+    "eval23/sealed.py": "257d56df34acac7ea6e3f2e85844221bde04d37fe5c492f906c754e837e80903",
+    "eval23/trial.py": "61d96abbbb3dd814538f7714d2c8f3f05c5aba88eefff13547a0f7b409bbb163",
+    "eval23/prepare_audit.py": "2d2ba1debf764ee485f315c45bbcfe7275cd4cc6e4edf10fd229a921797752e7",
+    "eval23/report.py": "8371f7e6fc132bb44066069ce78c1a9a9afcbfe00ea701862cdc4a701ebd2690",
+    "research/matrix_graph.py": "b2b4ed290eaa0845ddd478bb228ad57d4b308291433e86c53a571a084a44a9e3",
+    "research/matrix_report.py": "c38d4ed373211aa428b5bc94bf500676bd33aa0a6d5de6cf7baa0c56c09b043d",
+    "research/matrix_scan.py": "1ae564ab2922175eb35f4678a22774e7edb07443083f8fd35c90f44951227008",
+    "research/matrix_select.py": "4a7892ea2f57f361ede8bdd4b7fa63ca8332155f0e9400effca0c16fad37618b",
+    "research/matrix_write.py": "a1437095a7cc1388c9ad826e4f43d20017a786c6d3d6167ec136df6c6eecd429"
+  },
+  "model": "Qwen3-1.7B",
+  "arms": [
+    "v22",
+    "single",
+    "matrix",
+    "one"
+  ],
+  "primary": "matrix"
+}
