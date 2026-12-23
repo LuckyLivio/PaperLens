@@ -1,0 +1,99 @@
+{
+  "blocks": {
+    "abstract": 33,
+    "appendix": 663,
+    "body": 1992
+  },
+  "body_length_100_to_700": 2640,
+  "clusters": {
+    "archaeology": 5,
+    "climate": 4,
+    "coreference": 5,
+    "diffraction": 5,
+    "hydrology": 5,
+    "memory_scheduling": 4,
+    "music": 4,
+    "ocean": 5,
+    "optimization": 5,
+    "seismic": 4,
+    "solar": 4,
+    "tabular": 5,
+    "traffic": 5,
+    "view_synthesis": 4,
+    "wind": 5,
+    "word_senses": 4
+  },
+  "distinct_reference_blocks": 122,
+  "domains": {
+    "archaeology": 5,
+    "climatology": 4,
+    "computational_linguistics": 9,
+    "computer_vision": 4,
+    "machine_learning": 5,
+    "materials_science": 5,
+    "ml_systems": 4,
+    "music_theory": 4,
+    "numerical_optimization": 5,
+    "physical_oceanography": 5,
+    "seismology": 4,
+    "solar_energy": 4,
+    "transportation": 5,
+    "water_resources": 5,
+    "wind_energy": 5
+  },
+  "kinds": {
+    "comparison": 15,
+    "conflict": 8,
+    "fact": 13,
+    "numeric": 11,
+    "survey": 16,
+    "unanswerable": 10
+  },
+  "pages": 436,
+  "papers": 48,
+  "publications": {
+    "ICML 2023, PMLR 202": 9,
+    "Journal of Open Source Software": 33,
+    "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics": 6
+  },
+  "reference_article_counts": {
+    "0": 10,
+    "2": 45,
+    "3": 18
+  },
+  "reference_facts": {
+    "abstract": 15,
+    "appendix": 14,
+    "body": 161
+  },
+  "represented_text_pages": 358,
+  "separation": {
+    "duplicate_identifiers_titles_or_pdf_hashes": 0,
+    "previous_clusters": 21,
+    "previous_papers": 63,
+    "previous_prompts": 84
+  },
+  "sha256": {
+    "SOURCES.md": "044aefbabbfd648f9a43a6d76693df3fc260ec273a84852bbf94d1e96fdab36d",
+    "annotations.txt": "5674cc45021259a73d9a7dd50b3d06274301f6a531bf178734fe70e2ffa3a1d0",
+    "audit.py": "d2cf2826feb0c5dc8ad088c9d12b384f2bde74f16add2da75758274171418073",
+    "extract.py": "827104ce016a1b04f141b5aba4ef44d08910df899c0520d1d79d7c88abe7872b",
+    "joss_records.json": "07337cc64f71cc77363958a500d0616fb5c8d771133578daa518870562e78031",
+    "locators.jsonl": "b0b3034e527c7ab1e8eed2c199c26791a4d372e97e14b53b32620f8e22c4d5af",
+    "papers.jsonl": "1a3c6500528996b8f5846f50d2e5f89568bb25fbf8fee1c28cd4ca06c57a9cd8",
+    "questions.jsonl": "86234db85808f130d1668ccdb554367603e0a36256e0ff53f18160c1053babd8",
+    "sources.py": "f3125a5b7fa0078bfba0c692c62b6207028be2dec6a724f1eeb6ccc781b454a4"
+  },
+  "total_questions": 73,
+  "years": {
+    "2018": 4,
+    "2019": 1,
+    "2020": 3,
+    "2021": 4,
+    "2022": 8,
+    "2023": 15,
+    "2024": 9,
+    "2025": 2,
+    "2026": 2
+  }
+}

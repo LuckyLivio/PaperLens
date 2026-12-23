@@ -1,0 +1,435 @@
+{
+  "00360": {
+    "authors": [
+      "James Hiebert",
+      "Alex J. Cannon",
+      "Trevor Murdock",
+      "Stephen Sobie",
+      "Arelia Werner"
+    ],
+    "doi": "10.21105/joss.00360",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=climate",
+    "sha256": "dcae04a56aaef503a9f1e376f1705021e31c3d6a80840422ebd039d4bcb9f802",
+    "title": "ClimDown: Climate Downscaling in R",
+    "year": 2018
+  },
+  "00615": {
+    "authors": [
+      "Patrick K. Mogensen",
+      "Asbjørn N. Riseth"
+    ],
+    "doi": "10.21105/joss.00615",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=optimization",
+    "sha256": "a01427f8a3bf0f938ddc8357b41b4a9e542c717ccd2b83f1f7a6b67e2c1e4d29",
+    "title": "Optim: A mathematical optimization package for Julia",
+    "year": 2018
+  },
+  "00884": {
+    "authors": [
+      "William F. Holmgren",
+      "Clifford W. Hansen",
+      "Mark A. Mikofski"
+    ],
+    "doi": "10.21105/joss.00884",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=solar",
+    "sha256": "dd8bbcd1d35c81812894a0aacbfd08f8007bcf0fae00fbe82330764d9f7455d9",
+    "title": "pvlib python: a python package for modeling solar energy systems",
+    "year": 2018
+  },
+  "00981": {
+    "authors": [
+      "Alexandre Popoff"
+    ],
+    "doi": "10.21105/joss.00981",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=music",
+    "sha256": "54ed7f4ca2728bf3e4b3019c03e93a6fb2e02cdceee78af537109b9fdbe87b63",
+    "title": "Opycleid: A Python package for transformational music theory",
+    "year": 2018
+  },
+  "01821": {
+    "authors": [
+      "Nicolas Frerebeau"
+    ],
+    "doi": "10.21105/joss.01821",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=archaeology",
+    "sha256": "13f26b478fd716a805f4af10f25db318ef69bf54eebe9e75aa0a73750941e984",
+    "title": "tabula: An R Package for Analysis, Seriation, and Visualization of Archaeological Count Data",
+    "year": 2019
+  },
+  "01865": {
+    "authors": [
+      "Silvana Ayala Pelaez",
+      "Chris Deline"
+    ],
+    "doi": "10.21105/joss.01865",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=solar",
+    "sha256": "dd8bbcd1d35c81812894a0aacbfd08f8007bcf0fae00fbe82330764d9f7455d9",
+    "title": "bifacial_radiance: a python package for modeling bifacial solar photovoltaic systems",
+    "year": 2020
+  },
+  "02171": {
+    "authors": [
+      "Jordan Perr-Sauer",
+      "Mike Optis",
+      "Jason M. Fields",
+      "Nicola Bodini",
+      "Joseph C.y. Lee",
+      "Austin Todd",
+      "Eric Simley",
+      "Robert Hammond",
+      "Caleb Phillips",
+      "Monte Lunacek",
+      "Travis Kemper",
+      "Lindy Williams",
+      "Anna Craig",
+      "Nathan Agarwal",
+      "Shawn Sheng",
+      "John Meissner"
+    ],
+    "doi": "10.21105/joss.02171",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=wind",
+    "sha256": "ba3e41be9d98fd562f44693c13f991be0027c5ee4d1a1d4f7ce5b7f4e6e9fc48",
+    "title": "OpenOA: An Open-Source Codebase For Operational Analysis of Wind Farms",
+    "year": 2021
+  },
+  "02381": {
+    "authors": [
+      "Peter Crowther",
+      "Christopher S. Daniel"
+    ],
+    "doi": "10.21105/joss.02381",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=diffraction",
+    "sha256": "753efb650666298a7790546f204b76ac71684edf1eb524e586576b6f4b168a08",
+    "title": "xrdfit: A Python package for fitting synchrotron X-ray diffraction spectra",
+    "year": 2020
+  },
+  "02425": {
+    "authors": [
+      "Guillaume Maze",
+      "Kevin Balem"
+    ],
+    "doi": "10.21105/joss.02425",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=ocean",
+    "sha256": "7e8038e2c86fe619d81c7d250c6388d220bb60b7e199c83b8d406698921cb086",
+    "title": "argopy: A Python library for Argo ocean data analysis",
+    "year": 2020
+  },
+  "02565": {
+    "authors": [
+      "Ian M. Nesbitt",
+      "Richard I. Boaz",
+      "Justin Long"
+    ],
+    "doi": "10.21105/joss.02565",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=seismic",
+    "sha256": "1cdf1fa2ae3dfa930f556790749c9cced4cabd62e8030169aa369c23086eb093",
+    "title": "rsudp: A Python package for real-time seismic monitoring with Raspberry Shake instruments",
+    "year": 2021
+  },
+  "03546": {
+    "authors": [
+      "Frederik H. Gjørup",
+      "Mathias Mørch",
+      "Mogens Christensen"
+    ],
+    "doi": "10.21105/joss.03546",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=diffraction",
+    "sha256": "753efb650666298a7790546f204b76ac71684edf1eb524e586576b6f4b168a08",
+    "title": "Reel1.0 - A visualization tool for evaluating powder diffraction refinements",
+    "year": 2021
+  },
+  "03784": {
+    "authors": [
+      "Michael Seltenreich"
+    ],
+    "doi": "10.21105/joss.03784",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=music",
+    "sha256": "54ed7f4ca2728bf3e4b3019c03e93a6fb2e02cdceee78af537109b9fdbe87b63",
+    "title": "EDO.js: A comprehensive JavaScript library for interaction with musical set theory in any tuning",
+    "year": 2021
+  },
+  "04335": {
+    "authors": [
+      "Sébastien Plutniak"
+    ],
+    "doi": "10.21105/joss.04335",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=archaeology",
+    "sha256": "13f26b478fd716a805f4af10f25db318ef69bf54eebe9e75aa0a73750941e984",
+    "title": "Archeofrag: an R package for Refitting and Spatial Analysis in Archaeology",
+    "year": 2022
+  },
+  "04593": {
+    "authors": [
+      "Paul Ortmann",
+      "Chris M.j. Tampère"
+    ],
+    "doi": "10.21105/joss.04593",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=traffic",
+    "sha256": "507b96f17275d97b752184f9a575a4ca4dcf0a6e1fddc20f7a9ce2cdbffa1704",
+    "title": "dyntapy: dynamic and static traffic assignment in Python",
+    "year": 2022
+  },
+  "04852": {
+    "authors": [
+      "José Dias Neto",
+      "Guilherme P. Castelao"
+    ],
+    "doi": "10.21105/joss.04852",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=wind",
+    "sha256": "ba3e41be9d98fd562f44693c13f991be0027c5ee4d1a1d4f7ce5b7f4e6e9fc48",
+    "title": "lidarwind: A Python package for retrieving wind profiles from Doppler lidar observations",
+    "year": 2023
+  },
+  "05320": {
+    "authors": [
+      "Jungtaek Kim",
+      "Seungjin Choi"
+    ],
+    "doi": "10.21105/joss.05320",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=optimization",
+    "sha256": "a01427f8a3bf0f938ddc8357b41b4a9e542c717ccd2b83f1f7a6b67e2c1e4d29",
+    "title": "BayesO: A Bayesian optimization framework in Python",
+    "year": 2023
+  },
+  "05415": {
+    "authors": [
+      "Pascal Bourgault",
+      "David Huard",
+      "Trevor James Smith",
+      "Travis Logan",
+      "Abel Aoun",
+      "Juliette Lavoie",
+      "Éric Dupuis",
+      "Gabriel Rondeau-Genesse",
+      "Raquel Alegre",
+      "Clair Barnes",
+      "Alexis Beaupré Laperrière",
+      "Sébastien Biner",
+      "David Caron",
+      "Carsten Ehbrecht",
+      "Jeremy Fyke",
+      "Tom Keel",
+      "Marie-Pier Labonté",
+      "Ludwig Lierhammer",
+      "Jwen-Fai Low",
+      "Jamie Quinn",
+      "Philippe Roy",
+      "Dougie Squire",
+      "Ag Stephens",
+      "Maliko Tanguy",
+      "Christopher Whelan"
+    ],
+    "doi": "10.21105/joss.05415",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=climate",
+    "sha256": "dcae04a56aaef503a9f1e376f1705021e31c3d6a80840422ebd039d4bcb9f802",
+    "title": "xclim: xarray-based climate data analytics",
+    "year": 2023
+  },
+  "05446": {
+    "authors": [
+      "Chang Liao",
+      "Matt G. Cooper"
+    ],
+    "doi": "10.21105/joss.05446",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=hydrology",
+    "sha256": "e5a166a2c7a54d044f7867d3246530491120825011375c8a8fca4f14120f5a2a",
+    "title": "pyflowline: a mesh-independent river network generator for hydrologic models",
+    "year": 2023
+  },
+  "05464": {
+    "authors": [
+      "Jonas Schmidt",
+      "Lukas Vollmer",
+      "Martin Dörenkämper",
+      "Bernhard Stoevesandt"
+    ],
+    "doi": "10.21105/joss.05464",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=wind",
+    "sha256": "ba3e41be9d98fd562f44693c13f991be0027c5ee4d1a1d4f7ce5b7f4e6e9fc48",
+    "title": "FOXES: Farm Optimization and eXtended yield Evaluation Software",
+    "year": 2023
+  },
+  "05811": {
+    "authors": [
+      "Sébastien Plutniak"
+    ],
+    "doi": "10.21105/joss.05811",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=archaeology",
+    "sha256": "13f26b478fd716a805f4af10f25db318ef69bf54eebe9e75aa0a73750941e984",
+    "title": "archeoViz: an R package for the Visualisation, Exploration, and Web Communication of Archaeological Spatial Data",
+    "year": 2023
+  },
+  "06002": {
+    "authors": [
+      "Werner Goebl",
+      "David M. Weigl"
+    ],
+    "doi": "10.21105/joss.06002",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=music",
+    "sha256": "54ed7f4ca2728bf3e4b3019c03e93a6fb2e02cdceee78af537109b9fdbe87b63",
+    "title": "mei-friend: An Interactive Web-based Editor for Digital Music Encodings",
+    "year": 2024
+  },
+  "06024": {
+    "authors": [
+      "Frederik L. Johansen",
+      "Andy S. Anker",
+      "Ulrik Friis-Jensen",
+      "Erik B. Dam",
+      "Kirsten M. ø. Jensen",
+      "Raghavendra Selvan"
+    ],
+    "doi": "10.21105/joss.06024",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=diffraction",
+    "sha256": "753efb650666298a7790546f204b76ac71684edf1eb524e586576b6f4b168a08",
+    "title": "A GPU-Accelerated Open-Source Python Package for Calculating Powder Diffraction, Small-Angle-, and Total Scattering with the Debye Scattering Equation",
+    "year": 2024
+  },
+  "06426": {
+    "authors": [
+      "Tom Vo",
+      "Stephen Po-Chedley",
+      "Jason Boutte",
+      "Jiwoo Lee",
+      "Chengzhu Zhang"
+    ],
+    "doi": "10.21105/joss.06426",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=climate",
+    "sha256": "dcae04a56aaef503a9f1e376f1705021e31c3d6a80840422ebd039d4bcb9f802",
+    "title": "xCDAT: A Python Package for Simple and Robust Analysis of Climate Data",
+    "year": 2024
+  },
+  "06623": {
+    "authors": [
+      "Amy Defnet",
+      "William Hasling",
+      "Laura Condon",
+      "Amy Johnson",
+      "Georgios Artavanis",
+      "Amanda Triplett",
+      "William Lytle",
+      "Reed Maxwell"
+    ],
+    "doi": "10.21105/joss.06623",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=hydrology",
+    "sha256": "e5a166a2c7a54d044f7867d3246530491120825011375c8a8fca4f14120f5a2a",
+    "title": "hf_hydrodata: A Python package for accessing hydrologic simulations and observations across the United States",
+    "year": 2024
+  },
+  "06742": {
+    "authors": [
+      "Shane Elipot",
+      "Philippe Miron",
+      "Milan Curcic",
+      "Kevin Santana",
+      "Rick Lumpkin"
+    ],
+    "doi": "10.21105/joss.06742",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=ocean",
+    "sha256": "7e8038e2c86fe619d81c7d250c6388d220bb60b7e199c83b8d406698921cb086",
+    "title": "Clouddrift: a Python package to accelerate the use of Lagrangian data for atmospheric, oceanic, and climate sciences",
+    "year": 2024
+  },
+  "06752": {
+    "authors": [
+      "Amanda K. Triplett",
+      "Georgios Artavanis",
+      "William M. Hasling",
+      "Reed M. Maxwell",
+      "Amy Defnet",
+      "Amy M. Johnson",
+      "William Lytle",
+      "Andrew Bennett",
+      "Elena Leonarduzzi",
+      "Lisa K. Gallagher",
+      "Laura E. Condon"
+    ],
+    "doi": "10.21105/joss.06752",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=hydrology",
+    "sha256": "e5a166a2c7a54d044f7867d3246530491120825011375c8a8fca4f14120f5a2a",
+    "title": "SubsetTools: A Python package to subset data to build and run ParFlow hydrologic models",
+    "year": 2024
+  },
+  "06768": {
+    "authors": [
+      "Martina Rosskopf",
+      "Virginie Durand",
+      "Linus Villiger",
+      "Joseph Doetsch",
+      "Anne Obermann",
+      "Lion Krischer"
+    ],
+    "doi": "10.21105/joss.06768",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=seismic",
+    "sha256": "1cdf1fa2ae3dfa930f556790749c9cced4cabd62e8030169aa369c23086eb093",
+    "title": "DUGseis: A Python package for real-time and post-processing of picoseismicity",
+    "year": 2024
+  },
+  "06840": {
+    "authors": [
+      "Dongdong Tian"
+    ],
+    "doi": "10.21105/joss.06840",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=seismic",
+    "sha256": "1cdf1fa2ae3dfa930f556790749c9cced4cabd62e8030169aa369c23086eb093",
+    "title": "HinetPy: A Python package for accessing and processing NIED Hi-net seismic data",
+    "year": 2024
+  },
+  "06984": {
+    "authors": [
+      "Joseph Ranalli",
+      "William Hobbs"
+    ],
+    "doi": "10.21105/joss.06984",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=solar",
+    "sha256": "dd8bbcd1d35c81812894a0aacbfd08f8007bcf0fae00fbe82330764d9f7455d9",
+    "title": "SolarSpatialTools: A Python package for spatial solar energy analyses",
+    "year": 2024
+  },
+  "07617": {
+    "authors": [
+      "Toru Seo"
+    ],
+    "doi": "10.21105/joss.07617",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=traffic",
+    "sha256": "507b96f17275d97b752184f9a575a4ca4dcf0a6e1fddc20f7a9ce2cdbffa1704",
+    "title": "UXsim: lightweight mesoscopic traffic flow simulator in pure Python",
+    "year": 2025
+  },
+  "07942": {
+    "authors": [
+      "Daniel Peláez-Zapata",
+      "Frédéric Dias"
+    ],
+    "doi": "10.21105/joss.07942",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=ocean",
+    "sha256": "7e8038e2c86fe619d81c7d250c6388d220bb60b7e199c83b8d406698921cb086",
+    "title": "EWDM: A wavelet-based method for estimating directional spectra of ocean waves",
+    "year": 2025
+  },
+  "09467": {
+    "authors": [
+      "Tangi Migot",
+      "Dominique Monnet",
+      "Dominique Orban",
+      "Abel Soares Siqueira"
+    ],
+    "doi": "10.21105/joss.09467",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=optimization",
+    "sha256": "a01427f8a3bf0f938ddc8357b41b4a9e542c717ccd2b83f1f7a6b67e2c1e4d29",
+    "title": "JSOSolvers.jl: Unconstrained and bound-constrained optimization solvers",
+    "year": 2026
+  },
+  "10619": {
+    "authors": [
+      "Xiangyong Luo",
+      "Yiran Zhang",
+      "Xuesong (Simon) Zhou"
+    ],
+    "doi": "10.21105/joss.10619",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=traffic",
+    "sha256": "507b96f17275d97b752184f9a575a4ca4dcf0a6e1fddc20f7a9ce2cdbffa1704",
+    "title": "utdf2gmns: A Python Package for Mobility Simulation from UTDF to SUMO",
+    "year": 2026
+  }
+}
