@@ -5,6 +5,11 @@ import Home from './Home.vue'
 import Workspace from './Workspace.vue'
 import { api, inFlight, message, type Project, type Run, type Summary } from './api'
 
+function outsideMenu(event: Event) {
+  document.querySelectorAll<HTMLDetailsElement>('details.options[open],details.downloads[open]').forEach(menu => {
+    if (!menu.contains(event.target as Node)) menu.open = false
+  })
+}
 const project = ref<Project>()
 const list = ref<Summary[]>([])
 const loading = ref(false)
@@ -36,9 +41,13 @@ async function route() {
 }
 onMounted(() => {
   window.addEventListener('hashchange', route)
+  document.addEventListener('pointerdown',outsideMenu)
   route()
 })
-onBeforeUnmount(() => window.removeEventListener('hashchange', route))
+onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', route)
+  document.removeEventListener('pointerdown',outsideMenu)
+})
 
 // SSE is an invalidation signal. On reconnect always fetch the canonical snapshot.
 watch(() => project.value && inFlight(project.value.status) ? project.value.id : undefined,
@@ -99,9 +108,9 @@ async function upload(id: string, files: File[]) {
   return last
 }
 
-function launch(args: Run, files: File[]) {
+function launch(args: Run, files: File[], title?: string) {
   save('正在创建研究项目', async () => {
-    const data = await api.create(args.topic)
+    const data = await api.create(args.topic,title)
     history.pushState(null, '', '#project/' + data.id)
     project.value = data
     if (files.length) await upload(data.id, files)

@@ -10,6 +10,12 @@ export const sourceNames = { arxiv: 'arXiv', crossref: 'Crossref', pubmed: 'PubM
 export const dimensions = {
   method: '方法', dataset: '数据集', result: '结果', limitation: '局限', conclusion: '结论',
 }
+export const nodeName = (name: string) => ({
+  planner: '规划研究', retrieval: '文献检索', evidence_agent: '证据排序',
+  analysis_agent: '跨文献分析', writing: '报告编写', verification: '逐条核验',
+  supervisor: '评估证据缺口', visualization: '汇总图表', pause: '暂停',
+  recovery: '恢复检查点', checkpoint: '检查点',
+} as Record<string,string>)[name] || name
 export type Status = keyof typeof states
 export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
 export type Settings = {
@@ -25,6 +31,7 @@ export type Summary = {
 }
 export type Paper = {
   id: string; title: string; year: string; source: string; url: string; access: keyof typeof access
+  doi?: string; license?: string; authors?: string[]; external_id?: string
   abstract: string; has_pdf: boolean; version: number
 }
 export type LibraryItem = Paper & { project_id: string; project_title: string }
@@ -34,6 +41,7 @@ export type Evidence = {
 }
 export type Claim = {
   id: string; text: string; evidence_ids: string[]; status: keyof typeof verdicts; reason: string; version: number
+  facet?: string
 }
 export type Chart = {
   id: string; title: string; unit: string; version: number
@@ -47,7 +55,7 @@ export type Project = Summary & {
   trace: { node: string; run_id: string; detail: string; ms: number; tokens: number; cost: number | null; at: string }[]
   history: { run_id: string; topic: string; status: Status; at: string }[]
   budget: { calls: number; max_calls: number; tokens: number; max_tokens: number; retries: number }
-  warnings: string[]; synthesis?: string
+  warnings: string[]; synthesis?: string; active_node?: string; provider?: string; attempted?: string[]
 }
 
 export function defaults(): Settings {
@@ -85,11 +93,13 @@ export const api = {
   list: () => json<Summary[]>('/api/research/projects'),
   library: () => json<LibraryItem[]>('/api/research/library'),
   project: (id: string) => json<Project>(path(id)),
-  create: (topic: string) => json<Project>('/api/research/projects', post({ topic })),
-  upload: (id: string, file: File) => {
+  revision: (id: string, rid: string) => json<Project>(path(id) + '/revisions/' + encodeURIComponent(rid)),
+  create: (topic: string, title?: string) => json<Project>('/api/research/projects', post({ topic, title })),
+  upload: (id: string, file: File, replace?: string) => {
     const data = new FormData()
     data.set('file', file)
-    return json<Project>(path(id) + '/papers', { method: 'POST', body: data })
+    return replace ? json<Project>(paper(id,replace), { method:'PUT', body:data }) :
+      json<Project>(path(id) + '/papers', { method: 'POST', body: data })
   },
   remove: (id: string, pid: string) => json<Project>(paper(id, pid), { method: 'DELETE' }),
   pdf: (id: string, pid: string) => paper(id, pid) + '/pdf',

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowUpRight, BookOpen, LocateFixed, Search, Trash2, X } from '@lucide/vue'
-import { access, sourceLink, verdicts, type Evidence, type Paper, type Project } from './api'
-const props = defineProps<{ project: Project; locked: boolean; focus: string; paper: string }>()
+import { access, sourceLink, verdicts, type Claim, type Evidence, type Paper, type Project } from './api'
+const props = defineProps<{ project: Project; locked: boolean; focus: string; paper: string; selection: number }>()
 const emit = defineEmits<{
-  select: [eid: string, pid?: string]; remove: [pid: string]; close: []; pdf: [paper: Paper, e?: Evidence]
+  select: [eid: string, pid?: string]; remove: [pid: string]; replace: [pid: string]; close: []; pdf: [paper: Paper, e?: Evidence]
 }>()
 const term = ref('')
 const pane = ref<HTMLElement>()
@@ -15,11 +15,29 @@ const papers = computed(() => props.project.papers.filter(p => match(p.title + '
 const cards = computed(() => props.project.evidence.map((e, i) => ({
   e, i, doc: publications.value.get(e.paper_id), claims: props.project.claims.filter(c => c.evidence_ids.includes(e.id)),
 })).filter(c => match(c.e.text + ' ' + c.doc?.title)))
-watch([() => props.focus, () => props.paper], async () => {
+function fragments(e: Evidence, claims: Claim[]) {
+  const spans = e.id===props.focus ? claims
+    .filter(c => c.status==='supported' && c.text && e.text.includes(c.text))
+    .map(c => ({ start:e.text.indexOf(c.text), text:c.text }))
+    .sort((a,b) => a.start-b.start) : []
+  let offset = 0
+  const parts = []
+  for (const s of spans) {
+    if (s.start<offset) continue
+    parts.push({ text:e.text.slice(offset,s.start), marked:false },{ text:s.text, marked:true })
+    offset = s.start+s.text.length
+  }
+  return [...parts,{ text:e.text.slice(offset), marked:false }]
+}
+watch(() => props.selection, async () => {
   term.value = ''
   await nextTick()
   const target = pane.value?.querySelector('.selected')
-  if (target) target.scrollIntoView({ block: 'nearest' })
+  if (target) {
+    target.scrollIntoView({ block: 'nearest' })
+    const mark = target.querySelector('mark')
+    if (mark) mark.scrollIntoView({block:'nearest'})
+  }
   else pane.value?.scrollTo(0,0)
 })
 </script>
@@ -37,10 +55,13 @@ watch([() => props.focus, () => props.paper], async () => {
       <div class="card" v-for="p in papers" :key="p.id" :class="{ selected: paper===p.id }">
         <div class="meta"><span class="tag">{{ access[p.access] }}</span>{{ p.source }} {{ p.year }} · v{{ p.version }}</div>
         <h3>{{ p.title }}</h3>
+        <small v-if="p.authors?.length">{{ p.authors.slice(0,4).join(', ') }}{{ p.authors.length>4 ? ' et al.' : '' }}</small>
+        <small>{{ p.external_id || p.doi }} {{ p.license }}</small>
         <details v-if="p.abstract"><summary>查看摘要</summary><p>{{ p.abstract }}</p></details>
         <div class="row">
           <button class="text" v-if="p.has_pdf" @click="emit('pdf',p)"><BookOpen/>打开 PDF</button>
           <a class="text" v-if="sourceLink(p.url)" :href="p.url" target="_blank" rel="noreferrer">来源<ArrowUpRight/></a>
+          <button class="text" :disabled="locked" @click="emit('replace',p.id)">替换</button>
           <button class="remove" :disabled="locked" title="移除文献" @click="emit('remove',p.id)"><Trash2/></button>
         </div>
       </div>
@@ -54,8 +75,8 @@ watch([() => props.focus, () => props.paper], async () => {
           <small :title="e.id">排序分 {{ e.score.toFixed(3) }}</small>
         </div>
         <button class="doc-title" @click="emit('select','',e.paper_id)">{{ doc?.title || e.paper_id }}</button>
-        <blockquote>{{ e.text }}</blockquote>
-        <div v-for="c in claims" :key="c.id" class="caption"><span class="tag" :class="c.status">{{ verdicts[c.status] }}</span> {{ c.reason }}</div>
+        <blockquote><component v-for="(part,k) in fragments(e,claims)" :key="k" :is="part.marked ? 'mark' : 'span'">{{ part.text }}</component></blockquote>
+        <div v-for="c in claims" :key="c.id" class="caption"><span class="tag" :class="c.status">{{ c.facet }} {{ verdicts[c.status] }}</span> {{ c.reason }}</div>
         <div class="row" v-if="doc">
           <button class="text" v-if="doc.has_pdf && e.page" @click="emit('pdf',doc,e)"><LocateFixed/>定位原文</button>
           <a class="text" v-if="sourceLink(doc.url)" :href="doc.url" target="_blank" rel="noreferrer">来源<ArrowUpRight/></a>

@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { ArrowRight, ArrowUpRight, BookCopy, FileText, FolderClock, LoaderCircle, Paperclip, Search, X } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight, BookCopy, FileText, FolderClock, FolderPen, LoaderCircle, Paperclip, Search, X } from '@lucide/vue'
 import { access, api, dateTime, defaults, message, states, type LibraryItem, type Run, type Summary } from './api'
 import Scope from './Scope.vue'
 
 const props = defineProps<{ list: Summary[]; busy: boolean }>()
-const emit = defineEmits<{ launch: [Run, File[]] }>()
+const emit = defineEmits<{ launch: [Run, File[], string?] }>()
 const settings = ref(defaults())
 const files = ref<File[]>([])
 const topic = ref('')
+const title = ref('')
 const input = ref<HTMLInputElement>()
 const term = ref('')
 const library = ref<LibraryItem[]>([])
@@ -40,7 +41,7 @@ function add(selection: FileList | null) {
   if (input.value) input.value.value = ''
 }
 function launch() {
-  if (canRun.value && !props.busy) emit('launch', { ...settings.value, topic: topic.value.trim() }, files.value)
+  if (canRun.value && !props.busy) emit('launch', { ...settings.value, topic: topic.value.trim() }, files.value, title.value.trim() || undefined)
 }
 </script>
 
@@ -59,6 +60,7 @@ function launch() {
       <p>输入英文研究问题，比较多篇论文，并逐条核验报告中的引用。</p>
     </section>
     <div class="composer" @drop.prevent="add($event.dataTransfer?.files ?? null)" @dragover.prevent>
+      <label class="project-name"><FolderPen/><input v-model="title" placeholder="项目名称（选填）" maxlength="240" aria-label="项目名称"/></label>
       <textarea v-model="topic" placeholder="例如，How do dense and sparse retrieval compare on BEIR?" aria-label="研究问题" rows="3" maxlength="512" @keydown.ctrl.enter="launch"/>
       <div class="filelist" v-if="files.length">
         <button v-for="(file, i) in files" :key="i" @click="files.splice(i,1)">

@@ -10,8 +10,8 @@ const settings = defineModel<Settings>({ required: true })
       <label class="switch"><input type="checkbox" v-model="settings.online"/>
         <Globe2 v-if="settings.online"/><HardDrive v-else/>联网检索
       </label>
-      <details class="options">
-        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.adaptive ? ' · 自适应' : '' }}</summary>
+      <details class="options" @keydown.esc="($event.currentTarget as HTMLDetailsElement).open=false">
+        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.adaptive ? ' · 自适应' : '' }}{{ settings.model ? ' · 模型' : '' }}</summary>
         <div class="option-body">
           <label>证据排序
             <select v-model="settings.ranker">

@@ -73,6 +73,9 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
   box-shadow:0 9px 30px #3447960a,0 2px 5px #34479606 }
 .composer:focus-within { border-color:#899ad7; box-shadow:0 0 0 3px #e9eefe }
 .composer textarea { border:0; padding:0; outline:none; min-height:95px; font-size:17px }
+.project-name { display:flex; color:var(--muted); padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid #edf0f6 }
+.project-name input { flex:1; outline:none }
+.project-name:focus-within { color:var(--accent) }
 .compose-controls { margin-top:12px; display:flex; align-items:flex-start; gap:20px }
 .compose-controls .primary { margin-left:auto; font-size:14px; gap:12px; padding-inline:18px }
 .scope { min-width:0 }
@@ -86,6 +89,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .option-body { position:absolute; top:calc(100% + 7px); padding:12px; border:1px solid var(--line); background:white; width:max-content; border-radius:8px;
   box-shadow:0 8px 28px #14254b19; z-index:6; display:grid; gap:10px }
 .option-body select { padding:4px }
+.home .options .option-body { top:auto; bottom:calc(100% + 8px) }
 .downloads .option-body { right:0; min-width:126px; padding:6px; gap:0 }
 .downloads button { justify-content:flex-start; padding:6px 12px; border-radius:5px }
 .downloads button:hover { background:var(--base) }
@@ -136,6 +140,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .plan li::marker { color:var(--accent); font-weight:600 }
 .step { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; margin-top:11px; overflow-wrap:anywhere }
 .step strong { font-weight:550 }
+.step.current { color:var(--accent) }
 .step i { width:6px; height:6px; margin-left:4px; box-shadow:none }
 .usage { margin-top:18px }
 .middle,.inspector { display:flex; flex-direction:column; min-width:0 }
@@ -154,6 +159,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .report-section .head { margin-bottom:10px }
 .claim { margin:0 -12px 4px; padding:10px 12px; border-radius:7px }
 .claim p { font-size:15px; color:#24304a; line-height:1.8; white-space:pre-line }
+.facet { font-size:13px; color:#354992; font-weight:620; margin-right:10px }
 .claim .row { margin-top:10px }
 .claim.selected { background:#f4f6ff }
 .claim-line { display:flex; align-items:flex-start; justify-content:space-between; margin-top:10px; gap:14px }
@@ -174,11 +180,14 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .card .row { margin-top:12px }
 .card .caption { font-size:12px; color:var(--muted); margin-top:10px }
 .card blockquote { white-space:pre-wrap; line-height:1.72; color:#3b4862; max-height:240px; overflow:auto }
+.card mark { background:#ffebaf; color:var(--ink) }
 .card details>summary { color:var(--accent) }
 .remove { color:#77829b }
 .remove:hover { color:#be2c47 }
 .record { border-bottom:1px solid var(--line); padding:18px 0 }
 .record p { white-space:pre-line; margin-bottom:10px }
+.archive { margin-top:12px; padding:12px; background:var(--base); font-size:13px }
+.archive details { color:#485c9a; margin-bottom:15px; font-size:12px }
 .table-scroll { overflow:auto; max-height:68vh }
 table { border-spacing:0; border-collapse:separate; text-align:left; width:100%; font-size:13px }
 th,td { border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:10px 13px; vertical-align:top }
@@ -189,6 +198,9 @@ td { min-width:225px; max-width:340px }
 td button { display:block; text-align:left; white-space:normal; font-weight:440; max-height:160px; overflow:auto; overflow-wrap:anywhere }
 .legend,.data-row { display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:16px }
 .data-row { margin:0; padding:9px; border-bottom:1px solid var(--line); width:100%; white-space:normal; overflow-wrap:anywhere; text-align:left; font-size:13px }
+.data-row span { width:60% }
+.data-row strong { white-space:nowrap; margin-left:auto }
+.data-row { gap:6px }
 .data-row:hover { background:var(--base) }
 .mobile,.shade { display:none }
 

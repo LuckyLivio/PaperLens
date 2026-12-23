@@ -38,7 +38,8 @@ const graph = computed(() => {
     evidence.map(e => ({ id:e.id, label:'E'+(p.evidence.indexOf(e)+1), text:e.text, eid:e.id, pid:'' })),
     [
       ...claims.map(c => ({ id:c.id, label:'C'+(p.claims.indexOf(c)+1), text:c.text, eid:c.evidence_ids[0], pid:'' })),
-      ...figures.map(f => ({ id:f.id, label:'F'+(p.charts.indexOf(f)+1), text:f.title, eid:f.values[0].evidence_id, pid:'' })),
+      ...figures.map(f => ({ id:f.id, label:'F'+(p.charts.indexOf(f)+1), text:f.title,
+        eid:f.values.flatMap(ids).find(id => evidence.some(e => e.id===id))!, pid:'' })),
     ],
     current ? [{ id:current.id, label:'S'+(p.sections.indexOf(current)+1), text:current.title,
       eid:evidence[0]?.id, pid:'' }] : [],
@@ -48,9 +49,9 @@ const graph = computed(() => {
     x: x*160, y:((y+0.5)/col.length - 0.5)*rows*62,
     itemStyle: { color:['#263559','#5269cb','#87539a','#b06136'][x] },
   })))
-  return { nodes, edges, rows }
+  return { nodes, edges, rows, linked: evidence.length > 0 }
 })
-const ready = computed(() => props.view==='graph' ? !!section.value && graph.value.edges.length>0 : !!chart.value)
+const ready = computed(() => props.view==='graph' ? !!section.value && graph.value.linked : !!chart.value)
 const height = computed(() => props.view==='graph' ? Math.max(340, graph.value.rows*62+60) :
   Math.max(300, (chart.value?.values.length ?? 0)*42 + 48))
 const option = computed<EChartsCoreOption>(() => {
@@ -59,7 +60,7 @@ const option = computed<EChartsCoreOption>(() => {
     ...base, tooltip:{ ...base.tooltip, formatter: (p:{ data:{ text?:string } }) =>
       (p.data.text||'').slice(0,190).match(/.{1,42}/gu)?.join('\n') ?? '' },
     series:[{
-      type:'graph', layout:'none', left:44, right:44, top:46, bottom:46,
+      type:'graph', layout:'none', preserveAspect:true, left:35, right:35, top:38, bottom:38,
       data:graph.value.nodes, links:graph.value.edges, edgeSymbol:['none','arrow'], edgeSymbolSize:[0,7],
       symbolSize:40, label:{ show:true, color:'white', fontWeight:600 },
       lineStyle:{ color:'#a0adc7', width:1.3, opacity:.85, curveness:.05 },
@@ -70,7 +71,7 @@ const option = computed<EChartsCoreOption>(() => {
   if (!c) return {}
   return {
     ...base, grid:{ top:16, bottom:36, left:135, right:75 },
-    xAxis:{ type:'value', splitLine:{ lineStyle:{ color:'#e6eaf3' } } },
+    xAxis:{ type:'value', minInterval:c.unit==='条' ? 1 : undefined, splitLine:{ lineStyle:{ color:'#e6eaf3' } } },
     yAxis:{ type:'category', inverse:true, data:c.values.map(v => v.label), axisTick:{ show:false },
       axisLabel:{ width:115, overflow:'truncate' } },
     series:[{ type:'bar', name:c.unit, data:c.values.map(v => v.value), barMaxWidth:26,
@@ -113,7 +114,7 @@ onBeforeUnmount(dispose)
     <select aria-label="选择图表" :value="chart.id" @change="selection=($event.target as HTMLSelectElement).value">
       <option v-for="c in charts" :key="c.id" :value="c.id">{{ c.title }}</option>
     </select>
-    <p class="hint">{{ chart.unit }} · v{{ chart.version }} · 点击数据查看证据。</p>
+    <p class="hint">单位为{{ chart.unit }} · v{{ chart.version }} · 点击数据或引用编号查看证据。</p>
   </template>
   <p v-else class="placeholder">暂无足够的可比数据，未绘图。</p>
   <div v-if="ready" ref="host" :style="{height:height+'px'}" data-testid="plot"/>

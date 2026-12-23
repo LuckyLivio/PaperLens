@@ -1,10 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ArrowUpRight } from '@lucide/vue'
-import { dateTime, dimensions, states, type Project } from './api'
+import { api, dateTime, dimensions, states, verdicts, message, type Project } from './api'
 const props = defineProps<{ project: Project; view: 'trace' | 'history' | 'compare' }>()
 defineEmits<{ select: [eid: string, pid?: string]; topic: [topic: string] }>()
 const selected = ref('')
+const revision = ref<Project>()
+const reading = ref('')
+const error = ref('')
+async function openRevision(id: string) {
+  error.value = ''
+  if (revision.value?.run_id===id) { revision.value=undefined; return }
+  reading.value = id
+  try { revision.value=await api.revision(props.project.id,id) }
+  catch (e) { error.value=message(e) }
+  finally { reading.value='' }
+}
 const trace = computed(() => props.project.trace.filter(t => !selected.value || t.run_id === selected.value))
 const runs = computed(() => [...new Set(props.project.trace.map(t => t.run_id))].reverse())
 const evidence = (id: string) => props.project.evidence.find(e => e.id === id)
@@ -34,15 +45,41 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
   <template v-else-if="view==='history'">
     <h1>研究记忆</h1>
     <p class="hint">可将历史问题填入研究范围，使用当前文献重新研究。</p>
+    <p v-if="error" class="warn">{{ error }}</p>
     <div class="record" v-for="(h,i) in [...project.history].reverse()" :key="i">
       <div class="meta"><span class="tag" :class="h.status">{{ states[h.status] || h.status }}</span>{{ dateTime(h.at) }}</div>
       <h3>{{ h.topic }}</h3><small>{{ h.run_id }}</small>
-      <button class="text" @click="$emit('topic',h.topic)">使用此问题<ArrowUpRight/></button>
+      <div class="row">
+        <button class="text" @click="$emit('topic',h.topic)">使用此问题<ArrowUpRight/></button>
+        <button v-if="h.status==='completed'" class="text" :disabled="!!reading" @click="openRevision(h.run_id)">
+          {{ reading===h.run_id ? '正在读取' : revision?.run_id===h.run_id ? '收起版本' : '查看运行版本' }}
+        </button>
+      </div>
+      <div v-if="revision && revision.run_id===h.run_id" class="archive">
+        <p>{{ revision.synthesis }}</p>
+        <section v-for="s in revision.sections" :key="s.id">
+          <h3>{{ s.title }} · v{{ s.version }}</h3>
+          <div v-for="c in revision.claims.filter(c => s.claim_ids.includes(c.id))" :key="c.id">
+            <p>{{ c.text }}</p>
+            <span class="tag" :class="c.status">{{ verdicts[c.status] }}</span>
+            <small>{{ c.reason }}</small>
+            <details v-for="e in revision.evidence.filter(e => c.evidence_ids.includes(e.id))" :key="e.id">
+              <summary>{{ e.page ? 'p. '+e.page : '摘要' }} · {{ e.id }}</summary>
+              <p>{{ e.text }}</p>
+            </details>
+          </div>
+        </section>
+      </div>
     </div>
     <div v-if="!project.history.length" class="placeholder">暂无历史任务</div>
   </template>
   <template v-else>
     <h1>运行 Trace</h1>
+    <p class="hint" v-if="project.provider">本轮规划 · {{ project.provider }}</p>
+    <details v-if="project.attempted?.length">
+      <summary>本轮公开检索式 ({{ project.attempted.length }})</summary>
+      <p v-for="(q,i) in project.attempted" :key="i">{{ q }}</p>
+    </details>
     <select v-model="selected" aria-label="按任务筛选"><option value="">全部任务</option>
       <option v-for="rid in runs" :key="rid" :value="rid">{{ rid }}</option>
     </select>

@@ -15,6 +15,8 @@ const sections = computed(() => props.project.sections.map(s => ({
   ...s, items: s.claim_ids.map(id => claims.value.get(id)).filter((c): c is Claim => !!c),
 })))
 const supported = computed(() => props.project.claims.filter(c => c.status === 'supported').length)
+const published = computed(() => props.project.sections.length && props.project.status !== 'completed'
+  ? [...props.project.history].reverse().find(h => h.status==='completed')?.topic : '')
 const number = (id: string) => props.project.evidence.findIndex(e => e.id === id) + 1
 async function submit() {
   if (await props.revise(editing.value, draft.value.trim())) editing.value = ''
@@ -23,7 +25,7 @@ async function submit() {
 
 <template>
   <article>
-    <h1>{{ project.topic }}</h1>
+    <h1>{{ published || project.topic }}</h1>
     <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
     <div class="report-stats" v-if="project.claims.length">
       <ShieldCheck/>{{ supported }} / {{ project.claims.length }} 条结论有证据支持
@@ -45,7 +47,7 @@ async function submit() {
           </div>
         </form>
         <template v-else>
-          <p>{{ c.text }}
+          <p><span v-if="c.facet" class="facet">{{ c.facet }}</span>{{ c.text }}
             <button class="cite" v-for="eid in c.evidence_ids" :key="eid" :class="{ chosen: focus===eid }"
               :disabled="!number(eid)" :title="eid" @click="$emit('select',eid)">[{{ number(eid) || '?' }}]</button>
           </p>

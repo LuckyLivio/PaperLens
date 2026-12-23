@@ -25,7 +25,8 @@ const location = computed(() => {
   if (r <= x || b <= y) return
   return { left: x*100+'%', top: y*100+'%', width: (r-x)*100+'%', height: (b-y)*100+'%' }
 })
-const task = getDocument({ url, enableXfa: false })
+const task = getDocument({ url, enableXfa: false, cMapUrl:'/pdf-assets/cmaps/', cMapPacked:true,
+  standardFontDataUrl:'/pdf-assets/standard_fonts/', iccUrl:'/pdf-assets/iccs/' })
 let pdf: PDFDocumentProxy | undefined
 let painting: RenderTask | undefined
 let generation = 0

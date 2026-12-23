@@ -4,7 +4,7 @@ import {
   Activity, ArrowLeft, BookOpen, ChartColumn, ChevronDown, Download, FilePlus2, FileText, History, ListChecks,
   LoaderCircle, Network, Pause, PanelLeft, PanelRight, Play, RotateCw, Square, Table2, X,
 } from '@lucide/vue'
-import { api, dateTime, settingsFor, inFlight, isLocked, states, type Control, type Evidence, type Paper, type Project } from './api'
+import { api, dateTime, settingsFor, inFlight, isLocked, nodeName, states, type Control, type Evidence, type Paper, type Project } from './api'
 import Scope from './Scope.vue'
 import Inspector from './Inspector.vue'
 import Report from './Report.vue'
@@ -29,9 +29,12 @@ watch(() => props.project.run_id, () => {
 const full = ref(false)
 const panel = ref<'left' | 'right' | ''>('')
 const focus = ref('')
+const selection = ref(0)
 const paper = ref('')
 const pdf = ref<{ paper: Paper; evidence?: Evidence }>()
 const input = ref<HTMLInputElement>()
+const replacement = ref<HTMLInputElement>()
+const replacing = ref('')
 const downloads = ref<HTMLDetailsElement>()
 const center = ref<HTMLElement>()
 const tabs = [
@@ -48,6 +51,7 @@ function go(name: typeof tab.value) {
   center.value?.scrollTo(0, 0)
 }
 function select(evidenceId = '', paperId = '') {
+  selection.value++
   focus.value = evidenceId
   paper.value = paperId
   panel.value = 'right'
@@ -74,6 +78,15 @@ function remove(pid: string) {
   if (!confirm('从本项目移除该文献及相关证据？')) return
   props.save('正在移除文献', () => api.remove(id, pid)).then(ok => { if (ok) select('', 'all') })
 }
+async function replace() {
+  const file = replacement.value?.files?.[0]
+  if (!file) return
+  replacement.value!.value = ''
+  if (!confirm('用 ' + file.name + ' 替换这篇文献？相关证据和章节需重新生成。')) return
+  const pid = replacing.value
+  const saved = await props.save('更新文献版本', () => api.upload(id,file,pid))
+  if (saved) select('',pid)
+}
 function download(format: string) {
   downloads.value!.open = false
   props.save('导出 ' + format.toUpperCase(), () => api.download(id, format))
@@ -96,6 +109,7 @@ async function revise(cid: string, text: string) {
         <button class="mobile" @click="panel='right'" aria-label="显示证据"><PanelRight/></button>
         <button class="secondary" :disabled="locked" @click="input?.click()"><FilePlus2/>补充 PDF</button>
         <input type="file" ref="input" hidden accept="application/pdf,.pdf" multiple @change="upload"/>
+        <input type="file" ref="replacement" hidden accept="application/pdf,.pdf" aria-label="替换 PDF" @change="replace"/>
         <details class="downloads" ref="downloads" v-if="project.sections.length" @keydown.esc="downloads!.open=false">
           <summary class="primary"><Download/>导出<ChevronDown/></summary>
           <div class="option-body">
@@ -129,8 +143,11 @@ async function revise(cid: string, text: string) {
         <small v-else>运行后显示计划。</small>
         <div class="divider"/>
         <div class="head"><h2><Activity/>执行记录</h2><button class="text" @click="go('trace')">全部</button></div>
+        <div v-if="active && project.active_node" class="step current">
+          <LoaderCircle class="spin"/><strong>{{ nodeName(project.active_node) }}</strong><small>执行中</small>
+        </div>
         <div v-for="(item,i) in runTrace.slice(-6).reverse()" :key="i" class="step">
-          <i/><strong>{{ item.node }}</strong><small>{{ (item.ms / 1000).toFixed(2) }} s</small>
+          <i/><strong :title="item.node">{{ nodeName(item.node) }}</strong><small>{{ (item.ms / 1000).toFixed(2) }} s</small>
         </div>
         <small v-if="!runTrace.length">暂无节点记录</small>
         <small v-if="project.budget" class="usage">工具 {{ project.budget.calls }}/{{ project.budget.max_calls }} · 重试 {{ project.budget.retries }}<br/>
@@ -149,7 +166,7 @@ async function revise(cid: string, text: string) {
             <summary>运行提示 · {{ project.warnings.length }}</summary>
             <p v-for="(warning, i) in project.warnings" :key="i">{{ warning }}</p>
           </details>
-          <p v-if="active" class="activity"><LoaderCircle class="spin"/>任务运行中，可关闭页面后继续查看。</p>
+          <p v-if="active" class="activity"><LoaderCircle class="spin"/>{{ project.sections.length ? '正在更新研究，下方保留上次报告。' : '任务运行中，可关闭页面后继续查看。' }}</p>
           <small v-if="project.sections.length" class="eyebrow">{{ project.papers.length }} 篇文献　/　{{ project.evidence.length }} 条证据　/　{{ dateTime(project.updated_at) }}</small>
           <Report v-if="tab==='report'" :project="project" :locked="locked" :focus="focus" :revise="revise" @select="select" @run="run" @charts="go('charts')"/>
           <Visualization v-else-if="tab==='graph' || tab==='charts'" :project="project" :view="tab" @select="select"/>
@@ -158,8 +175,9 @@ async function revise(cid: string, text: string) {
       </section>
 
       <div class="inspector" :class="{ expanded: panel==='right' }">
-        <Inspector :project="project" :locked="locked" :focus="focus" :paper="paper"
-          @select="select" @close="panel=''" @pdf="(p,e) => pdf={paper:p,evidence:e}" @remove="remove"/>
+        <Inspector :project="project" :locked="locked" :focus="focus" :paper="paper" :selection="selection"
+          @select="select" @close="panel=''" @pdf="(p,e) => pdf={paper:p,evidence:e}" @remove="remove"
+          @replace="replacing=$event;replacement?.click()"/>
       </div>
     </div>
     <PdfDialog v-if="pdf" :project-id="id" :paper="pdf.paper" :evidence="pdf.evidence" @close="pdf=undefined"/>
