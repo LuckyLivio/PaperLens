@@ -47,7 +47,7 @@ export function App() {
   const [detailError, setDetailError] = useState('');
   const [page, setPage] = useState(0);
   const [tab, setTab] = useState<Tab>('evidence');
-  const [workspaceView, setWorkspaceView] = useState<'reader' | 'laboratory'>('reader');
+  const [workspaceView, setWorkspaceView] = useState<'reader' | 'laboratory'>(window.location.hash === '#lab' ? 'laboratory' : 'reader');
   const [compactView, setCompactView] = useState<'library' | 'reader' | 'tools'>('reader');
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [selectingRegion, setSelectingRegion] = useState(false);
@@ -448,6 +448,7 @@ export function App() {
     <header className="topbar">
       <div className="brand"><span className="brand-emblem"><BookOpen size={19} strokeWidth={1.9} /></span><span>PaperLens</span></div>
       <nav className="workspace-nav" aria-label="Workspace">
+        {health?.research && <button onClick={() => window.location.assign('/research/')}><ArrowUpRight size={15} /> <span>Research</span></button>}
         <button aria-pressed={workspaceView === 'reader'} onClick={() => setWorkspaceView('reader')}><BookOpen size={15} /> <span>Workbench</span></button>
         <button aria-pressed={workspaceView === 'laboratory'} onClick={() => setWorkspaceView('laboratory')}><FlaskConical size={15} /> <span>Model laboratory</span></button>
       </nav>

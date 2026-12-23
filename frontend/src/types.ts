@@ -117,6 +117,7 @@ export interface SearchMethod {
 
 export interface Health {
   status: string;
+  research?: boolean;
   methods: SearchMethod[];
   default_method: string;
   model?: unknown;
