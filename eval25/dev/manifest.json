@@ -1,0 +1,42 @@
+{
+  "papers": 7,
+  "pages": 206,
+  "blocks": {
+    "abstract": 18,
+    "text": 1410
+  },
+  "questions": 12,
+  "clusters": {
+    "active_sample_acquisition": 3,
+    "diffusion_acceleration": 5,
+    "data_valuation": 4
+  },
+  "kinds": {
+    "survey": 3,
+    "comparison": 3,
+    "conflict": 2,
+    "numeric": 2,
+    "unanswerable": 1,
+    "fact": 1
+  },
+  "pdf_spans": 37,
+  "table_cells": 7,
+  "parts": {
+    "body": 36,
+    "appendix": 1
+  },
+  "isolation": {
+    "qasper_titles": 1585,
+    "previous_titles": 384,
+    "previous_cross_paper_prompts": 297,
+    "overlap": 0
+  },
+  "build_sha256": "f31f7cb42c39cfd9c4ebfaa050526e253948b3e707f665addeea3190da85c63b",
+  "audit_sha256": "2a17366332f534f589ba081e0e3d84fa56ef69688ec81e6283430edeab07471f",
+  "sources_sha256": "d165bd32d59ca4d6bc00497e323fef854400cc78ac83b518e6c8f0e1571801af",
+  "score_sha256": "ab3ded274787be3e667a691d38718e03e193e5931ffb6d9d66bc4ba651daec15",
+  "annotations_sha256": "3445767f28e29eadbe3eda78c264f817b1f479ed6e45821846aebc3a85810a78",
+  "papers_sha256": "32a7e4215d5cc98096ef90fe1e250e46b98cdd053857732b66a6d5c5f9127f89",
+  "questions_sha256": "1194f657ca326996d060fa938dfca7a41d1c0e2343fe2bc816bf99531ff02739",
+  "locator_sha256": "8f5fc6bcd3eb3abdcb538acf35678bf35e817bd760bbd4dc5c9f2bdb7bf2657c"
+}

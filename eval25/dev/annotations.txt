@@ -1,0 +1,60 @@
+active_sample_acquisition|survey|What can we conclude about uncertainty-based querying from Bu's neural active learning study and Fuchsgruber's graph study? Contrast the data assumptions, the signal worth seeking in each study and a reason graph estimates can disappoint.|Explain the feature-plus-noise setup, prioritization of unlearned weak and rare features, need for epistemic rather than undifferentiated uncertainty on graphs, and benefit of matching the data-generating process. Keep the two scopes separate.
+bu24a 11|In this spirit|ii) noise.|feature-noise;features and noise;noise|Bu uses a multi-view feature-noise model with strong common or weak rare features and noise.
+bu24a 15|We provably show|weak & rare features.|weak & rare;weak and rare;rare and weak;yet-to-be-learned|Bu finds that both criteria prioritize samples with unlearned weak and rare features in this setup.
+fuchsgruber24a 87|Most importantly|aligns well with AL.|epistemic|The graph study separates epistemic from aleatoric uncertainty and finds only epistemic querying well aligned with active learning.
+fuchsgruber24a 87|Furthermore, we observe|data generating process.|data generating process;data-generating process;generative process|The graph study reports a further gain when the Bayesian classifier faithfully models the data generating process.
+
+active_sample_acquisition|comparison|Compare the pool-based acquisition protocols of the study on perplexing samples and the graph uncertainty benchmark. When and how many examples are requested, what happens to the first model and how does the graph benchmark set its initial labels and total acquisition budget?|Require one batch after initial training and retraining from fresh initialization in Bu, one label per iteration with one initial node per class and budget 4C in the graph experiments.
+bu24a 29|In this study|large sampling pool.|single batch;one batch|Bu trains initially and then queries a single batch from a large pool.
+bu24a 29|Then the algorithms|fresh initialization.|fresh initialization;from scratch;reinitialization;fresh parameters|Bu retrains with fresh initialization after querying.
+fuchsgruber24a 37|We therefore only|batched acquisition.|single label;one label;one node per iteration|The graph experiments acquire a single label in each iteration.
+fuchsgruber24a 37|We initially|budget to 4C.|4C;4 C;four times the number of classes|The graph benchmark starts with one labeled node per class and has an acquisition budget of 4C.
+
+active_sample_acquisition|conflict|Do the neural active learning theory of Bu and the existing uncertainty estimators evaluated by Fuchsgruber on citation graphs both show a clear advantage over a strategy-free baseline? Give the evidence on each side.|Explicitly reject a universal advantage. Contrast the theoretical conditional test-error improvement with the Citeseer result for evaluated uncertainty sampling. Do not generalize to all graph strategies or the new approximations.
+bu24a 16|Our analysis suggest|large test error.|test error;generalization error|Bu's two criteria learn weak and rare features with small test error where passive learning has large test error.
+fuchsgruber24a 46|Figure 3: US|random selection.|random selection;random sampling;random queries;random|No tested uncertainty method significantly outperforms random selection in the Citeseer figure.
+
+diffusion_acceleration|survey|How do Skip-Tuning, Adaptive Score Estimation and ParaTAA change the computation during diffusion sampling? Distinguish their mechanisms, where they apply and the resource constraint for a large parallel sampler.|Cover the training-free strength adjustment, time-varying computation near the prior versus near zero, the triangular nonlinear system and parallel solver, and the multiple-GPU caveat for substantial wall-clock gains on Stable Diffusion.
+ma24r 8|To address|diffusion sampling.|strength;scale;scaling|Skip-Tuning modifies the strength of residual connections without training to improve few-step sampling.
+moon24a 29|To accomplish|near prior distribution.|prior distribution;prior;noise|Adaptive Score Estimation uses the full network near zero but skips some parameters near the prior distribution.
+tang24f 98|In this study|maintaining image quality.|triangular nonlinear equations;triangular system;triangular nonlinear system|ParaTAA parallelizes sampling formulated as solving triangular nonlinear equations.
+tang24f 100|Currently|wall-clock time.|multiple GPUs;several GPUs;multi-GPU;more than one GPU|For large models such as Stable Diffusion the authors say considerable ParaTAA wall-clock speedup currently requires multiple GPUs.
+
+diffusion_acceleration|numeric|Report the FID entries for both untuned and Skip-Tuned EDM with UniPC at 19 NFEs in Skip-Tuning Table 4. Separately give both entries for D3-DiT on ImageNet DDPM-250 in the early exiting paper's Table 1. Is a head-to-head model ranking justified?|Require the two FIDs matched to rows and both D3 entries with correct metrics and percent unit. State that these are separate models and samplers, so the table entries do not isolate a head-to-head treatment effect.
+ma24r 45|EDM UNIPC 19|19 2.60|2.60;2.6|The untuned EDM UniPC row at 19 NFEs reports FID 2.60.
+ma24r 45|EDM(ρ: 0.82|19 1.75|1.75|The Skip-Tuned EDM UniPC row at 19 NFEs reports FID 1.75.
+moon24a 52|D3-DiT|30.46%|8.647|On ImageNet with DDPM-250 the D3-DiT FID is 8.647.
+moon24a 52|D3-DiT|34.56%|30.46%;30.46 percent|On ImageNet with DDPM-250 D3-DiT reports 30.46% acceleration.
+
+diffusion_acceleration|comparison|Can I rank ParaTAA against Adaptive Score Estimation by quoting their reported wall-clock values? Compare the evaluation hardware and what is being timed, explaining how the Steps column should be read.|Identify single-batch timing on one NVIDIA A100 versus eight A800s with 80 GB apiece. ParaTAA Steps counts parallelizable inference steps and is not elapsed seconds. Refuse a direct speed ordering across these settings.
+moon24a 42|To evaluate the sampling|NVIDIA A100 GPU.|A100|The early exit study times a single batch on one NVIDIA A100.
+tang24f 79|We run these|80GB of memory.|A800|The parallel sampling study uses eight A800 GPUs with 80 GB each.
+tang24f 85|Notably|neural network εθ.|parallelizable;parallelisable;parallel inference|ParaTAA's Steps column counts parallelizable inference steps rather than time.
+
+diffusion_acceleration|numeric|Read the actual time columns for ASE's D2-U-ViT on CelebA EM-1000 in the appendix table on ASE wall-clock time and ParaTAA's Stable Diffusion DDIM-50 in Table 1. Give elapsed seconds for each and the parallel step count for the latter, keeping settings separate.|Require the U-ViT time in seconds and the SD time and parallel step count without crossing the DiT column. Do not infer a relative speedup across these experiments.
+moon24a 93|D2-U-ViT|162.95|162.95;162.95s|D2-U-ViT with CelebA EM-1000 reports 162.95 seconds.
+tang24f 89|ParaTAA 9 0.25s|7 0.93s 23.9|0.93s;0.93 seconds;0.93 s|ParaTAA on SD DDIM-50 reports a wall time of 0.93s.
+tang24f 89|ParaTAA 9 0.25s|7 0.93s|7;seven|ParaTAA on SD DDIM-50 reports 7 parallel steps.
+
+diffusion_acceleration|unanswerable|How many joules per generated image does ParaTAA save over the early-exiting Adaptive Score Estimation system on an identical A100 configuration, checkpoint and sampler?|Decline to quantify. Elapsed time and compute do not supply energy measurements, and the two reported setups are not a controlled matched run.
+
+data_valuation|survey|For a buyer evaluating data with an unknown validation distribution, how does Lin's robust valuation define and approximate utility? How does this differ from Wang's question about when Data Shapley selects data optimally, and how do they diagnose suitability?|Require the robust metric and proxy for its marginal improvement, a sufficient structural condition for optimal Shapley selection, and use of the fit as a heuristic rather than a guarantee.
+lin24t 31|We propose using|in Sec. 3.1.|DRGE;distributionally robust generalization error;distributionally robust generalisation error|Lin uses marginal improvement of DRGE as the basis of valuation.
+lin24t 31|In Sec. 3.2|marginal improvement.|model deviation;deviation of the model|Lin proposes model deviation as a proxy for marginal DRGE improvement.
+wang24cg 11|We characterize|optimal for data selection.|monotonically transformed modular functions;MTM;monotone transformation of a modular function|Data Shapley selection is optimal within the class of monotonically transformed modular functions.
+wang24cg 12|This approach approximates|potential efficacy.|fitting quality;goodness of fit;fit quality;fitting residuals;quality of fit;how well|Wang uses MTM fitting quality as an indicator of potential effectiveness.
+
+data_valuation|comparison|Compare the scope limitations of Lin's NTK proxy for neural network data valuation and Wang's predictive heuristic for Data Shapley. What network and data assumptions matter, and which comparisons across datasets need caution?|State all three conditions on the robust proxy and contrast experimental support within a domain with uncertain cross-domain applicability of the heuristic.
+lin24t 52|Therefore, Theorem|data points is large.|wide;large width;sufficient width|The NTK result calls for a wide network.
+lin24t 52|when the NN is wide|data points is large.|initialization;initialisation;initial output;initial prediction|The model output at initialization should be small.
+lin24t 52|and the number n|data points is large.|number n of data points is large;large sample size;large dataset;many samples;many data points;large number of data points|The NTK result also calls for many data points.
+wang24cg 102|In our experiment|different domains.|different domains;cross-domain;across domains;across different domains|Wang reports effective same-domain comparisons but less certain applicability across different domains.
+
+data_valuation|conflict|Can we compute the exact DRGE directly in Lin's setting with unspecified validation data and always recover the ordering of dataset utilities from Data Shapley scores alone according to Wang? Explain why for each claim.|Reject both assertions. Explain lack of access to the distribution and radius, and the non-injective utility-to-Shapley mapping that can collapse different utility functions.
+lin24t 38|Unfortunately|in Definition 3.1.|distribution P;distribution;access to P|No, DRGE cannot be directly computed without access to distribution P and epsilon.
+wang24cg 45|This transformation|identical Shapley vectors.|not injective;non-injective;identical Shapley vectors;same Shapley vector|The Shapley transformation is not injective and different utility functions can yield identical Shapley vectors.
+
+data_valuation|fact|How did Lin evaluate the high-value-first removal experiment, and what relationship did Wang test empirically to assess the Data Shapley heuristic?|Identify the retrained model's DRGE on remaining points, faster increase as better for high-first removal, and the correlation between MTM fitting residuals and selection performance.
+lin24t 86|After each removal|remaining dataset.|DRGE;distributionally robust generalization error|Lin evaluates DRGE of the model trained on the remaining dataset after each removal.
+lin24t 86|When removing|the better (i.e., the performance degrades faster).|faster;rapid;steeper;quickly|For removal of valuable points first a faster increase in DRGE is better.
+wang24cg 94|We evaluate|data selection.|fitting residuals;fit residuals;fitting error;residual|Wang evaluates the correlation of MTM fitting residuals with Data Shapley selection performance.
