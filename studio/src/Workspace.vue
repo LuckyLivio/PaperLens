@@ -116,7 +116,7 @@ async function revise(cid: string, text: string) {
       <div class="row controls">
         <button class="mobile" @click="panel='left'" aria-label="显示计划"><PanelLeft/></button>
         <button class="mobile" @click="panel='right'" aria-label="显示证据"><PanelRight/></button>
-        <ReaderPicker :locked="locked" @add="addReader"/>
+        <ReaderPicker :locked="locked" @add="doc => addReader(doc.id)"/>
         <button class="secondary" :disabled="locked" @click="input?.click()"><FilePlus2/>补充 PDF</button>
         <input type="file" ref="input" hidden accept="application/pdf,.pdf" multiple @change="upload"/>
         <input type="file" ref="replacement" hidden accept="application/pdf,.pdf" aria-label="替换 PDF" @change="replace"/>

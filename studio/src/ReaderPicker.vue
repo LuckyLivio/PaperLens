@@ -3,8 +3,8 @@ import { computed, ref } from 'vue'
 import { LibraryBig, LoaderCircle, Plus, Search, X } from '@lucide/vue'
 import { api, message, type ReaderItem } from './api'
 
-defineProps<{ locked:boolean }>()
-const emit = defineEmits<{ add:[digest:string] }>()
+defineProps<{ locked:boolean; creating?:boolean }>()
+const emit = defineEmits<{ add:[doc:ReaderItem] }>()
 const picker = ref<HTMLDialogElement>()
 const rows = ref<ReaderItem[]>([])
 const term = ref('')
@@ -25,9 +25,9 @@ async function open() {
   catch (e) { error.value = message(e) }
   finally { loading.value = false }
 }
-function add(digest:string) {
+function add(doc:ReaderItem) {
   picker.value?.close()
-  emit('add',digest)
+  emit('add',doc)
 }
 </script>
 
@@ -40,7 +40,7 @@ function add(digest:string) {
       <h2><LibraryBig/>从单篇库添加</h2>
       <button aria-label="关闭单篇库" @click="picker?.close()"><X/></button>
     </div>
-    <p class="hint">仅显示已完成 MinerU 解析的 PDF。添加后可手动更新研究。</p>
+    <p class="hint">仅显示已完成 MinerU 解析的 PDF。{{ creating ? '选择后点击开始研究即可导入。' : '添加后可手动更新研究。' }}</p>
     <label class="filter"><Search/><input type="search" autofocus v-model="term" placeholder="筛选单篇库文献" aria-label="筛选单篇库文献"/></label>
     <div class="results">
       <div v-if="loading" class="placeholder" role="status"><LoaderCircle class="spin"/>读取单篇库中</div>
@@ -49,7 +49,7 @@ function add(digest:string) {
       <div v-else-if="!choices.length" class="placeholder">没有匹配的文献</div>
       <div v-for="doc in choices" v-else class="head entry" :key="doc.id">
         <div><strong>{{ doc.name }}</strong><small>{{ doc.parser }} · {{ doc.pages }} 页 · {{ doc.id.slice(0,8) }}</small></div>
-        <button class="secondary" :disabled="locked" :aria-label="'添加 '+doc.name" @click="add(doc.id)"><Plus/>添加</button>
+        <button class="secondary" :disabled="locked" :aria-label="'添加 '+doc.name" @click="add(doc)"><Plus/>添加</button>
       </div>
     </div>
   </dialog>
@@ -61,8 +61,9 @@ function add(digest:string) {
 .entry { padding:12px 0; border-top:1px solid var(--line); font-size:13px; overflow-wrap:anywhere }
 .entry small { margin-top:3px }
 .reader-open { min-height:28px; font-size:13px; padding-inline:4px }
+.compose-controls .reader-open { min-height:37px }
 @media(max-width:700px) {
-  .reader-open span { display:none }
+  .project-strip .reader-open span { display:none }
   .reader-open svg.lucide { width:17px; height:17px }
 }
 </style>

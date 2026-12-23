@@ -6,6 +6,7 @@ import type { Project } from '../src/api'
 
 // Never photograph the unfiltered reader library, even on an assertion failure.
 test.use({launchOptions:{args:['--disable-gpu']},screenshot:'off',trace:'off'})
+const digest = '2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5'
 test('reuse existing public DPR MinerU blocks in a new BM25 workspace', async ({page,baseURL}) => {
   test.skip(process.env.PAPERLENS_E2E_READER!=='1','Requires previously parsed public DPR.pdf in the local reader')
   const label = process.env.PAPERLENS_E2E_RUN ?? 'reader-'+Date.now()
@@ -13,7 +14,6 @@ test('reuse existing public DPR MinerU blocks in a new BM25 workspace', async ({
   const root = resolve('../.local/agent-browser',label)
   await mkdir(root,{recursive:true})
   const shot = (name:string) => page.screenshot({path:join(root,name+'.png'),animations:'disabled'})
-  const digest = '2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5'
   const errors:string[] = []
   let runs = 0
   page.on('pageerror',e=>errors.push(e.message))
@@ -104,4 +104,63 @@ test('reuse existing public DPR MinerU blocks in a new BM25 workspace', async ({
   console.log('Agent 2.1 UI + Markdown',p.id,p.run_id,'BM25 tokens',p.budget.tokens)
   console.log('DPR',digest,'MinerU',paper.parser!.version,'pages',paper.parser!.pages,'text evidence',evidence.length)
   console.log('PDF highlight page',source.page,'block',source.reader_block,'evidence',source.id)
+})
+
+test('launch from the home page with one reader selection and no upload',async ({page}) => {
+  test.skip(process.env.PAPERLENS_E2E_READER!=='1','Requires previously parsed public DPR.pdf in the local reader')
+  const label = process.env.PAPERLENS_E2E_RUN ?? 'reader-'+Date.now()
+  if (!/^[\w-]+$/.test(label)) throw new Error('Invalid output folder')
+  const root = resolve('../.local/agent-browser',label)
+  await mkdir(root,{recursive:true})
+  const writes:string[] = []
+  page.on('request',r=>{
+    if (r.method()==='POST') writes.push(new URL(r.url()).pathname)
+  })
+  await page.goto('/research/')
+  await page.getByLabel('项目名称').fill('浏览器验收 · 从单篇库创建')
+  await page.getByLabel('研究问题').fill('dense passage retrieval')
+  await page.getByLabel('综合写作').uncheck()
+  await page.getByLabel('联网检索').uncheck()
+  await page.locator('.options summary').click()
+  await page.getByLabel('证据排序').selectOption('bm25')
+  await page.getByLabel('本地模型规划').uncheck()
+  await page.locator('.options summary').click()
+  const start = page.getByRole('button',{name:'开始研究'})
+  await expect(start).toBeDisabled()
+  for (let i=0;i<2;i++) {
+    await page.getByRole('button',{name:'从单篇库添加'}).click()
+    await page.getByLabel('筛选单篇库文献').fill(digest)
+    const doc = page.locator('.reader-picker .entry')
+    await expect(doc).toHaveCount(1)
+    await expect(doc).toContainText(digest.slice(0,8))
+    await doc.getByRole('button',{name:/^添加 /}).click()
+    await expect(page.locator('.filelist')).toContainText('MinerU')
+    await expect(start).toBeEnabled()
+    if (!i) {
+      await page.getByRole('button',{name:/^取消选择 /}).click()
+      await expect(start).toBeDisabled()
+    }
+  }
+  expect(writes).toEqual([])
+  await page.locator('.composer').screenshot({path:join(root,'reader-home.png')})
+  await page.setViewportSize({width:390,height:844})
+  await expect(start).toBeInViewport()
+  const composer=page.locator('.composer')
+  expect(await composer.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+  await composer.screenshot({path:join(root,'reader-mobile.png')})
+  await page.setViewportSize({width:1500,height:950})
+  await start.click()
+  await expect(page.getByTestId('status')).toHaveText(/已完成|运行失败/,{timeout:180_000})
+  const path='/api/research/projects'
+  const id=page.url().split('#project/')[1]
+  expect(writes).toEqual([path,path+'/'+id+'/reader/'+digest,path+'/'+id+'/run'])
+  const p:Project = await (await page.request.get(path+'/'+id)).json()
+  expect(p.status,p.error).toBe('completed')
+  expect(p.papers).toHaveLength(1)
+  expect(p.papers[0]).toMatchObject({digest,parser:{name:'MinerU'}})
+  expect(p.settings).toMatchObject({ranker:'bm25',model:false,generative:false,online:false})
+  expect(p.budget.tokens).toBe(0)
+  expect(p.evidence.some(e=>e.parser==='MinerU' && !!e.reader_block)).toBe(true)
+  await writeFile(join(root,'reader-home.json'),JSON.stringify(p,null,2)+'\n')
+  console.log('Home',id,p.run_id,'POST create → reader → run, no upload, BM25 tokens',p.budget.tokens)
 })

@@ -1,0 +1,17 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test reader.spec.ts
+
+
+Running 2 tests using 1 worker
+
+(node:27940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Agent 2.1 UI + Markdown c20938d92703434e96c1c7600deb57cf 093a9d86a088452c8fbfe6f7deb75702 BM25 tokens 0
+DPR 2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5 MinerU 4.3.0 pages 13 text evidence 7
+PDF highlight page 1 block b0000-0005 evidence 3437cc8eceaf549feacb5a78
+  ok 1 tests\reader.spec.ts:10:1 › reuse existing public DPR MinerU blocks in a new BM25 workspace (3.1s)
+Home 132ccaf2d4ab4ccaa271c4fc9aef4555 42c51d8fd7fe4002a7fff7d89012c6ea POST create → reader → run, no upload, BM25 tokens 0
+  ok 2 tests\reader.spec.ts:109:1 › launch from the home page with one reader selection and no upload (2.8s)
+
+  2 passed (6.5s)

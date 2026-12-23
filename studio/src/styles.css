@@ -261,6 +261,7 @@ dialog::backdrop,.shade { background:#0d1a37a1 }
   .mark { width:24px }
   .home { padding-top:34px }
   .composer { padding:14px }
+  .compose-controls .primary { order:4; width:100% }
   .project-strip .controls { gap:8px }
   .back { padding-right:8px }
   .project-strip .primary,.project-strip .secondary { padding:5px 8px; min-height:28px }

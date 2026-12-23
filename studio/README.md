@@ -83,11 +83,25 @@ if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.p
 
 中间轮 `v21-verify` 的[终端记录](acceptance-21/development.log)和[审计明细](acceptance-21/development.json)也已保留。这一轮翻译组的模型归纳因省略不确定性被标为证据不足。另有 4 条原文摘录，其中包含一条偏题的 WebNLG 基线描述。最终界面将原文核对与模型归纳的统计分开。
 
+### 复用 MinerU 解析
+
+在[新建研究页](acceptance-21/reader-home.png)或现有项目的**补充 PDF**旁选择**从单篇库添加**。仅列出本机已解析的 MinerU 文献，支持按名称或 SHA-256 前缀筛选。首页选择后仍可取消，点击**开始研究**才会导入；已有项目中点击**添加**即完成导入，手动点击**更新研究**才会重新检索。正文[引用卡](acceptance-21/reader-citation.png)标出 MinerU，并保留原文块 ID 与 PDF 页框。
+
+本机[双入口日志](acceptance-21/reader-home.log)记录 CPU 模式 2 项通过，耗时 6.5 秒。已验证首页创建时仅提交创建项目、加入单篇库文献与运行三次请求，无重复上传，并检查 390 像素视口。已有项目组核对了 7 个 MinerU 正文块 ID、PDF 原件哈希和第 1 页高亮框。页面及 Markdown 均显示 Agent 2.1。原始截图在 `.local/agent-browser/v21-reader-home/`。测试前请在单篇工作台完成 [DPR](https://aclanthology.org/2020.emnlp-main.550/) 的 MinerU 解析，需与 [SHA-256 清单](tests/sources.json)一致。本机该文献共 13 页，由 MinerU 4.3.0 解析。此项仅验证复用，不计入重新解析的耗时。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_READER = '1'
+$env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
+npm.cmd run test:e2e -- reader.spec.ts
+Pop-Location
+```
+
 ### 浏览器故障注入与仅摘要文献
 
 [本机 Chrome 日志](acceptance-21/network.log)记录独立的 CPU 检查，关闭模型规划、综合写作与自适应检索，只用 BM25 和 arXiv。测试新建公开问题 `dense passage retrieval`，检索命中 1 次缓存，4 篇中有 2 篇仅摘要。逐篇点击引用后核对摘要、官方链接和文献卡，均未出现 PDF 操作。运行记录为 0 tokens。
 
-读取历史版本时，Playwright 仅令当前浏览器会话离线，观察到 `ERR_INTERNET_DISCONNECTED`。恢复联网后点击同一按钮，真实接口返回 HTTP 200 和同一运行的 4 个章节。未替换响应或改动系统网络。此项仅覆盖浏览器到本地服务的连接，外部文献源故障需另测。现场留档位于 `.local/agent-browser/v21-network/`，含 `citation.png`、`abstract.png`、`offline-injected.png` 和 `recovered.png`。
+读取历史版本时，Playwright 仅令当前浏览器会话离线，观察到 `ERR_INTERNET_DISCONNECTED`。恢复联网后点击同一按钮，真实接口返回 HTTP 200 和同一运行的 4 个章节。未替换响应或改动系统网络。此项仅覆盖浏览器到本地服务的连接，外部文献源故障需另测。[中文提示复测](acceptance-21/offline.log)通过，耗时 5.1 秒。现场留档位于 `.local/agent-browser/v21-offline/`，含 `citation.png`、`abstract.png`、`offline-injected.png` 和 `recovered.png`。
 
 ```powershell
 Push-Location studio

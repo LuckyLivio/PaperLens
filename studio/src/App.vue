@@ -108,11 +108,16 @@ async function upload(id: string, files: File[]) {
   return last
 }
 
-function launch(args: Run, files: File[], title?: string) {
+function launch(args: Run, files: File[], reader:string[], title?: string) {
   save('正在创建研究项目', async () => {
     const data = await api.create(args.topic,title)
     history.pushState(null, '', '#project/' + data.id)
     project.value = data
+    for (const [i,digest] of reader.entries()) {
+      busy.value = '导入单篇库文献 ' + (i+1) + ' / ' + reader.length
+      const updated = await api.addReader(data.id,digest)
+      if (project.value?.id===data.id) project.value = updated
+    }
     if (files.length) await upload(data.id, files)
     busy.value = '正在启动任务'
     return api.run(data.id, args)
