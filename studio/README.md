@@ -1,0 +1,44 @@
+# PaperLens Agent 2.0 工作区
+
+[本地研究首页](http://127.0.0.1:8770/research/) · [单篇工作台](http://127.0.0.1:8770/) · [模型实验室](http://127.0.0.1:8770/#lab)
+
+这是与原版 React 界面共用 FastAPI 服务的独立 Vue 3、TypeScript 和 ECharts 工作区。原版仍可按原命令独立启动。新版需在仓库根目录启动联合服务，见[项目说明](../README.md)。
+
+## 构建与测试
+
+在仓库根目录运行。需要 Node.js、npm、本机 Chrome。PDF 字体、ICC、CMap 复用原工作台构建产物。后端和两个前端在同一来源提供服务。前端开发服务器默认反代本机 8770 上的 API。
+
+```powershell
+Push-Location studio
+npm.cmd ci --registry=https://registry.npmjs.org --no-audit --no-fund
+npm.cmd run build
+Pop-Location
+```
+
+按照[文献工具说明](../docs/agent-literature.md)准备本地公开输入。验收程序比对 [SHA-256 清单](tests/sources.json)，不修改论文。启动联合服务后执行以下命令。需要网络时，公开查询通过后端请求官方文献源。省略 `PAPERLENS_LIVE` 则跳过该项。每次将创建新的测试项目，并保留已运行的真实对象。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_URL = 'http://127.0.0.1:8770'
+$env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
+$env:PAPERLENS_LIVE = '1'
+npm.cmd run test:e2e
+Pop-Location
+```
+
+默认在 Chrome 以 1500 × 950 视口串行执行，使用 PaperRank 和确定性规划。设置 PAPERLENS_E2E_MODEL=1 后，第二项研究还会实际调用本地模型进行规划并检查 token 用量。可用进程变量 `PAPERLENS_BROWSER=msedge` 改用 Edge，或用 `PAPERLENS_E2E_RANKER=bm25` 改用 BM25 做本地测试。每次验收在 `.local/agent-browser/<PAPERLENS_E2E_RUN>/` 保存实际 API 快照、浏览器截图及下载文件。这个目录包含引文与运行标识，不应整体提交或分享。
+
+## 现场演示
+
+1. 在研究首页输入 `Compare dense passage retrieval and late interaction for passage ranking.`，导入 DPR.pdf 与 ColBERTv2.pdf。保持本地模式并开始。左侧展示实际任务规划、节点和预算。点击正文中方括号编号，在右侧核对出处，再点击 **定位原文**。页面高亮对应 PDF 文本块，句级高亮可在右侧核对。切换 **文献比较**、**图表** 和 **证据图谱**。有依据的来源统计按不同证据计数，不能据此判断论文性能排名。
+2. 新开项目，输入 `How do BERT and SciBERT pretrain language models for scientific text?`，导入 BERT.pdf 和 SciBERT.pdf。检查**编辑**和**保存并核验**，修改会触发后端检查。使用**重做本节**刷新一篇论文的章节。在**研究记忆**打开任务完成时的快照，查看引文及原证据。运行快照和后续手动修改分别保留。
+3. 从历史项目回到第一项，补充 RAG.pdf。保持原问题和排序设置，选择**更新研究**。在 Trace 中查看实际重排及复用篇数，核对前两节版本。新的论文和原有论文会一起参与比较及冲突检查。需要强制重做时可勾选**全量重新生成**。
+4. 另建项目，输入 `dense passage retrieval` 并开启联网，在**文献**查看元数据、摘要和已下载全文的区别。联网检索会向所选官方来源发送检索式，请使用公开问题。首轮缺证可以修改范围、补充本地材料，或在排序设置中开启实验性自适应检索。
+5. 任务运行中可暂停，再刷新页面后选择**继续**。暂停需等当前节点结束。后台执行独立于浏览器，关闭标签页不会取消任务。完成后通过**导出**下载 Markdown、PDF、DOCX、CSV。
+
+## 界面边界
+
+- 只处理有公开许可或用户有权使用的论文。RAG 预印本仅供本地研究，勿重新分发。旧版 MinerU 和新版 PDF 内嵌文本入口不同。扫描件建议先在单篇工作台使用 MinerU。
+- 没有可比、可追溯的数据时图表为空。引文支持状态来自后端规则，仍需人工判断问题相关性、实验条件和因果推论。报告使用 Vue 转义文本和固定图表类型，不执行论文里的 HTML、脚本或指令。
+- 标签页刷新恢复已提交项目与运行状态。未保存的编辑框文本不会写入浏览器持久缓存。已完成任务的历史快照按运行 ID 读取，历史引用直接查看原摘录，避免误跳到替换后的新版 PDF。
+- 在不超过 1060 像素的视口，用项目栏左右分栏按钮展开计划和证据。桌面三栏适合现场演示。

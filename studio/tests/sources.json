@@ -1,0 +1,47 @@
+[
+  {
+    "filename": "DPR.pdf",
+    "source": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+    "id": "10.18653/v1/2020.emnlp-main.550",
+    "usage": "CC BY 4.0",
+    "sha256": "2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5",
+    "length": 403775,
+    "fetched_at": "2026-12-23T07:29:12.824317+00:00"
+  },
+  {
+    "filename": "ColBERTv2.pdf",
+    "source": "https://aclanthology.org/2022.naacl-main.272.pdf",
+    "id": "10.18653/v1/2022.naacl-main.272",
+    "usage": "CC BY 4.0",
+    "sha256": "62d6558f515ef6a62dfb3047f8d79262613c7f13503cdf74d048804e17a6de93",
+    "length": 916038,
+    "fetched_at": "2026-12-23T07:29:15.453785+00:00"
+  },
+  {
+    "filename": "BERT.pdf",
+    "source": "https://aclanthology.org/N19-1423.pdf",
+    "id": "10.18653/v1/N19-1423",
+    "usage": "CC BY 4.0",
+    "sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+    "length": 786279,
+    "fetched_at": "2026-12-23T07:29:17.674420+00:00"
+  },
+  {
+    "filename": "SciBERT.pdf",
+    "source": "https://aclanthology.org/D19-1371.pdf",
+    "id": "10.18653/v1/D19-1371",
+    "usage": "CC BY 4.0",
+    "sha256": "42e7bb57b92fbe6077c073edaffaf173728b7b685395700ac255ce0359344268",
+    "length": 187299,
+    "fetched_at": "2026-12-23T07:29:19.567607+00:00"
+  },
+  {
+    "filename": "RAG.pdf",
+    "source": "https://arxiv.org/pdf/2005.11401",
+    "id": "arxiv:2005.11401",
+    "usage": "personal research only",
+    "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+    "length": 885323,
+    "fetched_at": "2026-12-23T07:29:22.287677+00:00"
+  }
+]
