@@ -11,6 +11,8 @@ const input = resolve('../.local/agent-demos')
 const errors: string[] = []
 const sha = (bytes:Buffer) => createHash('sha256').update(bytes).digest('hex')
 const samQuestion = '在 iPhone 14 上 EdgeSAM 与 MobileSAM 哪个更快，速度更快是否必然更准？'
+const samTest = 'cross-paper synthesis from an incomplete collection, public retry and table audit'
+const sam22 = () => process.env.PAPERLENS_E2E_SAM22==='1' && test.info().title===samTest
 const mtQuestion = 'How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?'
 const common = { timeout:510_000 }
 function monitor(page:Page, baseURL:string) {
@@ -30,7 +32,7 @@ test.beforeEach(async ({page,baseURL}) => {
   await page.goto('/research/')
   await expect(page.getByLabel('综合写作')).toBeChecked()
   await page.locator('.options summary').click()
-  await page.getByLabel('2.2 逐事实核验').uncheck()
+  await page.getByLabel('2.2 逐事实核验').setChecked(sam22())
   await page.locator('.options summary').click()
   await expect(page.getByLabel('联网检索')).not.toBeChecked()
   await page.getByLabel('自适应检索').check()
@@ -62,7 +64,7 @@ async function run(page:Page, label:string, create=false, adaptive=true) {
   console.log(label,data.id,data.run_id,data.status,'papers',data.papers.length,'insights',data.insights?.length,'tokens',data.budget.tokens)
   expect(data.run_id).toBe(pending.run_id)
   expect(data.settings.generative).toBe(true)
-  expect(data.settings.quality).toBe(false)
+  expect(data.settings.quality).toBe(sam22())
   expect(data.settings.model).toBe(false)
   expect(data.settings.adaptive).toBe(adaptive)
   await shot(page,label)
@@ -193,7 +195,7 @@ async function verifyMissing(page:Page,p:Project) {
   expect(p.charts.some(c => c.title.includes('FPS / iPhone 14'))).toBe(false)
 }
 
-test('cross-paper synthesis from an incomplete collection, public retry and table audit',async ({page}) => {
+test(samTest,async ({page}) => {
   test.skip(process.env.PAPERLENS_LIVE!=='1','Opt in to arXiv search')
   const initial = await create(page,'before',samQuestion,['SAM','MobileSAM'])
   await verifyMissing(page,initial)

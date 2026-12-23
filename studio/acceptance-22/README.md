@@ -28,6 +28,21 @@ Chrome 在本机单工作线程运行，默认访问 [工作台](http://127.0.0.
 
 机械检查能确认引用链能否回到原件。两篇以上的支持来源可包含已核对引文，模型改写另计。通过按钮和链接断言不能证明回答完整或语义正确，尤其不能证明跨条件比较有效。上述问题的回答质量须另按原文复核。脚本单独记录每次开始运行到显示完成的毫秒数，首轮计时包含创建与上传，追加任务的补传在开始运行之前。
 
+## 沿用 2.1 的手机表格用例
+
+[原用例](../tests/synthesis.spec.ts)在项目内导入 SAM 和 MobileSAM 后，先检查缺证，再仅向 arXiv 检索公开论文。若未获得可用的 EdgeSAM 全文，原脚本会记录原因并导入本地原件。资料准备见 [2.1 说明](../README.md#21-综合研究与验收)。设置 `PAPERLENS_E2E_SAM22=1` 只会把这一条测试切到 2.2，保留缺证、单元格定位、图表数值、引用与四种导出断言。未设置时仍使用 2.1。该回归例不计入上面三组新论文。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_RUN = 'v22-sam-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$env:PAPERLENS_E2E_SYNTHESIS = '1'
+$env:PAPERLENS_E2E_SAM22 = '1'
+$env:PAPERLENS_LIVE = '1'
+npm.cmd run test:e2e -- synthesis.spec.ts -g 'public retry and table audit'
+Pop-Location
+.\.venv-agent\Scripts\python.exe -X utf8 studio\tests\audit.py
+```
+
 ## 论文与授权
 
 均发表于 Proceedings of the 41st International Conference on Machine Learning, [PMLR 235](https://proceedings.mlr.press/v235/), 2024。作者保留版权。[PMLR 出版协议](https://proceedings.mlr.press/pmlr-license-agreement.pdf) 第 2、3 条规定 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可及原文链接要求。下列来源与[输入清单](../tests/quality22-sources.json)对应，PDF 从论文页指向的 PMLR 官方资产仓库读取，原件存放在 `.local/quality22/`，不提交。验收截图和输出包含选取的片段、排版、高亮和模型归纳。论文作者未审阅模型输出。
