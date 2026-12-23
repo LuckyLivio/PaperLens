@@ -1,0 +1,1082 @@
+[
+  {
+    "case": "survey",
+    "input": {
+      "topic": "Compare the three Gaussian splatting studies. How do their methods address camera alignment, tracking and mapping, or adaptive densification?",
+      "ids": [
+        "hong25c",
+        "hu25h",
+        "zhou25s"
+      ],
+      "mode": {
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "20821de8fbdf4b1cb13fbdb5da9c0ead",
+    "run": "b2e2e444db194192a63ec0654c46bc48",
+    "status": "completed",
+    "project_sha256": "b03b9352b4a23eddda52da635156273b81f767cdad89077685c36b22347498a7",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 36427,
+      "budget": {
+        "calls": 6,
+        "tokens": 1168,
+        "elapsed": 20.65043240000523,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 244
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "8f2e528cd25aeb785fb274a6",
+        "version": 1,
+        "text": "The authors propose scene-adaptive perceptual densification for Gaussian Splatting (Perceptual-GS), a novel framework that integrates perceptual sensitivity into the 3DGS training process to address the challenge.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9910872578620911,
+        "passages": [
+          "Inspired by human perception, we propose scene-adaptive perceptual densification for Gaussian Splatting (Perceptual-GS), a novel framework that integrates perceptual sensitivity into the 3DGS training process to address this challenge."
+        ],
+        "links": [
+          {
+            "id": "6a951d569eb7be1b69d615ea",
+            "source": "zhou25s",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.222298,
+              0.443229,
+              0.617389
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "309c7c9a26f29712b4e727c4",
+        "version": 1,
+        "text": "The authors report that their method aligns 3D Gaussians using a coarse-to-fine strategy, given a set of unposed images and their camera intrinsics.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9933179616928101,
+        "passages": [
+          "(a) Given a set of unposed images and their camera intrinsics, our method aligns the 3D Gaussians using a coarse-to-fine strategy."
+        ],
+        "links": [
+          {
+            "id": "2e05cb0db9cb7f14fe517eab",
+            "source": "hong25c",
+            "page": 3,
+            "bbox": [
+              0.089768,
+              0.279766,
+              0.885222,
+              0.31895
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "dcef622ad2e5fc47db8ed859",
+        "version": 1,
+        "text": "The authors propose an RGBD SLAM system with splatting view-tied 3D Gaussians to overcome the challenge.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9919235110282898,
+        "passages": [
+          "To overcome this challenge, we propose an RGBD SLAM system with splatting view-tied 3D Gaussians."
+        ],
+        "links": [
+          {
+            "id": "03eeebf7ee20a9028f41d130",
+            "source": "hu25h",
+            "page": 1,
+            "bbox": [
+              0.501848,
+              0.841656,
+              0.886744,
+              0.899575
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "e6699edf9293d73888f91025",
+        "version": 1,
+        "text": "The authors propose a perceptual sensitivity-adaptive distribution, including perceptual sensitivity-guided densification, which enables a sufficient number of Gaussians to represent perceptually critical and poorly learned regions and scene-adaptive depth reinitialization, which further improves performance on scenes with sparse initial point cloud.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9869918823242188,
+        "passages": [
+          "Building upon this, we propose a perceptual sensitivity-adaptive distribution, including perceptual sensitivity-guided densification, which enables a sufficient number of Gaussians to represent perceptually critical and poorly learned regions and scene-adaptive depth reinitialization, which further improves performance on scenes with sparse initial point cloud."
+        ],
+        "links": [
+          {
+            "id": "c2562f8c611e43b482832e23",
+            "source": "zhou25s",
+            "page": 2,
+            "bbox": [
+              0.090003,
+              0.36704,
+              0.47565,
+              0.741825
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "f9ad570ec01646ceb8921f80",
+        "version": 1,
+        "text": "The authors propose a two-stage pipeline, coarse and fine alignment, to address the unique challenges of pixel-aligned 3D Gaussian parameterization and further enhance the reconstruction and view synthesis quality, respectively.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9874430298805237,
+        "passages": [
+          "• We propose a two-stage pipeline, coarse and fine alignment, to address the unique challenges of pixel-aligned 3D Gaussian parameterization and further enhance the reconstruction and view synthesis quality, respectively."
+        ],
+        "links": [
+          {
+            "id": "f910484a6f4049e30cecc665",
+            "source": "hong25c",
+            "page": 2,
+            "bbox": [
+              0.109309,
+              0.672305,
+              0.475789,
+              0.730149
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ec2b8e7793a3caf3ef8186e3",
+        "version": 1,
+        "text": "With view-tied 3D Gaussians, our novel tracking and mapping strategies can be conducted in rendering and optimizing the Gaussians that are merely related to the most recent views, rather than all Gaussians in the scene.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "With view-tied 3D Gaussians, our novel tracking and mapping strategies can be conducted in rendering and optimizing the Gaussians that are merely related to the most recent views, rather than all Gaussians in the scene."
+        ],
+        "links": [
+          {
+            "id": "0979764d3c0e998d9d941644",
+            "source": "hu25h",
+            "page": 2,
+            "bbox": [
+              0.090588,
+              0.253324,
+              0.475794,
+              0.598086
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "可对照方法与机制。",
+    "gaps": [],
+    "matrix": {
+      "id": "8d0ac47e21c69d5c0f1f0cc8",
+      "cells": [
+        {
+          "id": "396fc7f4bf10338bc6557a9b",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "af3455d891ef22b9aa5fde05",
+          "claim_ids": [
+            "309c7c9a26f29712b4e727c4",
+            "f9ad570ec01646ceb8921f80"
+          ],
+          "dimension": "method",
+          "fingerprint": "c680f9abe3090acb16bcc048",
+          "evidence_ids": [
+            "2e05cb0db9cb7f14fe517eab",
+            "f910484a6f4049e30cecc665"
+          ]
+        },
+        {
+          "id": "291bb64c639c23e1787eede4",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验 / 仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "f9a471b2fb4d77c4332774ee",
+          "claim_ids": [
+            "dcef622ad2e5fc47db8ed859",
+            "ec2b8e7793a3caf3ef8186e3"
+          ],
+          "dimension": "method",
+          "fingerprint": "d07eac2bbe9c564741382f6e",
+          "evidence_ids": [
+            "03eeebf7ee20a9028f41d130",
+            "0979764d3c0e998d9d941644"
+          ]
+        },
+        {
+          "id": "26d18401a7873474536eb19d",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "432a2d1c7c4b4355a89da0cb",
+          "claim_ids": [
+            "8f2e528cd25aeb785fb274a6",
+            "e6699edf9293d73888f91025"
+          ],
+          "dimension": "method",
+          "fingerprint": "1604388507f95c123d390c4e",
+          "evidence_ids": [
+            "6a951d569eb7be1b69d615ea",
+            "c2562f8c611e43b482832e23"
+          ]
+        }
+      ],
+      "leads": [
+        "8f2e528cd25aeb785fb274a6",
+        "309c7c9a26f29712b4e727c4",
+        "ec2b8e7793a3caf3ef8186e3"
+      ],
+      "alerts": [],
+      "papers": [
+        "af3455d891ef22b9aa5fde05",
+        "f9a471b2fb4d77c4332774ee",
+        "432a2d1c7c4b4355a89da0cb"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare the three Gaussian splatting studies. How do their methods address camera alignment"
+        }
+      ],
+      "fingerprint": "1088a4485767a74a054b9b73",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "361ab67048afa5a122417c6e",
+        "version": 1
+      },
+      {
+        "id": "89d6c3a7547394366255c8dd",
+        "version": 1
+      },
+      {
+        "id": "759fa2c00616e486c441b3b2",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "hong25c": 20,
+      "hu25h": 25,
+      "zhou25s": 23
+    },
+    "pdf_views": [
+      "hong25c",
+      "hu25h",
+      "zhou25s"
+    ],
+    "md_sha256": "1b45c024b97a53df2c3a011428a03a760b48588101f34c09de384e3a2c4bcaa6"
+  },
+  {
+    "case": "video",
+    "input": {
+      "topic": "Do F-16 and ∞-Video both use the same fixed 16 FPS setting? Compare their approaches to retaining temporal information and assess whether this is a matched comparison.",
+      "ids": [
+        "li25cg",
+        "santos25a"
+      ],
+      "mode": {
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "177d8ce38ddf45f3b90ea13938273a22",
+    "run": "76fef543c977467cb5d5597fc7e1bae3",
+    "status": "completed",
+    "project_sha256": "b22fe0f19a920efb245eb0bb0e68cfd92e13a057e29bca48c56633350b50056b",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 7810,
+      "budget": {
+        "calls": 5,
+        "tokens": 797,
+        "elapsed": 4.789107600001444,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 168
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "477654d83d3ca89df4fbb762",
+        "version": 1,
+        "text": "Compared to the classical structure of low-frame-rate video LLMs, F-16 samples more frames with a higher frame rate of 16 FPS and uses a high-frame-rate aligner, which not only preserves the overall visual semantics but also extracts the dynamic features from the changes across frames, without introducing more visual tokens.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Compared to the classical structure of low-frame-rate video LLMs, F-16 samples more frames with a higher frame rate of 16 FPS and uses a high-frame-rate aligner, which not only preserves the overall visual semantics but also extracts the dynamic features from the changes across frames, without introducing more visual tokens."
+        ],
+        "links": [
+          {
+            "id": "70fe5f690a94a80b81ca40f9",
+            "source": "li25cg",
+            "page": 4,
+            "bbox": [
+              0.089768,
+              0.420534,
+              0.88471,
+              0.45953
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "654fb87c57a3162a47fa8799",
+        "version": 1,
+        "text": "The authors found that their method using uniform sampling of the continuous signal performs slightly worse than ∞-Video LLaMA without the LTM (α = 1).",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9922681450843811,
+        "passages": [
+          "Surprisingly, our method using uniform sampling of the continuous signal performs slightly worse than ∞-Video LLaMA without the LTM (α = 1)."
+        ],
+        "links": [
+          {
+            "id": "ba5783a0ba92cce0eacb5add",
+            "source": "santos25a",
+            "page": 6,
+            "bbox": [
+              0.090003,
+              0.522231,
+              0.47579,
+              0.701308
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "e84cd112a697248add143c40",
+        "version": 1,
+        "text": "The authors propose a variable-frame-rate decoding method that enables the F-16, trained at 16 FPS, to be seamlessly applied to scenarios suitable for low-frame-rate videos, reducing computational cost without compromising performance.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9948537945747375,
+        "passages": [
+          "• Efficient variable-frame-rate decoding: We propose a variable-frame-rate decoding method that enables F-16, trained at 16 FPS, to be seamlessly applied to scenarios suitable for low-frame-rate videos, reducing computational cost without hurting the performance."
+        ],
+        "links": [
+          {
+            "id": "92549c2da5d0e920e2f4534b",
+            "source": "li25cg",
+            "page": 2,
+            "bbox": [
+              0.090588,
+              0.575092,
+              0.47565,
+              0.648224
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "1388827b08856100855e44fd",
+        "version": 1,
+        "text": "The authors' approach enables the seamless adaptation of short video models to arbitrary long contexts without the need for sparse subsampling or discarding important information.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9474611878395081,
+        "passages": [
+          "Our approach, in contrast, enables the seamless adaptation of short video models to arbitrary long contexts without the need for sparse subsampling or discarding important information."
+        ],
+        "links": [
+          {
+            "id": "009c2b6f60ca2773577a2280",
+            "source": "santos25a",
+            "page": 8,
+            "bbox": [
+              0.090052,
+              0.620903,
+              0.475792,
+              0.739241
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "39491338d003d37e4ad981a5",
+        "version": 1,
+        "text": "仍缺少对应证据 · Compare their approaches to retaining temporal information / assess whether this is a matched comparison",
+        "origin": "gap",
+        "status": "insufficient",
+        "reason": "仍缺少对应证据 · Compare their approaches to retaining temporal information / assess whether this is a matched comparison",
+        "changed": true,
+        "nli": null,
+        "passages": [],
+        "links": []
+      }
+    ],
+    "summary": "该前提有反证信号（P1 · p.4、P1 · p.2），不能直接采纳。请核对原文中的适用条件。可对照方法与机制。",
+    "gaps": [
+      "仍缺少对应证据 · Compare their approaches to retaining temporal information / assess whether this is a matched comparison"
+    ],
+    "matrix": {
+      "id": "22ffb67a20a1dce0b9dd8330",
+      "cells": [
+        {
+          "id": "9261c28500decb30c87bfa31",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "e0376d1b15f55371370f262a",
+          "claim_ids": [
+            "477654d83d3ca89df4fbb762",
+            "e84cd112a697248add143c40"
+          ],
+          "dimension": "method",
+          "fingerprint": "c7b1c374b1cf06c130f4bfd0",
+          "evidence_ids": [
+            "70fe5f690a94a80b81ca40f9",
+            "92549c2da5d0e920e2f4534b"
+          ]
+        },
+        {
+          "id": "9853a62c7ece734009280404",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "2f7ceee009b56ea838154133",
+          "claim_ids": [
+            "654fb87c57a3162a47fa8799",
+            "1388827b08856100855e44fd"
+          ],
+          "dimension": "method",
+          "fingerprint": "0f2f89b47527dc9d7e03db35",
+          "evidence_ids": [
+            "ba5783a0ba92cce0eacb5add",
+            "009c2b6f60ca2773577a2280"
+          ]
+        },
+        {
+          "id": "b4743c1d5a2ce6aa24232bee",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "e0376d1b15f55371370f262a",
+          "claim_ids": [
+            "477654d83d3ca89df4fbb762",
+            "e84cd112a697248add143c40"
+          ],
+          "dimension": "setting",
+          "fingerprint": "cc45a9f02f92616ae64e0a63",
+          "evidence_ids": [
+            "70fe5f690a94a80b81ca40f9",
+            "92549c2da5d0e920e2f4534b"
+          ]
+        },
+        {
+          "id": "06c88e7e4322b68f4a652d6e",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "2f7ceee009b56ea838154133",
+          "claim_ids": [],
+          "dimension": "setting",
+          "fingerprint": "910f61b0677f3e7742c5705c",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "477654d83d3ca89df4fbb762",
+        "654fb87c57a3162a47fa8799"
+      ],
+      "alerts": [
+        {
+          "claim_id": "477654d83d3ca89df4fbb762",
+          "hypothesis": "F-16 and ∞-Video both use the same fixed 16 FPS setting",
+          "evidence_id": "70fe5f690a94a80b81ca40f9",
+          "contradiction": 0.9993
+        },
+        {
+          "claim_id": "e84cd112a697248add143c40",
+          "hypothesis": "F-16 and ∞-Video both use the same fixed 16 FPS setting",
+          "evidence_id": "92549c2da5d0e920e2f4534b",
+          "contradiction": 0.9973
+        }
+      ],
+      "papers": [
+        "e0376d1b15f55371370f262a",
+        "2f7ceee009b56ea838154133"
+      ],
+      "version": 1,
+      "assessment": "该前提有反证信号（P1 · p.4、P1 · p.2），不能直接采纳。请核对原文中的适用条件。可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare their approaches to retaining temporal information and assess whether this is a matched comparison."
+        },
+        {
+          "id": "setting",
+          "label": "数据与实验条件",
+          "query": "Do F-16 and ∞-Video both use the same fixed 16 FPS setting"
+        }
+      ],
+      "fingerprint": "fe1cd6289afaa823418e41e0",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "6d9312e2fb2394fe9b269e6c",
+        "version": 1
+      },
+      {
+        "id": "417acb3a61dde0cfb068df43",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "li25cg": 24,
+      "santos25a": 22
+    },
+    "pdf_views": [
+      "li25cg",
+      "santos25a"
+    ],
+    "md_sha256": "3d9d90a0cd37cced5987dc46e24df2efbd0529f6f6260aaa8ab27eab83963ac4"
+  },
+  {
+    "case": "proof",
+    "input": {
+      "topic": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play?",
+      "ids": [
+        "dong25h",
+        "liu25bp"
+      ],
+      "mode": {
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "f60146a3a7ff414ab36132be4f0a2f8b",
+    "run": "158ad1501ebe4da2b026e8783e6afd31",
+    "status": "completed",
+    "project_sha256": "3e27eeab0c537af208a7be8fa759c57708652ceec3551bbd4b124d208bd47794",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 8296,
+      "budget": {
+        "calls": 5,
+        "tokens": 654,
+        "elapsed": 5.381008500000462,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 159
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "f825c9ebf47a268a485f85f4",
+        "version": 1,
+        "text": "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2).",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2)."
+        ],
+        "links": [
+          {
+            "id": "e7a8880aeb9ce0777193abb2",
+            "source": "dong25h",
+            "page": 2,
+            "bbox": [
+              0.090588,
+              0.326325,
+              0.884702,
+              0.399278
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "01b90b231667572353a66018",
+        "version": 1,
+        "text": "The authors report that the synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs).",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9861499667167664,
+        "passages": [
+          "The synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs)."
+        ],
+        "links": [
+          {
+            "id": "425d079fb3006243215b97f6",
+            "source": "liu25bp",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.271202,
+              0.443093,
+              0.782008
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "084c29edf1fa06c16fc42f1c",
+        "version": 1,
+        "text": "The key difference between these hierarchical proving methods and our ProofAug (without ERP module) is that we work in a bottom-up fashion to best exploit the power of traditional automation tools, contrary to their top-down frameworks that all require extra queries to the model when stepping into the next level proof.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "The key difference between these hierarchical proving methods and our ProofAug (without ERP module) is that we work in a bottom-up fashion to best exploit the power of traditional automation tools, contrary to their top-down frameworks that all require extra queries to the model when stepping into the next level proof."
+        ],
+        "links": [
+          {
+            "id": "018ffb322c3bbb14a1493467",
+            "source": "liu25bp",
+            "page": 12,
+            "bbox": [
+              0.089824,
+              0.262978,
+              0.887559,
+              0.51722
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "可对照方法与机制。",
+    "gaps": [],
+    "matrix": {
+      "id": "ddfd540fa15b693c258ff909",
+      "cells": [
+        {
+          "id": "b8e328394e6761876148004f",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "extract",
+          "version": 1,
+          "paper_id": "7015eef879087572d3d028e4",
+          "claim_ids": [
+            "f825c9ebf47a268a485f85f4"
+          ],
+          "dimension": "method",
+          "fingerprint": "25ecb38c38e354a46696dfe7",
+          "evidence_ids": [
+            "e7a8880aeb9ce0777193abb2"
+          ]
+        },
+        {
+          "id": "9153c91bd5d5d6ad06504106",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验 / 仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "e21f616d325471dea9feea98",
+          "claim_ids": [
+            "01b90b231667572353a66018",
+            "084c29edf1fa06c16fc42f1c"
+          ],
+          "dimension": "method",
+          "fingerprint": "bd0bbdae54ddf4e066424f88",
+          "evidence_ids": [
+            "425d079fb3006243215b97f6",
+            "018ffb322c3bbb14a1493467"
+          ]
+        }
+      ],
+      "leads": [
+        "f825c9ebf47a268a485f85f4",
+        "01b90b231667572353a66018"
+      ],
+      "alerts": [],
+      "papers": [
+        "7015eef879087572d3d028e4",
+        "e21f616d325471dea9feea98"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play"
+        }
+      ],
+      "fingerprint": "d839c88e138fef83c7de1408",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "706d377421e79bfcd95e5af2",
+        "version": 1
+      },
+      {
+        "id": "8b31f184fc144f4da978cbe1",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "dong25h": 19,
+      "liu25bp": 22
+    },
+    "pdf_views": [
+      "dong25h",
+      "liu25bp"
+    ],
+    "md_sha256": "adbcfbcb419cde306f6e6123fae971386a9def279f10d34a42e2eb03fa279737"
+  },
+  {
+    "case": "added",
+    "input": {
+      "topic": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play?",
+      "ids": [
+        "dong25h",
+        "liu25bp",
+        "wang25cb"
+      ],
+      "mode": {
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "f60146a3a7ff414ab36132be4f0a2f8b",
+    "run": "d5135ec1f37c4b6da52accee1829e90e",
+    "status": "completed",
+    "project_sha256": "1ec5f383591ffd1c914eb2e590648dac2ad04178cb37604db9fc44cdecd404c1",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 3959,
+      "budget": {
+        "calls": 3,
+        "tokens": 0,
+        "elapsed": 2.517979299995204,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "01b90b231667572353a66018",
+        "version": 1,
+        "text": "The authors report that the synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs).",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": false,
+        "nli": 0.9861499667167664,
+        "passages": [
+          "The synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs)."
+        ],
+        "links": [
+          {
+            "id": "425d079fb3006243215b97f6",
+            "source": "liu25bp",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.271202,
+              0.443093,
+              0.782008
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "f825c9ebf47a268a485f85f4",
+        "version": 1,
+        "text": "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2).",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": false,
+        "nli": null,
+        "passages": [
+          "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2)."
+        ],
+        "links": [
+          {
+            "id": "e7a8880aeb9ce0777193abb2",
+            "source": "dong25h",
+            "page": 2,
+            "bbox": [
+              0.090588,
+              0.326325,
+              0.884702,
+              0.399278
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "可对照方法与机制。暂无直接依据的来源为P3。",
+    "gaps": [],
+    "matrix": {
+      "id": "ddfd540fa15b693c258ff909",
+      "cells": [
+        {
+          "id": "b8e328394e6761876148004f",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "extract",
+          "version": 1,
+          "paper_id": "7015eef879087572d3d028e4",
+          "claim_ids": [
+            "f825c9ebf47a268a485f85f4"
+          ],
+          "dimension": "method",
+          "fingerprint": "25ecb38c38e354a46696dfe7",
+          "evidence_ids": [
+            "e7a8880aeb9ce0777193abb2"
+          ]
+        },
+        {
+          "id": "9153c91bd5d5d6ad06504106",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 2,
+          "paper_id": "e21f616d325471dea9feea98",
+          "claim_ids": [
+            "01b90b231667572353a66018"
+          ],
+          "dimension": "method",
+          "fingerprint": "2542847cb948e2403a52771c",
+          "evidence_ids": [
+            "425d079fb3006243215b97f6"
+          ]
+        },
+        {
+          "id": "5f842f982c3f93b736e55587",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "c20f6aece456a20da1a8b939",
+          "claim_ids": [],
+          "dimension": "method",
+          "fingerprint": "6176b7092fbe27a04e3380ca",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "01b90b231667572353a66018",
+        "f825c9ebf47a268a485f85f4"
+      ],
+      "alerts": [],
+      "papers": [
+        "7015eef879087572d3d028e4",
+        "e21f616d325471dea9feea98",
+        "c20f6aece456a20da1a8b939"
+      ],
+      "version": 2,
+      "assessment": "可对照方法与机制。暂无直接依据的来源为P3。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play"
+        }
+      ],
+      "fingerprint": "b69945fa5169fc137376073c",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "706d377421e79bfcd95e5af2",
+        "version": 1
+      },
+      {
+        "id": "8b31f184fc144f4da978cbe1",
+        "version": 1
+      },
+      {
+        "id": "57562794f729eab0fbee4463",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "dong25h": 19,
+      "liu25bp": 22,
+      "wang25cb": 26
+    },
+    "pdf_views": [
+      "dong25h",
+      "liu25bp"
+    ],
+    "md_sha256": "aecc7b7896a884c31e78557a2e59ba01fb8e2b695a3930571fdd03d03c3943f9"
+  }
+]

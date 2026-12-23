@@ -1,0 +1,31 @@
+survey project 20821de8fbdf4b1cb13fbdb5da9c0ead run b2e2e444db194192a63ec0654c46bc48 completed ms 36427 tokens 1168
+survey cells 3 model 5 extract 1 PDFs opened 3
+  x  1 tests\quality23.spec.ts:209:1 › three Gaussian splatting studies (40.5s)
+video project 177d8ce38ddf45f3b90ea13938273a22 run 76fef543c977467cb5d5597fc7e1bae3 completed ms 7810 tokens 797
+video cells 4 model 3 extract 1 PDFs opened 2
+  x  2 tests\quality23.spec.ts:213:1 › video understanding with an unsupported shared condition (10.6s)
+proof project f60146a3a7ff414ab36132be4f0a2f8b run 158ad1501ebe4da2b026e8783e6afd31 completed ms 8296 tokens 654
+proof cells 2 model 1 extract 2 PDFs opened 2
+added project f60146a3a7ff414ab36132be4f0a2f8b run d5135ec1f37c4b6da52accee1829e90e completed ms 3959 tokens 0
+added cells 3 model 1 extract 1 PDFs opened 2
+Incremental unchanged sections 2 reused facts 2 new paper facts 0
+  x  3 tests\quality23.spec.ts:217:1 › formal proof methods, incremental addition, archival citations (16.9s)
+    Error: Mobile comparison width
+    Expected: true
+    Received: false
+    Error: Mobile comparison width
+    Expected: true
+    Received: false
+    Error: Mobile comparison width
+    Expected: true
+    Received: false
+    Error: Mobile comparison width
+    Expected: true
+    Received: false
+    Error: Source PDFs reachable through matrix citations
+    Expected: 3
+    Received: 2
+    Error: New paper used in synthesis
+    Expected: > 0
+    Received:   0
+  3 failed
