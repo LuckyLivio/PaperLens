@@ -17,8 +17,9 @@ function syncWritingOptions() {
         <input type="checkbox" v-model="settings.generative" @change="syncWritingOptions"/><NotebookPen/>综合写作
       </label>
       <label class="switch review" :class="{ inactive:!settings.generative }"
-        title="需开启综合写作。根据研究问题和原文特征选择方法、结果与局限，分项撰写并独立核验，将增加 token 用量。">
-        <input type="checkbox" v-model="settings.review" :disabled="!settings.generative"/>分项综述
+        title="需开启综合写作。选择 2.1 分项综述会关闭 2.2 逐事实核验。按方法、结果与局限分项撰写并核验，将增加 token 用量。">
+        <input type="checkbox" v-model="settings.review" :disabled="!settings.generative"
+          @change="settings.review && (settings.quality=false)"/>分项综述
       </label>
       <label class="switch" title="证据不足时扩展检索。未开启联网时只使用本项目文献。">
         <input type="checkbox" v-model="settings.adaptive"/>自适应检索
@@ -35,13 +36,14 @@ function syncWritingOptions() {
             </select>
           </label>
           <label><input type="checkbox" v-model="settings.model"/>本地模型规划</label>
-          <label title="需开启综合写作。逐项绑定事实与来源，取消勾选可沿用 2.1。">
-            <input type="checkbox" v-model="settings.quality" :disabled="!settings.generative"/>2.2 逐事实核验
+          <label title="需开启综合写作。逐项绑定事实与来源，开启时关闭 2.1 分项综述，取消勾选可沿用 2.1。">
+            <input type="checkbox" v-model="settings.quality" :disabled="!settings.generative"
+              @change="settings.quality && (settings.review=false)"/>2.2 逐事实核验
           </label>
         </div>
       </details>
     </div>
-    <small v-if="settings.review">按证据分项撰写并独立核验，增加 token 用量。</small>
+    <small v-if="settings.review">已切换至 2.1 分项综述，按证据分项撰写并独立核验，增加 token 用量。</small>
     <small v-if="settings.adaptive && !settings.online">缺证时仅在本项目内扩大检索。</small>
     <div v-if="settings.online" class="providers">
       <label v-for="(name, id) in sourceNames" :key="id">
