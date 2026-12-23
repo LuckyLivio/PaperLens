@@ -127,9 +127,17 @@ def check_resume(before, snapshot, prior, final, after):
         drafts = {i["id"]: i["text"] for i in s["insights"]}
         assert drafts and drafts == {i["id"]: i["text"] for i in final["insights"]}
         assert any(i["origin"] == "model" for i in final["insights"])
-        return {"stop_mode": "graceful_node_boundary", "model": s["strong"]["model"], "usage":s["strong"]["usage"],
-                "next_at_restart":list(snapshot.next), "storage_before":prior, "storage_after":after,
-                "insight_ids": list(drafts), "trace": trace, "tokens": final["budget"]["tokens"]}
+        return {
+            "stop_mode": "graceful_node_boundary",
+            "model": s["strong"]["model"],
+            "usage": s["strong"]["usage"],
+            "next_at_restart": list(snapshot.next),
+            "storage_before": prior,
+            "storage_after": after,
+            "insight_ids": list(drafts),
+            "trace": trace,
+            "tokens": final["budget"]["tokens"],
+        }
     ledger = s["phase"]["ledger"]
     facts = {r["id"]: r for r in ledger}
     written = [r for r in final["insights"] if r.get("atom_id")]
@@ -193,7 +201,14 @@ def main():
     modes.add_argument("--quality", action="store_true")
     modes.add_argument("--matrix", action="store_true")
     modes.add_argument("--strong", action="store_true")
+    parser.add_argument(
+        "--comparison",
+        action="store_true",
+        help="Second strong recovery scenario on the same two public PDFs",
+    )
     args = parser.parse_args()
+    if args.comparison and not args.strong:
+        parser.error("--comparison requires --strong")
     args.matrix = args.matrix or args.strong
     synthesis, quality = args.synthesis, args.quality or args.matrix
     generative = synthesis or quality
@@ -262,7 +277,16 @@ def main():
         try:
             route = "/api/research/projects"
             pr = (
-                client.post(route, json={"topic": "How do dense retrievers encode questions?"})
+                client.post(
+                    route,
+                    json={
+                        "topic": (
+                            "Compare DPR and ColBERTv2. How is the question represented, how are matches scored, and which information can each scoring method use? Synthesize the contrast in your own words."
+                            if args.comparison
+                            else "How do dense retrievers encode questions?"
+                        )
+                    },
+                )
                 .raise_for_status()
                 .json()
             )
@@ -357,7 +381,17 @@ def main():
     target = (
         ROOT
         / "artifacts"
-        / ("agent24" if args.strong else "agent23" if args.matrix else "agent22" if quality else "agent21" if synthesis else "agent")
+        / (
+            "agent24"
+            if args.strong
+            else "agent23"
+            if args.matrix
+            else "agent22"
+            if quality
+            else "agent21"
+            if synthesis
+            else "agent"
+        )
     )
     target.mkdir(parents=True, exist_ok=True)
     path = target / "recovery.json"

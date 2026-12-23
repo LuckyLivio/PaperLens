@@ -28,7 +28,7 @@ class State(matrix_graph.State, total=False):
 
 def initial(project, settings):
     state = matrix_graph.initial(project, settings, "strong")
-    state["budget"]["max_tokens"] = 2 * rt.CTX + 3072
+    state["budget"]["max_tokens"] = 3 * rt.CTX + 3072
     return state
 
 
@@ -113,14 +113,30 @@ def write(s):
     old = retain(s)
     base = engine.writing(quality.as_extract(s))
     client = None
+    first = None
     try:
         with ranking.gpu:
             rt.release()
             with rt.server() as client:
                 if POLICY in {"focus", "read"}:
-                    ev, answer, usage = strong_read.read(
-                        client, s["topic"], s["papers"], ev, s["slot_plan"], old, focused=POLICY == "focus"
-                    )
+                    params = (client, s["topic"], s["papers"], ev, s["slot_plan"], old)
+                    try:
+                        ev, answer, usage = strong_read.read(*params, focused=POLICY == "focus")
+                    except ValueError:
+                        # Only an unfinished final channel can retry. Never use partial text or reasoning.
+                        if (
+                            POLICY != "focus"
+                            or client.last.get("finish") != "length"
+                            or budget["tokens"] + 3 * rt.CTX > budget["max_tokens"]
+                            or budget["calls"] + 3 > budget["max_calls"]
+                        ):
+                            raise
+                        first, client.last = client.last, {}
+                        ev, answer, usage = strong_read.read(*params, focused=True, effort="low")
+                        usage["length_retry"] = first
+                        usage["calls"] += 1
+                        for k in ("input", "output", "seconds", "load_seconds"):
+                            usage[k] += first[k]
                 else:
                     ev, prompt, _ = fit(client, s["topic"], s["papers"], ev, POLICY, s["slot_plan"], old)
                     answer, usage = client.complete(prompt)
@@ -135,12 +151,13 @@ def write(s):
         subprocess.SubprocessError,
     ) as exc:
         alt = fallback("本地增强推理失败，已回退到 2.3 · " + type(exc).__name__)
-        if client and getattr(client, "last", None):
-            cost = client.last
+        for cost in (first, getattr(client, "last", None)):
+            if not cost:
+                continue
             alt["budget"]["calls"] += 1
             alt["budget"]["tokens"] += cost["input"] + cost["output"]
             alt["budget"]["completion_tokens"] = alt["budget"].get("completion_tokens", 0) + cost["output"]
-            alt["strong"]["attempt"] = cost
+            alt["strong"].setdefault("attempts", []).append(cost)
         return alt
     budget["calls"] += usage.get("calls", 1)
     budget["tokens"] += usage["input"] + usage["output"]
@@ -156,6 +173,9 @@ def write(s):
         indexed.setdefault(e["id"], e)
     info = f"输入 {usage['input']} · 输出 {usage['output']} tokens · 读取 {len(ev)} 段 · 保留 {len(old)} 条 · 新写 {len(new)} 条"
     warnings = s["warnings"] + ([f"{len(invalid)} 行无有效引用，未纳入回答"] if invalid else [])
+    if first:
+        info += " · 首次达到上限，已改用低推理强度重试一次"
+        budget["length_retries"] = 1
     if usage.get("review", {}).get("error"):
         warnings = warnings + ["逐句模型复读失败，仅保留独立语义检查"]
     return base | dict(

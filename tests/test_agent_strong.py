@@ -205,3 +205,45 @@ def test_compact_context_avoids_unselected_sources():
     ]
     linked = compact(PLAN, EV, source)
     assert [x["id"] for x in linked] == ["x", "y", "more"]
+
+
+def test_length_retry_is_bounded_and_charged(monkeypatch):
+    seen = []
+
+    class Client:
+        last = {}
+
+    @contextmanager
+    def server():
+        yield Client()
+
+    def read(client, *args, effort="medium", **kwargs):
+        seen.append(effort)
+        if effort == "medium":
+            client.last = {
+                "finish": "length",
+                "input": 1200,
+                "output": 2560,
+                "seconds": 20,
+                "load_seconds": 5,
+            }
+            raise ValueError()
+        return (
+            EV,
+            "[E1] Authors sample by region.",
+            dict(input=900, output=310, calls=2, seconds=3, load_seconds=0),
+        )
+
+    monkeypatch.setattr(graph, "POLICY", "focus")
+    monkeypatch.setattr(rt, "server", server)
+    monkeypatch.setattr(rt, "release", lambda: None)
+    monkeypatch.setattr(rt, "capability", lambda: dict(available=True))
+    monkeypatch.setattr(graph.strong_read, "read", read)
+    monkeypatch.setattr(graph.engine, "writing", lambda s: dict(claims=[], sections=[]))
+    s = graph.initial(dict(topic=QUESTION, papers=DOCS), dict(matrix=True, generative=True))
+    s.update(evidence=EV, table_mode=False, shortlist=EV, slot_plan=PLAN, affected=["a", "b"])
+    out = graph.write(s)
+    assert seen == ["medium", "low"]
+    assert out["budget"]["calls"] == 3 and out["budget"]["tokens"] == 4970
+    assert out["budget"]["completion_tokens"] == 2870 and out["budget"]["length_retries"] == 1
+    assert out["strong"]["usage"]["length_retry"]["finish"] == "length"

@@ -1,0 +1,186 @@
+{
+  "topic": "How do dense retrievers encode questions?",
+  "run_id": "c8d926c2bac44662865e7037c05d39d1",
+  "status": "completed",
+  "strong": {
+    "info": "输入 7754 · 输出 2477 tokens · 读取 48 段 · 保留 0 条 · 新写 4 条",
+    "model": "gpt-oss-20b-MXFP4",
+    "usage": {
+      "calls": 2,
+      "input": 7754,
+      "effort": "medium",
+      "finish": "stop",
+      "output": 2477,
+      "review": {
+        "input": 1302,
+        "finish": "stop",
+        "output": 280,
+        "seconds": 2.015,
+        "decode_tps": 165.13233669950768,
+        "prompt_tps": 4596.094378785953,
+        "final_tokens": 19,
+        "load_seconds": 0.0,
+        "reasoning_separated": true
+      },
+      "seconds": 18.156,
+      "drafting": {
+        "input": 6452,
+        "effort": "medium",
+        "finish": "stop",
+        "output": 2197,
+        "seconds": 16.141,
+        "decode_tps": 149.71152919896355,
+        "prompt_tps": 4383.110486720915,
+        "final_tokens": 167,
+        "load_seconds": 6.875,
+        "reasoning_separated": true
+      },
+      "decisions": {
+        "1786c5876694539d8e326b54": true,
+        "98af9446a28af5c87f0e2aa8": true,
+        "c4dc15a757be93ffd5f23981": true,
+        "f6ad08ba499c31b2b0a27e74": true
+      },
+      "decode_tps": 149.71152919896355,
+      "prompt_tps": 4383.110486720915,
+      "final_tokens": 186,
+      "load_seconds": 6.875,
+      "reasoning_separated": true
+    },
+    "policy": "focus",
+    "status": "ready",
+    "seconds": 26.63
+  },
+  "trace": [
+    {
+      "at": "2026-12-23T13:10:46.447067+00:00",
+      "ms": 29.43,
+      "cost": 0,
+      "node": "planner",
+      "detail": "deterministic · 4 项 · paperrank · 1 个事实检索项",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:10:46.470756+00:00",
+      "ms": 7.5,
+      "cost": 0,
+      "node": "retrieval",
+      "detail": "仅使用项目内 2 篇文献",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:10:54.090928+00:00",
+      "ms": 7602.74,
+      "cost": 0,
+      "node": "evidence_agent",
+      "detail": "PaperRank 与分项召回 · 28 段初筛 · 12 段入选 · 29 条候选原句",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:10:54.126163+00:00",
+      "ms": 16.81,
+      "cost": 0,
+      "node": "analysis_agent",
+      "detail": "本地论文 · 有证据 2/2 篇 · 选入 4 条 · 保留 0 条旧依据",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:11:20.780715+00:00",
+      "ms": 26638.65,
+      "cost": 0,
+      "node": "writing",
+      "detail": "gpt-oss-20b-MXFP4 · 输入 7754 · 输出 2477 tokens · 读取 48 段 · 保留 0 条 · 新写 4 条",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 10231
+    },
+    {
+      "at": "2026-12-23T13:11:23.528926+00:00",
+      "ms": 0,
+      "cost": 0,
+      "node": "recovery",
+      "detail": "服务重启，读取最近的已提交节点",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:11:23.614953+00:00",
+      "ms": 13.26,
+      "cost": 0,
+      "node": "verification",
+      "detail": "出处、数字条件与独立语义核验 · 可用 4/4 条 · 涉及 2 篇",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:11:23.640122+00:00",
+      "ms": 7.51,
+      "cost": 0,
+      "node": "supervisor",
+      "detail": "有据项保留，缺项在矩阵中标出",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:11:23.668874+00:00",
+      "ms": 12.01,
+      "cost": 0,
+      "node": "visualization",
+      "detail": "已生成来源覆盖统计",
+      "run_id": "c8d926c2bac44662865e7037c05d39d1",
+      "tokens": 0
+    }
+  ],
+  "budget": {
+    "calls": 6,
+    "tokens": 10231,
+    "elapsed": 34.23743040000409,
+    "retries": 0,
+    "max_calls": 64,
+    "max_tokens": 35840,
+    "completion_tokens": 2477
+  },
+  "warnings": [],
+  "assertion_failure": "Expected at least one non-verbatim generated claim. All four proposed statements were extracts.",
+  "insights": [
+    {
+      "origin": "extract",
+      "status": "supported",
+      "id": "98af9446a28af5c87f0e2aa8",
+      "text": "Our dense passage retriever (DPR) uses a dense encoder EP (·) which maps any text passage to a ddimensional real-valued vectors and builds an index for all the M passages that we will use for retrieval.",
+      "evidence_ids": [
+        "6126452fd9aad46654a1d033"
+      ]
+    },
+    {
+      "origin": "extract",
+      "status": "supported",
+      "id": "f6ad08ba499c31b2b0a27e74",
+      "text": "While many neural IR methods encode queries and documents into single-vector representations, late interaction models produce multi-vector representations at the granularity of each token and decompose relevance modeling into scalable token-level computations.",
+      "evidence_ids": [
+        "3b49cadf18b5c2d60640a26e"
+      ]
+    },
+    {
+      "origin": "extract",
+      "status": "supported",
+      "id": "c4dc15a757be93ffd5f23981",
+      "text": "The embedding is optimized for maximizing inner products of the question and relevant passage vectors, with an objective comparing all pairs of questions and passages in a batch.",
+      "evidence_ids": [
+        "f120440cdc69e537f22b4828"
+      ]
+    },
+    {
+      "origin": "extract",
+      "status": "supported",
+      "id": "1786c5876694539d8e326b54",
+      "text": "Col- BERT produces an embedding for every token in the query (and document) and models relevance as the sum of maximum similarities between each query vector and all vectors in the document.",
+      "evidence_ids": [
+        "998d35c6f6628a98a69611bd"
+      ]
+    }
+  ]
+}
