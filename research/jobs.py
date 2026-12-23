@@ -10,6 +10,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 
 from .engine import initial, workflow
 from .observability import emit
+from .review import prepare
 from .store import Store, now
 
 ACTIVE = {"queued", "running", "pausing"}
@@ -95,7 +96,7 @@ class Jobs:
                         p["active_node"] = node
                         self.store.save(p)
                     start = perf_counter()
-                    payload = None if snapshot.values else initial(p, p["settings"])
+                    payload = prepare(snapshot.values, node) if snapshot.values else initial(p, p["settings"])
                     locked = self.device is not None and node in (
                         "planner",
                         "evidence_agent",

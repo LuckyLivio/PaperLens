@@ -30,6 +30,7 @@ class Run(Body):
     section: str | None = None
     full: bool = False
     generative: bool = False
+    review: bool = False
     model: bool = False
     online: bool = False
     adaptive: bool = False
@@ -289,6 +290,10 @@ def install(app):
         started = perf_counter()
         async with jobs().device:
             result = await asyncio.to_thread(verify, state)
+        if state.get("settings", {}).get("review"):
+            from .review import attribution
+
+            result.update(attribution(state, result))
         checked = result["insights"][0]
 
         def commit():
