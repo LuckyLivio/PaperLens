@@ -59,6 +59,13 @@ def ledger(data):
                 answer_tokens=sum(r["usage"].get("answer_tokens", 0) for r in group)
                 if all("answer_tokens" in r["usage"] for r in group)
                 else None,
+                explicit_gap=sum(any(i["origin"] == "gap" for i in r["insights"]) for r in group),
+                refused=sum(
+                    bool(r["insights"]) and all(i["origin"] == "gap" for i in r["insights"]) for r in group
+                ),
+                model_drafts=sum(i["origin"] == "model" for r in group for i in r["insights"]),
+                localized_rechecks=sum(bool(i.get("recheck")) for r in group for i in r["insights"]),
+                duplicate_verification_of_primary=arm == "old-check",
                 template_drift=sum(s["input"] != s["template_tokens"] for s in stages),
                 source_drafts=sum(len(r["source_drafts"]) for r in group),
                 notices=sum(len(r["warnings"]) for r in group),
@@ -157,6 +164,26 @@ def plot(summary, out):
     fig.savefig(out / "overview.png", dpi=150)
 
 
+def published(data, qs, score):
+    from collections import Counter, defaultdict
+
+    records = []
+    questions = {q["id"]: q for q in qs}
+    totals = defaultdict(Counter)
+    for r in data:
+        q = questions[r["id"]]
+        public = [i for i in r["insights"] if i["status"] == "supported"]
+        for origin in ("any", "model", "extract"):
+            subset = public if origin == "any" else [i for i in public if i["origin"] == origin]
+            outcome = score(q, r["evidence"], subset)
+            for key in ("all", q["kind"]):
+                totals[(r["arm"], origin, key)].update(outcome["counts"])
+                totals[(r["arm"], origin, key)].update(n=1, empty=int(not subset))
+    for (arm, origin, kind), counts in totals.items():
+        records.append(dict(arm=arm, origin=origin, kind=kind, **counts))
+    return records
+
+
 def report(split, tag, folder):
     path = OUT / f"{tag}.jsonl.gz"
     data = rows(path)
@@ -174,6 +201,7 @@ def report(split, tag, folder):
                     "unknown",
                 )
         summary, samples, targets, groups = metrics.calculate(data, qs, score, PRIMARY, split)
+        visible = published(data, qs, score)
     costs = ledger(data)
     summary.update(
         ledger=costs,
@@ -230,6 +258,7 @@ def report(split, tag, folder):
     )
     text += "\n\n## 2.5 分阶段核账\n\n[调用明细](stages.csv) · [逐组预算](ledger.csv)。每题累计最多 5,120 输出、32,768 总 token。最终通道含候选、合并代码和复读投票。已组装的正文按单独的 answer_tokens 计。old-check 重用主方案的同一次模型推理。冷启动由一个常驻进程的首个请求承担。只同上限，实际消耗不同。"
     (folder / "report.md").write_text(text.rstrip() + "\n", "utf8")
+    write_csv(folder / "published.csv", visible, ["arm", "origin", "kind"])
     plot(summary, folder)
     print("Verified and rescored", len(data), path.name)
     for r in costs:

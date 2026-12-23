@@ -119,7 +119,15 @@ def install(app):
     def strong():
         from .strong_runtime import capability
 
-        return capability() | {"composer": "2.4" if os.getenv("PAPERLENS_COMPOSER") == "2.4" else "2.5"}
+        if os.getenv("PAPERLENS_COMPOSER") == "2.4":
+            return capability() | dict(composer="2.4")
+        from .desk25 import MODES, policy_name
+
+        info = capability()
+        reading = policy_name()
+        if info["available"]:
+            info["info"] = f"16K 上下文 · 低推理强度 · {MODES[reading]} · 逐句复读"
+        return info | dict(composer="2.5", reading=reading)
 
     @router.get("/projects")
     def projects():
@@ -196,11 +204,13 @@ def install(app):
                 active_node="planner",
             )
             if opts.strong and os.getenv("PAPERLENS_COMPOSER") != "2.4":
-                p["settings"]["composer"] = "2.5"
+                from .desk25 import policy_name
+
+                p["settings"].update(composer="2.5", reading=policy_name())
             if (
                 previous.get("strong")
                 and opts.strong
-                and previous.get("composer") != p["settings"].get("composer")
+                and any(previous.get(k) != p["settings"].get(k) for k in ("composer", "reading"))
             ):
                 # Keep manual revisions. Do not carry automatic drafts across composers.
                 p["settings"]["reset_composer"] = True

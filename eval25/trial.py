@@ -166,7 +166,11 @@ def screen(split, tag, dest):
         PRIMARY
         if formal
         else next(
-            (k for k in ("layer", "brief", "short", "joint", "edit") if any(a == k for _, a in variants)),
+            (
+                k
+                for k in ("layer", "brief", "short", "joint", "edit", "classic", "anchor", "pages")
+                if any(a == k for _, a in variants)
+            ),
             PRIMARY,
         )
     )
@@ -208,7 +212,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--arms",
         nargs="+",
-        choices=ARMS + ["joint", "brief", "short", "base", "edit", "draft", "classic"],
+        choices=ARMS
+        + ["joint", "brief", "short", "base", "edit", "draft", "classic", "core", "anchor", "pages"],
         default=ARMS,
     )
     a = parser.parse_args()

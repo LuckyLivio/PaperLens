@@ -146,4 +146,4 @@ if __name__ == "__main__":
     else:
         data = summarize()
         print(data["totals"], data["pair"])
-        (OUT / "semantic.json").write_text(json.dumps(data, indent=2) + "\n", "utf8")
+        (OUT / "semantic.json").write_text(json.dumps(data, indent=2) + "\n", "utf8", newline="\n")

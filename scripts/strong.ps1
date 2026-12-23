@@ -1,9 +1,12 @@
 [CmdletBinding()]
-param([switch]$Install, [switch]$Probe, [switch]$Start)
+param([switch]$Install, [switch]$Probe, [switch]$Start,
+      [ValidateSet('core','anchor','pages','classic','edit','layer')][string]$Reading)
 $ErrorActionPreference = 'Stop'
 Push-Location "$PSScriptRoot\.."
 $old = $env:PAPERLENS_STRONG
+$priorReading = $env:PAPERLENS_READING
 try {
+    if ($Reading) { $env:PAPERLENS_READING = $Reading }
     $python = '.\.venv-agent\Scripts\python.exe'
     if (!(Test-Path -LiteralPath $python)) { throw 'Run scripts\setup-agent.ps1 first.' }
     if ($Install) {
@@ -20,5 +23,6 @@ try {
     if ($Start) { & .\start-agent.ps1 }
 } finally {
     $env:PAPERLENS_STRONG = $old
+    $env:PAPERLENS_READING = $priorReading
     Pop-Location
 }

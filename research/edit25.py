@@ -37,7 +37,9 @@ def candidates(line, ev):
 
 def read(meter, plan, docs, cards, retained, arm):
     question = plan["question"]
-    visible = [c | dict(text=reading25.passage(c)) for c in cards] if arm != "classic" else cards
+    visible = (
+        [c | dict(text=reading25.passage(c)) for c in cards] if arm not in ("classic", "core") else cards
+    )
     packed, msg, _ = answer.fit(meter, question, docs, visible, "direct", plan, retained)
     ev = cards[: len(packed)]
     raw = meter.call("联合取证与初稿", msg, 2550)
@@ -56,7 +58,7 @@ def read(meter, plan, docs, cards, retained, arm):
         text = re.sub(rf"\s*\(P{pid}\)", "", tag[2]) if f"P{pid}" not in ev[n - 1]["text"] else tag[2]
         drafts.append(f"[E{n}] {text.strip()}")
     drafts = list(dict.fromkeys(drafts))[:16]
-    if arm == "draft" or not drafts:
+    if arm in ("draft", "core") or not drafts:
         return ev, "\n".join(drafts + gaps[:2]), drafts
     flags = {j: ids for j, d in enumerate(drafts, 1) if (ids := candidates(d, ev))}
     if not flags and not gaps:

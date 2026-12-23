@@ -1,5 +1,6 @@
 """Versioned local 2.5 workflow. Historic threads keep their original executor."""
 
+import os
 import subprocess
 from time import perf_counter
 
@@ -21,6 +22,22 @@ from . import strong_runtime as rt
 from .strong_answer import parse
 from .strong_project import initial as initial
 from .strong_verify import with_gaps
+
+MODES = {
+    "core": "联合阅读",
+    "classic": "同源定向修订",
+    "edit": "正文扩展与定向修订",
+    "anchor": "原句索引与综合",
+    "pages": "正文扩展与原句索引",
+    "layer": "分篇提取与跨篇合并",
+}
+
+
+def policy_name():
+    mode = os.getenv("PAPERLENS_READING") or compose25.POLICY
+    if mode not in MODES:
+        raise ValueError("Invalid PAPERLENS_READING")
+    return mode
 
 
 def coverage(aspects, rows):
@@ -93,7 +110,9 @@ def write(s):
         or budget["tokens"] + compose25.TOTAL > budget["max_tokens"]
     ):
         return fallback("增强模式预算不足，回退 2.3", [])
-    policy = compose25.POLICY
+    policy = s["settings"].get("reading", compose25.POLICY)
+    if policy not in MODES:
+        raise ValueError("Invalid saved reading policy")
     added = live_sources.added_cards(s)
     pool = [b for p in s["papers"] for b in p.get("blocks", [])]
     ev = reading25.allocate(s["slot_plan"], added or s["shortlist"], pool, policy)
@@ -130,7 +149,7 @@ def write(s):
         indexed.setdefault(e["id"], e)
     items = with_gaps(s["topic"], v24.merge(retained, new), gaps)
     notes = s["warnings"] + report["warnings"]
-    info = f"输入 {usage['input']} · 输出 {usage['output']} tokens · 读取 {len(cards)} 段 · 保留 {len(retained)} 条 · 新写 {len(new)} 条"
+    info = f"{MODES[policy]} · 输入 {usage['input']} · 输出 {usage['output']} tokens · 读取 {len(cards)} 段 · 保留 {len(retained)} 条 · 新写 {len(new)} 条"
     if catalog:
         info += f" · 增量取证 {len(catalog)} 篇"
         if missing := set(catalog) - {pid for row in new for pid in row["dependencies"]}:

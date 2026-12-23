@@ -9,6 +9,54 @@ from research import brief25, compose25, desk25, reading25, referee25
 from research import strong_runtime as rt
 
 
+def test_reading_index_is_exact_and_source_bound():
+    from research.anchor25 import validate_index
+
+    cards = [
+        {"text": "Alpha panels require three sensors per unit."},
+        {"text": "Beta panels require four sensors per unit."},
+    ]
+    out = validate_index(
+        "[E2] Alpha panels require three sensors\n[E1] Alpha panels require three sensors\n[E1] Alpha panels require ten sensors\n[E1] two",
+        cards,
+    )
+    assert out == ["[E1] Alpha panels require three sensors"]
+
+
+def test_wrong_source_labels_do_not_move_during_edit():
+    from research.edit25 import candidates
+
+    ev = [
+        dict(text="This is a random unrelated result", paper_id="first"),
+        dict(text="Exemplar window duration nine cycles", paper_id="other"),
+        dict(text="Exemplar window duration nine cycles", paper_id="first"),
+    ]
+    assert candidates("[E1] Exemplar window duration nine cycles", ev) == [1, 3]
+
+
+def test_pressure_drops_only_complete_stages(monkeypatch):
+    def post(self, path, data, timeout=120):
+        if path == "/apply-template":
+            return {"prompt": "x" * 16000}
+        if path == "/tokenize":
+            return {"tokens": list(data["content"])}
+        assert data["max_tokens"] == 256
+        return dict(
+            choices=[
+                dict(finish_reason="stop", message=dict(content="GAP: no data", reasoning_content="private"))
+            ],
+            usage=dict(prompt_tokens=16000, completion_tokens=256),
+        )
+
+    monkeypatch.setattr(rt.Client, "post", post)
+    meter = compose25.Meter(SimpleNamespace(session=None, url="", load=0.1))
+    assert meter.call("A", [], 8000) == "GAP: no data"
+    assert meter.call("B", [], 8000) == "GAP: no data"
+    assert meter.call("C", [], 8000) == ""
+    assert len(meter.stages) == 2 and meter.spent == 32512
+    assert "private" not in repr(meter.raw_final)
+
+
 def test_index_never_promotes_another_document():
     candidates = ["[E1] First.", "[E2] Second."]
     cards = [dict(paper_id=x) for x in ["A", "B", "A"]]
