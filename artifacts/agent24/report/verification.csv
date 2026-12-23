@@ -1,0 +1,6 @@
+﻿arm,n,before_complete,complete,before_grounded,grounded,refs,before_asserted,asserted,lost,gained,rejected,wins,losses
+small,54,12,10,58,50,147,211,157,8,0,27,0,2
+oss,54,25,18,84,62,147,179,96,22,0,21,0,7
+oss-guided,54,25,16,80,55,147,162,92,25,0,25,0,9
+read,54,23,18,87,76,147,156,133,11,0,27,1,6
+focus,54,29,23,84,73,147,118,99,11,0,3,0,6
