@@ -68,8 +68,15 @@ def evidence(s, index, pool):
                         rows.setdefault(e["id"], e)
         # BM25 and cosine are on different scales. Preserve the per-paper order of
         # PaperRank candidates, then supply additional lexical matches to the facet lists.
+        # A cache hit groups the extra lexical matches by paper, whereas fresh ones
+        # were appended after all papers. Resolve ties in the same source order.
+        source_order = {p["id"]: n for n, p in enumerate(s["papers"])}
         ordered = sorted(
-            rows.values(), key=lambda r: -r.get("cosine", -1.0) if spec["refocus"] else -r.get("score", 0.0)
+            rows.values(),
+            key=lambda r: (
+                -r.get("cosine", -1.0) if spec["refocus"] else -r.get("score", 0.0),
+                source_order[r["paper_id"]],
+            ),
         )
         if retry:
             for e in s["evidence"]:
