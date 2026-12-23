@@ -1,0 +1,723 @@
+{
+  "raw": "[E5] Uncertainty-based approaches query instances that the classifier is most uncertain about, typically measured by predictive entropy, margin, or least‑confident probability.\n[E5] Diversity-based approaches query data samples that best represent the full dataset, often by selecting a diverse set of points such as via KMeans or Coreset to minimize loss difference between the selected set and the whole data.\n[E5] Bayesian Active Learning by Disagreement (BALD) queries points with high mutual information between model parameters and the class label, assuming that high parameter‑label mutual information indicates informative samples.\n[E13] Uncertainty Sampling aims to improve data efficiency by iteratively acquiring labels of data points with the highest uncertainty, assuming that labeling the most uncertain points yields the greatest learning benefit.\n[E17] The efficacy of the proposed method depends on assumptions that (i) the classifiers faithfully model the true generative process, (ii) pseudo‑labels match true labels, and (iii) classifiers are well‑calibrated; violations of these assumptions can lead to suboptimal query selection.\n[E33] The proposed epistemic uncertainty sampling (US) framework outperforms other US strategies, indicating that its underlying assumption—accurate estimation of epistemic uncertainty—guides which examples to label.\n[E41] Empirical results show that the proposed framework selects labels that lead to higher accuracy compared to random, ensemble, energy, MC‑Dropout, BGCN, and GPN strategies, supporting the assumption that epistemic uncertainty is a better criterion for labeling.\n[E6] The study identifies two commonly used query criteria in Neural Active Learning: uncertainty-based and diversity-based, noting that their theoretical understanding remains limited.\n[E8] The authors argue that both criteria succeed by prioritizing perplexing samples—those containing features that the model has not yet learned.\n[E22] The Uncertainty Order and Diversity Order of samples depend heavily on the model’s learning progress on them, which in turn is governed by feature strength (∥μl∥2) and data proportion (τl).\n[E26] Both heuristic NAL methods are inherently amenable to querying data with yet-to-be-learned features, i.e., features that the model exhibits low learning progress (low γj,r,l).\n[E14] Diversity sampling may be preferred when label complexity is very limited, as it enhances the model’s ability to capture diverse low‑dimensional patterns.\n[E14] When the easiness of learning various task‑oriented features is balanced, uniform random sampling may suffice, providing no clear advantage for NAL.\n[E14] In scenarios of active fine‑tuning where the task objective changes, the task‑oriented representation could shift, reducing the effectiveness of NAL methods that rely on prior neural representations for sampling.\n[E30] The sampling system is chosen to avoid cases where all sampling methods succeed or fail simultaneously and to ensure a marked learning‑progress disparity between well‑learned and yet‑to‑be‑learned features within the initial stage.\n[E30] This setup helps reveal the underlying rationale behind NAL, showing that the number of perplexing samples in the labeled set after querying determines the algorithm’s generalization ability.",
+  "source_drafts": [
+    "[E5] Uncertainty-based approaches query instances that the classifier is most uncertain about, typically measured by predictive entropy, margin, or least‑confident probability.",
+    "[E5] Diversity-based approaches query data samples that best represent the full dataset, often by selecting a diverse set of points such as via KMeans or Coreset to minimize loss difference between the selected set and the whole data.",
+    "[E5] Bayesian Active Learning by Disagreement (BALD) queries points with high mutual information between model parameters and the class label, assuming that high parameter‑label mutual information indicates informative samples.",
+    "[E7] Diversity or representation‑based methods opt for a diverse set of data points, whereas uncertainty‑based methods focus on the classifier’s lack of confidence.",
+    "[E13] Uncertainty Sampling aims to improve data efficiency by iteratively acquiring labels of data points with the highest uncertainty, assuming that labeling the most uncertain points yields the greatest learning benefit.",
+    "[E17] The efficacy of the proposed method depends on assumptions that (i) the classifiers faithfully model the true generative process, (ii) pseudo‑labels match true labels, and (iii) classifiers are well‑calibrated; violations of these assumptions can lead to suboptimal query selection.",
+    "[E21] Two paradigms to approximate ground‑truth uncertainty are outlined, implying that each method relies on different assumptions about how uncertainty can be estimated and used for querying.",
+    "[E33] The proposed epistemic uncertainty sampling (US) framework outperforms other US strategies, indicating that its underlying assumption—accurate estimation of epistemic uncertainty—guides which examples to label.",
+    "[E41] Empirical results show that the proposed framework selects labels that lead to higher accuracy compared to random, ensemble, energy, MC‑Dropout, BGCN, and GPN strategies, supporting the assumption that epistemic uncertainty is a better criterion for labeling.",
+    "[E6] The study identifies two commonly used query criteria in Neural Active Learning: uncertainty-based and diversity-based, noting that their theoretical understanding remains limited.",
+    "[E8] The authors argue that both criteria succeed by prioritizing perplexing samples—those containing features that the model has not yet learned.",
+    "[E22] The Uncertainty Order and Diversity Order of samples depend heavily on the model’s learning progress on them, which in turn is governed by feature strength (∥μl∥2) and data proportion (τl).",
+    "[E26] Both heuristic NAL methods are inherently amenable to querying data with yet-to-be-learned features, i.e., features that the model exhibits low learning progress (low γj,r,l).",
+    "[E14] Diversity sampling may be preferred when label complexity is very limited, as it enhances the model’s ability to capture diverse low‑dimensional patterns.",
+    "[E14] When the easiness of learning various task‑oriented features is balanced, uniform random sampling may suffice, providing no clear advantage for NAL.",
+    "[E14] In scenarios of active fine‑tuning where the task objective changes, the task‑oriented representation could shift, reducing the effectiveness of NAL methods that rely on prior neural representations for sampling.",
+    "[E30] The sampling system is chosen to avoid cases where all sampling methods succeed or fail simultaneously and to ensure a marked learning‑progress disparity between well‑learned and yet‑to‑be‑learned features within the initial stage.",
+    "[E30] This setup helps reveal the underlying rationale behind NAL, showing that the number of perplexing samples in the labeled set after querying determines the algorithm’s generalization ability."
+  ],
+  "raw_stages": [
+    "[E5] Uncertainty-based approaches query instances that the classifier is most uncertain about, typically measured by predictive entropy, margin, or least‑confident probability.  \n[E5] Diversity-based approaches query data samples that best represent the full dataset, often by selecting a diverse set of points such as via KMeans or Coreset to minimize loss difference between the selected set and the whole data.  \n[E5] Bayesian Active Learning by Disagreement (BALD) queries points with high mutual information between model parameters and the class label, assuming that high parameter‑label mutual information indicates informative samples.  \n[E7] Diversity or representation‑based methods opt for a diverse set of data points, whereas uncertainty‑based methods focus on the classifier’s lack of confidence.  \n[E13] Uncertainty Sampling aims to improve data efficiency by iteratively acquiring labels of data points with the highest uncertainty, assuming that labeling the most uncertain points yields the greatest learning benefit.  \n[E17] The efficacy of the proposed method depends on assumptions that (i) the classifiers faithfully model the true generative process, (ii) pseudo‑labels match true labels, and (iii) classifiers are well‑calibrated; violations of these assumptions can lead to suboptimal query selection.  \n[E21] Two paradigms to approximate ground‑truth uncertainty are outlined, implying that each method relies on different assumptions about how uncertainty can be estimated and used for querying.  \n[E33] The proposed epistemic uncertainty sampling (US) framework outperforms other US strategies, indicating that its underlying assumption—accurate estimation of epistemic uncertainty—guides which examples to label.  \n[E41] Empirical results show that the proposed framework selects labels that lead to higher accuracy compared to random, ensemble, energy, MC‑Dropout, BGCN, and GPN strategies, supporting the assumption that epistemic uncertainty is a better criterion for labeling.",
+    "[E6] The study identifies two commonly used query criteria in Neural Active Learning: uncertainty-based and diversity-based, noting that their theoretical understanding remains limited.  \n[E8] The authors argue that both criteria succeed by prioritizing perplexing samples—those containing features that the model has not yet learned.  \n[E22] The Uncertainty Order and Diversity Order of samples depend heavily on the model’s learning progress on them, which in turn is governed by feature strength (∥μl∥2) and data proportion (τl).  \n[E26] Both heuristic NAL methods are inherently amenable to querying data with yet-to-be-learned features, i.e., features that the model exhibits low learning progress (low γj,r,l).  \n[E14] Diversity sampling may be preferred when label complexity is very limited, as it enhances the model’s ability to capture diverse low‑dimensional patterns.  \n[E14] When the easiness of learning various task‑oriented features is balanced, uniform random sampling may suffice, providing no clear advantage for NAL.  \n[E14] In scenarios of active fine‑tuning where the task objective changes, the task‑oriented representation could shift, reducing the effectiveness of NAL methods that rely on prior neural representations for sampling.  \n[E30] The sampling system is chosen to avoid cases where all sampling methods succeed or fail simultaneously and to ensure a marked learning‑progress disparity between well‑learned and yet‑to‑be‑learned features within the initial stage.  \n[E30] This setup helps reveal the underlying rationale behind NAL, showing that the number of perplexing samples in the labeled set after querying determines the algorithm’s generalization ability.",
+    "GAP: The provided passages do not contain information about two distinct active learning methods or their assumptions regarding example selection.",
+    "**Answer**  \nThe two active‑learning methods differ in the assumptions they make about what makes a sample informative and in the criterion they use to decide which examples to label.\n\n**Assumptions**\n\n| Aspect | Uncertainty‑based AL | Diversity‑based AL |\n|--------|----------------------|--------------------|\n| Core assumption | A sample is informative if the model is most uncertain about its label. | A sample is informative if it represents a part of the data space that is not yet covered by the current labeled set. | \n| Underlying belief | Uncertainty (entropy, margin, least‑confident probability, or mutual information) correlates with learning benefit. | Diversity (e.g., KMeans, Coreset) reduces loss difference between selected set and whole data, improving generalization. | \n| Model requirement | Accurate estimation of predictive uncertainty (epistemic or aleatoric). | Ability to measure representativeness or distance in feature space. | \n| Typical failure modes | Poor calibration, incorrect pseudo‑labels, or mis‑modeling of the generative process (E17). | Limited label budget may make diversity less effective; changes in task objective can reduce its usefulness (E14). | \n\n**What determines which examples to label**\n\n| Method | Criterion used to pick a sample | Technical measure |\n|--------|--------------------------------|-------------------|\n| Uncertainty‑based | Highest uncertainty according to a chosen metric | Predictive entropy, margin, least‑confident probability, or mutual information (BALD) (C1, C3) |\n| Diversity‑based | Most representative or farthest from already labeled samples | KMeans centroids, Coreset selection, or minimization of loss difference (C2, C4) |\n\n**Key points from the papers**\n\n* Uncertainty sampling aims to acquire labels of the most uncertain points to maximize learning efficiency (C5).  \n* The success of uncertainty sampling relies on accurate epistemic uncertainty estimation; when this assumption holds, the method selects labels that improve accuracy (C8, C9).  \n* Diversity sampling is motivated by the need to cover the data manifold; it is especially useful when label complexity is very limited (C14).  \n* Both criteria ultimately target “perplexing” samples—those containing features the model has not yet learned (C11, C13).  \n* The relative advantage of each method depends on the learning progress of features, feature strength, and data proportion (C12).  \n\n**Gaps**\n\n* No evidence in the provided passages directly compares the quantitative impact of each assumption on labeling decisions.  \n* The effect of model calibration on uncertainty‑based selection is mentioned but not quantified.  \n\n**Codes**\n\n[C1]  \n[C2]  \n[C3]  \n[C5]  \n[C6]  \n[C8]  \n[C9]  \n[C10]  \n[C11]  \n[C12]  \n[C13]  \n[C14]  \n[C15]  \n[C16]  \n[C17]  \n[C18]",
+    "[C1] YES  \n[C2] NO  \n[C3] YES  \n[C4] YES  \n[C5] YES  \n[C6] NO  \n[C7] NO  \n[C8] YES  \n[C9] YES  \n[C10] YES  \n[C11] YES  \n[C12] YES  \n[C13] YES  \n[C14] YES  \n[C15] YES  \n[C16] YES"
+  ],
+  "evidence": [
+    {
+      "id": "265e9f00a819000b2fcd0fec",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 1,
+      "text": "1. Introduction Applications in machine learning are often limited by their data efficiency. This encompasses effort spent on experimental design (Sverchkov & Craven, 2017) or the cost of training on large datasets (Cui et al., 2022). To remedy these problems, Active Learning (AL) allows the learner to query an oracle (e.g. users, machines, or experiments) to label specific data points considered informative, thus saving labeling labor and training effort that would have been spent on uninformative labeled data.",
+      "kind": "text",
+      "score": 0.631076455116272,
+      "cosine": 0.7110670804977417,
+      "slot_ids": [],
+      "fusion": 6.61615,
+      "source_rank": 2
+    },
+    {
+      "id": "c1b771dc9a405db48a40ea6e",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 1,
+      "text": "that their success relies on a substantial amount of data and extensive labeling efforts. On the other hand, active learning offers various approaches to select a small subset of unlabeled samples from a large pool of data for labeling and training, while achieving comparable generalization performance to learning on the entire dataset (Settles, 2009; Aggarwal et al., 2014). To enjoy the best of both worlds, people combine neural networks with active learning, giving rise to Neural Network-based Active Learning (NAL) or Deep Active Learning (DAL), such that over-parameterized neural models can work with limited size of labeled data.",
+      "kind": "text",
+      "score": 0.6248756051063538,
+      "cosine": 0.704863965511322,
+      "slot_ids": [],
+      "fusion": 7.415,
+      "source_rank": 1
+    },
+    {
+      "id": "0d456996863ded0570bd917d",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "We propose the first extensive study of Uncertainty Sampling for node classification: (1) We benchmark Uncertainty Sampling beyond predictive uncertainty and highlight a significant performance gap to other Active Learning strategies. (2) We develop ground-truth Bayesian uncertainty estimates in terms of the data generating process and prove their effectiveness in guiding Uncertainty Sampling toward optimal queries. We confirm our results on synthetic data and design an approximate approach that consistently outperforms other uncertainty estimators on real datasets. (3) Based on this analysis, we relate pitfalls in modeling uncertainty to existing methods.",
+      "kind": "abstract",
+      "score": 0.5353363156318665,
+      "cosine": 0.6150847673416138,
+      "slot_ids": [],
+      "fusion": 5.2404,
+      "source_rank": 2
+    },
+    {
+      "id": "1b9d05312cfdde7dfa6f3a6d",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 2,
+      "text": "Neural Active Learning. Neural Network-based Active Learning (NAL) is one of the core data selection automation techniques in the field of Data-centric approaches for AutoML and Computer Version.",
+      "kind": "text",
+      "score": 0.4942300021648407,
+      "cosine": 0.5737330913543701,
+      "slot_ids": [
+        "21631151bddd8eaf0452fb64"
+      ],
+      "fusion": 5.06618,
+      "source_rank": 1
+    },
+    {
+      "id": "3e77134b8f4a1c57a716369b",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "Other approaches use adversarial techniques to estimate the representativeness and diversity of new samples (Sinha et al., 2019; Shui et al., 2020). Uncertainty-based approaches query instances that the classifier is most uncertain about. It is commonly computed from the predictive distribution of a classifier calculating its entropy (Shannon, 1948), the margin between the two most likely labels, or as the probability of the least confident label (Wang & Shang, 2014). Houlsby et al. (2011) introduce Bayesian Active Learning by Disagreement (BALD), which queries points with high mutual information between the model parameters and the class label.",
+      "kind": "text",
+      "score": 0.5627619624137878,
+      "cosine": 0.6406667828559875,
+      "slot_ids": [],
+      "fusion": 5.64456,
+      "source_rank": 2
+    },
+    {
+      "id": "852901ffdabe41650128e18f",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "Neural Network-based active learning (NAL) is a cost-effective data selection technique that utilizes neural networks to select and train on a small subset of samples. While existing work successfully develops various effective or theory-justified NAL algorithms, the understanding of the two commonly used query criteria of NAL: uncertainty-based and diversity-based, remains in its infancy. In this work, we try to move one step forward by offering a unified explanation for the success of both query criteria-based NAL from a feature learning view.",
+      "kind": "abstract",
+      "score": 0.5189083814620972,
+      "cosine": 0.5987251996994019,
+      "slot_ids": [],
+      "fusion": 5.75036,
+      "source_rank": 1
+    },
+    {
+      "id": "b2a5e13c75d60217ed72fec7",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "3. Related Work Active Learning on Independent and Identically Distributed Data. AL has seen substantial exploration in the context of i.i.d. data (Ren et al., 2021). Approaches can be divided into three main categories: diversity-based, uncertainty-based, or a combination thereof (Zhan et al., 2022). Diversity or representation-based methods query data samples that best represent the full dataset, i.e. they opt for a diverse set of data points. Approaches like KMeans or Coreset opt to minimize the difference in model loss between the selected training set and the whole data set (Sener & Savarese, 2018).",
+      "kind": "text",
+      "score": 0.614564061164856,
+      "cosine": 0.6943796873092651,
+      "slot_ids": [],
+      "fusion": 5.39091,
+      "source_rank": 2
+    },
+    {
+      "id": "56c57b532d06e747780f0c95",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 2,
+      "text": "• We further uncover why and to what extent the two query criteria can alleviate labelling effort. The key lies in NAL’s ability to effectively query perplexing samples in the training distribution. But in contrast, we find that the strategy-free passive learning requires a significantly larger label complexity to adequately learn all types of features.",
+      "kind": "text",
+      "score": 0.526642918586731,
+      "cosine": 0.606512188911438,
+      "slot_ids": [],
+      "fusion": 5.43486,
+      "source_rank": 1
+    },
+    {
+      "id": "ad1089c75e6f8ff70cef93f0",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 12,
+      "text": "Maximum Mean Discrepancy (MMD) (Gretton et al., 2006; 2012) is a kernel-based statistical test used as a two-sample test to determine whether two samples come from the same distribution. The MMD statistic can be viewed as a discrepancy",
+      "kind": "text",
+      "score": 0.25905829668045044,
+      "cosine": 0.3120081126689911,
+      "slot_ids": [
+        "fd0cde0432228a482b859e1b"
+      ],
+      "fusion": 2.46889,
+      "source_rank": 3
+    },
+    {
+      "id": "2dd617539599cd1250824baf",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 20,
+      "text": "and ∥μ1∥2 2 −∥μ2∥2 2 = Ω(σp2d1/2n−1/2 0 (log(m/δ′))1/2) for the ease of presentations. In this section we provide a theory version that relaxes these requirements (i.e., no discrepancy in terms of feature norms). The essence is that we can impose stricter assumptions on p to ensure there exists a learning progress disparity between the two features. Despite this, the inherent principle of the two-criteria-based NAL approach would still drive the algorithms to preferentially query the samples containing the yet-to-be-learned features. The rigorous rationale behind these will be thoroughly explored in Appendix G.3 and Appendix G.5.",
+      "kind": "text",
+      "score": 0.3979227542877197,
+      "cosine": 0.4776058793067932,
+      "slot_ids": [
+        "21631151bddd8eaf0452fb64"
+      ],
+      "fusion": 4.46684,
+      "source_rank": 1
+    },
+    {
+      "id": "a02d41603ab0469a14ae70ab",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 14,
+      "text": "Again, we abbreviated A, X, yO with . . . for clarity. First, we insert the result from Theorem 5.6 into conftotal(i, ygt i )/confalea(i, ygt i ). Then, insert the definition of total confidence. We apply the law of conditional probability, we see that P yU = ygt U | . . . is a constant with respect to i and arrive at the desired result that the aleatoric uncertainty is proportional to the posterior over the true labels P yU−i = ygt U−i| . . . . B. Experimental Setup B.1. Active Learning",
+      "kind": "text",
+      "score": 0.5061690807342529,
+      "cosine": 0.5859657526016235,
+      "slot_ids": [
+        "21631151bddd8eaf0452fb64"
+      ],
+      "fusion": 4.65144,
+      "source_rank": 2
+    },
+    {
+      "id": "05bf467f13d3e02e73d5b9b2",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "Data valuation quantifies the contribution of each data point to the performance of a machine learning model. Existing works typically define the value of data by its improvement of the validation performance of the trained model. However, this approach can be impractical to apply in collaborative machine learning and data marketplace since it is difficult for the parties/buyers to agree on a common validation dataset or determine the exact validation distribution a priori . To address this, we propose a distributionally robust data valuation approach to perform data valuation without known/fixed validation distributions.",
+      "kind": "abstract",
+      "score": 0.31099802255630493,
+      "cosine": 0.39091387391090393,
+      "slot_ids": [
+        "fd0cde0432228a482b859e1b"
+      ],
+      "fusion": 2.39731,
+      "source_rank": 4
+    },
+    {
+      "id": "97bc6842e9b050371bc76909",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "Uncertainty Sampling is an Active Learning strategy that aims to improve the data efficiency of machine learning models by iteratively acquiring labels of data points with the highest uncertainty. While it has proven effective for independent data its applicability to graphs remains under-explored.",
+      "kind": "abstract"
+    },
+    {
+      "id": "ad9c94c51a3b9aee0092de9b",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 9,
+      "text": "Conversely, diversity sampling may be preferred when label complexity is very limited, as it can enhance the model’s ability to capture diverse lowdimensional patterns. This argument is consistent with the claim in recent survey (Zhan et al., 2021). Our theory also suggests that when the “easiness” of learning various taskoriented features is balanced, uniform random sampling may suffice, without clear advantages for NALs. Additionally, in scenarios of active fine-tuning where the task objective changes, the task-oriented representation could shift, reducing the effectiveness of NAL methods that leverage prior neural representations for sampling.",
+      "kind": "text"
+    },
+    {
+      "id": "0a9e023ffa2b9fd5d43b1834",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 9,
+      "text": "Evaluation metrics Evaluating the quality of generated images is a challenging task. The FID metric has been widely used for such a purpose. However, there is still a perceivable gap between FID and human evaluation. Chong & Forsyth (2020) highlighted the bias of FID in finite sample evaluation. Jung & Keuper (2021) assesses the less sensitivity of FID to various augmentations and attributes the Inception-V3 as the cause. Parmar et al. (2022) analyzes the impact of low-level preprocessing on FID metrics, while Jayasumana et al. (2023) challenges the key assumption of FID regarding normal distribution.",
+      "kind": "text"
+    },
+    {
+      "id": "b69ee90654ed109e615df36b",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 1,
+      "text": "of each data point to the model performance. The resultant data values are useful in many ways. For example, in data marketplaces (Yu & Zhang, 2017; Agarwal et al., 2019), data values can be used to price data. In collaborative machine learning (CML), data values can be used to determine the participating parties’ contributions to the collaboration/training and fairly reward them (e.g., monetary rewards) (Sim et al., 2020; Wang et al., 2020; Lin et al., 2024). Data valuation also finds applications in explainable machine learning (e.g., dataset debugging) (Koh & Liang, 2017) and active learning (Ghorbani et al., 2021).",
+      "kind": "text"
+    },
+    {
+      "id": "afceb7adabcbb898f06a12e4",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 23,
+      "text": "Discussion. We also point out reasons for the proposed method to not be at its full efficacy yet due to the various assumptions and approximations we make. Specifically, different sources of error in estimating epistemic uncertainty can stem from (i) The classifiers fθ and fˆθi,c may not faithfully model the true generative process, as described in Section 5, which results in suboptimal performance. (ii) The pseudo-labels ˆy may not match the true labels y, which in turn leads to errors in approximating aleatoric confidence and querying epistemic confidence at the correct label. (iii) The classifiers may be poorly calibrated, a tendency exhibited by some GNN architectures (Hsu et al.,",
+      "kind": "text"
+    },
+    {
+      "id": "bb7166cc2298d06548043b9a",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "Our work extends the line of research by investigating the rationale behind the two primary criteria in NAL family, over both linearly and non-linearly separable data scenarios that include common & strong and rare & weak features. Our study focuses on characterizing the feature learning dynamics in NAL algorithms and providing a mathematical explanation for the benefits and inner relationship of the two primary query criteria of NAL. 2. Problem Settings",
+      "kind": "text"
+    },
+    {
+      "id": "e3ab65d85c730b930019e885",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "To address this challenge, we propose Skip-Tuning, a simple yet surprisingly effective training-free tuning method on the skip connections. For instance, our method can achieve 100% FID improvement for pretrained EDM on ImageNet 64 with only 19 NFEs (1.75), breaking the limit of ODE samplers regardless of sampling steps. Surprisingly, the improvement persists when we increase the number of sampling steps and can even surpass the best result from EDM-2 (1.58) with only 39 NFEs (1.57). Comprehensive exploratory experiments are conducted to shed light on the surprising effectiveness of our Skip-Tuning.",
+      "kind": "abstract"
+    },
+    {
+      "id": "c1b06f81d195c113d1cedc84",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 9,
+      "text": "Some future explorations present themselves: 1) Further relax the assumption on the buyers’/parties’ local validation distributions so that our results can be applicable to a wider range of real-world scenarios; 2) Extend our approach to consider learning algorithms other than KR and NN. Investigating one or both is very useful in practice where different buyers can have very different local validation distributions and/or preferences for the learning algorithm. Acknowledgements",
+      "kind": "text"
+    },
+    {
+      "id": "70b5dfa7523359be0980f648",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 8,
+      "text": "In the following, we outline the concepts behind two different paradigms to approximate ground-truth uncertainty. We provide an extensive formal description of both algorithms in Appendix G.",
+      "kind": "text"
+    },
+    {
+      "id": "0be7e19864209c72365e6658",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 38,
+      "text": "for ∀p ∈[1, ∞). Remark G.17. We can observe that the Uncertainty Order and Diversity Order of samples rely heavily on the model’s learning progresss upon them. By Lemma G.14, the learning progresss of samples depend heavily on the feature strength ∥μl∥2 and data proportion τl. That is to say, in our case, the perplexing samples are the samples containing weak feature μ2. In the next section, we would show that the number of those perplexing samples in the labeled set after querying would determine the algorithm’s generalization ability.",
+      "kind": "text"
+    },
+    {
+      "id": "7f6bef9a2c5f23710db90535",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 1,
+      "text": "This leaves room for post-training modifications to the score net that may significantly improve the diffusion sampling process. Many works have been dedicated to efficient diffusion sampling with pre-trained DPMs with as few steps as possible, e.g., through improved differential equation solvers (Lu et al., 2022; Zhao et al., 2023; Xue et al., 2023), better time step selections (Xue et al., 2024), extra distillation training (Salimans & Ho, 2022; Song et al., 2023; Luo et al., 2023), etc. In this paper, we unveil an important yet missing angle to improving diffusion sampling by looking into the network architecture.",
+      "kind": "text"
+    },
+    {
+      "id": "6c13e014d763c1f303d9aed2",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 12,
+      "text": "On the other hand, the intuition behind χ2-divergence is applicable to the data marketplace applications since it effectively measures the discrepancy between the densities of different subregions in the two compared distributions. To elaborate, in practice, the buyers’ distribution is usually confined to some subregions of the overall distribution. For example, the patient’s data varies across hospitals due to different demographics (e.g., different densities in race due to different geographic locations or different densities in gender due to different specialties of the hospitals).",
+      "kind": "text"
+    },
+    {
+      "id": "621e1764254bc63de69a87dd",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "Active Learning on Interdependent Graph Data. While a plethora of studies exist on AL for i.i.d. data, only a limited amount of work addresses interdependent data like graphs. Previous methods approach AL on graphs from different perspectives, including random fields (Zhu et al., 2003; Ma et al., 2013; Ji & Han, 2012; Berberidis & Giannakis, 2018), risk minimization (Jun & Nowak, 2016; Regol et al., 2020), adversarial learning (Li et al., 2020), knowledge transfer between graphs (Hu et al., 2020) or querying cheap soft labels (Zhang et al., 2022b).",
+      "kind": "text"
+    },
+    {
+      "id": "986eebcedf186fd3d4d1e1ad",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 5,
+      "text": "Our findings then reveal that in our case, both the two heuristic NAL methods inherently amenable to query those data with yet-to-be-learned features (i.e., features that model exhibits low γj,r,l). Consequently, the NNs are enabled to sufficiently learn all types of features, and then exhibit benign overfitting even in the case where the label complexity is quite limited. To present our findings, we make the following assumptions. Condition 3.1. Suppose that:",
+      "kind": "text"
+    },
+    {
+      "id": "2c51a186285aef5db7403c1e",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 9,
+      "text": "Bao et al. (2023) points out that the design of skip concatenation plays a crucial role in achieving high-quality training. SCedit (Jiang et al., 2023) incorporates a fine-tuned nonlinear projection component within the skip connection for controllable image generation. In contrast, our Skip-Tuning does not require extra model components to the existing UNet, saving both the training and inference costs. In terms of FID evaluation, SCedit does not exhibit a substantial improvement compared to Skip-Tuning. Ma et al. (2023a) analyzes the skip connection in improving self-supervised learning as well.",
+      "kind": "text"
+    },
+    {
+      "id": "ab6155399482a95f532a7db5",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "predictor with Θ (Arora et al., 2019). Moreover, the difference between the outputs of a sufficiently wide finite-width converged NN and kernel regression with Θ is small (Arora et al., 2019). The NTK is also widely used in other settings, e.g., active learning for NNs (Hemachandra et al., 2023; Lau et al., 2024). Define NTK matrix ΘS similarly as kernel matrix KS and denote HΘ as the RKHS of Θ. 3. Distributionally Robust Data Valuation",
+      "kind": "text"
+    },
+    {
+      "id": "9d2ac2759637e11744a9984b",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 9,
+      "text": "Our paper aims at advancing the field of uncertainty estimation on interdependent data which contributes to making AI systems more reliable. By formally establishing a connection to Active Learning, we enable novel acquisition strategies in the domain of graphs to be more data efficient which in turn can help in reducing their negative environmental impact. Nonetheless, advances in the field of",
+      "kind": "text"
+    },
+    {
+      "id": "e86375735f44670df174bb51",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 16,
+      "text": "• The system of sampling dynamic: en, n0, n∗, p, |P|, ||μ1||, ||μ2||, σp. The choice of this system is to (i) avoid the cases where all sampling methods would succeed or fail simultaneously, and (ii) ensure there is a marked learning progress disparity between well-learned and yet-to-be-learned features within the initial stage. The reason to maintain these conditions is to help reveal the underlying rationale behind NAL. It’s worth noting that we also provide discussions in Appendix D.3 on the general settings beyond the specific system chosen in the main body of the work. In these broader scenarios, there might be various patterns in the learning progress of features.",
+      "kind": "text"
+    },
+    {
+      "id": "ce514227963dd1740da87990",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "We observe that while Skip-Tuning increases the score-matching losses in the pixel space, the losses in the feature space are reduced, particularly at intermediate noise levels, which coincide with the most effective range accounting for image quality improvement.",
+      "kind": "abstract"
+    },
+    {
+      "id": "54a80637e59cfc10f1c94f05",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 13,
+      "text": "The constraints C1 and C2 are to ensure that p is a valid distribution. The constraint C3 is to ensure that p is within the Q defined with ˆP. The objective is the loss of the model f on the distribution p. Therefore, we use the maximized objective ˆR(f, Q) of the QCLP to approximate the DRGE R(f, Q). Of note, the assumptions we make here, namely the availability of the large dataset and the knowledge of ε, are not the assumptions for our approach, but the assumptions for obtaining a viable evaluation metric.",
+      "kind": "text"
+    },
+    {
+      "id": "3a2878e6e90783b3b43dc21e",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 2,
+      "text": "• We empirically confirm the efficacy of epistemic US both on synthetic and real data by employing an approximation to our proposed ground-truth uncertainty that outperforms SOTA uncertainty estimators off-the-shelf. This enables future uncertainty estimators to achieve competitive AL performance by building on the principles of our work. 1Find our code at cs.cit.tum.de/daml/graph-active-learning/ 2. Background",
+      "kind": "text"
+    },
+    {
+      "id": "3a81036b7726cbb86ac76441",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 15,
+      "text": "In parallel, an active research direction is the analysis of NN under mean-field regime (Mei et al., 2018; 2019), which allows the network parameters to evolve away from the initialization, thereby enabling feature learning for various target functions (Ba et al., 2022; Suzuki et al., 2023c). Recently, Mean-Field Langevin Dynamics (MFLD) has attracted increased attention, where Gaussian noise is added to the gradient to encourage “exploration” (Mei et al., 2018; Suzuki et al., 2023b).",
+      "kind": "text"
+    },
+    {
+      "id": "14bed25c4dbd1324fbccf829",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 12,
+      "text": "Table 15. Score-matching loss in pixel and frequency space. ’LL’, ’LH,’ ’HL’, and ’HH’ represent frequency spectrum ’Approximation’, ’ Horizontal detail’, ’Vertical detail’, ’Diagonal detail’ respectively. BASELINE ρ = 0.8 (FID:3.64) (FID:1.88) LPIXEL 0.5238 0.5253 LLL 1.6160 1.6221 LLH 0.2264 0.2267 LHL 0.2258 0.2260 LHH 0.1408 0.1409 B. Details on Mean Maximum Discrepancy (MMD)",
+      "kind": "text"
+    },
+    {
+      "id": "e81cfd7ea75bd8c6d3405ad7",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 29,
+      "text": "that supt≥0 ∥ˆΘt −ˆΘ0∥F ≤ε′/dj 1/2. Assume that λmin(ΘS∪{i}) > 0, each label ∀y ∈Y, y ≤B, and each input ∀x ∈X, ∥x∥≤1. Apply gradient descent with learning rate η ≤2(λmin(ΘS∪{i}) + λmax(ΘS∪{i}))−1. Then, ∀δ ∈(0, 1), with probability at least 1 −δ, |Mi(Θ, DS) −Mi(Θt, DS)| ≤C (LNN + 1)εk + ε′/d1/2 j where C = 2n3B2 M 1 λmin(ΘS)λmin(ΘS∪{i}) + 1 λmin(ΘS)λmin( ˆΘS) 1+λmin(ΘS) λmin( ˆΘS∪{i}) and M = min(Mi(Θ, DS), Mi(Θt, DS)).",
+      "kind": "text"
+    },
+    {
+      "id": "76466300f92858f5ea89db15",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "Evidential methods like GPN (Stadler et al., 2021) disentangle epistemic and aleatoric uncertainty by outputting the parameters of a Dirichlet prior to the categorical predictive distribution. This method has shown strong performance in detecting distribution shifts. Finally, Gaussian processes on graphs, while potentially leading to strong uncertainty estimates in specific domains (Wollschläger et al., 2023), they do not disentangle aleatoric and epistemic uncertainty (Liu et al., 2020; Borovitskiy et al., 2021). 4. Benchmarking Uncertainty Sampling Approaches for Active Learning on Graphs",
+      "kind": "text"
+    },
+    {
+      "id": "6c3d1925791eb2a5d54114a8",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 45,
+      "text": "Similar to Lemma G.13 and Lemma G.15 for linearly separable data, we can also determine the scale of coefficients and inner products as follows. Proposition H.3. Under Condition C.3, the following points hold (n > n0) for ∀l ∈{1, 2}:",
+      "kind": "text"
+    },
+    {
+      "id": "d3743ff328e6b2a6978738eb",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 13,
+      "text": "Figure 12. The wavelet transformation of figures. ’LL’, ’LH,’ ’HL’, and ’HH’ represent frequency spectrum ’Approximation’, ’ Horizontal detail’, ’Vertical detail’, ’Diagonal detail’ respectively.",
+      "kind": "text"
+    },
+    {
+      "id": "84eea4b8bb10cfe40fd419f9",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 2,
+      "text": "Data valuation. We consider the supervised learning setting and denote data by x ∈X ⊆Rd. Each data has a label y ∈Y, obtained from a labeling function f ∗: X →Y (i.e., the true label for x is f ∗(x)). Denote N := {1, . . . , n} and a training dataset DN := {zj = (xj, yj)}n j=1 where {xj}n j=1 are i.i.d. sampled from the sampling distribution P defined on X. Denote S ⊆N and its corresponding dataset DS := {(xj, yj); j ∈S}.",
+      "kind": "text"
+    },
+    {
+      "id": "ea4c8ae4ffeeb05583fa4998",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 32,
+      "text": "(c) Our proposed framework versus other US strategies on Amazon Photos. 20 40 Acquired Labels 0.4 0.6 0.8 Accuracy(%) Random Ensemble Energy MC-Dropout BGCN GPN Ours (ESP) (d) Our proposed framework versus other US strategies on Amazon Computers.",
+      "kind": "text"
+    },
+    {
+      "id": "a3b75305331f914a87958f18",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 1,
+      "text": "Essential Questions 1. What is the theoretical rationale behind the success of the two query criteria-based NAL algorithms, namely uncertainty-based and diversity-based? 2. Whether and how do the two query criteria of NAL connect to each other intrinsically? 1.1. Our Contribution",
+      "kind": "text"
+    },
+    {
+      "id": "8fd2bc9ae33c6c22a8589158",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 1,
+      "text": "1. Introduction Over the past few years, Diffusion Probabilistic Models (DPMs) (Sohl-Dickstein et al., 2015; Ho et al., 2020; Song et al., 2020b) have garnered significant attention for their success in generative modeling, especially high-resolution images. A special trait of DPMs is that the training and sampling are usually decoupled. The training target is the multi-level score function of the noisy data, captured by the UNet in denoising score matching. Various sampling methods are developed based on differential equation solvers to generate new samples, enabling us to trade-off efficiency against quality (discretization error) by choosing the number of sampling steps.",
+      "kind": "text"
+    },
+    {
+      "id": "f770dd927cb3b45e0da9bf47",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 13,
+      "text": "Applicability of our definition of Q to real-world applications. For distributionally robust generalization error discussed in Sec.3 using our definition of Q to guarantee the worst model performance in buyers’/parties’ local validation distribution, we need to assume that the parties/buyers’ validation distributions are within the defined uncertainty set which might not be able to handle the case where some parties/buyers’ validation distributions are not within the set. This can be addressed by carefully choosing the reference distribution P and ε in the definition of Q. Nonetheless, Fig.5 shows that our approach still performs significantly well when this assumption is not fulfilled.",
+      "kind": "text"
+    },
+    {
+      "id": "2e23fd691cf2e3f7319b075e",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 7,
+      "text": "We provide a proof for Proposition 6.2 in Appendix A. Proposition 6.2 explains why we observe aleatoric US to be ineffective in Figure 4. It optimizes the posterior of the 0 10 20 30 Acquired Labels Accuracy (%) Random Epistemic Aleatoric Total Likelihood Full E only",
+      "kind": "text"
+    },
+    {
+      "id": "c5d06d73b744d4b203018bd0",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "Contrastingly, the strategy-free passive learning exhibits a large test error due to the inadequate learning of yet-to-be-learned features, necessitating resort to a significantly larger label complexity for a sufficient test error reduction. Experimental results validate our findings.",
+      "kind": "abstract"
+    },
+    {
+      "id": "4d1dcf166d49ea285c05be22",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 0,
+      "text": "With the incorporation of the UNet architecture, diffusion probabilistic models have become a dominant force in image generation tasks. One key design in UNet is the skip connections between the encoder and decoder blocks. Although skip connections have been shown to improve training stability and model performance, we point out that such shortcuts can be a limiting factor for the complexity of the transformation. As the sampling steps decrease, the generation process and the role of the UNet get closer to the push-forward transformations from Gaussian distribution to the target, posing a challenge for the network’s complexity.",
+      "kind": "abstract"
+    },
+    {
+      "id": "d943a9f01599982c5b4e1fc7",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 22,
+      "text": "p(x) ≤M1 and l(f(x), f ∗(x)) ≤M2) to Inequality (7). Inequality (12) is obtained from the assumption that the loss function lis L-Lipschitz continuous with respect to its first argument. Inequality (13) is obtained from the Cauchy–Schwarz inequality. Inequality (14) is obtained from the assumption that ∥Φ(x)∥H ≤M0, ∀x ∈X. We",
+      "kind": "text"
+    }
+  ],
+  "usage": {
+    "input": 16459,
+    "output": 2010,
+    "final_tokens": 1442,
+    "seconds": 16.75,
+    "load_seconds": 8.171,
+    "reasoning_tokens": 518,
+    "stages": [
+      {
+        "name": "来源分析",
+        "effort": "low",
+        "papers": [
+          "fuchsgruber24a"
+        ],
+        "input": 1902,
+        "output": 446,
+        "final_tokens": 383,
+        "seconds": 3.422,
+        "finish": "stop",
+        "template_tokens": 1902,
+        "output_limit": 1000,
+        "load_seconds": 8.171,
+        "decode_tps": 162.3174111503672,
+        "prompt_tps": 2828.9174259528636,
+        "reasoning_separated": true,
+        "reasoning_tokens": 53
+      },
+      {
+        "name": "来源分析",
+        "effort": "low",
+        "papers": [
+          "bu24a"
+        ],
+        "input": 1851,
+        "output": 373,
+        "final_tokens": 344,
+        "seconds": 2.75,
+        "finish": "stop",
+        "template_tokens": 1851,
+        "output_limit": 1000,
+        "load_seconds": 0.0,
+        "decode_tps": 160.23480429170834,
+        "prompt_tps": 4412.479856588445,
+        "reasoning_separated": true,
+        "reasoning_tokens": 19
+      },
+      {
+        "name": "来源分析",
+        "effort": "low",
+        "papers": [
+          "ma24r",
+          "lin24t"
+        ],
+        "input": 2931,
+        "output": 66,
+        "final_tokens": 23,
+        "seconds": 1.047,
+        "finish": "stop",
+        "template_tokens": 2931,
+        "output_limit": 1000,
+        "load_seconds": 0.0,
+        "decode_tps": 153.6733849518293,
+        "prompt_tps": 4811.7096426267235,
+        "reasoning_separated": true,
+        "reasoning_tokens": 33
+      },
+      {
+        "name": "跨来源合并与补缺",
+        "effort": "low",
+        "papers": [],
+        "input": 6711,
+        "output": 631,
+        "final_tokens": 613,
+        "seconds": 5.781,
+        "finish": "stop",
+        "template_tokens": 6711,
+        "output_limit": 1680,
+        "load_seconds": 0.0,
+        "decode_tps": 146.53456226986225,
+        "prompt_tps": 4603.363727469344,
+        "reasoning_separated": true,
+        "reasoning_tokens": 8
+      },
+      {
+        "name": "逐项复读",
+        "effort": "low",
+        "papers": [],
+        "input": 3064,
+        "output": 494,
+        "final_tokens": 79,
+        "seconds": 3.75,
+        "finish": "stop",
+        "template_tokens": 3064,
+        "output_limit": 3604,
+        "load_seconds": 0.0,
+        "decode_tps": 158.75407994765303,
+        "prompt_tps": 5023.988561571734,
+        "reasoning_separated": true,
+        "reasoning_tokens": 405
+      }
+    ],
+    "calls": 5,
+    "decode_tps": 156.30284852228402,
+    "finish": "stop",
+    "decisions": {
+      "e8d195866b50f5019077fd63": true,
+      "2939282c8b872f3f94bb18ad": false,
+      "b95275922e857f8bb3275936": true,
+      "744d7e0ba62414fb1b29e16c": true,
+      "7530e175681f8513c4a0374e": true,
+      "9a8212df7c6f1ec22083502e": false,
+      "0cf9c2f3dd215d1e8a3b84c9": false,
+      "61bd1d8fd137b3e8b5d41e3b": true,
+      "f9207a7c7e06c6fdb8dfffcb": true,
+      "1c113b99bc0447fc3ed4fc2d": true,
+      "9997507b7480b54efb42af84": true,
+      "1179517ba6dd5e4c19bbd351": true,
+      "712ab8d6841d5f9058ae59e9": true,
+      "86af9aad75c3763c8ed17387": true,
+      "c22d1c858681629754d0cb81": true,
+      "29658bd889186a15e6e95c7b": true
+    }
+  },
+  "rejected": [],
+  "aspects": [
+    "Compare the assumptions behind the two active learning methods",
+    "What determines which examples to label"
+  ],
+  "warnings": [],
+  "budget": {
+    "tokens": 18469,
+    "completion_tokens": 2010,
+    "max_tokens": 32768,
+    "retries": 0,
+    "calls": 8,
+    "max_calls": 64
+  },
+  "slot_plan": {
+    "question": "Compare the assumptions behind the two active learning methods. What determines which examples to label?",
+    "search": "Compare the assumptions behind the two active learning methods. What determines which examples to label?",
+    "slots": [
+      {
+        "id": "21631151bddd8eaf0452fb64",
+        "query": "Compare the assumptions behind the two active learning methods"
+      },
+      {
+        "id": "fd0cde0432228a482b859e1b",
+        "query": "What determines which examples to label"
+      }
+    ],
+    "entities": [],
+    "numeric": false,
+    "scopes": [],
+    "units": [],
+    "conditions": [],
+    "challenge": false,
+    "refocus": true,
+    "dimensions": [
+      {
+        "id": "method",
+        "label": "方法与机制",
+        "query": "Compare the assumptions behind the two active learning methods. What determines which examples to label"
+      },
+      {
+        "id": "scope",
+        "label": "前提与适用范围",
+        "query": "Compare the assumptions behind the two active learning methods. What determines which examples to label"
+      }
+    ]
+  },
+  "seconds": 45.83133019999925,
+  "local_name": "gpt-oss-20b-MXFP4",
+  "events": [
+    {
+      "node": "planner",
+      "ms": 3.695,
+      "detail": "deterministic · 5 项 · paperrank · 2 个事实检索项"
+    },
+    {
+      "node": "retrieval",
+      "ms": 0.002,
+      "detail": "仅使用项目内 7 篇文献"
+    },
+    {
+      "node": "evidence_agent",
+      "ms": 20780.866,
+      "detail": "PaperRank 与分项召回 · 28 段初筛 · 12 段入选 · 31 条候选原句"
+    }
+  ]
+}
