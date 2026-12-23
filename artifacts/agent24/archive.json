@@ -1,0 +1,50 @@
+{
+  "mode": "score-replay-only",
+  "files": [
+    {
+      "path": "reg60.jsonl.gz",
+      "sha256": "131ae78f1b9d7d8604e6ceeb9bd33e20a1445f906f383cafe423113139252885",
+      "verified": 60,
+      "arms": {
+        "matrix": {
+          "rows": 60,
+          "complete": 13
+        }
+      }
+    },
+    {
+      "path": "reg73.jsonl.gz",
+      "sha256": "a6ddf1b01375ac4104ed0140bcfb06fc04aa8ddd3a07c69b1a349e77926fb606",
+      "verified": 73,
+      "arms": {
+        "matrix": {
+          "rows": 73,
+          "complete": 17
+        }
+      }
+    },
+    {
+      "path": "heldout.jsonl.gz",
+      "sha256": "86bccb341d7279ac2632649a22c31c20ca1b1a618656809fb2f588fd30a3f471",
+      "verified": 240,
+      "arms": {
+        "v22": {
+          "rows": 60,
+          "complete": 9
+        },
+        "single": {
+          "rows": 60,
+          "complete": 6
+        },
+        "matrix": {
+          "rows": 60,
+          "complete": 12
+        },
+        "one": {
+          "rows": 60,
+          "complete": 8
+        }
+      }
+    }
+  ]
+}
