@@ -97,7 +97,19 @@ def questions(suite="legacy"):
 
 
 def prompts(suite="legacy"):
-    return [{k: r[k] for k in ("id", "topic", "paper_ids")} for r in questions(suite)]
+    if suite not in ("legacy", "extra", "all"):
+        raise ValueError("Unknown development suite")
+    rows = []
+    if suite != "extra":
+        rows.extend(read(ROOT / "eval26/dev_legacy_prompts.jsonl"))
+    if suite != "legacy":
+        rows.extend(read(SUPPLEMENT / "prompts.jsonl"))
+    if any(
+        set(r) != {"id", "topic", "paper_ids"} or len(set(r["paper_ids"])) != 3
+        for r in rows
+    ):
+        raise ValueError("Invalid development prompt")
+    return rows
 
 
 if __name__ == "__main__":

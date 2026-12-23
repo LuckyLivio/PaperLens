@@ -1,0 +1,24 @@
+{
+  "articles": 12,
+  "physical_pages": 290,
+  "blocks": 7889,
+  "questions": 24,
+  "kinds": {
+    "numeric": 10,
+    "comparison": 5,
+    "conflict": 2,
+    "survey": 3,
+    "unanswerable": 2,
+    "fact": 2
+  },
+  "zh": 7,
+  "refs": 77,
+  "table_cells": 27,
+  "calculations": 15,
+  "sha256_lf": {
+    "prompts.jsonl": "45e43f5df69c62cd951caa7bd7eaeb30a864ffed483cbba1e7b95b9e022dcd9c",
+    "papers.jsonl": "040036424f172b024beae145c46851a21e07acbabd8c0403e3874c8cfb4b1a70",
+    "questions.jsonl": "a8bdf7b333f8649770df4193a6d5d384f4af599ee41020cfded9a2a23e8df0a6",
+    "locators.jsonl": "1083649c8a28214f2d28360ea7b02ee311c4537cba38330d99f84c5765ba38c8"
+  }
+}
