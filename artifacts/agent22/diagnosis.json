@@ -1,0 +1,62 @@
+{
+  "paperrank": {
+    "mrr": 0.595,
+    "recall_at_5": 0.55,
+    "recall_at_10": 0.88333,
+    "evidence_recall": 0.88333
+  },
+  "bm25": {
+    "mrr": 0.5625,
+    "recall_at_5": 0.4,
+    "recall_at_10": 0.68333,
+    "evidence_recall": 0.71667
+  },
+  "embedding": {
+    "mrr": 0.545,
+    "recall_at_5": 0.55,
+    "recall_at_10": 0.88333,
+    "evidence_recall": 0.88333
+  },
+  "rrf": {
+    "mrr": 0.43833,
+    "recall_at_5": 0.7,
+    "recall_at_10": 0.81667,
+    "evidence_recall": 0.85
+  },
+  "rerank": {
+    "mrr": 0.64333,
+    "recall_at_5": 0.65,
+    "recall_at_10": 0.85,
+    "evidence_recall": 0.85
+  },
+  "current": {
+    "targets": 23,
+    "retrieved": 20,
+    "chosen": 14,
+    "draft": 10,
+    "kept": 1,
+    "not_retrieved": 3,
+    "not_selected": 6,
+    "omitted": 4,
+    "extra_matches": 0,
+    "removed": 9,
+    "unlinked_answer": 3,
+    "complete_draft": 1,
+    "complete_kept": 0
+  },
+  "oracle": {
+    "targets": 23,
+    "retrieved": 23,
+    "chosen": 23,
+    "draft": 17,
+    "kept": 2,
+    "not_retrieved": 0,
+    "not_selected": 0,
+    "omitted": 6,
+    "extra_matches": 0,
+    "removed": 15,
+    "unlinked_answer": 0,
+    "complete_draft": 5,
+    "complete_kept": 1
+  }
+}
