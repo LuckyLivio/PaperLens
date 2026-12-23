@@ -107,6 +107,11 @@ def rank(plan, papers, by_paper, policy):
         )
         chosen = result.choose(limit=policy.top)
         trace = result.trace()
+        # Compact, lossless orders for the trained head and its controls. IDs only, no text.
+        trace["pool"] = [row["id"] for row in result.rows]
+        trace["orders_full"] = {
+            name: [int(i) for i in order] for name, order in result.orders.items()
+        }
         trace["encoder"] = index.model.timing()
         trace["seconds"] = round(perf_counter() - start, 4)
     return chosen, trace

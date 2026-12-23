@@ -41,7 +41,7 @@ def harmonic(counts):
     return np.divide(
         2 * tp * hit,
         denom,
-        out=np.where((gold > 0) & (total > 0), 0.0, np.nan),
+        out=np.where(gold > 0, 0.0, np.nan),
         where=denom > 0,
     )
 
