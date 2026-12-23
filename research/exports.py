@@ -85,16 +85,21 @@ def blocks(project):
                 label = "人工修订"
             verdict = STATUS[item["status"]]
             if item["status"] == "supported":
-                verdict = {"extract": "引文已核对", "model": "自动核验通过", "calculation": "原表复算通过"}.get(
-                    item["origin"], verdict
-                )
+                verdict = {
+                    "extract": "引文已核对",
+                    "model": "自动核验通过",
+                    "calculation": "原表复算通过",
+                }.get(item["origin"], verdict)
             yield "h3", item["title"] + " · " + label + " · " + verdict
             yield "p", item["text"] + " " + " ".join(f"[{eid}]" for eid in labels_for_item)
             if item["origin"] == "model" and re.search(r"\bPaper [A-Z]\b", item["text"]):
                 ordered = dict.fromkeys(evidence.get(eid, {}).get("paper_id") for eid in refs(item))
-                yield "note", " · ".join(
-                    f"Paper {chr(65+i)} → {names.get(pid, '未知来源')} {papers.get(pid, {}).get('title', '')}"
-                    for i, pid in enumerate(ordered)
+                yield (
+                    "note",
+                    " · ".join(
+                        f"Paper {chr(65 + i)} → {names.get(pid, '未知来源')} {papers.get(pid, {}).get('title', '')}"
+                        for i, pid in enumerate(ordered)
+                    ),
                 )
             yield "note", item["reason"] + " · " + item["scope"] + " · " + identity(item)
     if matrix := project.get("matrix"):
@@ -104,7 +109,7 @@ def blocks(project):
             where = names.get(cell["paper_id"], "来源已变更")
             state = {"extract": "原句定位", **STATUS}.get(cell["status"], "待核验")
             links = " ".join(f"[{cite(v)}]" for v in cell["evidence_ids"])
-            yield "p", f'{where} · {dims[cell["dimension"]]} · {state} {links}'
+            yield "p", f"{where} · {dims[cell['dimension']]} · {state} {links}"
     if project.get("warnings"):
         yield "h2", "检索与核验限制"
         for warning in dict.fromkeys(project["warnings"]):
@@ -248,6 +253,24 @@ def csv_bytes(project):
         add("section", row, text=row["title"], claim_ids=" ".join(row["claim_ids"]))
     for row in project.get("insights", []):
         add("insight", row, evidence_ids=" ".join(refs(row)), facet=row["title"])
+    if matrix := project.get("matrix"):
+        labels = {d["id"]: d["label"] for d in matrix["dimensions"]}
+        add(
+            "matrix",
+            matrix,
+            text=matrix["assessment"],
+            facet=matrix["lead_dimension"],
+            claim_ids=" ".join(matrix["leads"]),
+        )
+        for cell in matrix["cells"]:
+            add(
+                "cell",
+                cell,
+                facet=cell["dimension"],
+                label=labels[cell["dimension"]],
+                claim_ids=" ".join(cell["claim_ids"]),
+                evidence_ids=" ".join(cell["evidence_ids"]),
+            )
     for row in project.get("claims", []):
         add("claim", row, evidence_ids=" ".join(refs(row)))
     for row in project.get("evidence", []):

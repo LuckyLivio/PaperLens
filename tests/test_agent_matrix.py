@@ -173,6 +173,17 @@ def test_export_and_detach(monkeypatch):
     p.update(matrix_report.materialize(PLAN, DOCS, items, CARDS))
     labels = [v for k, v in exports.blocks(p) if k == "h2"]
     assert any("证据矩阵" in v for v in labels)
+    import csv
+    import io
+
+    rows = list(csv.DictReader(io.StringIO(exports.csv_bytes(p).decode("utf-8-sig"))))
+    cells = [x for x in rows if x["type"] == "cell"]
+    assert len(cells) == len(p["matrix"]["cells"])
+    assert next(x for x in rows if x["type"] == "matrix")["claim_ids"].split() == p["matrix"]["leads"]
+    for row, cell in zip(cells, p["matrix"]["cells"], strict=True):
+        assert row["facet"] == cell["dimension"] and row["label"]
+        assert row["claim_ids"].split() == cell["claim_ids"]
+        assert row["evidence_ids"].split() == cell["evidence_ids"]
     api.detach(p, "a")
     assert not p.get("matrix")
     assert all("a" not in x["dependencies"] for x in p["insights"])

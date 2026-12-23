@@ -13,7 +13,17 @@ try {
         if ($LASTEXITCODE) { throw 'Local database unavailable. See .local/postgres.log.' }
     }
     foreach ($ui in 'frontend','studio') {
-        if (!(Test-Path "$ui\dist\index.html")) {
+        $built = Get-Item -LiteralPath "$ui\dist\index.html" -ErrorAction SilentlyContinue
+        $stale = $false
+        if ($built -and !$NoBuild) {
+            $sources = @(Get-ChildItem -LiteralPath "$ui\src" -Recurse -File)
+            $sources += @(Get-ChildItem -LiteralPath $ui -File | Where-Object {
+                $_.Name -match '^(index\.html|package(-lock)?\.json|vite\.config\..+|tsconfig.*\.json)$'
+            })
+            $stale = [bool]($sources | Where-Object { $_.LastWriteTimeUtc -gt $built.LastWriteTimeUtc } |
+                Select-Object -First 1)
+        }
+        if (!$built -or $stale) {
             if ($NoBuild) { throw "$ui requires npm ci and npm run build." }
             Push-Location $ui
             try {
