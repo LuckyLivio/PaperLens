@@ -1,0 +1,9 @@
+{
+  "general_eval/challenge_papers.jsonl": "8e2e293e23d70e08715eb8df8c89c53184f52eecf0427240ee26ee3d20cafa86",
+  "general_eval/challenge.jsonl": "8b5dfbc5a2877a8775e88fab382a959ea39568b1f491c9e6fe631e143179c35b",
+  "general_eval/review_dev.py": "7362d59a41fa37e6bfa8715371fbe8c07a0a9bcf63b7d0272e2e7a1caf9c172f",
+  "general_eval/review_challenge.py": "37c56a227601dcbd5cd0a64053e046d4700ab75c638dc5165befca1dacc8143b",
+  "general_eval/review_protocol.md": "5b50470bbb12e44b3b2e16f39f2e357a8d55cdd2c4798659487ab85c2a4af820",
+  "research/review.py": "06e417114dd6daac4179bb8e1a6c5d802540c311a4d6abe2da355057f06c183d",
+  "artifacts/agent21/freeze.json": "91024735bf891a36ff6e0cc67ca9126fcdbab053189c62a955d4f4873aa898d0"
+}
