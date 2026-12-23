@@ -29,10 +29,7 @@ def characters(page):
 
 def clip(lines, rect):
     left, top, right, bottom = rect
-    selected = (
-        "".join(c for x, y, c in line if left <= x < right and top <= y < bottom)
-        for line in lines
-    )
+    selected = ("".join(c for x, y, c in line if left <= x < right and top <= y < bottom) for line in lines)
     return " ".join(unicodedata.normalize("NFKC", " ".join(selected)).split())
 
 
@@ -49,13 +46,9 @@ def read_grid(lines, g):
     labels, header_boxes = [], []
     for col, (left, right) in enumerate(bounds):
         grouped = [
-            (g.columns[a], top, g.columns[b], bottom)
-            for a, b, top, bottom in g.groups
-            if a <= col < b
+            (g.columns[a], top, g.columns[b], bottom) for a, b, top, bottom in g.groups if a <= col < b
         ]
-        y0, y1 = next(
-            ((top, bottom) for a, b, top, bottom in g.header_bands if a <= col < b), g.head
-        )
+        y0, y1 = next(((top, bottom) for a, b, top, bottom in g.header_bands if a <= col < b), g.head)
         grouped.append((left, y0, right, y1))
         header_boxes.append(grouped)
         labels.append(" / ".join(label for rect in grouped if (label := clip(lines, rect))))
@@ -73,15 +66,18 @@ def read_grid(lines, g):
         rows.append([clip(lines, rect) for rect in locations])
     i = 0
     for block, n in g.blocks:
-        yield block, {
-            "page": g.page,
-            "caption": caption,
-            "labels": labels,
-            "header_boxes": header_boxes,
-            "rows": rows[i : i + n],
-            "boxes": boxes[i : i + n],
-            "row_offset": i,
-        }
+        yield (
+            block,
+            {
+                "page": g.page,
+                "caption": caption,
+                "labels": labels,
+                "header_boxes": header_boxes,
+                "rows": rows[i : i + n],
+                "boxes": boxes[i : i + n],
+                "row_offset": i,
+            },
+        )
         i += n
 
 
@@ -105,6 +101,5 @@ def read_tables(pid):
 def linearize(table):
     # Explicit delimiters survive strong_answer.safe(), which folds whitespace.
     return " || ".join(
-        [table["caption"], " | ".join(table["labels"])]
-        + [" | ".join(values) for values in table["rows"]]
+        [table["caption"], " | ".join(table["labels"])] + [" | ".join(values) for values in table["rows"]]
     )

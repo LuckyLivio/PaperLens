@@ -1,4 +1,5 @@
 """Instrument the original 2.5 closed-pool pipeline, then inject B before the matrix cut."""
+
 import argparse
 import sqlite3
 from pathlib import Path
@@ -22,10 +23,16 @@ def isolate_vectors():
     if not path.exists():
         original = Path(ranking.CACHE) / "rank-vectors.sqlite3"
         if original.exists():
-            with sqlite3.connect(original.as_uri() + "?mode=ro", uri=True) as src, sqlite3.connect(path) as dst:
+            with (
+                sqlite3.connect(original.as_uri() + "?mode=ro", uri=True) as src,
+                sqlite3.connect(path) as dst,
+            ):
                 src.backup(dst)
     ranking.stable.encoder = create_encoder(
-        ranking.stable._metadata(), ranking.stable.model_dir, ranking.EMBED, cache_file=path
+        ranking.stable._metadata(),
+        ranking.stable.model_dir,
+        ranking.EMBED,
+        cache_file=path,
     )
     ranking.stable.encoder.batch_size = 12
 
@@ -56,34 +63,55 @@ def replay(base, docs, pool, position):
     expanded = reading25.allocate(plan, short, pool, "core")
     # Inject only unmodified PDF source material. Existing candidates retain
     # their position. The downstream selectors have no gold identity signal.
-    injected = [x for x in api.cards(base["id"], "retrieval") if x["id"] not in set(ids(blocks))]
-    b, _, warnings_b = candidate(plan, docs, blocks+injected, raw) if injected else (short, [], [])
+    injected = [
+        x for x in api.cards(base["id"], "retrieval") if x["id"] not in set(ids(blocks))
+    ]
+    b, _, warnings_b = (
+        candidate(plan, docs, blocks + injected, raw) if injected else (short, [], [])
+    )
     if warnings_b:
         raise RuntimeError(warnings_b)
-    return dict(
-        id=base["id"], matched=ids(short) == ids(base["seed"]),
-        bm25=[position[i] for i in ids(bm25)], qwen=[position[i] for i in ids(dense)],
-        paperrank=[position[i] for i in ids(ranked)], lexical_dense=ids(unreranked),
-        slot_cross=ids(raw), matrix_candidates=ids(blocks), sentence_candidates=sentence_ids,
-        seed=ids(short), expanded=ids(expanded), oracle_added=ids(injected), oracle_seed=ids(b),
-        seconds=perf_counter()-t, device_MiB=rt.vram()[0], warnings=warnings+warnings_b,
-    )
+    return {
+        "id": base["id"],
+        "matched": ids(short) == ids(base["seed"]),
+        "bm25": [position[i] for i in ids(bm25)],
+        "qwen": [position[i] for i in ids(dense)],
+        "paperrank": [position[i] for i in ids(ranked)],
+        "lexical_dense": ids(unreranked),
+        "slot_cross": ids(raw),
+        "matrix_candidates": ids(blocks),
+        "sentence_candidates": sentence_ids,
+        "seed": ids(short),
+        "expanded": ids(expanded),
+        "oracle_added": ids(injected),
+        "oracle_seed": ids(b),
+        "seconds": perf_counter() - t,
+        "device_MiB": rt.vram()[0],
+        "warnings": warnings + warnings_b,
+    }
 
 
 def run(resume=False, tag="26-R01"):
     path = HISTORY / "heldout-retrieve.jsonl.gz"
     data = read(path)
     pool = list(api._pool().values())
-    docs = [dict(id=p["id"], title=p["title"]) for p in api.sealed_rows("papers.jsonl")]
+    docs = [
+        {"id": p["id"], "title": p["title"]} for p in api.sealed_rows("papers.jsonl")
+    ]
     position = {x["id"]: i for i, x in enumerate(pool)}
     assert len(position) == 3141 and len(data) == 65
     isolate_vectors()
-    config = dict(
-        split="diagnosis", source=sha(path), order="eval25.heldout.papers.jsonl",
-        reranker="Qwen3-Reranker-0.6B@e61197e", encoder=ranking.stable.encoder.revision,
-        weights=sha(ROOT/"artifacts/v2/models/selected_random_only.pt"),
-        model="V2-B CPU / Qwen BF16 CUDA", index="full pool", seed=17,
-    )
+    config = {
+        "split": "diagnosis",
+        "source": sha(path),
+        "order": "eval25.heldout.papers.jsonl",
+        "reranker": "Qwen3-Reranker-0.6B@e61197e",
+        "encoder": ranking.stable.encoder.revision,
+        "weights": sha(ROOT / "artifacts/v2/models/selected_random_only.pt"),
+        "model": "V2-B CPU / Qwen BF16 CUDA",
+        "index": "full pool",
+        "seed": 17,
+    }
     with experiment(tag, [x["id"] for x in data], config, resume=resume) as (n, save):
         for base in data[n:]:
             row = replay(base, docs, pool, position)

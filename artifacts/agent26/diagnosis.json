@@ -1,0 +1,819 @@
+{
+  "source": "e15c5233aefde7f21b6a1f40ccbb90253bcd280526113f27b8e9bb90cd8d0096",
+  "replay": "afedff1b4f292388c1a98d50206c33c2b0a61d61e29855f2be98d8eecf1d6e1d",
+  "matched": 65,
+  "losses": {
+    "no_lexical_match": 25,
+    "context_missing": 38,
+    "published": 64,
+    "wrong_link": 23,
+    "checker": 28,
+    "no_parsed_assertion": 4
+  },
+  "causes": {
+    "原文可查，但语义支持未达到阈值": 10,
+    "设备、数据集、子任务或实验范围缺少依据": 3,
+    "逐句复读无法确认引文切题且支持全部陈述": 4,
+    "测量值与单位无法同时对应": 6,
+    "数值、范围或单位无法与引用对齐": 3,
+    "陈述省略了原文的不确定性": 1,
+    "独立蕴涵模型提示可能矛盾，需对照条件": 1
+  },
+  "failure": {
+    "retrieval": 23,
+    "answer": 17,
+    "pass": 16,
+    "abstention": 6,
+    "citation": 2,
+    "conflict": 1
+  },
+  "lexical": {
+    "all": [
+      {
+        "stage": "reference",
+        "count": 182,
+        "denominator": 182,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 182,
+        "denominator": 182,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 182,
+        "denominator": 182,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 182,
+        "denominator": 182,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 98,
+        "denominator": 182,
+        "rate": 0.5384615384615384,
+        "lost": 84,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 128,
+        "denominator": 182,
+        "rate": 0.7032967032967034,
+        "lost": 0,
+        "recovered": 30
+      },
+      {
+        "stage": "seed",
+        "count": 107,
+        "denominator": 182,
+        "rate": 0.5879120879120879,
+        "lost": 21,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 144,
+        "denominator": 182,
+        "rate": 0.7912087912087912,
+        "lost": 0,
+        "recovered": 37
+      },
+      {
+        "stage": "context",
+        "count": 144,
+        "denominator": 182,
+        "rate": 0.7912087912087912,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 92,
+        "denominator": 182,
+        "rate": 0.5054945054945055,
+        "lost": 52,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 64,
+        "denominator": 182,
+        "rate": 0.3516483516483517,
+        "lost": 28,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 64,
+        "denominator": 182,
+        "rate": 0.3516483516483517,
+        "lost": 0,
+        "recovered": 0
+      }
+    ],
+    "table": [
+      {
+        "stage": "reference",
+        "count": 28,
+        "denominator": 28,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 28,
+        "denominator": 28,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 28,
+        "denominator": 28,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 28,
+        "denominator": 28,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 10,
+        "denominator": 28,
+        "rate": 0.35714285714285715,
+        "lost": 18,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 10,
+        "denominator": 28,
+        "rate": 0.35714285714285715,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "seed",
+        "count": 10,
+        "denominator": 28,
+        "rate": 0.35714285714285715,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 22,
+        "denominator": 28,
+        "rate": 0.7857142857142857,
+        "lost": 0,
+        "recovered": 12
+      },
+      {
+        "stage": "context",
+        "count": 22,
+        "denominator": 28,
+        "rate": 0.7857142857142857,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 12,
+        "denominator": 28,
+        "rate": 0.42857142857142855,
+        "lost": 10,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 1,
+        "denominator": 28,
+        "rate": 0.03571428571428571,
+        "lost": 11,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 1,
+        "denominator": 28,
+        "rate": 0.03571428571428571,
+        "lost": 0,
+        "recovered": 0
+      }
+    ],
+    "comparison": [
+      {
+        "stage": "reference",
+        "count": 43,
+        "denominator": 43,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 43,
+        "denominator": 43,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 43,
+        "denominator": 43,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 43,
+        "denominator": 43,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 29,
+        "denominator": 43,
+        "rate": 0.6744186046511628,
+        "lost": 14,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 35,
+        "denominator": 43,
+        "rate": 0.813953488372093,
+        "lost": 0,
+        "recovered": 6
+      },
+      {
+        "stage": "seed",
+        "count": 31,
+        "denominator": 43,
+        "rate": 0.7209302325581395,
+        "lost": 4,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 35,
+        "denominator": 43,
+        "rate": 0.813953488372093,
+        "lost": 0,
+        "recovered": 4
+      },
+      {
+        "stage": "context",
+        "count": 35,
+        "denominator": 43,
+        "rate": 0.813953488372093,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 26,
+        "denominator": 43,
+        "rate": 0.6046511627906976,
+        "lost": 9,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 17,
+        "denominator": 43,
+        "rate": 0.3953488372093023,
+        "lost": 9,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 17,
+        "denominator": 43,
+        "rate": 0.3953488372093023,
+        "lost": 0,
+        "recovered": 0
+      }
+    ],
+    "conflict": [
+      {
+        "stage": "reference",
+        "count": 26,
+        "denominator": 26,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 26,
+        "denominator": 26,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 26,
+        "denominator": 26,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 26,
+        "denominator": 26,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 14,
+        "denominator": 26,
+        "rate": 0.5384615384615384,
+        "lost": 12,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 20,
+        "denominator": 26,
+        "rate": 0.7692307692307693,
+        "lost": 0,
+        "recovered": 6
+      },
+      {
+        "stage": "seed",
+        "count": 15,
+        "denominator": 26,
+        "rate": 0.5769230769230769,
+        "lost": 5,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 18,
+        "denominator": 26,
+        "rate": 0.6923076923076923,
+        "lost": 0,
+        "recovered": 3
+      },
+      {
+        "stage": "context",
+        "count": 18,
+        "denominator": 26,
+        "rate": 0.6923076923076923,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 12,
+        "denominator": 26,
+        "rate": 0.46153846153846156,
+        "lost": 6,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 10,
+        "denominator": 26,
+        "rate": 0.38461538461538464,
+        "lost": 2,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 10,
+        "denominator": 26,
+        "rate": 0.38461538461538464,
+        "lost": 0,
+        "recovered": 0
+      }
+    ],
+    "fact": [
+      {
+        "stage": "reference",
+        "count": 25,
+        "denominator": 25,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 25,
+        "denominator": 25,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 25,
+        "denominator": 25,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 25,
+        "denominator": 25,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 19,
+        "denominator": 25,
+        "rate": 0.76,
+        "lost": 6,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 22,
+        "denominator": 25,
+        "rate": 0.88,
+        "lost": 0,
+        "recovered": 3
+      },
+      {
+        "stage": "seed",
+        "count": 21,
+        "denominator": 25,
+        "rate": 0.84,
+        "lost": 1,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 22,
+        "denominator": 25,
+        "rate": 0.88,
+        "lost": 0,
+        "recovered": 1
+      },
+      {
+        "stage": "context",
+        "count": 22,
+        "denominator": 25,
+        "rate": 0.88,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 15,
+        "denominator": 25,
+        "rate": 0.6,
+        "lost": 7,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 13,
+        "denominator": 25,
+        "rate": 0.52,
+        "lost": 2,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 13,
+        "denominator": 25,
+        "rate": 0.52,
+        "lost": 0,
+        "recovered": 0
+      }
+    ],
+    "numeric": [
+      {
+        "stage": "reference",
+        "count": 32,
+        "denominator": 32,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 32,
+        "denominator": 32,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 32,
+        "denominator": 32,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 32,
+        "denominator": 32,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 14,
+        "denominator": 32,
+        "rate": 0.4375,
+        "lost": 18,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 14,
+        "denominator": 32,
+        "rate": 0.4375,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "seed",
+        "count": 14,
+        "denominator": 32,
+        "rate": 0.4375,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 26,
+        "denominator": 32,
+        "rate": 0.8125,
+        "lost": 0,
+        "recovered": 12
+      },
+      {
+        "stage": "context",
+        "count": 26,
+        "denominator": 32,
+        "rate": 0.8125,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 16,
+        "denominator": 32,
+        "rate": 0.5,
+        "lost": 10,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 4,
+        "denominator": 32,
+        "rate": 0.125,
+        "lost": 12,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 4,
+        "denominator": 32,
+        "rate": 0.125,
+        "lost": 0,
+        "recovered": 0
+      }
+    ],
+    "survey": [
+      {
+        "stage": "reference",
+        "count": 56,
+        "denominator": 56,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "pdf",
+        "count": 56,
+        "denominator": 56,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "chunk",
+        "count": 56,
+        "denominator": 56,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "full_pool",
+        "count": 56,
+        "denominator": 56,
+        "rate": 1.0,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "slot_cross",
+        "count": 22,
+        "denominator": 56,
+        "rate": 0.39285714285714285,
+        "lost": 34,
+        "recovered": 0
+      },
+      {
+        "stage": "matrix_candidates",
+        "count": 37,
+        "denominator": 56,
+        "rate": 0.6607142857142857,
+        "lost": 0,
+        "recovered": 15
+      },
+      {
+        "stage": "seed",
+        "count": 26,
+        "denominator": 56,
+        "rate": 0.4642857142857143,
+        "lost": 11,
+        "recovered": 0
+      },
+      {
+        "stage": "expanded",
+        "count": 43,
+        "denominator": 56,
+        "rate": 0.7678571428571429,
+        "lost": 0,
+        "recovered": 17
+      },
+      {
+        "stage": "context",
+        "count": 43,
+        "denominator": 56,
+        "rate": 0.7678571428571429,
+        "lost": 0,
+        "recovered": 0
+      },
+      {
+        "stage": "draft_cited",
+        "count": 23,
+        "denominator": 56,
+        "rate": 0.4107142857142857,
+        "lost": 20,
+        "recovered": 0
+      },
+      {
+        "stage": "verified_cited",
+        "count": 20,
+        "denominator": 56,
+        "rate": 0.35714285714285715,
+        "lost": 3,
+        "recovered": 0
+      },
+      {
+        "stage": "published_cited",
+        "count": 20,
+        "denominator": 56,
+        "rate": 0.35714285714285715,
+        "lost": 0,
+        "recovered": 0
+      }
+    ]
+  },
+  "layout": {
+    "same_block_context": 10,
+    "context_blocks_complete": 22
+  },
+  "context": {
+    "contexts": 2678,
+    "annotated_contexts": 108,
+    "unmarked_contexts": 2570
+  },
+  "retrieval": {
+    "bm25": {
+      "mrr": 0.4283624991340476,
+      "R@5": 0.3705357142857143,
+      "nDCG@5": 0.31678146519792766,
+      "R@10": 0.4449404761904762,
+      "nDCG@10": 0.34494614359852865,
+      "R@20": 0.5625,
+      "nDCG@20": 0.3815165325996156
+    },
+    "qwen": {
+      "mrr": 0.3229993687707143,
+      "R@5": 0.23958333333333331,
+      "nDCG@5": 0.19940128367544568,
+      "R@10": 0.3630952380952381,
+      "nDCG@10": 0.2514997633026264,
+      "R@20": 0.5669642857142857,
+      "nDCG@20": 0.31664095608798387
+    },
+    "paperrank": {
+      "mrr": 0.3199264960327136,
+      "R@5": 0.25595238095238093,
+      "nDCG@5": 0.20140215522787064,
+      "R@10": 0.39732142857142855,
+      "nDCG@10": 0.2598042417246661,
+      "R@20": 0.5654761904761905,
+      "nDCG@20": 0.3176730669800576
+    },
+    "lexical_dense": {
+      "mrr": 0.3494427695320552,
+      "R@5": 0.30357142857142855,
+      "nDCG@5": 0.25661545759953286,
+      "R@10": 0.4836309523809524,
+      "nDCG@10": 0.3285256538205776,
+      "R@20": 0.5461309523809523,
+      "nDCG@20": 0.349924189629602
+    },
+    "slot_cross": {
+      "mrr": 0.45989229024943307,
+      "R@5": 0.39583333333333337,
+      "nDCG@5": 0.350445233140518,
+      "R@10": 0.5357142857142857,
+      "nDCG@10": 0.4137108709200502,
+      "R@20": 0.550595238095238,
+      "nDCG@20": 0.41902962272183786
+    },
+    "matrix_candidates": {
+      "mrr": 0.46536940214682365,
+      "R@5": 0.39583333333333337,
+      "nDCG@5": 0.350445233140518,
+      "R@10": 0.5357142857142857,
+      "nDCG@10": 0.4137108709200502,
+      "R@20": 0.6488095238095238,
+      "nDCG@20": 0.44938209829356024
+    },
+    "sentence_candidates": {
+      "mrr": 0.4457014537606643,
+      "R@5": 0.35416666666666663,
+      "nDCG@5": 0.3117550615153447,
+      "R@10": 0.4494047619047619,
+      "nDCG@10": 0.35737001191106704,
+      "R@20": 0.5744047619047619,
+      "nDCG@20": 0.3960834126569597
+    },
+    "seed": {
+      "mrr": 0.5056908369408369,
+      "R@5": 0.4404761904761905,
+      "nDCG@5": 0.3957647816544204,
+      "R@10": 0.5803571428571429,
+      "nDCG@10": 0.45487597844837063,
+      "R@20": 0.5952380952380952,
+      "nDCG@20": 0.4594781035733812
+    },
+    "expanded": {
+      "mrr": 0.5114483644374949,
+      "R@5": 0.4404761904761905,
+      "nDCG@5": 0.3957647816544204,
+      "R@10": 0.5803571428571429,
+      "nDCG@10": 0.45487597844837063,
+      "R@20": 0.6398809523809524,
+      "nDCG@20": 0.4757557352004761
+    },
+    "context": {
+      "mrr": 0.5114483644374949,
+      "R@5": 0.4404761904761905,
+      "nDCG@5": 0.3957647816544204,
+      "R@10": 0.5803571428571429,
+      "nDCG@10": 0.45487597844837063,
+      "R@20": 0.6398809523809524,
+      "nDCG@20": 0.4757557352004761
+    }
+  }
+}

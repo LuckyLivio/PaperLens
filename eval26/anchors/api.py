@@ -41,15 +41,15 @@ def _pool():
             origin = key(pid, page, text)
             occurrence = occurrences[origin]
             occurrences[origin] += 1
-            pool[pid, i] = dict(
-                id=key(origin, occurrence) if occurrence else origin,
-                paper_id=pid,
-                version=1,
-                publisher_excerpt=True,
-                page=page,
-                text=text,
-                kind=block["kind"],
-            )
+            pool[pid, i] = {
+                "id": key(origin, occurrence) if occurrence else origin,
+                "paper_id": pid,
+                "version": 1,
+                "publisher_excerpt": True,
+                "page": page,
+                "text": text,
+                "kind": block["kind"],
+            }
     if len({r["id"] for r in pool.values()}) != len(pool) or len(pool) != 3141:
         raise ValueError("Unexpected source identity or count")
     return pool
@@ -116,8 +116,6 @@ def rendered(qid: str) -> list[dict]:
     tables = {o["paper_id"] for o in _locations()[qid] if "table" in o}
     pool = _pool()
     layouts = {
-        pool[pid, i]["id"]: linearize(table)
-        for pid in tables
-        for i, table in read_tables(pid).items()
+        pool[pid, i]["id"]: linearize(table) for pid in tables for i, table in read_tables(pid).items()
     }
     return [row | {"text": layouts.get(row["id"], row["text"])} for row in view]

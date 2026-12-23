@@ -1,4 +1,5 @@
 """Append-only local journals. Write each observation before advancing the cursor."""
+
 from __future__ import annotations
 
 import gzip
@@ -8,7 +9,7 @@ import os
 import re
 import subprocess
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -22,7 +23,9 @@ for folder in (LOCAL, OUT):
 
 def read(path):
     path = Path(path)
-    with (gzip.open if path.suffix == ".gz" else open)(path, "rt", encoding="utf-8-sig") as source:
+    with (gzip.open if path.suffix == ".gz" else open)(
+        path, "rt", encoding="utf-8-sig"
+    ) as source:
         return [json.loads(line) for line in source if line.strip()]
 
 
@@ -36,12 +39,19 @@ def sha(path):
 
 
 def revision():
-    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
 
 
 def event(tag, status, **details):
-    line = dict(id=tag, utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                git=revision(), status=status, **details)
+    line = dict(
+        id=tag,
+        utc=datetime.now(UTC).isoformat(timespec="seconds"),
+        git=revision(),
+        status=status,
+        **details,
+    )
     with LOG.open("a", encoding="utf8", newline="\n") as stream:
         print(pack(line), file=stream, flush=True)
 
@@ -68,31 +78,63 @@ def experiment(tag, keys, config, *, resume=False, archive=True):
             out.write(pack(meta))
     prior = read(journal) if journal.exists() else []
     done = [x["id"] for x in prior]
-    if done != keys[:len(done)]:
+    if done != keys[: len(done)]:
         raise ValueError("Journal is not a valid prefix")
     started = perf_counter()
-    event(tag, "resume" if resume else "start", n=len(keys), prefix=len(prior), config=config)
+    event(
+        tag,
+        "resume" if resume else "start",
+        n=len(keys),
+        prefix=len(prior),
+        config=config,
+    )
     try:
         with journal.open("a" if resume else "x", encoding="utf8", newline="\n") as f:
+
             def save(row):
                 if row["id"] != keys[len(done)]:
                     raise ValueError("Question order changed")
                 print(pack(row), file=f, flush=True)
                 os.fsync(f.fileno())
                 done.append(row["id"])
-                print(tag, len(done), "/", len(keys), row["id"], round(row.get("seconds", 0), 2),
-                      row.get("device_MiB", ""), row.get("warnings", []), flush=True)
+                print(
+                    tag,
+                    len(done),
+                    "/",
+                    len(keys),
+                    row["id"],
+                    round(row.get("seconds", 0), 2),
+                    row.get("device_MiB", ""),
+                    row.get("warnings", []),
+                    flush=True,
+                )
+
             yield len(prior), save
         if done != keys:
             raise RuntimeError("Unfinished run")
         if archive:
             with result.open("xb") as stream:
-                stream.write(gzip.compress(journal.read_bytes(), compresslevel=6, mtime=0))
+                stream.write(
+                    gzip.compress(journal.read_bytes(), compresslevel=6, mtime=0)
+                )
         records = read(journal)
-        event(tag, "completed", n=len(done), wall_s=round(perf_counter()-started, 3),
-              max_device_sample_MiB=max((r.get("device_MiB", 0) for r in records), default=0),
-              journal_sha256=sha(journal), archive_sha256=sha(result) if archive else None)
+        event(
+            tag,
+            "completed",
+            n=len(done),
+            wall_s=round(perf_counter() - started, 3),
+            max_device_sample_MiB=max(
+                (r.get("device_MiB", 0) for r in records), default=0
+            ),
+            journal_sha256=sha(journal),
+            archive_sha256=sha(result) if archive else None,
+        )
     except BaseException as error:
-        event(tag, "interrupted", n=len(done), wall_s=round(perf_counter()-started, 3),
-              error=type(error).__name__)
+        event(
+            tag,
+            "interrupted",
+            n=len(done),
+            wall_s=round(perf_counter() - started, 3),
+            error=type(error).__name__,
+        )
         raise
