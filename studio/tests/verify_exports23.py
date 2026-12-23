@@ -71,18 +71,21 @@ def verify_csv(data, p):
         ),
         "Wrong CSV run IDs",
     )
-    matrix = p["matrix"]
-    dims = {d["id"]: d["label"] for d in matrix["dimensions"]}
+    matrix = p.get("matrix") or {}
+    dims = {d["id"]: d["label"] for d in matrix.get("dimensions", [])}
     roots = [r for r in rows if r["type"] == "matrix"]
-    require(
-        len(roots) == 1 and roots[0]["id"] == matrix["id"],
-        "Missing or ambiguous matrix row",
-    )
-    require(roots[0]["claim_ids"].split() == matrix["leads"], "Wrong matrix leads")
-    require(roots[0]["facet"] == matrix["lead_dimension"], "Wrong comparison dimension")
+    if matrix:
+        require(
+            len(roots) == 1 and roots[0]["id"] == matrix["id"],
+            "Missing or ambiguous matrix row",
+        )
+        require(roots[0]["claim_ids"].split() == matrix["leads"], "Wrong matrix leads")
+        require(roots[0]["facet"] == matrix["lead_dimension"], "Wrong comparison dimension")
+    else:
+        require(not roots, "Unexpected matrix in table fallback")
     cells = [r for r in rows if r["type"] == "cell"]
-    require(len(cells) == len(matrix["cells"]), "Wrong matrix cell count")
-    for c in matrix["cells"]:
+    require(len(cells) == len(matrix.get("cells", [])), "Wrong matrix cell count")
+    for c in matrix.get("cells", []):
         row = next(r for r in cells if r["id"] == c["id"])
         require(
             row["facet"] == c["dimension"] and row["label"] == dims[c["dimension"]],
@@ -115,27 +118,34 @@ def verify_csv(data, p):
 
 
 def verify(kind, data, p, version="23"):
+    matrix = p.get("matrix") or {}
+    if not matrix:
+        require(
+            version == "25" and (p.get("strong") or {}).get("status") == "fallback",
+            "Missing evidence matrix outside explicit fallback",
+        )
     if kind == "csv":
         return verify_csv(data, p)
     text, counts = report_text(kind, data)
     body = "".join(text.split())
-    required = [
-        "PaperLensAgent2." + version[-1],
-        "证据矩阵",
-        p["id"],
-        p["run_id"],
-        p["matrix"]["id"],
-    ]
+    headers = ["PaperLensAgent2." + version[-1]]
+    if matrix:
+        headers.append("证据矩阵")
+    required = headers + [p["id"], p["run_id"]]
+    if matrix:
+        required.append(matrix["id"])
     required.extend(i["id"] for i in p["insights"])
-    cited = {eid for c in p["matrix"]["cells"] for eid in c["evidence_ids"]}
+    cited = {eid for c in matrix.get("cells", []) for eid in c["evidence_ids"]}
     required.extend(sorted(cited))
+    if version == "25":
+        required.extend(sorted({eid for i in p["insights"] for eid in i["evidence_ids"]} - cited))
     # PDF extraction can return an ff ligature in a hexadecimal identifier.
     normalized = unicodedata.normalize("NFKC", body)
     missing = [v for v in required if v not in normalized]
     require(not missing, f"Missing report fields {missing}")
     if kind == "pdf":
         with pymupdf.open(stream=data, filetype="pdf") as pdf:
-            ids = required[2:]
+            ids = required[len(headers):]
             hidden = [key for key in ids if not any(page.search_for(key) for page in pdf)]
             require(not hidden, f"Unsearchable PDF identifiers {hidden}")
             counts["searchable_ids"] = len(ids)

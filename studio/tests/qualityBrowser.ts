@@ -3,11 +3,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
-import type { Project, Evidence } from '../src/api'
+import {cellTarget, type Project, type Evidence, type PdfTarget} from '../src/api'
 
 export type Source = { id:string; title:string; pages:number; sha256:string }
 export const timeout = 650_000
-export function browserFiles(version:'22'|'23'|'24') {
+export function browserFiles(version:'22'|'23'|'24'|'25') {
   const sources:Source[] = JSON.parse(readFileSync(resolve('tests/quality'+version+'-sources.json'),'utf8'))
   const folder = process.env.PAPERLENS_E2E_RUN || 'v'+version+'-'+Date.now()
   if (!/^[\w-]+$/.test(folder)) throw new Error('Invalid run label')
@@ -23,7 +23,30 @@ export function browserFiles(version:'22'|'23'|'24') {
   }
 
   async function inspectPdf(page:Page,e:Evidence,source:Source,name:string) {
-    await page.locator('.inspector .card.selected').getByRole('button',{name:'定位原文'}).click()
+    await page.locator('.inspector .card.selected').getByRole('button',{name:'定位原文',exact:true}).click()
+    await verifyHighlight(page,e,source,name+'-pdf-'+source.id)
+  }
+
+  // Exercise the original row/column reader only for unambiguous values in
+  // the generated text. The review separately checks semantic attribution.
+  async function inspectNumbers(page:Page,e:Evidence,source:Source,name:string,statement:string) {
+    if(e.kind!=='table' || !e.cells?.length) return
+    const values=new Set(statement.match(/\b\d+(?:\.\d+)?\b/g))
+    const rows=e.cells.slice(1).flatMap((row,r)=>row.flatMap((value,c)=>{
+      const target=cellTarget(e,r+1,c)
+      return target && c>0 && values.has(value.trim()) ? [{value,target,r,c}] : []
+    }))
+    for(const {value,target,r,c} of rows) {
+      if(rows.filter(row=>row.value===value).length!==1) continue
+      const tr=page.locator('.inspector .card.selected .table-preview tbody tr').nth(r)
+      const button=tr.locator('td').nth(c-1).locator('button')
+      await expect(button).toHaveText(value)
+      await button.click()
+      await verifyHighlight(page,target,source,name+'-cell-'+source.id+'-'+r+'-'+c)
+    }
+  }
+
+  async function verifyHighlight(page:Page,e:PdfTarget,source:Source,name:string) {
     const mark=page.getByTestId('highlight')
     await expect(mark).toBeVisible({timeout:120_000})
     await expect(page.locator('.pdf-tools span')).toHaveText(e.page+' / '+source.pages)
@@ -34,7 +57,8 @@ export function browserFiles(version:'22'|'23'|'24') {
     })
     expect(e.bbox).toHaveLength(4)
     e.bbox.forEach((v,i)=>expect(box[i]).toBeCloseTo(v,3))
-    await capture(page,name+'-pdf-'+source.id)
+    if(e.contextBoxes?.length) await expect(page.locator('.context-box')).toHaveCount(e.contextBoxes.length)
+    await capture(page,name)
     await page.getByRole('button',{name:'关闭原文'}).click()
     await expect(page.getByRole('dialog',{name:'PDF 原文'})).toHaveCount(0)
   }
@@ -53,5 +77,5 @@ export function browserFiles(version:'22'|'23'|'24') {
     expect([...files.values()].map(f=>f.id).sort()).toEqual([...ids].sort())
     return files
   }
-  return {root, save, capture, file, inspectPdf, identify, sources, digest}
+  return {root, save, capture, file, inspectPdf, inspectNumbers, identify, sources, digest}
 }

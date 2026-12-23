@@ -15,6 +15,7 @@ OUTPUT = ROOT / ".local" / "agent-browser"
 GROUPS = {
     "23": ("survey", "video", "proof", "added"),
     "24": ("hypergraph", "audio", "continual", "added"),
+    "25": ("survey", "added", "full", "removed", "premise", "tracking"),
 }
 
 
@@ -62,7 +63,7 @@ def audit(folder, name, sources, suite="quality23"):
         project_sha256=sha256(raw).hexdigest(), settings=p["settings"], provider=p.get("provider"),
         timing=timings, statements=excerpts, summary=p["synthesis"], gaps=p["gaps"],
         **({"strong": p["strong"]} if "strong" in p else {}),
-        matrix=p["matrix"], sections=[dict(id=s["id"], version=s["version"]) for s in p["sections"]],
+        matrix=p.get("matrix"), sections=[dict(id=s["id"], version=s["version"]) for s in p["sections"]],
         evidence_counts={src["id"]: sum(e["paper_id"] == pid for e in ev.values()) for pid, src in documents.items()},
         pdf_views=sorted(src["id"] for src in documents.values()
                          if (folder / (name + "-pdf-" + src["id"] + ".png")).exists()),

@@ -3,12 +3,13 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { insightVerdict, type Project } from '../src/api'
 import { browserFiles, timeout } from './qualityBrowser'
+import { inspectStages } from './writerChecks'
 
 export type MatrixCase = {key:string; input:string[]; topic:string; added?:string}
 
-export function matrixSession(version:'23'|'24') {
-  const {root, save, capture, file, inspectPdf, identify, digest} = browserFiles(version)
-  const mode = {strong:version==='24',matrix:true,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
+export function matrixSession(version:'23'|'24'|'25') {
+  const {root, save, capture, file, inspectPdf, inspectNumbers, identify, digest} = browserFiles(version)
+  const mode = {strong:version!=='23',matrix:true,quality:true,generative:true,review:false,model:false,online:false,adaptive:false,ranker:'paperrank'}
   const errors:string[] = []
 
   test.beforeEach(async ({page,baseURL})=>{
@@ -47,15 +48,21 @@ export function matrixSession(version:'23'|'24') {
   async function inspect(page:Page,p:Project,name:string,ids:string[]) {
     const files=await identify(page,p,ids)
     const matrix=p.matrix!
-    expect(matrix,'Matrix required for these text questions').toBeTruthy()
-    expect(matrix.papers.slice().sort()).toEqual([...files.keys()].sort())
-    expect(matrix.dimensions.length).toBeGreaterThan(0)
-    expect(matrix.cells).toHaveLength(matrix.dimensions.length*matrix.papers.length)
+    const tableFallback=version==='25' && name==='tracking' && p.strong?.status==='fallback' && !matrix?.dimensions?.length
+    if(!tableFallback) {
+      expect(matrix,'Matrix required for these text questions').toBeTruthy()
+      expect(matrix.papers.slice().sort()).toEqual([...files.keys()].sort())
+      expect(matrix.dimensions.length).toBeGreaterThan(0)
+      expect(matrix.cells).toHaveLength(matrix.dimensions.length*matrix.papers.length)
+    }
     if(mode.strong) {
-      expect.soft(p.strong?.status,p.strong?.info).toBe('ready')
-      await expect(page.locator('.enhancement-result')).toContainText(p.strong!.model)
-      await expect(page.locator('.enhancement-result')).toContainText(p.strong!.seconds.toFixed(1)+' 秒')
-      if(p.strong?.info) await expect(page.locator('.enhancement-result')).toContainText(p.strong.info)
+      expect.soft(p.strong?.status,p.strong?.info).toBe(tableFallback?'fallback':'ready')
+      const result=page.locator('.enhancement-result')
+      await expect(result).toContainText(p.strong!.model)
+      await expect(result).toContainText(p.strong!.seconds.toFixed(1)+' 秒')
+      if(p.strong?.info) await expect(result).toContainText(p.strong.info)
+      if(tableFallback) await expect(result).toContainText('增强已回退')
+      if(version==='25') await inspectStages(page,p,name,capture)
     }
     const enhanced = p.strong?.status==='ready' && !!p.insights?.length
     if (p.synthesis && !enhanced) await expect(page.locator('article .synthesis')).toHaveText(p.synthesis)
@@ -84,7 +91,7 @@ export function matrixSession(version:'23'|'24') {
       }
       await save(name+'-display',{visible,disputed:facts.filter(i=>i.status!=='supported').map(i=>i.id),strong:p.strong})
     }
-    const leads=enhanced ? [] : matrix.leads || []
+    const leads=enhanced || tableFallback ? [] : matrix.leads || []
     await expect(page.locator('.lead .insight')).toHaveCount(leads.length)
     if(leads.length) {
       const axis=matrix.dimensions.find(d=>d.id===matrix.lead_dimension)!
@@ -117,6 +124,7 @@ export function matrixSession(version:'23'|'24') {
       await capture(page,name+'-mobile')
       await page.setViewportSize(previous)
     }
+    const opened=new Set<string>()
     for (const item of facts) {
       const card=page.locator('.insight[data-insight-id="'+item.id+'"]')
       await expect(card.locator('p').first()).toContainText(item.text)
@@ -130,7 +138,21 @@ export function matrixSession(version:'23'|'24') {
         const number='['+(index+1)+']'
         await card.getByRole('button',{name:number,exact:true}).click()
         await expect(page.locator('.inspector .card.selected .meta b')).toHaveText(number)
+        const e=p.evidence[index]
+        if(version==='25' && name==='tracking') {
+          await inspectNumbers(page,e,files.get(e.paper_id)!,name+'-'+index+'-'+facts.indexOf(item),item.text)
+        }
+        if(tableFallback && !opened.has(e.paper_id)) {
+          await inspectPdf(page,e,files.get(e.paper_id)!,name)
+          opened.add(e.paper_id)
+        }
       }
+    }
+    if(tableFallback) {
+      await save(name+'-display',{fallback:p.strong,opened:[...opened]})
+      console.log(name,'no matrix',p.strong!.info,'PDFs opened',opened.size)
+      expect.soft(opened.size,'Cited PDFs reachable through same-table mode').toBe(files.size)
+      return downloads(page,p,name)
     }
     await page.getByRole('button',{name:'查看证据矩阵'}).click()
     const table=page.getByRole('table',{name:'证据矩阵'})
@@ -144,7 +166,6 @@ export function matrixSession(version:'23'|'24') {
       await expect(page.locator('.inspector .card.selected h3')).toHaveText(p.papers.find(doc=>doc.id===pid)!.title)
     }
     const links:unknown[]=[]
-    const opened=new Set<string>()
     const labels={supported:'核验支持',extract:'原文摘录',insufficient:'证据不足',conflict:'存在冲突'}
     for (const dim of matrix.dimensions) {
       for (const pid of matrix.papers) {
@@ -202,6 +223,10 @@ export function matrixSession(version:'23'|'24') {
     console.log(name,'cells',links.length,'model',facts.filter(f=>f.origin==='model').length,
       'extract',facts.filter(f=>f.origin==='extract').length,'PDFs opened',opened.size)
     expect.soft(opened.size,'Source PDFs reachable through matrix citations').toBe(files.size)
+    await downloads(page,p,name)
+  }
+
+  async function downloads(page:Page,p:Project,name:string) {
     for(const ext of ['md','csv','docx','pdf']) {
       const receive=page.waitForEvent('download',{timeout:120_000})
       await page.locator('.downloads summary').click()
@@ -216,21 +241,21 @@ export function matrixSession(version:'23'|'24') {
     }
     const md=await readFile(join(root,name+'.md'),'utf8')
     expect.soft(md).toContain('PaperLens Agent 2.5')
-    expect.soft(md).toContain('证据矩阵')
+    if(p.matrix?.dimensions?.length) expect.soft(md).toContain('证据矩阵')
     expect.soft(md).toContain(p.run_id)
     console.log(name,'downloaded Markdown, CSV, DOCX and PDF')
   }
 
-  async function run(page:Page,name:string,topic:string,ids:string[],initial=false) {
-    await save(name+'-input',{topic,ids,mode})
+  async function run(page:Page,name:string,topic:string,ids:string[],initial=false,full=false) {
+    await save(name+'-input',{topic,ids,mode,full})
     const launched=page.waitForResponse(r=>r.request().method()==='POST' && r.url().endsWith('/run'),{timeout})
     const start=Date.now()
-    await page.getByRole('button',{name:initial?'开始研究':/^(更新研究|运行研究)$/}).click()
+    await page.getByRole('button',{name:initial?'开始研究':full?'重新研究':/^(更新研究|运行研究)$/}).click()
     const response=await launched
     expect(response.ok(),await response.text()).toBe(true)
     const body=response.request().postDataJSON()
     expect(body).toMatchObject({...mode,topic})
-    expect(body.full).not.toBe(true)
+    expect(Boolean(body.full)).toBe(full)
     const pending:Project=await response.json()
     await save(name+'-request',{body,id:pending.id,run:pending.run_id})
     await expect(page.locator('.toast')).toHaveCount(0,{timeout})
@@ -317,5 +342,5 @@ export function matrixSession(version:'23'|'24') {
     return {previous:p, current:next, reused:reused ?? []}
   }
 
-  return {create, conditions, extend}
+  return {create, conditions, extend,run,save,capture,digest}
 }
