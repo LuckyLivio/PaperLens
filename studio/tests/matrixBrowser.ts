@@ -314,6 +314,7 @@ export function matrixSession(version:'23'|'24') {
       }
     }
     await capture(page,task.key+'-archive')
+    return {previous:p, current:next, reused:reused ?? []}
   }
 
   return {create, conditions, extend}

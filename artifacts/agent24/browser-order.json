@@ -1,0 +1,75 @@
+[
+  {
+    "case": "hypergraph",
+    "run": "0aea19889b43433db89e857dec1484be",
+    "library": [
+      "8a4f042abfead3459d57d2c0",
+      "b1294a9478b044ee71ec391a",
+      "c0b0fc839d9e34e91c26f81c"
+    ],
+    "ranked": [
+      "8a4f042abfead3459d57d2c0",
+      "c0b0fc839d9e34e91c26f81c",
+      "b1294a9478b044ee71ec391a"
+    ],
+    "before": 11,
+    "after": 11,
+    "changed": []
+  },
+  {
+    "case": "audio",
+    "run": "9cd41096f675430bae886bea1f352e59",
+    "library": [
+      "9ce2a258311afe29e7aee266",
+      "824e1a6441f825fbacb9410c"
+    ],
+    "ranked": [
+      "9ce2a258311afe29e7aee266",
+      "824e1a6441f825fbacb9410c"
+    ],
+    "before": 5,
+    "after": 5,
+    "changed": []
+  },
+  {
+    "case": "continual",
+    "run": "ecc7a5b1ea9c4fbd95bcbcdc2211410a",
+    "library": [
+      "07751ed14aa8e3dcc3deb730",
+      "06603ed95731971b6b4a230c"
+    ],
+    "ranked": [
+      "06603ed95731971b6b4a230c",
+      "07751ed14aa8e3dcc3deb730"
+    ],
+    "before": 0,
+    "after": 0,
+    "changed": []
+  },
+  {
+    "case": "added",
+    "run": "aebbe723918a4290947db8a672cdf6a4",
+    "library": [
+      "07751ed14aa8e3dcc3deb730",
+      "06603ed95731971b6b4a230c",
+      "229525664627123d0f4fa24b"
+    ],
+    "ranked": [
+      "06603ed95731971b6b4a230c",
+      "07751ed14aa8e3dcc3deb730",
+      "229525664627123d0f4fa24b"
+    ],
+    "before": 2,
+    "after": 1,
+    "changed": [
+      {
+        "id": "2355a5ed2ffb8d2fa2762b28",
+        "text": "P2 introduces pathway protection: it measures activation levels in the last convolution layer and allocates a distinct set of activation pathways (channels) for each task, preventing the knowledge of old tasks stored in deep network parameters from being overwritten when learning new tasks.",
+        "cite": [
+          "07751ed14aa8e3dcc3deb730"
+        ],
+        "status": "insufficient"
+      }
+    ]
+  }
+]
