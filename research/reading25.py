@@ -136,11 +136,13 @@ def select(plan, short, pool, enhanced):
 
 
 def allocate(plan, short, pool, arm):
-    if arm in ("brief", "short", "edit", "draft", "pages"):
+    if arm in ("brief", "short", "edit", "draft", "pages", "solo-pages"):
         from .context25 import expand
 
         return expand(plan, short, pool)
-    return select(plan, short, pool, arm not in ("v24", "rag", "plain", "base", "classic", "core", "anchor"))
+    return select(
+        plan, short, pool, arm not in ("v24", "rag", "plain", "base", "classic", "core", "anchor", "solo")
+    )
 
 
 def lanes(cards):

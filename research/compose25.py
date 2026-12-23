@@ -236,7 +236,7 @@ def compose(client, plan, docs, cards, arm, retained=(), *, stages=None):
     elif arm == "rag":
         cards, msg, _ = answer.fit(meter, question, docs, cards, "direct", plan, retained)
         text = meter.call("直接回答", msg, MAX_OUTPUT)
-    elif arm in ("anchor", "pages"):
+    elif arm in ("anchor", "pages", "solo", "solo-pages"):
         from . import anchor25
 
         cards, text, observations = anchor25.read(meter, plan, docs, cards, retained, arm)

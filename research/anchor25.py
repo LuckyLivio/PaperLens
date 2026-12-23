@@ -31,6 +31,18 @@ def validate_index(raw, cards):
             continue
         n = int(hit[1])
         quote = hit[2].strip(' “"”')
+        e = cards[n - 1]
+        ref = re.match(r"^P(\d+)\s+(p\.\d+|abstract)\s*\|\s*", quote)
+        if ref:
+            catalog = list(dict.fromkeys(b["paper_id"] for b in cards))
+            loc = f"p.{e['page']}" if e["page"] else "abstract"
+            if ref[2] != loc or int(ref[1]) != catalog.index(e["paper_id"]) + 1:
+                continue
+            quote = quote[ref.end() :].strip(' “"”')
+        if normalize(quote) not in normalize(e["text"]):
+            continue
+        if len(quote.split()) > 34:
+            quote = " ".join(quote.split()[:34])
         if (
             12 <= len(quote) <= 280
             and 3 <= len(quote.split()) <= 34
@@ -43,12 +55,18 @@ def validate_index(raw, cards):
 
 def read(meter, plan, docs, cards, retained, arm):
     q = plan["question"]
-    projected = [e | dict(text=reading25.passage(e)) for e in cards] if arm == "pages" else cards
+    projected = (
+        [e | dict(text=reading25.passage(e)) for e in cards] if arm in {"pages", "solo-pages"} else cards
+    )
     visible, msg, _ = answer.fit(meter, q, docs, projected, "direct", plan, retained)
     facets = " / ".join(answer.safe(t) for t in reading25.aspects(plan))
     msg[0]["content"] = INDEX
     msg[1]["content"] += "\nRequested details: " + facets
-    quotes = validate_index(meter.call("分项原文定位", msg, 1250), visible)
+    quotes = (
+        []
+        if arm.startswith("solo")
+        else validate_index(meter.call("分项原文定位", msg, 1250), cards[: len(visible)])
+    )
     msg[0]["content"] = WRITE
     if quotes:
         msg[1]["content"] += (

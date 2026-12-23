@@ -23,6 +23,14 @@ def test_reading_index_is_exact_and_source_bound():
     assert out == ["[E1] Alpha panels require three sensors"]
 
 
+def test_index_observes_echoed_source_and_physical_page():
+    from research.anchor25 import validate_index
+
+    cards = [dict(paper_id="a", page=6, text="Blue light has short wavelengths.")]
+    raw = "[E1] P1 p.6 | Blue light has short wavelengths.\n[E1] P1 p.5 | Blue light has short\n[E1] P2 p.6 | Blue light has short"
+    assert validate_index(raw, cards) == ["[E1] Blue light has short wavelengths."]
+
+
 def test_wrong_source_labels_do_not_move_during_edit():
     from research.edit25 import candidates
 
