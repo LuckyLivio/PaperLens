@@ -1,0 +1,81 @@
+{
+  "anchors": {
+    "abstract": 26,
+    "appendix": 3,
+    "body": 121
+  },
+  "blocks": {
+    "abstract": 30,
+    "appendix": 751,
+    "body": 1614
+  },
+  "body_at_least_100_chars": 2347,
+  "clusters": {
+    "acoustics": 4,
+    "battery": 5,
+    "econometrics": 5,
+    "gaussian": 4,
+    "geodesy": 5,
+    "geospatial": 4,
+    "optics": 5,
+    "orbital": 4,
+    "snow": 5,
+    "touch": 5,
+    "transport": 5,
+    "variational": 5,
+    "walking": 4
+  },
+  "kinds": {
+    "comparison": 13,
+    "conflict": 7,
+    "fact": 10,
+    "numeric": 10,
+    "survey": 12,
+    "unanswerable": 8
+  },
+  "pages": 425,
+  "papers": 38,
+  "papers_per_question": {
+    "0": 8,
+    "2": 40,
+    "3": 12
+  },
+  "publications": {
+    "AISTATS 2024, PMLR 238": 8,
+    "CoRL 2023, PMLR 229": 6,
+    "Journal of Open Source Software": 24
+  },
+  "questions": 60,
+  "separation": {
+    "overlap": 0,
+    "previous_cross_paper_prompts": 173,
+    "previous_titles": 283,
+    "qasper_titles": 1585
+  },
+  "sha256": {
+    "NOTICES.md": "be660d6384dab908effedfd6051e2e655cd4dfa7204bb79cd93ca8aa1a0b5fea",
+    "SOURCES.md": "43741bae0aed9b6543881ea6be969001be18433fe8cfa41e291481054af26260",
+    "annotations.txt": "bf05120e02c25df73116417963ddddb91bbcf143188a69f9427ef0bf95c3abaf",
+    "atoms.txt": "a493d82d09959d33b47d54b6ec8a8818d225d49edd1ca4933d61935eefaa985c",
+    "audit.py": "f37bd5598aa4f35a0bd67cd2437caa553e44602d7d09546c4ccbb7abe4f56bb9",
+    "extract.py": "8e983a8bd47ec40392e16101541e06b37ae87a40249e7c474bf3b807d767422e",
+    "joss_records.json": "374d0df29da7230c45809238110d8c0a4bc7a27018708c28c7e5a5daddc99ae4",
+    "locators.jsonl": "07ada282e5eb132d7987441a4daa1d5aa0c3e1d180d5375ccca05c3ad6b4391a",
+    "papers.jsonl": "5be822d90993c06abb7497a738d0c5e92e39a03cf515af991c590d7a99465fa9",
+    "qasper_titles.sha256": "f458cea217326d6ac97a66b0f1900199e1e2e0809ba6b3e94df7facf47c6aecb",
+    "questions.jsonl": "d1f4a64408ca38b2621a7d494c8431ce9229fff7259e5dde299460563a4d6132",
+    "sources.py": "47a832f4ecde81161af58c6fa579939c8853728a5e4451fa964d8c563cb9d007"
+  },
+  "text_pages": 352,
+  "unique_blocks_cited": 96,
+  "years": {
+    "2018": 2,
+    "2019": 2,
+    "2021": 1,
+    "2022": 3,
+    "2023": 7,
+    "2024": 14,
+    "2025": 4,
+    "2026": 5
+  }
+}

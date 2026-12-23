@@ -1,0 +1,313 @@
+{
+  "01018": {
+    "authors": [
+      "William M. Norris",
+      "Carson J.q. Farmer"
+    ],
+    "doi": "10.21105/joss.01018",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=snow",
+    "sha256": "418eb4ea91eb59559adfab816f187a34d0b951d7c003ce3165de9df0ad004120",
+    "title": "SWEpy: A Python Library for Quick and Easy Access and Manipulation of MEaSUREs CETB Files for SWE Analysis",
+    "year": 2018
+  },
+  "01038": {
+    "authors": [
+      "Anna-Lena Wölwer",
+      "Jan Pablo Burgard",
+      "Joshua Kunst",
+      "Mauricio Vargas"
+    ],
+    "doi": "10.21105/joss.01038",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=econometrics",
+    "sha256": "3a293f415127de4b791be78572443a27b3aa2b3a320c526bc467db28020de249",
+    "title": "Gravity: Estimation Methods for Gravity Models in R",
+    "year": 2018
+  },
+  "01352": {
+    "authors": [
+      "Brandon Dube"
+    ],
+    "doi": "10.21105/joss.01352",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=optics",
+    "sha256": "6fe31a349f22fbd9945e89902ab6f5b95c74323a0c325e614ddfff432f1109cf",
+    "title": "prysm: A Python optics module",
+    "year": 2019
+  },
+  "01699": {
+    "authors": [
+      "Kelly Kochanski",
+      "Gian-Carlo Defazio",
+      "Eric Green",
+      "Richard Barnes",
+      "Carlos Downie",
+      "Adam Rubin",
+      "Barry Rountree"
+    ],
+    "doi": "10.21105/joss.01699",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=snow",
+    "sha256": "418eb4ea91eb59559adfab816f187a34d0b951d7c003ce3165de9df0ad004120",
+    "title": "Rescal-snow: Simulating snow dunes with cellular automata",
+    "year": 2019
+  },
+  "03414": {
+    "authors": [
+      "Qiusheng Wu"
+    ],
+    "doi": "10.21105/joss.03414",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=geospatial",
+    "sha256": "ff5102d2f0fcadde4011987830e519bd83ad6eb152e21fa36384e07f426b4dd8",
+    "title": "Leafmap: A Python package for interactive mapping and geospatial analysis with minimal coding in a Jupyter environment",
+    "year": 2021
+  },
+  "03496": {
+    "authors": [
+      "Kleanthis Natsiopoulos",
+      "Nickolaos G. Tzeremes"
+    ],
+    "doi": "10.21105/joss.03496",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=econometrics",
+    "sha256": "3a293f415127de4b791be78572443a27b3aa2b3a320c526bc467db28020de249",
+    "title": "ARDL: An R package for the analysis of level relationships",
+    "year": 2022
+  },
+  "03740": {
+    "authors": [
+      "Thejasvi Beleyur"
+    ],
+    "doi": "10.21105/joss.03740",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=acoustics",
+    "sha256": "d10470b169ded1288635ab8e984ddff2d9e5b59a5672cf5e89c76460a2f1957c",
+    "title": "beamshapes: a Python package to generate directivity patterns for various sound source models",
+    "year": 2022
+  },
+  "04051": {
+    "authors": [
+      "Thomas G. Tranter",
+      "Robert Timms",
+      "Valentin Sulzer",
+      "Ferran Brosa Planella",
+      "Gavin M. Wiggins",
+      "Suryanarayana V. Karra",
+      "Priyanshu Agarwal",
+      "Saransh Chopra",
+      "Srikanth Allu",
+      "Paul R. Shearing",
+      "Dan J. l. Brett"
+    ],
+    "doi": "10.21105/joss.04051",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=battery",
+    "sha256": "5e3d5b4343070f5369bb74c36e53f9c28d319b1a804b2857075bceff0e3f31ac",
+    "title": "liionpack: A Python package for simulating packs of batteries with PyBaMM",
+    "year": 2022
+  },
+  "05478": {
+    "authors": [
+      "Arend Moerman",
+      "Maikel H. Gafaji",
+      "Kenichi Karatsu",
+      "Akira Endo"
+    ],
+    "doi": "10.21105/joss.05478",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=optics",
+    "sha256": "6fe31a349f22fbd9945e89902ab6f5b95c74323a0c325e614ddfff432f1109cf",
+    "title": "PyPO: a Python package for Physical Optics",
+    "year": 2023
+  },
+  "06236": {
+    "authors": [
+      "Julia Wind",
+      "Asbjørn Ulvestad",
+      "Muhammad Abdelhamid",
+      "Jan Petter Mæhlen"
+    ],
+    "doi": "10.21105/joss.06236",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=battery",
+    "sha256": "5e3d5b4343070f5369bb74c36e53f9c28d319b1a804b2857075bceff0e3f31ac",
+    "title": "Cellpy – an open-source library for processing and analysis of battery testing data",
+    "year": 2024
+  },
+  "06390": {
+    "authors": [
+      "Oliver Lylloff"
+    ],
+    "doi": "10.21105/joss.06390",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=acoustics",
+    "sha256": "d10470b169ded1288635ab8e984ddff2d9e5b59a5672cf5e89c76460a2f1957c",
+    "title": "AeroAcoustics.jl: A Julia package for aeroacoustics",
+    "year": 2024
+  },
+  "06441": {
+    "authors": [
+      "Mateusz Dadej"
+    ],
+    "doi": "10.21105/joss.06441",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=econometrics",
+    "sha256": "3a293f415127de4b791be78572443a27b3aa2b3a320c526bc467db28020de249",
+    "title": "MarSwitching.jl: A Julia package for Markov switching dynamic models",
+    "year": 2024
+  },
+  "06587": {
+    "authors": [
+      "Seyong Park",
+      "Zachary Nasipak"
+    ],
+    "doi": "10.21105/joss.06587",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=geodesy",
+    "sha256": "5519bfa9d9caada110fdb5bec1bc5ec227d4e799366370f19db0be0f1ad89336",
+    "title": "KerrGeoPy: A Python Package for Computing Timelike Geodesics in Kerr Spacetime",
+    "year": 2024
+  },
+  "06756": {
+    "authors": [
+      "Sarah Blunt",
+      "Jason Jinfei Wang",
+      "Lea Hirsch",
+      "Roberto Tejada",
+      "Vighnesh Nagpal",
+      "Tirth Dharmesh Surti",
+      "Sofia Covarrubias",
+      "Thea McKenna",
+      "Rodrigo Ferrer Chávez",
+      "Jorge Llop-Sayson",
+      "Mireya Arora",
+      "Amanda Chavez",
+      "Devin Cody",
+      "Saanika Choudhary",
+      "Adam J. r. w. Smith",
+      "William Balmer",
+      "Tomas Stolker",
+      "Hannah Gallamore",
+      "Clarissa R. Ó",
+      "Eric L. Nielsen",
+      "Robert J. De Rosa"
+    ],
+    "doi": "10.21105/joss.06756",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=orbital",
+    "sha256": "196d57814a26f89ec3e49f58a5de0861ca93b90721dee220ff84c147a79fb435",
+    "title": "orbitize! v3: Orbit fitting for the High-contrast Imaging Community",
+    "year": 2024
+  },
+  "07009": {
+    "authors": [
+      "Subhadeep Sarkar",
+      "Michael S. Petersen"
+    ],
+    "doi": "10.21105/joss.07009",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=orbital",
+    "sha256": "196d57814a26f89ec3e49f58a5de0861ca93b90721dee220ff84c147a79fb435",
+    "title": "commensurability: a Python package for classifying astronomical orbits based on their toroid volume",
+    "year": 2025
+  },
+  "07273": {
+    "authors": [
+      "Dominic Chang"
+    ],
+    "doi": "10.21105/joss.07273",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=geodesy",
+    "sha256": "5519bfa9d9caada110fdb5bec1bc5ec227d4e799366370f19db0be0f1ad89336",
+    "title": "Krang: Kerr Raytracer for Analytic Null Geodesics",
+    "year": 2024
+  },
+  "07474": {
+    "authors": [
+      "Thomas Holland",
+      "Daniel Cummins",
+      "Monica Marinescu"
+    ],
+    "doi": "10.21105/joss.07474",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=battery",
+    "sha256": "5e3d5b4343070f5369bb74c36e53f9c28d319b1a804b2857075bceff0e3f31ac",
+    "title": "PyProBE: Python Processing for Battery Experiments",
+    "year": 2025
+  },
+  "08550": {
+    "authors": [
+      "Simone R. Hagey",
+      "Aaron Boley"
+    ],
+    "doi": "10.21105/joss.08550",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=orbital",
+    "sha256": "196d57814a26f89ec3e49f58a5de0861ca93b90721dee220ff84c147a79fb435",
+    "title": "OrbDot: A Python package for studying the secular evolution of exoplanet orbits",
+    "year": 2025
+  },
+  "08765": {
+    "authors": [
+      "Jan P. Hackstein",
+      "Eva Hackmann"
+    ],
+    "doi": "10.21105/joss.08765",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=geodesy",
+    "sha256": "5519bfa9d9caada110fdb5bec1bc5ec227d4e799366370f19db0be0f1ad89336",
+    "title": "GREOPy: A Python package for solving the emitter-observer problem in general relativity",
+    "year": 2025
+  },
+  "08973": {
+    "authors": [
+      "Pablo Fuchs",
+      "Ruzica Dadic",
+      "Shelley MacDonell",
+      "Heather Purdie",
+      "Brian Anderson",
+      "Marwan Katurji"
+    ],
+    "doi": "10.21105/joss.08973",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=snow",
+    "sha256": "418eb4ea91eb59559adfab816f187a34d0b951d7c003ce3165de9df0ad004120",
+    "title": "SatRbedo: An R package for retrieving snow and ice albedo from optical satellite imagery",
+    "year": 2026
+  },
+  "09497": {
+    "authors": [
+      "Minyoung Jung",
+      "Benjamin G. Hancock",
+      "Zhenyu C. Qian",
+      "Na Zhuo",
+      "Ziqian Gong",
+      "Jarrod S. Doucette",
+      "Jinha Jung"
+    ],
+    "doi": "10.21105/joss.09497",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=geospatial",
+    "sha256": "ff5102d2f0fcadde4011987830e519bd83ad6eb152e21fa36384e07f426b4dd8",
+    "title": "Data-to-Science (D2S): An open-source ecosystem for collaborative geospatial data science research",
+    "year": 2026
+  },
+  "09734": {
+    "authors": [
+      "Nicolas Barré"
+    ],
+    "doi": "10.21105/joss.09734",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=optics",
+    "sha256": "6fe31a349f22fbd9945e89902ab6f5b95c74323a0c325e614ddfff432f1109cf",
+    "title": "FluxOptics.jl: A Differentiable Wave Optics Framework for Inverse Design in Julia",
+    "year": 2026
+  },
+  "10812": {
+    "authors": [
+      "Jordan Graesser",
+      "Michael L. Mann",
+      "Leonardo Hardtke",
+      "Robert Denham",
+      "Sharon Xu"
+    ],
+    "doi": "10.21105/joss.10812",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=geospatial",
+    "sha256": "ff5102d2f0fcadde4011987830e519bd83ad6eb152e21fa36384e07f426b4dd8",
+    "title": "GeoWombat: Scalable geospatial and remote sensing analysis in Python",
+    "year": 2026
+  },
+  "11111": {
+    "authors": [
+      "Ilaria Fichera",
+      "Cédric Van Hoorickx",
+      "Marco Berzborn",
+      "Maarten Hornikx"
+    ],
+    "doi": "10.21105/joss.11111",
+    "feed": "https://joss.theoj.org/papers/search.atom?q=acoustics",
+    "sha256": "d10470b169ded1288635ab8e984ddff2d9e5b59a5672cf5e89c76460a2f1957c",
+    "title": "acousticDE: A diffusion equation model package for room acoustics simulations",
+    "year": 2026
+  }
+}

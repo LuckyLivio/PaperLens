@@ -1,0 +1,52 @@
+01|Cellpy converts different tester formats to one common format.|PyProBE records procedures in PyBaMM Experiment format.|Liionpack simulates cells connected in series and parallel.
+02|PyProBE stores data in Parquet files.|Cellpy usually uses HDF5.|The cellpy file includes its file version in the metadata.
+03|Filtering a discharge from one week of data was 2.7 times faster with PyProBE than Pandas.|The year-long comparison gave a factor of 52.7.|The example liionpack topology was 4p1s.
+04|Cellpy accepts custom format specifications in YAML.|Liionpack accepts netlists created with external tools.
+06|PyPO models optical reflector systems.|FluxOptics.jl supports gradient-based inverse design.|Prysm can include detector elements.
+07|Prysm uses a paraxial Fresnel transform.|It implements that transform by FFT.|PyPO can use the equivalent surface current approach.
+08|The PyPO GUI depends on PySide6.|It also needs pyqtdarktheme.|The GUI also requires attrs.|Prysm reads Zygo datx files with h5py.
+09|PyPO uses C++ libraries for its calculations.|It also uses CUDA.|FluxOptics.jl reports a 13-fold GPU speedup.|Its comparator was TorchOptics.
+11|Orbitize! models orbital parameters of resolved binaries.|OrbDot fits secular evolution models.|Commensurability estimates the volume of a toroid filled by an orbit.
+12|Orbitize! v3 implements nested sampling via dynesty.|OrbDot uses nestle.|OrbDot also uses PyMultiNest.
+13|A separately fitted primary-star velocity solution can provide priors to orbitize!.|OrbDot can fit multiple data types simultaneously.
+14|Changing frequencies undermine the stability assumption in frequency-based orbit classification.|OrbDot illustrates timing analysis for WASP-12 b.|The planet shows strong evidence for orbital decay.
+15|Rescal-snow simulates granular interactions with a cellular automaton.|SatRbedo concerns surface albedo.|The CETB input consists of passive microwave observations.|These observations support snow water equivalent analysis.
+16|Most snow bedforms considered measure 0.1 to 2 metres.|Even resampled CETB pixels span 6.25 km, much larger than these bedforms.
+17|At-sensor radiance needs atmospheric correction before SatRbedo processing.|Cross-sensor calibration helps limit spectral differences.|SWEpy subsets and concatenates files incrementally when disk capacity is limited.
+18|SatRbedo is optimized for Landsat.|It is also optimized for Sentinel-2.|The microwave observations are twice daily.|The cited SWEpy record spans 1978 through 2017.
+20|The D2S web application originally supported archiving geospatial data.|Leafmap provides notebook mapping in Jupyter.|GeoWombat handles large-scale raster processing.
+21|D2S uses PostgreSQL and PostGIS for data references.|Contributed files are stored on the local filesystem.|GeoWombat returns Dask-backed arrays.|Its computation is deferred until compute or save.
+22|Leafmap reports 468 tools in the WhiteboxTools library at publication.|GeoWombat defaults to 512 by 512 pixel chunks.
+23|Leafmap caters to users without Google Earth Engine access.|D2S catalog data can be visualized without downloading the datasets.
+24|ARDL provides a bounds test for cointegration.|Gravity models explain bilateral flows.|MarSwitching.jl handles Markov switching dynamics.
+25|The ARDL authors report replicating Pesaran et al.|The R gravity functions target consistency with Head and Mayer's Stata code.
+26|ARDL uses dynlm under the hood.|MarSwitching.jl uses MSModel for estimation.|The number of states is required.
+27|Partner separation contributes to interaction costs in bilateral flow models.|A one-step Markov switching forecast also has to predict the state.
+29|GREOPy treats propagation of a light signal between moving objects.|Krang ray traces emission geometries around Kerr black holes.|KerrGeoPy computes timelike geodesics.
+30|GREOPy uses numerical shooting.|Shooting converts the boundary problem into initial-value problems.|KerrGeoPy writes solutions in terms of Legendre elliptic integrals.|SciPy evaluates the integrals.
+31|GREOPy already includes Schwarzschild geometry.|KerrGeoPy can compute plunging as well as stable trajectories.
+32|Photon rings are proposed as a probe of black hole spin.|KerrGeoPy identifies the last stable orbit as the separatrix.
+34|AcousticDE models room sound using the diffusion equation.|Beamshapes addresses angular directivity of sources.|AeroAcoustics.jl performs acoustic imaging with microphone arrays.
+35|AcousticDE requires 3D room geometry.|It also requires acoustic boundary material properties.|The imaging example uses a cross-spectral matrix.
+36|Beamshapes 0.2.0 lists four sound sources.|The beamforming example uses a 21 by 21 grid.
+37|AcousticDE was checked against acoustic radiosity.|The validation also used sound particle tracing.|Beamshapes includes a piston in an infinite baffle.
+38|Lin and colleagues specialize semismooth Newton iterations to a kernel-based formulation.|The uncertainty sets and the tree structure together yield a closed form.
+39|The Newton rate described as quadratic is local.|It depends on standard regularity conditions.|The proposed robust tree transport is negative definite.|This property is used to construct positive definite kernels.
+40|The solver was tested on a MacBook Pro.|That machine had 16 GB of memory.|The perturbation bound for document classification was 0.5.|The topological data analysis bound was 0.05.
+41|SSIPM was the Newton study's numerical baseline.|The noisy tree study used Orbit for orbit recognition.|It used MPEG7 for object shapes.
+43|ScaML-GP uses a multi-task kernel enabling hierarchical fitting.|Alternating projection works on kernel matrix subblocks.|TQFF uses a non-Gaussian quadrature rule for the Fourier transform.
+44|Standard Gaussian processes remain cubic in samples per task despite linear scaling in tasks.|House electric and gas sensors were limited to three runs and one run respectively.
+45|The alternating projection UCI experiments used 80 percent for training.|They held out 20 percent for testing.|The Fourier feature illustration used 5,000 training samples.
+46|The ScaML-GP appendix states that test-task observations are not standardized.|The UCI regression labels were centered at zero.|They were also normalized to unit variance.
+47|The STL work bounds gradient variance.|S-ADVI uses splines for flexible posterior approximation.|In the nonlinear scale analysis the smoothness constant falls as scale decreases.
+48|The stated geometric convergence result assumes perfect specification of the family.|S-ADVI uses a nonparametric spline approximation.|That approximation can handle multimodality.
+49|S-ADVI used six interior knots for the first four cases.|The final multimodal case used nine.|The nonlinear parameterization paper used vanilla SGD for synthetic experiments.
+50|The STL analysis considers projection onto a domain with triangular scale matrices.|The other study analyzes exponential parameterization.|It also tightens bounds for softplus.
+52|TactileVAD addresses geometric aliasing from similar touch signatures at different contacts.|T-Dex combines visual and tactile observations.|T-NT locates the thread end before inserting it.
+53|TactileVAD used 500 rod interaction trajectories per sensor.|T-Dex collected 2.5 hours of play.|Filtering retained 42,000 frames.
+54|T-NT uses Grounded-SAM for masks including the needle eye.|Soft Bubbles observations were encoded as depth deformation maps.|Gelslim observations were grayscale differences relative to an undeformed reference.
+55|The bottle lid must be open within 120 seconds for success.|The thread tip estimator used a four-layer MLP.
+57|SayTap uses foot contact patterns as its controller interface.|The contextual controller optimization uses gait parameters as contexts.|The seeing-eye robot estimates applied forces to choose a navigation action.
+58|SayTap's pattern generator uses 50 Hz control.|The seeing-eye policy is queried at 50 Hz.|Control signals for that system are sent at 200 Hz.
+59|SayTap used GPT-4 throughout the experiments.|Contextual GOSAFEOPT was evaluated with the Unitree Go1.
+60|The external force estimator uses supervised learning.|The locomotion controller uses reinforcement learning.|Feed-forward torques alone failed to reproduce the desired motion due to model discrepancies.
