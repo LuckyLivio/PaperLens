@@ -1,0 +1,156 @@
+> paperlens-research@2.5.0 test:e2e
+> playwright test quality25.spec.ts
+
+
+Running 3 tests using 1 worker
+
+(node:33892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+survey project a7892765ec05441b87b5234ba87d1e0d run e7699b23365745c8930d187a506d12d8 completed ms 32792 tokens 8960
+survey cells 4 model 10 extract 0 PDFs opened 2
+survey downloaded Markdown, CSV, DOCX and PDF
+added project a7892765ec05441b87b5234ba87d1e0d run 196c35d9ce514f29bc6c1ca7f5c6292f completed ms 25466 tokens 9368
+added cells 6 model 9 extract 0 PDFs opened 3
+added downloaded Markdown, CSV, DOCX and PDF
+Incremental unchanged sections 2 reused facts 0 new paper facts 3
+full project a7892765ec05441b87b5234ba87d1e0d run eddff9b2ab4545a2b86f1ab10d70823f completed ms 20327 tokens 10200
+full cells 6 model 14 extract 0 PDFs opened 3
+full downloaded Markdown, CSV, DOCX and PDF
+removed project a7892765ec05441b87b5234ba87d1e0d run ee84cd91512442f8a57351324b32dd86 completed ms 17274 tokens 8960
+removed cells 4 model 10 extract 0 PDFs opened 2
+removed downloaded Markdown, CSV, DOCX and PDF
+Retained supported facts with unchanged citations and reuse flag 0/0 on addition, 0/0 on removal
+  x  1 tests\quality25.spec.ts:23:1 › survey of inference mechanisms, incremental addition, full recomputation and removal (1.8m)
+(node:22940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+premise project 7296e8aeb0004b34a1e9d6c1f333908f run a487fbd7c42e47abb5a8132c76325e32 completed ms 26599 tokens 8479
+premise cells 2 model 5 extract 0 PDFs opened 2
+premise downloaded Markdown, CSV, DOCX and PDF
+  ok 2 tests\quality25.spec.ts:89:1 › challenge a shared inference premise using two full papers (30.1s)
+tracking project c4fefd4650784826a01123bc9aa28ec1 run 482203429dbd4570bbf2fd8f81bfe99b completed ms 23917 tokens 8572
+tracking cells 6 model 0 extract 0 PDFs opened 0
+tracking downloaded Markdown, CSV, DOCX and PDF
+  x  3 tests\quality25.spec.ts:93:1 › identify model rows, datasets and timing conditions in three tracking papers (25.5s)
+
+
+  1) tests\quality25.spec.ts:23:1 › survey of inference mechanisms, incremental addition, full recomputation and removal
+
+    Error: Verified synthesis cannot be empty
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+       at matrixBrowser.ts:77
+
+      75 |       const visible=await page.locator('.ordered .insight').evaluateAll(cards=>cards.map(card=>card.getAttribute('data-insight-id')))
+      76 |       expect(visible).toEqual(main.map(i=>i.id))
+    > 77 |       expect.soft(main.length,'Verified synthesis cannot be empty').toBeGreaterThan(0)
+         |                                                                     ^
+      78 |       let previous=-1
+      79 |       for(const item of main) {
+      80 |         const pos=(p.synthesis ?? '').indexOf(item.text)
+        at inspect (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:77:69)
+        at run (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:272:5)
+        at extend (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:294:13)
+        at D:\Projects\PaperLens\studio\tests\quality25.spec.ts:24:28
+
+    Error: Verified synthesis cannot be empty
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+       at matrixBrowser.ts:77
+
+      75 |       const visible=await page.locator('.ordered .insight').evaluateAll(cards=>cards.map(card=>card.getAttribute('data-insight-id')))
+      76 |       expect(visible).toEqual(main.map(i=>i.id))
+    > 77 |       expect.soft(main.length,'Verified synthesis cannot be empty').toBeGreaterThan(0)
+         |                                                                     ^
+      78 |       let previous=-1
+      79 |       for(const item of main) {
+      80 |         const pos=(p.synthesis ?? '').indexOf(item.text)
+        at inspect (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:77:69)
+        at run (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:272:5)
+        at D:\Projects\PaperLens\studio\tests\quality25.spec.ts:29:14
+
+    Error: Verified synthesis cannot be empty
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+       at matrixBrowser.ts:77
+
+      75 |       const visible=await page.locator('.ordered .insight').evaluateAll(cards=>cards.map(card=>card.getAttribute('data-insight-id')))
+      76 |       expect(visible).toEqual(main.map(i=>i.id))
+    > 77 |       expect.soft(main.length,'Verified synthesis cannot be empty').toBeGreaterThan(0)
+         |                                                                     ^
+      78 |       let previous=-1
+      79 |       for(const item of main) {
+      80 |         const pos=(p.synthesis ?? '').indexOf(item.text)
+        at inspect (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:77:69)
+        at run (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:272:5)
+        at D:\Projects\PaperLens\studio\tests\quality25.spec.ts:60:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\quality25-survey-of-infere-200b7-l-recomputation-and-removal\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\quality25-survey-of-infere-200b7-l-recomputation-and-removal\error-context.md
+
+  2) tests\quality25.spec.ts:93:1 › identify model rows, datasets and timing conditions in three tracking papers
+
+    Error: 未收到完整且有来源的回答，回退 2.3
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ready"
+    Received: "fallback"
+
+       at matrixBrowser.ts:59
+
+      57 |     }
+      58 |     if(mode.strong) {
+    > 59 |       expect.soft(p.strong?.status,p.strong?.info).toBe(tableFallback?'fallback':'ready')
+         |                                                    ^
+      60 |       const result=page.locator('.enhancement-result')
+      61 |       await expect(result).toContainText(p.strong!.model)
+      62 |       await expect(result).toContainText(p.strong!.seconds.toFixed(1)+' 秒')
+        at inspect (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:59:52)
+        at run (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:272:5)
+        at D:\Projects\PaperLens\studio\tests\quality25.spec.ts:94:3
+
+    Error: Source PDFs reachable through matrix citations
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+       at matrixBrowser.ts:225
+
+      223 |     console.log(name,'cells',links.length,'model',facts.filter(f=>f.origin==='model').length,
+      224 |       'extract',facts.filter(f=>f.origin==='extract').length,'PDFs opened',opened.size)
+    > 225 |     expect.soft(opened.size,'Source PDFs reachable through matrix citations').toBe(files.size)
+          |                                                                               ^
+      226 |     await downloads(page,p,name)
+      227 |   }
+      228 |
+        at inspect (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:225:79)
+        at run (D:\Projects\PaperLens\studio\tests\matrixBrowser.ts:272:5)
+        at D:\Projects\PaperLens\studio\tests\quality25.spec.ts:94:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\quality25-identify-model-r-08878-ns-in-three-tracking-papers\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\quality25-identify-model-r-08878-ns-in-three-tracking-papers\error-context.md
+
+  2 failed
+    tests\quality25.spec.ts:23:1 › survey of inference mechanisms, incremental addition, full recomputation and removal
+    tests\quality25.spec.ts:93:1 › identify model rows, datasets and timing conditions in three tracking papers
+  1 passed (2.8m)

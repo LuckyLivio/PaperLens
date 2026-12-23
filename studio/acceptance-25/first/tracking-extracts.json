@@ -1,0 +1,226 @@
+{
+  "run": "482203429dbd4570bbf2fd8f81bfe99b",
+  "extracts": [
+    {
+      "id": "805b2961901e142e1cc91fc6",
+      "text": "In this section, we present the experimental results that demonstrate the effectiveness of our proposed MOTE framework.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "galoaa25a",
+          "id": "d96c24d1789e0d4b8cb4771d",
+          "page": 6,
+          "bbox": [
+            0.090003,
+            0.787556,
+            0.47565,
+            0.905863
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "7d75892e4c0b242405f2fa40",
+      "text": "As shown in Table 3, MOTE achieves the highest MOTA score at 45.7%, significantly outperforming ByteTrack (17.9%) and slightly surpassing MOTR (44.1%).",
+      "status": "supported",
+      "links": [
+        {
+          "source": "galoaa25a",
+          "id": "2f9a1f366e1546312d69fe4c",
+          "page": 7,
+          "bbox": [
+            0.501784,
+            0.727347,
+            0.887414,
+            0.905894
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "6fa06e6571b99c0ca54467d3",
+      "text": "Zero-shot evaluation on SportsMOT (Cui et al., 2023) dataset (3 sequences).",
+      "status": "supported",
+      "links": [
+        {
+          "source": "galoaa25a",
+          "id": "045b23acd8dab7913c1804ef",
+          "page": 8,
+          "bbox": [
+            0.089694,
+            0.287927,
+            0.475375,
+            0.327008
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "6fb5b9019e8d60c636996590",
+      "text": "As our S2-Track can jointly optimize tracking and detection, we present the detection results on nuScenes test set and val set in Table 10 and Table 9 respectively, which demonstrate consistent improvements of our method in the detection task.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "tang25p",
+          "id": "9d1edd9cd8bc6e6ea80a10d7",
+          "page": 14,
+          "bbox": [
+            0.090588,
+            0.587865,
+            0.885384,
+            0.675961
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "35007d8081f2682eaa2ae095",
+      "text": "As a result, our S2-Track achieves state-of-the-art performance on nuScenes benchmark, i.e., 66.3% AMOTA on test split, surpassing the previous best end-to-end solution by a significant margin of 8.9% AMOTA.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "tang25p",
+          "id": "241e0f1cf40fc0352bed8fd8",
+          "page": 1,
+          "bbox": [
+            0.12256,
+            0.30113,
+            0.44309,
+            0.781746
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "d78abced4a7206406ee8ad41",
+      "text": "However, existing methods are still in the early stages of development and lack systematic improvements, failing to track objects in certain complex scenarios, like occlusions and the small size of target object’s situations.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "tang25p",
+          "id": "241e0f1cf40fc0352bed8fd8",
+          "page": 1,
+          "bbox": [
+            0.12256,
+            0.30113,
+            0.44309,
+            0.781746
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "4a8df68d95acefafbd166539",
+      "text": "In contrast, our MPT adopts lightweight architecture and efficient frame-level training, introducing only 13M parameters (Params) and negligible speed (FPS) degradation for baselines.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "zhao25e",
+          "id": "5bf982a533f1e55760ee98c8",
+          "page": 6,
+          "bbox": [
+            0.501132,
+            0.714247,
+            0.887408,
+            0.892804
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "ac25a5e9a0f87395630b2699",
+      "text": "As discussed in Appendix C, our MPT shows great consistency in hard / easy sets, achieving average AUC changes of +4.4% / -0.8%, with small standard deviations of 0.6 / 0.4 across five baselines.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "zhao25e",
+          "id": "f0409e8c9b9e454a98698646",
+          "page": 6,
+          "bbox": [
+            0.501768,
+            0.434746,
+            0.887557,
+            0.704087
+          ],
+          "in_card": true
+        }
+      ]
+    },
+    {
+      "id": "8a4b5d2c014a5896b8e4e025",
+      "text": "In addition, compared with some trackers like ODTrack and ARTrackV2, which adopt sequential-level training or multitemplate strategies to enhance their tracking performance, our MPT requires less memory and computing resources during training.",
+      "status": "supported",
+      "links": [
+        {
+          "source": "zhao25e",
+          "id": "5bf982a533f1e55760ee98c8",
+          "page": 6,
+          "bbox": [
+            0.501132,
+            0.714247,
+            0.887408,
+            0.892804
+          ],
+          "in_card": true
+        }
+      ]
+    }
+  ],
+  "table_candidates": [
+    {
+      "source": "galoaa25a",
+      "id": "0fc3eb75ff5822e3d6587ccd",
+      "number": "3",
+      "page": 8
+    },
+    {
+      "source": "galoaa25a",
+      "id": "34b17e082ee4eae897d29f53",
+      "number": "4",
+      "page": 8
+    },
+    {
+      "source": "galoaa25a",
+      "id": "79f06d7b2975a158b1a2cb76",
+      "number": "1",
+      "page": 7
+    },
+    {
+      "source": "galoaa25a",
+      "id": "625bb4e2636b34c744898c70",
+      "number": "2",
+      "page": 8
+    },
+    {
+      "source": "galoaa25a",
+      "id": "2a87854e1877293dad73d97d",
+      "number": "7",
+      "page": 9
+    },
+    {
+      "source": "tang25p",
+      "id": "d7aa055d93fd413e89f6b16c",
+      "number": "8",
+      "page": 13
+    },
+    {
+      "source": "tang25p",
+      "id": "2b57745f43f444d62336c2bd",
+      "number": "4",
+      "page": 8
+    },
+    {
+      "source": "zhao25e",
+      "id": "f80dd9fd10f3c991f9ec39f0",
+      "number": "1",
+      "page": 6
+    }
+  ]
+}

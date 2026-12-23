@@ -77,5 +77,5 @@ export function browserFiles(version:'22'|'23'|'24'|'25') {
     expect([...files.values()].map(f=>f.id).sort()).toEqual([...ids].sort())
     return files
   }
-  return {root, save, capture, file, inspectPdf, inspectNumbers, identify, sources, digest}
+  return {root, save, capture, file, inspectPdf, inspectNumbers, verifyHighlight, identify, sources, digest}
 }

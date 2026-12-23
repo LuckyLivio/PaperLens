@@ -1,0 +1,12 @@
+> paperlens-research@2.5.0 test:e2e
+> playwright test audit25.spec.ts
+
+
+Running 2 tests using 1 worker
+
+(node:32712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\audit25.spec.ts:25:1 › reopen rejected evidence having the same ID and excerpt before and after source updates (2.5s)
+  ok 2 tests\audit25.spec.ts:67:1 › manually inspect original tables through the evidence pane, separately from answers (2.4s)
+
+  2 passed (5.7s)

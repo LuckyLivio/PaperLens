@@ -1,0 +1,3261 @@
+[
+  {
+    "case": "survey",
+    "input": {
+      "topic": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+      "ids": [
+        "tiwari25b",
+        "chen25s"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      },
+      "full": false
+    },
+    "project": "a7892765ec05441b87b5234ba87d1e0d",
+    "run": "e7699b23365745c8930d187a506d12d8",
+    "status": "completed",
+    "project_sha256": "0cc40de0d767116f9b43f56be0e8f957e29d2c8f5cb47427ffa56a176387c815",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "reading": "core",
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "composer": "2.5",
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 32792,
+      "budget": {
+        "calls": 6,
+        "tokens": 8960,
+        "elapsed": 27.234838199998194,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 583
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "6b32f920872b0e0388023fa8",
+        "version": 1,
+        "text": "QuantSpec uses a 4‑bit quantized weight draft model and a hierarchical 4‑bit KV cache, enabling the draft and target models to share the same architecture and reducing memory‑bandwidth overhead during inference.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.02427,
+        "passages": [
+          "To mitigate these issues and to enable efficient and accurate long-context inference, we propose QuantSpec, a selfspeculative decoding method that utilizes 4-bit weights and a 4-bit hierarchical KV cache to speedup long-context inference. In particular we make the following contributions:"
+        ],
+        "links": [
+          {
+            "id": "31fbe36c656ef76a56b7ce2a",
+            "source": "tiwari25b",
+            "page": 2,
+            "bbox": [
+              0.090083,
+              0.200829,
+              0.475646,
+              0.273883
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "de48a620028bdf9e541a5092",
+        "version": 1,
+        "text": "During decoding, QuantSpec loads only the upper 4‑bit KV cache for draft token generation, then loads both upper and lower 4‑bit representations for verification, dequantizing them to INT8 for the target model.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.93431,
+        "passages": [
+          "Then in the decoding stage, when generating draft tokens, we only load the upper 4-bit of the KV cache and achieve speedup by significantly reducing the memory load/store operations. When verifying these draft tokens, we load both the upper and lower 4-bit KV cache representations and dequantize them into their INT8 representation to achieve performance that is comparable with an FP16 KV cache. If the fullprecision buffer is saturated, after verification we quantize and clear one-half of the full-precision buffer to prepare for the next round of generation."
+        ],
+        "links": [
+          {
+            "id": "263394386b24acded3760aa1",
+            "source": "tiwari25b",
+            "page": 7,
+            "bbox": [
+              0.089824,
+              0.562217,
+              0.475794,
+              0.891803
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "e510aa8bf57e0747b524ee5d",
+        "version": 1,
+        "text": "QuantSpec introduces a double full‑precision KV buffer that is dynamically switched between full‑precision and quantized representations, allowing the draft to operate on a lightweight cache while the target verifies against a higher‑fidelity cache without on‑the‑fly quantization.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "引用没有给出该方向的比较或排名",
+        "changed": true,
+        "nli": 0.00069,
+        "passages": [
+          "To address this limitation, QuantSpec introduces a novel hierarchical KV cache design, which we discuss in detail in Section 4.2. This design enables dynamic switching between INT4 and INT8 representations of the KV cache without the overhead of on-the-fly quantization. By eliminating redundancy between the draft and target models’ KV caches, our method significantly reduces the total memory footprint while preserving efficiency. We also address the inefficient combination of conventional quantization strategies with the reject-and-revert-back mechanism specific to speculative decoding methods by proposing a full-precision KV cache buffer in QuantSpec. As we further explain in Section 4.3, this helps achieve high acceptance rates for the draft model and thus results in greater end-to-end speedup."
+        ],
+        "links": [
+          {
+            "id": "fcf485c5fbd02f1cd894c4ca",
+            "source": "tiwari25b",
+            "page": 5,
+            "bbox": [
+              0.090003,
+              0.484483,
+              0.475651,
+              0.69339
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "a8a1b1851491628493a1ecee",
+        "version": 1,
+        "text": "QuantSpec’s speculative decoding is self‑speculative: the same‑architecture draft and target models ensure consistency, and the hierarchical KV cache improves acceptance rates (>90%) and overall speedup (~2.5×) in long‑context settings.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "测量值与单位无法同时对应",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Speculative Decoding Zhao et al., (Zhao et al., 2024) explored complementary quantization schemes in speculative decoding with QSpec, enhancing efficiency without significant performance degradation. Sirius (Zhou et al., 2024) finds that contextual sparsity will lead to poor performance under the speculative decoding setting since the model performance is degraded, and thus it cannot accelerate LLM inference."
+        ],
+        "links": [
+          {
+            "id": "6a0ab47c35e6153b85418f83",
+            "source": "tiwari25b",
+            "page": 13,
+            "bbox": [
+              0.090588,
+              0.748646,
+              0.884713,
+              0.80672
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "7ee478c7470528bf5e71e35a",
+        "version": 1,
+        "text": "RAPID adopts a retrieval‑augmented draft (RAG drafter) that operates on a shortened retrieval context, generating candidate tokens that are then verified by a long‑context target LLM.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "句中出现的专名仅由另一篇的标题支持",
+        "changed": true,
+        "nli": 0.03044,
+        "passages": [
+          "One promising alternative to enhance the efficiency of LLMs while preserving generation quality is speculative decoding (Leviathan et al., 2023; Chen et al., 2023; Kim et al., 2024). This method accelerates inference by using a smaller (draft) model to rapidly generate candidate tokens, and uses the original (target) model to verify these tokens to ensure generation quality. However, the efficient application of speculative decoding in long-context settings has not been thoroughly explored."
+        ],
+        "links": [
+          {
+            "id": "ad9b7dc7ac6e25ebccb51a24",
+            "source": "tiwari25b",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.629249,
+              0.887404,
+              0.762492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "51348c5dbe5f58607eddab92",
+        "version": 1,
+        "text": "RAPID’s RAG drafter serves as an ideal draft model for long‑context inference, enabling efficient speculation while leveraging retrieval‑augmented knowledge.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.99481,
+        "passages": [
+          "In this work, we introduce Retrieval-Augmented SPeculatIve Decoding (RAPID), to bridge the gap of SD for accelerating long-context inference while enhancing generation quality. RAPID employs a RAG drafter—the draft LLM operating on shortened context from RAG—to speculate the generation of long-context LLM following the SD process. We propose that RAG drafter can serve as ideal draft model for long-context target LLM, as it"
+        ],
+        "links": [
+          {
+            "id": "32b67d58fe5e12d13b45dcc9",
+            "source": "chen25s",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.775074,
+              0.884707,
+              0.893558
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "3a8da2dcea96f16448539676",
+        "version": 1,
+        "text": "RAPID enriches the target distribution with retrieval‑augmented information during inference, allowing the target model to incorporate knowledge from the RAG drafter while maintaining the theoretical guarantees of speculative decoding.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "不能从有限实验外推普遍结论",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Retrieval-Augmented Target Distribution. The strict acceptance criterion in SD may reject high-quality candidates, as it requires strict match to the target LLM distribution for acceptance. This constraint becomes particularly limiting when using RAG drafters, which can potentially generate higher-quality outputs than long-context LLMs in certain scenarios (Li et al., 2024a). To incorporate the benefits from RAG drafters, RAPID steers a retrieval-augmented target distribution (§2.4), which enables knowledge transfer from RAG drafter to target model during inference. This mechanism allows the target distribution to incorporate valuable information while maintaining theoretical guarantees of the original SD."
+        ],
+        "links": [
+          {
+            "id": "1f480fb25f01ef88acb4d8d6",
+            "source": "chen25s",
+            "page": 3,
+            "bbox": [
+              0.090003,
+              0.446194,
+              0.475642,
+              0.639929
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "88f3989eeed254021f33ce5c",
+        "version": 1,
+        "text": "RAPID integrates complementary strengths of long‑context (LC) and retrieval‑augmented (RAG) approaches; during inference it captures the better predictions of each component, achieving higher relative success without increasing failure rates.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00432,
+        "passages": [
+          "Notably, RAPID effectively integrates the complementary strengths of LC and RAG approaches - while RAG shows superior performance on certain tasks (e.g., En.MC: 79.04% vs 53.28% LC for LLaMA- 3.1-8B), LC demonstrates advantages in others (e.g., En.QA: 34.58% vs 31.91% RAG). RAPID successfully captures these complementary benefits during inference, consistently achieving better or comparable performance to the stronger of its two components."
+        ],
+        "links": [
+          {
+            "id": "405597e99de174b3aff9885b",
+            "source": "chen25s",
+            "page": 6,
+            "bbox": [
+              0.090052,
+              0.482595,
+              0.47565,
+              0.797283
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "867cd4a5e014b516ff0facfc",
+        "version": 1,
+        "text": "In RAPID, the draft model generates γ candidate tokens, which the target model verifies in a single forward pass using a strict acceptance criterion based on the target distribution, but this criterion is relaxed by the retrieval‑augmented target distribution.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00631,
+        "passages": [
+          "Autoregressive generation with a LLM pφ traditionally requires sequential forward passes, where each token xi is sampled from the distribution pφ(xi|x<i). This sequential nature incurs substantial computational overhead for LLM parameters loading and KV cache manipulation in GPU DRAM. SD accelerates this process using a smaller draft model qψ to generate γ candidate tokens, which are then validated by the target model pφ in a single forward pass through rejection sampling. For each speculative token x′ i ∼qψ(xi|x<i), the acceptance criterion is:"
+        ],
+        "links": [
+          {
+            "id": "b95bd893c5b8be8faf26e7e6",
+            "source": "chen25s",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.63441,
+              0.887412,
+              0.785955
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "99c72b1d10f92ab32ce934a7",
+        "version": 1,
+        "text": "RAPID achieves >2× speedup in long‑context inference by combining RAG drafting with efficient verification, and further boosts quality through upward‑speculation that transfers knowledge from larger RAG drafters.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "The experimental results demonstrate that RAPID successfully integrates the complementary strengths of long-context LLMs and RAG while maintaining significant inference speedups. In self-speculation settings, RAPID achieves consistent performance improvements (e.g., 42.83 vs 39.33 on InfiniteBench for LLaMA-3.1-8B) with significant speedup (up to 2.69×) over the long-context target LLMs. The upward-speculation setting further boosts performance through effective knowledge transfer from larger RAG drafters (e.g., improving LLaMA-3.1-8B from 42.83 to 49.98 on InfiniteBench), with comparable efficiency with the smaller long-context target LLMs."
+        ],
+        "links": [
+          {
+            "id": "a1e9f1af13d506f022afe4aa",
+            "source": "chen25s",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.170639,
+              0.887554,
+              0.545574
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "暂无通过核验的综合结论。",
+    "gaps": [
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "引用没有给出该方向的比较或排名",
+      "测量值与单位无法同时对应",
+      "句中出现的专名仅由另一篇的标题支持",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "不能从有限实验外推普遍结论",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "数值、范围或单位无法与引用对齐"
+    ],
+    "strong": {
+      "info": "联合阅读 · 输入 8377 · 输出 583 tokens · 读取 48 段 · 保留 0 条 · 新写 10 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 8377,
+        "finish": "stop",
+        "output": 583,
+        "stages": [
+          {
+            "name": "联合取证与初稿",
+            "input": 5803,
+            "effort": "low",
+            "finish": "stop",
+            "output": 510,
+            "papers": [],
+            "seconds": 4.89,
+            "decode_tps": 145.31481069105902,
+            "prompt_tps": 4215.44306464091,
+            "final_tokens": 494,
+            "load_seconds": 6.828,
+            "output_limit": 2550,
+            "template_tokens": 5803,
+            "reasoning_tokens": 6,
+            "reasoning_separated": true
+          },
+          {
+            "name": "逐项复读",
+            "input": 2574,
+            "effort": "low",
+            "finish": "stop",
+            "output": 73,
+            "papers": [],
+            "seconds": 1.031,
+            "decode_tps": 156.3300648769769,
+            "prompt_tps": 4751.049790041991,
+            "final_tokens": 49,
+            "load_seconds": 0,
+            "output_limit": 4610,
+            "template_tokens": 2574,
+            "reasoning_tokens": 14,
+            "reasoning_separated": true
+          }
+        ],
+        "seconds": 5.920999999999999,
+        "decisions": {
+          "3a8da2dcea96f16448539676": false,
+          "51348c5dbe5f58607eddab92": false,
+          "6b32f920872b0e0388023fa8": false,
+          "7ee478c7470528bf5e71e35a": false,
+          "867cd4a5e014b516ff0facfc": false,
+          "88f3989eeed254021f33ce5c": false,
+          "99c72b1d10f92ab32ce934a7": false,
+          "a8a1b1851491628493a1ecee": false,
+          "de48a620028bdf9e541a5092": false,
+          "e510aa8bf57e0747b524ee5d": false
+        },
+        "decode_tps": 150.82243778401795,
+        "final_tokens": 543,
+        "load_seconds": 6.828,
+        "answer_tokens": 460,
+        "reasoning_tokens": 20
+      },
+      "policy": "core",
+      "stages": [
+        {
+          "name": "联合取证与初稿",
+          "input": 5803,
+          "effort": "low",
+          "finish": "stop",
+          "output": 510,
+          "papers": [],
+          "seconds": 4.89,
+          "decode_tps": 145.31481069105902,
+          "prompt_tps": 4215.44306464091,
+          "final_tokens": 494,
+          "load_seconds": 6.828,
+          "output_limit": 2550,
+          "template_tokens": 5803,
+          "reasoning_tokens": 6,
+          "reasoning_separated": true
+        },
+        {
+          "name": "逐项复读",
+          "input": 2574,
+          "effort": "low",
+          "finish": "stop",
+          "output": 73,
+          "papers": [],
+          "seconds": 1.031,
+          "decode_tps": 156.3300648769769,
+          "prompt_tps": 4751.049790041991,
+          "final_tokens": 49,
+          "load_seconds": 0,
+          "output_limit": 4610,
+          "template_tokens": 2574,
+          "reasoning_tokens": 14,
+          "reasoning_separated": true
+        }
+      ],
+      "status": "ready",
+      "aspects": [
+        "Compare how these papers make speculative decoding more efficient",
+        "For each method, explain what changes during inference, which information it uses",
+        "how it drafts, verifies or adapts the decoding configuration",
+        "Distinguish the roles of the different mechanisms"
+      ],
+      "seconds": 14.36,
+      "coverage": [
+        {
+          "state": "open",
+          "aspect": "Compare how these papers make speculative decoding more efficient",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "For each method, explain what changes during inference, which information it uses",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "how it drafts, verifies or adapts the decoding configuration",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "Distinguish the roles of the different mechanisms",
+          "claim_ids": []
+        }
+      ],
+      "added_sources": []
+    },
+    "matrix": {
+      "id": "2d4c081c1eab41c115e3be06",
+      "cells": [
+        {
+          "id": "4dabe7d7206ecbf72d527d1f",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 引用没有给出该方向的比较或排名 / 测量值与单位无法同时对应",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "6b32f920872b0e0388023fa8",
+            "de48a620028bdf9e541a5092",
+            "e510aa8bf57e0747b524ee5d",
+            "a8a1b1851491628493a1ecee"
+          ],
+          "dimension": "method",
+          "fingerprint": "dcfb5125a389127e2febf043",
+          "evidence_ids": [
+            "31fbe36c656ef76a56b7ce2a",
+            "263394386b24acded3760aa1",
+            "fcf485c5fbd02f1cd894c4ca",
+            "6a0ab47c35e6153b85418f83"
+          ]
+        },
+        {
+          "id": "a86ff12c1472b84c3953753b",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 不能从有限实验外推普遍结论",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "51348c5dbe5f58607eddab92",
+            "3a8da2dcea96f16448539676",
+            "88f3989eeed254021f33ce5c",
+            "867cd4a5e014b516ff0facfc"
+          ],
+          "dimension": "method",
+          "fingerprint": "2282b68d41c62b4a7a033bb1",
+          "evidence_ids": [
+            "32b67d58fe5e12d13b45dcc9",
+            "1f480fb25f01ef88acb4d8d6",
+            "405597e99de174b3aff9885b",
+            "b95bd893c5b8be8faf26e7e6"
+          ]
+        },
+        {
+          "id": "c8b0a8a2a81a8b37413c7a72",
+          "reason": "句中出现的专名仅由另一篇的标题支持",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "7ee478c7470528bf5e71e35a"
+          ],
+          "dimension": "finding",
+          "fingerprint": "58d7a998c470a90e7df06a62",
+          "evidence_ids": [
+            "ad9b7dc7ac6e25ebccb51a24"
+          ]
+        },
+        {
+          "id": "524046b58ef44e4239ecb283",
+          "reason": "数值、范围或单位无法与引用对齐",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "99c72b1d10f92ab32ce934a7"
+          ],
+          "dimension": "finding",
+          "fingerprint": "a51575e357920ad2d1c6356a",
+          "evidence_ids": [
+            "a1e9f1af13d506f022afe4aa"
+          ]
+        }
+      ],
+      "leads": [],
+      "alerts": [],
+      "papers": [
+        "bd03fa0774367f71341711f7",
+        "ff39e9a605d8a90bf0fa7fb7"
+      ],
+      "version": 1,
+      "assessment": "未找到能直接回答问题的可核实证据。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms."
+        }
+      ],
+      "fingerprint": "70fff91e5adfaff493e0d05c",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "19bac7264aeaf6511a1de464",
+        "version": 1
+      },
+      {
+        "id": "7974485c3232e6cd4537f9ae",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "tiwari25b": 43,
+      "chen25s": 35
+    },
+    "pdf_views": [
+      "chen25s",
+      "tiwari25b"
+    ],
+    "md_sha256": "f2a5de79024d3ee3ef204a2704263395ea1d38825fb0f1fefe44f4564c6f6748"
+  },
+  {
+    "case": "added",
+    "input": {
+      "topic": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+      "ids": [
+        "tiwari25b",
+        "chen25s",
+        "hou25h"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      },
+      "full": false
+    },
+    "project": "a7892765ec05441b87b5234ba87d1e0d",
+    "run": "196c35d9ce514f29bc6c1ca7f5c6292f",
+    "status": "completed",
+    "project_sha256": "1c9ab16ed4465e18e1411ea67fcabdbd8658914c01cdb188e3187b26c803e27f",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "reading": "core",
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "composer": "2.5",
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 25466,
+      "budget": {
+        "calls": 5,
+        "tokens": 9368,
+        "elapsed": 24.086642500005837,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 1241
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "c96a3d1cf5ea5037a6d245da",
+        "version": 1,
+        "text": "Speculative decoding uses a smaller draft model to generate candidate tokens and a larger target model to verify them, accelerating inference while preserving quality.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "引用没有给出该方向的比较或排名",
+        "changed": true,
+        "nli": 0.00984,
+        "passages": [
+          "One promising alternative to enhance the efficiency of LLMs while preserving generation quality is speculative decoding (Leviathan et al., 2023; Chen et al., 2023; Kim et al., 2024). This method accelerates inference by using a smaller (draft) model to rapidly generate candidate tokens, and uses the original (target) model to verify these tokens to ensure generation quality. However, the efficient application of speculative decoding in long-context settings has not been thoroughly explored."
+        ],
+        "links": [
+          {
+            "id": "ad9b7dc7ac6e25ebccb51a24",
+            "source": "tiwari25b",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.629249,
+              0.887404,
+              0.762492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "4cefa267eef2098633d1f463",
+        "version": 1,
+        "text": "QuantSpec modifies inference by quantizing both the draft model weights and the KV cache to 4‑bit, enabling the draft to load only the upper 4‑bit cache and the target to load both halves for verification, thus reducing memory traffic and speeding up long‑context decoding.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.01068,
+        "passages": [
+          "To mitigate these issues and to enable efficient and accurate long-context inference, we propose QuantSpec, a selfspeculative decoding method that utilizes 4-bit weights and a 4-bit hierarchical KV cache to speedup long-context inference. In particular we make the following contributions:"
+        ],
+        "links": [
+          {
+            "id": "31fbe36c656ef76a56b7ce2a",
+            "source": "tiwari25b",
+            "page": 2,
+            "bbox": [
+              0.090083,
+              0.200829,
+              0.475646,
+              0.273883
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "d57f6d09cb777f17569dc42b",
+        "version": 1,
+        "text": "During decoding, QuantSpec loads only the upper 4‑bit KV cache for drafting, then loads both halves and dequantizes to INT8 for target verification, achieving high acceptance rates (>90%) and up to ∼2.5× speedup.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "测量值与单位无法同时对应",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "We quantize the KV cache using our hierarchical INT4 design and use a double full-precision cache buffer for higher acceptance rates and flexibility with speculative decoding. Then in the decoding stage, when generating draft tokens, we only load the upper 4-bit of the KV cache and achieve speedup by significantly reducing the memory load/store operations. When verifying these draft tokens, we load both the upper and lower 4-bit KV cache representations and dequantize them into their INT8 representation to achieve performance that is comparable with an FP16 KV cache."
+        ],
+        "links": [
+          {
+            "id": "263394386b24acded3760aa1",
+            "source": "tiwari25b",
+            "page": 7,
+            "bbox": [
+              0.089824,
+              0.562217,
+              0.475794,
+              0.891803
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ace69a527129bb7c1be9000e",
+        "version": 1,
+        "text": "RAPID changes inference by employing a Retrieval‑Augmented Generation (RAG) drafter that operates on a shortened retrieval context, speculating tokens for a long‑context target LLM, and then uses a retrieval‑augmented target distribution to incorporate knowledge from the RAG drafter during verification.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.54862,
+        "passages": [
+          "In this work, we introduce Retrieval-Augmented SPeculatIve Decoding (RAPID), to bridge the gap of SD for accelerating long-context inference while enhancing generation quality. RAPID employs a RAG drafter—the draft LLM operating on shortened context from RAG—to speculate the generation of long-context LLM following the SD process. We propose that RAG drafter can serve as ideal draft model for long-context target LLM, as it"
+        ],
+        "links": [
+          {
+            "id": "32b67d58fe5e12d13b45dcc9",
+            "source": "chen25s",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.775074,
+              0.884707,
+              0.893558
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "1ee6fa3bd8c2fdf8c3e4239d",
+        "version": 1,
+        "text": "RAPID steers a retrieval‑augmented target distribution, allowing the target model to accept higher‑quality candidates from the RAG drafter while maintaining theoretical guarantees of standard speculative decoding.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "不能从有限实验外推普遍结论",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Retrieval-Augmented Target Distribution. The strict acceptance criterion in SD may reject high-quality candidates, as it requires strict match to the target LLM distribution for acceptance. This constraint becomes particularly limiting when using RAG drafters, which can potentially generate higher-quality outputs than long-context LLMs in certain scenarios (Li et al., 2024a). To incorporate the benefits from RAG drafters, RAPID steers a retrieval-augmented target distribution (§2.4), which enables knowledge transfer from RAG drafter to target model during inference. This mechanism allows the target distribution to incorporate valuable information while maintaining theoretical guarantees of the original SD."
+        ],
+        "links": [
+          {
+            "id": "1f480fb25f01ef88acb4d8d6",
+            "source": "chen25s",
+            "page": 3,
+            "bbox": [
+              0.090003,
+              0.446194,
+              0.475642,
+              0.639929
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "587363bf9d4bceefdc130053",
+        "version": 1,
+        "text": "RAPID integrates complementary strengths of long‑context (LC) and RAG approaches during inference, consistently achieving better or comparable performance to the stronger component and providing more than 2× speedup for long‑context inference.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Notably, RAPID effectively integrates the complementary strengths of LC and RAG approaches - while RAG shows superior performance on certain tasks (e.g., En.MC: 79.04% vs 53.28% LC for LLaMA- 3.1-8B), LC demonstrates advantages in others (e.g., En.QA: 34.58% vs 31.91% RAG). RAPID successfully captures these complementary benefits during inference, consistently achieving better or comparable performance to the stronger of its two components."
+        ],
+        "links": [
+          {
+            "id": "405597e99de174b3aff9885b",
+            "source": "chen25s",
+            "page": 6,
+            "bbox": [
+              0.090052,
+              0.482595,
+              0.47565,
+              0.797283
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "893353a3edabf48e66705bf6",
+        "version": 1,
+        "text": "BanditSpec changes inference by treating the choice of speculative decoding hyperparameters (e.g., speculation length, temperature) as a multi‑armed bandit problem, selecting them online during generation.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00052,
+        "passages": [
+          "Given our goal of accelerating LLM inference, the simplicity of UCB1 is more in line with this objective. Therefore, we propose UCBSPEC, which redesigns the confidence radius and the stopping rule of UCB1 to adapt specifically to the speculative decoding application."
+        ],
+        "links": [
+          {
+            "id": "48866c17b8cbdd56bfc3f006",
+            "source": "hou25h",
+            "page": 14,
+            "bbox": [
+              0.090588,
+              0.087631,
+              0.884703,
+              0.130481
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5483e31ce0723c8bb9a2efb3",
+        "version": 1,
+        "text": "BanditSpec’s UCBSPEC variant redesigns the confidence radius and stopping rule of UCB1 to adaptively choose hyperparameters per token, thereby minimizing stopping‑time regret and approaching oracle performance.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00025,
+        "passages": [
+          "In contrast, Thompson Sampling (Agrawal & Goyal, 2012) and KL-UCB (Garivier & Capp ́e, 2011) generally achieve better empirical regret bounds than UCB1 (Auer et al., 2002b). However, Thompson Sampling requires maintaining the posterior distribution and sampling from it to select the arm to pull; whereas KL-UCB involves solving an optimization problem for arm selection. These steps add additional complexity to the algorithms."
+        ],
+        "links": [
+          {
+            "id": "9cc0430af8ff52e264e00d75",
+            "source": "hou25h",
+            "page": 13,
+            "bbox": [
+              0.090588,
+              0.847723,
+              0.884984,
+              0.905649
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "3d938f9e14b8fe4199d8fa46",
+        "version": 1,
+        "text": "SpecDec++ (a related adaptive method) trains an acceptance‑probability head to predict rejection probability and stops drafting when the predicted probability exceeds a threshold, adapting the speculation length during inference.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.98549,
+        "passages": [
+          "SpecDec++ (Huang et al., 2024) is adaptive in choosing the speculation length, achieving good performance compared to the vanilla speculative decoding method (Leviathan et al., 2023; Chen et al., 2023). It trains an acceptance probability prediction head and stops drafting new tokens when the predicted rejection probability reaches certain threshold."
+        ],
+        "links": [
+          {
+            "id": "daf85ad067f6d1c2cf34fc6a",
+            "source": "hou25h",
+            "page": 14,
+            "bbox": [
+              0.090588,
+              0.371778,
+              0.885281,
+              0.414642
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "SpecDec++ (a related adaptive method) trains an acceptance‑probability head to predict rejection probability and stops drafting when the predicted probability exceeds a threshold, adapting the speculation length during inference. [P3 · p.14]",
+    "gaps": [
+      "引用没有给出该方向的比较或排名",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "测量值与单位无法同时对应",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "不能从有限实验外推普遍结论",
+      "数值、范围或单位无法与引用对齐",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述"
+    ],
+    "strong": {
+      "info": "联合阅读 · 输入 8127 · 输出 1241 tokens · 读取 48 段 · 保留 0 条 · 新写 9 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 8127,
+        "finish": "stop",
+        "output": 1241,
+        "stages": [
+          {
+            "name": "联合取证与初稿",
+            "input": 6081,
+            "effort": "low",
+            "finish": "stop",
+            "output": 464,
+            "papers": [],
+            "seconds": 4.75,
+            "decode_tps": 140.92283455172233,
+            "prompt_tps": 4151.757276840486,
+            "final_tokens": 445,
+            "load_seconds": 6.859,
+            "output_limit": 2550,
+            "template_tokens": 6081,
+            "reasoning_tokens": 9,
+            "reasoning_separated": true
+          },
+          {
+            "name": "逐项复读",
+            "input": 2046,
+            "effort": "low",
+            "finish": "stop",
+            "output": 777,
+            "papers": [],
+            "seconds": 5.437,
+            "decode_tps": 156.08500196111956,
+            "prompt_tps": 4718.482336824918,
+            "final_tokens": 44,
+            "load_seconds": 0,
+            "output_limit": 4656,
+            "template_tokens": 2046,
+            "reasoning_tokens": 723,
+            "reasoning_separated": true
+          }
+        ],
+        "seconds": 10.187000000000001,
+        "decisions": {
+          "1ee6fa3bd8c2fdf8c3e4239d": true,
+          "3d938f9e14b8fe4199d8fa46": true,
+          "4cefa267eef2098633d1f463": false,
+          "5483e31ce0723c8bb9a2efb3": false,
+          "587363bf9d4bceefdc130053": false,
+          "893353a3edabf48e66705bf6": false,
+          "ace69a527129bb7c1be9000e": false,
+          "c96a3d1cf5ea5037a6d245da": true,
+          "d57f6d09cb777f17569dc42b": false
+        },
+        "decode_tps": 148.50391825642095,
+        "final_tokens": 489,
+        "load_seconds": 6.859,
+        "answer_tokens": 420,
+        "reasoning_tokens": 732
+      },
+      "policy": "core",
+      "stages": [
+        {
+          "name": "联合取证与初稿",
+          "input": 6081,
+          "effort": "low",
+          "finish": "stop",
+          "output": 464,
+          "papers": [],
+          "seconds": 4.75,
+          "decode_tps": 140.92283455172233,
+          "prompt_tps": 4151.757276840486,
+          "final_tokens": 445,
+          "load_seconds": 6.859,
+          "output_limit": 2550,
+          "template_tokens": 6081,
+          "reasoning_tokens": 9,
+          "reasoning_separated": true
+        },
+        {
+          "name": "逐项复读",
+          "input": 2046,
+          "effort": "low",
+          "finish": "stop",
+          "output": 777,
+          "papers": [],
+          "seconds": 5.437,
+          "decode_tps": 156.08500196111956,
+          "prompt_tps": 4718.482336824918,
+          "final_tokens": 44,
+          "load_seconds": 0,
+          "output_limit": 4656,
+          "template_tokens": 2046,
+          "reasoning_tokens": 723,
+          "reasoning_separated": true
+        }
+      ],
+      "status": "ready",
+      "aspects": [
+        "Compare how these papers make speculative decoding more efficient",
+        "For each method, explain what changes during inference, which information it uses",
+        "how it drafts, verifies or adapts the decoding configuration",
+        "Distinguish the roles of the different mechanisms"
+      ],
+      "seconds": 18.78,
+      "coverage": [
+        {
+          "state": "open",
+          "aspect": "Compare how these papers make speculative decoding more efficient",
+          "claim_ids": []
+        },
+        {
+          "state": "linked",
+          "aspect": "For each method, explain what changes during inference, which information it uses",
+          "claim_ids": [
+            "3d938f9e14b8fe4199d8fa46"
+          ]
+        },
+        {
+          "state": "open",
+          "aspect": "how it drafts, verifies or adapts the decoding configuration",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "Distinguish the roles of the different mechanisms",
+          "claim_ids": []
+        }
+      ],
+      "added_sources": []
+    },
+    "matrix": {
+      "id": "2d4c081c1eab41c115e3be06",
+      "cells": [
+        {
+          "id": "4dabe7d7206ecbf72d527d1f",
+          "reason": "引用没有给出该方向的比较或排名 / 逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "c96a3d1cf5ea5037a6d245da",
+            "4cefa267eef2098633d1f463"
+          ],
+          "dimension": "method",
+          "fingerprint": "b9aeb4df0a8afb3058196b78",
+          "evidence_ids": [
+            "ad9b7dc7ac6e25ebccb51a24",
+            "31fbe36c656ef76a56b7ce2a"
+          ]
+        },
+        {
+          "id": "a86ff12c1472b84c3953753b",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 不能从有限实验外推普遍结论 / 数值、范围或单位无法与引用对齐",
+          "status": "conflict",
+          "version": 2,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "ace69a527129bb7c1be9000e",
+            "1ee6fa3bd8c2fdf8c3e4239d",
+            "587363bf9d4bceefdc130053"
+          ],
+          "dimension": "method",
+          "fingerprint": "6a39f058277fac0af6e2beb6",
+          "evidence_ids": [
+            "32b67d58fe5e12d13b45dcc9",
+            "1f480fb25f01ef88acb4d8d6",
+            "405597e99de174b3aff9885b"
+          ]
+        },
+        {
+          "id": "b1cf3ba9b49550a9ced59a9c",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8fd97746a13f171a876f2d60",
+          "claim_ids": [
+            "5483e31ce0723c8bb9a2efb3",
+            "3d938f9e14b8fe4199d8fa46"
+          ],
+          "dimension": "method",
+          "fingerprint": "599b7bdb4e2b3e07a5c9e3c7",
+          "evidence_ids": [
+            "9cc0430af8ff52e264e00d75",
+            "daf85ad067f6d1c2cf34fc6a"
+          ]
+        },
+        {
+          "id": "c8b0a8a2a81a8b37413c7a72",
+          "reason": "测量值与单位无法同时对应",
+          "status": "conflict",
+          "version": 2,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "d57f6d09cb777f17569dc42b"
+          ],
+          "dimension": "finding",
+          "fingerprint": "4d29ca5385c97f95f8fce599",
+          "evidence_ids": [
+            "263394386b24acded3760aa1"
+          ]
+        },
+        {
+          "id": "524046b58ef44e4239ecb283",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [],
+          "dimension": "finding",
+          "fingerprint": "b5570b9df3bff6ff2cf67fe5",
+          "evidence_ids": []
+        },
+        {
+          "id": "fe87cbaa327cbc1c6ceb0e14",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "8fd97746a13f171a876f2d60",
+          "claim_ids": [
+            "893353a3edabf48e66705bf6"
+          ],
+          "dimension": "finding",
+          "fingerprint": "599aefb3ff1d446a83e79cb3",
+          "evidence_ids": [
+            "48866c17b8cbdd56bfc3f006"
+          ]
+        }
+      ],
+      "leads": [],
+      "alerts": [],
+      "papers": [
+        "bd03fa0774367f71341711f7",
+        "ff39e9a605d8a90bf0fa7fb7",
+        "8fd97746a13f171a876f2d60"
+      ],
+      "version": 2,
+      "assessment": "当前仅一篇来源有相关引文，跨文献推断仍缺证据。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms."
+        }
+      ],
+      "fingerprint": "280f2e1cbca84245ba06f155",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "19bac7264aeaf6511a1de464",
+        "version": 1
+      },
+      {
+        "id": "7974485c3232e6cd4537f9ae",
+        "version": 1
+      },
+      {
+        "id": "5722d5bd7f413c85542cdd67",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "tiwari25b": 43,
+      "chen25s": 35,
+      "hou25h": 29
+    },
+    "pdf_views": [
+      "chen25s",
+      "hou25h",
+      "tiwari25b"
+    ],
+    "md_sha256": "492e392ce61cd0ace561ecba89ee603d67b9628817fe15db64a062ec89a490f6"
+  },
+  {
+    "case": "full",
+    "input": {
+      "topic": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+      "ids": [
+        "tiwari25b",
+        "chen25s",
+        "hou25h"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      },
+      "full": true
+    },
+    "project": "a7892765ec05441b87b5234ba87d1e0d",
+    "run": "eddff9b2ab4545a2b86f1ab10d70823f",
+    "status": "completed",
+    "project_sha256": "37eaf3b43916e01a16cf768035c38a12f43c88e9c90d2aed1417e885098dff30",
+    "settings": {
+      "full": true,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "reading": "core",
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "composer": "2.5",
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 20327,
+      "budget": {
+        "calls": 7,
+        "tokens": 10200,
+        "elapsed": 18.76410049999322,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 798
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "3144d1cb78e511437da70aec",
+        "version": 1,
+        "text": "QuantSpec modifies inference by using a 4‑bit quantized KV cache and 4‑bit quantized weights, allowing the draft model to load only the upper 4‑bit cache during drafting and both upper and lower 4‑bit caches during verification, thus reducing memory traffic and speeding up token generation.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "引用没有给出该方向的比较或排名",
+        "changed": true,
+        "nli": 0.0038,
+        "passages": [
+          "To mitigate these issues and to enable efficient and accurate long-context inference, we propose QuantSpec, a selfspeculative decoding method that utilizes 4-bit weights and a 4-bit hierarchical KV cache to speedup long-context inference. In particular we make the following contributions:"
+        ],
+        "links": [
+          {
+            "id": "31fbe36c656ef76a56b7ce2a",
+            "source": "tiwari25b",
+            "page": 2,
+            "bbox": [
+              0.090083,
+              0.200829,
+              0.475646,
+              0.273883
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "c4a141b73a5130c96f41ba5b",
+        "version": 1,
+        "text": "QuantSpec’s draft and target models share the same architecture, ensuring consistency between drafting and verification; the draft model generates candidate tokens while the target model verifies them using the full‑precision KV buffer that is updated after each verification round.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00122,
+        "passages": [
+          "In summary, QuantSpec allows the draft and target models to share the same architecture in a self-speculative decoding manner, ensuring greater consistency between drafting and verification as opposed to traditional big-little speculative decoding methods. Our approach is mainly designed for long-context scenarios, where efficient KV cache management is critical, but it also supports short contexts where using weight quantization becomes more critical. We quantize the KV cache using our hierarchical INT4 design and use a double full-precision cache buffer for higher acceptance rates and flexibility with speculative decoding."
+        ],
+        "links": [
+          {
+            "id": "263394386b24acded3760aa1",
+            "source": "tiwari25b",
+            "page": 7,
+            "bbox": [
+              0.089824,
+              0.562217,
+              0.475794,
+              0.891803
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "dccfd6a92f537244d35e639e",
+        "version": 1,
+        "text": "QuantSpec introduces a double full‑precision KV buffer that is partially quantized and partially kept in full precision, enabling high acceptance rates (>90%) and dynamic switching between INT4 and INT8 representations during inference.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "测量值与单位无法同时对应",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "To address this limitation, QuantSpec introduces a novel hierarchical KV cache design, which we discuss in detail in Section 4.2. This design enables dynamic switching between INT4 and INT8 representations of the KV cache without the overhead of on-the-fly quantization. By eliminating redundancy between the draft and target models’ KV caches, our method significantly reduces the total memory footprint while preserving efficiency. We also address the inefficient combination of conventional quantization strategies with the reject-and-revert-back mechanism specific to speculative decoding methods by proposing a full-precision KV cache buffer in QuantSpec. As we further explain in Section 4.3, this helps achieve high acceptance rates for the draft model and thus results in greater end-to-end speedup."
+        ],
+        "links": [
+          {
+            "id": "fcf485c5fbd02f1cd894c4ca",
+            "source": "tiwari25b",
+            "page": 5,
+            "bbox": [
+              0.090003,
+              0.484483,
+              0.475651,
+              0.69339
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ced893ea72b7e160eccf7abe",
+        "version": 1,
+        "text": "QuantSpec’s inference changes include loading only the upper 4‑bit KV cache for drafting, dequantizing it for fast draft inference, and loading both 4‑bit halves for verification, followed by dequantization to INT8 for target inference.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00025,
+        "passages": [
+          "To address these challenges, we propose a novel self-speculative decoding framework, QuantSpec, where the draft model shares the architecture of the target model but employs a hierarchical 4-bit quantized KV cache and 4-bit quantized weights for acceleration. QuantSpec maintains high acceptance rates (>90%) and reliably provides consistent endto-end speedups upto ∼2.5×, outperforming other self-speculative decoding methods that use sparse KV cache for long-context LLM inference."
+        ],
+        "links": [
+          {
+            "id": "128e6b59b8aced396b78291f",
+            "source": "tiwari25b",
+            "page": 1,
+            "bbox": [
+              0.122609,
+              0.265917,
+              0.443239,
+              0.640707
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "d9e189dc782fadec7d7ea350",
+        "version": 1,
+        "text": "RAPID changes inference by employing a Retrieval‑Augmented Generation (RAG) drafter that operates on a shortened retrieval context to speculate tokens for a long‑context target LLM, thereby reducing the draft model’s context length and improving drafting speed.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.80051,
+        "passages": [
+          "In this work, we introduce Retrieval-Augmented SPeculatIve Decoding (RAPID), to bridge the gap of SD for accelerating long-context inference while enhancing generation quality. RAPID employs a RAG drafter—the draft LLM operating on shortened context from RAG—to speculate the generation of long-context LLM following the SD process. We propose that RAG drafter can serve as ideal draft model for long-context target LLM, as it"
+        ],
+        "links": [
+          {
+            "id": "32b67d58fe5e12d13b45dcc9",
+            "source": "chen25s",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.775074,
+              0.884707,
+              0.893558
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "3062dcd9ef086330745ce252",
+        "version": 1,
+        "text": "RAPID uses a retrieval‑augmented target distribution that incorporates knowledge from the RAG drafter into the target model’s acceptance criterion during verification, allowing the target distribution to benefit from the drafter’s higher‑quality predictions.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.8872,
+        "passages": [
+          "Retrieval-Augmented Target Distribution. The strict acceptance criterion in SD may reject high-quality candidates, as it requires strict match to the target LLM distribution for acceptance. This constraint becomes particularly limiting when using RAG drafters, which can potentially generate higher-quality outputs than long-context LLMs in certain scenarios (Li et al., 2024a). To incorporate the benefits from RAG drafters, RAPID steers a retrieval-augmented target distribution (§2.4), which enables knowledge transfer from RAG drafter to target model during inference. This mechanism allows the target distribution to incorporate valuable information while maintaining theoretical guarantees of the original SD."
+        ],
+        "links": [
+          {
+            "id": "1f480fb25f01ef88acb4d8d6",
+            "source": "chen25s",
+            "page": 3,
+            "bbox": [
+              0.090003,
+              0.446194,
+              0.475642,
+              0.639929
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "7f9b30faf52e35323c217636",
+        "version": 1,
+        "text": "RAPID’s inference adapts by transferring knowledge from the stronger RAG drafter to the target model in real time, effectively blending the strengths of both models without additional training.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00349,
+        "passages": [
+          "where the stronger RAG drafter facilitates more sophisticated knowledge transfer during inference."
+        ],
+        "links": [
+          {
+            "id": "2f797a6354b015244c8b252d",
+            "source": "chen25s",
+            "page": 7,
+            "bbox": [
+              0.501768,
+              0.473298,
+              0.887404,
+              0.501067
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "aab245f04c16717817faeb3e",
+        "version": 1,
+        "text": "RAPID’s verification step uses the target LLM to accept or reject the RAG‑drafted tokens, while the draft step generates tokens using the RAG model on a shorter context, thus balancing speed and quality.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00261,
+        "passages": [
+          "RAPID integrates benefits from both target LLM and RAG drafter through self-speculation. In the selfspeculation setting, where RAPID uses same-scale models for target and draft, consistent improvements are observed across model families."
+        ],
+        "links": [
+          {
+            "id": "405597e99de174b3aff9885b",
+            "source": "chen25s",
+            "page": 6,
+            "bbox": [
+              0.090052,
+              0.482595,
+              0.47565,
+              0.797283
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "d8dcf0bf11fd434587d50b41",
+        "version": 1,
+        "text": "BanditSpec changes inference by treating the speculative decoding hyperparameters (e.g., speculation length, acceptance threshold) as arms in a multi‑armed bandit problem and selecting them online during generation.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00084,
+        "passages": [
+          "Given our goal of accelerating LLM inference, the simplicity of UCB1 is more in line with this objective. Therefore, we propose UCBSPEC, which redesigns the confidence radius and the stopping rule of UCB1 to adapt specifically to the speculative decoding application."
+        ],
+        "links": [
+          {
+            "id": "48866c17b8cbdd56bfc3f006",
+            "source": "hou25h",
+            "page": 14,
+            "bbox": [
+              0.090588,
+              0.087631,
+              0.884703,
+              0.130481
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "a062528f2577b5c6f8e3739e",
+        "version": 1,
+        "text": "BanditSpec’s inference uses the current prefix tokens and the observed acceptance rates of different hyperparameter configurations to adaptively choose the next configuration, thereby minimizing latency without offline training.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00534,
+        "passages": [
+          "Speculative decoding has emerged as a popular method to accelerate the inference of Large Language Models (LLMs) while retaining their superior text generation performance. Previous methods either adopt a fixed speculative decoding configuration regardless of the prefix tokens, or train draft models in an offline or online manner to align them with the context. This paper proposes a training-free online learning framework to adaptively choose the configuration of the hyperparameters for speculative decoding as text is being generated."
+        ],
+        "links": [
+          {
+            "id": "6f86b8ee2032852488e83bfd",
+            "source": "hou25h",
+            "page": 1,
+            "bbox": [
+              0.123147,
+              0.261724,
+              0.443091,
+              0.697056
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "007360cf78ad12b8f11bdf6a",
+        "version": 1,
+        "text": "BanditSpec’s UCBSPEC variant redesigns the confidence radius and stopping rule of UCB1 to suit speculative decoding, adjusting the speculation length and acceptance threshold on the fly based on observed rewards.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.0002,
+        "passages": [
+          "In contrast, Thompson Sampling (Agrawal & Goyal, 2012) and KL-UCB (Garivier & Capp ́e, 2011) generally achieve better empirical regret bounds than UCB1 (Auer et al., 2002b). However, Thompson Sampling requires maintaining the posterior distribution and sampling from it to select the arm to pull; whereas KL-UCB involves solving an optimization problem for arm selection. These steps add additional complexity to the algorithms."
+        ],
+        "links": [
+          {
+            "id": "9cc0430af8ff52e264e00d75",
+            "source": "hou25h",
+            "page": 13,
+            "bbox": [
+              0.090588,
+              0.847723,
+              0.884984,
+              0.905649
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "01c0c8a8db948455cf7e8065",
+        "version": 1,
+        "text": "SpecDec++ (a related adaptive method) uses a prediction head to estimate rejection probability and stops drafting when the predicted probability exceeds a threshold, illustrating how verification information can guide drafting length.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.95678,
+        "passages": [
+          "SpecDec++ (Huang et al., 2024) is adaptive in choosing the speculation length, achieving good performance compared to the vanilla speculative decoding method (Leviathan et al., 2023; Chen et al., 2023). It trains an acceptance probability prediction head and stops drafting new tokens when the predicted rejection probability reaches certain threshold."
+        ],
+        "links": [
+          {
+            "id": "daf85ad067f6d1c2cf34fc6a",
+            "source": "hou25h",
+            "page": 14,
+            "bbox": [
+              0.090588,
+              0.371778,
+              0.885281,
+              0.414642
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "b2715960de6b4073f9ea65e7",
+        "version": 1,
+        "text": "BanditSpec’s verification follows the standard speculative decoding procedure: draft tokens are generated, then the target model computes acceptance probabilities and accepts tokens until a rejection occurs, after which the next hyperparameter configuration is selected.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00695,
+        "passages": [
+          "Algorithm 6 Vanilla Speculative Decoding Inputs: base model P, draft model Q, prefix pt, maximum speculation length L Procedures:"
+        ],
+        "links": [
+          {
+            "id": "410a7b70cd391fc6a499a1ce",
+            "source": "hou25h",
+            "page": 15,
+            "bbox": [
+              0.090003,
+              0.087206,
+              0.615217,
+              0.131735
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "b1e5d2f105cc5ab6f5eb2140",
+        "version": 1,
+        "text": "BanditSpec’s adaptation mechanism distinguishes between drafting (generating tokens with a chosen hyperparameter setting) and verification (accepting or rejecting those tokens), using the verification outcome to inform the next hyperparameter choice.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "句中出现的专名仅由另一篇的标题支持",
+        "changed": true,
+        "nli": 0.00288,
+        "passages": [
+          "Figure 2. Relative performance to target LLMs across different target-draft model configurations of LLaMA-3.1 series on LongBench v2 (Overall). RAPID integrates both benefits from target and draft LLMs, hence achieving higher relative success rate (benefits from draft) without increasing failure rate (benefits from target). Relative success represents correct predictions made by each method but missed by the target LLM. Relative failure represents correct predictions by the target LLM but missed by each method. “SD Only” and “RAPID Only” indicate correct (or wrong) predictions made exclusively by SD and RAPID where both target and draft models cannot attain."
+        ],
+        "links": [
+          {
+            "id": "ab944f6a3b58c48e794fb9c9",
+            "source": "chen25s",
+            "page": 6,
+            "bbox": [
+              0.089768,
+              0.270597,
+              0.885697,
+              0.337267
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "暂无通过核验的综合结论。",
+    "gaps": [
+      "引用没有给出该方向的比较或排名",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "测量值与单位无法同时对应",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "句中出现的专名仅由另一篇的标题支持"
+    ],
+    "strong": {
+      "info": "联合阅读 · 输入 9402 · 输出 798 tokens · 读取 48 段 · 保留 0 条 · 新写 14 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 9402,
+        "finish": "stop",
+        "output": 798,
+        "stages": [
+          {
+            "name": "联合取证与初稿",
+            "input": 6311,
+            "effort": "low",
+            "finish": "stop",
+            "output": 695,
+            "papers": [],
+            "seconds": 6.39,
+            "decode_tps": 141.4793933428849,
+            "prompt_tps": 4265.762909830249,
+            "final_tokens": 666,
+            "load_seconds": 6.89,
+            "output_limit": 2550,
+            "template_tokens": 6311,
+            "reasoning_tokens": 19,
+            "reasoning_separated": true
+          },
+          {
+            "name": "逐项复读",
+            "input": 3091,
+            "effort": "low",
+            "finish": "stop",
+            "output": 103,
+            "papers": [],
+            "seconds": 1.344,
+            "decode_tps": 151.86390611832877,
+            "prompt_tps": 4878.6955211018185,
+            "final_tokens": 69,
+            "load_seconds": 0,
+            "output_limit": 4425,
+            "template_tokens": 3091,
+            "reasoning_tokens": 24,
+            "reasoning_separated": true
+          }
+        ],
+        "seconds": 7.734,
+        "decisions": {
+          "007360cf78ad12b8f11bdf6a": false,
+          "01c0c8a8db948455cf7e8065": false,
+          "3062dcd9ef086330745ce252": false,
+          "3144d1cb78e511437da70aec": false,
+          "7f9b30faf52e35323c217636": false,
+          "a062528f2577b5c6f8e3739e": false,
+          "aab245f04c16717817faeb3e": false,
+          "b1e5d2f105cc5ab6f5eb2140": false,
+          "b2715960de6b4073f9ea65e7": false,
+          "c4a141b73a5130c96f41ba5b": false,
+          "ced893ea72b7e160eccf7abe": false,
+          "d8dcf0bf11fd434587d50b41": false,
+          "d9e189dc782fadec7d7ea350": false,
+          "dccfd6a92f537244d35e639e": false
+        },
+        "decode_tps": 146.67164973060682,
+        "final_tokens": 735,
+        "load_seconds": 6.89,
+        "answer_tokens": 653,
+        "reasoning_tokens": 43
+      },
+      "policy": "core",
+      "stages": [
+        {
+          "name": "联合取证与初稿",
+          "input": 6311,
+          "effort": "low",
+          "finish": "stop",
+          "output": 695,
+          "papers": [],
+          "seconds": 6.39,
+          "decode_tps": 141.4793933428849,
+          "prompt_tps": 4265.762909830249,
+          "final_tokens": 666,
+          "load_seconds": 6.89,
+          "output_limit": 2550,
+          "template_tokens": 6311,
+          "reasoning_tokens": 19,
+          "reasoning_separated": true
+        },
+        {
+          "name": "逐项复读",
+          "input": 3091,
+          "effort": "low",
+          "finish": "stop",
+          "output": 103,
+          "papers": [],
+          "seconds": 1.344,
+          "decode_tps": 151.86390611832877,
+          "prompt_tps": 4878.6955211018185,
+          "final_tokens": 69,
+          "load_seconds": 0,
+          "output_limit": 4425,
+          "template_tokens": 3091,
+          "reasoning_tokens": 24,
+          "reasoning_separated": true
+        }
+      ],
+      "status": "ready",
+      "aspects": [
+        "Compare how these papers make speculative decoding more efficient",
+        "For each method, explain what changes during inference, which information it uses",
+        "how it drafts, verifies or adapts the decoding configuration",
+        "Distinguish the roles of the different mechanisms"
+      ],
+      "seconds": 16.3,
+      "coverage": [
+        {
+          "state": "open",
+          "aspect": "Compare how these papers make speculative decoding more efficient",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "For each method, explain what changes during inference, which information it uses",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "how it drafts, verifies or adapts the decoding configuration",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "Distinguish the roles of the different mechanisms",
+          "claim_ids": []
+        }
+      ],
+      "added_sources": []
+    },
+    "matrix": {
+      "id": "2d4c081c1eab41c115e3be06",
+      "cells": [
+        {
+          "id": "4dabe7d7206ecbf72d527d1f",
+          "reason": "引用没有给出该方向的比较或排名 / 逐句复读无法确认引文切题且支持全部陈述 / 测量值与单位无法同时对应",
+          "status": "conflict",
+          "version": 3,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "3144d1cb78e511437da70aec",
+            "c4a141b73a5130c96f41ba5b",
+            "dccfd6a92f537244d35e639e"
+          ],
+          "dimension": "method",
+          "fingerprint": "2a64317bd11802b8f5d6829a",
+          "evidence_ids": [
+            "31fbe36c656ef76a56b7ce2a",
+            "263394386b24acded3760aa1",
+            "fcf485c5fbd02f1cd894c4ca"
+          ]
+        },
+        {
+          "id": "a86ff12c1472b84c3953753b",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 3,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "d9e189dc782fadec7d7ea350",
+            "3062dcd9ef086330745ce252",
+            "7f9b30faf52e35323c217636",
+            "aab245f04c16717817faeb3e"
+          ],
+          "dimension": "method",
+          "fingerprint": "6ef76d5697b173b542414b43",
+          "evidence_ids": [
+            "32b67d58fe5e12d13b45dcc9",
+            "1f480fb25f01ef88acb4d8d6",
+            "2f797a6354b015244c8b252d",
+            "405597e99de174b3aff9885b"
+          ]
+        },
+        {
+          "id": "b1cf3ba9b49550a9ced59a9c",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "8fd97746a13f171a876f2d60",
+          "claim_ids": [
+            "a062528f2577b5c6f8e3739e",
+            "007360cf78ad12b8f11bdf6a",
+            "01c0c8a8db948455cf7e8065",
+            "b2715960de6b4073f9ea65e7"
+          ],
+          "dimension": "method",
+          "fingerprint": "e6ce3364d7f1c16f26c5c795",
+          "evidence_ids": [
+            "6f86b8ee2032852488e83bfd",
+            "9cc0430af8ff52e264e00d75",
+            "daf85ad067f6d1c2cf34fc6a",
+            "410a7b70cd391fc6a499a1ce"
+          ]
+        },
+        {
+          "id": "c8b0a8a2a81a8b37413c7a72",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 3,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "ced893ea72b7e160eccf7abe"
+          ],
+          "dimension": "finding",
+          "fingerprint": "4109df5890da3b003c4a8f09",
+          "evidence_ids": [
+            "128e6b59b8aced396b78291f"
+          ]
+        },
+        {
+          "id": "524046b58ef44e4239ecb283",
+          "reason": "句中出现的专名仅由另一篇的标题支持",
+          "status": "insufficient",
+          "version": 3,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "b1e5d2f105cc5ab6f5eb2140"
+          ],
+          "dimension": "finding",
+          "fingerprint": "89ff3667631e2402087ed6bc",
+          "evidence_ids": [
+            "ab944f6a3b58c48e794fb9c9"
+          ]
+        },
+        {
+          "id": "fe87cbaa327cbc1c6ceb0e14",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "8fd97746a13f171a876f2d60",
+          "claim_ids": [
+            "d8dcf0bf11fd434587d50b41"
+          ],
+          "dimension": "finding",
+          "fingerprint": "efb3216a0c335e5af5d20fac",
+          "evidence_ids": [
+            "48866c17b8cbdd56bfc3f006"
+          ]
+        }
+      ],
+      "leads": [],
+      "alerts": [],
+      "papers": [
+        "bd03fa0774367f71341711f7",
+        "ff39e9a605d8a90bf0fa7fb7",
+        "8fd97746a13f171a876f2d60"
+      ],
+      "version": 3,
+      "assessment": "未找到能直接回答问题的可核实证据。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms."
+        }
+      ],
+      "fingerprint": "0ecd5e6cb033a20a6cbb0305",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "19bac7264aeaf6511a1de464",
+        "version": 2
+      },
+      {
+        "id": "7974485c3232e6cd4537f9ae",
+        "version": 2
+      },
+      {
+        "id": "5722d5bd7f413c85542cdd67",
+        "version": 2
+      }
+    ],
+    "evidence_counts": {
+      "tiwari25b": 37,
+      "chen25s": 28,
+      "hou25h": 31
+    },
+    "pdf_views": [
+      "chen25s",
+      "hou25h",
+      "tiwari25b"
+    ],
+    "md_sha256": "1e3cb6491d2ebac8080adbbf611c5cafc678b9ad0abbcdb232ac704692c83ffb"
+  },
+  {
+    "case": "removed",
+    "input": {
+      "topic": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+      "ids": [
+        "tiwari25b",
+        "chen25s"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      },
+      "full": false
+    },
+    "project": "a7892765ec05441b87b5234ba87d1e0d",
+    "run": "ee84cd91512442f8a57351324b32dd86",
+    "status": "completed",
+    "project_sha256": "01d09d1ac54e34d8966fb8c375527f636d21d1c309644992cbe6ae552812fb19",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "reading": "core",
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "composer": "2.5",
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 17274,
+      "budget": {
+        "calls": 4,
+        "tokens": 8960,
+        "elapsed": 16.390766099997563,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 583
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "6b32f920872b0e0388023fa8",
+        "version": 1,
+        "text": "QuantSpec uses a 4‑bit quantized weight draft model and a hierarchical 4‑bit KV cache, enabling the draft and target models to share the same architecture and reducing memory‑bandwidth overhead during inference.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.02427,
+        "passages": [
+          "To mitigate these issues and to enable efficient and accurate long-context inference, we propose QuantSpec, a selfspeculative decoding method that utilizes 4-bit weights and a 4-bit hierarchical KV cache to speedup long-context inference. In particular we make the following contributions:"
+        ],
+        "links": [
+          {
+            "id": "31fbe36c656ef76a56b7ce2a",
+            "source": "tiwari25b",
+            "page": 2,
+            "bbox": [
+              0.090083,
+              0.200829,
+              0.475646,
+              0.273883
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "de48a620028bdf9e541a5092",
+        "version": 1,
+        "text": "During decoding, QuantSpec loads only the upper 4‑bit KV cache for draft token generation, then loads both upper and lower 4‑bit representations for verification, dequantizing them to INT8 for the target model.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.93431,
+        "passages": [
+          "Then in the decoding stage, when generating draft tokens, we only load the upper 4-bit of the KV cache and achieve speedup by significantly reducing the memory load/store operations. When verifying these draft tokens, we load both the upper and lower 4-bit KV cache representations and dequantize them into their INT8 representation to achieve performance that is comparable with an FP16 KV cache. If the fullprecision buffer is saturated, after verification we quantize and clear one-half of the full-precision buffer to prepare for the next round of generation."
+        ],
+        "links": [
+          {
+            "id": "263394386b24acded3760aa1",
+            "source": "tiwari25b",
+            "page": 7,
+            "bbox": [
+              0.089824,
+              0.562217,
+              0.475794,
+              0.891803
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "e510aa8bf57e0747b524ee5d",
+        "version": 1,
+        "text": "QuantSpec introduces a double full‑precision KV buffer that is dynamically switched between full‑precision and quantized representations, allowing the draft to operate on a lightweight cache while the target verifies against a higher‑fidelity cache without on‑the‑fly quantization.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "引用没有给出该方向的比较或排名",
+        "changed": true,
+        "nli": 0.00069,
+        "passages": [
+          "To address this limitation, QuantSpec introduces a novel hierarchical KV cache design, which we discuss in detail in Section 4.2. This design enables dynamic switching between INT4 and INT8 representations of the KV cache without the overhead of on-the-fly quantization. By eliminating redundancy between the draft and target models’ KV caches, our method significantly reduces the total memory footprint while preserving efficiency. We also address the inefficient combination of conventional quantization strategies with the reject-and-revert-back mechanism specific to speculative decoding methods by proposing a full-precision KV cache buffer in QuantSpec. As we further explain in Section 4.3, this helps achieve high acceptance rates for the draft model and thus results in greater end-to-end speedup."
+        ],
+        "links": [
+          {
+            "id": "fcf485c5fbd02f1cd894c4ca",
+            "source": "tiwari25b",
+            "page": 5,
+            "bbox": [
+              0.090003,
+              0.484483,
+              0.475651,
+              0.69339
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "a8a1b1851491628493a1ecee",
+        "version": 1,
+        "text": "QuantSpec’s speculative decoding is self‑speculative: the same‑architecture draft and target models ensure consistency, and the hierarchical KV cache improves acceptance rates (>90%) and overall speedup (~2.5×) in long‑context settings.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "测量值与单位无法同时对应",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Speculative Decoding Zhao et al., (Zhao et al., 2024) explored complementary quantization schemes in speculative decoding with QSpec, enhancing efficiency without significant performance degradation. Sirius (Zhou et al., 2024) finds that contextual sparsity will lead to poor performance under the speculative decoding setting since the model performance is degraded, and thus it cannot accelerate LLM inference."
+        ],
+        "links": [
+          {
+            "id": "6a0ab47c35e6153b85418f83",
+            "source": "tiwari25b",
+            "page": 13,
+            "bbox": [
+              0.090588,
+              0.748646,
+              0.884713,
+              0.80672
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "7ee478c7470528bf5e71e35a",
+        "version": 1,
+        "text": "RAPID adopts a retrieval‑augmented draft (RAG drafter) that operates on a shortened retrieval context, generating candidate tokens that are then verified by a long‑context target LLM.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "句中出现的专名仅由另一篇的标题支持",
+        "changed": true,
+        "nli": 0.03044,
+        "passages": [
+          "One promising alternative to enhance the efficiency of LLMs while preserving generation quality is speculative decoding (Leviathan et al., 2023; Chen et al., 2023; Kim et al., 2024). This method accelerates inference by using a smaller (draft) model to rapidly generate candidate tokens, and uses the original (target) model to verify these tokens to ensure generation quality. However, the efficient application of speculative decoding in long-context settings has not been thoroughly explored."
+        ],
+        "links": [
+          {
+            "id": "ad9b7dc7ac6e25ebccb51a24",
+            "source": "tiwari25b",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.629249,
+              0.887404,
+              0.762492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "51348c5dbe5f58607eddab92",
+        "version": 1,
+        "text": "RAPID’s RAG drafter serves as an ideal draft model for long‑context inference, enabling efficient speculation while leveraging retrieval‑augmented knowledge.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.99481,
+        "passages": [
+          "In this work, we introduce Retrieval-Augmented SPeculatIve Decoding (RAPID), to bridge the gap of SD for accelerating long-context inference while enhancing generation quality. RAPID employs a RAG drafter—the draft LLM operating on shortened context from RAG—to speculate the generation of long-context LLM following the SD process. We propose that RAG drafter can serve as ideal draft model for long-context target LLM, as it"
+        ],
+        "links": [
+          {
+            "id": "32b67d58fe5e12d13b45dcc9",
+            "source": "chen25s",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.775074,
+              0.884707,
+              0.893558
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "3a8da2dcea96f16448539676",
+        "version": 1,
+        "text": "RAPID enriches the target distribution with retrieval‑augmented information during inference, allowing the target model to incorporate knowledge from the RAG drafter while maintaining the theoretical guarantees of speculative decoding.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "不能从有限实验外推普遍结论",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Retrieval-Augmented Target Distribution. The strict acceptance criterion in SD may reject high-quality candidates, as it requires strict match to the target LLM distribution for acceptance. This constraint becomes particularly limiting when using RAG drafters, which can potentially generate higher-quality outputs than long-context LLMs in certain scenarios (Li et al., 2024a). To incorporate the benefits from RAG drafters, RAPID steers a retrieval-augmented target distribution (§2.4), which enables knowledge transfer from RAG drafter to target model during inference. This mechanism allows the target distribution to incorporate valuable information while maintaining theoretical guarantees of the original SD."
+        ],
+        "links": [
+          {
+            "id": "1f480fb25f01ef88acb4d8d6",
+            "source": "chen25s",
+            "page": 3,
+            "bbox": [
+              0.090003,
+              0.446194,
+              0.475642,
+              0.639929
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "88f3989eeed254021f33ce5c",
+        "version": 1,
+        "text": "RAPID integrates complementary strengths of long‑context (LC) and retrieval‑augmented (RAG) approaches; during inference it captures the better predictions of each component, achieving higher relative success without increasing failure rates.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00432,
+        "passages": [
+          "Notably, RAPID effectively integrates the complementary strengths of LC and RAG approaches - while RAG shows superior performance on certain tasks (e.g., En.MC: 79.04% vs 53.28% LC for LLaMA- 3.1-8B), LC demonstrates advantages in others (e.g., En.QA: 34.58% vs 31.91% RAG). RAPID successfully captures these complementary benefits during inference, consistently achieving better or comparable performance to the stronger of its two components."
+        ],
+        "links": [
+          {
+            "id": "405597e99de174b3aff9885b",
+            "source": "chen25s",
+            "page": 6,
+            "bbox": [
+              0.090052,
+              0.482595,
+              0.47565,
+              0.797283
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "867cd4a5e014b516ff0facfc",
+        "version": 1,
+        "text": "In RAPID, the draft model generates γ candidate tokens, which the target model verifies in a single forward pass using a strict acceptance criterion based on the target distribution, but this criterion is relaxed by the retrieval‑augmented target distribution.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00631,
+        "passages": [
+          "Autoregressive generation with a LLM pφ traditionally requires sequential forward passes, where each token xi is sampled from the distribution pφ(xi|x<i). This sequential nature incurs substantial computational overhead for LLM parameters loading and KV cache manipulation in GPU DRAM. SD accelerates this process using a smaller draft model qψ to generate γ candidate tokens, which are then validated by the target model pφ in a single forward pass through rejection sampling. For each speculative token x′ i ∼qψ(xi|x<i), the acceptance criterion is:"
+        ],
+        "links": [
+          {
+            "id": "b95bd893c5b8be8faf26e7e6",
+            "source": "chen25s",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.63441,
+              0.887412,
+              0.785955
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "99c72b1d10f92ab32ce934a7",
+        "version": 1,
+        "text": "RAPID achieves >2× speedup in long‑context inference by combining RAG drafting with efficient verification, and further boosts quality through upward‑speculation that transfers knowledge from larger RAG drafters.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "The experimental results demonstrate that RAPID successfully integrates the complementary strengths of long-context LLMs and RAG while maintaining significant inference speedups. In self-speculation settings, RAPID achieves consistent performance improvements (e.g., 42.83 vs 39.33 on InfiniteBench for LLaMA-3.1-8B) with significant speedup (up to 2.69×) over the long-context target LLMs. The upward-speculation setting further boosts performance through effective knowledge transfer from larger RAG drafters (e.g., improving LLaMA-3.1-8B from 42.83 to 49.98 on InfiniteBench), with comparable efficiency with the smaller long-context target LLMs."
+        ],
+        "links": [
+          {
+            "id": "a1e9f1af13d506f022afe4aa",
+            "source": "chen25s",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.170639,
+              0.887554,
+              0.545574
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "暂无通过核验的综合结论。",
+    "gaps": [
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "引用没有给出该方向的比较或排名",
+      "测量值与单位无法同时对应",
+      "句中出现的专名仅由另一篇的标题支持",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "不能从有限实验外推普遍结论",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "数值、范围或单位无法与引用对齐"
+    ],
+    "strong": {
+      "info": "联合阅读 · 输入 8377 · 输出 583 tokens · 读取 48 段 · 保留 0 条 · 新写 10 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 8377,
+        "finish": "stop",
+        "output": 583,
+        "stages": [
+          {
+            "name": "联合取证与初稿",
+            "input": 5803,
+            "effort": "low",
+            "finish": "stop",
+            "output": 510,
+            "papers": [],
+            "seconds": 4.906,
+            "decode_tps": 144.6194051965815,
+            "prompt_tps": 4218.743638806334,
+            "final_tokens": 494,
+            "load_seconds": 6.844,
+            "output_limit": 2550,
+            "template_tokens": 5803,
+            "reasoning_tokens": 6,
+            "reasoning_separated": true
+          },
+          {
+            "name": "逐项复读",
+            "input": 2574,
+            "effort": "low",
+            "finish": "stop",
+            "output": 73,
+            "papers": [],
+            "seconds": 1.032,
+            "decode_tps": 156.0197625032504,
+            "prompt_tps": 4764.4608977325315,
+            "final_tokens": 49,
+            "load_seconds": 0,
+            "output_limit": 4610,
+            "template_tokens": 2574,
+            "reasoning_tokens": 14,
+            "reasoning_separated": true
+          }
+        ],
+        "seconds": 5.938,
+        "decisions": {
+          "3a8da2dcea96f16448539676": false,
+          "51348c5dbe5f58607eddab92": false,
+          "6b32f920872b0e0388023fa8": false,
+          "7ee478c7470528bf5e71e35a": false,
+          "867cd4a5e014b516ff0facfc": false,
+          "88f3989eeed254021f33ce5c": false,
+          "99c72b1d10f92ab32ce934a7": false,
+          "a8a1b1851491628493a1ecee": false,
+          "de48a620028bdf9e541a5092": false,
+          "e510aa8bf57e0747b524ee5d": false
+        },
+        "decode_tps": 150.31958384991594,
+        "final_tokens": 543,
+        "load_seconds": 6.844,
+        "answer_tokens": 460,
+        "reasoning_tokens": 20
+      },
+      "policy": "core",
+      "stages": [
+        {
+          "name": "联合取证与初稿",
+          "input": 5803,
+          "effort": "low",
+          "finish": "stop",
+          "output": 510,
+          "papers": [],
+          "seconds": 4.906,
+          "decode_tps": 144.6194051965815,
+          "prompt_tps": 4218.743638806334,
+          "final_tokens": 494,
+          "load_seconds": 6.844,
+          "output_limit": 2550,
+          "template_tokens": 5803,
+          "reasoning_tokens": 6,
+          "reasoning_separated": true
+        },
+        {
+          "name": "逐项复读",
+          "input": 2574,
+          "effort": "low",
+          "finish": "stop",
+          "output": 73,
+          "papers": [],
+          "seconds": 1.032,
+          "decode_tps": 156.0197625032504,
+          "prompt_tps": 4764.4608977325315,
+          "final_tokens": 49,
+          "load_seconds": 0,
+          "output_limit": 4610,
+          "template_tokens": 2574,
+          "reasoning_tokens": 14,
+          "reasoning_separated": true
+        }
+      ],
+      "status": "ready",
+      "aspects": [
+        "Compare how these papers make speculative decoding more efficient",
+        "For each method, explain what changes during inference, which information it uses",
+        "how it drafts, verifies or adapts the decoding configuration",
+        "Distinguish the roles of the different mechanisms"
+      ],
+      "seconds": 14.5,
+      "coverage": [
+        {
+          "state": "open",
+          "aspect": "Compare how these papers make speculative decoding more efficient",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "For each method, explain what changes during inference, which information it uses",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "how it drafts, verifies or adapts the decoding configuration",
+          "claim_ids": []
+        },
+        {
+          "state": "open",
+          "aspect": "Distinguish the roles of the different mechanisms",
+          "claim_ids": []
+        }
+      ],
+      "added_sources": []
+    },
+    "matrix": {
+      "id": "2d4c081c1eab41c115e3be06",
+      "cells": [
+        {
+          "id": "4dabe7d7206ecbf72d527d1f",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 引用没有给出该方向的比较或排名 / 测量值与单位无法同时对应",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "6b32f920872b0e0388023fa8",
+            "de48a620028bdf9e541a5092",
+            "e510aa8bf57e0747b524ee5d",
+            "a8a1b1851491628493a1ecee"
+          ],
+          "dimension": "method",
+          "fingerprint": "dcfb5125a389127e2febf043",
+          "evidence_ids": [
+            "31fbe36c656ef76a56b7ce2a",
+            "263394386b24acded3760aa1",
+            "fcf485c5fbd02f1cd894c4ca",
+            "6a0ab47c35e6153b85418f83"
+          ]
+        },
+        {
+          "id": "a86ff12c1472b84c3953753b",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 不能从有限实验外推普遍结论",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "51348c5dbe5f58607eddab92",
+            "3a8da2dcea96f16448539676",
+            "88f3989eeed254021f33ce5c",
+            "867cd4a5e014b516ff0facfc"
+          ],
+          "dimension": "method",
+          "fingerprint": "2282b68d41c62b4a7a033bb1",
+          "evidence_ids": [
+            "32b67d58fe5e12d13b45dcc9",
+            "1f480fb25f01ef88acb4d8d6",
+            "405597e99de174b3aff9885b",
+            "b95bd893c5b8be8faf26e7e6"
+          ]
+        },
+        {
+          "id": "c8b0a8a2a81a8b37413c7a72",
+          "reason": "句中出现的专名仅由另一篇的标题支持",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "bd03fa0774367f71341711f7",
+          "claim_ids": [
+            "7ee478c7470528bf5e71e35a"
+          ],
+          "dimension": "finding",
+          "fingerprint": "58d7a998c470a90e7df06a62",
+          "evidence_ids": [
+            "ad9b7dc7ac6e25ebccb51a24"
+          ]
+        },
+        {
+          "id": "524046b58ef44e4239ecb283",
+          "reason": "数值、范围或单位无法与引用对齐",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "ff39e9a605d8a90bf0fa7fb7",
+          "claim_ids": [
+            "99c72b1d10f92ab32ce934a7"
+          ],
+          "dimension": "finding",
+          "fingerprint": "a51575e357920ad2d1c6356a",
+          "evidence_ids": [
+            "a1e9f1af13d506f022afe4aa"
+          ]
+        }
+      ],
+      "leads": [],
+      "alerts": [],
+      "papers": [
+        "bd03fa0774367f71341711f7",
+        "ff39e9a605d8a90bf0fa7fb7"
+      ],
+      "version": 1,
+      "assessment": "未找到能直接回答问题的可核实证据。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms."
+        }
+      ],
+      "fingerprint": "70fff91e5adfaff493e0d05c",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "19bac7264aeaf6511a1de464",
+        "version": 2
+      },
+      {
+        "id": "7974485c3232e6cd4537f9ae",
+        "version": 2
+      }
+    ],
+    "evidence_counts": {
+      "tiwari25b": 43,
+      "chen25s": 35
+    },
+    "pdf_views": [
+      "chen25s",
+      "tiwari25b"
+    ],
+    "md_sha256": "e09df370f2e84dc0256b55fa579a95b63d5281e3889eeb7f7453ef3c16807b30"
+  },
+  {
+    "case": "premise",
+    "input": {
+      "topic": "Do FluxSR and VARSR both use a multi-step diffusion model as their main super-resolution generator at inference? Contrast the actual generation procedures, the role of distillation in FluxSR and the role of diffusion in VARSR.",
+      "ids": [
+        "li25a",
+        "qu25h"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      },
+      "full": false
+    },
+    "project": "7296e8aeb0004b34a1e9d6c1f333908f",
+    "run": "a487fbd7c42e47abb5a8132c76325e32",
+    "status": "completed",
+    "project_sha256": "592fed23cc9fa92a39f332dfef200c5cfab4e3ede9994bea361c5894fe776036",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "reading": "core",
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "composer": "2.5",
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 26599,
+      "budget": {
+        "calls": 6,
+        "tokens": 8479,
+        "elapsed": 19.647337999998854,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 554
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "56a0a526faa12643697b2da0",
+        "version": 1,
+        "text": "FluxSR’s inference uses a one‑step diffusion sampler derived from the multi‑step FLUX model, not a multi‑step diffusion generator.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "changed": true,
+        "nli": 0.00096,
+        "passages": [
+          "Figure 3: Training framework of FluxSR. (Top) Multi-step inference process of the pre-trained FLUX model. (Middle) Training strategy of FluxSR. (Bottom) Computation process of FTD. We distill a one-step super-resolution model from the multi-step FLUX model, without the need for the teacher model to be involved online during training."
+        ],
+        "links": [
+          {
+            "id": "f1c97030ac13908e94e24434",
+            "source": "li25a",
+            "page": 5,
+            "bbox": [
+              0.090083,
+              0.429361,
+              0.885804,
+              0.472226
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "014e182e0886f742e9389753",
+        "version": 1,
+        "text": "FluxSR is trained by Flow Trajectory Distillation (FTD) that distills a multi‑step flow‑matching diffusion model into a single‑step super‑resolution model, preserving the teacher’s generative distribution.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.00069,
+        "passages": [
+          "This paper proposes FluxSR, an efficient one-step Real-ISR model based on FLUX, the state-of-the-art T2I diffusion model. FluxSR leverages Flow Trajectory Distillation (FTD) to distill a multi-step flow matching model into a one-step super-resolution model. It is trained using noise-image pairs generated by a fixed multi-step model and does not require any real data. We employ TV-LPIPS and ADL to enhance high-frequency components in the generated images and reduce periodic artifacts. Our experiments demonstrate that FluxSR achieves unprecedented realism."
+        ],
+        "links": [
+          {
+            "id": "dc859fc4a68d92975cff5046",
+            "source": "li25a",
+            "page": 8,
+            "bbox": [
+              0.501848,
+              0.627077,
+              0.885804,
+              0.775423
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "e0b775ff621ebe300b6d2210",
+        "version": 1,
+        "text": "VARSR’s main generator is a visual autoregressive transformer that predicts discrete tokens at progressively finer scales; diffusion is only used in a lightweight Diffusion Refiner to model quantization residuals, not as the primary inference engine.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "changed": true,
+        "nli": 0.00076,
+        "passages": [
+          "During inference, KV-cache (Shazeer, 2019) is utilized to enhance the speed. Our VARSR supports the generation of higher-resolution images by concatenating them in a tiled manner, which is completely consistent with the diffusion-based method. Specifically, we uniformly divide the high-resolution image to be generated into overlapping grids. VARSR generates SR results for each grid separately and then tiles them together to obtain the complete image restoration result. We can batch process different grids in parallel to accelerate the inference process, significantly increasing computational speed."
+        ],
+        "links": [
+          {
+            "id": "9f0366a2023466a4e4b01e90",
+            "source": "qu25h",
+            "page": 14,
+            "bbox": [
+              0.090588,
+              0.548066,
+              0.887254,
+              0.621093
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "b7ceaec520d36811cfdd0ff4",
+        "version": 1,
+        "text": "VARSR achieves inference in 0.59 s with only 10 steps, far fewer than multi‑step diffusion methods, because its autoregressive token generation dominates and the diffusion refiner runs only a few steps.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Complexity Analysis. Diffusion models have longer inference times due to multi-step noise sampling, while VARSR generates token maps at different scales with low iteration counts, ensuring minimal inference time. Additionally, with fewer token counts at early scales, the complexity of earlier steps is very low, unlike diffusion methods with consistent complexity per iteration. In Tab. 2, compared to diffusion models, VARSR only requires 0.59s to generate an image, which is 10.1% of the second-ranked DiffBIR. In addition, other optimization methods can also be applied to VARSR"
+        ],
+        "links": [
+          {
+            "id": "2657757178cbf088ff5d446f",
+            "source": "qu25h",
+            "page": 7,
+            "bbox": [
+              0.502353,
+              0.757424,
+              0.887548,
+              0.905903
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "2bf8e19f25e76a95d662d63d",
+        "version": 1,
+        "text": "The Diffusion Refiner in VARSR is a lightweight MLP that refines token predictions with a 10‑step diffusion schedule, contributing minimal inference time compared to the autoregressive core.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.0234,
+        "passages": [
+          "Diffusion Refiner. Our Diffusion Refiner adheres to the specifications of (Li et al., 2024a), naturally supporting applications in CFG form. The Diffusion Refiner comprises a highly lightweight residual MLP as (He et al., 2016), with each residual block consisting of a LayerNorm, a linear layer, an activation SiLU layer, and another linear layer, merging with a residual connection. Our model consists of 6 layers, with a channel dimension of 1024. The hidden states from the autoregressive transformer serve as conditional controls and are introduced alongside timestamps T through the modulate module. Our noise schedule follows a cosine shape, with 1000 steps during training, and is resampled with 10 steps during inference, thus requiring minimal inference time. The parameter count of the lightweight Diffusion Refiner is less than 40M, accounting for 3% of the 1.1B model."
+        ],
+        "links": [
+          {
+            "id": "9442dfc3792163ee06542855",
+            "source": "qu25h",
+            "page": 14,
+            "bbox": [
+              0.090588,
+              0.639683,
+              0.884981,
+              0.758048
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "FluxSR is trained by Flow Trajectory Distillation (FTD) that distills a multi‑step flow‑matching diffusion model into a single‑step super‑resolution model, preserving the teacher’s generative distribution. [P1 · p.8]\nThe Diffusion Refiner in VARSR is a lightweight MLP that refines token predictions with a 10‑step diffusion schedule, contributing minimal inference time compared to the autoregressive core. [P2 · p.14]",
+    "gaps": [
+      "独立蕴涵模型提示可能矛盾，需对照条件",
+      "独立蕴涵模型提示可能矛盾，需对照条件",
+      "数值、范围或单位无法与引用对齐"
+    ],
+    "strong": {
+      "info": "联合阅读 · 输入 7925 · 输出 554 tokens · 读取 48 段 · 保留 0 条 · 新写 5 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 7925,
+        "finish": "stop",
+        "output": 554,
+        "stages": [
+          {
+            "name": "联合取证与初稿",
+            "input": 6718,
+            "effort": "low",
+            "finish": "stop",
+            "output": 266,
+            "papers": [],
+            "seconds": 3.484,
+            "decode_tps": 140.5420255128856,
+            "prompt_tps": 4252.404716510573,
+            "final_tokens": 219,
+            "load_seconds": 6.781,
+            "output_limit": 2550,
+            "template_tokens": 6718,
+            "reasoning_tokens": 37,
+            "reasoning_separated": true
+          },
+          {
+            "name": "逐项复读",
+            "input": 1207,
+            "effort": "low",
+            "finish": "stop",
+            "output": 288,
+            "papers": [],
+            "seconds": 2.094,
+            "decode_tps": 158.96023390970728,
+            "prompt_tps": 4566.866569552962,
+            "final_tokens": 24,
+            "load_seconds": 0,
+            "output_limit": 4854,
+            "template_tokens": 1207,
+            "reasoning_tokens": 254,
+            "reasoning_separated": true
+          }
+        ],
+        "seconds": 5.577999999999999,
+        "decisions": {
+          "014e182e0886f742e9389753": true,
+          "2bf8e19f25e76a95d662d63d": true,
+          "56a0a526faa12643697b2da0": true,
+          "b7ceaec520d36811cfdd0ff4": true,
+          "e0b775ff621ebe300b6d2210": false
+        },
+        "decode_tps": 149.75112971129644,
+        "final_tokens": 243,
+        "load_seconds": 6.781,
+        "answer_tokens": 215,
+        "reasoning_tokens": 291
+      },
+      "policy": "core",
+      "stages": [
+        {
+          "name": "联合取证与初稿",
+          "input": 6718,
+          "effort": "low",
+          "finish": "stop",
+          "output": 266,
+          "papers": [],
+          "seconds": 3.484,
+          "decode_tps": 140.5420255128856,
+          "prompt_tps": 4252.404716510573,
+          "final_tokens": 219,
+          "load_seconds": 6.781,
+          "output_limit": 2550,
+          "template_tokens": 6718,
+          "reasoning_tokens": 37,
+          "reasoning_separated": true
+        },
+        {
+          "name": "逐项复读",
+          "input": 1207,
+          "effort": "low",
+          "finish": "stop",
+          "output": 288,
+          "papers": [],
+          "seconds": 2.094,
+          "decode_tps": 158.96023390970728,
+          "prompt_tps": 4566.866569552962,
+          "final_tokens": 24,
+          "load_seconds": 0,
+          "output_limit": 4854,
+          "template_tokens": 1207,
+          "reasoning_tokens": 254,
+          "reasoning_separated": true
+        }
+      ],
+      "status": "ready",
+      "aspects": [
+        "Do FluxSR and VARSR both use a multi-step diffusion model as their main super-resolution generator at inference",
+        "Contrast the actual generation procedures, the role of distillation in FluxSR and the role of diffusion in VARSR"
+      ],
+      "seconds": 14.07,
+      "coverage": [
+        {
+          "state": "linked",
+          "aspect": "Do FluxSR and VARSR both use a multi-step diffusion model as their main super-resolution generator at inference",
+          "claim_ids": [
+            "014e182e0886f742e9389753",
+            "2bf8e19f25e76a95d662d63d"
+          ]
+        },
+        {
+          "state": "linked",
+          "aspect": "Contrast the actual generation procedures, the role of distillation in FluxSR and the role of diffusion in VARSR",
+          "claim_ids": [
+            "014e182e0886f742e9389753",
+            "2bf8e19f25e76a95d662d63d"
+          ]
+        }
+      ],
+      "added_sources": []
+    },
+    "matrix": {
+      "id": "f25b2a454ae709c753828462",
+      "cells": [
+        {
+          "id": "370f47094240fe4fbd7a31b2",
+          "reason": "独立蕴涵模型提示可能矛盾，需对照条件 / 来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "7e8d8dfbc5efe19fa415e2f5",
+          "claim_ids": [
+            "56a0a526faa12643697b2da0",
+            "014e182e0886f742e9389753"
+          ],
+          "dimension": "finding",
+          "fingerprint": "6da009fe6142d79085521380",
+          "evidence_ids": [
+            "f1c97030ac13908e94e24434",
+            "dc859fc4a68d92975cff5046"
+          ]
+        },
+        {
+          "id": "71018830159029b4fcf58044",
+          "reason": "独立蕴涵模型提示可能矛盾，需对照条件 / 数值、范围或单位无法与引用对齐 / 来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "1eba2e84e7f821087a473c2d",
+          "claim_ids": [
+            "e0b775ff621ebe300b6d2210",
+            "b7ceaec520d36811cfdd0ff4",
+            "2bf8e19f25e76a95d662d63d"
+          ],
+          "dimension": "finding",
+          "fingerprint": "1a2ee0bba969b785900eab6e",
+          "evidence_ids": [
+            "9f0366a2023466a4e4b01e90",
+            "2657757178cbf088ff5d446f",
+            "9442dfc3792163ee06542855"
+          ]
+        }
+      ],
+      "leads": [
+        "014e182e0886f742e9389753",
+        "2bf8e19f25e76a95d662d63d"
+      ],
+      "alerts": [],
+      "papers": [
+        "7e8d8dfbc5efe19fa415e2f5",
+        "1eba2e84e7f821087a473c2d"
+      ],
+      "version": 1,
+      "assessment": "现有片段不能单独证明整个前提，需分别核对各来源的限定。可对照核心主张。",
+      "dimensions": [
+        {
+          "id": "finding",
+          "label": "核心主张",
+          "query": "Do FluxSR and VARSR both use a multi-step diffusion model as their main super-resolution generator at inference? Contrast the actual generation procedures, the role of distillation in FluxSR and the role of diffusion in VARSR."
+        }
+      ],
+      "fingerprint": "6da9c61184a211469f8e211f",
+      "lead_dimension": "finding"
+    },
+    "sections": [
+      {
+        "id": "b3308663c0f103cbfb1585e5",
+        "version": 1
+      },
+      {
+        "id": "31f8df91ff63124cd456ed26",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "li25a": 37,
+      "qu25h": 37
+    },
+    "pdf_views": [
+      "li25a",
+      "qu25h"
+    ],
+    "md_sha256": "f50131a36be0c6755317e4bab70dcd7bc114762ffce1d01020a21dd5a58816e1"
+  },
+  {
+    "case": "tracking",
+    "input": {
+      "topic": "From the experimental tables, give MOTA and FPS for MOTE in the zero-shot SportsMOT evaluation, AMOTA and MOTA for S2-Track-F with ViT-L on the nuScenes test set, and FPS for OSTrack with MPT at batch size 128. Keep the settings separate. Can these results establish a head-to-head ranking?",
+      "ids": [
+        "galoaa25a",
+        "tang25p",
+        "zhao25e"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      },
+      "full": false
+    },
+    "project": "c4fefd4650784826a01123bc9aa28ec1",
+    "run": "482203429dbd4570bbf2fd8f81bfe99b",
+    "status": "completed",
+    "project_sha256": "b39cd1b577164f2dc860766704666de6d27ad2681e881971600b44404ede447b",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "reading": "core",
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "composer": "2.5",
+      "generative": true
+    },
+    "provider": "原文与表格",
+    "timing": {
+      "durationMs": 23917,
+      "budget": {
+        "calls": 6,
+        "tokens": 8572,
+        "elapsed": 19.228337000000465,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 333
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "bcded9dc5b9e48abe2b0ea63",
+        "version": 1,
+        "text": "缺少直接满足以下条件的可定位结果 · FPS",
+        "origin": "gap",
+        "status": "insufficient",
+        "reason": "缺少直接满足以下条件的可定位结果 · FPS",
+        "changed": true,
+        "nli": null,
+        "passages": [],
+        "links": []
+      }
+    ],
+    "summary": "未找到能直接回答问题的可核实证据。",
+    "gaps": [
+      "缺少直接满足以下条件的可定位结果 · FPS"
+    ],
+    "strong": {
+      "info": "未收到完整且有来源的回答，回退 2.3",
+      "model": "原文与表格",
+      "stages": [
+        {
+          "name": "联合取证与初稿",
+          "input": 8239,
+          "effort": "low",
+          "finish": "stop",
+          "output": 333,
+          "papers": [],
+          "seconds": 4.359,
+          "decode_tps": 136.08213786678132,
+          "prompt_tps": 4302.983520288627,
+          "final_tokens": 119,
+          "load_seconds": 6.578,
+          "output_limit": 2550,
+          "template_tokens": 8239,
+          "reasoning_tokens": 204,
+          "reasoning_separated": true
+        }
+      ],
+      "status": "fallback",
+      "seconds": 12.6
+    },
+    "matrix": {
+      "id": "4f65679f059fb17bd72a0d08",
+      "cells": [
+        {
+          "id": "a1cd34d39df13824ea7550e0",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "204d3313b40b21909ec123f3",
+          "claim_ids": [],
+          "dimension": "setting",
+          "fingerprint": "850d0803cbb56fc880e8d462",
+          "evidence_ids": []
+        },
+        {
+          "id": "c2884e1cd2c7ea0f22831830",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "a737bc6e6fc24ef849562db8",
+          "claim_ids": [],
+          "dimension": "setting",
+          "fingerprint": "850d0803cbb56fc880e8d462",
+          "evidence_ids": []
+        },
+        {
+          "id": "7e8387fc9d76d84594fa1314",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "f30c5fe53fa0d5c35b85fb9e",
+          "claim_ids": [],
+          "dimension": "setting",
+          "fingerprint": "850d0803cbb56fc880e8d462",
+          "evidence_ids": []
+        },
+        {
+          "id": "bb09a6374f553d42914506f3",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "204d3313b40b21909ec123f3",
+          "claim_ids": [],
+          "dimension": "result",
+          "fingerprint": "5c5a372d0912cf7c88231356",
+          "evidence_ids": []
+        },
+        {
+          "id": "caa49920ef5c046c28dadaa1",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "a737bc6e6fc24ef849562db8",
+          "claim_ids": [],
+          "dimension": "result",
+          "fingerprint": "5c5a372d0912cf7c88231356",
+          "evidence_ids": []
+        },
+        {
+          "id": "ce76e2fa83d2a93e89b98f5b",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "f30c5fe53fa0d5c35b85fb9e",
+          "claim_ids": [],
+          "dimension": "result",
+          "fingerprint": "5c5a372d0912cf7c88231356",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [],
+      "alerts": [],
+      "papers": [
+        "204d3313b40b21909ec123f3",
+        "a737bc6e6fc24ef849562db8",
+        "f30c5fe53fa0d5c35b85fb9e"
+      ],
+      "version": 1,
+      "assessment": "未找到能直接回答问题的可核实证据。",
+      "dimensions": [
+        {
+          "id": "setting",
+          "label": "数据与实验条件",
+          "query": "and FPS for OSTrack with MPT at batch size 128. Keep the settings separate. Can these results establish a head-to-head ranking"
+        },
+        {
+          "id": "result",
+          "label": "结果与量值",
+          "query": "and FPS for OSTrack with MPT at batch size 128. Keep the settings separate. Can these results establish a head-to-head ranking"
+        }
+      ],
+      "fingerprint": "8a01325ffbb85c1d20cb64bb",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "67cb2b8d8eaf8980e672b677",
+        "version": 1
+      },
+      {
+        "id": "024706b6ef2eb6e7de4b6400",
+        "version": 1
+      },
+      {
+        "id": "617dc670843c072234230e8e",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "galoaa25a": 22,
+      "tang25p": 20,
+      "zhao25e": 20
+    },
+    "pdf_views": [],
+    "md_sha256": "4e53fd2ca4eb3bd40ca6df170da4955f2faf24956d337a0213b10604c9e31662"
+  }
+]

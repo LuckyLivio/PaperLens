@@ -1,0 +1,82 @@
+{
+  "addition": {
+    "before": "e7699b23365745c8930d187a506d12d8",
+    "after": "196c35d9ce514f29bc6c1ca7f5c6292f",
+    "supported": 0,
+    "same": [],
+    "reused": [],
+    "generatedReused": [],
+    "originalSections": 2,
+    "unchangedSections": [
+      "19bac7264aeaf6511a1de464",
+      "7974485c3232e6cd4537f9ae"
+    ]
+  },
+  "incrementVsFull": {
+    "before": "196c35d9ce514f29bc6c1ca7f5c6292f",
+    "after": "eddff9b2ab4545a2b86f1ab10d70823f",
+    "supported": 1,
+    "same": [],
+    "reused": [],
+    "generatedReused": [],
+    "originalSections": 3,
+    "unchangedSections": []
+  },
+  "removal": {
+    "before": "eddff9b2ab4545a2b86f1ab10d70823f",
+    "after": "ee84cd91512442f8a57351324b32dd86",
+    "supported": 0,
+    "same": [],
+    "reused": [],
+    "generatedReused": [],
+    "originalSections": 3,
+    "unchangedSections": [
+      "19bac7264aeaf6511a1de464",
+      "7974485c3232e6cd4537f9ae"
+    ]
+  },
+  "initialVsFinal": {
+    "before": "e7699b23365745c8930d187a506d12d8",
+    "after": "ee84cd91512442f8a57351324b32dd86",
+    "supported": 0,
+    "same": [],
+    "reused": [],
+    "generatedReused": [],
+    "originalSections": 2,
+    "unchangedSections": []
+  },
+  "removed": "8fd97746a13f171a876f2d60",
+  "retiredEvidenceIds": [
+    "363328299e9d7fa0dea6f3c3",
+    "daf85ad067f6d1c2cf34fc6a",
+    "410a7b70cd391fc6a499a1ce",
+    "15062b819399be29c8611f63",
+    "ea96e98885e5d4719c3a87e6",
+    "012d5451f6121901b20ef373",
+    "54ca00ebbcc95ea9c11eabb0",
+    "af0db78ae019542a922a5af7",
+    "5328661bd3ba7f7756a38f47",
+    "043574a788a94cc929eddaef",
+    "18950781ed8c534f81a163c7",
+    "4dab5899bcbba08a441ab993",
+    "5c874f86d7e375740022cc03",
+    "a151fbc2ee371be623708f3a",
+    "d8c87aea124175adc1c7cb6c",
+    "1da8f9a27863a9bc6947cc12",
+    "a06bf9d01c82cb17de75fef8",
+    "e5163d9da5d724cf50f3e1ad",
+    "9a769ad654f9ddb3b3f9f8ef",
+    "b810d1583d269d18f1b4a86d",
+    "0d2b6b7d7ff3632ad39d2611",
+    "7ec12ec96fef823c15f57ffd",
+    "81af13558d0ddadf0e47a40a",
+    "48866c17b8cbdd56bfc3f006",
+    "6f86b8ee2032852488e83bfd",
+    "9cc0430af8ff52e264e00d75",
+    "9428a33be696ab83dc09f70f",
+    "a9caff6e07aa1193b5bc1f98",
+    "6e10e697a10089ec5fd0f5c8",
+    "399ca159ad3ca5c412ab97c0",
+    "38a5e1512d9931f461cb3515"
+  ]
+}

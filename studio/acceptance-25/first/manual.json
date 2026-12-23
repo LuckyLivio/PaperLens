@@ -1,0 +1,56 @@
+[
+  {
+    "source": "galoaa25a",
+    "page": 8,
+    "mode": "cell",
+    "label": "MOTA",
+    "row": 3,
+    "col": 1,
+    "value": "45.7",
+    "bbox": [
+      0.318114,
+      0.376677,
+      0.343754,
+      0.387998
+    ]
+  },
+  {
+    "source": "galoaa25a",
+    "page": 8,
+    "mode": "cell",
+    "label": "FPS",
+    "row": 3,
+    "col": 3,
+    "value": "22.2",
+    "bbox": [
+      0.435967,
+      0.376677,
+      0.461606,
+      0.387998
+    ]
+  },
+  {
+    "source": "tang25p",
+    "page": 7,
+    "mode": "header only",
+    "label": "Method Backbone AMOTA↑AMOTP↓RECALL↑MOTA↑MOTP ↓IDS↓",
+    "bbox": [
+      0.095636,
+      0.111156,
+      0.880752,
+      0.124189
+    ]
+  },
+  {
+    "source": "zhao25e",
+    "page": 7,
+    "mode": "header only",
+    "label": "Tracker (BS) FLOPs Params FPS Mem Timetr NT",
+    "bbox": [
+      0.123835,
+      0.634569,
+      0.447112,
+      0.647595
+    ]
+  }
+]
