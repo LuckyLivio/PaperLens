@@ -1,4 +1,6 @@
-# 2.0 本机部署与验收
+# 2.1 本机部署与验收
+
+[2.1 综合写作、模型探针、断点恢复与复现实验](AGENT21.md) · [上一版架构](AGENT.md)
 
 ## 运行环境
 
@@ -12,12 +14,12 @@ Invoke-RestMethod http://127.0.0.1:8770/api/health
 .\stop-agent.ps1
 ~~~
 
-联合服务使用前台终端，关闭浏览器不会结束任务。正常停服会等待当前节点收尾。下次启动自动继续 running 或 queued 任务。暂停状态需点击继续。使用 -Tier native 可使单篇工作台改用内嵌文本。研究项目无论该开关如何都采用内嵌文本。原单篇库在 .local/library，联合服务单篇库在 .local/research/reader，研究 PDF 在 .local/research/项目ID，数据库与历史快照在 .local/pgdata。请只在本机可信账户下使用。移出资料不擦除历史版本及其 PDF。
+联合服务使用前台终端，关闭浏览器不会结束任务。正常停服会等待当前节点收尾。下次启动自动继续 running 或 queued 任务。暂停状态需点击继续。使用 -Tier native 可使单篇工作台改用内嵌文本。研究项目优先复用匹配的已完成 MinerU 解析，也可直接读取嵌入文本。原单篇库在 .local/library，联合服务单篇库在 .local/research/reader，研究 PDF 在 .local/research/项目ID，数据库与历史快照在 .local/pgdata。请只在本机可信账户下使用。移出资料不擦除历史版本及其 PDF。
 
 ## 干净环境
 
 1. 按 [v1 安装](../README-v1.md) 建立两个原有环境，保留原模型、训练产物以及 artifacts/v2/test 内的索引和冻结向量。这里无需建立 E 盘目录，指定仓库内 .local/cache 即可。若只有 Git，按 [V1](../EVALUATION.md) 和 [V2](../EVALUATION_V2.md) 的训练与锁定过程准备原资产。替代训练的权重哈希若与清单不同，不能视为同一个实验。在没有完整权重时，先选 BM25 运行。
-2. 研究环境只读复用 rank 环境中的 Torch 和 Transformers，研究依赖优先从独立环境加载。安装脚本基于 [锁文件](../requirements-agent.lock.txt) 从官方 PyPI 取二进制包。两个可选下载开关分别拉取编码器及重排器、本地规划模型，体积合计约 6.5 GB。模型入口仅支持本地路径和 safetensors，禁止加载模型仓的远程 Python 代码。
+2. 研究环境只读复用 rank 环境中的 Torch 和 Transformers，研究依赖优先从独立环境加载。安装脚本基于 [锁文件](../requirements-agent.lock.txt) 从官方 PyPI 取二进制包。两个可选下载开关分别拉取编码器及重排器、本地规划和写作模型及英文蕴涵模型。-Planner 会校验 Qwen 与 DeBERTa 的固定权重。模型入口仅支持本地路径和 safetensors，禁止加载模型仓的远程 Python 代码。
 
 ~~~powershell
 .\scripts\setup-agent.ps1 -Models -Planner

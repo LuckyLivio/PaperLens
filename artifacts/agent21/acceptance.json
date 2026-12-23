@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-23T09:03:23.637311+00:00",
+  "version": "2.1.0",
+  "pip": "No broken requirements found.",
+  "urls": {
+    "/": 200,
+    "/research/": 200,
+    "/api/health": 200,
+    "retrieved": {
+      "run_id": "eaacf35f2c784d9bb9f720671d357b93",
+      "paper_count": 3,
+      "project": "065f25c2f52b4fda856b4c4d593839c5",
+      "tokens": 356
+    },
+    "translation": {
+      "run_id": "cb726cc0c2b44bf0afd1eafe74c8fc5d",
+      "paper_count": 2,
+      "project": "e8bac3c0f5244696af3f5a648caf2f4f",
+      "tokens": 490
+    },
+    "rechecked": {
+      "run_id": "f2c04df311234598b5b8c8b04c042b50",
+      "paper_count": 2,
+      "project": "1d601a44789542e5a6f387a857bfaf2f",
+      "tokens": 0
+    },
+    "review": {
+      "run_id": "7338f0ee0db940c6b0327bea9eb3845e",
+      "paper_count": 3,
+      "project": "850fcd5dfe1d4eb48f76c11fa5dfcf22",
+      "tokens": 2206
+    }
+  },
+  "test_summaries": {
+    ".local/agent21-final-checks.log": [
+      "143 passed, 5 warnings in 40.94s"
+    ],
+    ".local/agent21/reader-suite.log": [
+      "83 passed, 6 warnings in 8.03s",
+      "Ran 5 tests in 0.076s",
+      "OK",
+      "ℹ pass 9",
+      "ℹ fail 0",
+      "✓ built in 369ms"
+    ],
+    "studio/acceptance-21/playwright.log": [
+      "6 passed (40.4s)"
+    ],
+    "studio/acceptance-21/offline.log": [
+      "1 passed (5.1s)"
+    ],
+    "studio/acceptance-21/reader-home.log": [
+      "2 passed (6.5s)"
+    ],
+    "studio/acceptance-21/review-controls.log": [
+      "2 passed (1.5s)"
+    ],
+    "studio/acceptance-21/revision.log": [
+      "1 passed (16.1s)"
+    ],
+    "studio/acceptance-21/review.log": [
+      "1 passed (19.2s)"
+    ],
+    "studio/acceptance-21/review-final-letters.log": [
+      "1 passed (1.5s)"
+    ],
+    "studio/acceptance-21/verdicts.log": [
+      "2 passed (2.7s)"
+    ]
+  },
+  "local_artifacts_sha256": {
+    ".local/agent-browser/v21-final/before.png": "4feb1c836e4f350c8404cd2bfb1ff4a8a3b9ca0dd6ba91b0884d2a5137b541b5",
+    ".local/agent-browser/v21-final/complete.png": "5ae6347a78e00149952d79168dcca7b6eb34b765a74a90f71ce256603e532c53",
+    ".local/agent-browser/v21-final/detached.png": "60e08a9c8be1ddf8c23b84a2597d829316f72805bf614539db2bb031b3f65159",
+    ".local/agent-browser/v21-final/legacy-version.png": "7e24ae779e1e18ab08412901a667c15f5eb3dadef7c4c8d2cedf64071e56dfd9",
+    ".local/agent-browser/v21-final/previous-version.png": "545824e4c8906cbb896eaa79a1aaa65fca151c2e8856bbfea41b655a3e7bfa34",
+    ".local/agent-browser/v21-final/quality-cell.png": "a584c6553f6d777ab374ad2be329bec7d2e710d8b150aa1ffc6d04531302aacb",
+    ".local/agent-browser/v21-final/quality-chart.png": "de9898e771cbd5218a4fb28b5c7bb52503573b3b83ce87ceab68e6299f57bee1",
+    ".local/agent-browser/v21-final/quality-table.png": "2f0e50adca8f6fd70157a022cd47ca8d09fcbfbd487e79609d9003afcd7ca76b",
+    ".local/agent-browser/v21-final/rechecked.png": "5d1877d749a86f7c5c175e725579d634b7aeac61590dc5b70c8d28bb4cea779f",
+    ".local/agent-browser/v21-final/retrieved.png": "fb47083148a97ad1edce61c8f91b3a44f9abe4a850c86294cc625255bb33c989",
+    ".local/agent-browser/v21-final/speed-cell.png": "1264042de9157cec811f21727456e45b0c42667b74335fbacffc7e39f52675f4",
+    ".local/agent-browser/v21-final/speed-chart.png": "e2e2363395a70e45f7d34b9897bb46cb4b0854792260320cd3c61a794f32b277",
+    ".local/agent-browser/v21-final/speed-table.png": "420a7745b5f052ebee9514ca4742057a143b8ca342238819cc8af5b1241dbce9",
+    ".local/agent-browser/v21-final/synthesis-citations.png": "da3dd327a729f615cbbbf75ae598a90eef41c0d4258a18a9b7ecc76a7bb945bc",
+    ".local/agent-browser/v21-final/synthesis-graph.png": "f2a243313202947134c394815edfe920dc86aa06623269163a9aec09909b0cba",
+    ".local/agent-browser/v21-final/synthesis-trace.png": "6613ac8599bd51e1464e0cc8cb64982e1a7c912662ee671bb12c80be19834f4a",
+    ".local/agent-browser/v21-final/synthesis.csv": "bcee6b268fce6e5366d1b5162a632df77b7167903ade6ae8920eeeb99e2782a4",
+    ".local/agent-browser/v21-final/synthesis.docx": "8c0fd9ad465a0f1da9c0bafe75896c93249a6fba55f3d6b378b4fb92c40cb827",
+    ".local/agent-browser/v21-final/synthesis.md": "7fa08017df2a645fb0584dbc3cde8ef18442e0b7b069d794af21f69fb2ea1ac2",
+    ".local/agent-browser/v21-final/synthesis.pdf": "260b209329da0cffd24f1548e837c6baee9b53e9bb6ede491c9e7763b49e26ee",
+    ".local/agent-browser/v21-final/translation-citations.png": "2daaa7164260343fb792feb87be85771f555cacf72eccf0f50a21e0044d6bbb1",
+    ".local/agent-browser/v21-final/translation-graph.png": "1171ec72b844b6c88450edf86b831928019c9edb7399fbc4f7451d95569cb5be",
+    ".local/agent-browser/v21-final/translation-trace.png": "28c8d0b5ad5a710abbecc1a1ec92dfd6ac691fbc34635f35d136aa79f55f2674",
+    ".local/agent-browser/v21-final/translation.csv": "4647a77928bd248db50319a90c93d4e4b44eb81afc4772356204459b1d3570cf",
+    ".local/agent-browser/v21-final/translation.docx": "6ef462ce3c2d699dd1ea49c7b05e41d0c1d65f6ec820c224cdac26d77de21591",
+    ".local/agent-browser/v21-final/translation.md": "4ebd0ea7b10cf4e4c3fbc4fcf3dfc40c7970f27305b6a3b946282bfd87f246fc",
+    ".local/agent-browser/v21-final/translation.pdf": "dc730d712d256e6b0d8c78e31c6ce4008f0c0dbb6a58bcc2d3b0a64478332b10",
+    ".local/agent-browser/v21-final/translation.png": "7724d559125c3ecaca0dd5073efb378b99f5b0375c03b8bb87550ac8f98edf28"
+  }
+}
