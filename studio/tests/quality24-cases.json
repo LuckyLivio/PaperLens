@@ -1,0 +1,28 @@
+[
+  {
+    "key": "hypergraph",
+    "input": [
+      "duta25a",
+      "liu25af",
+      "forouzandeh25a"
+    ],
+    "topic": "Compare how SPHINX, HYGMA and SHARP-Distill use hypergraphs. How is structure learned or constructed, what information guides it, and how are other signals combined?"
+  },
+  {
+    "key": "audio",
+    "input": [
+      "huang25ap",
+      "li25ai"
+    ],
+    "topic": "Do both audio generation systems rely only on text prompts? Contrast their conditioning inputs and describe how each method produces or controls sound at inference."
+  },
+  {
+    "key": "continual",
+    "input": [
+      "chen25bt",
+      "szatkowski25a"
+    ],
+    "added": "urettini25a",
+    "topic": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions, and how does the mechanism work?"
+  }
+]

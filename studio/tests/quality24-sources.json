@@ -1,0 +1,82 @@
+[
+  {
+    "id": "duta25a",
+    "title": "SPHINX: Structural Prediction using Hypergraph Inference Network",
+    "authors": "Iulia Duta, Pietro Lio",
+    "source": "https://proceedings.mlr.press/v267/duta25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/duta25a/duta25a.pdf",
+    "sha256": "8a4f042abfead3459d57d2c094cba9ba96c0f27cefe99bec88498a654c284afe",
+    "pages": 18,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "liu25af",
+    "title": "HYGMA: Hypergraph Coordination Networks with Dynamic Grouping for Multi-Agent Reinforcement Learning",
+    "authors": "Chiqiang Liu, Dazi Li",
+    "source": "https://proceedings.mlr.press/v267/liu25af.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/liu25af/liu25af.pdf",
+    "sha256": "b1294a9478b044ee71ec391ab53f8627b0eaee351aa1c9016c572946daa471df",
+    "pages": 22,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "forouzandeh25a",
+    "title": "SHARP-Distill: A 68$\\times$ Faster Recommender System with Hypergraph Neural Networks and Language Models",
+    "authors": "Saman Forouzandeh, Parham Moradi, Mahdi Jalili",
+    "source": "https://proceedings.mlr.press/v267/forouzandeh25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/forouzandeh25a/forouzandeh25a.pdf",
+    "sha256": "c0b0fc839d9e34e91c26f81c64ea5bd69ffe2e4b53ba59740ed2208cc723dbf7",
+    "pages": 37,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "huang25ap",
+    "title": "IMPACT: Iterative Mask-based Parallel Decoding for Text-to-Audio Generation with Diffusion Modeling",
+    "authors": "Kuan-Po Huang, Shu-Wen Yang, Huy Phan, Bo-Ru Lu, Byeonggeun Kim, Sashank Macha, Qingming Tang, Shalini Ghosh, Hung-Yi Lee, Chieh-Chi Kao, Chao Wang",
+    "source": "https://proceedings.mlr.press/v267/huang25ap.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/huang25ap/huang25ap.pdf",
+    "sha256": "9ce2a258311afe29e7aee26615d1d0755e7216f1d8b1360c1a258138835a94aa",
+    "pages": 18,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "li25ai",
+    "title": "Sounding that Object: Interactive Object-Aware Image to Audio Generation",
+    "authors": "Tingle Li, Baihe Huang, Xiaobin Zhuang, Dongya Jia, Jiawei Chen, Yuping Wang, Zhuo Chen, Gopala Anumanchipalli, Yuxuan Wang",
+    "source": "https://proceedings.mlr.press/v267/li25ai.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ai/li25ai.pdf",
+    "sha256": "824e1a6441f825fbacb9410ce59b9c0ab726005f94dcdfaf2890acc2a82b879c",
+    "pages": 21,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "chen25bt",
+    "title": "Learning without Isolation: Pathway Protection for Continual Learning",
+    "authors": "Zhikang Chen, Abudukelimu Wuerkaixi, Sen Cui, Haoxuan Li, Ding Li, Jingfeng Zhang, Bo Han, Gang Niu, Houfang Liu, Yi Yang, Sifan Yang, Changshui Zhang, Tianling Ren",
+    "source": "https://proceedings.mlr.press/v267/chen25bt.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25bt/chen25bt.pdf",
+    "sha256": "07751ed14aa8e3dcc3deb7303953b62b4582bd4c1880bc1d207af89639325439",
+    "pages": 23,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "szatkowski25a",
+    "title": "Improving Continual Learning Performance and Efficiency with Auxiliary Classifiers",
+    "authors": "Filip Szatkowski, Yaoyue Zheng, Fei Yang, Tomasz Trzcinski, Bartłomiej Twardowski, Joost Van De Weijer",
+    "source": "https://proceedings.mlr.press/v267/szatkowski25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/szatkowski25a/szatkowski25a.pdf",
+    "sha256": "06603ed95731971b6b4a230c972010dd273d47071d866843265c99f1846cbce6",
+    "pages": 36,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "urettini25a",
+    "title": "Online Curvature-Aware Replay: Leveraging $\\mathbf2^nd$ Order Information for Online Continual Learning",
+    "authors": "Edoardo Urettini, Antonio Carta",
+    "source": "https://proceedings.mlr.press/v267/urettini25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/urettini25a/urettini25a.pdf",
+    "sha256": "229525664627123d0f4fa24bbe8c35e9d479e179c9a2efa3ce73da8c2e42fb6f",
+    "pages": 20,
+    "license": "CC BY 4.0"
+  }
+]

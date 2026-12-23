@@ -4,8 +4,8 @@ import json
 from fetch_quality22 import HERE, ROOT, fetch, norm
 
 
-def main():
-    entries = json.loads((HERE / "quality23-sources.json").read_text(encoding="utf8"))
+def check_and_fetch(suite, extra=()):
+    entries = json.loads((HERE / (suite + "-sources.json")).read_text(encoding="utf8"))
     titles, hashes = {norm(r["title"]) for r in entries}, {r["sha256"] for r in entries}
     if not len(hashes) == len(titles) == len(entries) == 8:
         raise ValueError("Expecting eight distinct examples")
@@ -15,14 +15,15 @@ def main():
     for path in (
         HERE / "sources.json", HERE / "synthesis-sources.json", HERE / "quality22-sources.json",
         ROOT / "general_eval" / "dev_papers.jsonl",
+        *extra,
     ):
         raw = path.read_text(encoding="utf8")
         prior = json.loads(raw) if path.suffix == ".json" else [json.loads(line) for line in raw.splitlines()]
         if any(r["sha256"] in hashes or norm(r.get("title", "")) in titles for r in prior):
             raise ValueError(f"Collision with {path.name}")
         print(path.name, len(prior), "records checked")
-    fetch(entries, ROOT / ".local" / "quality23", 267, 25)
+    fetch(entries, ROOT / ".local" / suite, 267, 25)
 
 
 if __name__ == "__main__":
-    main()
+    check_and_fetch("quality23")
