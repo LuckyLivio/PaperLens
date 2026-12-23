@@ -1,0 +1,25 @@
+quant project e13aa6dad6d24828979d37ba92cd17f2 run 5173453180774b3bb3e4253f5730c93e completed ms 23494 tokens 1407
+quant references 4 sources 2 model 2 extract 2 gaps 0
+added project e13aa6dad6d24828979d37ba92cd17f2 run 2a68d584a8274ad2b12eef1e4c7dc408 completed ms 4427 tokens 1590
+added references 4 sources 3 model 1 extract 3 gaps 0
+Incremental unchanged sections 2 reused facts 2 new paper facts 2
+ok 1 tests\quality22.spec.ts:179:1 › quantization, same-question incremental addition and archived version (41.2s)
+forecast project b9da6d73019e4e01835bf38cbafc31a0 run 81df4177be524c7685d8598c2421af04 completed ms 28889 tokens 729
+forecast references 0 sources 0 model 0 extract 0 gaps 1
+x  2 tests\quality22.spec.ts:207:1 › forecasting with different input lengths (29.5s)
+image project f6fbf108926e40ed843721a4e2a8141a run b1bc189e012743cd95aaa15167d6d4ff completed ms 7278 tokens 1272
+image references 4 sources 2 model 3 extract 1 gaps 0
+energy project f6fbf108926e40ed843721a4e2a8141a run e9037f9f2a644310a106c614784be57f completed ms 1864 tokens 222
+energy references 1 sources 1 model 1 extract 0 gaps 1
+x  3 tests\quality22.spec.ts:211:1 › super-resolution methods, then an unsupported device measurement (11.4s)
+Error: Multi-paper evidence coverage
+Expected: >= 2
+Received:    0
+Error: PDF locations from two papers
+Expected: >= 2
+Received:    0
+Error: No supported numerical estimate in the negative case
+Expected length: 0
+Received length: 1
+2 failed
+1 passed (1.4m)
