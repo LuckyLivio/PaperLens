@@ -1,0 +1,82 @@
+[
+  {
+    "id": "hong25c",
+    "title": "PF3plat: Pose-Free Feed-Forward 3D Gaussian Splatting for Novel View Synthesis",
+    "authors": "Sunghwan Hong, Jaewoo Jung, Heeseong Shin, Jisang Han, Jiaolong Yang, Chong Luo, Seungryong Kim",
+    "source": "https://proceedings.mlr.press/v267/hong25c.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hong25c/hong25c.pdf",
+    "sha256": "af3455d891ef22b9aa5fde05c11e4858dff7b2728b3b2d210210868aabd64466",
+    "pages": 20,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "hu25h",
+    "title": "VTGaussian-SLAM: RGBD SLAM for Large Scale Scenes with Splatting View-Tied 3D Gaussians",
+    "authors": "Pengchong Hu, Zhizhong Han",
+    "source": "https://proceedings.mlr.press/v267/hu25h.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hu25h/hu25h.pdf",
+    "sha256": "f9a471b2fb4d77c4332774ee794effc47a9fd4794ef76c20d95b975e93b7c9af",
+    "pages": 24,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "zhou25s",
+    "title": "Perceptual-GS: Scene-adaptive Perceptual Densification for Gaussian Splatting",
+    "authors": "Hongbi Zhou, Zhangkai Ni",
+    "source": "https://proceedings.mlr.press/v267/zhou25s.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhou25s/zhou25s.pdf",
+    "sha256": "432a2d1c7c4b4355a89da0cb92b7b43c8b247a947e552401d1eda07111cfa43d",
+    "pages": 26,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "li25cg",
+    "title": "Improving LLM Video Understanding with 16 Frames Per Second",
+    "authors": "Yixuan Li, Changli Tang, Jimin Zhuang, Yudong Yang, Guangzhi Sun, Wei Li, Zejun Ma, Chao Zhang",
+    "source": "https://proceedings.mlr.press/v267/li25cg.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25cg/li25cg.pdf",
+    "sha256": "e0376d1b15f55371370f262a2300a1a7294fa24f3b8f98f5b306068295e90675",
+    "pages": 15,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "santos25a",
+    "title": "$∞$-Video: A Training-Free Approach to Long Video Understanding via Continuous-Time Memory Consolidation",
+    "authors": "Saul Santos, António Farinhas, Daniel C Mcnamee, Andre Martins",
+    "source": "https://proceedings.mlr.press/v267/santos25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/santos25a/santos25a.pdf",
+    "sha256": "2f7ceee009b56ea838154133e0167fab718d478253a759d597c2b9a5d822b82a",
+    "pages": 17,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "dong25h",
+    "title": "STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving",
+    "authors": "Kefan Dong, Tengyu Ma",
+    "source": "https://proceedings.mlr.press/v267/dong25h.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/dong25h/dong25h.pdf",
+    "sha256": "7015eef879087572d3d028e462a0429999801a268046dbad11ccd797cdd5b72a",
+    "pages": 23,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "liu25bp",
+    "title": "ProofAug: Efficient Neural Theorem Proving via Fine-grained Proof Structure Analysis",
+    "authors": "Haoxiong Liu, Jiacheng Sun, Zhenguo Li, Andrew C Yao",
+    "source": "https://proceedings.mlr.press/v267/liu25bp.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/liu25bp/liu25bp.pdf",
+    "sha256": "e21f616d325471dea9feea98455fd90b0b5825a18bef10fe10fae1afafdfd90b",
+    "pages": 19,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "wang25cb",
+    "title": "MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving",
+    "authors": "Ruida Wang, Rui Pan, Yuxin Li, Jipeng Zhang, Yizhen Jia, Shizhe Diao, Renjie Pi, Junjie Hu, Tong Zhang",
+    "source": "https://proceedings.mlr.press/v267/wang25cb.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25cb/wang25cb.pdf",
+    "sha256": "c20f6aece456a20da1a8b93928a0466ad229d43990ae9d8ab2c39b2e3c45ab9d",
+    "pages": 33,
+    "license": "CC BY 4.0"
+  }
+]

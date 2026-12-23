@@ -50,17 +50,15 @@ def check_disjoint(entries):
             raise ValueError(f"Demo collision in {name}")
 
 
-def main():
-    entries = json.loads((HERE / "quality22-sources.json").read_text(encoding="utf8"))
-    check_disjoint(entries)
-    TARGET.mkdir(parents=True, exist_ok=True)
+def fetch(entries, target, volume, year):
+    target.mkdir(parents=True, exist_ok=True)
     opener = build_opener(NoRedirect)
     for entry in entries:
         key = entry["id"]
-        url = f"https://raw.githubusercontent.com/mlresearch/v235/main/assets/{key}/{key}.pdf"
-        if not re.fullmatch("[a-z]+24[a-z]+", key) or url != entry["url"]:
-            raise ValueError("Expected the official PMLR 235 asset path")
-        path = TARGET / (key + ".pdf")
+        url = f"https://raw.githubusercontent.com/mlresearch/v{volume}/main/assets/{key}/{key}.pdf"
+        if not re.fullmatch(f"[a-z]+{year}[a-z]+", key) or url != entry["url"]:
+            raise ValueError(f"Expected the official PMLR {volume} asset path")
+        path = target / (key + ".pdf")
         cached = path.exists()
         if cached:
             data = path.read_bytes()
@@ -80,4 +78,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    entries = json.loads((HERE / "quality22-sources.json").read_text(encoding="utf8"))
+    check_disjoint(entries)
+    fetch(entries, TARGET, 235, 24)
