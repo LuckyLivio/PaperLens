@@ -1,0 +1,677 @@
+{
+  "started": "2026-12-23T08:29:16.553407+00:00",
+  "sources": [
+    "arxiv",
+    "crossref"
+  ],
+  "search_limit": 16,
+  "include_limit": 8,
+  "cases": [
+    {
+      "id": "scholar-000",
+      "searches": [
+        {
+          "query": "python type inference and datasets",
+          "seconds": 13.529,
+          "calls": 2,
+          "cache_hits": 0,
+          "errors": [
+            "crossref: ReadTimeout"
+          ],
+          "returned": [
+            "arxiv:2104.04706",
+            "arxiv:2307.09163",
+            "arxiv:2507.22086",
+            "arxiv:2106.14316",
+            "arxiv:2611.14879",
+            "arxiv:2604.05067",
+            "arxiv:2105.03595",
+            "arxiv:2101.04470",
+            "arxiv:2407.02095",
+            "arxiv:2201.12242",
+            "arxiv:2604.02702",
+            "arxiv:2107.00157",
+            "arxiv:2009.05949",
+            "arxiv:2610.34205",
+            "arxiv:2501.16191",
+            "arxiv:2207.06418"
+          ],
+          "excluded": {
+            "capacity": 8
+          }
+        }
+      ],
+      "retained": [
+        {
+          "id": "arxiv:2104.04706",
+          "title": "ManyTypes4Py: A Benchmark Python Dataset for Machine Learning-based Type Inference",
+          "year": "2021",
+          "url": "https://arxiv.org/abs/2104.04706v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "c5c491d8843e2a6e578738e19353c6e6ef6c85f40af2d29ea00a9b962146e4f6",
+          "rank": 1,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2307.09163",
+          "title": "Generative Type Inference for Python",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2307.09163v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "68261f782faae92c0ba71c6cfaa5108b70097ab374a96c2938e0b33c346f96da",
+          "rank": 2,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2507.22086",
+          "title": "TypyBench: Evaluating LLM Type Inference for Untyped Python Repositories",
+          "year": "2025",
+          "url": "https://arxiv.org/abs/2507.22086v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "e939795bffc0bdd1289cdd868d961a10526ee188e61ea56f0409384456d378be",
+          "rank": 3,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2106.14316",
+          "title": "PYInfer: Deep Learning Semantic Type Inference for Python Variables",
+          "year": "2021",
+          "url": "https://arxiv.org/abs/2106.14316v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "cebfc2c747f52940810cf8cb5be9dda64b4c87753bc10b9ae2eba0f6c95872c2",
+          "rank": 4,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2611.14879",
+          "title": "Typify: A Tool for Usage-driven Type Inference in Python",
+          "year": "2026",
+          "url": "https://arxiv.org/abs/2611.14879v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "f6b3c1b6644b7d31b6d5446ad8bc869e3b1c243389b595e96af69cf659d6b78c",
+          "rank": 5,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2604.05067",
+          "title": "Typify: A Lightweight Usage-driven Static Analyzer for Precise Python Type Inference",
+          "year": "2026",
+          "url": "https://arxiv.org/abs/2604.05067v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "056d8ae29671e184e21e617325e5722d0151a83ef2b4cb03f6b1425224e7843b",
+          "rank": 6,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2105.03595",
+          "title": "Static Inference Meets Deep Learning: A Hybrid Type Inference Approach for Python",
+          "year": "2021",
+          "url": "https://arxiv.org/abs/2105.03595v2",
+          "doi": "10.1145/3510003.3510038",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "dbeeda19eb4f07f3e043996c76680e8a3ef5be398a8a5afa29b144c6ebcbb41c",
+          "rank": 7,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2101.04470",
+          "title": "Type4Py: Practical Deep Similarity Learning-Based Type Inference for Python",
+          "year": "2021",
+          "url": "https://arxiv.org/abs/2101.04470v3",
+          "doi": "10.1145/3510003.3510124",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "f71aff5305227f02118ee19c2382b490ac1c9cefef0a839c460c64fd2cd0d8eb",
+          "rank": 8,
+          "search": 1
+        }
+      ]
+    },
+    {
+      "id": "scholar-032",
+      "searches": [
+        {
+          "query": "ontology for automatic text summarization",
+          "seconds": 12.573,
+          "calls": 2,
+          "cache_hits": 0,
+          "errors": [],
+          "returned": [
+            "arxiv:2012.02028",
+            "arxiv:2107.10326",
+            "arxiv:1708.04587",
+            "arxiv:2609.17291",
+            "arxiv:1601.01887",
+            "arxiv:2204.00203",
+            "doi:10.1002/9781119004752.app2",
+            "doi:10.70675/5843c57fz6729z4c8fzbbd4zbbb636b02630",
+            "arxiv:2011.04521",
+            "doi:10.1002/9781119004752.app1",
+            "arxiv:2201.01559",
+            "arxiv:2408.13366",
+            "doi:10.1002/9781119004752.ch2",
+            "doi:10.21275/v5i2.nov161195",
+            "doi:10.21236/ada632154",
+            "doi:10.1002/9781119004752"
+          ],
+          "excluded": {
+            "metadata_only": 1,
+            "capacity": 7
+          }
+        }
+      ],
+      "retained": [
+        {
+          "id": "arxiv:2012.02028",
+          "title": "Ontology-based and User-focused Automatic Text Summarization (OATS): Using COVID-19 Risk Factors as an Example",
+          "year": "2020",
+          "url": "https://arxiv.org/abs/2012.02028v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "d95b5de4d04f4f8b083ec2cb1e9b22beaa0240edf2d9b1cd32ab128338eabbd4",
+          "rank": 1,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2107.10326",
+          "title": "COfEE: A Comprehensive Ontology for Event Extraction from text",
+          "year": "2021",
+          "url": "https://arxiv.org/abs/2107.10326v3",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "9b63879522c677d81b2f84179932f3b242128a75c879c522dd50e96a18cd63ff",
+          "rank": 2,
+          "search": 1
+        },
+        {
+          "id": "arxiv:1708.04587",
+          "title": "Automatic Summarization of Online Debates",
+          "year": "2017",
+          "url": "https://arxiv.org/abs/1708.04587v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "834ce85ca09ff7895501c6178c9c69b0ec79e17612d390fcff9386c72dc7d968",
+          "rank": 3,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2609.17291",
+          "title": "Extracting ontology-compliant knowledge from scientific text describing irradiated materials using large language models",
+          "year": "2026",
+          "url": "https://arxiv.org/abs/2609.17291v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "9433d6b4b1ae4bf5ab20348f7746995db3ad247e1a48ee01e04ab8bbcfad25cd",
+          "rank": 4,
+          "search": 1
+        },
+        {
+          "id": "arxiv:1601.01887",
+          "title": "Research Project: Text Engineering Tool for Ontological Scientometry",
+          "year": "2016",
+          "url": "https://arxiv.org/abs/1601.01887v1",
+          "doi": "10.13140/RG.2.1.1619.1847",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "5953f99684026b7f7829f67cfab94b5344a7dff0fa3d38985e3444894927a925",
+          "rank": 5,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2204.00203",
+          "title": "Graph Enhanced Contrastive Learning for Radiology Findings Summarization",
+          "year": "2022",
+          "url": "https://arxiv.org/abs/2204.00203v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "09a552e65e67531d5698b03cfe6481bfa6c0d3bb2cfe49c3f89831bdffe9a141",
+          "rank": 6,
+          "search": 1
+        },
+        {
+          "id": "doi:10.70675/5843c57fz6729z4c8fzbbd4zbbb636b02630",
+          "title": "Improving Evaluation Metrics for Automatic Text Summarization Methods",
+          "year": "",
+          "url": "https://doi.org/10.70675/5843c57fz6729z4c8fzbbd4zbbb636b02630",
+          "doi": "10.70675/5843c57fz6729z4c8fzbbd4zbbb636b02630",
+          "source": "crossref",
+          "license": "",
+          "abstract_sha256": "6599653ff357efeb4eaae91d77a5276cc7ed13b0fd581e38c93317dd3a01a910",
+          "rank": 8,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2011.04521",
+          "title": "Automated Discovery of Mathematical Definitions in Text with Deep Neural Networks",
+          "year": "2020",
+          "url": "https://arxiv.org/abs/2011.04521v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "0dcca77f52be77b09cc497360943ce6823e4d09a7269104aad7b2c2b53517508",
+          "rank": 9,
+          "search": 1
+        }
+      ]
+    },
+    {
+      "id": "scholar-039",
+      "searches": [
+        {
+          "query": "citation graph language models scientific",
+          "seconds": 13.415,
+          "calls": 2,
+          "cache_hits": 0,
+          "errors": [
+            "crossref: ReadTimeout"
+          ],
+          "returned": [
+            "arxiv:2104.03057",
+            "arxiv:2406.01391",
+            "arxiv:2605.18410",
+            "arxiv:2405.15739",
+            "arxiv:2212.04214",
+            "arxiv:2404.13865",
+            "arxiv:2202.06671",
+            "arxiv:2410.03761",
+            "arxiv:2610.15832",
+            "arxiv:1903.06464",
+            "arxiv:2501.15067",
+            "arxiv:2409.12177",
+            "arxiv:2605.14790",
+            "arxiv:2506.16015",
+            "arxiv:2605.12263",
+            "arxiv:2004.07180"
+          ],
+          "excluded": {
+            "capacity": 8
+          }
+        }
+      ],
+      "retained": [
+        {
+          "id": "arxiv:2104.03057",
+          "title": "Enhancing Scientific Papers Summarization with Citation Graph",
+          "year": "2021",
+          "url": "https://arxiv.org/abs/2104.03057v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "457c33a2097dd5fe607e95b015dbc7ff40b8ea0b016e5d3354155d90f615824c",
+          "rank": 1,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2406.01391",
+          "title": "Knowledge Graph in Astronomical Research with Large Language Models: Quantifying Driving Forces in Interdisciplinary Scientific Discovery",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2406.01391v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "1ff90d704e9e80401f280976dc2f0031857ee44096cf0ebe08321a7b742be332",
+          "rank": 2,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2605.18410",
+          "title": "From Node2Vec to GPT-based GraphRAG: scientific impact prediction across graph and language models",
+          "year": "2026",
+          "url": "https://arxiv.org/abs/2605.18410v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "4638cac37094a79cb0119fd275024723a728eead6d7872843a6b33876fdcddb8",
+          "rank": 3,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2405.15739",
+          "title": "Large Language Models Reflect Human Citation Patterns with a Heightened Citation Bias",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2405.15739v3",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "91ee1515aabfd0b6444d891a784d6da3403569dc33f91144de92249dd8b7b711",
+          "rank": 4,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2212.04214",
+          "title": "Scientific Paper Extractive Summarization Enhanced by Citation Graphs",
+          "year": "2022",
+          "url": "https://arxiv.org/abs/2212.04214v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "8ae70cb683626d9adcba25ff0ad3a8d7558338f4350492a17f2985afeac76f35",
+          "rank": 5,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2404.13865",
+          "title": "Context-Enhanced Language Models for Generating Multi-Paper Citations",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2404.13865v1",
+          "doi": "10.1007/978-3-031-49601-1_6",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "d872092ad9fa12e01ca9f6369ec0db9e9415e8c86192859c22e674efd1a8784b",
+          "rank": 6,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2202.06671",
+          "title": "Neighborhood Contrastive Learning for Scientific Document Representations with Citation Embeddings",
+          "year": "2022",
+          "url": "https://arxiv.org/abs/2202.06671v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "7090f6637fafcfcc3687434c033859545f2254e7e0132909f1b872fcd347d2e7",
+          "rank": 7,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2410.03761",
+          "title": "Taxonomy Tree Generation from Citation Graph",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2410.03761v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "87ece96a72b2c6099c299b7042824dd8c94e8711bd932ef2e03bb380edd83ccd",
+          "rank": 8,
+          "search": 1
+        }
+      ]
+    },
+    {
+      "id": "scholar-062",
+      "searches": [
+        {
+          "query": "large language models robot planning",
+          "seconds": 13.427,
+          "calls": 2,
+          "cache_hits": 0,
+          "errors": [
+            "crossref: ReadTimeout"
+          ],
+          "returned": [
+            "arxiv:2305.05658",
+            "arxiv:2307.06135",
+            "arxiv:2312.13545",
+            "arxiv:2404.11267",
+            "arxiv:2303.00438",
+            "arxiv:2310.07263",
+            "arxiv:2506.17486",
+            "arxiv:2209.11302",
+            "arxiv:2409.19471",
+            "arxiv:2502.07772",
+            "arxiv:2403.18778",
+            "arxiv:2401.07868",
+            "arxiv:2309.14945",
+            "arxiv:2307.01928",
+            "arxiv:2310.10625",
+            "arxiv:2303.12153"
+          ],
+          "excluded": {
+            "capacity": 8
+          }
+        }
+      ],
+      "retained": [
+        {
+          "id": "arxiv:2305.05658",
+          "title": "TidyBot: Personalized Robot Assistance with Large Language Models",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2305.05658v2",
+          "doi": "10.1007/s10514-023-10139-z",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "381eaaa135ba703198d5f55b8efcdee396f20711850f12332298ce2a8d448293",
+          "rank": 1,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2307.06135",
+          "title": "SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2307.06135v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "78431eff6f31f919816b86ccd9c68466b5b7e34f3810662c2e0a96e41c6b7d54",
+          "rank": 2,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2312.13545",
+          "title": "Developing Interactive Tourism Planning: A Dialogue Robot System Powered by a Large Language Model",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2312.13545v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "2c69a49edc41033dfdbca1077ed96a5afcf99d438b96096049663e8b518368d4",
+          "rank": 3,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2404.11267",
+          "title": "Towards Human Awareness in Robot Task Planning with Large Language Models",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2404.11267v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "037c5203d2f097296d0c1bdd5dfa3d34fc37cb65d2d142e46a2f993492a383e8",
+          "rank": 4,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2303.00438",
+          "title": "A Framework for Neurosymbolic Robot Action Planning using Large Language Models",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2303.00438v3",
+          "doi": "10.3389/fnbot.2024.1342786",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "305ff0affdeaa9356e17400004d14bf4b8a1c27c064c19641972a3fd46713cfa",
+          "rank": 5,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2310.07263",
+          "title": "CoPAL: Corrective Planning of Robot Actions with Large Language Models",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2310.07263v3",
+          "doi": "10.1109/ICRA57147.2024.10610434",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "db72b4d38db25dea7fa4dd1eaa06e95e892cc1d16e8734508a6f8fc2f6c8ef29",
+          "rank": 6,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2506.17486",
+          "title": "Distilling On-device Language Models for Robot Planning with Minimal Human Intervention",
+          "year": "2025",
+          "url": "https://arxiv.org/abs/2506.17486v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "62c7b2104aa179746b3d408d141804503ab4457ad0b08605ce113e3abe920cd1",
+          "rank": 7,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2209.11302",
+          "title": "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models",
+          "year": "2022",
+          "url": "https://arxiv.org/abs/2209.11302v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "7e232cbe4b55fa9a397ee42ca3ceae7b225cde55fd0e0267b77998b2f2eee988",
+          "rank": 8,
+          "search": 1
+        }
+      ]
+    },
+    {
+      "id": "scholar-108",
+      "searches": [
+        {
+          "query": "active learning large language models",
+          "seconds": 13.424,
+          "calls": 2,
+          "cache_hits": 0,
+          "errors": [
+            "crossref: ReadTimeout"
+          ],
+          "returned": [
+            "arxiv:2412.07207",
+            "arxiv:2402.08114",
+            "arxiv:2406.10023",
+            "arxiv:1504.06329",
+            "arxiv:2509.22287",
+            "arxiv:2212.11680",
+            "arxiv:2412.12178",
+            "arxiv:2312.12141",
+            "arxiv:2512.13930",
+            "arxiv:2211.03263",
+            "arxiv:2402.12065",
+            "arxiv:2502.05945",
+            "arxiv:2402.17762",
+            "arxiv:2405.13828",
+            "arxiv:2502.09173",
+            "arxiv:2412.03527"
+          ],
+          "excluded": {
+            "capacity": 8
+          }
+        }
+      ],
+      "retained": [
+        {
+          "id": "arxiv:2412.07207",
+          "title": "MAPLE: A Framework for Active Preference Learning Guided by Large Language Models",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2412.07207v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "a500b7843ed5da082eae3d338efdee3620d804b17c0df8f30f6a75ed865a44e2",
+          "rank": 1,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2402.08114",
+          "title": "Active Preference Learning for Large Language Models",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2402.08114v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "aa483af3444dfa0b19c4882405f0a523a3331769bd088ae4107e7b65a4a0f66d",
+          "rank": 2,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2406.10023",
+          "title": "Deep Bayesian Active Learning for Preference Modeling in Large Language Models",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2406.10023v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "c81318ad9a9247925f9e2c0147004972dc097895a9643ff3163a9314e0a67c6e",
+          "rank": 3,
+          "search": 1
+        },
+        {
+          "id": "arxiv:1504.06329",
+          "title": "Analysis of Stopping Active Learning based on Stabilizing Predictions",
+          "year": "2015",
+          "url": "https://arxiv.org/abs/1504.06329v1",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "85a492d1177f839375a1cde0ea16c0d92cb61648de3dc856819b488188912e43",
+          "rank": 4,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2509.22287",
+          "title": "Leveraging Large Language Models for Robot-Assisted Learning of Morphological Structures in Preschool Children with Language Vulnerabilities",
+          "year": "2025",
+          "url": "https://arxiv.org/abs/2509.22287v1",
+          "doi": "10.1007/978-3-031-94153-5_41",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "668a3592e2987d80bbb0bc84674241bfba480e6e1cbc0c9b69c6439ac540d099",
+          "rank": 5,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2212.11680",
+          "title": "Smooth Sailing: Improving Active Learning for Pre-trained Language Models with Representation Smoothness Analysis",
+          "year": "2022",
+          "url": "https://arxiv.org/abs/2212.11680v2",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "906f7304b80e82fbf0262b38f8541c2037c6a0aa42ca63b312486566b0c0b687",
+          "rank": 6,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2412.12178",
+          "title": "Activation Sparsity Opportunities for Compressing General Large Language Models",
+          "year": "2024",
+          "url": "https://arxiv.org/abs/2412.12178v2",
+          "doi": "10.1109/IPCCC59868.2024.10850382",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "5544c2b61751dc09b54f772238e63badde1e7a833785c8401e9ac6f69ac5d559",
+          "rank": 7,
+          "search": 1
+        },
+        {
+          "id": "arxiv:2312.12141",
+          "title": "Neuron-Level Knowledge Attribution in Large Language Models",
+          "year": "2023",
+          "url": "https://arxiv.org/abs/2312.12141v4",
+          "doi": "",
+          "source": "arxiv",
+          "license": "arXiv personal research, check article license before redistribution",
+          "abstract_sha256": "913fc9763a6c5cc32e89fe1236aa4fe6f2ac37572884ab5fe6e19a42f7b1c8e8",
+          "rank": 8,
+          "search": 1
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-23T08:30:22.923115+00:00",
+  "corpus_sha256": "78d158db07dbd77dc4f1da06414e635aa1199f9b2c59f3b07517f5d2cf929cd3"
+}
