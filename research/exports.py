@@ -362,6 +362,7 @@ h2 { font-size:14pt; color:#1c3967; margin:15pt 0 6pt }
 h3 { font-size:11pt; color:#27436e; margin:10pt 0 4pt }
 p { margin:3pt 0 7pt }
 .note { color:#536982; font-size:8.8pt }
+code { font-family:monospace }
 .quote { margin-left:10pt; font-size:10pt }
 a { color:#24589a; font-size:9pt }
 table { width:100%; border-collapse:collapse; font-size:9pt }
@@ -370,45 +371,130 @@ th { text-align:left; color:#1c3967 }
 """
 
 
-def pdf(project):
+def _pdf_document(project):
+    """Keep every table fragment on one page and flow prose independently.
+
+    MuPDF 1.26 can skip the block following a table if it runs out of space
+    after the header. Probe a bounded row group before committing it. Recreate
+    smaller groups with their own header instead of resuming a partial table.
+    """
     import pymupdf as fitz
 
-    def esc(text):
-        # Permit wrapping long identifiers/URLs without treating text as HTML.
-        return html.escape(re.sub(r"([!-~]{48})(?=[!-~])", "\\1\u200b", clean(text)))
+    def esc(text, width=48):
+        value = html.escape(re.sub(rf"([!-~]{{{width}}})(?=[!-~])", "\\1\u200b", clean(text)))
+        # In proportional fonts an "ff" in an ID can be copied as U+FB00.
+        return re.sub(r"\b[0-9a-f]{16,40}\b", r"<code>\g<0></code>", value)
+
+    stream = BytesIO()
+    writer = fitz.DocumentWriter(stream)
+    positions = []
+    page_number = 0
+    device = None
+    top, bottom = 54, 784
+    y = top
+
+    def new_page():
+        nonlocal page_number, device, y
+        if page_number >= 300:
+            raise ValueError("PDF 超过 300 页，请缩小研究范围")
+        if device is not None:
+            writer.end_page()
+        device = writer.begin_page(fitz.Rect(0, 0, 595, 842))
+        page_number += 1
+        y = top
+
+    def record(position):
+        if position.href:
+            position.page_num = page_number
+            positions.append(position)
+
+    def draw(markup, *, indivisible=False):
+        nonlocal y
+        story = fitz.Story(markup, user_css=CSS)
+        while True:
+            if device is None or y + 32 > bottom:
+                new_page()
+            more, filled = story.place(fitz.Rect(52, y, 543, bottom))
+            if indivisible and (more or filled[3] > bottom):
+                return False
+            story.element_positions(record)
+            story.draw(device)
+            y = filled[3] + 4
+            if not more:
+                return True
+            new_page()
+
+    def table(rows, caption):
+        def row(values, tag):
+            width = 12 if len(values) > 3 else 20
+            return "<tr>" + "".join(f"<{tag}>{esc(s, width)}</{tag}>" for s in values) + "</tr>"
+
+        header = row(rows[0], "th")
+        start = 1
+        if len(rows) == 1:
+            draw(caption + "<table>" + header + "</table>")
+        while start < len(rows):
+            count = min(len(rows) - start, 24)
+            while count:
+                body = "".join(row(r, "td") for r in rows[start : start + count])
+                if draw(caption + "<table>" + header + body + "</table>", indivisible=True):
+                    start += count
+                    caption = ""
+                    break
+                count //= 2
+            else:
+                if y > top:
+                    new_page()
+                    continue
+                # A single oversized row cannot be paginated as a table by
+                # Story. Keep its labelled values, including all references.
+                draw(caption + "".join(f"<p><b>{esc(k)}</b> {esc(v)}</p>" for k, v in zip(rows[0], rows[start])))
+                caption = ""
+                start += 1
 
     parts = []
-    for kind, data in blocks(project):
-        if kind == "table":
-            parts.append("<table>")
-            for i, row in enumerate(data):
-                tag = "td" if i else "th"
-                parts.append("<tr>" + "".join(f"<{tag}>{esc(s)}</{tag}>" for s in row) + "</tr>")
-            parts.append("</table>")
-        elif kind == "link":
-            parts.append(f'<p><a href="{html.escape(data)}">{esc(data)}</a></p>')
-        elif kind in {"note", "quote"}:
-            parts.append(f'<p class="{kind}">{esc(data)}</p>')
-        else:
-            parts.append(f"<{kind}>{esc(data)}</{kind}>")
+    try:
+        for kind, data in blocks(project):
+            if kind == "table":
+                # blocks() emits the heading and, for the comparison, a short
+                # explanation immediately before the first row.
+                caption = ""
+                for count in (1, 2):
+                    if len(parts) >= count and parts[-count].startswith("<h2>"):
+                        caption = "".join(parts[-count:])
+                        del parts[-count:]
+                        break
+                if parts:
+                    draw("".join(parts))
+                    parts.clear()
+                table(data, caption)
+            elif kind == "link":
+                parts.append(f'<p><a href="{html.escape(data)}">{esc(data)}</a></p>')
+            elif kind in {"note", "quote"}:
+                parts.append(f'<p class="{kind}">{esc(data)}</p>')
+            else:
+                parts.append(f"<{kind}>{esc(data)}</{kind}>")
+        if parts:
+            draw("".join(parts))
+    finally:
+        if device is not None:
+            writer.end_page()
+        writer.close()
+    stream.seek(0)
+    return fitz.Story.add_pdf_links(stream, positions)
 
-    def rectfn(index, previous):
-        if index >= 300:
-            raise ValueError("PDF 超过 300 页，请缩小研究范围")
-        return fitz.Rect(0, 0, 595, 842), fitz.Rect(52, 54, 543, 784), None
 
-    with PDF_LOCK:
-        story = fitz.Story("".join(parts), user_css=CSS)
-        with story.write_with_links(rectfn) as document:
-            for page in document:
-                page.insert_text(
-                    (52, 814),
-                    f"PaperLens Agent   /   {page.number + 1} of {len(document)}",
-                    fontsize=8,
-                    color=(0.31, 0.41, 0.55),
-                )
-            document.subset_fonts()
-            return document.tobytes(garbage=4, deflate=True)
+def pdf(project):
+    with PDF_LOCK, _pdf_document(project) as document:
+        for page in document:
+            page.insert_text(
+                (52, 814),
+                f"PaperLens Agent   /   {page.number + 1} of {len(document)}",
+                fontsize=8,
+                color=(0.31, 0.41, 0.55),
+            )
+        document.subset_fonts()
+        return document.tobytes(garbage=4, deflate=True)
 
 
 def render(project: dict, fmt: str) -> bytes:
