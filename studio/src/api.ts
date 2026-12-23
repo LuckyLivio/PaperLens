@@ -1,0 +1,111 @@
+export const states = {
+  idle: '待运行', queued: '排队中', running: '研究中', pausing: '正在暂停',
+  paused: '已暂停', cancelled: '已取消', failed: '运行失败', completed: '已完成',
+}
+export const verdicts = {
+  supported: '有证据支持', conflict: '存在冲突', insufficient: '证据不足', unchecked: '未核验',
+}
+export const access = { metadata: '仅元数据', abstract: '仅摘要', fulltext: '全文' }
+export const sourceNames = { arxiv: 'arXiv', crossref: 'Crossref', pubmed: 'PubMed' }
+export const dimensions = {
+  method: '方法', dataset: '数据集', result: '结果', limitation: '局限', conclusion: '结论',
+}
+export type Status = keyof typeof states
+export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
+export type Settings = {
+  online: boolean
+  adaptive: boolean
+  model: boolean
+  ranker: 'paperrank' | 'bm25'
+  sources: (keyof typeof sourceNames)[]
+}
+export type Run = Settings & { topic: string; section?: string; full?: boolean }
+export type Summary = {
+  id: string; title: string; topic: string; status: Status; updated_at: string; paper_count: number
+}
+export type Paper = {
+  id: string; title: string; year: string; source: string; url: string; access: keyof typeof access
+  abstract: string; has_pdf: boolean; version: number
+}
+export type LibraryItem = Paper & { project_id: string; project_title: string }
+export type Evidence = {
+  id: string; paper_id: string; text: string; page: number; bbox: number[]; score: number
+  kind: 'text' | 'table' | 'abstract'; version: number
+}
+export type Claim = {
+  id: string; text: string; evidence_ids: string[]; status: keyof typeof verdicts; reason: string; version: number
+}
+export type Chart = {
+  id: string; title: string; unit: string; version: number
+  values: { label: string; value: number; evidence_id: string; evidence_ids?: string[] }[]
+}
+export type Project = Summary & {
+  error: string; plan: string[]; run_id: string; settings: Settings
+  papers: Paper[]; evidence: Evidence[]; claims: Claim[]; charts: Chart[]
+  sections: { id: string; title: string; claim_ids: string[]; version: number }[]
+  comparison: ({ paper_id: string } & Record<keyof typeof dimensions, string>)[]
+  trace: { node: string; run_id: string; detail: string; ms: number; tokens: number; cost: number | null; at: string }[]
+  history: { run_id: string; topic: string; status: Status; at: string }[]
+  budget: { calls: number; max_calls: number; tokens: number; max_tokens: number; retries: number }
+  warnings: string[]; synthesis?: string
+}
+
+export function defaults(): Settings {
+  return { online: false, adaptive: false, model:false, ranker: 'paperrank', sources: ['arxiv', 'crossref', 'pubmed'] }
+}
+export function settingsFor(p: Project): Settings {
+  const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
+  return { online, adaptive, model, ranker, sources }
+}
+export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
+export const isLocked = (s: Status) => inFlight(s) || s === 'paused'
+export const dateTime = (iso: string) => iso && new Date(iso).toLocaleString('zh-CN', { hour12: false })
+export const sourceLink = (url: string) => /^https?:\/\//i.test(url) ? url : undefined
+export const message = (error: unknown) => error instanceof Error ? error.message : '请求失败，请检查本地服务。'
+
+const path = (id: string) => '/api/research/projects/' + encodeURIComponent(id)
+const paper = (id: string, pid: string) => path(id) + '/papers/' + encodeURIComponent(pid)
+const post = (data?: unknown): RequestInit => data
+  ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+  : { method: 'POST' }
+
+async function request(url: string, options: RequestInit = {}) {
+  const response = await fetch(url, { cache: 'no-store', ...options })
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => ({}))).detail
+    const description = Array.isArray(detail) ? detail.map(d => d.msg).join(' / ') : detail
+    throw new Error(typeof description === 'string' ? description : '本地服务返回 HTTP ' + response.status)
+  }
+  return response
+}
+async function json<T>(url: string, options?: RequestInit): Promise<T> {
+  return (await request(url, options)).json()
+}
+export const api = {
+  list: () => json<Summary[]>('/api/research/projects'),
+  library: () => json<LibraryItem[]>('/api/research/library'),
+  project: (id: string) => json<Project>(path(id)),
+  create: (topic: string) => json<Project>('/api/research/projects', post({ topic })),
+  upload: (id: string, file: File) => {
+    const data = new FormData()
+    data.set('file', file)
+    return json<Project>(path(id) + '/papers', { method: 'POST', body: data })
+  },
+  remove: (id: string, pid: string) => json<Project>(paper(id, pid), { method: 'DELETE' }),
+  pdf: (id: string, pid: string) => paper(id, pid) + '/pdf',
+  run: (id: string, args: Run) => json<Project>(path(id) + '/run', post(args)),
+  control: (id: string, action: Control) => json<Project>(path(id) + '/' + action, post()),
+  edit: (id: string, cid: string, text: string) => json<Project>(path(id) + '/claims/' +
+    encodeURIComponent(cid), { ...post({ text }), method: 'PATCH' }),
+  events: (id: string) => new EventSource(path(id) + '/events'),
+  async download(id: string, format: string) {
+    const response = await request(path(id) + '/export/' + format)
+    const anchor = document.createElement('a')
+    anchor.href = URL.createObjectURL(await response.blob())
+    anchor.download = 'PaperLens-' + id.slice(0, 8) + '.' + format
+    document.body.append(anchor)
+    anchor.click()
+    anchor.remove()
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 30000)
+  },
+}

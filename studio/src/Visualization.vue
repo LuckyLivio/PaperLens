@@ -1,0 +1,126 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { init, use, type ECharts, type EChartsCoreOption } from 'echarts/core'
+import { BarChart, GraphChart } from 'echarts/charts'
+import { GridComponent, TooltipComponent } from 'echarts/components'
+import { SVGRenderer } from 'echarts/renderers'
+import type { Project } from './api'
+
+use([BarChart, GraphChart, GridComponent, TooltipComponent, SVGRenderer])
+const props = defineProps<{ project: Project; view: 'charts' | 'graph' }>()
+const emit = defineEmits<{ select: [eid: string, pid?: string] }>()
+const host = ref<HTMLDivElement>()
+const selection = ref('')
+const project = computed(() => props.project)
+const ids = (v: { evidence_id: string; evidence_ids?: string[] }) => v.evidence_ids ?? [v.evidence_id]
+const charts = computed(() => project.value.charts.filter(c => c.values.length >= 2 &&
+  c.values.every(v => Number.isFinite(v.value) && ids(v).every(id => project.value.evidence.some(e => e.id === id)))))
+const chart = computed(() => charts.value.find(c => c.id === selection.value) ?? charts.value[0])
+const sections = computed(() => project.value.sections)
+const section = computed(() => sections.value.find(s => s.id === selection.value) ?? sections.value[0])
+const graph = computed(() => {
+  const p = project.value
+  const current = section.value
+  const claims = p.claims.filter(c => current?.claim_ids.includes(c.id))
+  const evidence = p.evidence.filter(e => claims.some(c => c.evidence_ids.includes(e.id)))
+  const papers = p.papers.filter(d => evidence.some(e => e.paper_id === d.id))
+  const figures = charts.value.filter(c => c.values.some(v => evidence.some(e => ids(v).includes(e.id))))
+  const rows = Math.max(2, papers.length, evidence.length, claims.length + figures.length)
+  const link = (source: string, target: string) => ({ source, target })
+  const edges = [
+    ...evidence.map(e => link(e.paper_id, e.id)),
+    ...claims.flatMap(c => c.evidence_ids.map(id => link(id,c.id))),
+    ...figures.flatMap(c => c.values.flatMap(ids).filter(id => evidence.some(e => e.id === id)).map(id => link(id,c.id))),
+    ...claims.map(c => link(c.id, current.id)),
+  ]
+  const columns = [
+    papers.map(p => ({ id:p.id, label:'P'+(project.value.papers.indexOf(p)+1), text:p.title, pid:p.id, eid:'' })),
+    evidence.map(e => ({ id:e.id, label:'E'+(p.evidence.indexOf(e)+1), text:e.text, eid:e.id, pid:'' })),
+    [
+      ...claims.map(c => ({ id:c.id, label:'C'+(p.claims.indexOf(c)+1), text:c.text, eid:c.evidence_ids[0], pid:'' })),
+      ...figures.map(f => ({ id:f.id, label:'F'+(p.charts.indexOf(f)+1), text:f.title, eid:f.values[0].evidence_id, pid:'' })),
+    ],
+    current ? [{ id:current.id, label:'S'+(p.sections.indexOf(current)+1), text:current.title,
+      eid:evidence[0]?.id, pid:'' }] : [],
+  ]
+  const nodes = columns.flatMap((col,x) => col.map((node, y) => ({
+    id:node.id, name:node.label, text:node.text, eid:node.eid, pid:node.pid,
+    x: x*160, y:((y+0.5)/col.length - 0.5)*rows*62,
+    itemStyle: { color:['#263559','#5269cb','#87539a','#b06136'][x] },
+  })))
+  return { nodes, edges, rows }
+})
+const ready = computed(() => props.view==='graph' ? !!section.value && graph.value.edges.length>0 : !!chart.value)
+const height = computed(() => props.view==='graph' ? Math.max(340, graph.value.rows*62+60) :
+  Math.max(300, (chart.value?.values.length ?? 0)*42 + 48))
+const option = computed<EChartsCoreOption>(() => {
+  const base = { animation:false, tooltip:{ renderMode:'richText', confine:true } }
+  if (props.view==='graph') return {
+    ...base, tooltip:{ ...base.tooltip, formatter: (p:{ data:{ text?:string } }) =>
+      (p.data.text||'').slice(0,190).match(/.{1,42}/gu)?.join('\n') ?? '' },
+    series:[{
+      type:'graph', layout:'none', left:44, right:44, top:46, bottom:46,
+      data:graph.value.nodes, links:graph.value.edges, edgeSymbol:['none','arrow'], edgeSymbolSize:[0,7],
+      symbolSize:40, label:{ show:true, color:'white', fontWeight:600 },
+      lineStyle:{ color:'#a0adc7', width:1.3, opacity:.85, curveness:.05 },
+      emphasis:{ focus:'adjacency' },
+    }],
+  }
+  const c = chart.value
+  if (!c) return {}
+  return {
+    ...base, grid:{ top:16, bottom:36, left:135, right:75 },
+    xAxis:{ type:'value', splitLine:{ lineStyle:{ color:'#e6eaf3' } } },
+    yAxis:{ type:'category', inverse:true, data:c.values.map(v => v.label), axisTick:{ show:false },
+      axisLabel:{ width:115, overflow:'truncate' } },
+    series:[{ type:'bar', name:c.unit, data:c.values.map(v => v.value), barMaxWidth:26,
+      label:{ show:true, position:'right' }, itemStyle:{ color:'#5269cb', borderRadius:3 } }],
+  }
+})
+let instance: ECharts | undefined
+let resize: ResizeObserver | undefined
+function dispose() { resize?.disconnect(); instance?.dispose(); instance=undefined }
+watch([host,option], () => {
+  if (!host.value || !ready.value) return dispose()
+  if (!instance) {
+    instance = init(host.value, undefined, { renderer:'svg' })
+    resize = new ResizeObserver(() => instance?.resize())
+    resize.observe(host.value)
+    instance.on('click', p => {
+      if (props.view==='charts') emit('select',chart.value.values[p.dataIndex].evidence_id)
+      else if (p.dataType==='node') {
+        const item = graph.value.nodes[p.dataIndex]
+        emit('select',item.eid,item.pid)
+      }
+    })
+  }
+  instance.setOption(option.value, true)
+}, { flush:'post' })
+onBeforeUnmount(dispose)
+</script>
+
+<template>
+  <h1>{{ view==='graph' ? '证据图谱' : '数据图表' }}</h1>
+  <template v-if="view==='graph'">
+    <p class="hint">按章节展示文献、证据、结论或图表的依赖。点击节点查看来源。</p>
+    <select v-if="section" aria-label="选择章节" :value="section.id" @change="selection=($event.target as HTMLSelectElement).value">
+      <option v-for="s in sections" :key="s.id" :value="s.id">{{ s.title }}</option>
+    </select>
+    <div v-if="ready" class="legend"><span>文献 P</span><span>证据 E</span><span>结论 C / 图表 F</span><span>章节 S</span></div>
+    <p v-else class="placeholder">本节还没有证据连接。</p>
+  </template>
+  <template v-else-if="chart">
+    <select aria-label="选择图表" :value="chart.id" @change="selection=($event.target as HTMLSelectElement).value">
+      <option v-for="c in charts" :key="c.id" :value="c.id">{{ c.title }}</option>
+    </select>
+    <p class="hint">{{ chart.unit }} · v{{ chart.version }} · 点击数据查看证据。</p>
+  </template>
+  <p v-else class="placeholder">暂无足够的可比数据，未绘图。</p>
+  <div v-if="ready" ref="host" :style="{height:height+'px'}" data-testid="plot"/>
+  <template v-if="view==='charts' && chart">
+    <div v-for="(v,i) in chart.values" :key="i" class="data-row">
+      <span>{{ v.label }}</span><strong>{{ v.value }} {{ chart.unit }}</strong>
+      <button class="cite" v-for="id in ids(v)" :key="id" @click="emit('select',id)">[{{ project.evidence.findIndex(e => e.id === id)+1 }}]</button>
+    </div>
+  </template>
+</template>

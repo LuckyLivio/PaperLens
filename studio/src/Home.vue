@@ -1,0 +1,105 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { ArrowRight, ArrowUpRight, BookCopy, FileText, FolderClock, LoaderCircle, Paperclip, Search, X } from '@lucide/vue'
+import { access, api, dateTime, defaults, message, states, type LibraryItem, type Run, type Summary } from './api'
+import Scope from './Scope.vue'
+
+const props = defineProps<{ list: Summary[]; busy: boolean }>()
+const emit = defineEmits<{ launch: [Run, File[]] }>()
+const settings = ref(defaults())
+const files = ref<File[]>([])
+const topic = ref('')
+const input = ref<HTMLInputElement>()
+const term = ref('')
+const library = ref<LibraryItem[]>([])
+const view = ref<'projects' | 'library'>('projects')
+const loading = ref(false)
+const error = ref('')
+const warning = ref('')
+const canRun = computed(() => topic.value.trim() && (settings.value.online ? settings.value.sources.length : files.value.length))
+const projects = computed(() => props.list.filter(p => (p.title + ' ' + p.topic).toLowerCase().includes(term.value.toLowerCase())))
+const papers = computed(() => library.value.filter(p => (p.title + ' ' + p.project_title).toLowerCase().includes(term.value.toLowerCase())))
+
+watch(view, async (value) => {
+  term.value = ''
+  if (value !== 'library') return
+  loading.value = true
+  error.value = ''
+  try { library.value = await api.library() }
+  catch (e) { error.value = message(e) }
+  finally { loading.value = false }
+})
+function add(selection: FileList | null) {
+  warning.value = ''
+  for (const file of Array.from(selection || [])) {
+    if (!/\.pdf$/i.test(file.name) || file.size > 48 * 1024 * 1024) warning.value = '请使用 48 MiB 以内的 PDF。'
+    else if (!files.value.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified)) {
+      files.value.push(file)
+    }
+  }
+  if (input.value) input.value.value = ''
+}
+function launch() {
+  if (canRun.value && !props.busy) emit('launch', { ...settings.value, topic: topic.value.trim() }, files.value)
+}
+</script>
+
+<template>
+  <main class="home">
+    <section class="hero">
+      <svg class="orbits" viewBox="0 0 520 200" fill="none" aria-hidden="true">
+        <g transform="translate(292 112) rotate(-15)" stroke="currentColor">
+          <ellipse v-for="n in 20" :key="n" rx="191" ry="51" :transform="'rotate(' + n*3 + ')'" stroke-width=".75" opacity=".36"/>
+          <circle cx="102" cy="-33" r="4" fill="currentColor"/>
+          <circle cx="-116" cy="0" r="5" fill="white"/>
+          <circle cx="151" cy="93" r="3" fill="currentColor"/>
+        </g>
+      </svg>
+      <h1>新建研究</h1>
+      <p>输入英文研究问题，比较多篇论文，并逐条核验报告中的引用。</p>
+    </section>
+    <div class="composer" @drop.prevent="add($event.dataTransfer?.files ?? null)" @dragover.prevent>
+      <textarea v-model="topic" placeholder="例如，How do dense and sparse retrieval compare on BEIR?" aria-label="研究问题" rows="3" maxlength="512" @keydown.ctrl.enter="launch"/>
+      <div class="filelist" v-if="files.length">
+        <button v-for="(file, i) in files" :key="i" @click="files.splice(i,1)">
+          <FileText/><span>{{ file.name }}</span><X/>
+        </button>
+      </div>
+      <p v-if="warning" class="warn">{{ warning }}</p>
+      <div class="compose-controls">
+        <input ref="input" hidden type="file" accept="application/pdf,.pdf" multiple @change="add(input!.files)"/>
+        <button class="secondary" @click="input?.click()"><Paperclip/>导入 PDF</button>
+        <Scope v-model="settings"/>
+        <button class="primary" :disabled="!canRun || busy" @click="launch">开始研究<ArrowRight/></button>
+      </div>
+    </div>
+    <small class="hint">
+      {{ !settings.online ? '本地模式 · 拖入或选择英文 PDF，也可以开启联网检索。' : !settings.sources.length ? '请至少选择一个文献来源。' : '可同时使用本地 PDF 和公开文献。' }}
+    </small>
+    <div class="home-tabs">
+      <nav>
+        <button :aria-pressed="view === 'projects'" @click="view='projects'"><FolderClock/>历史项目 <b>{{ list.length }}</b></button>
+        <button :aria-pressed="view === 'library'" @click="view='library'"><BookCopy/>资料库</button>
+      </nav>
+      <label class="filter"><Search/><input type="search" v-model="term" :placeholder="view === 'library' ? '搜索文献或项目' : '搜索项目'"/></label>
+    </div>
+    <section v-if="view === 'projects'" class="directory">
+      <a v-for="p in projects" :key="p.id" :href="'#project/' + p.id" class="item">
+        <span class="file-icon"><FileText/></span>
+        <div><strong>{{ p.title }}</strong><small>{{ p.paper_count }} 篇文献 · {{ dateTime(p.updated_at) }}</small></div>
+        <span class="tag" :class="p.status">{{ states[p.status] }}</span><ArrowUpRight/>
+      </a>
+      <div v-if="!projects.length" class="placeholder"><FolderClock/>{{ term ? '没有匹配的项目' : '开始研究后，可以在这里继续上次的任务。' }}</div>
+    </section>
+    <section v-else class="directory">
+      <div v-if="loading" class="placeholder"><LoaderCircle class="spin"/>读取资料库</div>
+      <p v-else-if="error" class="warn">{{ error }}</p>
+      <div v-else-if="!papers.length" class="placeholder"><BookCopy/>{{ term ? '没有匹配的文献' : '项目中的文献会在这里按所属项目汇总。' }}</div>
+      <a v-for="p in papers" :key="p.id + p.project_id" :href="'#project/' + p.project_id" class="item">
+        <span class="file-icon"><BookCopy/></span>
+        <div><strong>{{ p.title }}</strong><small>{{ p.source }} · {{ p.project_title }}</small></div>
+        <span class="tag">{{ access[p.access] }}</span><ArrowUpRight/>
+      </a>
+    </section>
+  </main>
+</template>
