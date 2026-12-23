@@ -29,7 +29,7 @@ def build(split):
         refs=[]
         for target in spec:
             letter,index,value=target.split(":",2)
-            pid=ids["abc".index(letter)]
+            pid=ids["abc".index(letter)] if letter in {"a","b","c"} else letter
             b=papers[pid]["blocks"][int(index)]
             answer,*aliases=value.split(";")
             if answer.casefold() not in b["text"].casefold():
