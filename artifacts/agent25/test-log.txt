@@ -1,0 +1,6 @@
+.\scripts\test-agent25.ps1 -Live -Legacy -Recovery
+Exit 0
+Filtered console summary (two pytest suites, original client build, recovery recorded separately in recovery.json)
+328 passed, 19 warnings in 56.72s
+83 passed, 6 warnings in 8.73s
+✓ built in 480ms

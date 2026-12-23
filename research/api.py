@@ -354,6 +354,7 @@ def install(app):
             missing="",
         )
         revised.pop("usage", None)
+        revised.pop("second_opinion", None)
         state = old | dict(insights=[revised], analysis={"synthesis_plan": {"missing": ""}})
         started = perf_counter()
         async with jobs().device:
@@ -422,6 +423,10 @@ def install(app):
                 return save(p)
 
         return await asyncio.to_thread(commit)
+
+    from .second_opinion import register
+
+    register(router, jobs, get, save, rebuild)
 
     @router.get("/projects/{pid}/events")
     async def events(pid: str, request: Request):

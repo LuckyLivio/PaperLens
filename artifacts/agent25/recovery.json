@@ -1,0 +1,237 @@
+{
+  "schema": "check_fc27a5aabdc64ccfb25e010f7febb88a",
+  "time": "2026-12-23T14:50:21.073054+00:00",
+  "positive_control": {
+    "key": "hypergraph",
+    "input": [
+      "duta25a",
+      "liu25af",
+      "forouzandeh25a"
+    ],
+    "topic": "Compare how SPHINX, HYGMA and SHARP-Distill use hypergraphs. How is structure learned or constructed, what information guides it, and how are other signals combined?"
+  },
+  "first_pid": 6984,
+  "stopped_during": "writing",
+  "before_restart": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing"
+  ],
+  "second_pid": 35476,
+  "stop_mode": "graceful_node_boundary",
+  "model": "gpt-oss-20b-MXFP4",
+  "usage": {
+    "input": 8712,
+    "output": 813,
+    "final_tokens": 509,
+    "seconds": 7.420999999999999,
+    "load_seconds": 8.672,
+    "reasoning_tokens": 284,
+    "stages": [
+      {
+        "name": "\u8054\u5408\u53d6\u8bc1\u4e0e\u521d\u7a3f",
+        "effort": "low",
+        "papers": [],
+        "input": 5848,
+        "output": 470,
+        "final_tokens": 455,
+        "seconds": 4.625,
+        "finish": "stop",
+        "template_tokens": 5848,
+        "output_limit": 2550,
+        "load_seconds": 8.672,
+        "decode_tps": 147.5684092849162,
+        "prompt_tps": 4092.2835123940627,
+        "reasoning_separated": true,
+        "reasoning_tokens": 5
+      },
+      {
+        "name": "\u9010\u9879\u590d\u8bfb",
+        "effort": "low",
+        "papers": [],
+        "input": 2864,
+        "output": 343,
+        "final_tokens": 54,
+        "seconds": 2.796,
+        "finish": "stop",
+        "template_tokens": 2864,
+        "output_limit": 4650,
+        "load_seconds": 0.0,
+        "decode_tps": 154.76716818168035,
+        "prompt_tps": 5072.420132407168,
+        "reasoning_separated": true,
+        "reasoning_tokens": 279
+      }
+    ],
+    "calls": 2,
+    "decode_tps": 151.16778873329827,
+    "finish": "stop",
+    "decisions": {
+      "d42350a935496097dd02327f": true,
+      "827d1cc8147070ab6eb574d9": true,
+      "e17b1f33cb8081f0dde5ab13": false,
+      "3811e7c24be777bc32b64ff6": true,
+      "8fc493f7d3d0c1c1c86dfa40": true,
+      "e8cb08dbb598e203192c3d56": true,
+      "342d3a5de8451d22d3cdf543": true,
+      "5b94b8928b8dacba961a84a2": true,
+      "ba59f6a81cbc166cc0c69126": true,
+      "f514f306d6073b3fb6118f15": true,
+      "4ac990046e7504763d8d373f": true
+    },
+    "answer_tokens": 445
+  },
+  "next_at_restart": [
+    "verification"
+  ],
+  "storage_before": {
+    "chunks": 1010,
+    "chunk_versions_sha256": "a87765bceb7d7b470345b10048f60105cb0affcbafa844305c5b917051ce03a9",
+    "revisions": [],
+    "checkpoints": [
+      "1f1fee03-11ac-6d08-bfff-2c860d38d9b9",
+      "1f1fee03-11b9-6e66-8000-5d7b052f84df",
+      "1f1fee03-1201-69a5-8001-bae9005ab4d5",
+      "1f1fee03-127e-64b5-8002-8a1312d11c78",
+      "1f1fee03-62c6-658e-8003-376458b55134",
+      "1f1fee03-6369-633a-8004-809dd30227ae",
+      "1f1fee04-0cf0-60d8-8005-57e726de4237"
+    ]
+  },
+  "storage_after": {
+    "chunks": 1010,
+    "chunk_versions_sha256": "a87765bceb7d7b470345b10048f60105cb0affcbafa844305c5b917051ce03a9",
+    "revisions": [
+      "31b1bdecf7da48998bf4f85865d2477a"
+    ],
+    "checkpoints": [
+      "1f1fee03-11ac-6d08-bfff-2c860d38d9b9",
+      "1f1fee03-11b9-6e66-8000-5d7b052f84df",
+      "1f1fee03-1201-69a5-8001-bae9005ab4d5",
+      "1f1fee03-127e-64b5-8002-8a1312d11c78",
+      "1f1fee03-62c6-658e-8003-376458b55134",
+      "1f1fee03-6369-633a-8004-809dd30227ae",
+      "1f1fee04-0cf0-60d8-8005-57e726de4237",
+      "1f1fee04-60cd-6634-8006-1602cf000184",
+      "1f1fee04-6154-6064-8007-764850bc7b61",
+      "1f1fee04-61d6-6b19-8008-9cc151380116"
+    ]
+  },
+  "insight_ids": [
+    "d42350a935496097dd02327f",
+    "827d1cc8147070ab6eb574d9",
+    "e17b1f33cb8081f0dde5ab13",
+    "3811e7c24be777bc32b64ff6",
+    "8fc493f7d3d0c1c1c86dfa40",
+    "e8cb08dbb598e203192c3d56",
+    "342d3a5de8451d22d3cdf543",
+    "5b94b8928b8dacba961a84a2",
+    "ba59f6a81cbc166cc0c69126",
+    "f514f306d6073b3fb6118f15",
+    "4ac990046e7504763d8d373f"
+  ],
+  "trace": [
+    {
+      "at": "2026-12-23T14:50:27.558273+00:00",
+      "ms": 45.01,
+      "cost": 0,
+      "node": "planner",
+      "detail": "deterministic \u00b7 7 \u9879 \u00b7 paperrank \u00b7 5 \u4e2a\u4e8b\u5b9e\u68c0\u7d22\u9879",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:50:27.609351+00:00",
+      "ms": 10.84,
+      "cost": 0,
+      "node": "retrieval",
+      "detail": "\u4ec5\u4f7f\u7528\u9879\u76ee\u5185 3 \u7bc7\u6587\u732e",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:50:36.030995+00:00",
+      "ms": 8385.38,
+      "cost": 0,
+      "node": "evidence_agent",
+      "detail": "PaperRank \u4e0e\u5206\u9879\u53ec\u56de \u00b7 36 \u6bb5\u521d\u7b5b \u00b7 12 \u6bb5\u5165\u9009 \u00b7 18 \u6761\u5019\u9009\u539f\u53e5",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:50:36.096172+00:00",
+      "ms": 27.81,
+      "cost": 0,
+      "node": "analysis_agent",
+      "detail": "\u672c\u5730\u8bba\u6587 \u00b7 \u6709\u8bc1\u636e 3/3 \u7bc7 \u00b7 \u9009\u5165 6 \u6761 \u00b7 \u4fdd\u7559 0 \u6761\u65e7\u4f9d\u636e",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:50:53.874343+00:00",
+      "ms": 17742.54,
+      "cost": 0,
+      "node": "writing",
+      "detail": "gpt-oss-20b-MXFP4 \u00b7 \u8054\u5408\u9605\u8bfb \u00b7 \u8f93\u5165 8712 \u00b7 \u8f93\u51fa 813 tokens \u00b7 \u8bfb\u53d6 48 \u6bb5 \u00b7 \u4fdd\u7559 0 \u6761 \u00b7 \u65b0\u5199 11 \u6761",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 9525
+    },
+    {
+      "at": "2026-12-23T14:50:56.705944+00:00",
+      "ms": 0,
+      "cost": 0,
+      "node": "recovery",
+      "detail": "\u670d\u52a1\u91cd\u542f\uff0c\u8bfb\u53d6\u6700\u8fd1\u7684\u5df2\u63d0\u4ea4\u8282\u70b9",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:51:02.666181+00:00",
+      "ms": 5866.53,
+      "cost": 0,
+      "node": "verification",
+      "detail": "\u9010\u9879\u6838\u67e5\u51fa\u5904\u4e0e\u6761\u4ef6 \u00b7 \u53ef\u7528 6/11 \u6761 \u00b7 \u6d89\u53ca 3 \u7bc7",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:51:02.718330+00:00",
+      "ms": 12.53,
+      "cost": 0,
+      "node": "supervisor",
+      "detail": "\u6709\u636e\u9879\u4fdd\u7559\uff0c\u7f3a\u9879\u5728\u77e9\u9635\u4e2d\u6807\u51fa",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T14:51:02.771853+00:00",
+      "ms": 15.67,
+      "cost": 0,
+      "node": "visualization",
+      "detail": "\u5df2\u751f\u6210\u6765\u6e90\u8986\u76d6\u7edf\u8ba1",
+      "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+      "tokens": 0
+    }
+  ],
+  "tokens": 9525,
+  "nodes": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing",
+    "recovery",
+    "verification",
+    "supervisor",
+    "visualization"
+  ],
+  "run_id": "31b1bdecf7da48998bf4f85865d2477a",
+  "claims": 8,
+  "papers": 3,
+  "chunks": 1010,
+  "distinct_chunks": 1010,
+  "checkpoints": 10,
+  "status": "completed"
+}
