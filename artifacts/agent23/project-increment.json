@@ -1,0 +1,895 @@
+{
+  "scope": "ICML 2025 public demo, one case, warm worker, elapsed excludes ingestion",
+  "summary": {
+    "only_increment": [
+      "084c29edf1fa06c16fc42f1c"
+    ],
+    "only_full": [],
+    "same_claims": [
+      "01b90b231667572353a66018",
+      "5f0b546f92c4a81f69b5aa27",
+      "f825c9ebf47a268a485f85f4"
+    ],
+    "same_text_status_sources": [
+      "01b90b231667572353a66018",
+      "5f0b546f92c4a81f69b5aa27",
+      "f825c9ebf47a268a485f85f4"
+    ],
+    "increment_count": 4,
+    "full_count": 3,
+    "incremental_tokens": 190,
+    "full_tokens": 612,
+    "incremental_seconds": 2.2600859999984095,
+    "full_seconds": 3.1264339000044856
+  },
+  "increment": {
+    "topic": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play?",
+    "run_id": "9aeba43a216345d19651fbf2910f853b",
+    "id": "882fe198bd4c46948105ab9598d5e778",
+    "budget": {
+      "calls": 4,
+      "tokens": 190,
+      "elapsed": 2.2600859999984095,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288,
+      "completion_tokens": 42
+    },
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "insights": [
+      {
+        "id": "f825c9ebf47a268a485f85f4",
+        "nli": null,
+        "axes": [
+          "method"
+        ],
+        "text": "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2).",
+        "draft": "The authors' model simultaneously serves as a conjecturer, generating new related conjectures from a seed theorem with proof, and as a prover, attempting to prove statements in an existing dataset and generated conjectures.",
+        "scope": "STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving",
+        "title": "方法与机制 · STP: Self-play LLM Theorem Provers with Iterative Conjecturi",
+        "usage": {
+          "input": 165,
+          "output": 43,
+          "batch_seconds": 2.0915
+        },
+        "origin": "extract",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "status": "supported",
+        "atom_id": "7ac350c8cd3f97c099509a35",
+        "changed": false,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2)."
+        ],
+        "slot_ids": [
+          "4ba17046f2fcf268baa06359",
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1"
+        ],
+        "fingerprint": "d8ec361778f370af25de79bb",
+        "dependencies": [
+          "7015eef879087572d3d028e4"
+        ],
+        "evidence_ids": [
+          "e7a8880aeb9ce0777193abb2"
+        ],
+        "draft_verdict": {
+          "nli": 0.9767678380012512,
+          "reason": "缺少原句的适用条件或限定",
+          "status": "insufficient"
+        }
+      },
+      {
+        "id": "01b90b231667572353a66018",
+        "nli": 0.9861499667167664,
+        "axes": [
+          "method"
+        ],
+        "text": "The authors report that the synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs).",
+        "scope": "ProofAug: Efficient Neural Theorem Proving via Fine-grained Proof Structure Analysis",
+        "title": "方法与机制 · ProofAug: Efficient Neural Theorem Proving via Fine-grained ",
+        "usage": {
+          "input": 160,
+          "output": 53,
+          "batch_seconds": 2.0915
+        },
+        "origin": "model",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "status": "supported",
+        "atom_id": "09ec87c10123a4a0531fa33b",
+        "changed": false,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "The synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs)."
+        ],
+        "slot_ids": [
+          "4ba17046f2fcf268baa06359",
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1",
+          "e67420c8ed4780dc6586b48f"
+        ],
+        "fingerprint": "71edade74dc2e0f5ece65e1c",
+        "dependencies": [
+          "e21f616d325471dea9feea98"
+        ],
+        "evidence_ids": [
+          "425d079fb3006243215b97f6"
+        ]
+      },
+      {
+        "id": "5f0b546f92c4a81f69b5aa27",
+        "nli": null,
+        "axes": [
+          "method"
+        ],
+        "text": "The LoT-CD is a dataset containing incorrect error messages and correct Lean4 proofs together with NL annotations. It mainly provides the capability for the prover model to refine proofs.",
+        "draft": "The authors describe the LoT-CD as a dataset that includes both incorrect error messages and correct Lean4 proofs, alongside natural language annotations, with the purpose of enabling the prover model to refine proofs.",
+        "scope": "MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving",
+        "title": "方法与机制 · MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought",
+        "usage": {
+          "input": 148,
+          "output": 42,
+          "batch_seconds": 1.2061
+        },
+        "origin": "extract",
+        "reason": "仅核对来源，保留原文 · 原文未给出相同设备、子任务或数据集条件",
+        "status": "supported",
+        "atom_id": "ca7793091811aa819dde39b8",
+        "changed": true,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "The LoT-CD is a dataset containing incorrect error messages and correct Lean4 proofs together with NL annotations. It mainly provides the capability for the prover model to refine proofs."
+        ],
+        "slot_ids": [
+          "4ba17046f2fcf268baa06359",
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1"
+        ],
+        "fingerprint": "5ef31637f0840df0dd7f3568",
+        "dependencies": [
+          "c20f6aece456a20da1a8b939"
+        ],
+        "evidence_ids": [
+          "0d32c5315ebb8a81408c12a8"
+        ],
+        "draft_verdict": {
+          "nli": null,
+          "reason": "原文未给出相同设备、子任务或数据集条件",
+          "status": "insufficient"
+        }
+      },
+      {
+        "id": "084c29edf1fa06c16fc42f1c",
+        "nli": null,
+        "axes": [
+          "method"
+        ],
+        "text": "The key difference between these hierarchical proving methods and our ProofAug (without ERP module) is that we work in a bottom-up fashion to best exploit the power of traditional automation tools, contrary to their top-down frameworks that all require extra queries to the model when stepping into the next level proof.",
+        "draft": "The authors state that the key difference between these hierarchical proving methods and ProofAug (without ERP module) lies in their approach, as the former works in a bottom-up fashion to leverage traditional automation tools, whereas the latter employs a top-down framework that necessitates additional queries to the model at each level of proof.",
+        "scope": "ProofAug: Efficient Neural Theorem Proving via Fine-grained Proof Structure Analysis",
+        "title": "方法与机制 · ProofAug: Efficient Neural Theorem Proving via Fine-grained ",
+        "usage": {
+          "input": 170,
+          "output": 63,
+          "batch_seconds": 2.0915
+        },
+        "origin": "extract",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "status": "supported",
+        "atom_id": "41b8464f85484cc7ea27917d",
+        "changed": false,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "The key difference between these hierarchical proving methods and our ProofAug (without ERP module) is that we work in a bottom-up fashion to best exploit the power of traditional automation tools, contrary to their top-down frameworks that all require extra queries to the model when stepping into the next level proof."
+        ],
+        "slot_ids": [
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1",
+          "e67420c8ed4780dc6586b48f"
+        ],
+        "fingerprint": "f85efab60c803f089ba0f8f5",
+        "dependencies": [
+          "e21f616d325471dea9feea98"
+        ],
+        "evidence_ids": [
+          "018ffb322c3bbb14a1493467"
+        ],
+        "draft_verdict": {
+          "nli": 0.9976329803466797,
+          "reason": "缺少原句的适用条件或限定",
+          "status": "insufficient"
+        }
+      }
+    ],
+    "synthesis": "可对照方法与机制。",
+    "matrix": {
+      "id": "ddfd540fa15b693c258ff909",
+      "cells": [
+        {
+          "id": "b8e328394e6761876148004f",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "extract",
+          "version": 1,
+          "paper_id": "7015eef879087572d3d028e4",
+          "claim_ids": [
+            "f825c9ebf47a268a485f85f4"
+          ],
+          "dimension": "method",
+          "fingerprint": "25ecb38c38e354a46696dfe7",
+          "evidence_ids": [
+            "e7a8880aeb9ce0777193abb2"
+          ]
+        },
+        {
+          "id": "9153c91bd5d5d6ad06504106",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验 / 仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "e21f616d325471dea9feea98",
+          "claim_ids": [
+            "01b90b231667572353a66018",
+            "084c29edf1fa06c16fc42f1c"
+          ],
+          "dimension": "method",
+          "fingerprint": "bd0bbdae54ddf4e066424f88",
+          "evidence_ids": [
+            "425d079fb3006243215b97f6",
+            "018ffb322c3bbb14a1493467"
+          ]
+        },
+        {
+          "id": "5f842f982c3f93b736e55587",
+          "reason": "仅核对来源，保留原文 · 原文未给出相同设备、子任务或数据集条件",
+          "status": "extract",
+          "version": 1,
+          "paper_id": "c20f6aece456a20da1a8b939",
+          "claim_ids": [
+            "5f0b546f92c4a81f69b5aa27"
+          ],
+          "dimension": "method",
+          "fingerprint": "2272d5b61d1356a087ff54b9",
+          "evidence_ids": [
+            "0d32c5315ebb8a81408c12a8"
+          ]
+        }
+      ],
+      "leads": [
+        "f825c9ebf47a268a485f85f4",
+        "01b90b231667572353a66018",
+        "5f0b546f92c4a81f69b5aa27"
+      ],
+      "alerts": [],
+      "papers": [
+        "7015eef879087572d3d028e4",
+        "e21f616d325471dea9feea98",
+        "c20f6aece456a20da1a8b939"
+      ],
+      "version": 2,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play"
+        }
+      ],
+      "fingerprint": "dc603bfe16928d26c3337dba",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "706d377421e79bfcd95e5af2",
+        "title": "STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving",
+        "version": 1,
+        "claim_ids": [
+          "954d1beff8804cdff65eca8b",
+          "737a4a36394682a4f589e65a",
+          "2aaf590a30b2ab166e7d79c4"
+        ]
+      },
+      {
+        "id": "8b31f184fc144f4da978cbe1",
+        "title": "ProofAug: Efficient Neural Theorem Proving via Fine-grained Proof Structure Analysis",
+        "version": 1,
+        "claim_ids": [
+          "d2345a09a33080a8ff75b9e1",
+          "e1bc173c9fcd7ac6bcbff9b5",
+          "bd56a5deb44ae4e39f52dfbb"
+        ]
+      },
+      {
+        "id": "57562794f729eab0fbee4463",
+        "title": "MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving",
+        "version": 1,
+        "claim_ids": [
+          "0a3368b3dd3022e04b7a9099",
+          "3e668a5f4fd54b27fffe704f",
+          "71bc79fcef92417c3066af95"
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "at": "2026-12-23T12:18:04.304064+00:00",
+        "ms": 23.81,
+        "cost": 0,
+        "node": "planner",
+        "detail": "deterministic · 6 项 · paperrank · 4 个事实检索项",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:04.331599+00:00",
+        "ms": 8.8,
+        "cost": 0,
+        "node": "retrieval",
+        "detail": "仅使用项目内 2 篇文献",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:05.493743+00:00",
+        "ms": 1136.25,
+        "cost": 0,
+        "node": "evidence_agent",
+        "detail": "PaperRank 与分项召回 · 28 段初筛 · 12 段入选 · 28 条候选原句",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:05.531251+00:00",
+        "ms": 16.41,
+        "cost": 0,
+        "node": "analysis_agent",
+        "detail": "本地论文 · 有证据 2/2 篇 · 选入 3 条 · 保留 0 条旧依据",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:07.653399+00:00",
+        "ms": 2102.99,
+        "cost": 0,
+        "node": "writing",
+        "detail": "独立改写 3 条，原样复用 0 条",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 654
+      },
+      {
+        "at": "2026-12-23T12:18:07.925345+00:00",
+        "ms": 247.99,
+        "cost": 0,
+        "node": "verification",
+        "detail": "归纳 1 条 · 可定位 3 条 · 前提反证信号 0 条",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:07.958980+00:00",
+        "ms": 10.31,
+        "cost": 0,
+        "node": "supervisor",
+        "detail": "有据项保留，缺项在矩阵中标出",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:07.993823+00:00",
+        "ms": 10.91,
+        "cost": 0,
+        "node": "visualization",
+        "detail": "已生成来源覆盖统计",
+        "run_id": "b124e8d089df4f3da93c7d7a856a2807",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:11.604243+00:00",
+        "ms": 34.78,
+        "cost": 0,
+        "node": "planner",
+        "detail": "deterministic · 6 项 · paperrank · 4 个事实检索项",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:11.656472+00:00",
+        "ms": 13.73,
+        "cost": 0,
+        "node": "retrieval",
+        "detail": "仅使用项目内 3 篇文献",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:12.762847+00:00",
+        "ms": 1064.2,
+        "cost": 0,
+        "node": "evidence_agent",
+        "detail": "PaperRank 与分项召回 · 36 段初筛 · 12 段入选 · 23 条候选原句",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:12.823217+00:00",
+        "ms": 19.91,
+        "cost": 0,
+        "node": "analysis_agent",
+        "detail": "本地论文 · 有证据 3/3 篇 · 选入 4 条 · 保留 3 条旧依据",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:14.081525+00:00",
+        "ms": 1220.04,
+        "cost": 0,
+        "node": "writing",
+        "detail": "独立改写 1 条，原样复用 3 条",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 190
+      },
+      {
+        "at": "2026-12-23T12:18:14.137166+00:00",
+        "ms": 14.51,
+        "cost": 0,
+        "node": "verification",
+        "detail": "归纳 1 条 · 可定位 4 条 · 前提反证信号 0 条",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:14.188020+00:00",
+        "ms": 12.05,
+        "cost": 0,
+        "node": "supervisor",
+        "detail": "有据项保留，缺项在矩阵中标出",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:18:14.243009+00:00",
+        "ms": 13.63,
+        "cost": 0,
+        "node": "visualization",
+        "detail": "已生成来源覆盖统计",
+        "run_id": "9aeba43a216345d19651fbf2910f853b",
+        "tokens": 0
+      }
+    ],
+    "evidence": {
+      "e7a8880aeb9ce0777193abb2": {
+        "page": 2,
+        "paper_id": "7015eef879087572d3d028e4",
+        "bbox": [
+          0.090588,
+          0.326325,
+          0.884702,
+          0.399278
+        ],
+        "sha256": "7e19b2873707cdba2b865993a7b20a59b45d1817e68e3c7a7e785e4be5074ed5"
+      },
+      "425d079fb3006243215b97f6": {
+        "page": 1,
+        "paper_id": "e21f616d325471dea9feea98",
+        "bbox": [
+          0.12256,
+          0.271202,
+          0.443093,
+          0.782008
+        ],
+        "sha256": "2ec1706401829972ecb337d88a11bb35fa54fc0917926fdb9d9bcc27ba950e5a"
+      },
+      "018ffb322c3bbb14a1493467": {
+        "page": 12,
+        "paper_id": "e21f616d325471dea9feea98",
+        "bbox": [
+          0.089824,
+          0.262978,
+          0.887559,
+          0.51722
+        ],
+        "sha256": "e9d5fbef42f405229cfe6f2261112565a124f423d6d2b5b93a858790b90c5aea"
+      },
+      "0d32c5315ebb8a81408c12a8": {
+        "page": 13,
+        "paper_id": "c20f6aece456a20da1a8b939",
+        "bbox": [
+          0.102797,
+          0.78744,
+          0.475651,
+          0.905894
+        ],
+        "sha256": "83808f56ff87bd13683024cf224440ed87c542af289ead0c5fea6affaf11a4e6"
+      }
+    }
+  },
+  "full": {
+    "topic": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play?",
+    "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+    "id": "cc002bf157d84c35a101ffa9cfd36d0a",
+    "budget": {
+      "calls": 6,
+      "tokens": 612,
+      "elapsed": 3.1264339000044856,
+      "retries": 0,
+      "max_calls": 64,
+      "max_tokens": 12288,
+      "completion_tokens": 139
+    },
+    "settings": {
+      "full": true,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "insights": [
+      {
+        "id": "f825c9ebf47a268a485f85f4",
+        "nli": null,
+        "axes": [
+          "method"
+        ],
+        "text": "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2).",
+        "draft": "The authors' model simultaneously serves as a conjecturer, generating new, related conjectures from a seed theorem with proof, and as a prover, attempting to prove statements in an existing dataset and the generated conjectures.",
+        "scope": "STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving",
+        "title": "方法与机制 · STP: Self-play LLM Theorem Provers with Iterative Conjecturi",
+        "usage": {
+          "input": 165,
+          "output": 45,
+          "batch_seconds": 1.7432
+        },
+        "origin": "extract",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "status": "supported",
+        "atom_id": "7ac350c8cd3f97c099509a35",
+        "changed": true,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "Our model simultaneously takes on two roles — the conjecturer that generates new, related conjecture given a seed theorem with proof (Step 1), and the prover that attempts to prove the statements in an existing dataset and the generated conjectures (Step 2)."
+        ],
+        "slot_ids": [
+          "4ba17046f2fcf268baa06359",
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1"
+        ],
+        "fingerprint": "d8ec361778f370af25de79bb",
+        "dependencies": [
+          "7015eef879087572d3d028e4"
+        ],
+        "evidence_ids": [
+          "e7a8880aeb9ce0777193abb2"
+        ],
+        "draft_verdict": {
+          "nli": 0.9754215478897095,
+          "reason": "缺少原句的适用条件或限定",
+          "status": "insufficient"
+        }
+      },
+      {
+        "id": "01b90b231667572353a66018",
+        "nli": 0.9861499071121216,
+        "axes": [
+          "method"
+        ],
+        "text": "The authors report that the synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs).",
+        "scope": "ProofAug: Efficient Neural Theorem Proving via Fine-grained Proof Structure Analysis",
+        "title": "方法与机制 · ProofAug: Efficient Neural Theorem Proving via Fine-grained ",
+        "usage": {
+          "input": 160,
+          "output": 53,
+          "batch_seconds": 1.7432
+        },
+        "origin": "model",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "status": "supported",
+        "atom_id": "09ec87c10123a4a0531fa33b",
+        "changed": true,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "The synergy between deep learning models and traditional automation tools, such as built-in tactics of the proof assistant and off-the-shelf automated theorem provers, plays a crucial role in developing robust and efficient neural theorem provers (NTPs)."
+        ],
+        "slot_ids": [
+          "4ba17046f2fcf268baa06359",
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1",
+          "e67420c8ed4780dc6586b48f"
+        ],
+        "fingerprint": "71edade74dc2e0f5ece65e1c",
+        "dependencies": [
+          "e21f616d325471dea9feea98"
+        ],
+        "evidence_ids": [
+          "425d079fb3006243215b97f6"
+        ]
+      },
+      {
+        "id": "5f0b546f92c4a81f69b5aa27",
+        "nli": null,
+        "axes": [
+          "method"
+        ],
+        "text": "The LoT-CD is a dataset containing incorrect error messages and correct Lean4 proofs together with NL annotations. It mainly provides the capability for the prover model to refine proofs.",
+        "draft": "The authors describe the LoT-CD as a dataset that includes both incorrect error messages and correct Lean4 proofs, alongside NL annotations, with the purpose of enabling the prover model to refine proofs.",
+        "scope": "MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving",
+        "title": "方法与机制 · MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought",
+        "usage": {
+          "input": 148,
+          "output": 41,
+          "batch_seconds": 1.7432
+        },
+        "origin": "extract",
+        "reason": "仅核对来源，保留原文 · 原文未给出相同设备、子任务或数据集条件",
+        "status": "supported",
+        "atom_id": "ca7793091811aa819dde39b8",
+        "changed": true,
+        "locator": true,
+        "version": 1,
+        "passages": [
+          "The LoT-CD is a dataset containing incorrect error messages and correct Lean4 proofs together with NL annotations. It mainly provides the capability for the prover model to refine proofs."
+        ],
+        "slot_ids": [
+          "4ba17046f2fcf268baa06359",
+          "4c5bdcc4bfa5500e55d1d32f",
+          "48a666e1e09a8ade2e8c42a1"
+        ],
+        "fingerprint": "5ef31637f0840df0dd7f3568",
+        "dependencies": [
+          "c20f6aece456a20da1a8b939"
+        ],
+        "evidence_ids": [
+          "0d32c5315ebb8a81408c12a8"
+        ],
+        "draft_verdict": {
+          "nli": null,
+          "reason": "原文未给出相同设备、子任务或数据集条件",
+          "status": "insufficient"
+        }
+      }
+    ],
+    "synthesis": "可对照方法与机制。",
+    "matrix": {
+      "id": "61f0d683902bac76dc3ac52d",
+      "cells": [
+        {
+          "id": "b8e328394e6761876148004f",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+          "status": "extract",
+          "version": 1,
+          "paper_id": "7015eef879087572d3d028e4",
+          "claim_ids": [
+            "f825c9ebf47a268a485f85f4"
+          ],
+          "dimension": "method",
+          "fingerprint": "25ecb38c38e354a46696dfe7",
+          "evidence_ids": [
+            "e7a8880aeb9ce0777193abb2"
+          ]
+        },
+        {
+          "id": "9153c91bd5d5d6ad06504106",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "e21f616d325471dea9feea98",
+          "claim_ids": [
+            "01b90b231667572353a66018"
+          ],
+          "dimension": "method",
+          "fingerprint": "2542847cb948e2403a52771c",
+          "evidence_ids": [
+            "425d079fb3006243215b97f6"
+          ]
+        },
+        {
+          "id": "5f842f982c3f93b736e55587",
+          "reason": "仅核对来源，保留原文 · 原文未给出相同设备、子任务或数据集条件",
+          "status": "extract",
+          "version": 1,
+          "paper_id": "c20f6aece456a20da1a8b939",
+          "claim_ids": [
+            "5f0b546f92c4a81f69b5aa27"
+          ],
+          "dimension": "method",
+          "fingerprint": "2272d5b61d1356a087ff54b9",
+          "evidence_ids": [
+            "0d32c5315ebb8a81408c12a8"
+          ]
+        }
+      ],
+      "leads": [
+        "f825c9ebf47a268a485f85f4",
+        "01b90b231667572353a66018",
+        "5f0b546f92c4a81f69b5aa27"
+      ],
+      "alerts": [],
+      "papers": [
+        "7015eef879087572d3d028e4",
+        "e21f616d325471dea9feea98",
+        "c20f6aece456a20da1a8b939"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how these formal theorem provers generate or refine proofs. What roles do the models and automation tools play"
+        }
+      ],
+      "fingerprint": "78d1d2321bbce8f8446f9b7c",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "706d377421e79bfcd95e5af2",
+        "title": "STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving",
+        "version": 1,
+        "claim_ids": [
+          "954d1beff8804cdff65eca8b",
+          "737a4a36394682a4f589e65a",
+          "2aaf590a30b2ab166e7d79c4"
+        ]
+      },
+      {
+        "id": "8b31f184fc144f4da978cbe1",
+        "title": "ProofAug: Efficient Neural Theorem Proving via Fine-grained Proof Structure Analysis",
+        "version": 1,
+        "claim_ids": [
+          "d2345a09a33080a8ff75b9e1",
+          "e1bc173c9fcd7ac6bcbff9b5",
+          "bd56a5deb44ae4e39f52dfbb"
+        ]
+      },
+      {
+        "id": "57562794f729eab0fbee4463",
+        "title": "MA-LoT: Model-Collaboration Lean-based Long Chain-of-Thought Reasoning enhances Formal Theorem Proving",
+        "version": 1,
+        "claim_ids": [
+          "0a3368b3dd3022e04b7a9099",
+          "3e668a5f4fd54b27fffe704f",
+          "71bc79fcef92417c3066af95"
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "at": "2026-12-23T12:19:16.265850+00:00",
+        "ms": 29.97,
+        "cost": 0,
+        "node": "planner",
+        "detail": "deterministic · 6 项 · paperrank · 4 个事实检索项",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:19:16.302168+00:00",
+        "ms": 9.57,
+        "cost": 0,
+        "node": "retrieval",
+        "detail": "仅使用项目内 3 篇文献",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:19:17.689495+00:00",
+        "ms": 1358.51,
+        "cost": 0,
+        "node": "evidence_agent",
+        "detail": "PaperRank 与分项召回 · 36 段初筛 · 12 段入选 · 23 条候选原句",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:19:17.750991+00:00",
+        "ms": 24.06,
+        "cost": 0,
+        "node": "analysis_agent",
+        "detail": "本地论文 · 有证据 3/3 篇 · 选入 3 条 · 保留 0 条旧依据",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:19:19.545053+00:00",
+        "ms": 1758.79,
+        "cost": 0,
+        "node": "writing",
+        "detail": "独立改写 3 条，原样复用 0 条",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 612
+      },
+      {
+        "at": "2026-12-23T12:19:19.615742+00:00",
+        "ms": 39.18,
+        "cost": 0,
+        "node": "verification",
+        "detail": "归纳 1 条 · 可定位 3 条 · 前提反证信号 0 条",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:19:19.661188+00:00",
+        "ms": 12.23,
+        "cost": 0,
+        "node": "supervisor",
+        "detail": "有据项保留，缺项在矩阵中标出",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      },
+      {
+        "at": "2026-12-23T12:19:19.707939+00:00",
+        "ms": 12.19,
+        "cost": 0,
+        "node": "visualization",
+        "detail": "已生成来源覆盖统计",
+        "run_id": "28cdbafcc53b4d25afe9615c263d590d",
+        "tokens": 0
+      }
+    ],
+    "evidence": {
+      "e7a8880aeb9ce0777193abb2": {
+        "page": 2,
+        "paper_id": "7015eef879087572d3d028e4",
+        "bbox": [
+          0.090588,
+          0.326325,
+          0.884702,
+          0.399278
+        ],
+        "sha256": "7e19b2873707cdba2b865993a7b20a59b45d1817e68e3c7a7e785e4be5074ed5"
+      },
+      "425d079fb3006243215b97f6": {
+        "page": 1,
+        "paper_id": "e21f616d325471dea9feea98",
+        "bbox": [
+          0.12256,
+          0.271202,
+          0.443093,
+          0.782008
+        ],
+        "sha256": "2ec1706401829972ecb337d88a11bb35fa54fc0917926fdb9d9bcc27ba950e5a"
+      },
+      "0d32c5315ebb8a81408c12a8": {
+        "page": 13,
+        "paper_id": "c20f6aece456a20da1a8b939",
+        "bbox": [
+          0.102797,
+          0.78744,
+          0.475651,
+          0.905894
+        ],
+        "sha256": "83808f56ff87bd13683024cf224440ed87c542af289ead0c5fea6affaf11a4e6"
+      }
+    }
+  }
+}

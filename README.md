@@ -39,6 +39,10 @@ Invoke-RestMethod http://127.0.0.1:8770/api/health
 - **可选模型规划**　勾选后用本地 Qwen3-1.7B 拆解任务，生成结构化查询。默认采用确定性拆解。证据排序默认使用离线 Qwen3-Embedding 与训练好的 PaperRank V2-B。新项目默认生成简短英文综合，关掉综合写作可恢复 2.0 摘录模式。分项综述和自适应补证均为可选实验。中文问题建议启用本地规划。模型可能漏掉限定条件或混淆归属，需回原文复核。
 - **回退**　单独运行 .\start.ps1 和 .\stop.ps1，旧入口使用 8765 和原资料库。联合服务的单篇库独立保存在 .local/research/reader。升级起点是 feature/answer-first-evidence 的 0084605，可直接切回该分支。2.0 参考提交为 7b8ea6b。旧代码请在独立检出目录运行，并保留当前数据库备份。
 
+[第二轮浏览器证据矩阵截图](studio/acceptance-23/second/added-matrix.png) · [PDF 高亮截图](studio/acceptance-23/second/added-pdf-wang25cb.png) · [增量与全量原始对照](artifacts/agent23/project-increment.json)
+
+在三组论文的四轮浏览器任务中，17 条引用均能定位，包含三条复用。严格核对后只完整覆盖 13 项预登记事实中的 3 项。界面中的核验状态只针对具体陈述，不能保证已回答整个问题。
+
 ## 复现与边界
 
 [安装和验收命令](docs/AGENT-SETUP.md) 包含 PostgreSQL 18、pgvector、独立运行环境、Compose 数据库选项、GPU 和复跑步骤。训练权重、向量、模型、PDF、数据库和凭据均未上传或提交，单独检出 Git 不含这些资产。
