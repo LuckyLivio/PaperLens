@@ -118,6 +118,9 @@ def write(s):
         with ranking.gpu:
             rt.release()
             with rt.server() as client:
+                # Live PDFs can spend unused space on a complete final answer.
+                # Closed-pool experiments use the smaller fixed per-call cap.
+                client.output_limit = 6144
                 if POLICY in {"focus", "read"}:
                     params = (client, s["topic"], s["papers"], ev, s["slot_plan"], old)
                     try:

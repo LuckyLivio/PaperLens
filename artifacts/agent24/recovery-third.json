@@ -1,0 +1,156 @@
+{
+  "topic": "Compare DPR and ColBERTv2. How is the question represented, how are matches scored, and which information can each scoring method use? Synthesize the contrast in your own words.",
+  "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+  "status": "completed",
+  "strong": {
+    "info": "输入 14608 · 输出 7048 tokens · 读取 48 段 · 保留 0 条 · 新写 0 条 · 首次达到上限，已改用低推理强度重试一次",
+    "model": "gpt-oss-20b-MXFP4",
+    "usage": {
+      "calls": 2,
+      "input": 14608,
+      "effort": "low",
+      "finish": "stop",
+      "output": 7048,
+      "review": {},
+      "seconds": 52.532000000000004,
+      "drafting": {
+        "input": 7304,
+        "effort": "low",
+        "finish": "stop",
+        "output": 904,
+        "seconds": 7.703,
+        "decode_tps": 146.49228838961824,
+        "prompt_tps": 4939.964952220177,
+        "final_tokens": 49,
+        "load_seconds": 0.0,
+        "output_limit": 2560,
+        "reasoning_separated": true
+      },
+      "decisions": {},
+      "decode_tps": 146.49228838961824,
+      "prompt_tps": 4939.964952220177,
+      "final_tokens": 49,
+      "length_retry": {
+        "input": 7304,
+        "finish": "length",
+        "output": 6144,
+        "seconds": 44.829,
+        "decode_tps": 142.26895052296751,
+        "prompt_tps": 4480.945857487026,
+        "load_seconds": 6.844,
+        "output_limit": 6144,
+        "reasoning_separated": true
+      },
+      "load_seconds": 6.844,
+      "output_limit": 2560,
+      "reasoning_separated": true
+    },
+    "policy": "focus",
+    "status": "ready",
+    "seconds": 60.97
+  },
+  "trace": [
+    {
+      "at": "2026-12-23T13:18:05.540138+00:00",
+      "ms": 26.77,
+      "cost": 0,
+      "node": "planner",
+      "detail": "deterministic · 7 项 · paperrank · 6 个事实检索项",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:18:05.564562+00:00",
+      "ms": 7.53,
+      "cost": 0,
+      "node": "retrieval",
+      "detail": "仅使用项目内 2 篇文献",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:18:13.218476+00:00",
+      "ms": 7630.16,
+      "cost": 0,
+      "node": "evidence_agent",
+      "detail": "PaperRank 与分项召回 · 28 段初筛 · 12 段入选 · 18 条候选原句",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:18:13.255991+00:00",
+      "ms": 18.93,
+      "cost": 0,
+      "node": "analysis_agent",
+      "detail": "本地论文 · 有证据 2/2 篇 · 选入 4 条 · 保留 0 条旧依据",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:19:14.258632+00:00",
+      "ms": 60985.26,
+      "cost": 0,
+      "node": "writing",
+      "detail": "gpt-oss-20b-MXFP4 · 输入 14608 · 输出 7048 tokens · 读取 48 段 · 保留 0 条 · 新写 0 条 · 首次达到上限，已改用低推理强度重试一次",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 21656
+    },
+    {
+      "at": "2026-12-23T13:19:16.762356+00:00",
+      "ms": 0,
+      "cost": 0,
+      "node": "recovery",
+      "detail": "服务重启，读取最近的已提交节点",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:19:16.848345+00:00",
+      "ms": 11.9,
+      "cost": 0,
+      "node": "verification",
+      "detail": "出处、数字条件与独立语义核验 · 可用 0/1 条 · 涉及 0 篇",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:19:16.872383+00:00",
+      "ms": 7.11,
+      "cost": 0,
+      "node": "supervisor",
+      "detail": "有据项保留，缺项在矩阵中标出",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    },
+    {
+      "at": "2026-12-23T13:19:16.902027+00:00",
+      "ms": 11.58,
+      "cost": 0,
+      "node": "visualization",
+      "detail": "已生成来源覆盖统计",
+      "run_id": "bcb3dbccb2244d6d9a40f17a854858ab",
+      "tokens": 0
+    }
+  ],
+  "budget": {
+    "calls": 6,
+    "tokens": 21656,
+    "elapsed": 68.60917109999355,
+    "retries": 0,
+    "max_calls": 64,
+    "max_tokens": 52224,
+    "length_retries": 1,
+    "completion_tokens": 7048
+  },
+  "warnings": [],
+  "assertion_failure": "Expected at least one non-verbatim generated claim.",
+  "insights": [
+    {
+      "origin": "gap",
+      "status": "insufficient",
+      "id": "e2d23c0716457248cae4800e",
+      "text": "证据不足 · question representation for DPR / question representation for ColBERTv2 / scoring method for DPR",
+      "evidence_ids": []
+    }
+  ]
+}

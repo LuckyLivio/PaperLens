@@ -1,0 +1,67 @@
+{
+  "previous": "80a9fb15813f99adbf07cf5cff679824b368e7e607957cde55a5a1352b2fcfdb",
+  "assets": [
+    [
+      "https://github.com/ggml-org/llama.cpp/releases/download/b13656/llama-b13656-bin-win-cuda-13.5-x64.zip",
+      241009422,
+      "05295bf0eeba9d869405901d6f2f18615c5cecaa0be2ef7eb96154fed61b2844"
+    ],
+    [
+      "https://github.com/ggml-org/llama.cpp/releases/download/b13656/cudart-llama-bin-win-cuda-13.5-x64.zip",
+      426314199,
+      "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba"
+    ],
+    [
+      "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf",
+      12109566624,
+      "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    ]
+  ],
+  "primary": "focus",
+  "arms": {
+    "matrix": [
+      "matrix"
+    ],
+    "small": [
+      "small"
+    ],
+    "oss": [
+      "oss",
+      "oss-guided",
+      "read",
+      "focus"
+    ]
+  },
+  "context": 16384,
+  "cap": 2560,
+  "effort": "low",
+  "hashes": {
+    "eval24/PROTOCOL.md": "47e7eca8b823d5b9cbc43d8072b5a90c9052487815a5669ed1e779643b582d50",
+    "eval24/CHOICE.md": "7b8606a4d0153adf98411316682a58dff2f4250500335c8c1d0176abba583762",
+    "eval24/audit.py": "4fe6c20ab57efde5f1baa6353767804ff1bfceadd8dbd1433f51de909d8d037b",
+    "eval24/trial.py": "ced68c2fc24065f3799febbb75c4d4f7adda124885baabe8f874ebb988c408a0",
+    "eval24/screen.py": "6be41fdb621009dcc9986083b6d4a9d3d3f86cbfc613f4ef52fda1a5fcfbbea2",
+    "eval24/report.py": "9a070cee4957e12b1ec042ef7ff3c9b111cde9d27a824a45d12768f9c1fc75c6",
+    "eval24/corpus.py": "62dde36eb5569c3bb9e8f241673bad4685a7a9f7d113dd1cab471cf8d8ecde2d",
+    "eval24/seal.py": "b2c7dc2108f502a2a79e7b1479e9ea6bce0e6a5090f8c5477e14267ff47f3b66",
+    "research/strong_answer.py": "eb03f470fa8565769775ee17e0b7f7ffe0083e84d22b43e696887d685ae6cfe6",
+    "research/strong_focus.py": "d08c802089c36cc538877839a958962a78e867cbb7082e1270ecedeb7ab6144e",
+    "research/strong_project.py": "a8fb63074804dff26a05d1172747ca28d9b11c1af479123b83f02f9a326d9488",
+    "research/strong_read.py": "0ab8eecc92f57153d850f441dda960ebd33f1d696afccf2bcd06dbce536d78a1",
+    "research/strong_runtime.py": "a0839222430cd6a86286297a3232e6e3248257a8116779f8971ef6ad7d3294b3",
+    "research/strong_verify.py": "f08f5353effe3ed78c6b5af41eba6ca788aabfa8a80eb6429e026fd14ab576f5",
+    "research/project_matrix.py": "209057b5f8f2be60a63f1d33423f1c471b91a83e76e3fe2811b093d99effab24",
+    "scripts/fetch_strong.py": "558bb7d4007fadc9394345234bbd3c06428246355866b530f2e33707669ae8f2",
+    "general_eval/metrics.py": "7527e0f0b450975608f753e014d1e4b34b9f9afa78111c69285150aec8f5a979",
+    "eval23/trial.py": "61d96abbbb3dd814538f7714d2c8f3f05c5aba88eefff13547a0f7b409bbb163",
+    "eval24/heldout/annotations.txt": "4cca2b3a0d9d7e60728f31327aa6da46458bfd01815fcbd8221b6d8821a46855",
+    "eval24/heldout/audit.py": "07e552ef3a3fafb429bbef1d6d543bd506eb7ac30cea26f2dc6c95f76a67b554",
+    "eval24/heldout/extract.py": "2cb4c0d181daa65c5dec34109b30fe71d3129b11d2f54db20eed2a6c983e34a9",
+    "eval24/heldout/joss_records.json": "d474bc1bd475d85f37d8df5b6827f7e03df5151eb042a258bfaf6c7ed803e7c8",
+    "eval24/heldout/locators.jsonl": "d34a1d0a899e6bd0f7a11325c0123332d1b6b925493e107e59c11fab71e950d5",
+    "eval24/heldout/manifest.json": "a250edd31a84e2482f49313d4135781ef9940d3df196c4299ac94298cc43877a",
+    "eval24/heldout/papers.jsonl": "ca40417c38ea949c9c1dc0a2a0e6e9c4cc8d1e9cc9cabca9aabc530e1facb946",
+    "eval24/heldout/questions.jsonl": "4b4b9deca210beb0749dbfa1494de8fab75fc46d7d8947495dffbc9f1c5b2889",
+    "eval24/heldout/sources.py": "d8fa55ee79ac58de9519e59bb9071eeef9a7d5d6a841501ae4ea8a2d56026dca"
+  }
+}

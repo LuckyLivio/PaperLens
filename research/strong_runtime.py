@@ -96,6 +96,7 @@ class Client:
         return r.json()
 
     effort = EFFORT
+    output_limit = OUTPUT
 
     def count(self, messages):
         text = self.post("/apply-template", dict(messages=messages, reasoning_effort=self.effort))["prompt"]
@@ -105,6 +106,11 @@ class Client:
 
     def complete(self, messages):
         start = monotonic()
+        limit = OUTPUT
+        if self.output_limit > OUTPUT and self.effort == "medium":
+            limit = min(self.output_limit, CTX - 128 - self.count(messages))
+            if limit < OUTPUT:
+                raise ValueError("Not enough space in context")
         data = self.post(
             "/v1/chat/completions",
             dict(
@@ -113,7 +119,7 @@ class Client:
                 temperature=0,
                 seed=240,
                 stream=False,
-                max_tokens=OUTPUT,
+                max_tokens=limit,
                 reasoning_effort=self.effort,
                 cache_prompt=False,
             ),
@@ -121,6 +127,7 @@ class Client:
         usage = data["usage"]
         times = data.get("timings", {})
         self.last = dict(
+            output_limit=limit,
             input=usage["prompt_tokens"],
             output=usage["completion_tokens"],
             seconds=round(monotonic() - start, 4),
