@@ -1,0 +1,1946 @@
+[
+  {
+    "case": "hypergraph",
+    "input": {
+      "topic": "Compare how SPHINX, HYGMA and SHARP-Distill use hypergraphs. How is structure learned or constructed, what information guides it, and how are other signals combined?",
+      "ids": [
+        "duta25a",
+        "liu25af",
+        "forouzandeh25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "d846fd8dd05c42e4a1845d5824a03683",
+    "run": "0aea19889b43433db89e857dec1484be",
+    "status": "completed",
+    "project_sha256": "5b17bedb9a56fe91cb5646831516b15a4ce3555e9b85935673ad48943750ed48",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 52460,
+      "budget": {
+        "calls": 7,
+        "tokens": 12690,
+        "elapsed": 47.045279199996,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 3873
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "3be8b7388de707253e2a8198",
+        "version": 1,
+        "text": "SPHINX learns a latent hypergraph structure in an unsupervised way solely from the final task-dependent signal.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99443,
+        "passages": [
+          "To facilitate higher-order processing, even when a hypergraph structure is not available, we introduce SPHINX, a model that learns to infer a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal."
+        ],
+        "links": [
+          {
+            "id": "d60c97583c726e086221a9b6",
+            "source": "duta25a",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.240802,
+              0.443234,
+              0.615563
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "d3623e69f36d16ffa89a2f18",
+        "version": 1,
+        "text": "SPHINX infers a probabilistic latent hypergraph structure by using a sequential clustering algorithm to produce global, history-aware hyperedges.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.93275,
+        "passages": [
+          "Figure 1: SPHINX architecture, designed to capture higher-order interactions without having access to the ground-truth hypergraph structure. The model consists of three stages: A) The hypergraph predictor infers a probabilistic latent hypergraph structure, by using a sequential clustering algorithm to produce global, history-aware hyperedges. At each timestep, the node features are enriched with the information about the already predicted hyperedges and the resulting cluster represent the hyperedge membership. B) A k-subset sampling algorithm is applied to transform each probability distribution into discrete incidence relations, while maintaining the end-to-end differentiability of the framework. The k-nodes constraint ensures a more stable optimisation process, beneficial for the final performance. C) The predicted hypergraph structure can be used in any standard hypergraph neural network in order to produce higher-order representations."
+        ],
+        "links": [
+          {
+            "id": "d84595039a58ec0247f1b00a",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.090588,
+              0.404756,
+              0.884977,
+              0.523148
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "af29af648eecfcf3b5832e40",
+        "version": 1,
+        "text": "SPHINX predicts the latent hypergraph based on the input features X.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99667,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "32621a571b2d8f2c759ce43f",
+        "version": 1,
+        "text": "HYGMA dynamically constructs and updates hypergraph structures through spectral clustering on agents’ state histories.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99345,
+        "passages": [
+          "The proposed framework dynamically constructs and updates hypergraph structures through spectral clustering on agents’ state histories, enabling higher-order relationships to emerge naturally from agent interactions."
+        ],
+        "links": [
+          {
+            "id": "948a156d985a42cc929a1277",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.122552,
+              0.269488,
+              0.443239,
+              0.674629
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ef17616ca06082fdc933bc05",
+        "version": 1,
+        "text": "HYGMA constructs hypergraph structures through spectral clustering on agents’ state histories, allowing agent groups to form and evolve based on their actual coordination needs during task execution.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.98989,
+        "passages": [
+          "To address these limitations, this paper proposes HYGMA (HYpergraph Grouping for Multi-Agent coordination), a novel framework that leverages hypergraph networks to capture and adapt the complex relationships in multi-agent systems. Unlike traditional graph-based approaches that can only model pairwise interactions, hypergraph networks naturally represent higher-order relationships among multiple agents (Kim et al., 2024), enabling more expressive and efficient group coordination. The proposed framework dynamically constructs hypergraph structures through spectral clustering on agents’ state histories, allowing agent groups to form and evolve based on their actual coordination needs during task execution."
+        ],
+        "links": [
+          {
+            "id": "af8d550103cee4dfbabbb8a3",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.563887,
+              0.887408,
+              0.893492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "bfa6136de2d9f60e8f83450a",
+        "version": 1,
+        "text": "HYGMA uses hypergraph convolution networks to process and propagate information among agents.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99717,
+        "passages": [
+          "The second level utilizes hypergraph convolution networks (HGCN) to process and propagate information among agents, enabling efficient feature extraction that respects the identified group structures."
+        ],
+        "links": [
+          {
+            "id": "af8d550103cee4dfbabbb8a3",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.563887,
+              0.887408,
+              0.893492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "1d6fa963abee25ebae9b622b",
+        "version": 1,
+        "text": "HYGMA employs attention mechanisms for selective information processing.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99712,
+        "passages": [
+          "The hypergraph structure is enhanced with attention mechanisms for selective information processing, providing an expressive and efficient way to model complex agent relationships."
+        ],
+        "links": [
+          {
+            "id": "948a156d985a42cc929a1277",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.122552,
+              0.269488,
+              0.443239,
+              0.674629
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5040243d40b1b5d714c34b89",
+        "version": 1,
+        "text": "SHARP-Distill’s teacher model leverages HGNNs to generate user and item embeddings from interaction data, capturing high-order and group relationships.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.82268,
+        "passages": [
+          "This paper proposes SHARP-Distill (Speedy Hypergraph And Review-based Personalised Distillation), a novel knowledge distillation approach based on the teacher-student framework that combines Hypergraph Neural Networks (HGNNs) with language models to enhance recommendation quality while significantly improving inference time. The teacher model leverages HGNNs to generate user and item embeddings from interaction data, capturing high-order and group relationships, and employing a pre-trained language model to extract rich semantic features from textual reviews. We utilise a contrastive learning mechanism to ensure structural consistency between various representations. The student includes a shallow and lightweight GCN called CompactGCN designed to inherit high-order relationships while reducing computational complexity. Extensive experiments on real-world datasets demonstrate that SHARP-Distill achieves up to 68× faster inference time compared to HGNN and 40× faster than LightGCN while maintaining competitive recommendation accuracy."
+        ],
+        "links": [
+          {
+            "id": "1a84731450e85f23b303df61",
+            "source": "forouzandeh25a",
+            "page": 1,
+            "bbox": [
+              0.122552,
+              0.269953,
+              0.443099,
+              0.614831
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "1e35195a184089cbcee3b83b",
+        "version": 1,
+        "text": "SHARP-Distill’s teacher model integrates HGNNs to capture high-order user-item interactions and DeBERTa as a pre-trained language model.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.97224,
+        "passages": [
+          "In this paper, we propose SHARP-Distill, a knowledge distillation framework combining HGNNs and pre-trained language models for high-speed recommender systems. Our method follows a teacher-student strategy, where the teacher model integrates HGNNs to capture high-order user-item interactions and DeBERTa (He et al., 2020a) as a pre-trained"
+        ],
+        "links": [
+          {
+            "id": "2b8804ad970cc602c990a22c",
+            "source": "forouzandeh25a",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.804097,
+              0.887411,
+              0.892119
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "7b04f0fafbb30a731e70d74e",
+        "version": 1,
+        "text": "SHARP-Distill employs contrastive learning to align representations between teacher and student models.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.96602,
+        "passages": [
+          "Contrastive Learning for Knowledge Transfer: Traditional knowledge distillation methods primarily rely on soft labels, which are insufficient for capturing the rich structural information inherent in hypergraphs and the complex multi-modal relationships between user-item interactions and textual reviews. To address this limitation, our approach employs contrastive learning to align representations between teacher and student models, offering several key advantages: (1) Structural preservation: Unlike soft labels that only provide prediction-level guidance, contrastive learning explicitly preserves the relational structure and topological properties learned by the teacher’s HGNNs; (2) Multi-modal alignment: It effectively bridges the semantic gap between different representation spaces (hypergraph embeddings vs. lightweight GCN embeddings); (3) Robustness to noise: Contrastive learning is more robust to noisy interactions compared to direct embedding matching, as it focuses on relative similarities rather than absolute values."
+        ],
+        "links": [
+          {
+            "id": "efc09addf8013777d3a5df1d",
+            "source": "forouzandeh25a",
+            "page": 4,
+            "bbox": [
+              0.501946,
+              0.428431,
+              0.887559,
+              0.697833
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ab63997dc63e50b6dfe39a6d",
+        "version": 1,
+        "text": "SHARP-Distill combines structural information from hypergraph neural networks with semantic features from language models, while employing contrastive learning to enhance the knowledge transfer process.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.50577,
+        "passages": [
+          "We present SHARP-Distill, a novel algorithm for developing an efficient recommender system through knowledge distillation between a powerful but computationally intensive teacher model and a lightweight student model. The framework innovatively combines structural information from hypergraph neural networks with semantic features from language models, while employing contrastive learning to enhance the knowledge transfer process. The algorithm addresses two key challenges in modern recommender systems: (1) the need to effectively utilise both graph structure and textual content, and (2) the requirement for efficient real-time recommendations. The complete training and inference procedure is detailed in Algorithm 1."
+        ],
+        "links": [
+          {
+            "id": "014b9eebe4204fc14534eecd",
+            "source": "forouzandeh25a",
+            "page": 15,
+            "bbox": [
+              0.089824,
+              0.704576,
+              0.885273,
+              0.807629
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "SPHINX learns a latent hypergraph structure in an unsupervised way solely from the final task-dependent signal. [P1 · p.1]\nSPHINX infers a probabilistic latent hypergraph structure by using a sequential clustering algorithm to produce global, history-aware hyperedges. [P1 · p.3]\nSPHINX predicts the latent hypergraph based on the input features X. [P1 · p.3]\nHYGMA dynamically constructs and updates hypergraph structures through spectral clustering on agents’ state histories. [P2 · p.1]\nHYGMA constructs hypergraph structures through spectral clustering on agents’ state histories, allowing agent groups to form and evolve based on their actual coordination needs during task execution. [P2 · p.1]\nHYGMA uses hypergraph convolution networks to process and propagate information among agents. [P2 · p.1]\nHYGMA employs attention mechanisms for selective information processing. [P2 · p.1]\nSHARP-Distill’s teacher model leverages HGNNs to generate user and item embeddings from interaction data, capturing high-order and group relationships. [P3 · p.1]\nSHARP-Distill’s teacher model integrates HGNNs to capture high-order user-item interactions and DeBERTa as a pre-trained language model. [P3 · p.1]\nSHARP-Distill employs contrastive learning to align representations between teacher and student models. [P3 · p.4]\nSHARP-Distill combines structural information from hypergraph neural networks with semantic features from language models, while employing contrastive learning to enhance the knowledge transfer process. [P3 · p.15]",
+    "gaps": [],
+    "strong": {
+      "info": "输入 8817 · 输出 3873 tokens · 读取 48 段 · 保留 0 条 · 新写 11 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 8817,
+        "effort": "medium",
+        "finish": "stop",
+        "output": 3873,
+        "review": {
+          "input": 2715,
+          "finish": "stop",
+          "output": 590,
+          "seconds": 4.468,
+          "decode_tps": 152.8239478499305,
+          "prompt_tps": 4813.147071337398,
+          "final_tokens": 54,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "seconds": 29.14,
+        "drafting": {
+          "input": 6102,
+          "effort": "medium",
+          "finish": "stop",
+          "output": 3283,
+          "seconds": 24.672,
+          "decode_tps": 141.38971528970805,
+          "prompt_tps": 4243.889411280316,
+          "final_tokens": 301,
+          "load_seconds": 6.829,
+          "output_limit": 6144,
+          "reasoning_separated": true
+        },
+        "decisions": {
+          "1d6fa963abee25ebae9b622b": true,
+          "1e35195a184089cbcee3b83b": true,
+          "32621a571b2d8f2c759ce43f": true,
+          "3be8b7388de707253e2a8198": true,
+          "5040243d40b1b5d714c34b89": true,
+          "7b04f0fafbb30a731e70d74e": true,
+          "ab63997dc63e50b6dfe39a6d": true,
+          "af29af648eecfcf3b5832e40": true,
+          "bfa6136de2d9f60e8f83450a": true,
+          "d3623e69f36d16ffa89a2f18": true,
+          "ef17616ca06082fdc933bc05": true
+        },
+        "decode_tps": 141.38971528970805,
+        "prompt_tps": 4243.889411280316,
+        "final_tokens": 355,
+        "load_seconds": 6.829,
+        "output_limit": 6144,
+        "reasoning_separated": true
+      },
+      "policy": "focus",
+      "status": "ready",
+      "seconds": 37.61
+    },
+    "matrix": {
+      "id": "bf367b00a90081979d0b41f3",
+      "cells": [
+        {
+          "id": "d8529abf17f622d8dc4415c6",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [
+            "3be8b7388de707253e2a8198",
+            "d3623e69f36d16ffa89a2f18",
+            "af29af648eecfcf3b5832e40"
+          ],
+          "dimension": "method",
+          "fingerprint": "7d1d11fc7df323360460b17b",
+          "evidence_ids": [
+            "d60c97583c726e086221a9b6",
+            "d84595039a58ec0247f1b00a",
+            "55fc50cdb665f38b5cee3389"
+          ]
+        },
+        {
+          "id": "37bec6c1fbb96066a1a0ee1b",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "32621a571b2d8f2c759ce43f",
+            "ef17616ca06082fdc933bc05",
+            "bfa6136de2d9f60e8f83450a"
+          ],
+          "dimension": "method",
+          "fingerprint": "c1b7bae4542037203d787c79",
+          "evidence_ids": [
+            "948a156d985a42cc929a1277",
+            "af8d550103cee4dfbabbb8a3"
+          ]
+        },
+        {
+          "id": "0a1d1e3c523c37bc18fc7a53",
+          "reason": "通过独立语义、归属与数值条件检查 / 来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "c0b0fc839d9e34e91c26f81c",
+          "claim_ids": [
+            "5040243d40b1b5d714c34b89",
+            "1e35195a184089cbcee3b83b",
+            "7b04f0fafbb30a731e70d74e",
+            "ab63997dc63e50b6dfe39a6d"
+          ],
+          "dimension": "method",
+          "fingerprint": "000cf1c4dccf79e720d786c9",
+          "evidence_ids": [
+            "1a84731450e85f23b303df61",
+            "2b8804ad970cc602c990a22c",
+            "efc09addf8013777d3a5df1d",
+            "014b9eebe4204fc14534eecd"
+          ]
+        },
+        {
+          "id": "c8eeb32cc6c9cbe413b0a3e0",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [],
+          "dimension": "finding",
+          "fingerprint": "6baaa61d43c04a3fff8dd7d8",
+          "evidence_ids": []
+        },
+        {
+          "id": "94aa89bbfe46c5420d3746f4",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "1d6fa963abee25ebae9b622b"
+          ],
+          "dimension": "finding",
+          "fingerprint": "69795962220dc760278c0f40",
+          "evidence_ids": [
+            "948a156d985a42cc929a1277"
+          ]
+        },
+        {
+          "id": "c3736f408d1b80d15eaecfa3",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "c0b0fc839d9e34e91c26f81c",
+          "claim_ids": [],
+          "dimension": "finding",
+          "fingerprint": "6baaa61d43c04a3fff8dd7d8",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "d3623e69f36d16ffa89a2f18",
+        "32621a571b2d8f2c759ce43f",
+        "ab63997dc63e50b6dfe39a6d"
+      ],
+      "alerts": [],
+      "papers": [
+        "8a4f042abfead3459d57d2c0",
+        "b1294a9478b044ee71ec391a",
+        "c0b0fc839d9e34e91c26f81c"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how SPHINX"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how SPHINX, HYGMA and SHARP-Distill use hypergraphs. How is structure learned or constructed, what information guides it, and how are other signals combined?"
+        }
+      ],
+      "fingerprint": "2b359290234763d1ac0e6166",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "03627db8f5260a24c8f05e35",
+        "version": 1
+      },
+      {
+        "id": "d72381ec0ce8def6c46f0115",
+        "version": 1
+      },
+      {
+        "id": "b293e14b3dedcbc7cd36fd81",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "duta25a": 35,
+      "liu25af": 30,
+      "forouzandeh25a": 40
+    },
+    "pdf_views": [
+      "duta25a",
+      "forouzandeh25a",
+      "liu25af"
+    ],
+    "md_sha256": "5c69ff929fd7c2413250c87825559fcdfeb7a97bcb099d51f486c3fab42d388b"
+  },
+  {
+    "case": "audio",
+    "input": {
+      "topic": "Do both audio generation systems rely only on text prompts? Contrast their conditioning inputs and describe how each method produces or controls sound at inference.",
+      "ids": [
+        "huang25ap",
+        "li25ai"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "bb839472f2d6455f8418ba0b8b51ca22",
+    "run": "9cd41096f675430bae886bea1f352e59",
+    "status": "completed",
+    "project_sha256": "474fa6718107f903bffdde13774b68c0468e1e96d02ec12abe7524a4d39fae8a",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 58993,
+      "budget": {
+        "calls": 6,
+        "tokens": 13600,
+        "elapsed": 54.519040200000745,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 5754
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "dd5a67b0e7911ad0a3acdffc",
+        "version": 1,
+        "text": "P1 uses only text prompts.",
+        "origin": "model",
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "changed": true,
+        "nli": 3e-05,
+        "passages": [
+          "Text-to-audio generation synthesizes realistic sounds or music given a natural language prompt."
+        ],
+        "links": [
+          {
+            "id": "479f46d48723f3e156d6b617",
+            "source": "huang25ap",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.285858,
+              0.44324,
+              0.675901
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "c41b15ac9e4be1e9340185f1",
+        "version": 1,
+        "text": "P2 conditions on an image, text, or segmentation mask.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.01042,
+        "passages": [
+          "Figure 3: Qualitative model comparison. We show audio generation results for our method and the baselines, each of which is conditioned on an image, text, or segmentation mask."
+        ],
+        "links": [
+          {
+            "id": "fe22da7dd2872cba81c83448",
+            "source": "li25ai",
+            "page": 7,
+            "bbox": [
+              0.090003,
+              0.264709,
+              0.884706,
+              0.292594
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "23aa1613ecb26172acbb0aee",
+        "version": 1,
+        "text": "P1 conditions on a text prompt concatenated with audio latents.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.59098,
+        "passages": [
+          "IMPACT employs the MGM approach with a conditional LDM. During training, the method first undergoes unconditional pre-training, where no text is used. This phase teaches the model to reconstruct audio latents from partially masked inputs, leveraging large unlabeled datasets to learn the basics of audio generation, which is essential for this task. Next, the model is trained with text conditions by concatenating audio latents with a text condition vector sequence and further encoded by a Transformer-based latent encoder. Here, a small diffusion head predicts the noise used to corrupt masked audio latents, thereby learning to generate audio consistent with text prompts. During inference, the method applies iterative mask-based parallel decoding, start-"
+        ],
+        "links": [
+          {
+            "id": "120bd2d1b3499b951f235a17",
+            "source": "huang25ap",
+            "page": 2,
+            "bbox": [
+              0.502353,
+              0.701561,
+              0.887415,
+              0.895343
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5f2019b225b10aa4a5b4f1f4",
+        "version": 1,
+        "text": "P2 conditions on user-selected objects within images.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.01765,
+        "passages": [
+          "Unlike these models, our method generates sounds for user-selected one or more objects within images."
+        ],
+        "links": [
+          {
+            "id": "b83c30830940c0a7c0a1b3ec",
+            "source": "li25ai",
+            "page": 2,
+            "bbox": [
+              0.501817,
+              0.470089,
+              0.887415,
+              0.845157
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "cc5e7b24739c351dbd5109a1",
+        "version": 1,
+        "text": "P1 produces sound by iterative mask-based parallel decoding over continuous latent representations during inference.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.00076,
+        "passages": [
+          "Liu et al., 2023; 2024; Hai et al., 2024), we propose to integrate iterative mask-based parallel decoding with LDMs to better model continuous representations for the text-to-audio generation task. LDMs require a multi-step diffusion sampling process, which inherently imposes high computational costs and slows inference if used independently. However, by integrating iterative mask-based parallel decoding, we can replace the heavy attention-based layers typically used in LDMs with a lightweight MLP-based diffusion head, substantially reducing sampling time while maintaining audio quality and fidelity. In addition, we introduce an unconditional pre-training phase before text-conditional training on paired text-audio data, a step shown to be indispensable for this task. Our experimental results confirm that this design enables low-latency inference while preserving high audio fidelity, quality, and text relevance."
+        ],
+        "links": [
+          {
+            "id": "adde2757c2551235b38ca421",
+            "source": "huang25ap",
+            "page": 2,
+            "bbox": [
+              0.090588,
+              0.087745,
+              0.47565,
+              0.326715
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "add2791af089ba4059c95adf",
+        "version": 1,
+        "text": "P2 controls sound at inference by replacing attention weights with segmentation masks from SAM.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.86884,
+        "passages": [
+          "Segmentation mask at test time. After training, we substitute the attention weights derived from the scaled dotproduct attention with segmentation masks generated by the segment anything model (SAM) (Kirillov et al., 2023). We rescale the raw outputs of SAM into a normalized mask mq ∈RP , matching the mean and variance of the attention weights. This allows us to generate the desired object’s sound by focusing on the regions specified by the segmentation mask. Since SAM’s masks can be obtained using either text prompts or point clicks, our model supports interactive image-to-audio generation, allowing users to intuitively select objects of interest and generate their associated sounds."
+        ],
+        "links": [
+          {
+            "id": "29af5ffb77b01061c21d04fa",
+            "source": "li25ai",
+            "page": 4,
+            "bbox": [
+              0.501768,
+              0.470634,
+              0.887494,
+              0.649349
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "P2 conditions on an image, text, or segmentation mask. [P2 · p.7]\nP1 conditions on a text prompt concatenated with audio latents. [P1 · p.2]\nP2 conditions on user-selected objects within images. [P2 · p.2]\nP1 produces sound by iterative mask-based parallel decoding over continuous latent representations during inference. [P1 · p.2]\nP2 controls sound at inference by replacing attention weights with segmentation masks from SAM. [P2 · p.4]",
+    "gaps": [
+      "独立蕴涵模型提示可能矛盾，需对照条件"
+    ],
+    "strong": {
+      "info": "输入 7846 · 输出 5754 tokens · 读取 48 段 · 保留 0 条 · 新写 6 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 7846,
+        "effort": "medium",
+        "finish": "stop",
+        "output": 5754,
+        "review": {
+          "input": 1589,
+          "finish": "stop",
+          "output": 250,
+          "seconds": 1.984,
+          "decode_tps": 157.11166916951655,
+          "prompt_tps": 4463.483146067416,
+          "final_tokens": 29,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "seconds": 43.202000000000005,
+        "drafting": {
+          "input": 6257,
+          "effort": "medium",
+          "finish": "stop",
+          "output": 5504,
+          "seconds": 41.218,
+          "decode_tps": 138.8167190220704,
+          "prompt_tps": 4006.8186999387804,
+          "final_tokens": 100,
+          "load_seconds": 6.859,
+          "output_limit": 6144,
+          "reasoning_separated": true
+        },
+        "decisions": {
+          "23aa1613ecb26172acbb0aee": true,
+          "5f2019b225b10aa4a5b4f1f4": true,
+          "add2791af089ba4059c95adf": true,
+          "c41b15ac9e4be1e9340185f1": true,
+          "cc5e7b24739c351dbd5109a1": true,
+          "dd5a67b0e7911ad0a3acdffc": true
+        },
+        "decode_tps": 138.8167190220704,
+        "prompt_tps": 4006.8186999387804,
+        "final_tokens": 129,
+        "load_seconds": 6.859,
+        "output_limit": 6144,
+        "reasoning_separated": true
+      },
+      "policy": "focus",
+      "status": "ready",
+      "seconds": 51.73
+    },
+    "matrix": {
+      "id": "8cebb42934c97a2e67ccd763",
+      "cells": [
+        {
+          "id": "343b6ad6e56d71d1c4b1b74e",
+          "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+          "status": "conflict",
+          "version": 1,
+          "paper_id": "9ce2a258311afe29e7aee266",
+          "claim_ids": [
+            "dd5a67b0e7911ad0a3acdffc"
+          ],
+          "dimension": "method",
+          "fingerprint": "336a8626916de6118e8b7c7a",
+          "evidence_ids": [
+            "479f46d48723f3e156d6b617"
+          ]
+        },
+        {
+          "id": "47f594339b935d4246326b47",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "824e1a6441f825fbacb9410c",
+          "claim_ids": [],
+          "dimension": "method",
+          "fingerprint": "b512411fe1c85f517f87af34",
+          "evidence_ids": []
+        },
+        {
+          "id": "d74380181174987e7cbb3e8c",
+          "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "9ce2a258311afe29e7aee266",
+          "claim_ids": [
+            "23aa1613ecb26172acbb0aee",
+            "cc5e7b24739c351dbd5109a1"
+          ],
+          "dimension": "finding",
+          "fingerprint": "7cc56e339bcaad329155011e",
+          "evidence_ids": [
+            "120bd2d1b3499b951f235a17",
+            "adde2757c2551235b38ca421"
+          ]
+        },
+        {
+          "id": "1357885953135bc342083e56",
+          "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文 / 通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "824e1a6441f825fbacb9410c",
+          "claim_ids": [
+            "c41b15ac9e4be1e9340185f1",
+            "5f2019b225b10aa4a5b4f1f4",
+            "add2791af089ba4059c95adf"
+          ],
+          "dimension": "finding",
+          "fingerprint": "5b92fb1eff0c2329c26bd282",
+          "evidence_ids": [
+            "fe22da7dd2872cba81c83448",
+            "b83c30830940c0a7c0a1b3ec",
+            "29af5ffb77b01061c21d04fa"
+          ]
+        }
+      ],
+      "leads": [],
+      "alerts": [
+        {
+          "claim_id": "c41b15ac9e4be1e9340185f1",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "fe22da7dd2872cba81c83448",
+          "contradiction": 0.9994
+        },
+        {
+          "claim_id": "23aa1613ecb26172acbb0aee",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "120bd2d1b3499b951f235a17",
+          "contradiction": 0.9817
+        },
+        {
+          "claim_id": "cc5e7b24739c351dbd5109a1",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "adde2757c2551235b38ca421",
+          "contradiction": 0.9878
+        },
+        {
+          "claim_id": "add2791af089ba4059c95adf",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "29af5ffb77b01061c21d04fa",
+          "contradiction": 0.9951
+        }
+      ],
+      "papers": [
+        "9ce2a258311afe29e7aee266",
+        "824e1a6441f825fbacb9410c"
+      ],
+      "version": 1,
+      "assessment": "该前提有反证信号（P2 · p.7、P1 · p.2、P2 · p.4），不能直接采纳。请核对原文中的适用条件。各篇覆盖的侧面不同，尚缺共同的对照维度。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Contrast their conditioning inputs and describe how each method produces or controls sound at inference."
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Do both audio generation systems rely only on text prompts? Contrast their conditioning inputs and describe how each method produces or controls sound at inference."
+        }
+      ],
+      "fingerprint": "a07cd0bc977003cabd5fbc81",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "af25e39871900432fffa67ca",
+        "version": 1
+      },
+      {
+        "id": "ced02febf2173eb3eb0f411c",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "huang25ap": 41,
+      "li25ai": 39
+    },
+    "pdf_views": [
+      "huang25ap",
+      "li25ai"
+    ],
+    "md_sha256": "bf9825775a72e9624ff853ed625ebfd64ba406376e6adac6e474668b19ac7c6d"
+  },
+  {
+    "case": "continual",
+    "input": {
+      "topic": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions, and how does the mechanism work?",
+      "ids": [
+        "chen25bt",
+        "szatkowski25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "4c64bac24d264801be3a0e0c570ba8a2",
+    "run": "ecc7a5b1ea9c4fbd95bcbcdc2211410a",
+    "status": "completed",
+    "project_sha256": "16bf201e0e5e69074e89c06c2dd7b63aa250831049337b4b0290d40414c1bd5c",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 93910,
+      "budget": {
+        "calls": 6,
+        "tokens": 13677,
+        "elapsed": 46.92024150000361,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 4700
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "bc228b5a994af7d1e5fe21f9",
+        "version": 1,
+        "text": "We analyze intermediate representations in continual learning (CL) and show that classifiers built on such representations are less prone to forgetting.",
+        "origin": "extract",
+        "status": "insufficient",
+        "reason": "原文可查，复读未确认能回答问题",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "• We analyze intermediate representations in continual learning (CL) and show that classifiers built on such representations are less prone to forgetting."
+        ],
+        "links": [
+          {
+            "id": "93077b77f3978a392b757201",
+            "source": "szatkowski25a",
+            "page": 2,
+            "bbox": [
+              0.521074,
+              0.742027,
+              0.884701,
+              0.784886
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "4cf6901269cfbba25e011620",
+        "version": 1,
+        "text": "Figure 5. Overview of the network enhanced with ACs in continual learning shows that the early layers exhibit less forgetting on the old tasks, can return the correct prediction (✓) in cases where the final classifier fails (✗), and save computations.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.99031,
+        "passages": [
+          "Figure 5. Overview of the network enhanced with ACs in continual learning. The early layers exhibit less forgetting on the old tasks, and can return the correct prediction (✓) in cases where the final classifier fails (✗), and save computations."
+        ],
+        "links": [
+          {
+            "id": "4da268466d6deb454d2e94e9",
+            "source": "szatkowski25a",
+            "page": 5,
+            "bbox": [
+              0.501533,
+              0.307947,
+              0.886535,
+              0.36078
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "8b1c3daa8bc1d8aaf84158df",
+        "version": 1,
+        "text": "We introduce additional N-1 auxiliary classifiers ˆgi on top of the backbone sub-modules f1, f2, ..., fN-1, and during inference with such a multi-classifier network we obtain N predictions and select the prediction yi where the class predicted by the corresponding probability distribution pi has maximum confidence.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.98971,
+        "passages": [
+          "We introduce additional N −1 auxiliary classifiers ˆgi on top of the backbone sub-modules f1, f2, ..., fN−1. During inference with such multi-classifier network, we obtain N predictions: y1 = ˆg1(f1(x)), y2 = ˆg2(f2(x)), ..., yN−1 = ˆ gN−1(fN−1(x)), yN = g(f(x)) and select the prediction yi where the class predicted by the corresponding probability distribution pi has maximum confidence."
+        ],
+        "links": [
+          {
+            "id": "f7ffec8947f5ef23b6c81f79",
+            "source": "szatkowski25a",
+            "page": 5,
+            "bbox": [
+              0.501768,
+              0.440308,
+              0.887415,
+              0.79023
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "2208fd3f9b8f57cba3f8c665",
+        "version": 1,
+        "text": "Using multiple ACs introduces both diversity and redundancy in predictions – if one classifier forgets, another may still succeed.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00944,
+        "passages": [
+          "robust across tasks and capable of correctly classifying distinct subsets of data, even if their overall accuracy is lower. As a result, using multiple ACs introduces both diversity and redundancy in predictions - if one classifier forgets, another may still succeed. This redundancy, combined with confidence-based early exits, makes ACs a viable tool for continual learning and helps explain how they can improve not only efficiency but also performance."
+        ],
+        "links": [
+          {
+            "id": "a91fe9145118a279f8d0346b",
+            "source": "szatkowski25a",
+            "page": 9,
+            "bbox": [
+              0.501768,
+              0.087721,
+              0.887554,
+              0.205956
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "a1835915c86e4fa1e39d0566",
+        "version": 1,
+        "text": "Our method consistently exhibits a distinctive prominence for each task, and in other words, our method adaptively allocates a set of pathways for each task, preventing the knowledge of old tasks stored in deep network parameters from being overwritten when learning new tasks, which helps mitigate catastrophic forgetting.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.99418,
+        "passages": [
+          "As depicted in the left subplot of Figure 2, our method consistently exhibits a distinctive prominence for each task. In other words, our method adaptively allocates a set of pathways for each task, preventing the knowledge of old tasks stored in deep network parameters from being overwritten when learning new tasks, which helps mitigate catastrophic forgetting."
+        ],
+        "links": [
+          {
+            "id": "4bbfd01222ab0291cc0e13d5",
+            "source": "chen25bt",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.321587,
+              0.887408,
+              0.63616
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "30a2fcd183842103445f082f",
+        "version": 1,
+        "text": "We proposed a novel data‑free continual learning approach, learning without isolation (LwI), based on graph matching.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00056,
+        "passages": [
+          "1. We explored a new direction, employing pathway protection approach for continual learning."
+        ],
+        "links": [
+          {
+            "id": "9759fe3e7d038fc141038e28",
+            "source": "chen25bt",
+            "page": 2,
+            "bbox": [
+              0.514562,
+              0.702686,
+              0.887403,
+              0.73036
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "af7a07e539a666760742269f",
+        "version": 1,
+        "text": "We adopt a holistic perspective on the deep network, allocating distinct activation pathways for each task through pathway protection involves assigning unique pathways for information transmission in the deep network.",
+        "origin": "extract",
+        "status": "insufficient",
+        "reason": "原文可查，复读未确认能回答问题",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "We argue that existing architecture-based continual learning methods do not adequately leverage the overall consideration of the sparsity of activation channels in deep networks. As illustrated in Figure 1, We adopt a holistic perspective on the deep network, allocating distinct activation pathways for each task through pathway protection involves assigning unique pathways for information transmission in the deep network. Here, pathway (Kipf & Welling, 2016; Zoph & Le, 2016; Huang et al., 2017; Vaswani et al., 2017) refers to the trajectories the data take through the deep network, traversing from the input layer through intermediate layers to the output layer. In this context, the concept of channel is akin to a neuron. The parameter-protective approach primarily involves pruning or masking operations on neurons maintains performance when task is known, it lacks consideration for the overall deep network structure. Consequently, in subsequent tasks, the reducible number of learnable parameters hinders the achievement of optimal performance. As depicted in the Figure 1, our approach is expected to outperform the latest parameter-protective methods WSN (Kang et al., 2022a). Meanwhile, considering brain’s hierarchical, sparsity, and recurrent structure (Friston, 2008), brain activity relies on sparsity connections, where only a few neurons respond to any given stimulus (Babadi & Sompolinsky, 2014), brain learns and retains knowledge by re-configuring existing neurons to create "
+        ],
+        "links": [
+          {
+            "id": "0a70e4bc54a04c5633210310",
+            "source": "chen25bt",
+            "page": 2,
+            "bbox": [
+              0.089824,
+              0.306684,
+              0.475794,
+              0.711635
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "52597fe9006c62d1372cff04",
+        "version": 1,
+        "text": "In this paper, we align channels before model fusion, and in deeper layers we match channels with low similarity to facilitate the fusion of distinct task features while preserving their distinctiveness, thus achieving pathway protection.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.98601,
+        "passages": [
+          "ing one-to-one correspondence between channels (Singh & Jaggi, 2020). Simple averaging may lead to interference and even cancellation of effective components, a concern exacerbated during continual learning. Hence, in this paper, we align channels before model fusion. Several studies (Zhou et al., 2022; Hu et al., 2022; Yang et al., 2023; Gao et al., 2024) have highlighted the following characteristics of neural networks, in the shallow layers of the deep network, where tasks share more common features, we match the channels with high similarity to enhance mutual commonality. In contrast, in deeper layers, where tasks exhibit more specific characteristics, we match channels with low similarity to facilitate the fusion of distinct task features while preserving their distinctiveness, thus achieving pathway protection."
+        ],
+        "links": [
+          {
+            "id": "dd18912a1c0b81c7acb5579d",
+            "source": "chen25bt",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.087731,
+              0.887408,
+              0.31162
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "eedac4658f2b33f7282a259f",
+        "version": 1,
+        "text": "Following this opinion, we propose a novel CL framework, learning without isolation (LwI), where model fusion is formulated as graph matching and the pathways occupied by the old tasks are protected without being isolated.",
+        "origin": "extract",
+        "status": "insufficient",
+        "reason": "原文可查，复读未确认能回答问题",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Deep networks are prone to catastrophic forgetting during sequential task learning, i.e., losing the knowledge about old tasks upon learning new tasks. To this end, continual learning (CL) has emerged, whose existing methods focus mostly on regulating or protecting the parameters associated with the previous tasks. However, parameter protection is often impractical, since the size of parameters for storing the old-task knowledge increases linearly with the number of tasks, otherwise it is hard to preserve the parameters related to the old-task knowledge. In this work, we bring a dual opinion from neuroscience and physics to CL: in the whole networks, the pathways matter more than the parameters when concerning the knowledge acquired from the old tasks. Following this opinion, we propose a novel CL framework, learning without isolation (LwI), where model fusion is formulated as graph matching and the pathways occupied by the old tasks are protected without being isolated. Thanks to the sparsity of activation channels in a deep network, LwI can adaptively allocate available pathways for a new task, realizing pathway protection and addressing catastrophic forgetting in a parameterefficient manner. Experiments on popular benchmark datasets demonstrate the superiority of the proposed LwI."
+        ],
+        "links": [
+          {
+            "id": "601e70d3d28846a12d66e19d",
+            "source": "chen25bt",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.261725,
+              0.443094,
+              0.682187
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "936666fdea75622f958de360",
+        "version": 1,
+        "text": "The concept of “Activation level” refers to the average magnitude of the weights obtained after activation in the last layer of the feature extraction phase, and we use activation levels to measure whether pathways associated with different tasks can be distinguished.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.92689,
+        "passages": [
+          "The concept of ”Activation level” refers to the average magnitude of the weights obtained after activation in the last layer of the feature extraction phase. We use activation levels to measure whether pathways associated with different tasks can be distinguished."
+        ],
+        "links": [
+          {
+            "id": "4bbfd01222ab0291cc0e13d5",
+            "source": "chen25bt",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.321587,
+              0.887408,
+              0.63616
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "暂无通过核验的综合结论。",
+    "gaps": [
+      "原文可查，复读未确认能回答问题",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "原文可查，复读未确认能回答问题",
+      "逐句复读无法确认引文切题且支持全部陈述",
+      "原文可查，复读未确认能回答问题",
+      "逐句复读无法确认引文切题且支持全部陈述"
+    ],
+    "strong": {
+      "info": "输入 8977 · 输出 4700 tokens · 读取 48 段 · 保留 0 条 · 新写 10 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 8977,
+        "effort": "medium",
+        "finish": "stop",
+        "output": 4700,
+        "review": {
+          "input": 2505,
+          "finish": "stop",
+          "output": 89,
+          "seconds": 1.141,
+          "decode_tps": 152.71785722962863,
+          "prompt_tps": 4909.954761774091,
+          "final_tokens": 49,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "seconds": 35.782,
+        "drafting": {
+          "input": 6472,
+          "effort": "medium",
+          "finish": "stop",
+          "output": 4611,
+          "seconds": 34.641,
+          "decode_tps": 139.2238490876293,
+          "prompt_tps": 4259.175291518569,
+          "final_tokens": 438,
+          "load_seconds": 6.828,
+          "output_limit": 6144,
+          "reasoning_separated": true
+        },
+        "decisions": {
+          "2208fd3f9b8f57cba3f8c665": false,
+          "30a2fcd183842103445f082f": false,
+          "4cf6901269cfbba25e011620": false,
+          "52597fe9006c62d1372cff04": false,
+          "8b1c3daa8bc1d8aaf84158df": false,
+          "936666fdea75622f958de360": false,
+          "a1835915c86e4fa1e39d0566": false,
+          "af7a07e539a666760742269f": false,
+          "bc228b5a994af7d1e5fe21f9": false,
+          "eedac4658f2b33f7282a259f": false
+        },
+        "decode_tps": 139.2238490876293,
+        "prompt_tps": 4259.175291518569,
+        "final_tokens": 487,
+        "load_seconds": 6.828,
+        "output_limit": 6144,
+        "reasoning_separated": true
+      },
+      "policy": "focus",
+      "status": "ready",
+      "seconds": 44.3
+    },
+    "matrix": {
+      "id": "95f99ce0279ca22e9fc11d12",
+      "cells": [
+        {
+          "id": "40396c3d7f998da889bb9a89",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述 / 原文可查，复读未确认能回答问题",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "a1835915c86e4fa1e39d0566",
+            "30a2fcd183842103445f082f",
+            "52597fe9006c62d1372cff04",
+            "eedac4658f2b33f7282a259f",
+            "936666fdea75622f958de360"
+          ],
+          "dimension": "method",
+          "fingerprint": "6f78d32083f341aebe5fa5dd",
+          "evidence_ids": [
+            "4bbfd01222ab0291cc0e13d5",
+            "9759fe3e7d038fc141038e28",
+            "dd18912a1c0b81c7acb5579d",
+            "601e70d3d28846a12d66e19d"
+          ]
+        },
+        {
+          "id": "31ff60b243b7863924a30949",
+          "reason": "原文可查，复读未确认能回答问题 / 逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "bc228b5a994af7d1e5fe21f9",
+            "4cf6901269cfbba25e011620",
+            "8b1c3daa8bc1d8aaf84158df",
+            "2208fd3f9b8f57cba3f8c665"
+          ],
+          "dimension": "method",
+          "fingerprint": "21fdca7899dfbff13ce650d7",
+          "evidence_ids": [
+            "93077b77f3978a392b757201",
+            "4da268466d6deb454d2e94e9",
+            "f7ffec8947f5ef23b6c81f79",
+            "a91fe9145118a279f8d0346b"
+          ]
+        },
+        {
+          "id": "99dfd1269f0173bc45021096",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "52597fe9006c62d1372cff04",
+            "936666fdea75622f958de360"
+          ],
+          "dimension": "result",
+          "fingerprint": "e4c5240e955fa98bfa1271bf",
+          "evidence_ids": [
+            "dd18912a1c0b81c7acb5579d",
+            "4bbfd01222ab0291cc0e13d5"
+          ]
+        },
+        {
+          "id": "407b8e7f15dc50197fb1d5a8",
+          "reason": "原文可查，复读未确认能回答问题 / 逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "bc228b5a994af7d1e5fe21f9",
+            "4cf6901269cfbba25e011620",
+            "8b1c3daa8bc1d8aaf84158df"
+          ],
+          "dimension": "result",
+          "fingerprint": "f9224e83acb73fc5246bc60f",
+          "evidence_ids": [
+            "93077b77f3978a392b757201",
+            "4da268466d6deb454d2e94e9",
+            "f7ffec8947f5ef23b6c81f79"
+          ]
+        },
+        {
+          "id": "ea73fb6706a80201d73adc94",
+          "reason": "原文可查，复读未确认能回答问题",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "af7a07e539a666760742269f"
+          ],
+          "dimension": "finding",
+          "fingerprint": "5feda1d0a348b0c23f160769",
+          "evidence_ids": [
+            "0a70e4bc54a04c5633210310"
+          ]
+        },
+        {
+          "id": "0e036b7c03203c443fe059d8",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [],
+          "dimension": "finding",
+          "fingerprint": "532212311d6d7b22348eaf03",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [],
+      "alerts": [],
+      "papers": [
+        "07751ed14aa8e3dcc3deb730",
+        "06603ed95731971b6b4a230c"
+      ],
+      "version": 1,
+      "assessment": "未找到能直接回答问题的可核实证据。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        },
+        {
+          "id": "result",
+          "label": "结果与量值",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions, and how does the mechanism work?"
+        }
+      ],
+      "fingerprint": "cdbd77ba8c97e7899562a6f0",
+      "lead_dimension": ""
+    },
+    "sections": [
+      {
+        "id": "a659c7372237c61c7c675591",
+        "version": 1
+      },
+      {
+        "id": "c95c7fc4e32e3a895ca0761c",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "chen25bt": 38,
+      "szatkowski25a": 33
+    },
+    "pdf_views": [
+      "chen25bt",
+      "szatkowski25a"
+    ],
+    "md_sha256": "61b68e4a51ea063fceb1b7626470f5b9a55dc7e0aa67a3ddedbb7448e15bda16"
+  },
+  {
+    "case": "added",
+    "input": {
+      "topic": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions, and how does the mechanism work?",
+      "ids": [
+        "chen25bt",
+        "szatkowski25a",
+        "urettini25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "4c64bac24d264801be3a0e0c570ba8a2",
+    "run": "aebbe723918a4290947db8a672cdf6a4",
+    "status": "completed",
+    "project_sha256": "85a11a2d86684c1f512b25afe6d7e5604f1d1addf7a64f7d2c87279b6a6dd853",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 63349,
+      "budget": {
+        "calls": 6,
+        "tokens": 22383,
+        "elapsed": 62.170532700001786,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "length_retries": 1,
+        "completion_tokens": 6454
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "e7f8ef6cb5140c93b487949e",
+        "version": 1,
+        "text": "P1 introduces auxiliary classifiers (ACs) that are attached to intermediate layers; the ACs are trained to classify using the representations at those layers, thereby exploiting the fact that early‑layer representations are more stable and less prone to forgetting, which improves predictions on old tasks.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "changed": true,
+        "nli": 0.00613,
+        "passages": [
+          "Continual learning. Continual learning methods (Parisi et al., 2019; De Lange et al., 2021; Masana et al., 2022) can be broadly categorized into three types: regularizationbased, replay-based, and parameter-isolation methods. Regularization-based methods typically introduce a regularization term to the loss function to constrain parameter changes for prior tasks, with subcategories of datafocused (Li & Hoiem, 2017; Kim et al., 2023) and priorfocused (Kirkpatrick et al., 2017; Zenke et al., 2017; Aljundi et al., 2018) approaches. Recent research also enforces weight updates within the null space of feature covariance (Wang et al., 2021; Tang et al., 2021). Replaybased methods use memory and rehearsal mechanisms to recall past tasks during training, maintaining low loss on those tasks. Two main strategies are exemplar replay - which stores selected training samples (Riemer et al.,"
+        ],
+        "links": [
+          {
+            "id": "51929d3d1d60237820156e1b",
+            "source": "szatkowski25a",
+            "page": 3,
+            "bbox": [
+              0.087887,
+              0.308869,
+              0.475791,
+              0.548112
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "2355a5ed2ffb8d2fa2762b28",
+        "version": 1,
+        "text": "P2 introduces pathway protection: it measures activation levels in the last convolution layer and allocates a distinct set of activation pathways (channels) for each task, preventing the knowledge of old tasks stored in deep network parameters from being overwritten when learning new tasks.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.31911,
+        "passages": [
+          "We present the activation output of data from different tasks in the last convolution layer of the trained model. As depicted in the left subplot of Figure 2, our method consistently exhibits a distinctive prominence for each task. In other words, our method adaptively allocates a set of pathways for each task, preventing the knowledge of old tasks stored in deep network parameters from being overwritten when learning new tasks, which helps mitigate catastrophic forgetting."
+        ],
+        "links": [
+          {
+            "id": "4bbfd01222ab0291cc0e13d5",
+            "source": "chen25bt",
+            "page": 2,
+            "bbox": [
+              0.501768,
+              0.321587,
+              0.887408,
+              0.63616
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5d16e26334f03e2f7f720029",
+        "version": 1,
+        "text": "P3 introduces Online Curvature‑Aware Replay (OCAR), which leverages second‑order information by approximating the Fisher Information Matrix (FIM) with K‑FAC; the FIM preconditions the gradient, stabilizing the optimization and preventing forgetting while accelerating learning on new data.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "changed": true,
+        "nli": 0.00749,
+        "passages": [
+          "We propose Online Curvature-Aware Replay (OCAR) to solve the problem: a method that leverages second-order information of the loss using a K-FAC approximation of the Fisher Information Matrix (FIM) to precondition the gradient. The FIM acts as a stabilizer to prevent forgetting while also accelerating the optimization in non-interfering directions. We show how to adapt the estimation of the FIM to a continual setting, stabilizing second-order optimization for non-iid data, uncovering the role of the Tikhonov damping in the stability-plasticity tradeoff."
+        ],
+        "links": [
+          {
+            "id": "e47510c0b02277fc5b64a3dd",
+            "source": "urettini25a",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.269591,
+              0.443232,
+              0.644543
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "P2 introduces pathway protection: it measures activation levels in the last convolution layer and allocates a distinct set of activation pathways (channels) for each task, preventing the knowledge of old tasks stored in deep network parameters from being overwritten when learning new tasks. [P1 · p.2]\nP3 introduces Online Curvature‑Aware Replay (OCAR), which leverages second‑order information by approximating the Fisher Information Matrix (FIM) with K‑FAC; the FIM preconditions the gradient, stabilizing the optimization and preventing forgetting while accelerating learning on new data. [P3 · p.1]",
+    "gaps": [
+      "逐句复读无法确认引文切题且支持全部陈述"
+    ],
+    "strong": {
+      "info": "输入 15929 · 输出 6454 tokens · 读取 48 段 · 保留 0 条 · 新写 3 条 · 首次达到上限，已改用低推理强度重试一次",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 3,
+        "input": 15929,
+        "effort": "low",
+        "finish": "stop",
+        "output": 6454,
+        "review": {
+          "input": 1159,
+          "finish": "stop",
+          "output": 90,
+          "seconds": 0.844,
+          "decode_tps": 160.46415609376157,
+          "prompt_tps": 4392.9803282416715,
+          "final_tokens": 14,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "seconds": 51.219,
+        "drafting": {
+          "input": 7385,
+          "effort": "low",
+          "finish": "stop",
+          "output": 220,
+          "seconds": 3.234,
+          "decode_tps": 137.42314657590464,
+          "prompt_tps": 4659.42064189592,
+          "final_tokens": 174,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "decisions": {
+          "2355a5ed2ffb8d2fa2762b28": true,
+          "5d16e26334f03e2f7f720029": true,
+          "e7f8ef6cb5140c93b487949e": false
+        },
+        "decode_tps": 137.42314657590464,
+        "prompt_tps": 4659.42064189592,
+        "final_tokens": 188,
+        "length_retry": {
+          "input": 7385,
+          "finish": "length",
+          "output": 6144,
+          "seconds": 47.141,
+          "decode_tps": 135.39942466595764,
+          "prompt_tps": 4260.39831407068,
+          "load_seconds": 6.813,
+          "output_limit": 6144,
+          "reasoning_separated": true
+        },
+        "load_seconds": 6.813,
+        "output_limit": 2560,
+        "reasoning_separated": true
+      },
+      "policy": "focus",
+      "status": "ready",
+      "seconds": 59.77
+    },
+    "matrix": {
+      "id": "95f99ce0279ca22e9fc11d12",
+      "cells": [
+        {
+          "id": "40396c3d7f998da889bb9a89",
+          "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "status": "supported",
+          "version": 2,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "2355a5ed2ffb8d2fa2762b28"
+          ],
+          "dimension": "method",
+          "fingerprint": "63e457b0d9286c50c9e0d8cf",
+          "evidence_ids": [
+            "4bbfd01222ab0291cc0e13d5"
+          ]
+        },
+        {
+          "id": "31ff60b243b7863924a30949",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "e7f8ef6cb5140c93b487949e"
+          ],
+          "dimension": "method",
+          "fingerprint": "db7c11dcc223c4ca2cbdd0ac",
+          "evidence_ids": [
+            "51929d3d1d60237820156e1b"
+          ]
+        },
+        {
+          "id": "dd879ddde28dec9411728634",
+          "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "229525664627123d0f4fa24b",
+          "claim_ids": [
+            "5d16e26334f03e2f7f720029"
+          ],
+          "dimension": "method",
+          "fingerprint": "f821a3dfbbbd4b6644d5fab3",
+          "evidence_ids": [
+            "e47510c0b02277fc5b64a3dd"
+          ]
+        },
+        {
+          "id": "99dfd1269f0173bc45021096",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [],
+          "dimension": "result",
+          "fingerprint": "1c55ebe331cc26946815bff5",
+          "evidence_ids": []
+        },
+        {
+          "id": "407b8e7f15dc50197fb1d5a8",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "status": "insufficient",
+          "version": 2,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "e7f8ef6cb5140c93b487949e"
+          ],
+          "dimension": "result",
+          "fingerprint": "0b74edbe43ea4b5130c4926e",
+          "evidence_ids": [
+            "51929d3d1d60237820156e1b"
+          ]
+        },
+        {
+          "id": "7e40d1adc37f91c39dce34d7",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "229525664627123d0f4fa24b",
+          "claim_ids": [],
+          "dimension": "result",
+          "fingerprint": "1c55ebe331cc26946815bff5",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "2355a5ed2ffb8d2fa2762b28",
+        "5d16e26334f03e2f7f720029"
+      ],
+      "alerts": [],
+      "papers": [
+        "07751ed14aa8e3dcc3deb730",
+        "06603ed95731971b6b4a230c",
+        "229525664627123d0f4fa24b"
+      ],
+      "version": 2,
+      "assessment": "可对照方法与机制。暂无直接依据的来源为P2。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        },
+        {
+          "id": "result",
+          "label": "结果与量值",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        }
+      ],
+      "fingerprint": "5e88ccef36f1e6e96c2d3fd1",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "a659c7372237c61c7c675591",
+        "version": 1
+      },
+      {
+        "id": "c95c7fc4e32e3a895ca0761c",
+        "version": 1
+      },
+      {
+        "id": "8c68094981119159a37fed1e",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "chen25bt": 38,
+      "szatkowski25a": 33,
+      "urettini25a": 27
+    },
+    "pdf_views": [
+      "chen25bt",
+      "szatkowski25a",
+      "urettini25a"
+    ],
+    "md_sha256": "0da51d6cac9d8c3404ef95d4f2b45ca2f2973154819f4c8a27a6be014272fe2f"
+  }
+]
