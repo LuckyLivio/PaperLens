@@ -133,7 +133,7 @@ function launch(args: Run, files: File[], reader:string[], title?: string) {
         <g stroke="white" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
           <path d="M7 12l10-5 10 5-10 5zM7 17l10 5 10-5M7 22l10 5 10-5"/>
         </g>
-      </svg>PaperLens <small>Agent 2.1</small>
+      </svg>PaperLens <small>Agent 2.2</small>
     </a>
     <nav>
       <a href="#" aria-current="page"><Microscope/>深度研究</a>

@@ -2,13 +2,19 @@
 import { Globe2, HardDrive, NotebookPen, SlidersHorizontal } from '@lucide/vue'
 import { sourceNames, type Settings } from './api'
 const settings = defineModel<Settings>({ required: true })
+function syncWritingOptions() {
+  if (!settings.value.generative) {
+    settings.value.review = false
+    settings.value.quality = false
+  }
+}
 </script>
 
 <template>
   <section class="scope">
     <div class="row">
       <label class="switch" title="使用本地模型和已提取的证据生成跨文献综合报告">
-        <input type="checkbox" v-model="settings.generative" @change="!settings.generative && (settings.review=false)"/><NotebookPen/>综合写作
+        <input type="checkbox" v-model="settings.generative" @change="syncWritingOptions"/><NotebookPen/>综合写作
       </label>
       <label class="switch review" :class="{ inactive:!settings.generative }"
         title="需开启综合写作。根据研究问题和原文特征选择方法、结果与局限，分项撰写并独立核验，将增加 token 用量。">
@@ -29,6 +35,9 @@ const settings = defineModel<Settings>({ required: true })
             </select>
           </label>
           <label><input type="checkbox" v-model="settings.model"/>本地模型规划</label>
+          <label title="需开启综合写作。逐项绑定事实与来源，取消勾选可沿用 2.1。">
+            <input type="checkbox" v-model="settings.quality" :disabled="!settings.generative"/>2.2 逐事实核验
+          </label>
         </div>
       </details>
     </div>

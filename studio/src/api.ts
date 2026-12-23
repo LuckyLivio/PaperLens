@@ -25,6 +25,7 @@ export type Settings = {
   adaptive: boolean
   model: boolean
   generative: boolean
+  quality: boolean
   review: boolean
   ranker: 'paperrank' | 'bm25'
   sources: (keyof typeof sourceNames)[]
@@ -99,13 +100,14 @@ export type Project = Summary & {
 }
 
 export function defaults(): Settings {
-  return { online: false, adaptive: false, model:false, generative:true, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
+  return { online: false, adaptive: false, model:false, generative:true, quality:true, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
 }
 export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
-  // Projects saved before cross-paper writing retain their original run mode.
+  // Older projects retain their original run mode until explicitly upgraded.
   const generative = p.settings?.generative === true
-  return { online, adaptive, model, ranker, sources:[...sources], generative, review:generative && p.settings?.review===true }
+  return { online, adaptive, model, ranker, sources:[...sources], generative,
+    quality:generative && p.settings?.quality===true, review:generative && p.settings?.review===true }
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
 export const isLocked = (s: Status) => inFlight(s) || s === 'paused'
