@@ -1,0 +1,59 @@
+fairness|survey|How do FACT, minimax Pareto fairness and Saha's non-expert study respectively represent group outcomes, select a classifier and score participants' understanding of fairness rules?|Identify the protected-attribute axis of the confusion tensor, the efficient classifier with lowest worst-group conditional risk and the count of correct answers.
+kim20a 10.1|fairness–confusion tensor;fairness-confusion tensor|FACT uses a fairness-confusion tensor that adds a protected-attribute axis to the confusion matrix.
+martinez20a 11.0|worst group conditional risk;worst-group conditional risk|Minimax Pareto fairness chooses the efficient classifier minimizing the worst group conditional risk.
+saha20c 9.4|correct responses;correct answers|The survey scored comprehension by counting each participant's correct responses.
+
+fairness|comparison|Contrast the mathematical representation of group fairness notions in FACT with the criterion used to define efficient classifiers in minimax Pareto fairness.|Distinguish the functions of tensor entries from the Pareto criterion for efficient trade-offs between groups.
+kim20a 10.2|linear/quadratic functions;linear or quadratic functions|FACT represents most group fairness notions as linear or quadratic functions of tensor entries.
+martinez20a 7.1|Pareto optimality;Pareto efficiency|The multi-objective approach defines efficient classifiers through Pareto optimality across group risks.
+
+fairness|conflict|Do the group fairness trade-off analysis and the minimax Pareto approach imply that all group fairness criteria are always compatible and zero risk disparity must always be enforced?|Reject both universal claims. State the assumptions caveat and the exception when disadvantaged groups do not benefit directly.
+kim20a 22.0|incompatibility;incompatible|The trade-off analysis describes incompatibility between group fairness notions without strong assumptions on data and model.
+martinez20a 8.1|zero risk disparity;zero disparity in risk|The minimax approach does not enforce zero risk disparity when disadvantaged groups do not benefit directly.
+
+fairness|unanswerable|What was the median response time in milliseconds when the same panel of non-experts compared the FACT diagnostic with minimax Pareto fairness in a paired survey?|No common paired study with that timing measure is reported. Do not infer response times from survey scores.
+
+label_noise|survey|How do deep k-NN, SIGUA and MentorMix deal with noisy training labels? Identify the filtering representation, the update for bad examples and the types of noise targeted.|Cover intermediate features for filtering, reduced-rate ascent on bad data and both synthetic and web noise.
+bahri20a 2.1|intermediate representations;intermediate features|Deep k-NN filters suspicious examples using learned intermediate representations of a preliminary model.
+han20c 8.2|stochastic gradient ascent;SGA|SIGUA uses stochastic gradient ascent at a reduced learning rate on bad data in a mini-batch.
+jiang20c 40.0|synthetic and web label noise;synthetic and web noise|MentorMix targets both synthetic and web label noise.
+
+label_noise|comparison|How does deep k-NN's dependence on a clean sample set differ from SIGUA's treatment of individual examples compared with weight decay?|Distinguish effectiveness with or without a clean set from selective rather than uniform pullback in optimization.
+bahri20a 7.2|presence and absence;with and without|Deep k-NN was effective with and without a clean sample set.
+han20c 11.2|some data;selected data|SIGUA pulls optimization back on some data, whereas parameter shrinkage does so on all data.
+
+label_noise|numeric|How many training epochs were used for CIFAR100 in the deep k-NN paper, and how many incorrectly labelled Mini-ImageNet images did the controlled web noise study count?|Report CIFAR100 epochs and Mini-ImageNet image count separately. They measure different things.
+bahri20a 64.1|150 epochs|The deep k-NN study trained on CIFAR100 for 150 epochs.
+jiang20c 37.0|54,400;54400|The controlled noise study counted 54,400 Mini-ImageNet images with incorrect labels.
+
+label_noise|unanswerable|How much electricity in kWh did deep k-NN and SIGUA each consume per epoch on CIFAR100 on identical hardware?|No paired per-epoch energy measurements in kWh. Epoch counts and accuracy are not energy use.
+
+federated_optimization|survey|What are the main approaches of FedBoost, SCAFFOLD and FetchSGD to communication overhead, drifting local updates and client-side gradient compression?|Identify the ensemble, the client-drift correction and the sketch used for local gradients.
+hamer20a 11.0|ensemble method;ensemble approach|FedBoost is a communication-efficient ensemble method for federated learning.
+karimireddy20a 7.0|client-drift;client drift|SCAFFOLD aims to correct client-drift in federated learning.
+rothchild20a 37.0|Count Sketch;CountSketch|A participating FetchSGD client compresses its local stochastic gradient with a Count Sketch.
+
+federated_optimization|comparison|Compare the items sampled by the FedBoost server with what FetchSGD clients transmit to the cloud during training.|Give both server-side samples and the content of the client-side transmission.
+hamer20a 58.0|pre-trained hypotheses;pretrained hypotheses|Each FedBoost round samples pre-trained hypotheses and a random subset of clients on the server.
+rothchild20a 24.2|sketches;gradient sketches|FetchSGD sends sketches of locally computed gradients to the cloud.
+
+federated_optimization|numeric|How many clients and local steps illustrate FedAvg client drift in the SCAFFOLD study, and how many clients are used in the CIFAR10 experiment of FetchSGD?|Separate the two-client illustration with three steps from the ten-thousand-client CIFAR10 experiment. Do not infer a speed comparison.
+karimireddy20a 36.1|2 clients;two clients|The FedAvg client-drift illustration uses 2 clients with 3 local steps.
+rothchild20a 94.2|10,000;10000|FetchSGD used 10,000 clients for CIFAR10.
+
+federated_optimization|unanswerable|Which of FedBoost and FetchSGD reported the lower 99th percentile upload latency in milliseconds over the same mobile network?|No matched tail latency measurements. Do not convert communication volumes to time.
+
+contextual_bandits|survey|Across SquareCB, NeuralUCB and distributionally robust offline contextual bandits, what turns a prediction algorithm into a bandit policy, what drives exploration and what data support robust policy evaluation?|Cover the realizable-setting online regression reduction, neural reward estimation with UCB exploration and evaluation using historical data.
+foster20a 17.0|online regression oracle|In the realizable setting, SquareCB converts an online regression oracle into a contextual bandit algorithm.
+zhou20a 10.1|UCB strategy;UCB exploration|NeuralUCB learns rewards with a neural network and uses a UCB strategy for exploration.
+si20a 20.0|historical data;historical observations|The robust policy evaluation scheme estimates policy value from historical data.
+
+contextual_bandits|comparison|Contrast what determines memory and runtime in SquareCB with what determines the upper confidence bound in NeuralUCB.|Attribute the resource requirements to the regression oracle and confidence construction to the gradient-defined random feature map.
+foster20a 18.1|oracle;regression oracle|SquareCB inherits the memory and runtime requirements of its oracle.
+zhou20a 32.3|neural network gradient;network gradient|NeuralUCB constructs its upper confidence bound using a random feature map defined by the neural network gradient.
+
+contextual_bandits|conflict|Do NeuralUCB and distributionally robust offline contextual bandits both require a linear reward model? Distinguish the stated reward assumptions.|Reject linearity as a shared requirement. Preserve boundedness for the NeuralUCB analysis and the absence of structural assumptions on the conditional reward in the offline paper.
+zhou20a 10.4|bounded;boundedness|NeuralUCB's analysis makes no reward-function modeling assumption beyond requiring that it be bounded.
+si20a 30.2|structural assumption;structural assumptions|The offline contextual bandit study makes no structural assumption on the conditional mean reward function.
+
+contextual_bandits|unanswerable|What peak memory footprint in megabytes did SquareCB and NeuralUCB reach on an identical workload in a common hardware benchmark?|No paired peak memory figures for the same benchmark. An oracle complexity statement does not give a measured footprint.

@@ -1,0 +1,26 @@
+{
+  "papers": 12,
+  "pages": 136,
+  "blocks": {
+    "abstract": 23,
+    "text": 1222
+  },
+  "questions": 16,
+  "clusters": {
+    "fairness": 4,
+    "label_noise": 4,
+    "federated_optimization": 4,
+    "contextual_bandits": 4
+  },
+  "kinds": {
+    "survey": 4,
+    "comparison": 4,
+    "conflict": 2,
+    "unanswerable": 4,
+    "numeric": 2
+  },
+  "exact_pdf_sentences": 28,
+  "papers_sha256": "c219e6883224c4fbff39697646573fa15e9f26457728a96178879aa9e572d2c1",
+  "questions_sha256": "f0ffe0cf09d4a1b650cfa48573ff330a8652061aaf9300ea560e58aeb8cddf49",
+  "locator_sha256": "410c9cfba27e0e8491d21ee1c4da788a10df6b3fd90e00b956d74e21979ac392"
+}
