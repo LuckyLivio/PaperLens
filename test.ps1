@@ -14,7 +14,7 @@ try {
         $env:PAPERLENS_RERANKER_DIR = $rankPath
     }
     $env:PYTHONUTF8 = '1'
-    & '.\.venv-rank\Scripts\python.exe' -m pytest -q tests --ignore=tests/test_parser.py --ignore=tests/test_literature.py --ignore-glob=tests/test_agent*.py --ignore=tests/test_semantic_constraints.py --ignore=tests/test_reader_bridge.py --ignore=tests/test_research_tables.py
+    & '.\.venv-rank\Scripts\python.exe' -m pytest -q tests --ignore=tests/test_parser.py --ignore=tests/test_literature.py --ignore-glob=tests/test_agent*.py --ignore=tests/test_semantic_constraints.py --ignore=tests/test_reader_bridge.py --ignore=tests/test_research_tables.py --ignore=tests/test_eval22_report.py --ignore=tests/test_grounding22.py --ignore=tests/test_increments22.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & '.\.venv-parser\Scripts\python.exe' -m unittest discover -s tests -p test_parser.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

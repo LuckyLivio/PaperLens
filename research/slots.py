@@ -13,7 +13,7 @@ IGNORE = STOP | set(
     "study studies work articles results three compare their which while both describe reported each respectively different same these those provide papers following among there across based main would could first second given findings identify outline authors examples please list evidence research common explain briefly summarize according show versus between distinctions found support".split()
 )
 QUANT = re.compile(
-    r"\b(?:quantit\w*|how (?:much|many|long|fast)|what (?:figures|amount|values|percent\w*)|numeric\w*|measure\w*|speedup\w*|costs?|faster|rates?|ratios?|number|sizes?|percent\w*|scores?|speed)\b|多少|几倍|数值",
+    r"\b(?:quantit\w*|how (?:much|many|long|fast)|what (?:figures|amount|values|percent\w*)|numeric\w*|measure\w*|speedup\w*|costs?|faster|rates?|ratios?|number|counts?|sizes?|lengths?|windows?|epochs?|dimensions?|durations?|percent\w*|scores?|speed)\b|多少|几倍|数值",
     re.I,
 )
 UNIT = re.compile(
@@ -48,6 +48,16 @@ def plan(topic, queries=()):
     for part in dims:
         if not any(terms(part) == terms(p) for p in used):
             used.append(part)
+    # Elliptical comparisons share the requested field across the named entities.
+    parts = intent.names(topic)
+    if len(parts) >= 2 and QUANT.search(topic):
+        frame = en
+        for name in parts:
+            frame = re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", " ", frame)
+        fields = [w for w in re.findall(r"[\w.+-]+", frame) if terms(w)]
+        if fields:
+            shared = " ".join(dict.fromkeys(fields))[:130]
+            used = list(dict.fromkeys([name + " " + shared for name in parts[:3]] + used))[:6]
     return dict(
         question=topic,
         search=en,
@@ -74,7 +84,7 @@ def shortfall(plan, rows):
     content = semantics.canonical(" ".join(e["text"] for e in rows))
     if not rows:
         return ["没有可定位的证据"]
-    missing = []
+    missing = sorted(semantics.devices(query) - semantics.devices(content))
     if (
         plan["numeric"]
         or plan["units"]
@@ -87,9 +97,11 @@ def shortfall(plan, rows):
                 r"(?<![\w.])" + re.escape(semantics.canonical(condition)) + r"(?!\w|\.\d)", content
             ):
                 missing.append(condition)
-        for device in sorted(semantics.devices(query) - semantics.devices(content)):
-            missing.append(device)
     return list(dict.fromkeys(missing))
+
+
+def measurement(t):
+    return bool(re.search(r"(?<![\w\[])(?!(?:19|20)\d\d\b)\d+(?:\.\d+|%|[×x]|\b)", t))
 
 
 def select(plan, papers, ordered, limit=12, *, cross=False, omit=(), focus=()):
@@ -147,7 +159,7 @@ def select(plan, papers, ordered, limit=12, *, cross=False, omit=(), focus=()):
             prior = 3 / (1 + pos[eid] / 8) + 1.8 / (1 + dense[eid] / 8)
             related = [2.6 / (1 + r[eid] / 5) if eid in r else 0.0 for r in slotrank]
             value = prior + max(related) + 0.15 * sum(related)
-            if plan["numeric"] and re.search(r"\d(?:\.\d+|%|[×x]|\s*[a-z]{2})", e["text"], re.I):
+            if plan["numeric"] and measurement(e["text"]):
                 value += 0.95
             if plan["challenge"] and semantics.NEG.search(e["text"]):
                 value += 0.45

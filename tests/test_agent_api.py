@@ -271,3 +271,38 @@ def test_live_cross_paper_edit_and_reuse(api):
     assert again["budget"]["tokens"] == 0
     assert find(again)["text"] == edited_text and find(again)["status"] == "conflict"
     assert find(again)["version"] == current["version"]
+
+
+def test_incompatible_writing_modes(api):
+    route = new(api)
+    for payload in ({"quality": True}, {"quality": True, "generative": True, "review": True}):
+        assert api.post(route + "/run", json=payload).status_code == 422
+
+
+@pytest.mark.skipif(os.getenv("PAPERLENS_SYNTHESIS_E2E") != "1", reason="requires local Qwen, NLI and PDF inputs")
+def test_live_atomic_edit_reuse_and_delete(api):
+    route = new(api, "How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?")
+    for name in ("BLEURT.pdf", "COMET.pdf"):
+        upload(api, route, name)
+    settings = {"ranker": "paperrank", "generative": True, "quality": True}
+    api.post(route + "/run", json=settings).raise_for_status()
+    first = wait(api, route)
+    assert first["budget"]["completion_tokens"] and first["coverage"]["sources"] == 2
+    rows = [r for r in first["insights"] if r["origin"] == "model"]
+    assert rows and all(len(r["dependencies"]) == len(r["evidence_ids"]) == 1 for r in rows)
+    atom = rows[0]
+    changed = api.patch(route + "/insights/" + atom["id"],
+                        json={"text": atom["text"] + " Performance increased by 124566%."}).raise_for_status().json()
+    assert next(r for r in changed["insights"] if r["id"] == atom["id"])["status"] != "supported"
+    assert changed["coverage"]["supported"] < first["coverage"]["supported"]
+    api.post(route + "/run", json=settings).raise_for_status()
+    second = wait(api, route)
+    assert second["budget"]["tokens"] == 0
+    assert next(r for r in second["insights"] if r["id"] == atom["id"])["status"] != "supported"
+    old = api.get(route + "/revisions/" + first["run_id"]).raise_for_status().json()
+    assert next(r for r in old["insights"] if r["id"] == atom["id"])["text"] == atom["text"]
+    pid = atom["dependencies"][0]
+    removed = api.delete(route + "/papers/" + pid).raise_for_status().json()
+    assert all(pid not in r["dependencies"] for r in removed["insights"])
+    assert all(pid != r["paper_id"] for r in removed["chosen_pointers"])
+    assert "rounds" not in removed and "coverage" not in removed

@@ -66,7 +66,11 @@ def evidence(s, index, pool):
                 for e in ranking.rank(d["query"], blocks, "bm25")[:4]:
                     if e["score"] > 0:
                         rows.setdefault(e["id"], e)
-        ordered = sorted(rows.values(), key=lambda r: -r.get("cosine", r.get("score", 0.0)))
+        # BM25 and cosine are on different scales. Preserve the per-paper order of
+        # PaperRank candidates, then supply additional lexical matches to the facet lists.
+        ordered = sorted(
+            rows.values(), key=lambda r: -r.get("cosine", -1.0) if spec["refocus"] else -r.get("score", 0.0)
+        )
         if retry:
             for e in s["evidence"]:
                 rows.setdefault(e["id"], e)
@@ -104,6 +108,12 @@ def as_extract(s):
     return s | dict(settings=s["settings"] | dict(generative=False))
 
 
+def intent_speed(topic):
+    from .intent import SPEED
+
+    return SPEED.search(topic)
+
+
 def analyze(s, online):
     # Aligned numeric comparisons keep the independently tested cell-level path.
     result = engine.analysis(as_extract(s)) if online else dict(analysis={})
@@ -112,7 +122,12 @@ def analyze(s, online):
         if calc:
             result["analysis"]["synthesis_plan"] = synthesis.analyze(s)
             return result | dict(table_mode=True, detail=f"同表对照 · {len(calc)} 个同条件量值")
-    if online and s["objectives"].get("devices") and synthesis.requirement(s["topic"], s["evidence"]):
+    if (
+        online
+        and s["objectives"].get("devices")
+        and intent_speed(s["topic"])
+        and synthesis.requirement(s["topic"], s["evidence"])
+    ):
         result["analysis"]["synthesis_plan"] = synthesis.analyze(s)
         return result | dict(table_mode=True, detail="设备或度量条件不齐，单列方法背景")
     b = dict(s["budget"])
@@ -143,7 +158,14 @@ def write(s, online):
     base = engine.writing(as_extract(s)) if online else {}
     b = dict(s["budget"])
     previous = [] if s["settings"].get("full") and not b["retries"] else s["insights"]
-    items, warnings = facts.draft(s["slot_plan"], s["phase"]["ledger"], b, s["local_name"], previous)
+    items, warnings = facts.draft(
+        s["slot_plan"],
+        s["phase"]["ledger"],
+        b,
+        s["local_name"],
+        previous,
+        style="aligned" if s["method"] == "aligned" else "brief",
+    )
     return base | dict(
         insights=items,
         budget=b,
@@ -177,7 +199,7 @@ def check(s, online):
     )
 
 
-def route(s):
+def route(s, project=True):
     if s["table_mode"]:
         return engine.supervisor(s)
     b = dict(s["budget"])
@@ -189,7 +211,7 @@ def route(s):
         and settings["adaptive"]
         and b["retries"] == 0
         and b["tokens"] <= 6800
-        and b["calls"] + len(s["papers"]) + 12 <= b["max_calls"]
+        and b["calls"] + (len(s["papers"]) if project else 1) + 12 <= b["max_calls"]
     ):
         b["retries"] += 1
         # Externally submitted queries only use the user's own topic and its search terms.
@@ -256,7 +278,7 @@ def workflow(saver=None, index=None, *, pool=None, events=None):
     add("analysis_agent", lambda s: analyze(s, online))
     add("writing", lambda s: write(s, online))
     add("verification", lambda s: check(s, online))
-    add("supervisor", route)
+    add("supervisor", lambda s: route(s, project=online))
     add("visualization", lambda s: finish(s, online))
     path = [
         START,

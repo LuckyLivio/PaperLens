@@ -79,7 +79,7 @@ def develop():
     p.add_argument(
         "arms",
         nargs="+",
-        choices=["v21", "single", "fixed", "full", "global", "no_plan", "no_semantic", "nli"],
+        choices=["v21", "single", "fixed", "full", "global", "no_plan", "no_semantic", "nli", "aligned"],
     )
     args = p.parse_args()
     assert args.name.isalnum()
