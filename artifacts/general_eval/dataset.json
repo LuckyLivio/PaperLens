@@ -1,0 +1,121 @@
+{
+  "dev": {
+    "blocks": {
+      "abstract": 67,
+      "text": 44
+    },
+    "cited_papers_per_question": {
+      "0": 2,
+      "2": 8,
+      "3": 2
+    },
+    "clusters": {
+      "conformal": 4,
+      "pruning": 4,
+      "robotics": 4
+    },
+    "domains": {
+      "machine_learning": 8,
+      "robotics": 4
+    },
+    "kinds": {
+      "comparison": 3,
+      "conflict": 2,
+      "fact": 2,
+      "numeric": 1,
+      "survey": 2,
+      "unanswerable": 2
+    },
+    "layouts": {
+      "appendix": 9,
+      "figure": 9,
+      "long": 9,
+      "table": 8,
+      "two-column": 9
+    },
+    "papers": 9,
+    "questions": 12,
+    "reference_facts": {
+      "abstract": 22,
+      "text": 1
+    },
+    "years": {
+      "2023": 9
+    }
+  },
+  "sha256": {
+    "dev.jsonl": "fc3f56cef0deda3d4e61f4f2304101df6cec3648036d9d782ab1936e4b476af7",
+    "dev_papers.jsonl": "ee15e3c81cf0a6ef568e10f6d7d73634529fedf01e0e8d137086cf5ad25c275e",
+    "scholar_cs.jsonl": "3dbf05410c8f4d8301ee2b92f8afd32bef64023a0295afa4e59d04136b0056cf",
+    "test.jsonl": "5df97cbd3e4ae2a64d0dd4c3df414543ab736b89e31e8de0077020cfdded21cf",
+    "test_papers.jsonl": "a5b32c2cc83e0e3da898bccc04aadbd2433d652a4349dbae4e55037593f95a47"
+  },
+  "test": {
+    "blocks": {
+      "abstract": 216,
+      "text": 349
+    },
+    "cited_papers_per_question": {
+      "0": 10,
+      "2": 38,
+      "3": 12
+    },
+    "clusters": {
+      "astronomy": 4,
+      "database": 4,
+      "detection": 4,
+      "gnn": 4,
+      "grammar": 4,
+      "parallel": 4,
+      "pde": 4,
+      "retrieval": 4,
+      "segmentation": 4,
+      "sound": 4,
+      "speech": 4,
+      "storage": 4,
+      "summary": 4,
+      "translation": 4,
+      "vision-transformers": 4
+    },
+    "domains": {
+      "acoustics": 8,
+      "astronomy": 4,
+      "computer_vision": 12,
+      "machine_learning": 4,
+      "natural_language_processing": 16,
+      "scientific_computing": 4,
+      "systems_databases": 12
+    },
+    "kinds": {
+      "comparison": 13,
+      "conflict": 7,
+      "fact": 11,
+      "numeric": 7,
+      "survey": 12,
+      "unanswerable": 10
+    },
+    "layouts": {
+      "appendix": 24,
+      "figure": 39,
+      "long": 18,
+      "table": 31,
+      "two-column": 33
+    },
+    "papers": 45,
+    "questions": 60,
+    "reference_facts": {
+      "abstract": 97,
+      "text": 34
+    },
+    "years": {
+      "2017": 1,
+      "2018": 2,
+      "2020": 1,
+      "2021": 5,
+      "2023": 27,
+      "2024": 5,
+      "2025": 2,
+      "2026": 2
+    }
+  }
+}
