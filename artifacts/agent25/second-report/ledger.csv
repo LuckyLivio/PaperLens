@@ -1,0 +1,4 @@
+﻿arm,questions,calls,seconds,mean,median,p95,shared_seconds,model_seconds,load,gpu_sample_MiB,tokens,input,output,reasoning,final_channel,editor_labels,generated_stages,truncated,length_questions,empty_output,with_assertions,no_assertions,claims,verified_model,answer_tokens,template_drift,source_drafts,notices
+layer,12,59,162.789,13.566,12.458,23.436,20.436,128.292,6.875,13411,204611,191310,13301,3048,9655,419,59,0,0,0,8,4,23,19,4220,0,85,0
+old-check,12,59,157.145,13.095,12.455,20.911,20.436,128.292,6.875,13411,204611,191310,13301,3048,9655,419,59,0,0,0,8,4,23,19,4220,0,85,0
+joint,12,32,125.483,10.457,9.909,18.204,20.436,103.417,0,13419,172215,161958,10257,3638,6299,295,32,0,0,0,8,4,14,14,2856,0,61,0

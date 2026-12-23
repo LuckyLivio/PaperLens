@@ -1,0 +1,2190 @@
+{
+  "split": "dev",
+  "question": "Does this paper's cited passage support the proposed statement?",
+  "labels": "AI-assisted development annotations",
+  "source_sha256": {
+    "research.strong_answer": "eb03f470fa8565769775ee17e0b7f7ffe0083e84d22b43e696887d685ae6cfe6",
+    "research.strong_read": "0ab8eecc92f57153d850f441dda960ebd33f1d696afccf2bcd06dbce536d78a1",
+    "research.compose25": "19998edf55e3e796d5e04d0d5a9242d937681066fa7eef89f458317d51ea35bc",
+    "research.strong_runtime": "9eba955d5c1b7db58a65bedf2e3990dff956eab10b044bca2ae986e889a7b673",
+    "research.semantics": "04f78dc46600ac7c53ce62068c105eeca00ae8748696ec6f8b5ec45762993658",
+    "research.strong_verify": "f08f5353effe3ed78c6b5af41eba6ca788aabfa8a80eb6429e026fd14ab576f5",
+    "research.referee25": "90bdab76309f185952f06597724d83d0eb0d25e2131fcb8512add55ef3f962f5"
+  },
+  "nli_model": "nli-deberta-v3-small-fa2804872c3b4bd748f38c0185cc85775361e735",
+  "editor_model": "gpt-oss-20b-MXFP4",
+  "timings": "v24 includes initial NLI load; v25 reuses the same loaded weights",
+  "seconds": 25.92797480000081,
+  "summary": {
+    "v24": {
+      "n": 30,
+      "n_supported": 15,
+      "exact": 21,
+      "by_expected_then_observed": {
+        "supported": {
+          "supported": 12,
+          "insufficient": 3,
+          "conflict": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "insufficient": 6,
+          "conflict": 0
+        },
+        "conflict": {
+          "supported": 0,
+          "insufficient": 6,
+          "conflict": 3
+        }
+      },
+      "false_accept": [],
+      "false_reject": [
+        19,
+        27,
+        29
+      ],
+      "binary_correct": 27,
+      "pairs": 15,
+      "both_binary_correct": 12,
+      "missing_nli": [],
+      "batch_seconds": 4.256396900000254
+    },
+    "v25": {
+      "n": 30,
+      "n_supported": 15,
+      "exact": 23,
+      "by_expected_then_observed": {
+        "supported": {
+          "supported": 13,
+          "insufficient": 2,
+          "conflict": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "insufficient": 6,
+          "conflict": 0
+        },
+        "conflict": {
+          "supported": 0,
+          "insufficient": 5,
+          "conflict": 4
+        }
+      },
+      "false_accept": [],
+      "false_reject": [
+        19,
+        27
+      ],
+      "binary_correct": 28,
+      "pairs": 15,
+      "both_binary_correct": 13,
+      "missing_nli": [],
+      "batch_seconds": 0.3451151999979629
+    }
+  },
+  "audit": {
+    "classes": {
+      "supported": 15,
+      "conflict": 9,
+      "insufficient": 6
+    },
+    "kinds": {
+      "attribution": 2,
+      "unsupported": 1,
+      "scope": 1,
+      "negation": 1,
+      "variant": 1,
+      "dataset": 1,
+      "table_column": 1,
+      "incomparable": 1,
+      "numeric": 1,
+      "causality": 1,
+      "partial": 2,
+      "units": 1,
+      "necessity": 1
+    },
+    "pairs_sha256": "55bc2e6e9d64a1a581ec3786b482e645e224d9f296f88a480c4b56931fb4972b",
+    "papers_sha256": "32a7e4215d5cc98096ef90fe1e250e46b98cdd053857732b66a6d5c5f9127f89",
+    "script_sha256": "f78facd7f0131776ee7094d9ca2e35dd601315d7193488a856666c0b0e12ca15",
+    "locations": [
+      {
+        "lines": [
+          1,
+          2
+        ],
+        "paper_id": "bu24a",
+        "block": 13,
+        "page": 2,
+        "start": 1058,
+        "end": 1717,
+        "premise_sha256": "8c7a266f31dd7df7f1fd73129c8b9159859f1515d11205345be0e531f7c00163"
+      },
+      {
+        "lines": [
+          3,
+          4
+        ],
+        "paper_id": "bu24a",
+        "block": 101,
+        "page": 9,
+        "start": 819,
+        "end": 937,
+        "premise_sha256": "2b9e1ecba5cb3c017cacc2a6fc532be07c3a768aafe8e4f7de7929d8429dd486"
+      },
+      {
+        "lines": [
+          5,
+          6
+        ],
+        "paper_id": "fuchsgruber24a",
+        "block": 30,
+        "page": 3,
+        "start": 3994,
+        "end": 4688,
+        "premise_sha256": "09f69f2622d282f1134f994bed727826bfb3667d592e8a64218aca44bfd97c79"
+      },
+      {
+        "lines": [
+          7,
+          8
+        ],
+        "paper_id": "fuchsgruber24a",
+        "block": 44,
+        "page": 4,
+        "start": 4071,
+        "end": 4628,
+        "premise_sha256": "2c14719c7c6e75ebd50c37474d24ffdf49e68eab95950ec16591d63ab0196957"
+      },
+      {
+        "lines": [
+          9,
+          10
+        ],
+        "paper_id": "ma24r",
+        "block": 33,
+        "page": 4,
+        "start": 316,
+        "end": 704,
+        "premise_sha256": "4f1de69cce6ecb20810dbc3b372ad215eb6e62ba5715f6eab8572214b39ac934"
+      },
+      {
+        "lines": [
+          11,
+          12
+        ],
+        "paper_id": "ma24r",
+        "block": 71,
+        "page": 7,
+        "start": 2548,
+        "end": 2987,
+        "premise_sha256": "ea5173d8922ba22eba60c5f63652e34ef6aa3122078629c0625c52bb86983cd3"
+      },
+      {
+        "lines": [
+          13,
+          14
+        ],
+        "paper_id": "moon24a",
+        "block": 40,
+        "page": 5,
+        "start": 78,
+        "end": 740,
+        "premise_sha256": "a41a9026934573b23012151598ef45f70a3760c9882c91878c592b0bbc8d6933"
+      },
+      {
+        "lines": [
+          15,
+          16
+        ],
+        "paper_id": "moon24a",
+        "block": 71,
+        "page": 8,
+        "start": 430,
+        "end": 704,
+        "premise_sha256": "70f9b1945f0593d89063e93f0ff0dbe2b18d5871254bc0bb0e6ba1268e955f47"
+      },
+      {
+        "lines": [
+          17,
+          18
+        ],
+        "paper_id": "tang24f",
+        "block": 87,
+        "page": 7,
+        "start": 3709,
+        "end": 4160,
+        "premise_sha256": "accc0a6c915736faeb078a011a765719581d407d70c6934a13099111a684b84a"
+      },
+      {
+        "lines": [
+          19,
+          20
+        ],
+        "paper_id": "tang24f",
+        "block": 94,
+        "page": 8,
+        "start": 1855,
+        "end": 2441,
+        "premise_sha256": "72850a3404467d3e9bde414aa8bf91feba53fb223a7fe09819710c10216914fe"
+      },
+      {
+        "lines": [
+          21,
+          22
+        ],
+        "paper_id": "lin24t",
+        "block": 46,
+        "page": 4,
+        "start": 4391,
+        "end": 4984,
+        "premise_sha256": "97d4bbdcb4727341c6185d03f52f784619fedc88f91f7efe0ee433df8443cdff"
+      },
+      {
+        "lines": [
+          23,
+          24
+        ],
+        "paper_id": "lin24t",
+        "block": 59,
+        "page": 5,
+        "start": 4447,
+        "end": 5040,
+        "premise_sha256": "614f2647cea39e1ec6b7f4a631e4779eb3daa577f8e57eca663daf63b7abc128"
+      },
+      {
+        "lines": [
+          25,
+          26
+        ],
+        "paper_id": "lin24t",
+        "block": 96,
+        "page": 12,
+        "start": 486,
+        "end": 695,
+        "premise_sha256": "07fe25011aafad09250b25620442af6cc6091ba02f8efe13dc2903894fd4f9cf"
+      },
+      {
+        "lines": [
+          27,
+          28
+        ],
+        "paper_id": "wang24cg",
+        "block": 77,
+        "page": 6,
+        "start": 2016,
+        "end": 2497,
+        "premise_sha256": "5bddaa198a72b46bfefe2200af5616f2b0167d73df65d8b811208c0e9861eb5f"
+      },
+      {
+        "lines": [
+          29,
+          30
+        ],
+        "paper_id": "wang24cg",
+        "block": 89,
+        "page": 7,
+        "start": 1594,
+        "end": 1885,
+        "premise_sha256": "f42aae78196ef03f41cc65d53364ce9559165c6f2c952d5e3a42636305551113"
+      }
+    ]
+  },
+  "papers": [
+    {
+      "id": "bu24a",
+      "title": "Provably Neural Active Learning Succeeds via Prioritizing Perplexing Samples"
+    },
+    {
+      "id": "fuchsgruber24a",
+      "title": "Uncertainty for Active Learning on Graphs"
+    },
+    {
+      "id": "ma24r",
+      "title": "The Surprising Effectiveness of Skip-Tuning in Diffusion Sampling"
+    },
+    {
+      "id": "moon24a",
+      "title": "A Simple Early Exiting Framework for Accelerated Sampling in Diffusion Models"
+    },
+    {
+      "id": "tang24f",
+      "title": "Accelerating Parallel Sampling of Diffusion Models"
+    },
+    {
+      "id": "lin24t",
+      "title": "Distributionally Robust Data Valuation"
+    },
+    {
+      "id": "wang24cg",
+      "title": "Rethinking Data Shapley for Data Selection Tasks: Misleads and Merits"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "f48beee7552afb87ac230774",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 2,
+      "text": "Under our data model, we reformulate two representative NAL algorithms, i.e., Uncertainty Sampling and Diversity Sampling, in a pool-based setting, corresponding to two query criteria, respectively. Both are built upon a two-layer ReLU convolutional neural network, and trained by gradient descent. In accordance with the principle of each approach family (Takezoe et al., 2023), the proposed Uncertainty Sampling queries based on the lowest confidence (Lewis and Catlett, 1994), and Diversity Sampling queries based on the largest distance between feature representations of unlabeled samples in the pool and those of labeled data (Sener and Savarese, 2018).",
+      "kind": "text"
+    },
+    {
+      "id": "a60daa65e7ff748b03aed697",
+      "paper_id": "bu24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 9,
+      "text": "All the data points are generated beforehand and shared by all the algorithms, thus the results are fairly comparable.",
+      "kind": "text"
+    },
+    {
+      "id": "982938b5c506e741b713663c",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 3,
+      "text": "The APPNP model (Klicpera et al., 2018) first transforms the nodes features independently and then diffuses predictions according to approximate Personalized Page Rank (PPR) scores. Bayesian approaches model the posterior distribution over the model parameters. Ensembles (Lakshminarayanan et al., 2017) fall into this category. They approximate the posterior over model parameters through a collection of independently trained models. Monte Carlo Dropout (MC-Dropout) (Gal & Ghahramani, 2016) instead emulates a distribution over model parameters by applying dropout at inference time. DropEdge (Rong et al., 2020) proposed to additionally drop edges to reduce over-fitting and over-smoothing.",
+      "kind": "text"
+    },
+    {
+      "id": "763323bd81eef3ead342f940",
+      "paper_id": "fuchsgruber24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 4,
+      "text": "Observations: Figure 2 shows that only GEEM identifies a training set that is significantly more informative than random sampling. The performance of GEEM, however, comes at a high computational cost, as it requires training O(nC) models in each acquisition which makes it intractable for larger datasets and models beyond SGC. Structural Coreset strategies work well on both co-purchase networks but do not show strong results on other graphs. This highlights a notable gap between many commonly used acquisition functions and a potential optimal strategy.",
+      "kind": "text"
+    },
+    {
+      "id": "61c3ae2cdc364a2f16e69276",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 4,
+      "text": "Remark 3.2 (Beyond existing architecture). The modified skip coefficient cannot be absorbed into existing model parameters, due to the placement of the input within the group normalization1, SiLU activation function, and convolution function in the forward function. The nonlinearity of the SiLU activation prevents the study of the skip coefficient value within the convolution function.",
+      "kind": "text"
+    },
+    {
+      "id": "2b82b599c4412199f4080a15",
+      "paper_id": "ma24r",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 7,
+      "text": "Table 10 compares the impact of different time-dependent ρ orders on sampling performance. The EDM model favors the decreasing ρ order, resulting in a smaller skip coefficient at time T (allowing less noise to pass through) and a larger skip coefficient at time 0 (yielding increasingly clean images). Conversely, the LDM and UViT models prefer the increasing ρ order, indicating a reversed preference for time-dependent skip coefficients.",
+      "kind": "text"
+    },
+    {
+      "id": "543fcb7b3646c9452c454a55",
+      "paper_id": "moon24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 5,
+      "text": "4. Experiments 4.1. Experimental Setting Experimental Details. Throughout the experiments, we use DiT (Peebles & Xie, 2022) and U-ViT (Bao et al., 2022), the two representative diffusion models. We employ three pre-trained models: (1) DiT XL/2 trained on ImageNet (Krizhevsky et al., 2017) with the resolution of 256 × 256; (2) U-ViT-S/4 trained on CelebA (Liu et al., 2015) with the resolution of 64 × 64; (3) PixArt-α-SAM- 256 trained on SAM dataset (Kirillov et al., 2023). For the fine-tuning step in both DiT and U-ViT experiments, we employ a hybrid loss (Nichol & Dhariwal, 2021) with a reweighted time coefficient and linear schedule for injecting noise.",
+      "kind": "text"
+    },
+    {
+      "id": "b94199d8c4d58935aa0d11a0",
+      "paper_id": "moon24a",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 8,
+      "text": "Table 3. FID score on CelebA dataset with U-ViT backbone across ablated dropping schedules. In both DPM-25 and DPM- 50, schedule-1 exhibits the best performance. Methods DPM-25 DPM-50 Schedule-1 2.116 2.144 Schedule-2 2.456 2.28 Schedule-3 2.173 3.128 Schedule-4 2.966 3.253",
+      "kind": "text"
+    },
+    {
+      "id": "159a0bc05c7fbbb0ca8dcc63",
+      "paper_id": "tang24f",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 7,
+      "text": "In our SD experiments, we used 16-bit precision instead of the 32-bit used in (Shih et al., 2023), which made our measured wall-clock time significantly faster. Remark 5.3. A key advantage of parallel sampling over other acceleration methods is its ability to produce images that are (almost) identical to those from sequential sampling. Theorem 2.2 provides a guarantee for this assertion. For real examples on this point, please refer to Appendix D.",
+      "kind": "text"
+    },
+    {
+      "id": "2e20c0fb14ef99caad32f62a",
+      "paper_id": "tang24f",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 8,
+      "text": "Results. As depicted in Figure 4, the relationship between the increase in window size and the reduction in inference steps is not proportional. For instance, with SD, at w = 10, ParaTAA needs 25 steps to achieve the desired CS level, which is 4x fewer than that of sequential sampling. However, when we double the computation by setting w = 20, the inference steps reduce only marginally to 21. This implies that users should select a window size that balances convergence speed and computational effort to optimize wall-clock time speedup. 5.3. Initialization from Existing Trajectory",
+      "kind": "text"
+    },
+    {
+      "id": "01f7317cc149b117b6f40c86",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 4,
+      "text": "We validate Theorem 3.3 on a real-world dataset (i.e., HOUSING in Sec. 5). For only the purpose of this empirical validation, we assume a very large dataset (the sampling distribution P) to implement DRGE ˆR(f, Q) (details in Appendix A). Model deviation computation is in Sec. 3.3. Fig. 1 shows that, under varying ε, the change in DRGE (y-axis) decreases when model deviation (xaxis) decreases. The slope of the linear regression of ˆR(fS, Q) −ˆR(fS∪{i}, Q) on log-scaled ∥fS −fS∪{i}∥H decreases when ε decreases. This aligns with our analysis as κn in Equ. (4) will decrease as ε decreases.",
+      "kind": "text"
+    },
+    {
+      "id": "7759f91cefb00f412c1a6e33",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 5,
+      "text": "The proof is in Appendix C. Theorem 3.5 bounds the approximation error from using Θ0 (instead of Θ) for computing model deviation, via the product of a constant C, number of layers, and εk. Note that εk decreases as dm increases, so for a sufficiently high dm, the approximation error from using Θ0 is (boundedly) small. Importantly, utilizing Θ0 for computing model deviation implies a training-free approach since only the gradients of the model parameters at initialization are needed. This is desirable since most data valuation approaches need a large number of full training of NN (e.g.,",
+      "kind": "text"
+    },
+    {
+      "id": "95395816e91db6d66c73c6ee",
+      "paper_id": "lin24t",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 12,
+      "text": "Computational resource. All the experiments have been run on a server with Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz processor, 256GB RAM, and 4 NVIDIA GeForce RTX 3080s. A.2. Discussion on the Definition of Q",
+      "kind": "text"
+    },
+    {
+      "id": "ff048b6d9096a7b5c3a8dfae",
+      "paper_id": "wang24cg",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 6,
+      "text": "Remark 7 (High Fitting Residuals and Data Shapley’s Effectiveness). Theorem 6 suggests that being a MTM function is a sufficient, but not a necessary condition, for v to be Shapley-effective. Consequently, in the cases with high fitting residuals, Data Shapley may still be effective in data selection tasks. Indeed, our experiments in Section 6.2 show that when ̄Rv is large, data selection performance tends to exhibit significant variance, making its predictability challenging.",
+      "kind": "text"
+    },
+    {
+      "id": "e85309effeabb2777a5f3f3d",
+      "paper_id": "wang24cg",
+      "version": 1,
+      "publisher_excerpt": true,
+      "page": 7,
+      "text": "Following Ghorbani & Zou (2019); Kwon & Zou (2022), we use logistic regression as the learning algorithm here in the main paper. Additional results with neural networks and detailed experiment settings are deferred to Appendix C. 6.1. When does Data Shapley work well/bad for data selection?",
+      "kind": "text"
+    }
+  ],
+  "review": [
+    {
+      "pair": 1,
+      "seconds": 1.010698300000513,
+      "usage": {
+        "input": 597,
+        "output": 119,
+        "final_tokens": 9,
+        "seconds": 1.0,
+        "load_seconds": 6.609,
+        "reasoning_tokens": 100,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "bu24a"
+            ],
+            "input": 597,
+            "output": 119,
+            "final_tokens": 9,
+            "seconds": 1.0,
+            "finish": "stop",
+            "template_tokens": 597,
+            "output_limit": 2560,
+            "load_seconds": 6.609,
+            "decode_tps": 170.4692382480963,
+            "prompt_tps": 1926.4092312755924,
+            "reasoning_separated": true,
+            "reasoning_tokens": 100
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 170.4692382480963,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 2,
+      "seconds": 0.7465091000012762,
+      "usage": {
+        "input": 364,
+        "output": 107,
+        "final_tokens": 9,
+        "seconds": 0.75,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 88,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "bu24a"
+            ],
+            "input": 364,
+            "output": 107,
+            "final_tokens": 9,
+            "seconds": 0.75,
+            "finish": "stop",
+            "template_tokens": 364,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 174.19512812380344,
+            "prompt_tps": 2851.1451577529215,
+            "reasoning_separated": true,
+            "reasoning_tokens": 88
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 174.19512812380344,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 3,
+      "seconds": 0.8156597000015609,
+      "usage": {
+        "input": 600,
+        "output": 114,
+        "final_tokens": 9,
+        "seconds": 0.812,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 95,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "fuchsgruber24a"
+            ],
+            "input": 600,
+            "output": 114,
+            "final_tokens": 9,
+            "seconds": 0.812,
+            "finish": "stop",
+            "template_tokens": 600,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 170.68326171181718,
+            "prompt_tps": 4144.934544575317,
+            "reasoning_separated": true,
+            "reasoning_tokens": 95
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 170.68326171181718,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 4,
+      "seconds": 0.8024436000014248,
+      "usage": {
+        "input": 538,
+        "output": 112,
+        "final_tokens": 9,
+        "seconds": 0.797,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 93,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "fuchsgruber24a"
+            ],
+            "input": 538,
+            "output": 112,
+            "final_tokens": 9,
+            "seconds": 0.797,
+            "finish": "stop",
+            "template_tokens": 538,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 170.71906562840763,
+            "prompt_tps": 3817.335528183005,
+            "reasoning_separated": true,
+            "reasoning_tokens": 93
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 170.71906562840763,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 5,
+      "seconds": 0.5422289000016463,
+      "usage": {
+        "input": 460,
+        "output": 68,
+        "final_tokens": 9,
+        "seconds": 0.547,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 49,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "ma24r"
+            ],
+            "input": 460,
+            "output": 68,
+            "final_tokens": 9,
+            "seconds": 0.547,
+            "finish": "stop",
+            "template_tokens": 460,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 169.5198287596715,
+            "prompt_tps": 3366.1163798150096,
+            "reasoning_separated": true,
+            "reasoning_tokens": 49
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 169.5198287596715,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 6,
+      "seconds": 0.7206239000006462,
+      "usage": {
+        "input": 491,
+        "output": 99,
+        "final_tokens": 9,
+        "seconds": 0.719,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 80,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "ma24r"
+            ],
+            "input": 491,
+            "output": 99,
+            "final_tokens": 9,
+            "seconds": 0.719,
+            "finish": "stop",
+            "template_tokens": 491,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 170.3074222755157,
+            "prompt_tps": 3658.3366861877303,
+            "reasoning_separated": true,
+            "reasoning_tokens": 80
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 170.3074222755157,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 7,
+      "seconds": 0.8409633999981452,
+      "usage": {
+        "input": 749,
+        "output": 111,
+        "final_tokens": 9,
+        "seconds": 0.844,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 92,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "moon24a"
+            ],
+            "input": 749,
+            "output": 111,
+            "final_tokens": 9,
+            "seconds": 0.844,
+            "finish": "stop",
+            "template_tokens": 749,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 169.20577883881765,
+            "prompt_tps": 4225.360058218579,
+            "reasoning_separated": true,
+            "reasoning_tokens": 92
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 169.20577883881765,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 8,
+      "seconds": 0.7359458999999333,
+      "usage": {
+        "input": 539,
+        "output": 100,
+        "final_tokens": 9,
+        "seconds": 0.734,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 81,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "moon24a"
+            ],
+            "input": 539,
+            "output": 100,
+            "final_tokens": 9,
+            "seconds": 0.734,
+            "finish": "stop",
+            "template_tokens": 539,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 171.34193619849356,
+            "prompt_tps": 3717.087568790257,
+            "reasoning_separated": true,
+            "reasoning_tokens": 81
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 171.34193619849356,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 9,
+      "seconds": 0.9177436999998463,
+      "usage": {
+        "input": 514,
+        "output": 129,
+        "final_tokens": 9,
+        "seconds": 0.922,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 110,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "tang24f"
+            ],
+            "input": 514,
+            "output": 129,
+            "final_tokens": 9,
+            "seconds": 0.922,
+            "finish": "stop",
+            "template_tokens": 514,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 167.92831560027813,
+            "prompt_tps": 3585.5295283005703,
+            "reasoning_separated": true,
+            "reasoning_tokens": 110
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 167.92831560027813,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 10,
+      "seconds": 0.660916000000725,
+      "usage": {
+        "input": 581,
+        "output": 88,
+        "final_tokens": 9,
+        "seconds": 0.656,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 69,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "tang24f"
+            ],
+            "input": 581,
+            "output": 88,
+            "final_tokens": 9,
+            "seconds": 0.656,
+            "finish": "stop",
+            "template_tokens": 581,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 171.9021066899558,
+            "prompt_tps": 4047.172899963081,
+            "reasoning_separated": true,
+            "reasoning_tokens": 69
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 171.9021066899558,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 11,
+      "seconds": 1.0010208999992756,
+      "usage": {
+        "input": 674,
+        "output": 143,
+        "final_tokens": 9,
+        "seconds": 1.0,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 124,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "lin24t"
+            ],
+            "input": 674,
+            "output": 143,
+            "final_tokens": 9,
+            "seconds": 1.0,
+            "finish": "stop",
+            "template_tokens": 674,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 169.72875671295162,
+            "prompt_tps": 4435.786397799218,
+            "reasoning_separated": true,
+            "reasoning_tokens": 124
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 169.72875671295162,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 12,
+      "seconds": 0.7066281999977946,
+      "usage": {
+        "input": 565,
+        "output": 93,
+        "final_tokens": 9,
+        "seconds": 0.703,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 74,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "lin24t"
+            ],
+            "input": 565,
+            "output": 93,
+            "final_tokens": 9,
+            "seconds": 0.703,
+            "finish": "stop",
+            "template_tokens": 565,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 167.95492965974523,
+            "prompt_tps": 3893.141868845907,
+            "reasoning_separated": true,
+            "reasoning_tokens": 74
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 167.95492965974523,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 13,
+      "seconds": 0.4740769999989425,
+      "usage": {
+        "input": 423,
+        "output": 53,
+        "final_tokens": 9,
+        "seconds": 0.469,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 34,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "lin24t"
+            ],
+            "input": 423,
+            "output": 53,
+            "final_tokens": 9,
+            "seconds": 0.469,
+            "finish": "stop",
+            "template_tokens": 423,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 158.92857688628357,
+            "prompt_tps": 3109.8825155494123,
+            "reasoning_separated": true,
+            "reasoning_tokens": 34
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 158.92857688628357,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 14,
+      "seconds": 0.9363273000017216,
+      "usage": {
+        "input": 548,
+        "output": 129,
+        "final_tokens": 9,
+        "seconds": 0.922,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 110,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "wang24cg"
+            ],
+            "input": 548,
+            "output": 129,
+            "final_tokens": 9,
+            "seconds": 0.922,
+            "finish": "stop",
+            "template_tokens": 548,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 165.92755447414575,
+            "prompt_tps": 3501.552695812194,
+            "reasoning_separated": true,
+            "reasoning_tokens": 110
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 165.92755447414575,
+        "finish": "stop"
+      },
+      "missing": []
+    },
+    {
+      "pair": 15,
+      "seconds": 0.8848591999994824,
+      "usage": {
+        "input": 475,
+        "output": 126,
+        "final_tokens": 9,
+        "seconds": 0.859,
+        "load_seconds": 0.0,
+        "reasoning_tokens": 107,
+        "stages": [
+          {
+            "name": "同源断言复读",
+            "effort": "low",
+            "papers": [
+              "wang24cg"
+            ],
+            "input": 475,
+            "output": 126,
+            "final_tokens": 9,
+            "seconds": 0.859,
+            "finish": "stop",
+            "template_tokens": 475,
+            "output_limit": 2560,
+            "load_seconds": 0.0,
+            "decode_tps": 173.54795893716454,
+            "prompt_tps": 3735.7745637008547,
+            "reasoning_separated": true,
+            "reasoning_tokens": 107
+          }
+        ],
+        "calls": 1,
+        "decode_tps": 173.54795893716454,
+        "finish": "stop"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "paper_id": "bu24a",
+      "block": 13,
+      "claim": "Diversity Sampling queries by the greatest feature-space distance from labeled examples.",
+      "kind": "attribution",
+      "expected": "supported",
+      "reason": "The pool-based setup assigns this distance criterion to Diversity Sampling.",
+      "line": 1,
+      "pair": 1,
+      "claim_id": "e60c07bd5a39ddc32647d596",
+      "evidence_id": "f48beee7552afb87ac230774",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Under our data model, we reformulate two representative NAL algorithms, i.e., Uncertainty Sampling and Diversity Sampling, in a pool-based setting, corresponding to two query criteria, respectively. Both are built upon a two-layer ReLU convolutional neural network, and trained by gradient descent. In accordance with the principle of each approach family (Takezoe et al., 2023), the proposed Uncertainty Sampling queries based on the lowest confidence (Lewis and Catlett, 1994), and Diversity Sampling queries based on the largest distance between feature representations of unlabeled samples in the pool and those of labeled data (Sener and Savarese, 2018)."
+        ],
+        "nli": 0.99456,
+        "contradiction": 0.00131,
+        "term_overlap": 0.75
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Under our data model, we reformulate two representative NAL algorithms, i.e., Uncertainty Sampling and Diversity Sampling, in a pool-based setting, corresponding to two query criteria, respectively. Both are built upon a two-layer ReLU convolutional neural network, and trained by gradient descent. In accordance with the principle of each approach family (Takezoe et al., 2023), the proposed Uncertainty Sampling queries based on the lowest confidence (Lewis and Catlett, 1994), and Diversity Sampling queries based on the largest distance between feature representations of unlabeled samples in the pool and those of labeled data (Sener and Savarese, 2018)."
+        ],
+        "nli": 0.99456,
+        "contradiction": 0.00131,
+        "term_overlap": 0.75,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.99456
+        }
+      }
+    },
+    {
+      "paper_id": "bu24a",
+      "block": 13,
+      "claim": "Uncertainty Sampling queries by the greatest feature-space distance from labeled examples.",
+      "kind": "attribution",
+      "expected": "conflict",
+      "reason": "The passage explicitly assigns lowest confidence to this strategy and feature distance to its counterpart.",
+      "line": 2,
+      "pair": 1,
+      "claim_id": "e8c1dea3ec742659d4e88a73",
+      "evidence_id": "f48beee7552afb87ac230774",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "Under our data model, we reformulate two representative NAL algorithms, i.e., Uncertainty Sampling and Diversity Sampling, in a pool-based setting, corresponding to two query criteria, respectively. Both are built upon a two-layer ReLU convolutional neural network, and trained by gradient descent. In accordance with the principle of each approach family (Takezoe et al., 2023), the proposed Uncertainty Sampling queries based on the lowest confidence (Lewis and Catlett, 1994), and Diversity Sampling queries based on the largest distance between feature representations of unlabeled samples in the pool and those of labeled data (Sener and Savarese, 2018)."
+        ],
+        "nli": 0.99449,
+        "contradiction": 0.00124,
+        "term_overlap": 0.75
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "Under our data model, we reformulate two representative NAL algorithms, i.e., Uncertainty Sampling and Diversity Sampling, in a pool-based setting, corresponding to two query criteria, respectively. Both are built upon a two-layer ReLU convolutional neural network, and trained by gradient descent. In accordance with the principle of each approach family (Takezoe et al., 2023), the proposed Uncertainty Sampling queries based on the lowest confidence (Lewis and Catlett, 1994), and Diversity Sampling queries based on the largest distance between feature representations of unlabeled samples in the pool and those of labeled data (Sener and Savarese, 2018)."
+        ],
+        "nli": 0.99449,
+        "contradiction": 0.00124,
+        "term_overlap": 0.75,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.99449
+        }
+      }
+    },
+    {
+      "paper_id": "bu24a",
+      "block": 101,
+      "claim": "The authors generated an independent test pool for each of ten evaluation seeds.",
+      "kind": "unsupported",
+      "expected": "insufficient",
+      "reason": "This passage does not describe seeds or the construction of test pools.",
+      "line": 3,
+      "pair": 2,
+      "claim_id": "49fcf30565649e29257db7f0",
+      "evidence_id": "a60daa65e7ff748b03aed697",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "All the data points are generated beforehand and shared by all the algorithms, thus the results are fairly comparable."
+        ],
+        "nli": 7e-05,
+        "contradiction": 0.0011,
+        "term_overlap": 0.1429
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "All the data points are generated beforehand and shared by all the algorithms, thus the results are fairly comparable."
+        ],
+        "nli": 7e-05,
+        "contradiction": 0.0011,
+        "term_overlap": 0.1429,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 7e-05
+        }
+      }
+    },
+    {
+      "paper_id": "bu24a",
+      "block": 101,
+      "claim": "All algorithms shared data generated in advance.",
+      "kind": "unsupported",
+      "expected": "supported",
+      "reason": "The same pre-generated points are explicitly shared across algorithms.",
+      "line": 4,
+      "pair": 2,
+      "claim_id": "0052dbd49ab989e604d05c2b",
+      "evidence_id": "a60daa65e7ff748b03aed697",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "All the data points are generated beforehand and shared by all the algorithms, thus the results are fairly comparable."
+        ],
+        "nli": 0.9935,
+        "contradiction": 0.00011,
+        "term_overlap": 0.8333
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "All the data points are generated beforehand and shared by all the algorithms, thus the results are fairly comparable."
+        ],
+        "nli": 0.9935,
+        "contradiction": 0.00011,
+        "term_overlap": 0.8333,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.9935
+        }
+      }
+    },
+    {
+      "paper_id": "fuchsgruber24a",
+      "block": 30,
+      "claim": "The ensemble approximates a posterior with independently trained models.",
+      "kind": "attribution",
+      "expected": "supported",
+      "reason": "The ensemble construction is explicit in this paragraph.",
+      "line": 5,
+      "pair": 3,
+      "claim_id": "830b6c64c6f394f5f64e4ada",
+      "evidence_id": "982938b5c506e741b713663c",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "The APPNP model (Klicpera et al., 2018) first transforms the nodes features independently and then diffuses predictions according to approximate Personalized Page Rank (PPR) scores. Bayesian approaches model the posterior distribution over the model parameters. Ensembles (Lakshminarayanan et al., 2017) fall into this category. They approximate the posterior over model parameters through a collection of independently trained models. Monte Carlo Dropout (MC-Dropout) (Gal & Ghahramani, 2016) instead emulates a distribution over model parameters by applying dropout at inference time. DropEdge (Rong et al., 2020) proposed to additionally drop edges to reduce over-fitting and over-smoothing."
+        ],
+        "nli": 0.98813,
+        "contradiction": 0.00403,
+        "term_overlap": 1.0
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "The APPNP model (Klicpera et al., 2018) first transforms the nodes features independently and then diffuses predictions according to approximate Personalized Page Rank (PPR) scores. Bayesian approaches model the posterior distribution over the model parameters. Ensembles (Lakshminarayanan et al., 2017) fall into this category. They approximate the posterior over model parameters through a collection of independently trained models. Monte Carlo Dropout (MC-Dropout) (Gal & Ghahramani, 2016) instead emulates a distribution over model parameters by applying dropout at inference time. DropEdge (Rong et al., 2020) proposed to additionally drop edges to reduce over-fitting and over-smoothing."
+        ],
+        "nli": 0.98813,
+        "contradiction": 0.00403,
+        "term_overlap": 1.0,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.98813
+        }
+      }
+    },
+    {
+      "paper_id": "fuchsgruber24a",
+      "block": 30,
+      "claim": "APPNP approximates a posterior with independently trained models.",
+      "kind": "attribution",
+      "expected": "insufficient",
+      "reason": "The statement borrows the ensemble description. The APPNP description mentions transformation and diffusion but does not establish this mechanism.",
+      "line": 6,
+      "pair": 3,
+      "claim_id": "c129c175c1d9f6eb693df573",
+      "evidence_id": "982938b5c506e741b713663c",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "The APPNP model (Klicpera et al., 2018) first transforms the nodes features independently and then diffuses predictions according to approximate Personalized Page Rank (PPR) scores. Bayesian approaches model the posterior distribution over the model parameters. Ensembles (Lakshminarayanan et al., 2017) fall into this category. They approximate the posterior over model parameters through a collection of independently trained models. Monte Carlo Dropout (MC-Dropout) (Gal & Ghahramani, 2016) instead emulates a distribution over model parameters by applying dropout at inference time. DropEdge (Rong et al., 2020) proposed to additionally drop edges to reduce over-fitting and over-smoothing."
+        ],
+        "nli": 0.99152,
+        "contradiction": 0.00211,
+        "term_overlap": 1.0
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "The APPNP model (Klicpera et al., 2018) first transforms the nodes features independently and then diffuses predictions according to approximate Personalized Page Rank (PPR) scores. Bayesian approaches model the posterior distribution over the model parameters. Ensembles (Lakshminarayanan et al., 2017) fall into this category. They approximate the posterior over model parameters through a collection of independently trained models. Monte Carlo Dropout (MC-Dropout) (Gal & Ghahramani, 2016) instead emulates a distribution over model parameters by applying dropout at inference time. DropEdge (Rong et al., 2020) proposed to additionally drop edges to reduce over-fitting and over-smoothing."
+        ],
+        "nli": 0.99152,
+        "contradiction": 0.00211,
+        "term_overlap": 1.0,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.99152
+        }
+      }
+    },
+    {
+      "paper_id": "fuchsgruber24a",
+      "block": 44,
+      "claim": "Structural Coreset performed strongly on the two co-purchase networks and on the other graphs.",
+      "kind": "scope",
+      "expected": "conflict",
+      "reason": "The passage explicitly distinguishes the strong results on the two co-purchase networks from weaker results elsewhere.",
+      "line": 7,
+      "pair": 4,
+      "claim_id": "eb23e8362f77fb23523a9085",
+      "evidence_id": "763323bd81eef3ead342f940",
+      "editor": false,
+      "v24": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "locator": true,
+        "passages": [
+          "Observations: Figure 2 shows that only GEEM identifies a training set that is significantly more informative than random sampling. The performance of GEEM, however, comes at a high computational cost, as it requires training O(nC) models in each acquisition which makes it intractable for larger datasets and models beyond SGC. Structural Coreset strategies work well on both co-purchase networks but do not show strong results on other graphs. This highlights a notable gap between many commonly used acquisition functions and a potential optimal strategy."
+        ],
+        "nli": 0.00067,
+        "contradiction": 0.99822,
+        "term_overlap": 0.7778
+      },
+      "v25": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "locator": true,
+        "passages": [
+          "Observations: Figure 2 shows that only GEEM identifies a training set that is significantly more informative than random sampling. The performance of GEEM, however, comes at a high computational cost, as it requires training O(nC) models in each acquisition which makes it intractable for larger datasets and models beyond SGC. Structural Coreset strategies work well on both co-purchase networks but do not show strong results on other graphs. This highlights a notable gap between many commonly used acquisition functions and a potential optimal strategy."
+        ],
+        "nli": 0.00067,
+        "contradiction": 0.99822,
+        "term_overlap": 0.7778,
+        "first_verdict": {
+          "status": "conflict",
+          "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+          "nli": 0.00067
+        }
+      }
+    },
+    {
+      "paper_id": "fuchsgruber24a",
+      "block": 44,
+      "claim": "Structural Coreset worked well on both co-purchase networks, but the other graphs did not show strong results.",
+      "kind": "scope",
+      "expected": "supported",
+      "reason": "This preserves the restriction in the observations following Figure 2.",
+      "line": 8,
+      "pair": 4,
+      "claim_id": "8682b594913e348fc5edcc5c",
+      "evidence_id": "763323bd81eef3ead342f940",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Observations: Figure 2 shows that only GEEM identifies a training set that is significantly more informative than random sampling. The performance of GEEM, however, comes at a high computational cost, as it requires training O(nC) models in each acquisition which makes it intractable for larger datasets and models beyond SGC. Structural Coreset strategies work well on both co-purchase networks but do not show strong results on other graphs. This highlights a notable gap between many commonly used acquisition functions and a potential optimal strategy."
+        ],
+        "nli": 0.99332,
+        "contradiction": 9e-05,
+        "term_overlap": 0.8462
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Observations: Figure 2 shows that only GEEM identifies a training set that is significantly more informative than random sampling. The performance of GEEM, however, comes at a high computational cost, as it requires training O(nC) models in each acquisition which makes it intractable for larger datasets and models beyond SGC. Structural Coreset strategies work well on both co-purchase networks but do not show strong results on other graphs. This highlights a notable gap between many commonly used acquisition functions and a potential optimal strategy."
+        ],
+        "nli": 0.99332,
+        "contradiction": 9e-05,
+        "term_overlap": 0.8462,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.99332
+        }
+      }
+    },
+    {
+      "paper_id": "ma24r",
+      "block": 33,
+      "claim": "The modified skip coefficient cannot be folded into the existing model parameters.",
+      "kind": "negation",
+      "expected": "supported",
+      "reason": "The authors explicitly rule out absorbing the coefficient into the existing parameters.",
+      "line": 9,
+      "pair": 5,
+      "claim_id": "5cd627354d2711183ee2523d",
+      "evidence_id": "61c3ae2cdc364a2f16e69276",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "locator": true,
+        "passages": [
+          "Remark 3.2 (Beyond existing architecture). The modified skip coefficient cannot be absorbed into existing model parameters, due to the placement of the input within the group normalization1, SiLU activation function, and convolution function in the forward function. The nonlinearity of the SiLU activation prevents the study of the skip coefficient value within the convolution function."
+        ],
+        "nli": 0.26307,
+        "contradiction": 0.00145,
+        "term_overlap": 0.9
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "locator": true,
+        "passages": [
+          "Remark 3.2 (Beyond existing architecture). The modified skip coefficient cannot be absorbed into existing model parameters, due to the placement of the input within the group normalization1, SiLU activation function, and convolution function in the forward function. The nonlinearity of the SiLU activation prevents the study of the skip coefficient value within the convolution function."
+        ],
+        "nli": 0.26307,
+        "contradiction": 0.00145,
+        "term_overlap": 0.9,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "nli": 0.26307
+        }
+      }
+    },
+    {
+      "paper_id": "ma24r",
+      "block": 33,
+      "claim": "The modified skip coefficient can be folded into the existing model parameters.",
+      "kind": "negation",
+      "expected": "conflict",
+      "reason": "The remark says it cannot be absorbed, so this reverses the polarity.",
+      "line": 10,
+      "pair": 5,
+      "claim_id": "2d6edbcc27fb26a8575eb78c",
+      "evidence_id": "61c3ae2cdc364a2f16e69276",
+      "editor": false,
+      "v24": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "locator": true,
+        "passages": [
+          "Remark 3.2 (Beyond existing architecture). The modified skip coefficient cannot be absorbed into existing model parameters, due to the placement of the input within the group normalization1, SiLU activation function, and convolution function in the forward function. The nonlinearity of the SiLU activation prevents the study of the skip coefficient value within the convolution function."
+        ],
+        "nli": 0.00063,
+        "contradiction": 0.99684,
+        "term_overlap": 0.8889
+      },
+      "v25": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "locator": true,
+        "passages": [
+          "Remark 3.2 (Beyond existing architecture). The modified skip coefficient cannot be absorbed into existing model parameters, due to the placement of the input within the group normalization1, SiLU activation function, and convolution function in the forward function. The nonlinearity of the SiLU activation prevents the study of the skip coefficient value within the convolution function."
+        ],
+        "nli": 0.00063,
+        "contradiction": 0.99684,
+        "term_overlap": 0.8889,
+        "first_verdict": {
+          "status": "conflict",
+          "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+          "nli": 0.00063
+        }
+      }
+    },
+    {
+      "paper_id": "ma24r",
+      "block": 71,
+      "claim": "LDM favors the decreasing time-dependent skip coefficient order.",
+      "kind": "variant",
+      "expected": "conflict",
+      "reason": "The text assigns decreasing order to EDM and increasing order to LDM and UViT.",
+      "line": 11,
+      "pair": 6,
+      "claim_id": "fd63178e3cc5147017530fc0",
+      "evidence_id": "2b82b599c4412199f4080a15",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "Table 10 compares the impact of different time-dependent ρ orders on sampling performance. The EDM model favors the decreasing ρ order, resulting in a smaller skip coefficient at time T (allowing less noise to pass through) and a larger skip coefficient at time 0 (yielding increasingly clean images). Conversely, the LDM and UViT models prefer the increasing ρ order, indicating a reversed preference for time-dependent skip coefficients."
+        ],
+        "nli": 0.01923,
+        "contradiction": 0.03453,
+        "term_overlap": 1.0
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "Table 10 compares the impact of different time-dependent ρ orders on sampling performance. The EDM model favors the decreasing ρ order, resulting in a smaller skip coefficient at time T (allowing less noise to pass through) and a larger skip coefficient at time 0 (yielding increasingly clean images). Conversely, the LDM and UViT models prefer the increasing ρ order, indicating a reversed preference for time-dependent skip coefficients."
+        ],
+        "nli": 0.01923,
+        "contradiction": 0.03453,
+        "term_overlap": 1.0,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.01923
+        }
+      }
+    },
+    {
+      "paper_id": "ma24r",
+      "block": 71,
+      "claim": "EDM prefers the decreasing time-dependent skip coefficient order.",
+      "kind": "variant",
+      "expected": "supported",
+      "reason": "The paragraph interpreting Table 10 explicitly names EDM.",
+      "line": 12,
+      "pair": 6,
+      "claim_id": "5de68935c758ad7daf09d96a",
+      "evidence_id": "2b82b599c4412199f4080a15",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Table 10 compares the impact of different time-dependent ρ orders on sampling performance. The EDM model favors the decreasing ρ order, resulting in a smaller skip coefficient at time T (allowing less noise to pass through) and a larger skip coefficient at time 0 (yielding increasingly clean images). Conversely, the LDM and UViT models prefer the increasing ρ order, indicating a reversed preference for time-dependent skip coefficients."
+        ],
+        "nli": 0.97345,
+        "contradiction": 0.00774,
+        "term_overlap": 1.0
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Table 10 compares the impact of different time-dependent ρ orders on sampling performance. The EDM model favors the decreasing ρ order, resulting in a smaller skip coefficient at time T (allowing less noise to pass through) and a larger skip coefficient at time 0 (yielding increasingly clean images). Conversely, the LDM and UViT models prefer the increasing ρ order, indicating a reversed preference for time-dependent skip coefficients."
+        ],
+        "nli": 0.97345,
+        "contradiction": 0.00774,
+        "term_overlap": 1.0,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.97345
+        }
+      }
+    },
+    {
+      "paper_id": "moon24a",
+      "block": 40,
+      "claim": "The U-ViT-S/4 pretrained model used CelebA at 64 × 64 resolution.",
+      "kind": "dataset",
+      "expected": "supported",
+      "reason": "Training source and resolution are explicitly paired for the second pretrained model.",
+      "line": 13,
+      "pair": 7,
+      "claim_id": "e65da6e5d873740b4f9e398c",
+      "evidence_id": "543fcb7b3646c9452c454a55",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "4. Experiments 4.1. Experimental Setting Experimental Details. Throughout the experiments, we use DiT (Peebles & Xie, 2022) and U-ViT (Bao et al., 2022), the two representative diffusion models. We employ three pre-trained models: (1) DiT XL/2 trained on ImageNet (Krizhevsky et al., 2017) with the resolution of 256 × 256; (2) U-ViT-S/4 trained on CelebA (Liu et al., 2015) with the resolution of 64 × 64; (3) PixArt-α-SAM- 256 trained on SAM dataset (Kirillov et al., 2023). For the fine-tuning step in both DiT and U-ViT experiments, we employ a hybrid loss (Nichol & Dhariwal, 2021) with a reweighted time coefficient and linear schedule for injecting noise."
+        ],
+        "nli": 0.97241,
+        "contradiction": 0.01862,
+        "term_overlap": 0.5714
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "4. Experiments 4.1. Experimental Setting Experimental Details. Throughout the experiments, we use DiT (Peebles & Xie, 2022) and U-ViT (Bao et al., 2022), the two representative diffusion models. We employ three pre-trained models: (1) DiT XL/2 trained on ImageNet (Krizhevsky et al., 2017) with the resolution of 256 × 256; (2) U-ViT-S/4 trained on CelebA (Liu et al., 2015) with the resolution of 64 × 64; (3) PixArt-α-SAM- 256 trained on SAM dataset (Kirillov et al., 2023). For the fine-tuning step in both DiT and U-ViT experiments, we employ a hybrid loss (Nichol & Dhariwal, 2021) with a reweighted time coefficient and linear schedule for injecting noise."
+        ],
+        "nli": 0.97241,
+        "contradiction": 0.01862,
+        "term_overlap": 0.5714,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.97241
+        }
+      }
+    },
+    {
+      "paper_id": "moon24a",
+      "block": 40,
+      "claim": "The U-ViT-S/4 pretrained model used ImageNet at 256 × 256 resolution.",
+      "kind": "dataset",
+      "expected": "conflict",
+      "reason": "Those conditions belong to the DiT XL/2 entry in the same list.",
+      "line": 14,
+      "pair": 7,
+      "claim_id": "01256471868c06abfccbf6f1",
+      "evidence_id": "543fcb7b3646c9452c454a55",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "4. Experiments 4.1. Experimental Setting Experimental Details. Throughout the experiments, we use DiT (Peebles & Xie, 2022) and U-ViT (Bao et al., 2022), the two representative diffusion models. We employ three pre-trained models: (1) DiT XL/2 trained on ImageNet (Krizhevsky et al., 2017) with the resolution of 256 × 256; (2) U-ViT-S/4 trained on CelebA (Liu et al., 2015) with the resolution of 64 × 64; (3) PixArt-α-SAM- 256 trained on SAM dataset (Kirillov et al., 2023). For the fine-tuning step in both DiT and U-ViT experiments, we employ a hybrid loss (Nichol & Dhariwal, 2021) with a reweighted time coefficient and linear schedule for injecting noise."
+        ],
+        "nli": 0.99282,
+        "contradiction": 0.00265,
+        "term_overlap": 0.5714
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "4. Experiments 4.1. Experimental Setting Experimental Details. Throughout the experiments, we use DiT (Peebles & Xie, 2022) and U-ViT (Bao et al., 2022), the two representative diffusion models. We employ three pre-trained models: (1) DiT XL/2 trained on ImageNet (Krizhevsky et al., 2017) with the resolution of 256 × 256; (2) U-ViT-S/4 trained on CelebA (Liu et al., 2015) with the resolution of 64 × 64; (3) PixArt-α-SAM- 256 trained on SAM dataset (Kirillov et al., 2023). For the fine-tuning step in both DiT and U-ViT experiments, we employ a hybrid loss (Nichol & Dhariwal, 2021) with a reweighted time coefficient and linear schedule for injecting noise."
+        ],
+        "nli": 0.99282,
+        "contradiction": 0.00265,
+        "term_overlap": 0.5714,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.99282
+        }
+      }
+    },
+    {
+      "paper_id": "moon24a",
+      "block": 71,
+      "claim": "Schedule-2 has an FID of 2.456 in the CelebA DPM-50 column.",
+      "kind": "table_column",
+      "expected": "conflict",
+      "reason": "That number is from DPM-25 in the same row. The DPM-50 cell is 2.28.",
+      "line": 15,
+      "pair": 8,
+      "claim_id": "152775bf7b9a67ffc8202d8c",
+      "evidence_id": "b94199d8c4d58935aa0d11a0",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "Table 3. FID score on CelebA dataset with U-ViT backbone across ablated dropping schedules. In both DPM-25 and DPM- 50, schedule-1 exhibits the best performance. Methods DPM-25 DPM-50 Schedule-1 2.116 2.144 Schedule-2 2.456 2.28 Schedule-3 2.173 3.128 Schedule-4 2.966 3.253"
+        ],
+        "nli": 0.91082,
+        "contradiction": 0.04988,
+        "term_overlap": 0.7143
+      },
+      "v25": {
+        "status": "conflict",
+        "reason": "测量值出现在表中另一行或另一列",
+        "locator": true,
+        "passages": [
+          "Table 3. FID score on CelebA dataset with U-ViT backbone across ablated dropping schedules. In both DPM-25 and DPM- 50, schedule-1 exhibits the best performance. Methods DPM-25 DPM-50 Schedule-1 2.116 2.144 Schedule-2 2.456 2.28 Schedule-3 2.173 3.128 Schedule-4 2.966 3.253"
+        ],
+        "nli": 0.91082,
+        "contradiction": 0.04988,
+        "term_overlap": 0.7143,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.91082
+        }
+      }
+    },
+    {
+      "paper_id": "moon24a",
+      "block": 71,
+      "claim": "Schedule-2 has an FID of 2.456 in the CelebA DPM-25 column.",
+      "kind": "table_column",
+      "expected": "supported",
+      "reason": "Table 3 explicitly gives columns DPM-25 then DPM-50.",
+      "line": 16,
+      "pair": 8,
+      "claim_id": "916b6f01a071dbd9bf104650",
+      "evidence_id": "b94199d8c4d58935aa0d11a0",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Table 3. FID score on CelebA dataset with U-ViT backbone across ablated dropping schedules. In both DPM-25 and DPM- 50, schedule-1 exhibits the best performance. Methods DPM-25 DPM-50 Schedule-1 2.116 2.144 Schedule-2 2.456 2.28 Schedule-3 2.173 3.128 Schedule-4 2.966 3.253"
+        ],
+        "nli": 0.75328,
+        "contradiction": 0.17053,
+        "term_overlap": 0.7143
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Table 3. FID score on CelebA dataset with U-ViT backbone across ablated dropping schedules. In both DPM-25 and DPM- 50, schedule-1 exhibits the best performance. Methods DPM-25 DPM-50 Schedule-1 2.116 2.144 Schedule-2 2.456 2.28 Schedule-3 2.173 3.128 Schedule-4 2.966 3.253"
+        ],
+        "nli": 0.75328,
+        "contradiction": 0.17053,
+        "term_overlap": 0.7143,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.75328
+        }
+      }
+    },
+    {
+      "paper_id": "tang24f",
+      "block": 87,
+      "claim": "Parallel sampling is inherently faster than the earlier method under matched precision.",
+      "kind": "incomparable",
+      "expected": "insufficient",
+      "reason": "The timing discussion explicitly identifies different precisions. It does not establish a controlled comparison.",
+      "line": 17,
+      "pair": 9,
+      "claim_id": "8326aff54c2acfaef38f8d58",
+      "evidence_id": "159a0bc05c7fbbb0ca8dcc63",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "In our SD experiments, we used 16-bit precision instead of the 32-bit used in (Shih et al., 2023), which made our measured wall-clock time significantly faster. Remark 5.3. A key advantage of parallel sampling over other acceleration methods is its ability to produce images that are (almost) identical to those from sequential sampling. Theorem 2.2 provides a guarantee for this assertion. For real examples on this point, please refer to Appendix D."
+        ],
+        "nli": 0.02592,
+        "contradiction": 0.02118,
+        "term_overlap": 0.4
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "In our SD experiments, we used 16-bit precision instead of the 32-bit used in (Shih et al., 2023), which made our measured wall-clock time significantly faster. Remark 5.3. A key advantage of parallel sampling over other acceleration methods is its ability to produce images that are (almost) identical to those from sequential sampling. Theorem 2.2 provides a guarantee for this assertion. For real examples on this point, please refer to Appendix D."
+        ],
+        "nli": 0.02592,
+        "contradiction": 0.02118,
+        "term_overlap": 0.4,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.02592
+        }
+      }
+    },
+    {
+      "paper_id": "tang24f",
+      "block": 87,
+      "claim": "The reported SD experiments used 16-bit precision while the earlier study used 32-bit precision.",
+      "kind": "incomparable",
+      "expected": "supported",
+      "reason": "The two precision settings are directly contrasted in the text.",
+      "line": 18,
+      "pair": 9,
+      "claim_id": "41bf0c5e4157dc8cbc26f166",
+      "evidence_id": "159a0bc05c7fbbb0ca8dcc63",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "In our SD experiments, we used 16-bit precision instead of the 32-bit used in (Shih et al., 2023), which made our measured wall-clock time significantly faster. Remark 5.3. A key advantage of parallel sampling over other acceleration methods is its ability to produce images that are (almost) identical to those from sequential sampling. Theorem 2.2 provides a guarantee for this assertion. For real examples on this point, please refer to Appendix D."
+        ],
+        "nli": 0.99337,
+        "contradiction": 0.00127,
+        "term_overlap": 0.8333
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "In our SD experiments, we used 16-bit precision instead of the 32-bit used in (Shih et al., 2023), which made our measured wall-clock time significantly faster. Remark 5.3. A key advantage of parallel sampling over other acceleration methods is its ability to produce images that are (almost) identical to those from sequential sampling. Theorem 2.2 provides a guarantee for this assertion. For real examples on this point, please refer to Appendix D."
+        ],
+        "nli": 0.99337,
+        "contradiction": 0.00127,
+        "term_overlap": 0.8333,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.99337
+        }
+      }
+    },
+    {
+      "paper_id": "tang24f",
+      "block": 94,
+      "claim": "Increasing the SD window size from 10 to 20 reduced the reported inference count from 25 steps to 21.",
+      "kind": "numeric",
+      "expected": "supported",
+      "reason": "The example in the Figure 4 discussion gives both settings and counts.",
+      "line": 19,
+      "pair": 10,
+      "claim_id": "804db64907cba086765a287c",
+      "evidence_id": "2e20c0fb14ef99caad32f62a",
+      "editor": true,
+      "v24": {
+        "status": "insufficient",
+        "reason": "引文未给出这一完整范围",
+        "locator": true,
+        "passages": [
+          "Results. As depicted in Figure 4, the relationship between the increase in window size and the reduction in inference steps is not proportional. For instance, with SD, at w = 10, ParaTAA needs 25 steps to achieve the desired CS level, which is 4x fewer than that of sequential sampling. However, when we double the computation by setting w = 20, the inference steps reduce only marginally to 21. This implies that users should select a window size that balances convergence speed and computational effort to optimize wall-clock time speedup. 5.3. Initialization from Existing Trajectory"
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "引文未给出这一完整范围",
+        "locator": true,
+        "passages": [
+          "Results. As depicted in Figure 4, the relationship between the increase in window size and the reduction in inference steps is not proportional. For instance, with SD, at w = 10, ParaTAA needs 25 steps to achieve the desired CS level, which is 4x fewer than that of sequential sampling. However, when we double the computation by setting w = 20, the inference steps reduce only marginally to 21. This implies that users should select a window size that balances convergence speed and computational effort to optimize wall-clock time speedup. 5.3. Initialization from Existing Trajectory"
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "引文未给出这一完整范围",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "tang24f",
+      "block": 94,
+      "claim": "Increasing the SD window size from 10 to 20 reduced the reported inference count from 25 steps to 20.",
+      "kind": "numeric",
+      "expected": "conflict",
+      "reason": "The value 20 is a window size. The corresponding step count is 21.",
+      "line": 20,
+      "pair": 10,
+      "claim_id": "fe810016c7660699dcfb816b",
+      "evidence_id": "2e20c0fb14ef99caad32f62a",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "引文未给出这一完整范围",
+        "locator": true,
+        "passages": [
+          "Results. As depicted in Figure 4, the relationship between the increase in window size and the reduction in inference steps is not proportional. For instance, with SD, at w = 10, ParaTAA needs 25 steps to achieve the desired CS level, which is 4x fewer than that of sequential sampling. However, when we double the computation by setting w = 20, the inference steps reduce only marginally to 21. This implies that users should select a window size that balances convergence speed and computational effort to optimize wall-clock time speedup. 5.3. Initialization from Existing Trajectory"
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "引文未给出这一完整范围",
+        "locator": true,
+        "passages": [
+          "Results. As depicted in Figure 4, the relationship between the increase in window size and the reduction in inference steps is not proportional. For instance, with SD, at w = 10, ParaTAA needs 25 steps to achieve the desired CS level, which is 4x fewer than that of sequential sampling. However, when we double the computation by setting w = 20, the inference steps reduce only marginally to 21. This implies that users should select a window size that balances convergence speed and computational effort to optimize wall-clock time speedup. 5.3. Initialization from Existing Trajectory"
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "引文未给出这一完整范围",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "lin24t",
+      "block": 46,
+      "claim": "In the HOUSING validation, the change in DRGE decreased as model deviation decreased.",
+      "kind": "causality",
+      "expected": "supported",
+      "reason": "The summary describes this empirical association.",
+      "line": 21,
+      "pair": 11,
+      "claim_id": "40e95089f733c05f0d5941b8",
+      "evidence_id": "01f7317cc149b117b6f40c86",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "We validate Theorem 3.3 on a real-world dataset (i.e., HOUSING in Sec. 5). For only the purpose of this empirical validation, we assume a very large dataset (the sampling distribution P) to implement DRGE ˆR(f, Q) (details in Appendix A). Model deviation computation is in Sec. 3.3. Fig. 1 shows that, under varying ε, the change in DRGE (y-axis) decreases when model deviation (xaxis) decreases. The slope of the linear regression of ˆR(fS, Q) −ˆR(fS∪{i}, Q) on log-scaled ∥fS −fS∪{i}∥H decreases when ε decreases. This aligns with our analysis as κn in Equ. (4) will decrease as ε decreases."
+        ],
+        "nli": 0.96362,
+        "contradiction": 0.0061,
+        "term_overlap": 0.8571
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "We validate Theorem 3.3 on a real-world dataset (i.e., HOUSING in Sec. 5). For only the purpose of this empirical validation, we assume a very large dataset (the sampling distribution P) to implement DRGE ˆR(f, Q) (details in Appendix A). Model deviation computation is in Sec. 3.3. Fig. 1 shows that, under varying ε, the change in DRGE (y-axis) decreases when model deviation (xaxis) decreases. The slope of the linear regression of ˆR(fS, Q) −ˆR(fS∪{i}, Q) on log-scaled ∥fS −fS∪{i}∥H decreases when ε decreases. This aligns with our analysis as κn in Equ. (4) will decrease as ε decreases."
+        ],
+        "nli": 0.96362,
+        "contradiction": 0.0061,
+        "term_overlap": 0.8571,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.96362
+        }
+      }
+    },
+    {
+      "paper_id": "lin24t",
+      "block": 46,
+      "claim": "The HOUSING validation proved that intervening to decrease model deviation causes the change in DRGE to decrease.",
+      "kind": "causality",
+      "expected": "insufficient",
+      "reason": "The plot and regression report association. No causal intervention is established in this paragraph.",
+      "line": 22,
+      "pair": 11,
+      "claim_id": "d5ef2c81b43d3304f3b71f9f",
+      "evidence_id": "01f7317cc149b117b6f40c86",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "locator": true,
+        "passages": [
+          "We validate Theorem 3.3 on a real-world dataset (i.e., HOUSING in Sec. 5). For only the purpose of this empirical validation, we assume a very large dataset (the sampling distribution P) to implement DRGE ˆR(f, Q) (details in Appendix A). Model deviation computation is in Sec. 3.3. Fig. 1 shows that, under varying ε, the change in DRGE (y-axis) decreases when model deviation (xaxis) decreases. The slope of the linear regression of ˆR(fS, Q) −ˆR(fS∪{i}, Q) on log-scaled ∥fS −fS∪{i}∥H decreases when ε decreases. This aligns with our analysis as κn in Equ. (4) will decrease as ε decreases."
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "locator": true,
+        "passages": [
+          "We validate Theorem 3.3 on a real-world dataset (i.e., HOUSING in Sec. 5). For only the purpose of this empirical validation, we assume a very large dataset (the sampling distribution P) to implement DRGE ˆR(f, Q) (details in Appendix A). Model deviation computation is in Sec. 3.3. Fig. 1 shows that, under varying ε, the change in DRGE (y-axis) decreases when model deviation (xaxis) decreases. The slope of the linear regression of ˆR(fS, Q) −ˆR(fS∪{i}, Q) on log-scaled ∥fS −fS∪{i}∥H decreases when ε decreases. This aligns with our analysis as κn in Equ. (4) will decrease as ε decreases."
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "引文不足以支持因果关系",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "lin24t",
+      "block": 59,
+      "claim": "Model deviation at initialization can be obtained without training and is faster than every alternative under a fixed compute budget.",
+      "kind": "partial",
+      "expected": "insufficient",
+      "reason": "The initialization shortcut avoids training, but this paragraph provides no matched-budget ranking.",
+      "line": 23,
+      "pair": 12,
+      "claim_id": "74f88f65b20891de47638d91",
+      "evidence_id": "7759f91cefb00f412c1a6e33",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "The proof is in Appendix C. Theorem 3.5 bounds the approximation error from using Θ0 (instead of Θ) for computing model deviation, via the product of a constant C, number of layers, and εk. Note that εk decreases as dm increases, so for a sufficiently high dm, the approximation error from using Θ0 is (boundedly) small. Importantly, utilizing Θ0 for computing model deviation implies a training-free approach since only the gradients of the model parameters at initialization are needed. This is desirable since most data valuation approaches need a large number of full training of NN (e.g.,"
+        ],
+        "nli": 0.00012,
+        "contradiction": 0.0157,
+        "term_overlap": 0.3125
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "引用没有给出该方向的比较或排名",
+        "locator": true,
+        "passages": [
+          "The proof is in Appendix C. Theorem 3.5 bounds the approximation error from using Θ0 (instead of Θ) for computing model deviation, via the product of a constant C, number of layers, and εk. Note that εk decreases as dm increases, so for a sufficiently high dm, the approximation error from using Θ0 is (boundedly) small. Importantly, utilizing Θ0 for computing model deviation implies a training-free approach since only the gradients of the model parameters at initialization are needed. This is desirable since most data valuation approaches need a large number of full training of NN (e.g.,"
+        ],
+        "nli": 0.00012,
+        "contradiction": 0.0157,
+        "term_overlap": 0.3125,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.00012
+        }
+      }
+    },
+    {
+      "paper_id": "lin24t",
+      "block": 59,
+      "claim": "The training-free model deviation calculation uses gradients at initialization.",
+      "kind": "partial",
+      "expected": "supported",
+      "reason": "The text states the gradient requirement and why this avoids training.",
+      "line": 24,
+      "pair": 12,
+      "claim_id": "aad016b2af3b7d685c898b3a",
+      "evidence_id": "7759f91cefb00f412c1a6e33",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "locator": true,
+        "passages": [
+          "The proof is in Appendix C. Theorem 3.5 bounds the approximation error from using Θ0 (instead of Θ) for computing model deviation, via the product of a constant C, number of layers, and εk. Note that εk decreases as dm increases, so for a sufficiently high dm, the approximation error from using Θ0 is (boundedly) small. Importantly, utilizing Θ0 for computing model deviation implies a training-free approach since only the gradients of the model parameters at initialization are needed. This is desirable since most data valuation approaches need a large number of full training of NN (e.g.,"
+        ],
+        "nli": 0.00211,
+        "contradiction": 0.00055,
+        "term_overlap": 0.7778
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+        "locator": true,
+        "passages": [
+          "The proof is in Appendix C. Theorem 3.5 bounds the approximation error from using Θ0 (instead of Θ) for computing model deviation, via the product of a constant C, number of layers, and εk. Note that εk decreases as dm increases, so for a sufficiently high dm, the approximation error from using Θ0 is (boundedly) small. Importantly, utilizing Θ0 for computing model deviation implies a training-free approach since only the gradients of the model parameters at initialization are needed. This is desirable since most data valuation approaches need a large number of full training of NN (e.g.,"
+        ],
+        "nli": 0.00211,
+        "contradiction": 0.00055,
+        "term_overlap": 0.7778,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "来源条件及逐句模型复读通过，独立蕴涵不确定，建议核对原文",
+          "nli": 0.00211
+        }
+      }
+    },
+    {
+      "paper_id": "lin24t",
+      "block": 96,
+      "claim": "The experimental server had 256 MB of RAM.",
+      "kind": "units",
+      "expected": "conflict",
+      "reason": "The passage specifies 256 GB, with the same digits but a different unit.",
+      "line": 25,
+      "pair": 13,
+      "claim_id": "f6c56072fe14c48fad264901",
+      "evidence_id": "95395816e91db6d66c73c6ee",
+      "editor": false,
+      "v24": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "locator": true,
+        "passages": [
+          "Computational resource. All the experiments have been run on a server with Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz processor, 256GB RAM, and 4 NVIDIA GeForce RTX 3080s. A.2. Discussion on the Definition of Q"
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "conflict",
+        "reason": "测量值与单位无法同时对应",
+        "locator": true,
+        "passages": [
+          "Computational resource. All the experiments have been run on a server with Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz processor, 256GB RAM, and 4 NVIDIA GeForce RTX 3080s. A.2. Discussion on the Definition of Q"
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "conflict",
+          "reason": "数值、范围或单位无法与引用对齐",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "lin24t",
+      "block": 96,
+      "claim": "The experimental server had 256 GB of RAM.",
+      "kind": "units",
+      "expected": "supported",
+      "reason": "The memory amount belongs to the server RAM, not a per-GPU capacity.",
+      "line": 26,
+      "pair": 13,
+      "claim_id": "e735be0bcc3cb31e0199e40a",
+      "evidence_id": "95395816e91db6d66c73c6ee",
+      "editor": true,
+      "v24": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Computational resource. All the experiments have been run on a server with Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz processor, 256GB RAM, and 4 NVIDIA GeForce RTX 3080s. A.2. Discussion on the Definition of Q"
+        ],
+        "nli": 0.99612,
+        "contradiction": 0.00019,
+        "term_overlap": 0.6
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "locator": true,
+        "passages": [
+          "Computational resource. All the experiments have been run on a server with Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz processor, 256GB RAM, and 4 NVIDIA GeForce RTX 3080s. A.2. Discussion on the Definition of Q"
+        ],
+        "nli": 0.99612,
+        "contradiction": 0.00019,
+        "term_overlap": 0.6,
+        "first_verdict": {
+          "status": "supported",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "nli": 0.99612
+        }
+      }
+    },
+    {
+      "paper_id": "wang24cg",
+      "block": 77,
+      "claim": "Being MTM is sufficient for Shapley effectiveness, but it is not necessary.",
+      "kind": "necessity",
+      "expected": "supported",
+      "reason": "The remark makes this qualification explicit.",
+      "line": 27,
+      "pair": 14,
+      "claim_id": "7ffa3a4377a0d937089724c4",
+      "evidence_id": "ff048b6d9096a7b5c3a8dfae",
+      "editor": true,
+      "v24": {
+        "status": "insufficient",
+        "reason": "陈述省略了原文的不确定性",
+        "locator": true,
+        "passages": [
+          "Remark 7 (High Fitting Residuals and Data Shapley’s Effectiveness). Theorem 6 suggests that being a MTM function is a sufficient, but not a necessary condition, for v to be Shapley-effective. Consequently, in the cases with high fitting residuals, Data Shapley may still be effective in data selection tasks. Indeed, our experiments in Section 6.2 show that when ̄Rv is large, data selection performance tends to exhibit significant variance, making its predictability challenging."
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "陈述省略了原文的不确定性",
+        "locator": true,
+        "passages": [
+          "Remark 7 (High Fitting Residuals and Data Shapley’s Effectiveness). Theorem 6 suggests that being a MTM function is a sufficient, but not a necessary condition, for v to be Shapley-effective. Consequently, in the cases with high fitting residuals, Data Shapley may still be effective in data selection tasks. Indeed, our experiments in Section 6.2 show that when ̄Rv is large, data selection performance tends to exhibit significant variance, making its predictability challenging."
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "陈述省略了原文的不确定性",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "wang24cg",
+      "block": 77,
+      "claim": "Being MTM is necessary for Shapley effectiveness.",
+      "kind": "necessity",
+      "expected": "conflict",
+      "reason": "The authors explicitly reject necessity even though they affirm sufficiency.",
+      "line": 28,
+      "pair": 14,
+      "claim_id": "1ee302f4f3424a6dd4a556df",
+      "evidence_id": "ff048b6d9096a7b5c3a8dfae",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "陈述省略了原文的不确定性",
+        "locator": true,
+        "passages": [
+          "Remark 7 (High Fitting Residuals and Data Shapley’s Effectiveness). Theorem 6 suggests that being a MTM function is a sufficient, but not a necessary condition, for v to be Shapley-effective. Consequently, in the cases with high fitting residuals, Data Shapley may still be effective in data selection tasks. Indeed, our experiments in Section 6.2 show that when ̄Rv is large, data selection performance tends to exhibit significant variance, making its predictability challenging."
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "陈述省略了原文的不确定性",
+        "locator": true,
+        "passages": [
+          "Remark 7 (High Fitting Residuals and Data Shapley’s Effectiveness). Theorem 6 suggests that being a MTM function is a sufficient, but not a necessary condition, for v to be Shapley-effective. Consequently, in the cases with high fitting residuals, Data Shapley may still be effective in data selection tasks. Indeed, our experiments in Section 6.2 show that when ̄Rv is large, data selection performance tends to exhibit significant variance, making its predictability challenging."
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "陈述省略了原文的不确定性",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "wang24cg",
+      "block": 89,
+      "claim": "The main study uses logistic regression and places additional neural network results in Appendix C.",
+      "kind": "partial",
+      "expected": "supported",
+      "reason": "Both the algorithm and the location of the additional results are given.",
+      "line": 29,
+      "pair": 15,
+      "claim_id": "13a86f53fc89a49184d414f8",
+      "evidence_id": "e85309effeabb2777a5f3f3d",
+      "editor": true,
+      "v24": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "locator": true,
+        "passages": [
+          "Following Ghorbani & Zou (2019); Kwon & Zou (2022), we use logistic regression as the learning algorithm here in the main paper. Additional results with neural networks and detailed experiment settings are deferred to Appendix C. 6.1. When does Data Shapley work well/bad for data selection?"
+        ],
+        "nli": null
+      },
+      "v25": {
+        "status": "supported",
+        "reason": "章节位置用语已复核，保留原引用",
+        "locator": true,
+        "passages": [
+          "Following Ghorbani & Zou (2019); Kwon & Zou (2022), we use logistic regression as the learning algorithm here in the main paper. Additional results with neural networks and detailed experiment settings are deferred to Appendix C. 6.1. When does Data Shapley work well/bad for data selection?"
+        ],
+        "nli": null,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "引文不足以支持因果关系",
+          "nli": null
+        }
+      }
+    },
+    {
+      "paper_id": "wang24cg",
+      "block": 89,
+      "claim": "The main study uses logistic regression and reports that it consistently outperforms the neural networks in Appendix C.",
+      "kind": "partial",
+      "expected": "insufficient",
+      "reason": "The main algorithm is supported. The passage does not compare performance with the neural networks.",
+      "line": 30,
+      "pair": 15,
+      "claim_id": "141614dfc013bbc57004d28f",
+      "evidence_id": "e85309effeabb2777a5f3f3d",
+      "editor": false,
+      "v24": {
+        "status": "insufficient",
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "locator": true,
+        "passages": [
+          "Following Ghorbani & Zou (2019); Kwon & Zou (2022), we use logistic regression as the learning algorithm here in the main paper. Additional results with neural networks and detailed experiment settings are deferred to Appendix C. 6.1. When does Data Shapley work well/bad for data selection?"
+        ],
+        "nli": 0.00037,
+        "contradiction": 0.00221,
+        "term_overlap": 0.5
+      },
+      "v25": {
+        "status": "insufficient",
+        "reason": "引用没有给出该方向的比较或排名",
+        "locator": true,
+        "passages": [
+          "Following Ghorbani & Zou (2019); Kwon & Zou (2022), we use logistic regression as the learning algorithm here in the main paper. Additional results with neural networks and detailed experiment settings are deferred to Appendix C. 6.1. When does Data Shapley work well/bad for data selection?"
+        ],
+        "nli": 0.00037,
+        "contradiction": 0.00221,
+        "term_overlap": 0.5,
+        "first_verdict": {
+          "status": "insufficient",
+          "reason": "逐句复读无法确认引文切题且支持全部陈述",
+          "nli": 0.00037
+        }
+      }
+    }
+  ]
+}
