@@ -26,7 +26,7 @@ def snapshot():
         ],
         claims=[
             dict(id="assert1", text="Evidence statement", evidence_ids=["excerpt"], status="supported"),
-            dict(id="assert2", text="Conflict", evidence_ids=["summary"], status="conflict"),
+            dict(id="assert2", text="Conflict", evidence_ids=["summary"], status="conflict", facet="实验结果"),
         ],
         sections=[dict(id="section", title="研究结果", claim_ids=["assert1", "assert2"])],
         charts=[dict(id="plot", title="Coverage", unit="条",
@@ -54,6 +54,7 @@ def test_csv_spreadsheet_safety_and_joins(snapshot):
     by_id = {r["id"]: r for r in rows if r["id"]}
     assert by_id["q"]["text"] == "'=F(1)" and not by_id["q"]["url"]
     assert by_id["assert1"]["text"].startswith("'")
+    assert by_id["assert2"]["facet"] == "实验结果"
     assert by_id["plot"]["evidence_ids"] == "excerpt summary"
     assert by_id["excerpt"]["text"] == "Before\nAfter"
     assert by_id["section"]["claim_ids"] == "assert1 assert2"
@@ -64,7 +65,7 @@ def test_native_docx(snapshot):
     assert len(document.tables) == 2
     assert document.tables[1].rows[1].cells[2].text == "E1 E2"
     text = "\n".join(p.text for p in document.paragraphs)
-    assert "潜在冲突" in text and "第 5 页" in text and "summary" in text
+    assert "实验结果，潜在冲突" in text and "第 5 页" in text and "summary" in text
     assert [r.target_ref for r in document.part.rels.values() if r.is_external] == [
         "https://arxiv.org/abs/2005.11401"
     ]

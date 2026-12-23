@@ -26,6 +26,9 @@ def test_local_scope_and_stdio():
     docs = [{"id": "q", "title": "BERT", "blocks": ["kept outside MCP"]}]
     assert search_local("bert", docs) == docs
     assert search_local("bert", []) == []
+    assert search_local("q" * 512, []) == []
+    excluded = search("PMID:37471719", sources=["arxiv"])
+    assert excluded["errors"] and excluded["calls"] == 0 and not excluded["papers"]
 
     async def external():
         process = mcp.StdioServerParameters(command=sys.executable, args=["-m", "research.literature.server"])

@@ -266,16 +266,16 @@ def diagnostic(exc):
 
 
 async def search_catalog(query: str, limit: int, sources: list[Source]):
+    fetch = Fetcher()
     kind, key = identify(query)
     if not key:
         raise Unavailable("Empty search")
     if kind:
         if kind not in sources and not (kind == "pmc" and "pubmed" in sources):
-            raise Unavailable("Identifier outside requested catalog")
+            return [], [f"{kind}: identifier outside requested catalog"], fetch
         sources = [kind]
     else:
         sources = list(dict.fromkeys(sources))
-    fetch = Fetcher()
 
     async def lookup(source):
         try:

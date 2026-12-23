@@ -79,7 +79,8 @@ def blocks(project):
             status = STATUS.get(row.get("status"), "未核验")
             if not cited or any(i not in evidence for i in refs(row)):
                 status = "证据不足"
-            yield "p", f"【{status}】{row['text']}  " + " ".join(f"[{label}]" for label in cited)
+            label = f"{row['facet']}，{status}" if row.get("facet") else status
+            yield "p", f"【{label}】{row['text']}  " + " ".join(f"[{ref}]" for ref in cited)
             yield "note", f"{row.get('reason', '')}  结论 {identity(row)}"
 
     if project.get("comparison"):
@@ -147,7 +148,7 @@ def csv_bytes(project):
     # Long-form rows keep section, citation and chart joins lossless.
     stream = StringIO(newline="")
     fields = ["project_id", "run_id", "type", "id", "version", "paper_id", "text", "status", "reason",
-              "claim_ids", "evidence_ids", "kind", "page", "bbox", "score", "source", "year", "url",
+              "claim_ids", "evidence_ids", "facet", "kind", "page", "bbox", "score", "source", "year", "url",
               "access", *FACETS, "label", "unit", "value"]
     writer = csv.DictWriter(stream, fieldnames=fields)
     writer.writeheader()

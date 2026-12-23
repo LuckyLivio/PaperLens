@@ -99,14 +99,16 @@ class Fetcher:
                                 raise Unavailable("Response exceeds the allowed size")
                             body.extend(part)
                         data = bytes(body)
+                    if pdf and not valid_pdf(data):
+                        raise Unavailable("Missing or truncated PDF")
+                    if not pdf and not data.lstrip().startswith((b"{", b"<?xml", b"<feed", b"<PubmedArticleSet")):
+                        raise Unavailable("Unexpected response format")
+                    # Publish under the same lock as the request. Another
+                    # process must see this entry before checking its cache.
+                    publish(target, data)
                 finally:
                     db.execute("INSERT OR REPLACE INTO rate VALUES(1, ?)", (deadline,))
                     db.commit()
-            if pdf and not valid_pdf(data):
-                raise Unavailable("Missing or truncated PDF")
-            if not pdf and not data.lstrip().startswith((b"{", b"<?xml", b"<feed", b"<PubmedArticleSet")):
-                raise Unavailable("Unexpected response format")
-            publish(target, data)
             return target if pdf else data
         finally:
             db.close()

@@ -10,7 +10,7 @@ from .catalog import DEFAULT, Paper, Source, diagnostic, fetch_pdf, search_catal
 from .transport import Fetcher
 
 
-Query = Annotated[str, Field(min_length=1, max_length=500)]
+Query = Annotated[str, Field(min_length=1, max_length=512)]
 Limit = Annotated[int, Field(ge=1, le=20)]
 ShortId = Annotated[str, Field(max_length=256)]
 
