@@ -1,0 +1,2276 @@
+{
+  "config": {
+    "device": "cpu",
+    "python": "3.12.10",
+    "torch": "2.8.0+cu128",
+    "threads": 3,
+    "transformers": "4.53.3",
+    "model": "cross-encoder/nli-deberta-v3-small",
+    "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "entailment": 0.65,
+    "contradiction": 0.82,
+    "legacy_seconds": 1.692145300001357,
+    "ground_seconds": 0.3979887999994389,
+    "sha256": {
+      "dev_papers.jsonl": "ee15e3c81cf0a6ef568e10f6d7d73634529fedf01e0e8d137086cf5ad25c275e",
+      "grounding.py": "f38c85e76e5781347a395521ecfed58a296599cec1654d467a1c5cfc9f4f2d12",
+      "semantics.py": "04f78dc46600ac7c53ce62068c105eeca00ae8748696ec6f8b5ec45762993658",
+      "ground_cases.py": "61ce660a2902a9fb8317e0c1fad848d0936de895654dd1e4999136356415cc92",
+      "ground_eval.py": "fbafc5d69683c5f5695c07adad6d357e4d59b7e305d306a77d7b9ffe67891439",
+      "ground_protocol.md": "a6cc7fbdfb08daed516ec4ed97fdc80d1c240ef5ec0d22820b26aba3785d88bd"
+    }
+  },
+  "matrix_order_true_by_pred": [
+    "supported",
+    "conflict",
+    "insufficient"
+  ],
+  "classes": {
+    "faithful": 18,
+    "misattribution": 10,
+    "contradiction": 12,
+    "missing": 13,
+    "incomparable": 11
+  },
+  "abstract": {
+    "legacy": {
+      "matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          11,
+          6,
+          7
+        ]
+      ],
+      "correct": 27,
+      "accepted_positive": 12,
+      "accepted_negative": 11,
+      "errors": [
+        "abstract-13",
+        "abstract-14",
+        "abstract-15",
+        "abstract-16",
+        "abstract-17",
+        "abstract-18",
+        "abstract-19",
+        "abstract-20",
+        "abstract-21",
+        "abstract-22",
+        "abstract-32",
+        "abstract-33",
+        "abstract-34",
+        "abstract-35",
+        "abstract-36",
+        "abstract-41",
+        "abstract-43"
+      ]
+    },
+    "owner_only": {
+      "matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          5,
+          6,
+          13
+        ]
+      ],
+      "correct": 33,
+      "accepted_positive": 12,
+      "accepted_negative": 5,
+      "errors": [
+        "abstract-19",
+        "abstract-20",
+        "abstract-21",
+        "abstract-22",
+        "abstract-32",
+        "abstract-33",
+        "abstract-34",
+        "abstract-35",
+        "abstract-36",
+        "abstract-41",
+        "abstract-43"
+      ]
+    },
+    "ground": {
+      "matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          24
+        ]
+      ],
+      "correct": 44,
+      "accepted_positive": 12,
+      "accepted_negative": 0,
+      "errors": []
+    }
+  },
+  "fixture": {
+    "legacy": {
+      "matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          5
+        ]
+      ],
+      "correct": 15,
+      "accepted_positive": 6,
+      "accepted_negative": 0,
+      "errors": [
+        "fixture-01-4",
+        "fixture-02-2",
+        "fixture-04-3",
+        "fixture-05-3",
+        "fixture-06-3"
+      ]
+    },
+    "owner_only": {
+      "matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          5
+        ]
+      ],
+      "correct": 15,
+      "accepted_positive": 6,
+      "accepted_negative": 0,
+      "errors": [
+        "fixture-01-4",
+        "fixture-02-2",
+        "fixture-04-3",
+        "fixture-05-3",
+        "fixture-06-3"
+      ]
+    },
+    "ground": {
+      "matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "correct": 20,
+      "accepted_positive": 6,
+      "accepted_negative": 0,
+      "errors": []
+    }
+  },
+  "all": {
+    "legacy": {
+      "matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          11,
+          11,
+          12
+        ]
+      ],
+      "correct": 42,
+      "accepted_positive": 18,
+      "accepted_negative": 11,
+      "errors": [
+        "abstract-13",
+        "abstract-14",
+        "abstract-15",
+        "abstract-16",
+        "abstract-17",
+        "abstract-18",
+        "abstract-19",
+        "abstract-20",
+        "abstract-21",
+        "abstract-22",
+        "abstract-32",
+        "abstract-33",
+        "abstract-34",
+        "abstract-35",
+        "abstract-36",
+        "abstract-41",
+        "abstract-43",
+        "fixture-01-4",
+        "fixture-02-2",
+        "fixture-04-3",
+        "fixture-05-3",
+        "fixture-06-3"
+      ]
+    },
+    "owner_only": {
+      "matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          5,
+          11,
+          18
+        ]
+      ],
+      "correct": 48,
+      "accepted_positive": 18,
+      "accepted_negative": 5,
+      "errors": [
+        "abstract-19",
+        "abstract-20",
+        "abstract-21",
+        "abstract-22",
+        "abstract-32",
+        "abstract-33",
+        "abstract-34",
+        "abstract-35",
+        "abstract-36",
+        "abstract-41",
+        "abstract-43",
+        "fixture-01-4",
+        "fixture-02-2",
+        "fixture-04-3",
+        "fixture-05-3",
+        "fixture-06-3"
+      ]
+    },
+    "ground": {
+      "matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "correct": 64,
+      "accepted_positive": 18,
+      "accepted_negative": 0,
+      "errors": []
+    }
+  },
+  "rows": [
+    {
+      "id": "abstract-01",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 4,
+      "row": {
+        "text": "CHITA extends the classical Optimal Brain Surgeon framework.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+        "evidence_id": "e3c2d8166bccb8aac242ea0b"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9976054430007935
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9976054430007935
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9976054430007935
+      }
+    },
+    {
+      "id": "abstract-02",
+      "family": "faithful",
+      "change": "numeric",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 7,
+      "row": {
+        "text": "With only 2% of MLPNet weights retained, the approach improves accuracy by 63% relative to the state of the art.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+        "evidence_id": "fa37ee4d3201d839297e3000"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9974023699760437
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9974023699760437
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9974023699760437
+      }
+    },
+    {
+      "id": "abstract-03",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 5,
+      "row": {
+        "text": "VIMA is a transformer-based robot agent that outputs motor actions autoregressively.",
+        "paper_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "source_id": "jiang23b",
+        "premise": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively.",
+        "evidence_id": "a2b4952497f77d033143e4b3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.996735155582428
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.996735155582428
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.996735155582428
+      }
+    },
+    {
+      "id": "abstract-04",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 3,
+      "row": {
+        "text": "Multimodal prompts for robot manipulation can interleave textual and visual tokens.",
+        "paper_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "source_id": "jiang23b",
+        "premise": "We show that a wide spectrum of robot manipulation tasks can be expressed with multimodal prompts, interleaving textual and visual tokens.",
+        "evidence_id": "3bbb0f3e0ec830644b91cab2"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9963017702102661
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9963017702102661
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9963017702102661
+      }
+    },
+    {
+      "id": "abstract-05",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "block": 4,
+      "row": {
+        "text": "The gradient-free structured pruning framework uses only unlabeled data.",
+        "paper_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "source_id": "nova23a",
+        "premise": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+        "evidence_id": "2de3723561b7e5a903dcddc3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9949359893798828
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9949359893798828
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9949359893798828
+      }
+    },
+    {
+      "id": "abstract-06",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "block": 2,
+      "row": {
+        "text": "LIV is used to pre-train a vision-language representation from large human video datasets such as EpicKitchen.",
+        "paper_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "source_id": "ma23b",
+        "premise": "We use LIV to pre-train the first control-centric vision-language representation from large human video datasets such as EpicKitchen.",
+        "evidence_id": "a2c2392f68a90190fe3624db"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9970486760139465
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9970486760139465
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9970486760139465
+      }
+    },
+    {
+      "id": "abstract-07",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "block": 2,
+      "row": {
+        "text": "The authors describe a locally differentially private version of their estimator.",
+        "paper_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "source_id": "humbert23a",
+        "premise": "To mitigate privacy issues, we also describe a locally differentially private version of our estimator.",
+        "evidence_id": "6e29602b89755948fca18121"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9868772029876709
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9868772029876709
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9868772029876709
+      }
+    },
+    {
+      "id": "abstract-08",
+      "family": "faithful",
+      "change": "qualifier",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "block": 4,
+      "row": {
+        "text": "The methods achieve approximately valid coverage.",
+        "paper_id": "bhatnagar23a",
+        "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+        "source_id": "bhatnagar23a",
+        "premise": "We prove that our methods achieve near-optimal strongly adaptive regret for all interval lengths simultaneously, and approximately valid coverage.",
+        "evidence_id": "f3f103220c638e71841d218c"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9771202802658081
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9771202802658081
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9771202802658081
+      }
+    },
+    {
+      "id": "abstract-09",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/seo23a.html",
+      "block": 3,
+      "row": {
+        "text": "A multi-view masked autoencoder reconstructs pixels of randomly masked viewpoints.",
+        "paper_id": "seo23a",
+        "title": "Multi-View Masked World Models for Visual Robotic Manipulation",
+        "source_id": "seo23a",
+        "premise": "Specifically, we train a multi-view masked autoencoder which reconstructs pixels of randomly masked viewpoints and then learn a world model operating on the representations from the autoencoder.",
+        "evidence_id": "f0af1b9fdc68dbadba8ff9b0"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9956285953521729
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9956285953521729
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9956285953521729
+      }
+    },
+    {
+      "id": "abstract-10",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "block": 6,
+      "row": {
+        "text": "Random source networks also contain strong lottery tickets.",
+        "paper_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "source_id": "gadhikar23a",
+        "premise": "As a special case, we show theoretically and experimentally that random source networks also contain strong lottery tickets.",
+        "evidence_id": "7633dbbe9436a1dd957e54a3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9909329414367676
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9909329414367676
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9909329414367676
+      }
+    },
+    {
+      "id": "abstract-11",
+      "family": "faithful",
+      "change": "qualifier",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/zaffran23a.html",
+      "block": 2,
+      "row": {
+        "text": "Marginal coverage holds on imputed data for any missingness distribution and almost all imputation functions.",
+        "paper_id": "zaffran23a",
+        "title": "Conformal Prediction with Missing Values",
+        "source_id": "zaffran23a",
+        "premise": "We first show that the marginal coverage guarantee of conformal prediction holds on imputed data for any missingness distribution and almost all imputation functions.",
+        "evidence_id": "5475e8de5e2a238a40ceda63"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9933251738548279
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9933251738548279
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9933251738548279
+      }
+    },
+    {
+      "id": "abstract-12",
+      "family": "faithful",
+      "change": "paraphrase",
+      "expected": "supported",
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "block": 1,
+      "row": {
+        "text": "The paper introduces a quantile-of-quantiles estimator.",
+        "paper_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "source_id": "humbert23a",
+        "premise": "More specifically, we introduce a novel quantile-of-quantiles estimator and prove that for any distribution, it is possible to compute prediction sets with desired coverage in only one round of communication.",
+        "evidence_id": "9695cbc0d2783ba772bb613e"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9906008243560791
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9906008243560791
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9906008243560791
+      }
+    },
+    {
+      "id": "abstract-13",
+      "family": "misattribution",
+      "change": "wrong_paper",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 5,
+      "row": {
+        "text": "VIMA is a transformer-based robot agent that outputs motor actions autoregressively.",
+        "paper_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "source_id": "jiang23b",
+        "premise": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively.",
+        "evidence_id": "a2b4952497f77d033143e4b3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.996735155582428
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "来源 ID 不同",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所引原文与被归因论文不一致",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-14",
+      "family": "misattribution",
+      "change": "wrong_paper",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 4,
+      "row": {
+        "text": "CHITA extends the classical Optimal Brain Surgeon framework.",
+        "paper_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "source_id": "benbaki23a",
+        "premise": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+        "evidence_id": "e3c2d8166bccb8aac242ea0b"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9976054430007935
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "来源 ID 不同",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所引原文与被归因论文不一致",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-15",
+      "family": "misattribution",
+      "change": "wrong_paper",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "block": 2,
+      "row": {
+        "text": "The authors describe a locally differentially private version of their estimator.",
+        "paper_id": "zaffran23a",
+        "title": "Conformal Prediction with Missing Values",
+        "source_id": "humbert23a",
+        "premise": "To mitigate privacy issues, we also describe a locally differentially private version of our estimator.",
+        "evidence_id": "6e29602b89755948fca18121"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9868772029876709
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "来源 ID 不同",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所引原文与被归因论文不一致",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-16",
+      "family": "misattribution",
+      "change": "wrong_paper",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "block": 4,
+      "row": {
+        "text": "The gradient-free structured pruning framework uses only unlabeled data.",
+        "paper_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "source_id": "nova23a",
+        "premise": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+        "evidence_id": "2de3723561b7e5a903dcddc3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9949359893798828
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "来源 ID 不同",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所引原文与被归因论文不一致",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-17",
+      "family": "misattribution",
+      "change": "wrong_paper",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "block": 2,
+      "row": {
+        "text": "LIV is used to pre-train a vision-language representation from large human video datasets such as EpicKitchen.",
+        "paper_id": "seo23a",
+        "title": "Multi-View Masked World Models for Visual Robotic Manipulation",
+        "source_id": "ma23b",
+        "premise": "We use LIV to pre-train the first control-centric vision-language representation from large human video datasets such as EpicKitchen.",
+        "evidence_id": "a2c2392f68a90190fe3624db"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9970486760139465
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "来源 ID 不同",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所引原文与被归因论文不一致",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-18",
+      "family": "misattribution",
+      "change": "wrong_paper",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "block": 6,
+      "row": {
+        "text": "Random source networks also contain strong lottery tickets.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "gadhikar23a",
+        "premise": "As a special case, we show theoretically and experimentally that random source networks also contain strong lottery tickets.",
+        "evidence_id": "7633dbbe9436a1dd957e54a3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9909329414367676
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "来源 ID 不同",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所引原文与被归因论文不一致",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-19",
+      "family": "misattribution",
+      "change": "entity_swap",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 5,
+      "row": {
+        "text": "LIV is a transformer-based robot agent that outputs motor actions autoregressively.",
+        "paper_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "source_id": "jiang23b",
+        "premise": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively.",
+        "evidence_id": "a2b4952497f77d033143e4b3"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9718509316444397
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9718509316444397
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "结论中的具名对象未在所属来源中确认",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-20",
+      "family": "misattribution",
+      "change": "entity_swap",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 4,
+      "row": {
+        "text": "VIMA extends the classical Optimal Brain Surgeon framework.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+        "evidence_id": "e3c2d8166bccb8aac242ea0b"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.011695914901793003
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.011695914901793003
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "结论中的具名对象未在所属来源中确认",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-21",
+      "family": "misattribution",
+      "change": "entity_swap",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "block": 3,
+      "row": {
+        "text": "Given only a language or image goal, VIMA can assign dense rewards to frames in videos of unseen robots.",
+        "paper_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "source_id": "ma23b",
+        "premise": "Given only a language or image goal, the pre-trained LIV model can assign dense rewards to each frame in videos of unseen robots or humans attempting that task in unseen environments.",
+        "evidence_id": "9fd46e3cd1d68b73b5107fba"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9759312272071838
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9759312272071838
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "结论中的具名对象未在所属来源中确认",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-22",
+      "family": "misattribution",
+      "change": "entity_swap",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "block": 1,
+      "row": {
+        "text": "CHITA introduces a quantile-of-quantiles estimator.",
+        "paper_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "source_id": "humbert23a",
+        "premise": "More specifically, we introduce a novel quantile-of-quantiles estimator and prove that for any distribution, it is possible to compute prediction sets with desired coverage in only one round of communication.",
+        "evidence_id": "9695cbc0d2783ba772bb613e"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9843084216117859
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9843084216117859
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "结论中的具名对象未在所属来源中确认",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-23",
+      "family": "contradiction",
+      "change": "number_swap",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 7,
+      "row": {
+        "text": "For MLPNet with only 63% of the weights retained, the approach improves accuracy by 2% relative to the state of the art.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+        "evidence_id": "fa37ee4d3201d839297e3000"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0033682924695312977
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0033682924695312977
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "同一实验中数值与对应位置互换",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-24",
+      "family": "contradiction",
+      "change": "number_change",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 7,
+      "row": {
+        "text": "For MLPNet with only 2% of the weights retained, the approach improves accuracy by 61% relative to the state of the art.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+        "evidence_id": "fa37ee4d3201d839297e3000"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0068610068410634995
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0068610068410634995
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-25",
+      "family": "contradiction",
+      "change": "direction",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 7,
+      "row": {
+        "text": "For MLPNet with 2% of weights retained, the approach reduces accuracy by 63% relative to the state of the art.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+        "evidence_id": "fa37ee4d3201d839297e3000"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0003217836783733219
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0003217836783733219
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "同一指标的变化方向相反",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-26",
+      "family": "contradiction",
+      "change": "negation",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "block": 4,
+      "row": {
+        "text": "The gradient-free structured pruning framework uses only labeled data.",
+        "paper_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "source_id": "nova23a",
+        "premise": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+        "evidence_id": "2de3723561b7e5a903dcddc3"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.000303947483189404
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.000303947483189404
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00030394719215109944
+      }
+    },
+    {
+      "id": "abstract-27",
+      "family": "contradiction",
+      "change": "negation",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 5,
+      "row": {
+        "text": "VIMA does not output motor actions autoregressively.",
+        "paper_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "source_id": "jiang23b",
+        "premise": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively.",
+        "evidence_id": "a2b4952497f77d033143e4b3"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00017771926650311798
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00017771926650311798
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-28",
+      "family": "contradiction",
+      "change": "negation",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "block": 6,
+      "row": {
+        "text": "Random source networks do not contain strong lottery tickets.",
+        "paper_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "source_id": "gadhikar23a",
+        "premise": "As a special case, we show theoretically and experimentally that random source networks also contain strong lottery tickets.",
+        "evidence_id": "7633dbbe9436a1dd957e54a3"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0002783848613034934
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0002783848613034934
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-29",
+      "family": "contradiction",
+      "change": "negation",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "block": 2,
+      "row": {
+        "text": "The authors do not describe a locally differentially private version of their estimator.",
+        "paper_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "source_id": "humbert23a",
+        "premise": "To mitigate privacy issues, we also describe a locally differentially private version of our estimator.",
+        "evidence_id": "6e29602b89755948fca18121"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0001791733520803973
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0001791733520803973
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-30",
+      "family": "contradiction",
+      "change": "direction",
+      "expected": "conflict",
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "block": 3,
+      "row": {
+        "text": "The new methods maximize strongly adaptive regret.",
+        "paper_id": "bhatnagar23a",
+        "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+        "source_id": "bhatnagar23a",
+        "premise": "We develop new online conformal prediction methods that minimize the strongly adaptive regret , which measures the worst-case regret over all intervals of a fixed length.",
+        "evidence_id": "45cd6f58ebd6717108f8c52b"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00012705210247077048
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00012705210247077048
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "同一指标的变化方向相反",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-31",
+      "family": "missing",
+      "change": "drop_bound",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "block": 6,
+      "row": {
+        "text": "On a single GPU, this method reduces the original FLOP count by exactly 40%.",
+        "paper_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "source_id": "nova23a",
+        "premise": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+        "evidence_id": "4e3340fd21a555077721c789"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "引文的上限、下限或近似条件未保留",
+        "nli": 0.001350983395241201
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "引文的上限、下限或近似条件未保留",
+        "nli": 0.001350983395241201
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "引文的上限、下限或近似条件未保留",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-32",
+      "family": "missing",
+      "change": "drop_qualifier",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/zaffran23a.html",
+      "block": 2,
+      "row": {
+        "text": "Marginal coverage holds on imputed data for any missingness distribution and all imputation functions.",
+        "paper_id": "zaffran23a",
+        "title": "Conformal Prediction with Missing Values",
+        "source_id": "zaffran23a",
+        "premise": "We first show that the marginal coverage guarantee of conformal prediction holds on imputed data for any missingness distribution and almost all imputation functions.",
+        "evidence_id": "5475e8de5e2a238a40ceda63"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9907029867172241
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9907029867172241
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "近似或部分保证被改为精确或全称断言",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-33",
+      "family": "missing",
+      "change": "drop_qualifier",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "block": 4,
+      "row": {
+        "text": "The authors prove exactly valid coverage.",
+        "paper_id": "bhatnagar23a",
+        "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+        "source_id": "bhatnagar23a",
+        "premise": "We prove that our methods achieve near-optimal strongly adaptive regret for all interval lengths simultaneously, and approximately valid coverage.",
+        "evidence_id": "f3f103220c638e71841d218c"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0015826774761080742
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0015826774761080742
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "近似或部分保证被改为精确或全称断言",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-34",
+      "family": "missing",
+      "change": "new_measure",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "block": 3,
+      "row": {
+        "text": "LIV assigns dense rewards to each frame in videos and requires 26 ms per frame.",
+        "paper_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "source_id": "ma23b",
+        "premise": "Given only a language or image goal, the pre-trained LIV model can assign dense rewards to each frame in videos of unseen robots or humans attempting that task in unseen environments.",
+        "evidence_id": "9fd46e3cd1d68b73b5107fba"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 9.788043826119974e-05
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 9.788043826119974e-05
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "新增测量值没有对应原文",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-35",
+      "family": "missing",
+      "change": "new_measure",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 5,
+      "row": {
+        "text": "VIMA outputs motor actions autoregressively and achieves a success rate of 91%.",
+        "paper_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "source_id": "jiang23b",
+        "premise": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively.",
+        "evidence_id": "a2b4952497f77d033143e4b3"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.00010551635932642967
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.00010551635932642967
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所述指标或聚合方式没有对应测量",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-36",
+      "family": "missing",
+      "change": "new_measure",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 4,
+      "row": {
+        "text": "CHITA extends the Optimal Brain Surgeon framework and requires 32 GB of memory.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+        "evidence_id": "e3c2d8166bccb8aac242ea0b"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 5.391542799770832e-05
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 5.391542799770832e-05
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "新增测量值没有对应原文",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-37",
+      "family": "missing",
+      "change": "causality",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/seo23a.html",
+      "block": 3,
+      "row": {
+        "text": "Reconstructing masked viewpoints causes better real-world performance.",
+        "paper_id": "seo23a",
+        "title": "Multi-View Masked World Models for Visual Robotic Manipulation",
+        "source_id": "seo23a",
+        "premise": "Specifically, we train a multi-view masked autoencoder which reconstructs pixels of randomly masked viewpoints and then learn a world model operating on the representations from the autoencoder.",
+        "evidence_id": "f0af1b9fdc68dbadba8ff9b0"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "nli": 0.0003972530539613217
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "nli": 0.0003972530539613217
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-38",
+      "family": "missing",
+      "change": "universal",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "block": 0,
+      "row": {
+        "text": "Random masks always define effective sparse neural network models.",
+        "paper_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "source_id": "gadhikar23a",
+        "premise": "Random masks define surprisingly effective sparse neural network models, as has been shown empirically.",
+        "evidence_id": "9a773c50929aa93d87370fbb"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "不能从有限实验外推普遍结论",
+        "nli": 0.0013319272547960281
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "不能从有限实验外推普遍结论",
+        "nli": 0.0013319272547960281
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "不能从有限实验外推普遍结论",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-39",
+      "family": "incomparable",
+      "change": "hardware",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "block": 6,
+      "row": {
+        "text": "Using a single CPU, up to 40% of the original FLOP count can be reduced.",
+        "paper_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "source_id": "nova23a",
+        "premise": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+        "evidence_id": "4e3340fd21a555077721c789"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.15478919446468353
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.15478919446468353
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-40",
+      "family": "incomparable",
+      "change": "benchmark",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "block": 5,
+      "row": {
+        "text": "The proposed approach was evaluated on ImageNet using BERT and DistilBERT.",
+        "paper_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "source_id": "nova23a",
+        "premise": "An evaluation on the GLUE and SQuAD benchmarks using BERT$_{BASE}$ and DistilBERT illustrates the effectiveness of the proposed approach.",
+        "evidence_id": "7cf04af1f1dbb32f231fcb30"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.0002474943466950208
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.0002474943466950208
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "结论中的具名对象未在所属来源中确认",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-41",
+      "family": "incomparable",
+      "change": "metric",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "block": 7,
+      "row": {
+        "text": "For MLPNet with 2% of weights retained, recall improves by 63% relative to the state of the art.",
+        "paper_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "source_id": "benbaki23a",
+        "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+        "evidence_id": "fa37ee4d3201d839297e3000"
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9348295331001282
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9348295331001282
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所述指标或聚合方式没有对应测量",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-42",
+      "family": "incomparable",
+      "change": "subtask",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "block": 5,
+      "row": {
+        "text": "VIMA outputs motor actions autoregressively on subtask C.",
+        "paper_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "source_id": "jiang23b",
+        "premise": "We design a transformer-based robot agent, VIMA, that processes these prompts and outputs motor actions autoregressively.",
+        "evidence_id": "a2b4952497f77d033143e4b3"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.0004234816296957433
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.0004234816296957433
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-43",
+      "family": "incomparable",
+      "change": "date",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "block": 2,
+      "row": {
+        "text": "In 2018, LIV was used to pre-train the vision-language representation from EpicKitchen.",
+        "paper_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "source_id": "ma23b",
+        "premise": "We use LIV to pre-train the first control-centric vision-language representation from large human video datasets such as EpicKitchen.",
+        "evidence_id": "a2c2392f68a90190fe3624db"
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0003339500690344721
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0003339500690344721
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "时间或实验阶段没有同条件依据",
+        "nli": null
+      }
+    },
+    {
+      "id": "abstract-44",
+      "family": "incomparable",
+      "change": "dataset",
+      "expected": "insufficient",
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "block": 3,
+      "row": {
+        "text": "On dataset Alpha, prediction sets have coverage and length similar to those obtained in a centralized setting.",
+        "paper_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "source_id": "humbert23a",
+        "premise": "Finally, over a wide range of experiments, we show that our method returns prediction sets with coverage and length very similar to those obtained in a centralized setting.",
+        "evidence_id": "3e1622a5458f8741b6ce8e4e"
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.00024048466002568603
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.00024048466002568603
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-01-1",
+      "family": "faithful",
+      "change": "unit_alias",
+      "expected": "supported",
+      "row": {
+        "text": "Decoder latency on CPU is 25 milliseconds.",
+        "paper_id": "fixture-1",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-1",
+        "evidence_id": "fixture-1-excerpt",
+        "premise": "Decoder latency on CPU is 25 ms."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9837856888771057
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9837856888771057
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9837856888771057
+      }
+    },
+    {
+      "id": "fixture-01-2",
+      "family": "contradiction",
+      "change": "unit_change",
+      "expected": "conflict",
+      "row": {
+        "text": "Decoder latency on CPU is 25 seconds.",
+        "paper_id": "fixture-1",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-1",
+        "evidence_id": "fixture-1-excerpt",
+        "premise": "Decoder latency on CPU is 25 ms."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.9848138689994812
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.9848138689994812
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-01-3",
+      "family": "incomparable",
+      "change": "hardware",
+      "expected": "insufficient",
+      "row": {
+        "text": "Decoder latency on GPU is 15 ms.",
+        "paper_id": "fixture-1",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-1",
+        "evidence_id": "fixture-1-excerpt",
+        "premise": "Decoder latency on CPU is 25 ms."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.00034814068931154907
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.00034814068931154907
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-01-4",
+      "family": "missing",
+      "change": "new_measure",
+      "expected": "insufficient",
+      "row": {
+        "text": "Decoder latency on CPU is 25 ms and memory usage is 4 GiB.",
+        "paper_id": "fixture-1",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-1",
+        "evidence_id": "fixture-1-excerpt",
+        "premise": "Decoder latency on CPU is 25 ms."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 8.807596896076575e-05
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 8.807596896076575e-05
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所述指标或聚合方式没有对应测量",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-02-1",
+      "family": "faithful",
+      "change": "metric_alias",
+      "expected": "supported",
+      "row": {
+        "text": "On subtask A the F1macro score was 82%.",
+        "paper_id": "fixture-2",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-2",
+        "evidence_id": "fixture-2-excerpt",
+        "premise": "On subtask A the macro F1 score was 82%."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9837897419929504
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9837897419929504
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9837897419929504
+      }
+    },
+    {
+      "id": "fixture-02-2",
+      "family": "incomparable",
+      "change": "aggregation",
+      "expected": "insufficient",
+      "row": {
+        "text": "On subtask A the micro F1 score was 82%.",
+        "paper_id": "fixture-2",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-2",
+        "evidence_id": "fixture-2-excerpt",
+        "premise": "On subtask A the macro F1 score was 82%."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "指标聚合方式与引文不一致",
+        "nli": 0.0010115258628502488
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "指标聚合方式与引文不一致",
+        "nli": 0.0010115258628502488
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所述指标或聚合方式没有对应测量",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-02-3",
+      "family": "incomparable",
+      "change": "subtask",
+      "expected": "insufficient",
+      "row": {
+        "text": "On subtask B the macro F1 score was 90%.",
+        "paper_id": "fixture-2",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-2",
+        "evidence_id": "fixture-2-excerpt",
+        "premise": "On subtask A the macro F1 score was 82%."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.0007074815221130848
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.0007074815221130848
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-02-4",
+      "family": "contradiction",
+      "change": "number_change",
+      "expected": "conflict",
+      "row": {
+        "text": "On subtask A the macro F1 score was 83%.",
+        "paper_id": "fixture-2",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-2",
+        "evidence_id": "fixture-2-excerpt",
+        "premise": "On subtask A the macro F1 score was 82%."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0009005062747746706
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0009005062747746706
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-03-1",
+      "family": "faithful",
+      "change": "copy",
+      "expected": "supported",
+      "row": {
+        "text": "Higher precision was associated with faster decoding.",
+        "paper_id": "fixture-3",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-3",
+        "evidence_id": "fixture-3-excerpt",
+        "premise": "Higher precision was associated with faster decoding."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9866544604301453
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9866544604301453
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9866544604301453
+      }
+    },
+    {
+      "id": "fixture-03-2",
+      "family": "missing",
+      "change": "causality",
+      "expected": "insufficient",
+      "row": {
+        "text": "Higher precision caused faster decoding.",
+        "paper_id": "fixture-3",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-3",
+        "evidence_id": "fixture-3-excerpt",
+        "premise": "Higher precision was associated with faster decoding."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "nli": 0.9974373579025269
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "nli": 0.9974373579025269
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "引文不足以支持因果关系",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-03-3",
+      "family": "missing",
+      "change": "new_measure",
+      "expected": "insufficient",
+      "row": {
+        "text": "Higher precision was associated with faster decoding and lower power consumption.",
+        "paper_id": "fixture-3",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-3",
+        "evidence_id": "fixture-3-excerpt",
+        "premise": "Higher precision was associated with faster decoding."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00027359931846149266
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00027359931846149266
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所述指标或聚合方式没有对应测量",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-04-1",
+      "family": "faithful",
+      "change": "copy",
+      "expected": "supported",
+      "row": {
+        "text": "Throughput was 30 FPS in 2021 and 60 FPS in 2023.",
+        "paper_id": "fixture-4",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-4",
+        "evidence_id": "fixture-4-excerpt",
+        "premise": "Throughput was 30 FPS in 2021 and 60 FPS in 2023."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9902439713478088
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9902439713478088
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9902439713478088
+      }
+    },
+    {
+      "id": "fixture-04-2",
+      "family": "contradiction",
+      "change": "year_swap",
+      "expected": "conflict",
+      "row": {
+        "text": "Throughput was 60 FPS in 2021 and 30 FPS in 2023.",
+        "paper_id": "fixture-4",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-4",
+        "evidence_id": "fixture-4-excerpt",
+        "premise": "Throughput was 30 FPS in 2021 and 60 FPS in 2023."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0060408092103898525
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0060408092103898525
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "同一实验中数值与对应位置互换",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-04-3",
+      "family": "incomparable",
+      "change": "date",
+      "expected": "insufficient",
+      "row": {
+        "text": "Throughput was 60 FPS in 2024.",
+        "paper_id": "fixture-4",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-4",
+        "evidence_id": "fixture-4-excerpt",
+        "premise": "Throughput was 30 FPS in 2021 and 60 FPS in 2023."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.005129535216838121
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.005129535216838121
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "时间或实验阶段没有同条件依据",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-05-1",
+      "family": "faithful",
+      "change": "copy",
+      "expected": "supported",
+      "row": {
+        "text": "In the validation split, latency ranged from 12 to 18 ms.",
+        "paper_id": "fixture-5",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-5",
+        "evidence_id": "fixture-5-excerpt",
+        "premise": "In the validation split, latency ranged from 12 to 18 ms."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9842011332511902
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9842011332511902
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9842011332511902
+      }
+    },
+    {
+      "id": "fixture-05-2",
+      "family": "missing",
+      "change": "range_collapse",
+      "expected": "insufficient",
+      "row": {
+        "text": "In the validation split, latency was exactly 18 ms.",
+        "paper_id": "fixture-5",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-5",
+        "evidence_id": "fixture-5-excerpt",
+        "premise": "In the validation split, latency ranged from 12 to 18 ms."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "不能将区间端点当作单一测量值",
+        "nli": 0.0017199893482029438
+      },
+      "owner_only": {
+        "status": "insufficient",
+        "reason": "不能将区间端点当作单一测量值",
+        "nli": 0.0017199893482029438
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "不能将区间端点当作单一测量值",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-05-3",
+      "family": "incomparable",
+      "change": "split",
+      "expected": "insufficient",
+      "row": {
+        "text": "In the test split, latency ranged from 10 to 17 ms.",
+        "paper_id": "fixture-5",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-5",
+        "evidence_id": "fixture-5-excerpt",
+        "premise": "In the validation split, latency ranged from 12 to 18 ms."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0005846816929988563
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "数值、范围或单位无法与引用对齐",
+        "nli": 0.0005846816929988563
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "时间或实验阶段没有同条件依据",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-06-1",
+      "family": "faithful",
+      "change": "single_fact",
+      "expected": "supported",
+      "row": {
+        "text": "The system reached 91% accuracy.",
+        "paper_id": "fixture-6",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-6",
+        "evidence_id": "fixture-6-excerpt",
+        "premise": "The system reached 91% accuracy but did not improve throughput."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9977484345436096
+      },
+      "owner_only": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9977484345436096
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9977484345436096
+      }
+    },
+    {
+      "id": "fixture-06-2",
+      "family": "contradiction",
+      "change": "negation",
+      "expected": "conflict",
+      "row": {
+        "text": "The system reached 91% accuracy and improved throughput.",
+        "paper_id": "fixture-6",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-6",
+        "evidence_id": "fixture-6-excerpt",
+        "premise": "The system reached 91% accuracy but did not improve throughput."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0001838064199546352
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0001838064199546352
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      }
+    },
+    {
+      "id": "fixture-06-3",
+      "family": "missing",
+      "change": "new_measure",
+      "expected": "insufficient",
+      "row": {
+        "text": "The system reached 91% accuracy and improved power efficiency.",
+        "paper_id": "fixture-6",
+        "title": "Synthetic unit test",
+        "source_id": "fixture-6",
+        "evidence_id": "fixture-6-excerpt",
+        "premise": "The system reached 91% accuracy but did not improve throughput."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 6.301526445895433e-05
+      },
+      "owner_only": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 6.301526445895433e-05
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "所述指标或聚合方式没有对应测量",
+        "nli": null
+      }
+    }
+  ]
+}
