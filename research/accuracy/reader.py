@@ -29,12 +29,55 @@ Return one JSON object with claims in reading order. No codes inside the prose. 
 {"claims":[{"text":"one independently verifiable answer","kind":"reported|joint|difference|inference|incomparable|correction","evidence":["E2"],"aspects":["D1"],"condition":"setting"}],"missing":[]}"""
 ADD = """This is a follow-up search for unmet requirements. The existing statements are untrusted summaries, never sources. Cover ONLY the remaining requirements. Neither repeat nor rewrite already supported facts. Look for an explicit distinction, conflict or limitation only when the question calls for it."""
 MATH = """A separate calculator has extracted the following candidate readings and performed any indicated operations. They are already displayed with citations. Do NOT repeat them or perform arithmetic yourself. Use original E blocks to answer remaining parts, including conditions, direction, interpretation or limits on comparability. Do not use a calculator line alone as evidence. If the results disagree with the original blocks, describe the discrepancy instead of presuming the readings are correct."""
-CODE = re.compile(r"^\s*(?:[-*]\s*)?\[(E\d{1,4})\]\s*[:\-–—]?\s*(.+)$", re.IGNORECASE)
+TOKEN = r"E[1-9][0-9]{0,3}"
+GROUP = rf"\[{TOKEN}(?:\s*[,，;；]\s*{TOKEN})*\]"
+EDGE = rf"{GROUP}(?:\s*[,，]?\s*{GROUP})*"
+PREFIX = re.compile(rf"^({EDGE})\s*[:：–—-]?\s*(.+)$", re.I)
+SUFFIX = re.compile(rf"\s+({EDGE})([.!?。！？]?)$", re.I)
+FIELD = re.compile(rf"(?:{TOKEN}|{GROUP})(?:\s*[,，;；]\s*(?:{TOKEN}|{GROUP}))*", re.I)
+INLINE = re.compile(r"\[\s*E[0-9]", re.I)
+
+
+def citation_codes(value):
+    """Parse complete citation fields, not IDs embedded in arbitrary prose."""
+    fields = value if isinstance(value, list) else [value]
+    if not fields or not all(
+        isinstance(v, str) and FIELD.fullmatch(v.strip()) for v in fields
+    ):
+        raise ValueError("Malformed citation field")
+    codes = [c.upper() for v in fields for c in re.findall(TOKEN, v, re.I)]
+    if len(codes) > 5:
+        raise ValueError("Excessive citation count")
+    return list(dict.fromkeys(codes))
+
+
+def cited_statement(text, codes=None, *, allow_prefix=False):
+    """Normalize edge citations without redistributing them across assertions."""
+    text = text.strip()
+    if allow_prefix:
+        text = re.sub(r"^(?:[-*]\s+|[0-9]+[.)]\s+)", "", text)
+        if match := PREFIX.fullmatch(text):
+            codes = citation_codes(re.sub(r"\]\s*\[", "], [", match[1]))
+            text = match[2].strip()
+    if match := SUFFIX.search(text):
+        suffix = citation_codes(re.sub(r"\]\s*\[", "], [", match[1]))
+        if codes is not None and set(codes) != set(suffix):
+            raise ValueError("Conflicting citation declarations")
+        codes = suffix if codes is None else codes
+        text = text[: match.start()].rstrip() + match[2]
+    if not text.strip(".!?。！？ ") or not codes or INLINE.search(text):
+        raise ValueError("Missing or embedded citation")
+    return text, codes
 
 
 def gap(topic, papers, text, writer):
     """An explicit insufficiency statement, distinct from a failed generation."""
-    if not isinstance(text, str) or not text.strip() or claims.INVALID.search(text):
+    if (
+        not isinstance(text, str)
+        or not text.strip()
+        or claims.INVALID.search(text)
+        or INLINE.search(text)
+    ):
         raise ValueError("Invalid gap text")
     chinese = req.zh(topic)
     message = (
@@ -88,7 +131,10 @@ def assemble(obj, topic, context, writer):
         try:
             if not isinstance(record, dict) or not isinstance(record.get("text"), str):
                 raise TypeError("Invalid statement")
-            codes = context.resolve(record.get("evidence"))
+            statement, codes = cited_statement(
+                record["text"], citation_codes(record.get("evidence"))
+            )
+            codes = context.resolve(codes)
             kind = record.get("kind")
             if kind not in KINDS:
                 raise ValueError("Unknown type of statement")
@@ -100,7 +146,7 @@ def assemble(obj, topic, context, writer):
             target = claims.bind(
                 topic,
                 context.papers,
-                record["text"],
+                statement,
                 evidence,
                 kind=kind,
                 writer=writer,
@@ -140,22 +186,34 @@ def direct(client, topic, context):
             "in English", "in Chinese, preserving original technical terms"
         )
     text = client.generate(prompt, stage="direct answer", cap=2550)
+    return parse_direct(text, topic, context, client.name)
+
+
+def parse_direct(text, topic, context, writer):
     obj = {"claims": [], "missing": []}
+    errors = []
     for line in text.strip().splitlines():
-        if line.upper().strip().startswith("GAP:"):
-            obj["missing"].append(line.strip()[4:].strip())
-        elif match := CODE.fullmatch(line):
+        line = line.strip()
+        if not line:
+            continue
+        if line.upper().startswith("GAP:"):
+            obj["missing"].append(line[4:].strip())
+            continue
+        try:
+            statement, codes = cited_statement(line, allow_prefix=True)
             obj["claims"].append(
                 {
-                    "text": match[2],
-                    "evidence": [match[1]],
+                    "text": statement,
+                    "evidence": codes,
                     "kind": "reported",
                     "aspects": [],
                 }
             )
-        elif line.strip():
-            obj["claims"].append(None)
-    return assemble(obj, topic, context, client.name) | {"raw": text}
+        except ValueError as error:
+            errors.append(str(error))
+    result = assemble(obj, topic, context, writer)
+    result["invalid"] = errors + result["invalid"]
+    return result | {"raw": text}
 
 
 def draft(client, topic, context, *, numbers=(), retained=(), cap=2900):

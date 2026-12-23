@@ -60,6 +60,28 @@ def ranked_context(client, q, papers, rows, rank, args):
     )
 
 
+def parse_direct_json(raw, topic, context, writer):
+    from research.accuracy import reader
+
+    if not isinstance(raw.get("statements"), list):
+        raise ValueError("Invalid direct statement collection")
+    obj = {
+        "claims": [
+            {
+                "text": line.get("text"),
+                "evidence": line.get("evidence"),
+                "kind": "reported",
+                "aspects": [],
+            }
+            if isinstance(line, dict)
+            else None
+            for line in raw["statements"]
+        ],
+        "missing": raw.get("missing"),
+    }
+    return reader.assemble(obj, topic, context, writer) | {"raw": raw}
+
+
 def answer(client, q, context, args, numbers):
     from research.accuracy import reader
 
@@ -79,23 +101,7 @@ def answer(client, q, context, args, numbers):
             shape,
             args.cap or 2900,
         )
-        if not isinstance(raw.get("statements"), list):
-            raise ValueError("Invalid direct statement collection")
-        obj = {
-            "claims": [
-                {
-                    "text": line.get("text"),
-                    "evidence": [line.get("evidence")],
-                    "kind": "reported",
-                    "aspects": [],
-                }
-                if isinstance(line, dict)
-                else None
-                for line in raw["statements"]
-            ],
-            "missing": raw.get("missing"),
-        }
-        draft = reader.assemble(obj, q["topic"], context, client.name) | {"raw": raw}
+        draft = parse_direct_json(raw, q["topic"], context, client.name)
     elif args.mode == "direct":
         draft = reader.direct(client, q["topic"], context)
     else:

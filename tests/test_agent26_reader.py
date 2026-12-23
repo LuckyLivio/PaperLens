@@ -67,7 +67,17 @@ def check(item, record, repair=True):
 
 @pytest.mark.parametrize(
     "source",
-    [[], ["E0"], ["E8"], ["V1"], ["E1", "E9"], ["E1", "E2"] * 3, "E1", None, [{}]],
+    [
+        [],
+        ["E0"],
+        ["E8"],
+        ["V1"],
+        ["E1", "E9"],
+        ["E1", "E2"] * 3,
+        "E1 and E2",
+        None,
+        [{}],
+    ],
 )
 def test_unknown_citation_cannot_publish_or_become_refusal(source):
     out = submit(element(source))
@@ -224,3 +234,39 @@ def test_development_direct_json_uses_cap_and_rejects_unknown_source():
     )
     assert [i["evidence_ids"] for i in result["insights"]] == [["a1"]]
     assert result["warnings"] == ["Unknown source code"]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "[E1, E2] The studies differ.",
+        "* The studies differ [E1][E2].",
+        "1. The studies differ [E1], [E2].",
+    ],
+)
+def test_direct_edge_citations_resolve_to_original_cards(line):
+    out = reader.parse_direct(line, TASK, CTX, "contract")
+    assert not out["invalid"]
+    assert out["drafts"][0]["evidence_ids"] == ["a1", "b2"]
+    assert out["drafts"][0]["text"].rstrip(".") == "The studies differ"
+    assert out["drafts"][0]["status"] == "insufficient"
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "[E1] Conflicting records [E2].",
+        "One part [E1] and another [E2].",
+        "Unknown record [E9].",
+        "GAP: unavailable [ E1 ]",
+    ],
+)
+def test_ambiguous_or_unknown_citations_do_not_create_claims_or_gaps(line):
+    out = reader.parse_direct(line, TASK, CTX, "contract")
+    assert out["invalid"] and not out["drafts"] and not out["gaps"]
+
+
+def test_structured_duplicate_suffix_must_agree_with_field():
+    valid = submit(element("E1, [E2]", "Different corpora [E2, E1]."))
+    assert valid["drafts"][0]["evidence_ids"] == ["a1", "b2"]
+    assert not submit(element("E1", "Different corpora [E2]."))["drafts"]
