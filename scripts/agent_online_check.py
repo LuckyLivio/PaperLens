@@ -18,6 +18,8 @@ import docx
 import httpx
 import pymupdf
 
+from research.checks import check as verify_quotation
+
 ROOT = Path(__file__).resolve().parents[1]
 TOPIC = "dense passage retrieval"
 OPTIONS = dict(online=True, sources=["arxiv"], ranker="bm25", adaptive=False, model=False)
@@ -125,7 +127,16 @@ def check(api, pid):
     for c in project["claims"]:
         if c["status"] == "supported":
             assert c["evidence_ids"]
-            assert all(evidence[i]["text"] == c["text"] for i in c["evidence_ids"])
+            # Keep the original full-block audit valid. New PDF reports may
+            # cite a shorter span of complete sentences in that same block.
+            for eid in c["evidence_ids"]:
+                source = evidence[eid]
+                assert source["paper_id"] == c["paper_id"]
+                if source["text"] != c["text"]:
+                    assert source["page"] > 0
+                    assert verify_quotation(c["text"], [eid], evidence)[0] == "supported"
+                    original = " ".join(source["text"].split())
+                    assert " ".join(c["text"].split()) in original
     report["claims"] = dict(Counter(c["status"] for c in project["claims"]))
     report["sections"] = len(project["sections"])
     report["charts"] = len(project["charts"])
