@@ -2,9 +2,9 @@
 
 先读 AGENT26_PROGRESS.md、AGENT26_EXPERIMENTS.jsonl 和本文件。根目录 D:\Projects\PaperLens，PowerShell 7，.venv-agent\Scripts\python.exe -B -X utf8，HF_HUB_OFFLINE 和 TRANSFORMERS_OFFLINE 仅进程设置为 1。所有 GPU 重任务串行，检查 nvidia-smi、活动进程和 .local/agent26 下日志。不要覆盖原始实验。
 
-1. A/B/C/D/F/K 与双方案三种子训练、验证已完成。GPU 84969，日志 .local/agent26/oe-{1,2,3,4}.log。gthink 单题至多 39 秒，结束后同命令继续 extended、small、qwen。保留全量，失败只做技术恢复。完成 eval26/MODEL_COMPARISON.md。
-2. 开发计划 eval26/DEVELOPMENT_PLAN.md。先做表格操作数召回 CPU 与代码、R02/R03 原生检索 GPU、实际问答开发和语义复查。新 rank 位于 .local/agent26/rank/full，需用于实际 Index + QA。用 eval26.lab.activate('dev') 在导入 research 之前设置隔离路径。评测器独立实现 eval26.scoring.Scorer(questions,with_geometry(papers,pdf_by_id),locators)，评分只可在生成结束后，2.6 格式 native row 需含 mapping 从 native id 到 source id，insights、evidence，表格带 observations。正式试验与评分进程独立。
+1. A/B/C/D/F/K 与双方案三种子训练、验证、同证据 AI 核查已完成。GPU 84969，日志 .local/agent26/oe-{3,4}.log。small、qwen 后补 eval26/MODEL_COMPARISON.md 自动分表格，勿用语义评审之外的模型自动结果代替语义成绩。
+2. 开发计划 eval26/DEVELOPMENT_PLAN.md。首先 eval26.read_trial num 26-NUM04、eval26.rank_trial 26-R02 --plan plain 和 26-R03 --plan split，接着 eval26.read_trial plan 26-PL01 以及 eval26.rank_trial 26-R04 --plan 26-PL01。分进程运行 eval26.rank_trial TAG,TAG --score 和 eval26.development_scores TAG。选择相同 shortlist 先做 eval26.read_trial direct 26-Q01 --suite pilot --rank TAG 以及 atoms 26-Q02，再 eval26.check_trial 同一批草稿。开发集用 eval26.semantic 打乱交匿名 AI 检查，规则 eval26/SEMANTIC.md。单独检查全部开发数值、补写、不同排名及生成对照。
 3. 阅读调研材料，开发集实施检索、表格、原子事实与核验优化。独立训练、验证、比较后再选择，不复用已曝光历史测试作为新测试。新留出推理前严禁打开其答案，只有独立编题员可读写。
 4. 正式冻结前确认模型、代码、数据、指标、运行限制和生产路径。两版走同一用户选择的每组 3 篇 PDF，主评测只跑一次。生成评分分离。保留全部失败、统计及匿名 AI 核查。完成本地真实浏览器和恢复验证，更新文档。
 
-并行约定见进度文件，主线程统一提交。选定源码模块写在 research/accuracy/，桌面工作流新建 research/desk26.py，勿修改原封印文件。保持产品分篇和真实 PDF 路径，分离原版和候选。先在开发集评测检索、核验、表格算术，全路径真实生成和消融后再冻结。Chrome 验收留真实 PNG。正式两臂封存前禁止打开留出评分标注。
+research/accuracy 与 research/desk26.py 已初步集成，勿修改原封印文件。PG 在 .local/agent26/pg 端口 55446，使用 eval26.database start / test / stop，旧库与用户目录不要碰。eval26.native TAG --arm 2.5 或 2.6 --suite mini/all 从隔离库的 FastAPI、真实上传和检查点取数。先跑开发并修复 bug。正式两臂封存前禁止打开留出评分标注。剩余数据库测试用进程环境 PAPERLENS_SYNTHESIS_E2E=1。浏览器验收前备份 studio/dist，再构建，Chrome 留真实 PNG。最终旧版 seal / verify 重跑，所有重任务结束，关闭隔离服务。
