@@ -35,6 +35,33 @@ def compact(text):
     return "".join(unicodedata.normalize("NFKC", text).split())
 
 
+def source_cells(project):
+    """Re-read the EdgeSAM table cells in the pinned local PDF independently of the API."""
+    path = TESTS.parents[1] / ".local/agent-demos/EdgeSAM.pdf"
+    expected = digest(path)
+    papers = {p["id"]: p["digest"] for p in project["papers"] if p["has_pdf"]}
+    evidence = {e["id"]: e for e in project["evidence"]}
+    values = []
+    with pymupdf.open(path) as pdf:
+        for item in project["insights"]:
+            if item["origin"] != "calculation" or item["status"] != "supported":
+                continue
+            coord = item["coordinate"]
+            e = evidence[coord["eid"]]
+            check(papers[e["paper_id"]] == expected, "Unexpected source PDF")
+            page = pdf[e["page"] - 1]
+            scale = (page.rect.width, page.rect.height) * 2
+            for name, row, raw in zip(coord["names"], coord["rows"], coord["raw"], strict=True):
+                bbox = e["cell_bboxes"][row][coord["column"]]
+                rect = pymupdf.Rect([x * k for x, k in zip(bbox, scale, strict=True)])
+                actual = compact(page.get_text("text", clip=rect + (-0.6, -0.6, 0.6, 0.6)))
+                check(actual == compact(raw), f"Unexpected source cell for {name}, page {e['page']}")
+                values.append(dict(name=name, value=actual, scope=coord["scope"], evidence=e["id"],
+                                   page=e["page"], row=row, column=coord["column"]))
+    check(values, "No numeric source cells to verify")
+    return values
+
+
 def audit(stem, project):
     """Check downloaded bytes, join keys and verdicts independently of the renderer."""
     files = {ext: ROOT / (stem + "." + ext) for ext in ("csv", "md", "pdf", "docx")}
@@ -113,16 +140,20 @@ def main():
         "screenshots_sha256": {f.name: digest(f) for f in sorted(ROOT.glob("*.png"))},
     }
     exports = []
+    if "retrieved" in result["snapshots"]:
+        exports.append(("synthesis", "manual" if "manual" in result["snapshots"] else "retrieved"))
     if "translation" in result["snapshots"]:
-        exports.extend([("synthesis", "manual" if "manual" in result["snapshots"] else "retrieved"),
-                        ("translation", "translation")])
+        exports.append(("translation", "translation"))
     if "revised" in result["snapshots"]:
         exports.append(("revised", "revised"))
     if "review" in result["snapshots"]:
         exports.append(("review", "review"))
     check(exports, "No completed synthesis or revision export")
     for stem, key in exports:
-        result["exports"][stem] = audit(stem, load(key))
+        project = load(key)
+        result["exports"][stem] = audit(stem, project)
+        if stem == "synthesis" and project["settings"].get("quality"):
+            result["source_cells"] = source_cells(project)
         if (ROOT / (stem + "-inputs.json")).exists():
             result["inputs"][stem] = load(stem + "-inputs")
     (ROOT / "audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
