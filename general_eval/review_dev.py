@@ -19,13 +19,17 @@ def main():
         cli.error("development name required")
     dev = [json.loads(t) for t in (BASE / "dev.jsonl").read_text("utf8").splitlines()]
     papers, pool = corpus("dev")
-    rows = []
     target = ROOT / ".local/agent21" / (name + ".jsonl")
     target.parent.mkdir(parents=True, exist_ok=True)
     if (OUT / (name + ".json")).exists():
         cli.error("Use a new name for every run")
+    compare(dev, papers, pool, target, OUT / name, score)
+
+
+def compare(questions, papers, pool, target, dest, scorer):
+    rows = []
     with target.open("x", encoding="utf8", newline="\n") as f:
-        for j, q in enumerate(dev):
+        for j, q in enumerate(questions):
             evidence = ranking.rank(q["topic"], pool, "paperrank")[:12]
             for flag in [True, False] if j % 2 else [False, True]:
                 state = initial(
@@ -61,8 +65,8 @@ def main():
                     "evidence": evidence,
                     "budget": state["budget"],
                     "model_kept": len(model),
-                    "model_score": score(q, evidence, model),
-                    "score": score(q, evidence, items),
+                    "model_score": scorer(q, evidence, model),
+                    "score": scorer(q, evidence, items),
                 }
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
@@ -96,8 +100,8 @@ def main():
             scores = [r[key]["cited_recall"] for r in group if r[key]["cited_recall"] is not None]
             totals[key + "_cited_recall"] = sum(scores) / len(scores)
         report.append(dict(review=flag, **totals))
-    (OUT / (name + ".json")).write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
-    (OUT / (name + ".jsonl.gz")).write_bytes(gzip.compress(target.read_bytes(), mtime=0))
+    dest.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    dest.with_suffix(".jsonl.gz").write_bytes(gzip.compress(target.read_bytes(), mtime=0))
     print(report)
 
 
