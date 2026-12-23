@@ -30,3 +30,26 @@ def test_round_costs_and_lost_references():
     assert row["tokens_extra"] == 40 and row["retrieval_diff"] == 1
     assert row["new_targets"] == 0 and row["lost_targets"] == 1
     assert row["additional_ids"] == "c2" and row["complete_diff"] == -1
+
+
+def test_masked_review_keeps_empty_responses_in_denominator():
+    from eval22.semantic_audit import result
+    import pytest
+
+    inputs = [dict(case="a", items=[1, 2]), dict(case="b", items=[])]
+    pair = {"a": ["sample1", "arm"], "b": ["sample2", "arm"]}
+    decisions = [
+        dict(
+            case="a",
+            judgments=[
+                dict(status="partial", relevant=True, reason="missing condition"),
+                dict(status="supported", relevant=False, reason="background"),
+            ],
+        ),
+        dict(case="b", judgments=[]),
+    ]
+    counts = result(inputs, decisions, pair)["totals"]["arm"]
+    assert counts["empty"] == 1 and counts["n"] == 2
+    assert counts["supported"] == counts["relevant"] == 1 and counts["both"] == 0
+    with pytest.raises(ValueError):
+        result(inputs, decisions[:1], pair)
