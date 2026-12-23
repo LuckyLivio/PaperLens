@@ -35,12 +35,15 @@ export type Summary = {
 export type Paper = {
   id: string; title: string; year: string; source: string; url: string; access: keyof typeof access
   doi?: string; license?: string; authors?: string[]; external_id?: string
+  digest?:string; parser?:{name:string; version:string; pages:number}
   abstract: string; has_pdf: boolean; version: number
 }
 export type LibraryItem = Paper & { project_id: string; project_title: string }
+export type ReaderItem = { id:string; name:string; pages:number; parser:string }
 export type Evidence = {
   id: string; paper_id: string; text: string; page: number; bbox: number[]; score: number
   kind: 'text' | 'table' | 'abstract'; version: number
+  parser?:string; reader_block?:string
   table_number?: string; cells?: string[][]; cell_bboxes?: number[][][]; header_bboxes?: number[][][]
   caption?: string; caption_bbox?: number[]
   context_refs?: { table_number:string; page:number; bbox:number[]; text:string }[]
@@ -99,7 +102,10 @@ export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes
 export const isLocked = (s: Status) => inFlight(s) || s === 'paused'
 export const dateTime = (iso: string) => iso && new Date(iso).toLocaleString('zh-CN', { hour12: false })
 export const sourceLink = (url: string) => /^https?:\/\//i.test(url) ? url : undefined
-export const message = (error: unknown) => error instanceof Error ? error.message : '请求失败，请检查本地服务。'
+export const message = (error: unknown) =>
+  error instanceof TypeError && /Failed to fetch|Load failed|NetworkError/i.test(error.message)
+    ? '连接本地服务失败，请检查网络和服务后重试。'
+    : error instanceof Error ? error.message : '请求失败，请检查本地服务。'
 
 const path = (id: string) => '/api/research/projects/' + encodeURIComponent(id)
 const paper = (id: string, pid: string) => path(id) + '/papers/' + encodeURIComponent(pid)
@@ -125,6 +131,9 @@ async function json<T>(url: string, options?: RequestInit): Promise<T> {
 export const api = {
   list: () => json<Summary[]>('/api/research/projects'),
   library: () => json<LibraryItem[]>('/api/research/library'),
+  reader: () => json<ReaderItem[]>('/api/research/reader'),
+  addReader: (id:string, digest:string) =>
+    json<Project>(path(id) + '/reader/' + encodeURIComponent(digest),post({})),
   project: (id: string) => json<Project>(path(id)),
   revision: (id: string, rid: string) => json<Project>(path(id) + '/revisions/' + encodeURIComponent(rid)),
   archivedPdf: (id: string, rid: string, pid: string, page: number) =>

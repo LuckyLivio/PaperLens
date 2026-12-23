@@ -57,6 +57,7 @@ watch(() => props.selection, async () => {
       <div class="card" v-for="p in papers" :key="p.id" :class="{ selected: paper===p.id }">
         <div class="meta"><span class="tag">{{ access[p.access] }}</span>{{ p.source }} {{ p.year }} · v{{ p.version }}</div>
         <h3>{{ p.title }}</h3>
+        <small v-if="p.parser?.name==='MinerU'">MinerU {{ p.parser.version }} · {{ p.parser.pages }} 页</small>
         <small v-if="p.authors?.length">{{ p.authors.slice(0,4).join(', ') }}{{ p.authors.length>4 ? ' et al.' : '' }}</small>
         <small>{{ p.external_id || p.doi }} {{ p.license }}</small>
         <details v-if="p.abstract"><summary>查看摘要</summary><p>{{ p.abstract }}</p></details>
@@ -74,6 +75,7 @@ watch(() => props.selection, async () => {
         <div class="meta"><b>[{{ i+1 }}]</b>
           <span class="tag">{{ e.kind==='table' ? '表格 ' + (e.table_number || '') : e.kind==='abstract' ? '仅摘要' : '正文' }}</span>
           <span v-if="e.page">p. {{ e.page }}</span>
+          <span v-if="e.parser==='MinerU'" :title="e.reader_block">MinerU</span>
           <small v-if="Number.isFinite(e.score) && !(e.kind==='table' && e.score===0)" :title="e.id">排序分 {{ e.score.toFixed(3) }}</small>
         </div>
         <button class="doc-title" @click="emit('select','',e.paper_id)">{{ doc?.title || e.paper_id }}</button>

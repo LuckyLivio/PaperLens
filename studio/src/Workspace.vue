@@ -9,6 +9,7 @@ import Scope from './Scope.vue'
 import Inspector from './Inspector.vue'
 import Report from './Report.vue'
 import Records from './Records.vue'
+import ReaderPicker from './ReaderPicker.vue'
 
 const PdfDialog = defineAsyncComponent(() => import('./PdfDialog.vue'))
 const Visualization = defineAsyncComponent(() => import('./Visualization.vue'))
@@ -74,6 +75,14 @@ async function upload() {
   const saved = await props.save('正在准备文件', () => props.upload(id, files))
   if (saved) select('', props.project.papers.at(-1)?.id)
 }
+async function addReader(digest:string) {
+  const existing = new Set(props.project.papers.map(p => p.id))
+  const saved = await props.save('正在导入单篇库的解析结果',() => api.addReader(id,digest))
+  if (saved) {
+    const added = props.project.papers.find(p => !existing.has(p.id))
+    select('',added?.id ?? props.project.papers.find(p => digest.startsWith(p.id))?.id ?? 'all')
+  }
+}
 function remove(pid: string) {
   if (!confirm('从本项目移除该文献及相关证据？')) return
   props.save('正在移除文献', () => api.remove(id, pid)).then(ok => { if (ok) select('', 'all') })
@@ -107,6 +116,7 @@ async function revise(cid: string, text: string) {
       <div class="row controls">
         <button class="mobile" @click="panel='left'" aria-label="显示计划"><PanelLeft/></button>
         <button class="mobile" @click="panel='right'" aria-label="显示证据"><PanelRight/></button>
+        <ReaderPicker :locked="locked" @add="addReader"/>
         <button class="secondary" :disabled="locked" @click="input?.click()"><FilePlus2/>补充 PDF</button>
         <input type="file" ref="input" hidden accept="application/pdf,.pdf" multiple @change="upload"/>
         <input type="file" ref="replacement" hidden accept="application/pdf,.pdf" aria-label="替换 PDF" @change="replace"/>

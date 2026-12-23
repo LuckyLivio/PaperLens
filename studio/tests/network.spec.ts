@@ -88,7 +88,7 @@ test('arXiv abstract citation and browser offline fault injection with real retr
     const request = await failed
     const error = request.failure()?.errorText
     expect(error).toContain('ERR_INTERNET_DISCONNECTED')
-    await expect(page.locator('.content p.warn')).toBeVisible()
+    await expect(page.locator('.content p.warn')).toContainText('连接本地服务失败')
     await expect(page.locator('.archive')).toHaveCount(0)
     console.log('Browser-only offline fault injection:',error,await page.locator('.content p.warn').innerText())
     await shot('offline-injected')
