@@ -108,3 +108,25 @@ def test_bad_model_is_not_a_network_fallback(monkeypatch):
     monkeypatch.setenv("PAPERLENS_FACT_MODEL", "not-a-local-model")
     with pytest.raises(ValueError):
         fact_model.active()
+
+
+def test_parameter_assignment_prefers_explicit_condition():
+    from research import field_scan
+    text = "The solver defaults to a batch size of 16 for training."
+    ev = card("a", text)
+    other = card("a", "The optimizer used a larger batch size of 64 during evaluation.", "extra")
+    p = DOCS[0] | dict(blocks=[other, ev])
+    spec = slots.plan("What is the default batch size of the solver?")
+    match = field_scan.best(spec, p)
+    assert match["premise"] == text and match["explicit"]
+    phase = dict(missing=[], ledger=[dict(order=0, premise=B, paper_id="a")])
+    revised = field_scan.supplement(spec, phase, {"a": match}, [p])
+    assert revised["ledger"][0]["premise"] == text and revised["ledger"][0]["fallback"]
+    assert phase["ledger"][0]["premise"] == B
+
+
+def test_table_feedback_has_no_sentence_coverage():
+    state = quality.initial(dict(topic="Is speed the same?", papers=[]), opts(adaptive=True))
+    state.update(quality.planner(state), table_mode=True, shortlist=[])
+    state["budget"]["retries"] = 1
+    assert quality.evidence(state, None, None)["shortlist"] == []

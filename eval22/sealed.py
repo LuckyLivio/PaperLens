@@ -40,6 +40,7 @@ def fingerprint():
             "quality",
             "inquiry",
             "facts",
+            "field_scan",
             "fact_model",
             "grounding",
             "documents",

@@ -4,7 +4,17 @@ from time import perf_counter
 
 from langgraph.graph import END, START, StateGraph
 
-from . import engine, fact_model, facts, inquiry, measures, ranking, slots, synthesis
+from . import (
+    engine,
+    fact_model,
+    facts,
+    field_scan,
+    inquiry,
+    measures,
+    ranking,
+    slots,
+    synthesis,
+)
 from .documents import abstract_cards
 
 
@@ -14,6 +24,7 @@ class State(engine.State, total=False):
     shortlist: list[dict]
     coverage: dict
     rounds: list[dict]
+    field_matches: dict
     table_mode: bool
     local_name: str
     chosen_pointers: list[dict]
@@ -46,7 +57,7 @@ def planner(s):
 def evidence(s, index, pool):
     spec = s["slot_plan"]
     retry = bool(s["budget"]["retries"])
-    focus = [x["id"] for x in s["coverage"]["open"]] if retry else []
+    focus = [x["id"] for x in s.get("coverage", {}).get("open", [])] if retry else []
     query = s["query_gap"] if retry else spec["search"]
     previous = s["shortlist"] if retry else []
     warnings = list(s["warnings"])
@@ -55,7 +66,13 @@ def evidence(s, index, pool):
         base = engine.evidence(s, index)
         b = base["budget"]
         rows = {e["id"]: e for e in base["evidence"]}
+        fields = {}
         for p in s["papers"]:
+            matched = field_scan.best(spec, p)
+            if matched:
+                fields[p["id"]] = matched
+                e = matched["evidence"]
+                rows.setdefault(e["id"], e)
             if p["id"] not in base["affected"]:
                 continue
             blocks = p.get("blocks") or abstract_cards(p)
@@ -82,6 +99,7 @@ def evidence(s, index, pool):
             for e in s["evidence"]:
                 rows.setdefault(e["id"], e)
         base["evidence"] = list(rows.values())
+        base["field_matches"] = fields
     else:
         b = dict(s["budget"])
         ordered = ranking.rank(query, pool, "paperrank")
@@ -101,6 +119,15 @@ def evidence(s, index, pool):
             chosen = slots.select(
                 spec, s["papers"], ordered, 12, focus=focus, omit=[e["id"] for e in previous]
             )
+    if pool is None:
+        for pid, field in base["field_matches"].items():
+            matches = [j for j, r in enumerate(chosen) if r["paper_id"] == pid]
+            if (
+                matches
+                and field["explicit"]
+                and not any(r["id"] == field["evidence"]["id"] for r in chosen + previous)
+            ):
+                chosen[matches[-1]] = field["evidence"]
     short = previous + chosen
     if pool is not None:
         base["evidence"] = short
@@ -148,6 +175,8 @@ def analyze(s, online):
         repair=s.get("coverage") if b["retries"] else None,
         static=s["method"] == "no_plan",
     )
+    if online:
+        phase = field_scan.supplement(s["slot_plan"], phase, s["field_matches"], s["papers"])
     return result | dict(
         phase=phase,
         budget=b,
