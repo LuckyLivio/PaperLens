@@ -1,0 +1,16 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test network.spec.ts
+
+
+Running 1 test using 1 worker
+
+(node:8600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+BM25 e0040fee717a43aeb6ccefd7b11725ef ec86e5b2b1894929962b489fcf085b14 tokens 0 abstracts 2 of 4
+MCP literature_search · dense passage retrieval · 0 请求 · 1 缓存 · 4 新文献 · 2 次 open_pdf
+Browser-only offline fault injection: net::ERR_INTERNET_DISCONNECTED Failed to fetch
+Online retry: HTTP 200 same run ec86e5b2b1894929962b489fcf085b14 sections 4
+  ok 1 tests\network.spec.ts:7:1 › arXiv abstract citation and browser offline fault injection with real retry (5.3s)
+
+  1 passed (6.0s)

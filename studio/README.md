@@ -83,6 +83,20 @@ if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.p
 
 中间轮 `v21-verify` 的[终端记录](acceptance-21/development.log)和[审计明细](acceptance-21/development.json)也已保留。这一轮翻译组的模型归纳因省略不确定性被标为证据不足。另有 4 条原文摘录，其中包含一条偏题的 WebNLG 基线描述。最终界面将原文核对与模型归纳的统计分开。
 
+### 浏览器故障注入与仅摘要文献
+
+[本机 Chrome 日志](acceptance-21/network.log)记录独立的 CPU 检查，关闭模型规划、综合写作与自适应检索，只用 BM25 和 arXiv。测试新建公开问题 `dense passage retrieval`，检索命中 1 次缓存，4 篇中有 2 篇仅摘要。逐篇点击引用后核对摘要、官方链接和文献卡，均未出现 PDF 操作。运行记录为 0 tokens。
+
+读取历史版本时，Playwright 仅令当前浏览器会话离线，观察到 `ERR_INTERNET_DISCONNECTED`。恢复联网后点击同一按钮，真实接口返回 HTTP 200 和同一运行的 4 个章节。未替换响应或改动系统网络。此项仅覆盖浏览器到本地服务的连接，外部文献源故障需另测。现场留档位于 `.local/agent-browser/v21-network/`，含 `citation.png`、`abstract.png`、`offline-injected.png` 和 `recovered.png`。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_NETWORK = '1'
+$env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
+npm.cmd run test:e2e -- network.spec.ts
+Pop-Location
+```
+
 ## 2.0 逐篇摘录与增量研究演示
 
 以下示例请关闭**综合写作**以复现原版流程。
