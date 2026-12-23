@@ -197,3 +197,43 @@ def test_calculation_verification_recomputes_row_indices(monkeypatch):
 )
 def test_unmet_requirement(question, text):
     assert synthesis.requirement(question, [card("p", text)])
+
+
+@pytest.mark.parametrize(
+    "premise,claim",
+    [
+        ("Recall may improve. Precision is 81%.", "Precision is 81%."),
+        ("Recall may improve. Precision improves.", "Precision improves."),
+        ("Recall is at most 81%. Precision is 81%.", "Precision is 81%."),
+        ("Latency was about 7 ms. Recall was 90%.", "Recall was 90%."),
+        ("RedNet reaches 90%.", "RedNet reaches 90%."),
+    ],
+)
+def test_unrelated_qualifiers_do_not_block_another_sentence(premise, claim):
+    assert semantics.guard(premise, claim)[0] == ""
+    assert not semantics.datasets(premise)
+
+
+def test_scoped_quantities():
+    assert not semantics.devices("We observed a 10% change.")
+    assert (
+        semantics.guard("GPU throughput is 80 FPS. CPU throughput is 12 FPS.", "CPU throughput is 80 FPS.")[0]
+        == "insufficient"
+    )
+    assert semantics.guard("Recall may improve. Precision is 90%.", "Recall improves.")[0] == "insufficient"
+    assert (
+        semantics.guard("Recall was at most 70%. Precision was 90%.", "Recall was 70%.")[0] == "insufficient"
+    )
+
+
+@pytest.mark.parametrize("heading,unit", [("FPS", "ms"), ("Latency (ms)", "s"), ("FPS", "%")])
+def test_incompatible_unit_within_heading(heading, unit):
+    e = table([["Model", heading + " / Pixel 8"], ["BlueNet", "25" + unit], ["RedNet", "50" + unit]])
+    assert not list(measures.columns(SPEED, e))
+
+
+def test_same_row_group_can_be_compared():
+    e = table([["Model", "FPS / Pixel 8"], ["BlueNet", "25"], ["RedNet", "50"]])
+    e["row_context"] = {"1": "Batch size 1:", "2": "Batch size 1:"}
+    (observation,) = measures.columns(SPEED, e)
+    assert "Batch size 1" in observation["scope"]
