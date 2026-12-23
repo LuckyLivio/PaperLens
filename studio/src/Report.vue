@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ChartColumn, FileSearch, Pencil, RotateCw, ShieldCheck, Table2 } from '@lucide/vue'
-import { verdicts, type Claim, type Paper, type PdfTarget, type Project } from './api'
+import { orderedSynthesis, verdicts, type Claim, type Paper, type PdfTarget, type Project } from './api'
 import Insights from './Insights.vue'
 
 const props = defineProps<{
@@ -28,7 +28,7 @@ async function submit() {
   <article>
     <h1>{{ published || project.topic }}</h1>
     <template v-if="project.matrix?.dimensions?.length">
-      <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
+      <p v-if="project.synthesis && !orderedSynthesis(project)" class="synthesis">{{ project.synthesis }}</p>
       <div class="report-stats">
         <button class="text" @click="$emit('compare')"><Table2/>查看证据矩阵</button>
         {{ project.matrix.papers.length }} 篇文献 · {{ project.matrix.dimensions.length }} 个维度
@@ -37,7 +37,7 @@ async function submit() {
     <Insights :project="project" :focus="focus" :locked="locked || !!editing" :revise="(id,text) => revise(id,text,true)"
       @select="(eid,pid) => $emit('select',eid,pid)" @pdf="(p,e) => $emit('pdf',p,e)"/>
     <h2 v-if="sections.length && (project.insights?.length || project.gaps?.length)" class="article-heading">逐篇原文摘录</h2>
-    <p v-if="project.synthesis && !project.matrix?.dimensions?.length" class="synthesis">{{ project.synthesis }}</p>
+    <p v-if="project.synthesis && !project.matrix?.dimensions?.length && !orderedSynthesis(project)" class="synthesis">{{ project.synthesis }}</p>
     <div class="report-stats" v-if="project.claims.length">
       <ShieldCheck/>{{ supported }} / {{ project.claims.length }} 条摘录有证据支持
       <button v-if="project.charts.length" class="text" @click="$emit('charts')"><ChartColumn/>查看图表 ({{ project.charts.length }})</button>

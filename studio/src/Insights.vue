@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { CircleHelp, Combine, LocateFixed, Pencil } from '@lucide/vue'
-import { api, cellTarget, editableInsight, insightOrigin, insightVerdict, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
+import { api, cellTarget, editableInsight, insightOrigin, insightVerdict, orderedSynthesis, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
 
 const props = defineProps<{
   project: Project; focus?: string; archived?: boolean; locked?:boolean
@@ -21,7 +21,10 @@ const papers = computed(() => new Map(props.project.papers.map(p => [p.id,p])))
 const evidence = computed(() => new Map(props.project.evidence.map((e,i) => [
   e.id, { ...e, number:i+1, paper:papers.value.get(e.paper_id) },
 ])))
-const unresolved = computed(() => [...new Set((props.project.gaps ?? []).filter(Boolean))])
+const unresolved = computed(() => {
+  const listed=new Set(props.project.insights?.filter(i=>i.origin==='gap').map(i=>i.text.trim()))
+  return [...new Set((props.project.gaps ?? []).filter(q=>q && !listed.has(q.trim())))]
+})
 function cells(item: Insight) {
   const location = item.coordinate
   if (props.archived || !location || !item.evidence_ids.includes(location.eid)) return []
@@ -46,7 +49,8 @@ const items = computed(() => (props.project.insights ?? []).map(item => {
   })) : []
   const showScope = item.scope && item.scope!==aliases.map(a=>a.paper.title).join(' / ')
   const source = references[0]?.card?.paper
-  const number = source ? (props.project.matrix?.papers?.indexOf(source.id) ?? -1)+1 : 0
+  const order = props.project.matrix?.papers ?? props.project.papers.map(p=>p.id)
+  const number = source ? order.indexOf(source.id)+1 : 0
   const short = source?.title.replace(/\.pdf$/i,'').split(/[:：]/)[0]?.trim() || source?.title
   return {
     ...item, cells:cells(item), references, aliases, showScope, source, number, short,
@@ -55,6 +59,16 @@ const items = computed(() => (props.project.insights ?? []).map(item => {
 }))
 const groups = computed(() => {
   const rows=items.value
+  if (orderedSynthesis(props.project)) {
+    // The export synopsis repeats these statements. Keep writer order and
+    // the original citation buttons, including after a manual correction.
+    const main=rows.filter(i=>i.status==='supported' && i.origin!=='gap' && i.number
+      && i.references.every(r=>r.card?.paper_id===i.source?.id))
+    return [
+      { kind:'ordered', heading:'', rows:main },
+      { kind:'additional', heading:'待核验、冲突与缺口', rows:rows.filter(i=>!main.includes(i)) },
+    ].filter(g=>g.rows.length)
+  }
   const fallback=[{ kind:'all', heading:'', rows }]
   const matrix=props.project.matrix
   if (!matrix?.leads?.length) return fallback
@@ -111,11 +125,17 @@ function locatorText(item: Insight) {
       <div v-for="(item,k) in group.rows" :key="item.id" class="insight"
         :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
         <div class="head">
-          <template v-if="group.kind==='lead' && item.source">
+          <template v-if="(group.kind==='lead' || group.kind==='ordered') && item.source">
             <strong class="paper-no">P{{ item.number }}</strong>
             <span v-if="archived" class="paper-label" :title="item.source.title">{{ item.short }}</span>
             <button v-else class="paper-label" :title="item.source.title"
               @click="$emit('select','',item.source.id)">{{ item.short }}</button>
+            <template v-if="group.kind==='ordered'">
+              <button v-if="!archived" class="text page-label" @click="$emit('select',item.references[0].id)">
+                {{ item.references[0].card?.page ? 'p. '+item.references[0].card.page : '摘要' }}
+              </button>
+              <span v-else class="page-label">{{ item.references[0].card?.page ? 'p. '+item.references[0].card.page : '摘要' }}</span>
+            </template>
           </template>
           <strong v-else>{{ item.title || '结论 ' + (k+1) }}</strong>
           <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span>
@@ -142,7 +162,7 @@ function locatorText(item: Insight) {
             </div>
           </div>
         </template>
-        <small v-if="item.showScope && !(group.kind==='lead' && item.source?.title.startsWith(item.scope))"
+        <small v-if="item.showScope && !(['lead','ordered'].includes(group.kind) && item.source?.title.startsWith(item.scope))"
           class="boundary"><b>适用范围</b> {{ item.scope }}</small>
         <div v-if="item.cells.length" class="byline">
           <button v-for="cell in item.cells" :key="cell.row" class="text" title="定位单元格与表头" @click="$emit('pdf',cell.paper,cell.target)">
@@ -202,27 +222,29 @@ function locatorText(item: Insight) {
   font-size:12px; color:var(--muted); overflow-wrap:anywhere }
 .enhancement-result small { flex-basis:100%; white-space:pre-line }
 .enhancement-result.fallback small { color:#8b4d18 }
+.ordered { margin-top:10px }
+.ordered .page-label { font-size:12px; white-space:nowrap }
 .insights { margin:18px 0 26px }
 .insights h2 { font-size:16px }
 .insights h2 svg { color:var(--accent) }
 .lead { margin-top:15px; border:1px solid #d9e0f4; border-radius:9px; overflow:hidden }
 .lead h3 { margin:0; padding:10px 15px; color:#314378; background:#f0f4ff }
-.lead .insight { padding:12px 15px 10px }
-.lead .insight.chosen { margin-inline:0; border-radius:0; box-shadow:inset 3px 0 var(--accent) }
-.lead .insight:last-child { border-bottom:none }
-.lead .insight .head { align-items:center; gap:8px }
-.lead .paper-no { font-size:12px; color:var(--accent); font-weight:720; flex:none }
-.lead .paper-label { display:block; min-width:0; margin-right:auto; font-weight:620;
+:is(.lead,.ordered) .insight { padding:12px 15px 10px }
+:is(.lead,.ordered) .insight.chosen { margin-inline:0; border-radius:0; box-shadow:inset 3px 0 var(--accent) }
+:is(.lead,.ordered) .insight:last-child { border-bottom:none }
+:is(.lead,.ordered) .insight .head { align-items:center; gap:8px }
+:is(.lead,.ordered) .paper-no { font-size:12px; color:var(--accent); font-weight:720; flex:none }
+:is(.lead,.ordered) .paper-label { display:block; min-width:0; margin-right:auto; font-weight:620;
   color:var(--ink); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.lead button.paper-label:hover { color:var(--accent); text-decoration:underline }
-.lead .insight p { font-size:14px; line-height:1.7 }
-.lead .byline { margin-top:6px }
+:is(.lead,.ordered) button.paper-label:hover { color:var(--accent); text-decoration:underline }
+:is(.lead,.ordered) .insight p { font-size:14px; line-height:1.7 }
+:is(.lead,.ordered) .byline { margin-top:6px }
 .additional h3 { margin:24px 0 0; font-size:15px }
 @media (max-width:640px) {
   .insights>.head { align-items:flex-start; flex-direction:column; gap:3px }
-  .lead .insight { padding:11px }
-  .lead .insight .head { flex-wrap:wrap; gap:5px 7px }
-  .lead .paper-label { max-width:calc(100% - 32px); white-space:normal; text-align:left; overflow-wrap:anywhere }
+  :is(.lead,.ordered) .insight { padding:11px }
+  :is(.lead,.ordered) .insight .head { flex-wrap:wrap; gap:5px 7px }
+  :is(.lead,.ordered) .paper-label { max-width:calc(100% - 32px); white-space:normal; text-align:left; overflow-wrap:anywhere }
 }
 .insight { padding:16px 0 14px; border-bottom:1px solid var(--line) }
 .insight.chosen { background:#f4f6ff; margin-inline:-12px; padding-inline:12px; border-radius:6px }

@@ -120,6 +120,7 @@ export function defaults(enhancement?:Enhancement): Settings {
   const strong = enhancement?.available===true && enhancement.default===true
   return { online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true, strong, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
 }
+export const orderedSynthesis = (p:Project) => p.strong?.status==='ready' && !!p.insights?.length
 export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
   // Older projects retain their original run mode until explicitly upgraded.
