@@ -102,3 +102,22 @@ def cards(qid: str, mode: str = "evidence") -> list[dict]:
                 if (pid, j) in pool and pool[pid, j]["page"] == pool[pid, i]["page"]:
                     positions.add((pid, j))
     return [pool[pos].copy() for pos in sorted(positions)]
+
+
+def rendered(qid: str) -> list[dict]:
+    """C prompt only. Preserve source identity while restoring PDF layout.
+
+    Never score this display text as a verbatim block. Instead return to
+    cards(qid, "context"), which has the same IDs, order and page numbers.
+    """
+    from .layout import linearize, read_tables
+
+    view = cards(qid, "context")
+    tables = {o["paper_id"] for o in _locations()[qid] if "table" in o}
+    pool = _pool()
+    layouts = {
+        pool[pid, i]["id"]: linearize(table)
+        for pid in tables
+        for i, table in read_tables(pid).items()
+    }
+    return [row | {"text": layouts.get(row["id"], row["text"])} for row in view]
