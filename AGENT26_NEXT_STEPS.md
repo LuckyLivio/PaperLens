@@ -3,7 +3,7 @@
 先读 AGENT26_PROGRESS.md、AGENT26_EXPERIMENTS.jsonl 和本文件。根目录 D:\Projects\PaperLens，PowerShell 7，.venv-agent\Scripts\python.exe -B -X utf8，HF_HUB_OFFLINE 和 TRANSFORMERS_OFFLINE 仅进程设置为 1。所有 GPU 重任务串行，检查 nvidia-smi、活动进程和 .local/agent26 下日志。不要覆盖原始实验。
 
 1. A/B/C/D/F/K 与双方案三种子训练、验证、同证据 AI 核查已完成。GPU 84969，日志 .local/agent26/oe-{3,4}.log。small、qwen 后补 eval26/MODEL_COMPARISON.md 自动分表格，勿用语义评审之外的模型自动结果代替语义成绩。
-2. NUM04、R02、R03、PL01、R04、Q01/Q02/C01/C02、Q03、NATIVE01 均已完成并归档，禁止重复启动。先查 `.local/agent26/resume-native02.log` 和实验账确认 26-NATIVE02（2.5 / mini）终态。Q03 匹配了 Q02 输出预算，但单来源字段仍拒绝多个引用；下轮应用相同证据字段、校验和预算隔离提示词作用，并用 `eval26.semantic` 遮蔽审查答句与被拒条目。`research/accuracy/programs.py` 为原有未跟踪候选，先验证错行列、异条件及单位负例，不直接接入产品。
+2. NUM04、R02、R03、PL01、R04、Q01/Q02/C01/C02、Q03、NATIVE01、NATIVE02 均已完成并归档，禁止重复启动。同六题配对结果见 `eval26/DEVELOPMENT.md`。Q03 匹配了 Q02 输出预算，但单来源字段仍拒绝多个引用；下轮应用相同证据字段、校验和预算隔离提示词作用，并用 `eval26.semantic` 遮蔽审查答句与被拒条目。`research/accuracy/programs.py` 为原有未跟踪候选，先验证错行列、异条件及单位负例，不直接接入产品。
 3. 阅读调研材料，开发集实施检索、表格、原子事实与核验优化。独立训练、验证、比较后再选择，不复用已曝光历史测试作为新测试。新留出推理前严禁打开其答案，只有独立编题员可读写。
 4. 正式冻结前确认模型、代码、数据、指标、运行限制和生产路径。两版走同一用户选择的每组 3 篇 PDF，主评测只跑一次。生成评分分离。保留全部失败、统计及匿名 AI 核查。完成本地真实浏览器和恢复验证，更新文档。
 
