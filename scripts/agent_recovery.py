@@ -17,6 +17,12 @@ from research.store import dsn, now
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--synthesis", action="store_true")
+    synthesis = parser.parse_args().synthesis
+    stop_node = "writing" if synthesis else "evidence_agent"
     schema = "check_" + uuid4().hex
     url = dsn()
     with psycopg.connect(url) as db:
@@ -41,7 +47,7 @@ def main():
                 | dict(
                     PAPERLENS_DSN=url,
                     PAPERLENS_RESEARCH_HOME=str(outputs),
-                    PAPERLENS_CACHE=str(outputs / "cache"),
+                    PAPERLENS_CACHE=str(ROOT / ".local/cache" if synthesis else outputs / "cache"),
                     PAPERLENS_QWEN_DIR=str(next((ROOT / ".local/cache/models").glob("Qwen3-Embedding-*"))),
                 ),
             )
@@ -72,13 +78,20 @@ def main():
             path = route + "/" + pr["id"]
             with open(".local/agent-demos/DPR.pdf", "rb") as file:
                 client.post(path + "/papers", files={"file": file}).raise_for_status()
-            run = client.post(path + "/run", json={"ranker": "paperrank"}).raise_for_status().json()
-            for _ in range(500):
+            if synthesis:
+                with open(".local/agent-demos/ColBERTv2.pdf", "rb") as file:
+                    client.post(path + "/papers", files={"file": file}).raise_for_status()
+            run = (
+                client.post(path + "/run", json={"ranker": "paperrank", "generative": synthesis})
+                .raise_for_status()
+                .json()
+            )
+            for _ in range(3500):
                 current = client.get(path).json()
-                if current.get("active_node") == "evidence_agent":
+                if current.get("active_node") == stop_node:
                     break
                 time.sleep(0.02)
-            assert current.get("active_node") == "evidence_agent"
+            assert current.get("active_node") == stop_node
             evidence["stopped_during"] = current["active_node"]
         finally:
             shutdown(p)
@@ -99,6 +112,19 @@ def main():
             nodes = [r["node"] for r in final["trace"]]
             assert nodes.count("recovery") == nodes.count("evidence_agent") == nodes.count("writing") == 1
             assert len(set(nodes)) == len(nodes)
+            if synthesis:
+                wrote = next(r for r in final["trace"] if r["node"] == "writing")
+                assert wrote["tokens"] == final["budget"]["tokens"] > 0
+                assert "writing" in evidence["before_restart"]
+                assert final["insights"] and any(x["origin"] == "model" for x in final["insights"])
+                evidence.update(
+                    tokens=wrote["tokens"],
+                    generated=final["budget"]["completion_tokens"],
+                    insights=[
+                        {k: i[k] for k in ("id", "origin", "status", "evidence_ids")}
+                        for i in final["insights"]
+                    ],
+                )
             with psycopg.connect(url) as db:
                 count, unique = db.execute(
                     "SELECT count(*),count(distinct id) FROM research_chunk"
@@ -118,7 +144,9 @@ def main():
         finally:
             shutdown(p)
     print(json.dumps(evidence, indent=2))
-    Path("artifacts/agent/recovery.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    Path("artifacts/agent21/recovery.json" if synthesis else "artifacts/agent/recovery.json").write_text(
+        json.dumps(evidence, indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":

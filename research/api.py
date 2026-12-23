@@ -258,6 +258,63 @@ def install(app):
             event(p, "verification", f"编辑后核验 {cid} · {reason}")
             return save(p)
 
+    @router.patch("/projects/{pid}/insights/{cid}")
+    async def edit_insight(pid: str, cid: str, body: Edit):
+        """Review a new human revision without changing an archived machine answer."""
+        from .synthesis import verify
+        from time import perf_counter
+
+        if len(body.text) > 650:
+            raise HTTPException(422, "请把修订拆为不超过 650 字符的英文陈述")
+        old = await asyncio.to_thread(get, pid, True)
+        if old["status"] != "completed":
+            raise HTTPException(409, "请先完成当前运行")
+        current = next((i for i in old.get("insights", []) if i["id"] == cid), None)
+        if not current:
+            missing()
+        if current["origin"] != "model" or current["scope"] == "同表对照":
+            raise HTTPException(409, "原文摘录与表格复算不可改写")
+        # The allowed citations and premises come only from the stored version.
+        revised = current | dict(
+            edited=True,
+            text=body.text,
+            changed=True,
+            nli=None,
+            version=current["version"] + 1,
+            status="insufficient",
+            missing="",
+        )
+        revised.pop("usage", None)
+        state = old | dict(insights=[revised], analysis={"synthesis_plan": {"missing": ""}})
+        started = perf_counter()
+        async with jobs().device:
+            result = await asyncio.to_thread(verify, state)
+        checked = result["insights"][0]
+
+        def commit():
+            with jobs().guard:
+                p = get(pid, True)
+                if old["updated_at"] != p["updated_at"]:
+                    raise HTTPException(409, "项目已变更，请刷新后再编辑")
+                p["insights"] = [checked if i["id"] == cid else i for i in p["insights"]]
+                p["gaps"] = list(
+                    dict.fromkeys(
+                        i["reason"]
+                        for i in p["insights"]
+                        if i["status"] != "supported" and i["title"] != "独立方法背景"
+                    )
+                )
+                p["warnings"] = result["warnings"]
+                event(
+                    p,
+                    "verification",
+                    f"人工修订 {cid} · {checked['reason']}",
+                    (perf_counter() - started) * 1000,
+                )
+                return save(p)
+
+        return await asyncio.to_thread(commit)
+
     @router.get("/projects/{pid}/events")
     async def events(pid: str, request: Request):
         await asyncio.to_thread(get, pid)

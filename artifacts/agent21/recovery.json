@@ -1,0 +1,61 @@
+{
+  "schema": "check_a998e05608fb4e1489e480d968252c9f",
+  "time": "2026-12-23T08:47:59.190237+00:00",
+  "first_pid": 32872,
+  "stopped_during": "writing",
+  "before_restart": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing"
+  ],
+  "second_pid": 3564,
+  "tokens": 421,
+  "generated": 64,
+  "insights": [
+    {
+      "id": "03ffa77ab582fc76cda286c1",
+      "origin": "model",
+      "status": "supported",
+      "evidence_ids": [
+        "f72012bff64737954caff15f",
+        "291084c97a5d2a6717b6f110"
+      ]
+    },
+    {
+      "id": "fd56141000b41900c5ed0fe1",
+      "origin": "extract",
+      "status": "supported",
+      "evidence_ids": [
+        "f72012bff64737954caff15f"
+      ]
+    },
+    {
+      "id": "3f20eeec698789a6cadecc6e",
+      "origin": "extract",
+      "status": "supported",
+      "evidence_ids": [
+        "291084c97a5d2a6717b6f110"
+      ]
+    }
+  ],
+  "nodes": [
+    "planner",
+    "retrieval",
+    "evidence_agent",
+    "analysis_agent",
+    "writing",
+    "recovery",
+    "verification",
+    "supervisor",
+    "visualization"
+  ],
+  "run_id": "55e851a5e6a44b5bb2fa185a06995020",
+  "claims": 6,
+  "papers": 2,
+  "chunks": 408,
+  "distinct_chunks": 408,
+  "checkpoints": 10,
+  "status": "completed"
+}

@@ -66,7 +66,18 @@ def blocks(project):
         yield "h2", "跨文献综合与核验"
         for item in project["insights"]:
             labels_for_item = [cite(eid) for eid in refs(item)]
-            yield "h3", item["title"] + " · " + STATUS[item["status"]]
+            label = {
+                "model": "模型归纳",
+                "calculation": "表格复算",
+                "extract": "原文摘录",
+                "gap": "补证请求",
+            }[item["origin"]]
+            if item.get("edited"):
+                label = "人工修订"
+            verdict = STATUS[item["status"]]
+            if item["origin"] == "extract" and item["status"] == "supported":
+                verdict = "引文已核对"
+            yield "h3", item["title"] + " · " + label + " · " + verdict
             yield "p", item["text"] + " " + " ".join(f"[{eid}]" for eid in labels_for_item)
             yield "note", item["reason"] + " · " + item["scope"] + " · " + identity(item)
     if project.get("warnings"):
@@ -159,6 +170,11 @@ def csv_bytes(project):
         "project_id",
         "run_id",
         "type",
+        "origin",
+        "edited",
+        "nli",
+        "locator",
+        "scope",
         "id",
         "version",
         "paper_id",

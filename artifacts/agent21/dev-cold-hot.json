@@ -1,0 +1,157 @@
+{
+  "task": "dev-01",
+  "dedicated_vector_cache": "f7e45e4d4f894e0ab48e2d7ec785e5dc.sqlite3",
+  "matching": true,
+  "runs": [
+    {
+      "seconds": 14.885038700000223,
+      "budget": {
+        "calls": 4,
+        "max_calls": 64,
+        "tokens": 1089,
+        "max_tokens": 12288,
+        "retries": 1,
+        "elapsed": 0.0,
+        "completion_tokens": 178
+      },
+      "events": [
+        {
+          "node": "retrieval",
+          "ms": 5959.199,
+          "detail": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+          "tokens": 0
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 17.44,
+          "detail": "5",
+          "tokens": 0
+        },
+        {
+          "node": "writing",
+          "ms": 5771.824,
+          "detail": "模型写作 1 条 · 复用 0 条 · 459 tokens",
+          "tokens": 459
+        },
+        {
+          "node": "verification",
+          "ms": 774.136,
+          "detail": "已定位 5 条 · 语义核验 1 条 · 缺口 1 项",
+          "tokens": 0
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.174,
+          "detail": "MLPNet the FLOP reduction distinct.",
+          "tokens": 0
+        },
+        {
+          "node": "retrieval",
+          "ms": 30.761,
+          "detail": "MLPNet the FLOP reduction distinct.",
+          "tokens": 0
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 24.628,
+          "detail": "7",
+          "tokens": 0
+        },
+        {
+          "node": "writing",
+          "ms": 2190.187,
+          "detail": "模型写作 1 条 · 复用 3 条 · 630 tokens",
+          "tokens": 630
+        },
+        {
+          "node": "verification",
+          "ms": 108.12,
+          "detail": "已定位 7 条 · 语义核验 1 条 · 缺口 1 项",
+          "tokens": 0
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.107,
+          "detail": "",
+          "tokens": 0
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "seconds": 3.9617677999995067,
+      "budget": {
+        "calls": 4,
+        "max_calls": 64,
+        "tokens": 1089,
+        "max_tokens": 12288,
+        "retries": 1,
+        "elapsed": 0.0,
+        "completion_tokens": 178
+      },
+      "events": [
+        {
+          "node": "retrieval",
+          "ms": 5.326,
+          "detail": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+          "tokens": 0
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 15.472,
+          "detail": "5",
+          "tokens": 0
+        },
+        {
+          "node": "writing",
+          "ms": 1704.018,
+          "detail": "模型写作 1 条 · 复用 0 条 · 459 tokens",
+          "tokens": 459
+        },
+        {
+          "node": "verification",
+          "ms": 10.047,
+          "detail": "已定位 5 条 · 语义核验 1 条 · 缺口 1 项",
+          "tokens": 0
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.11,
+          "detail": "MLPNet the FLOP reduction distinct.",
+          "tokens": 0
+        },
+        {
+          "node": "retrieval",
+          "ms": 4.59,
+          "detail": "MLPNet the FLOP reduction distinct.",
+          "tokens": 0
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 23.532,
+          "detail": "7",
+          "tokens": 0
+        },
+        {
+          "node": "writing",
+          "ms": 2122.639,
+          "detail": "模型写作 1 条 · 复用 3 条 · 630 tokens",
+          "tokens": 630
+        },
+        {
+          "node": "verification",
+          "ms": 71.195,
+          "detail": "已定位 7 条 · 语义核验 1 条 · 缺口 1 项",
+          "tokens": 0
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.102,
+          "detail": "",
+          "tokens": 0
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}
