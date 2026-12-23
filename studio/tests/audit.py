@@ -51,6 +51,8 @@ def audit(stem, project):
             row = saved[item["id"]]
             check(row["status"] == item["status"], "CSV verdict differs")
             check(row["evidence_ids"].split() == item["evidence_ids"], "CSV references differ")
+            if item.get("edited"):
+                check(row["edited"].casefold() == "true", "CSV lost the revision flag")
             cited.update(item["evidence_ids"])
     check(cited <= evidence, "Missing source")
     with ZipFile(files["docx"]) as package:
@@ -66,6 +68,8 @@ def audit(stem, project):
     for ext, text in bodies.items():
         content = compact(text)
         check(all(key in content for key in keys), f"{stem}.{ext} missing run, insight or cited evidence ID")
+        if any(i.get("edited") for i in project["insights"]):
+            check("人工修订" in content, f"{stem}.{ext} lost the revision label")
     return {
         "pdf_pages": pages,
         "csv_records": len(rows),
@@ -90,7 +94,9 @@ def snapshot(name):
 
 def brief(item):
     result = {k: item[k] for k in ("id", "origin", "status", "locator", "nli", "version", "evidence_ids") if k in item}
-    if item["origin"] == "extract":
+    if item.get("edited"):
+        result["edited"] = True
+    if item["origin"] == "extract" or item.get("edited"):
         result["text_sha256"] = hashlib.sha256(item["text"].encode()).hexdigest()
     else:
         result["text"] = item["text"]

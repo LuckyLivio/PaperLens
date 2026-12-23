@@ -1,0 +1,14 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test synthesis.spec.ts -g human revision
+
+
+Running 1 test using 1 worker
+
+(node:13260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+machine 940ffa7767824998a08c8c8139a4b8ef f96f0092a0e54075b8172087deb16671 completed papers 2 insights 3 tokens 490
+Manual revision 03ffa77ab582fc76cda286c1 v2 supported citations 3
+  ok 1 tests\synthesis.spec.ts:218:1 › human revision rechecks existing citations without rewriting the run archive (15.4s)
+
+  1 passed (16.1s)

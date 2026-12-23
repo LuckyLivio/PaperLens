@@ -83,6 +83,26 @@ if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.p
 
 中间轮 `v21-verify` 的[终端记录](acceptance-21/development.log)和[审计明细](acceptance-21/development.json)也已保留。这一轮翻译组的模型归纳因省略不确定性被标为证据不足。另有 4 条原文摘录，其中包含一条偏题的 WebNLG 基线描述。最终界面将原文核对与模型归纳的统计分开。
 
+复查界面时中间轮目录的两张附加截图 `*-review.png` 被新截图替换，原摘要中这两个截图的哈希仅指上次复查。各轮正式截图、研究快照及导出均保留。只读复查脚本现已改为向独立运行目录写入。
+
+### 修订综合结论
+
+任务完成后，在模型归纳下选择**人工修订**。修改一条英文陈述，最多 650 字符，保存后按既有引用重新核验。当前报告会把人工修订单列，原始运行版本仍在研究记忆中。同表对照、原文摘录、表格复算和历史快照均只读。未经保存的修改仅保留在当前编辑框中，切换页面前请先保存。
+
+以下专项新建独立项目，使用前述 BLEURT 和 COMET。程序选取当前引文中的一句话作为修订输入，只检验版本、核验与导出操作，未进行人工学术标注。
+
+[修订日志](acceptance-21/revision.log)记录 1 项通过，耗时 16.1 秒。修订后版本从 v1 升至 v2，保留 3 个引用，Trace 记录重新核验用时 98.06 毫秒。刷新后保留修订标识，研究记忆可查看原运行版本。[离线审计](acceptance-21/revision.json)确认四种导出均带修订标识。原始文件见 `.local/agent-browser/v21-revision/`。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
+$env:PAPERLENS_E2E_SYNTHESIS = '1'
+$env:PAPERLENS_E2E_REVISION = '1'
+npm.cmd run test:e2e -- synthesis.spec.ts -g 'human revision'
+Pop-Location
+if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.py }
+```
+
 ### 复用 MinerU 解析
 
 在[新建研究页](acceptance-21/reader-home.png)或现有项目的**补充 PDF**旁选择**从单篇库添加**。仅列出本机已解析的 MinerU 文献，支持按名称或 SHA-256 前缀筛选。首页选择后仍可取消，点击**开始研究**才会导入；已有项目中点击**添加**即完成导入，手动点击**更新研究**才会重新检索。正文[引用卡](acceptance-21/reader-citation.png)标出 MinerU，并保留原文块 ID 与 PDF 页框。

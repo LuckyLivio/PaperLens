@@ -1,0 +1,211 @@
+{
+  "local_directory": ".local/agent-browser/v21-revision",
+  "snapshots": {
+    "machine": {
+      "id": "940ffa7767824998a08c8c8139a4b8ef",
+      "run_id": "f96f0092a0e54075b8172087deb16671",
+      "updated_at": "2026-12-23T08:49:09.685033+00:00",
+      "status": "completed",
+      "topic": "How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 3,
+        "tokens": 490,
+        "elapsed": 10.94831210000666,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 37
+      },
+      "gaps": [],
+      "sha256": "0dfe5523b6a5427c0a755067b6b6b143a89f472c5d4e7b695ff8c7bd05c1bd41",
+      "papers": [
+        {
+          "id": "eb1e72dd696858aa5dc5daf9",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "b852d8db07905ed912366d06",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 22,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.99357,
+          "version": 1,
+          "evidence_ids": [
+            "73104fe865ab180ba2053d74",
+            "3827e0c7ba3d5bb4433af5f0",
+            "f7302ac508dc6566a73de913"
+          ],
+          "text": "BLEURT uses a pre-training scheme with millions of synthetic examples to model human judgments, while COMET leverages cross-lingual pretrained language models to generate predictions of human judgments."
+        },
+        {
+          "id": "b63731e73d4a6b4d33e8676f",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "73104fe865ab180ba2053d74"
+          ],
+          "text_sha256": "5bc31c28dfc27ef67c3c4952fecc96d3b2d66bf35be778da0d57d4a11588e622"
+        },
+        {
+          "id": "3b4609eb23b5d31ea4b55b25",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "3827e0c7ba3d5bb4433af5f0"
+          ],
+          "text_sha256": "4355688a72ad2e55f721caad5f24d174d8df062964125d3120183e07c0066042"
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 1 条 · 复用 0 条 · 490 tokens",
+        "已定位 3 条 · 语义核验 1 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    },
+    "revised": {
+      "id": "940ffa7767824998a08c8c8139a4b8ef",
+      "run_id": "f96f0092a0e54075b8172087deb16671",
+      "updated_at": "2026-12-23T08:49:10.741250+00:00",
+      "status": "completed",
+      "topic": "How do BLEURT and COMET use pretraining and human judgments to evaluate machine translation?",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": true,
+        "generative": true
+      },
+      "budget": {
+        "calls": 3,
+        "tokens": 490,
+        "elapsed": 10.94831210000666,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 37
+      },
+      "gaps": [],
+      "sha256": "7ca3c01cc6a34c24dbc971f587b79fac4130591e9de62273b3db88908b07feb8",
+      "papers": [
+        {
+          "id": "eb1e72dd696858aa5dc5daf9",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "b852d8db07905ed912366d06",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 22,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.98686,
+          "version": 2,
+          "evidence_ids": [
+            "73104fe865ab180ba2053d74",
+            "3827e0c7ba3d5bb4433af5f0",
+            "f7302ac508dc6566a73de913"
+          ],
+          "edited": true,
+          "text_sha256": "34b13134ec8a82f7555fb0b860dc4c2da774dc8c9f8ba726ddf27e6a19a30cb4"
+        },
+        {
+          "id": "b63731e73d4a6b4d33e8676f",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "73104fe865ab180ba2053d74"
+          ],
+          "text_sha256": "5bc31c28dfc27ef67c3c4952fecc96d3b2d66bf35be778da0d57d4a11588e622"
+        },
+        {
+          "id": "3b4609eb23b5d31ea4b55b25",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "3827e0c7ba3d5bb4433af5f0"
+          ],
+          "text_sha256": "4355688a72ad2e55f721caad5f24d174d8df062964125d3120183e07c0066042"
+        }
+      ],
+      "steps": [
+        "仅使用项目内 2 篇文献",
+        "paperrank · 22 条 · 2 篇重排 · 0 篇复用",
+        "模型写作 1 条 · 复用 0 条 · 490 tokens",
+        "已定位 3 条 · 语义核验 1 条 · 缺口 0 项",
+        "结束检索，保留未解决的核验状态",
+        "人工修订 03ffa77ab582fc76cda286c1 · 语义支持检查及数值、设备、限定词检查通过"
+      ]
+    }
+  },
+  "inputs": {},
+  "exports": {
+    "revised": {
+      "pdf_pages": 5,
+      "csv_records": 41,
+      "verified_distinct_citations": 6,
+      "sha256": {
+        "csv": "f00609b253b457930be158e6f1c7fd3e46e18c0a44ac89a8357d6d98815d94a8",
+        "md": "0933a2bfab48c826b216f41171d717ecf17a14aeaf107050fe3c3a9a27db64d2",
+        "pdf": "c1553a0a46c52a869dc2c03235fe5f84f96b514d701d5fbdc9bbacd90a9f5d72",
+        "docx": "e6f3bbcb52b6337f8890286dff7807330c83d55b885b0264489c0f2ee3b48375"
+      }
+    }
+  },
+  "screenshots_sha256": {
+    "editing.png": "25f79a498b33b56f1d62523ed64e77ef21da7588a931a8cc41146eb261d733f5",
+    "machine-archive.png": "4f71cd100d32ad7b1bed5e13e1dafd33c535a013eb21172d8e9241096543842b",
+    "machine.png": "0942ce8c172edd918dc213f2d4493fd9ba7a2b008f5f1c2de30dfde6cf2fcb4c",
+    "revised.png": "e9d4e2352e1b1b853af9e348843ead95877341d88df00c2342acdfc9fa267001"
+  }
+}
