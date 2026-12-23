@@ -3,6 +3,7 @@ import csv
 from hashlib import sha256
 import os
 from random import Random
+from statistics import mean, median
 
 from .data import cases, CACHE
 from .metrics import score
@@ -87,12 +88,71 @@ def review(qs, rows):
     write(OUTPUT / "review-key.json", key)
 
 
+def timing(qs, rows):
+    """Descriptive, post-run check for cache-order effects on update time."""
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import ScalarFormatter
+    full = {r["id"]:r for r in rows if r["method"] == "full" and qs[r["id"]]["refs"]}
+    added = {r["id"]:r for r in rows if r["method"] == "update"}
+    assert set(full) == set(added)
+    base = {k:1000*r["seconds"] for k,r in full.items()}
+    update = {k:1000*r["seconds"] for k,r in added.items()}
+    warm = [k for k in full if not (full[k]["encoder"]["cache_misses"] + added[k]["encoder"]["cache_misses"])]
+    groups = {
+        "all": list(full),
+        "both_warm": warm,
+        "full_first": [k for k in full if int(k[-2:]) % 2],
+        "update_first": [k for k in full if not int(k[-2:]) % 2],
+    }
+    result = {}
+    for label, keys in groups.items():
+        if not keys:
+            continue
+        row = {"n":len(keys), "update_faster":sum(update[k] < base[k] for k in keys)}
+        for name, data in (("full",base), ("update",update)):
+            row[name+"_mean_ms"] = round(mean(data[k] for k in keys),4)
+            row[name+"_median_ms"] = round(median(data[k] for k in keys),4)
+        result[label] = row
+    write(OUTPUT/"cache-effects.json", result)
+
+    fig,ax = plt.subplots(figsize=(8, 6.5))
+    fig.subplots_adjust(left=.14, right=.96, top=.78, bottom=.19)
+    fig.text(.06, .90, "Adding one paper vs rebuilding both", weight="bold", fontsize=17)
+    fig.text(.06, .835, f"One point per pair   ·   {len(full)} tasks   ·   log scale   ·   lower is faster", fontsize=11)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    for keys, color, label in [
+        (warm, "#3465b2", "Both cached"),
+        ([k for k in full if k not in warm], "#ae5221", "Encoder cache miss"),
+    ]:
+        ax.scatter([base[k] for k in keys], [update[k] for k in keys],
+                   color=color, edgecolor="white", alpha=.8, s=48, label=f"{label} ({len(keys)})")
+    vals = list(base.values()) + list(update.values())
+    interval = [.85*min(vals), 1.2*max(vals)]
+    ticks = [x for x in (1,2,5,10,20,40,100,200,500,1000) if interval[0]<=x<=interval[1]]
+    ax.plot(interval, interval, color="#687891", linewidth=1, linestyle="--", label="Equal time")
+    ax.set(xlim=interval, ylim=interval, xlabel="Full rerun (ms)", ylabel="Incremental update (ms)")
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_ticks(ticks)
+        axis.set_major_formatter(ScalarFormatter())
+        axis.set_minor_formatter(plt.NullFormatter())
+    ax.set_axisbelow(True)
+    ax.grid(True, color="#dce2ee")
+    ax.spines[:].set_visible(False)
+    ax.legend(loc="upper center", bbox_to_anchor=(.53, 1.0), frameon=True,
+              facecolor="white", edgecolor="white", framealpha=1)
+    fig.text(.06, .046, "Engine only. Each update starts with the first paper already processed.", fontsize=10)
+    fig.savefig(OUTPUT/"incremental.png", dpi=165, metadata={"Software":"PaperLens"})
+    plt.close(fig)
+
+
 def main():
     meta, rows = read_log("test")
     qs = {c["id"]:c for c in cases(meta["split"])}
     agg = load(OUTPUT / "test.json")
     plot(agg, OUTPUT/"results.png", meta["split"])
     review(qs, rows)
+    timing(qs, rows)
     with (OUTPUT / "per-question.csv").open("w", encoding="utf-8", newline="") as f:
         writer = None
         for r in rows:

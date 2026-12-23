@@ -1,0 +1,34 @@
+{
+  "all": {
+    "n": 50,
+    "update_faster": 46,
+    "full_mean_ms": 10.4765,
+    "full_median_ms": 7.739,
+    "update_mean_ms": 8.5528,
+    "update_median_ms": 5.949
+  },
+  "both_warm": {
+    "n": 41,
+    "update_faster": 41,
+    "full_mean_ms": 7.6295,
+    "full_median_ms": 7.438,
+    "update_mean_ms": 6.0466,
+    "update_median_ms": 5.835
+  },
+  "full_first": {
+    "n": 25,
+    "update_faster": 25,
+    "full_mean_ms": 13.2446,
+    "full_median_ms": 7.9,
+    "update_mean_ms": 6.308,
+    "update_median_ms": 5.938
+  },
+  "update_first": {
+    "n": 25,
+    "update_faster": 21,
+    "full_mean_ms": 7.7083,
+    "full_median_ms": 7.438,
+    "update_mean_ms": 10.7977,
+    "update_median_ms": 5.96
+  }
+}
