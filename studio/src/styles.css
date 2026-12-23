@@ -220,6 +220,7 @@ dialog::backdrop,.shade { background:#0d1a37a1 }
 .sheet { width:max-content; margin:auto; position:relative; box-shadow:0 1px 15px #28355720 }
 .sheet canvas { display:block }
 .highlight { position:absolute; pointer-events:none; background:#f6b0324a; outline:2px solid #ee9511; mix-blend-mode:multiply }
+.highlight.context-box { background:#6179ec38; outline:1.5px solid #415fd8 }
 
 @media(max-width:1300px) {
   .middle .tabs { gap:15px; padding-inline:18px }

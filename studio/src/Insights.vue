@@ -1,17 +1,31 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { CircleHelp, Combine, LocateFixed } from '@lucide/vue'
-import { api, origins, sourceLink, verdicts, type Insight, type Project } from './api'
+import { api, cellTarget, origins, sourceLink, verdicts, type Insight, type Paper, type PdfTarget, type Project } from './api'
 
 const props = defineProps<{ project: Project; focus?: string; archived?: boolean }>()
-defineEmits<{ select: [string, string?] }>()
+defineEmits<{ select: [string, string?]; pdf: [Paper,PdfTarget] }>()
 const papers = computed(() => new Map(props.project.papers.map(p => [p.id,p])))
 const evidence = computed(() => new Map(props.project.evidence.map((e,i) => [
   e.id, { ...e, number:i+1, paper:papers.value.get(e.paper_id) },
 ])))
 const unresolved = computed(() => [...new Set((props.project.gaps ?? []).filter(Boolean))])
+function cells(item: Insight) {
+  const location = item.coordinate
+  if (props.archived || !location || !item.evidence_ids.includes(location.eid)) return []
+  const source = evidence.value.get(location.eid)
+  const paper = source?.paper
+  if (!source || !paper?.has_pdf || !location.rows?.length) return []
+  return location.rows.flatMap((row,i) => {
+    const target = cellTarget(source,row,location.column)
+    const text = source.cells?.[row]?.[location.column]
+    if (!target || !text || text.trim()!==location.raw?.[i]) return []
+    return [{ paper, target, name:location.names[i], text, row }]
+  })
+}
 const items = computed(() => (props.project.insights ?? []).map(item => ({
   ...item,
+  cells:cells(item),
   references:[...new Set(item.evidence_ids)].map(id => ({ id, card:evidence.value.get(id) })),
   documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
 })))
@@ -47,6 +61,11 @@ function locatorText(item: Insight) {
         </template>
       </p>
       <small v-if="item.scope" class="boundary"><b>适用范围</b> {{ item.scope }}</small>
+      <div v-if="item.cells.length" class="byline">
+        <button v-for="cell in item.cells" :key="cell.row" class="text" title="定位单元格与表头" @click="$emit('pdf',cell.paper,cell.target)">
+          <LocateFixed/>{{ cell.name }} · {{ cell.text }}
+        </button>
+      </div>
       <small v-if="item.missing" class="missing"><b>缺失条件</b> {{ item.missing }}</small>
       <div class="byline">
         <span>{{ origins[item.origin] }}</span>

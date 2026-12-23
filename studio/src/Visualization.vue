@@ -4,11 +4,12 @@ import { init, use, type ECharts, type EChartsCoreOption } from 'echarts/core'
 import { BarChart, GraphChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
-import { verdicts, type Project } from './api'
+import { LocateFixed } from '@lucide/vue'
+import { cellTarget, verdicts, type DataPoint, type Paper, type PdfTarget, type Project } from './api'
 
 use([BarChart, GraphChart, GridComponent, TooltipComponent, SVGRenderer])
 const props = defineProps<{ project: Project; view: 'charts' | 'graph' }>()
-const emit = defineEmits<{ select: [eid: string, pid?: string] }>()
+const emit = defineEmits<{ select: [eid: string, pid?: string]; pdf: [paper:Paper, evidence:PdfTarget] }>()
 const host = ref<HTMLDivElement>()
 const selection = ref('')
 const project = computed(() => props.project)
@@ -16,6 +17,34 @@ const ids = (v: { evidence_id: string; evidence_ids?: string[] }) => v.evidence_
 const charts = computed(() => project.value.charts.filter(c => c.values.length >= 2 &&
   c.values.every(v => Number.isFinite(v.value) && ids(v).every(id => project.value.evidence.some(e => e.id === id)))))
 const chart = computed(() => charts.value.find(c => c.id === selection.value) ?? charts.value[0])
+function chartCell(point: DataPoint) {
+  const e = props.project.evidence.find(e => e.id===point.evidence_id)
+  const paper = props.project.papers.find(p => p.id===e?.paper_id)
+  if (!paper?.has_pdf || !e?.cells || !e.cell_bboxes) return
+  const measured = props.project.insights?.find(item => item.coordinate?.eid===e.id &&
+    item.coordinate?.scope && chart.value.title.endsWith(item.coordinate.scope))?.coordinate
+  if (measured) {
+    const i = measured.names.indexOf(point.label)
+    const row = measured.rows[i]
+    const cell = cellTarget(e,row,measured.column)
+    if (cell && measured.values[i]===point.value && measured.raw[i]===e.cells[row]?.[measured.column]?.trim()) {
+      return { paper, cell }
+    }
+    return
+  }
+  // Match a unique row and column when the source contains no explicit indices.
+  const rows = e.cells.flatMap((r,i) => r[0]===point.label ? [i] : [])
+  const cols = e.cells[0].flatMap((label,i) => chart.value.title.endsWith(' · '+label) ? [i] : [])
+  const row = point.row ?? (rows.length === 1 ? rows[0] : -1)
+  const col = point.col ?? (cols.length === 1 ? cols[0] : -1)
+  if (row<=0 || col<0 || Number(e.cells[row]?.[col]?.replace(/%$/, ''))!==point.value) return
+  const cell = cellTarget(e,row,col)
+  if (cell) return { paper, cell }
+}
+function locate(point: DataPoint) {
+  const target = chartCell(point)
+  if (target) emit('pdf',target.paper,target.cell)
+}
 const sections = computed(() => project.value.insights?.length ? [
   { id:'summary', title:'综合结论', claim_ids:[] as string[] }, ...project.value.sections,
 ] : project.value.sections)
@@ -135,8 +164,9 @@ onBeforeUnmount(dispose)
   </template>
   <template v-if="view==='charts' && chart">
     <div v-for="(v,i) in chart.values" :key="i" class="data-row">
-      <span>{{ v.label }}</span><strong>{{ v.value }} {{ chart.unit }}</strong>
+      <span>{{ v.label }}</span><strong>{{ v.value }} {{ chart.unit==='原表数值' ? '' : chart.unit }}</strong>
       <button class="cite" v-for="id in ids(v)" :key="id" @click="emit('select',id)">[{{ project.evidence.findIndex(e => e.id === id)+1 }}]</button>
+      <button v-if="chartCell(v)" class="text chart-cell" :title="'定位原表单元格 · '+v.label" @click="locate(v)"><LocateFixed/>原表</button>
     </div>
   </template>
 </template>

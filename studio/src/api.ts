@@ -41,6 +41,17 @@ export type LibraryItem = Paper & { project_id: string; project_title: string }
 export type Evidence = {
   id: string; paper_id: string; text: string; page: number; bbox: number[]; score: number
   kind: 'text' | 'table' | 'abstract'; version: number
+  table_number?: string; cells?: string[][]; cell_bboxes?: number[][][]; header_bboxes?: number[][][]
+  caption?: string; caption_bbox?: number[]
+  context_refs?: { table_number:string; page:number; bbox:number[]; text:string }[]
+}
+export type PdfTarget = Evidence & { contextBoxes?: number[][] }
+export function cellTarget(e: Evidence, row: number, col: number): PdfTarget | undefined {
+  const bbox = e.cell_bboxes?.[row]?.[col]
+  if (!bbox || bbox.length!==4) return
+  const headers = e.header_bboxes?.[col] ?? []
+  const label = e.cell_bboxes?.[row]?.[0]
+  return { ...e, bbox, contextBoxes:[...headers, ...(label && col>0 ? [label] : [])] }
 }
 export type Claim = {
   id: string; text: string; evidence_ids: string[]; status: keyof typeof verdicts; reason: string; version: number
@@ -51,10 +62,16 @@ export type Insight = {
   status: Exclude<keyof typeof verdicts, 'unchecked'>; reason: string
   origin: keyof typeof origins; locator: boolean; scope: string; changed: boolean
   nli?: number | null; dependencies?: string[]; missing?: string
+  coordinate?: {
+    eid: string; scope: string; names: string[]; values: number[]; raw: string[]; rows: number[]; column: number
+  }
+}
+export type DataPoint = {
+  label: string; value: number; evidence_id: string; evidence_ids?: string[]; row?: number; col?: number
 }
 export type Chart = {
   id: string; title: string; unit: string; version: number
-  values: { label: string; value: number; evidence_id: string; evidence_ids?: string[] }[]
+  values: DataPoint[]
 }
 export type Project = Summary & {
   error: string; plan: string[]; run_id: string; settings: Settings

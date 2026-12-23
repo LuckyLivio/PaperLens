@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ChartColumn, FileSearch, Pencil, RotateCw, ShieldCheck } from '@lucide/vue'
-import { verdicts, type Claim, type Project } from './api'
+import { verdicts, type Claim, type Paper, type PdfTarget, type Project } from './api'
 import Insights from './Insights.vue'
 
 const props = defineProps<{
   project: Project; locked: boolean; focus: string
   revise: (cid: string, text: string) => Promise<boolean | undefined>
 }>()
-defineEmits<{ select: [string,string?]; run: [string]; charts: [] }>()
+defineEmits<{ select: [string,string?]; run: [string]; charts: []; pdf: [Paper,PdfTarget] }>()
 const editing = ref('')
 const draft = ref('')
 const claims = computed(() => new Map(props.project.claims.map(c => [c.id,c])))
@@ -27,7 +27,7 @@ async function submit() {
 <template>
   <article>
     <h1>{{ published || project.topic }}</h1>
-    <Insights :project="project" :focus="focus" @select="(eid,pid) => $emit('select',eid,pid)"/>
+    <Insights :project="project" :focus="focus" @select="(eid,pid) => $emit('select',eid,pid)" @pdf="(p,e) => $emit('pdf',p,e)"/>
     <h2 v-if="sections.length && (project.insights?.length || project.gaps?.length)" class="article-heading">逐篇原文摘录</h2>
     <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
     <div class="report-stats" v-if="project.claims.length">

@@ -3,10 +3,10 @@ import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { ChevronLeft, ChevronRight, ExternalLink, LoaderCircle, Minus, Plus, X } from '@lucide/vue'
 import { AnnotationMode, getDocument, GlobalWorkerOptions, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { api, message, type Evidence, type Paper } from './api'
+import { api, message, type PdfTarget, type Paper } from './api'
 
 GlobalWorkerOptions.workerSrc = workerUrl
-const props = defineProps<{ projectId: string; paper: Paper; evidence?: Evidence }>()
+const props = defineProps<{ projectId: string; paper: Paper; evidence?: PdfTarget }>()
 defineEmits<{ close: [] }>()
 const url = api.pdf(props.projectId, props.paper.id)
 const dialog = ref<HTMLDialogElement>()
@@ -17,14 +17,15 @@ const total = ref(0)
 const zoom = ref(1)
 const loading = ref(true)
 const error = ref('')
-const location = computed(() => {
-  const box = props.evidence?.bbox
+function boxStyle(box?: number[]) {
   if (props.evidence?.page !== page.value || !box || box.length !== 4 ||
     box.some(x => !Number.isFinite(x) || x < 0 || x > 1)) return
   const [x, y, r, b] = box
   if (r <= x || b <= y) return
   return { left: x*100+'%', top: y*100+'%', width: (r-x)*100+'%', height: (b-y)*100+'%' }
-})
+}
+const location = computed(() => boxStyle(props.evidence?.bbox))
+const contexts = computed(() => props.evidence?.contextBoxes?.map(boxStyle).filter(Boolean) ?? [])
 const task = getDocument({ url, enableXfa: false, cMapUrl:'/pdf-assets/cmaps/', cMapPacked:true,
   standardFontDataUrl:'/pdf-assets/standard_fonts/', iccUrl:'/pdf-assets/iccs/' })
 let pdf: PDFDocumentProxy | undefined
@@ -87,6 +88,7 @@ onBeforeUnmount(() => { generation++; painting?.cancel(); task.destroy() })
       <LoaderCircle v-if="loading" class="spin"/>
       <div class="sheet" :style="{visibility:loading || error ? 'hidden' : 'visible'}">
         <canvas ref="canvas"/>
+        <div v-for="(style,i) in contexts" :key="i" class="highlight context-box" :style="style"/>
         <div v-if="location" class="highlight" :style="location" data-testid="highlight"/>
       </div>
     </div>

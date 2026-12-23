@@ -4,7 +4,7 @@ import {
   Activity, ArrowLeft, BookOpen, ChartColumn, ChevronDown, Download, FilePlus2, FileText, History, ListChecks,
   LoaderCircle, Network, Pause, PanelLeft, PanelRight, Play, RotateCw, Square, Table2, X,
 } from '@lucide/vue'
-import { api, dateTime, settingsFor, inFlight, isLocked, nodeName, states, type Control, type Evidence, type Paper, type Project } from './api'
+import { api, dateTime, settingsFor, inFlight, isLocked, nodeName, states, type Control, type PdfTarget, type Paper, type Project } from './api'
 import Scope from './Scope.vue'
 import Inspector from './Inspector.vue'
 import Report from './Report.vue'
@@ -31,7 +31,7 @@ const panel = ref<'left' | 'right' | ''>('')
 const focus = ref('')
 const selection = ref(0)
 const paper = ref('')
-const pdf = ref<{ paper: Paper; evidence?: Evidence }>()
+const pdf = ref<{ paper: Paper; evidence?: PdfTarget }>()
 const input = ref<HTMLInputElement>()
 const replacement = ref<HTMLInputElement>()
 const replacing = ref('')
@@ -168,8 +168,8 @@ async function revise(cid: string, text: string) {
           </details>
           <p v-if="active" class="activity"><LoaderCircle class="spin"/>{{ project.sections.length ? '正在更新研究，下方保留上次报告。' : '任务运行中，可关闭页面后继续查看。' }}</p>
           <small v-if="project.sections.length" class="eyebrow">{{ project.papers.length }} 篇文献　/　{{ project.evidence.length }} 条证据　/　{{ dateTime(project.updated_at) }}</small>
-          <Report v-if="tab==='report'" :project="project" :locked="locked" :focus="focus" :revise="revise" @select="select" @run="run" @charts="go('charts')"/>
-          <Visualization v-else-if="tab==='graph' || tab==='charts'" :project="project" :view="tab" @select="select"/>
+          <Report v-if="tab==='report'" :project="project" :locked="locked" :focus="focus" :revise="revise" @select="select" @run="run" @charts="go('charts')" @pdf="(p,e) => pdf={paper:p,evidence:e}"/>
+          <Visualization v-else-if="tab==='graph' || tab==='charts'" :project="project" :view="tab" @select="select" @pdf="(p,e) => pdf={paper:p,evidence:e}"/>
           <Records v-else :project="project" :view="tab" @select="select" @topic="topic=$event;panel='left'"/>
         </div>
       </section>
