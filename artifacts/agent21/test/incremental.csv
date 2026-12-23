@@ -1,0 +1,11 @@
+﻿id,added,claims_fresh,claims_incremental,same_text,same_status,same_evidence_ids,same_all,same_retrieval_order,omitted_retrieved,omitted_citations,omitted_gold_ranks,added_gold_ranks,omitted_gold_cited,added_gold_cited,fresh_seconds,incremental_seconds,saved_seconds,fresh_tokens,incremental_tokens,saved_tokens,fresh_generated,incremental_generated,saved_generated,fresh_rewritten,incremental_rewritten,saved_rewritten,fresh_retries,incremental_retries,saved_retries,first_arm,initial_seconds,initial_tokens,initial_generated
+test-01,luo23a,7,7,1,1,1,1,1,0,0,0,0,0,0,3.2852494,3.238349,0.0469004,1133,1133,0,2,2,0,8,6,2,1,1,0,fresh,0.9489247,466,1
+test-07,00890,7,7,1,1,1,1,1,0,0,0,0,0,0,2.7441308,2.4960055,0.2481253,933,933,0,2,2,0,9,6,3,1,1,0,incremental,2.5277059,933,2
+test-13,liu23f,5,5,1,1,1,1,1,0,0,0,0,0,0,0.9913992,0.9836307,0.0077685,524,524,0,1,1,0,5,4,1,0,0,0,fresh,3.0937892,1091,2
+test-19,hansen23a,5,5,1,1,1,1,1,0,0,0,0,0,0,1.4105961,1.5986236,-0.1880275,888,888,0,2,2,0,6,3,3,1,1,0,incremental,1.4990547,888,2
+test-25,guo23i,4,4,1,1,1,1,1,0,0,0,0,0,0,2.1244886,2.1212526,0.003235999999,764,764,0,2,2,0,5,5,0,1,1,0,fresh,0.9192579,390,1
+test-31,00890,5,5,1,1,1,1,1,0,0,0,0,0,0,1.4194281,0.0355729,1.3838552,481,0,481,1,0,1,5,0,5,0,0,0,incremental,1.4250782,481,1
+test-37,24-9,7,7,1,1,1,1,1,0,0,0,0,0,0,4.1995115,4.2867375,-0.087226,1270,1270,0,2,2,0,9,6,3,1,1,0,fresh,4.9107766,1206,2
+test-43,08846,7,7,1,1,1,1,1,0,0,0,0,0,0,1.2946163,0.0337021,1.2609142,509,0,509,1,0,1,7,0,7,0,0,0,incremental,1.2756526,509,1
+test-49,00890,7,7,1,1,1,1,1,0,0,0,0,0,0,3.0956578,3.1184722,-0.0228144,1351,1351,0,2,2,0,8,5,3,1,1,0,fresh,0.9619202,424,1
+test-55,02641,4,4,1,1,1,1,1,0,0,0,0,0,0,1.5748221,0.0389297,1.5358924,495,0,495,1,0,1,4,0,4,0,0,0,incremental,1.5678616,495,1

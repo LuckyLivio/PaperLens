@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-23T08:39:00.553568+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "transformers": "4.53.3",
+  "split": "test",
+  "papers": 45,
+  "blocks": 565,
+  "methods": [
+    "original",
+    "single",
+    "fixed",
+    "full",
+    "no_semantic",
+    "no_target"
+  ]
+}

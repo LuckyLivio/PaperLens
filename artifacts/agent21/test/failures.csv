@@ -1,0 +1,302 @@
+﻿id,arm,kind,domain,failure,missing_cited_refs,model_cited_recall,extract_cited_recall,retrieved,refs,answered,grounded,warning_count
+test-01,original,survey,computer_vision,answer,0 2,0,0.3333333333,3,3,2,1,0
+test-01,single,survey,computer_vision,answer,0 2,0.3333333333,0,3,3,2,1,0
+test-03,fixed,comparison,computer_vision,answer,0,0.5,0.5,2,2,1,1,0
+test-03,full,comparison,computer_vision,answer,0,0.5,0.5,2,2,1,1,0
+test-03,no_semantic,comparison,computer_vision,answer,0,0.5,0.5,2,2,1,1,0
+test-03,no_target,comparison,computer_vision,answer,0,0.5,0.5,2,2,1,1,0
+test-03,original,comparison,computer_vision,answer,0 1,0,0,2,2,0,0,0
+test-03,single,comparison,computer_vision,answer,0,0.5,0,2,2,1,1,0
+test-04,full,conflict,computer_vision,citation,0 1,0,0,2,2,2,0,0
+test-04,no_semantic,conflict,computer_vision,citation,0 1,0,0,2,2,2,0,0
+test-04,no_target,conflict,computer_vision,citation,0 1,0,0,2,2,2,0,0
+test-04,original,conflict,computer_vision,answer,0 1,0,0,2,2,1,0,0
+test-04,single,conflict,computer_vision,answer,0 1,0,0,2,2,0,0,0
+test-04,fixed,conflict,computer_vision,citation,0 1,0,0,2,2,2,0,0
+test-05,original,numeric,computer_vision,citation,1 2,0,0.3333333333,3,3,3,1,0
+test-05,single,numeric,computer_vision,answer,0 2,0.3333333333,0,3,3,1,1,0
+test-06,no_target,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,3,0,0
+test-06,original,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,2,0,0
+test-06,single,comparison,computer_vision,retrieval,0,0.6666666667,0,2,3,2,2,0
+test-06,fixed,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,3,0,0
+test-06,full,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,3,0,0
+test-06,no_semantic,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,3,0,0
+test-07,original,survey,computer_vision,retrieval,0 1 2,0,0,2,3,0,0,0
+test-07,single,survey,computer_vision,retrieval,0 1 2,0,0,2,3,0,0,0
+test-07,fixed,survey,computer_vision,retrieval,0 1 2,0,0,2,3,0,0,0
+test-07,full,survey,computer_vision,retrieval,0 1 2,0,0,2,3,0,0,0
+test-07,no_semantic,survey,computer_vision,retrieval,0 1 2,0,0,2,3,0,0,0
+test-07,no_target,survey,computer_vision,retrieval,0 1 2,0,0,2,3,0,0,0
+test-08,original,unanswerable,computer_vision,refusal,,,,0,0,0,0,0
+test-09,fixed,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,2,0,0
+test-09,full,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,2,0,0
+test-09,no_semantic,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,2,0,0
+test-09,no_target,comparison,computer_vision,retrieval,0 1 2,0,0,2,3,2,0,0
+test-09,original,comparison,computer_vision,retrieval,0,0,0.6666666667,2,3,2,2,0
+test-09,single,comparison,computer_vision,retrieval,0,0.6666666667,0,2,3,2,2,0
+test-10,original,fact,computer_vision,citation,1,0,0.5,2,2,2,1,0
+test-10,single,fact,computer_vision,answer,0,0.5,0,2,2,1,1,0
+test-11,no_semantic,conflict,computer_vision,retrieval,0 1,0,0,1,2,0,0,0
+test-11,no_target,conflict,computer_vision,retrieval,0 1,0,0,1,2,0,0,0
+test-11,original,conflict,computer_vision,retrieval,0,0,0.5,1,2,1,1,0
+test-11,single,conflict,computer_vision,retrieval,0 1,0,0,1,2,0,0,0
+test-11,fixed,conflict,computer_vision,retrieval,0 1,0,0,1,2,0,0,0
+test-11,full,conflict,computer_vision,retrieval,0 1,0,0,1,2,0,0,0
+test-12,original,unanswerable,computer_vision,refusal,,,,0,0,0,0,0
+test-12,single,unanswerable,computer_vision,refusal,,,,0,0,0,0,0
+test-13,original,survey,acoustics,retrieval,0 2,0,0.3333333333,2,3,1,1,0
+test-13,single,survey,acoustics,retrieval,0 1 2,0,0,2,3,0,0,0
+test-13,fixed,survey,acoustics,retrieval,0 2,0.3333333333,0.3333333333,2,3,1,1,0
+test-13,full,survey,acoustics,retrieval,0 2,0.3333333333,0.3333333333,2,3,1,1,0
+test-13,no_semantic,survey,acoustics,retrieval,0 2,0.3333333333,0.3333333333,2,3,1,1,0
+test-13,no_target,survey,acoustics,retrieval,0 2,0.3333333333,0.3333333333,2,3,1,1,0
+test-14,single,fact,acoustics,answer,2,0.6666666667,0,3,3,2,2,0
+test-14,fixed,fact,acoustics,answer,0 2,0.3333333333,0.3333333333,3,3,2,1,0
+test-14,full,fact,acoustics,answer,0 2,0.3333333333,0.3333333333,3,3,2,1,0
+test-14,no_semantic,fact,acoustics,answer,0 2,0.3333333333,0.3333333333,3,3,2,1,0
+test-14,no_target,fact,acoustics,answer,0 2,0,0.3333333333,3,3,2,1,0
+test-14,original,fact,acoustics,answer,0 2,0,0.3333333333,3,3,2,1,0
+test-15,fixed,comparison,acoustics,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-15,full,comparison,acoustics,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-15,no_semantic,comparison,acoustics,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-15,no_target,comparison,acoustics,answer,0,0,0.6666666667,3,3,2,2,0
+test-15,original,comparison,acoustics,answer,0,0,0.6666666667,3,3,2,2,0
+test-16,full,fact,acoustics,answer,0 1,0,0,2,2,0,0,0
+test-16,no_semantic,fact,acoustics,answer,0 1,0,0,2,2,0,0,0
+test-16,no_target,fact,acoustics,answer,0 1,0,0,2,2,0,0,0
+test-16,original,fact,acoustics,answer,1,0,0.5,2,2,1,1,0
+test-16,single,fact,acoustics,answer,0,0.5,0,2,2,1,1,0
+test-16,fixed,fact,acoustics,answer,0 1,0,0,2,2,0,0,0
+test-17,no_semantic,numeric,acoustics,citation,1,0,0.5,2,2,2,1,0
+test-17,no_target,numeric,acoustics,citation,1,0,0.5,2,2,2,1,0
+test-17,original,numeric,acoustics,answer,1,0,0.5,2,2,1,1,0
+test-17,single,numeric,acoustics,citation,1,0.5,0,2,2,2,1,0
+test-17,fixed,numeric,acoustics,citation,1,0,0.5,2,2,2,1,0
+test-17,full,numeric,acoustics,citation,1,0,0.5,2,2,2,1,0
+test-18,no_target,comparison,acoustics,answer,0,0,0.5,2,2,1,1,0
+test-18,original,comparison,acoustics,answer,0 1,0,0,2,2,0,0,0
+test-18,single,comparison,acoustics,citation,1,0.5,0,2,2,2,1,0
+test-18,fixed,comparison,acoustics,answer,0,0.5,0.5,2,2,1,1,0
+test-18,full,comparison,acoustics,answer,0,0,0.5,2,2,1,1,0
+test-18,no_semantic,comparison,acoustics,answer,0,0.5,0.5,2,2,1,1,0
+test-19,original,fact,acoustics,retrieval,0 1 2,0,0,0,3,2,0,0
+test-19,single,fact,acoustics,retrieval,0 1 2,0,0,0,3,0,0,0
+test-19,fixed,fact,acoustics,retrieval,0 1 2,0,0,0,3,0,0,0
+test-19,full,fact,acoustics,retrieval,0 1 2,0,0,0,3,0,0,0
+test-19,no_semantic,fact,acoustics,retrieval,0 1 2,0,0,0,3,0,0,0
+test-19,no_target,fact,acoustics,retrieval,0 1 2,0,0,0,3,0,0,0
+test-20,fixed,unanswerable,acoustics,refusal,,,,0,0,0,0,0
+test-20,full,unanswerable,acoustics,refusal,,,,0,0,0,0,0
+test-20,no_semantic,unanswerable,acoustics,refusal,,,,0,0,0,0,0
+test-20,no_target,unanswerable,acoustics,refusal,,,,0,0,0,0,0
+test-20,original,unanswerable,acoustics,refusal,,,,0,0,0,0,0
+test-21,fixed,survey,scientific_computing,retrieval,0 1 2,0,0,2,3,2,0,0
+test-21,full,survey,scientific_computing,retrieval,0 1 2,0,0,2,3,2,0,0
+test-21,no_semantic,survey,scientific_computing,retrieval,0 1 2,0,0,2,3,2,0,0
+test-21,no_target,survey,scientific_computing,retrieval,0 1 2,0,0,2,3,2,0,0
+test-21,original,survey,scientific_computing,retrieval,0 1 2,0,0,2,3,3,0,0
+test-21,single,survey,scientific_computing,retrieval,0 1 2,0,0,2,3,2,0,0
+test-23,no_semantic,comparison,scientific_computing,retrieval,0 1 2,0,0,1,3,1,0,0
+test-23,no_target,comparison,scientific_computing,retrieval,0 1 2,0,0,1,3,1,0,0
+test-23,original,comparison,scientific_computing,retrieval,0 1 2,0,0,1,3,0,0,0
+test-23,single,comparison,scientific_computing,retrieval,0 1 2,0,0,1,3,0,0,0
+test-23,fixed,comparison,scientific_computing,retrieval,0 1 2,0,0,1,3,1,0,0
+test-23,full,comparison,scientific_computing,retrieval,0 1 2,0,0,1,3,1,0,0
+test-24,no_target,conflict,scientific_computing,retrieval,0 1,0,0,1,2,2,0,0
+test-24,original,conflict,scientific_computing,retrieval,0,0,0.5,1,2,2,1,0
+test-24,single,conflict,scientific_computing,retrieval,0,0.5,0,1,2,2,1,0
+test-24,fixed,conflict,scientific_computing,retrieval,0 1,0,0,1,2,2,0,0
+test-24,full,conflict,scientific_computing,retrieval,0 1,0,0,1,2,1,0,0
+test-24,no_semantic,conflict,scientific_computing,retrieval,0 1,0,0,1,2,2,0,0
+test-25,original,comparison,machine_learning,citation,0 1,0,0,2,2,2,0,0
+test-25,single,comparison,machine_learning,answer,0 1,0,0,2,2,0,0,0
+test-25,fixed,comparison,machine_learning,answer,0 1,0,0,2,2,0,0,0
+test-25,full,comparison,machine_learning,answer,0 1,0,0,2,2,0,0,0
+test-25,no_semantic,comparison,machine_learning,answer,0 1,0,0,2,2,0,0,0
+test-25,no_target,comparison,machine_learning,answer,0 1,0,0,2,2,0,0,0
+test-26,single,survey,machine_learning,retrieval,0 1 2,0,0,1,3,0,0,0
+test-26,fixed,survey,machine_learning,retrieval,0 1 2,0,0,1,3,1,0,0
+test-26,full,survey,machine_learning,retrieval,0 1 2,0,0,2,3,1,0,0
+test-26,no_semantic,survey,machine_learning,retrieval,0 1 2,0,0,1,3,1,0,0
+test-26,no_target,survey,machine_learning,retrieval,0 1 2,0,0,1,3,1,0,0
+test-26,original,survey,machine_learning,retrieval,0 1,0,0.3333333333,1,3,2,1,0
+test-27,fixed,fact,machine_learning,retrieval,0 1,0,0,0,2,0,0,0
+test-27,full,fact,machine_learning,retrieval,0 1,0,0,1,2,0,0,0
+test-27,no_semantic,fact,machine_learning,retrieval,0 1,0,0,0,2,0,0,0
+test-27,no_target,fact,machine_learning,retrieval,0 1,0,0,0,2,0,0,0
+test-27,original,fact,machine_learning,retrieval,0 1,0,0,0,2,1,0,0
+test-27,single,fact,machine_learning,retrieval,0 1,0,0,0,2,0,0,0
+test-28,full,unanswerable,machine_learning,refusal,,,,0,0,0,0,0
+test-28,no_semantic,unanswerable,machine_learning,refusal,,,,0,0,0,0,0
+test-28,no_target,unanswerable,machine_learning,refusal,,,,0,0,0,0,0
+test-28,original,unanswerable,machine_learning,refusal,,,,0,0,0,0,0
+test-28,single,unanswerable,machine_learning,refusal,,,,0,0,0,0,0
+test-28,fixed,unanswerable,machine_learning,refusal,,,,0,0,0,0,0
+test-29,no_semantic,survey,natural_language_processing,retrieval,2,0,0.6666666667,2,3,2,2,0
+test-29,no_target,survey,natural_language_processing,retrieval,2,0,0.6666666667,2,3,2,2,0
+test-29,original,survey,natural_language_processing,retrieval,0 2,0,0.3333333333,2,3,1,1,0
+test-29,single,survey,natural_language_processing,retrieval,0 2,0.3333333333,0,2,3,1,1,0
+test-29,fixed,survey,natural_language_processing,retrieval,2,0,0.6666666667,2,3,2,2,0
+test-29,full,survey,natural_language_processing,answer,2,0,0.6666666667,3,3,2,2,0
+test-30,no_target,comparison,natural_language_processing,answer,0 1,0,0.5,4,4,2,2,0
+test-30,original,comparison,natural_language_processing,answer,0 1,0,0.5,4,4,2,2,0
+test-30,single,comparison,natural_language_processing,answer,0 1 2 3,0,0,4,4,0,0,0
+test-30,fixed,comparison,natural_language_processing,answer,0 1,0,0.5,4,4,2,2,0
+test-30,full,comparison,natural_language_processing,answer,0 1,0,0.5,4,4,2,2,0
+test-30,no_semantic,comparison,natural_language_processing,answer,0 1,0,0.5,4,4,2,2,0
+test-31,original,conflict,natural_language_processing,answer,0 1,0,0,2,2,0,0,0
+test-31,single,conflict,natural_language_processing,answer,0 1,0,0,2,2,0,0,0
+test-31,fixed,conflict,natural_language_processing,conflict,,0.5,1,2,2,2,2,0
+test-31,full,conflict,natural_language_processing,conflict,,0.5,1,2,2,2,2,0
+test-31,no_semantic,conflict,natural_language_processing,conflict,,0.5,1,2,2,2,2,0
+test-31,no_target,conflict,natural_language_processing,conflict,,0.5,1,2,2,2,2,0
+test-32,fixed,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-32,full,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-32,no_semantic,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-32,no_target,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-32,original,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-33,fixed,numeric,natural_language_processing,retrieval,0,0,0.5,1,2,1,1,0
+test-33,full,numeric,natural_language_processing,retrieval,0,0.5,0.5,1,2,1,1,0
+test-33,no_semantic,numeric,natural_language_processing,retrieval,0,0.5,0.5,1,2,1,1,0
+test-33,no_target,numeric,natural_language_processing,retrieval,0,0,0.5,1,2,1,1,0
+test-33,original,numeric,natural_language_processing,retrieval,0,0,0.5,1,2,1,1,0
+test-33,single,numeric,natural_language_processing,retrieval,0,0.5,0,1,2,1,1,0
+test-34,full,comparison,natural_language_processing,answer,0,0,0.5,2,2,1,1,0
+test-34,no_semantic,comparison,natural_language_processing,answer,0,0,0.5,2,2,1,1,0
+test-34,no_target,comparison,natural_language_processing,answer,0,0,0.5,2,2,1,1,0
+test-34,original,comparison,natural_language_processing,answer,0,0,0.5,2,2,1,1,0
+test-34,single,comparison,natural_language_processing,abstention,0 1,0,0,2,2,0,0,0
+test-34,fixed,comparison,natural_language_processing,answer,0,0,0.5,2,2,1,1,0
+test-35,no_semantic,conflict,natural_language_processing,retrieval,1,0.5,0.5,1,2,1,1,0
+test-35,no_target,conflict,natural_language_processing,retrieval,1,0,0.5,1,2,1,1,0
+test-35,original,conflict,natural_language_processing,retrieval,0 1,0,0,1,2,0,0,0
+test-35,single,conflict,natural_language_processing,retrieval,1,0.5,0,1,2,1,1,0
+test-35,fixed,conflict,natural_language_processing,retrieval,1,0.5,0.5,1,2,1,1,0
+test-36,no_target,fact,natural_language_processing,retrieval,0 1,0,0,1,2,0,0,0
+test-36,original,fact,natural_language_processing,retrieval,0,0,0.5,1,2,1,1,0
+test-36,single,fact,natural_language_processing,retrieval,0 1,0,0,1,2,0,0,0
+test-36,fixed,fact,natural_language_processing,retrieval,0 1,0,0,1,2,0,0,0
+test-36,full,fact,natural_language_processing,retrieval,0 1,0,0,1,2,0,0,0
+test-36,no_semantic,fact,natural_language_processing,retrieval,0 1,0,0,1,2,0,0,0
+test-37,original,survey,natural_language_processing,answer,1,0,0.6666666667,3,3,2,2,0
+test-37,single,survey,natural_language_processing,answer,1 2,0.3333333333,0,3,3,1,1,0
+test-37,fixed,survey,natural_language_processing,answer,1,0,0.6666666667,3,3,2,2,0
+test-37,full,survey,natural_language_processing,answer,1,0,0.6666666667,3,3,2,2,0
+test-37,no_semantic,survey,natural_language_processing,answer,1,0.6666666667,0.6666666667,3,3,2,2,0
+test-37,no_target,survey,natural_language_processing,answer,1,0,0.6666666667,3,3,2,2,0
+test-38,single,numeric,natural_language_processing,retrieval,2,0.6666666667,0,2,3,2,2,0
+test-38,fixed,numeric,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-38,full,numeric,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-38,no_semantic,numeric,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-38,no_target,numeric,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-38,original,numeric,natural_language_processing,retrieval,2,0,0.6666666667,2,3,2,2,0
+test-39,single,fact,natural_language_processing,answer,0,0.5,0,2,2,1,1,0
+test-40,full,conflict,natural_language_processing,answer,0 1,0,0,2,2,0,0,0
+test-40,no_semantic,conflict,natural_language_processing,answer,1,0,0.5,2,2,1,1,0
+test-40,no_target,conflict,natural_language_processing,answer,1,0,0.5,2,2,1,1,0
+test-40,original,conflict,natural_language_processing,answer,0,0,0.5,2,2,1,1,0
+test-40,single,conflict,natural_language_processing,answer,0 1,0,0,2,2,0,0,0
+test-40,fixed,conflict,natural_language_processing,answer,1,0,0.5,2,2,1,1,0
+test-41,no_semantic,comparison,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-41,no_target,comparison,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-41,original,comparison,natural_language_processing,retrieval,2,0,0.6666666667,2,3,2,2,0
+test-41,single,comparison,natural_language_processing,retrieval,1 2,0.3333333333,0,2,3,1,1,0
+test-41,fixed,comparison,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-41,full,comparison,natural_language_processing,retrieval,2,0.6666666667,0.6666666667,2,3,2,2,0
+test-42,original,fact,natural_language_processing,answer,0,0,0.6666666667,3,3,2,2,0
+test-42,single,fact,natural_language_processing,answer,2,0.6666666667,0,3,3,2,2,0
+test-43,original,survey,natural_language_processing,retrieval,0 1 2,0,0,1,3,0,0,0
+test-43,single,survey,natural_language_processing,retrieval,0 2,0.3333333333,0,1,3,1,1,0
+test-43,fixed,survey,natural_language_processing,retrieval,0 2,0.3333333333,0.3333333333,1,3,2,1,0
+test-43,full,survey,natural_language_processing,retrieval,0 2,0.3333333333,0.3333333333,1,3,2,1,0
+test-43,no_semantic,survey,natural_language_processing,retrieval,0 2,0.3333333333,0.3333333333,1,3,2,1,0
+test-43,no_target,survey,natural_language_processing,retrieval,0 2,0.3333333333,0.3333333333,1,3,2,1,0
+test-44,fixed,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-44,full,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-44,no_semantic,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-44,no_target,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-44,original,unanswerable,natural_language_processing,refusal,,,,0,0,0,0,0
+test-45,fixed,survey,systems_databases,retrieval,0,0.3333333333,0.6666666667,2,3,2,2,0
+test-45,full,survey,systems_databases,retrieval,0,0,0.6666666667,2,3,2,2,0
+test-45,no_semantic,survey,systems_databases,retrieval,0,0,0.6666666667,2,3,2,2,0
+test-45,no_target,survey,systems_databases,retrieval,0,0,0.6666666667,2,3,2,2,0
+test-45,original,survey,systems_databases,retrieval,0 2,0,0.3333333333,2,3,1,1,0
+test-45,single,survey,systems_databases,retrieval,0 1 2,0,0,2,3,0,0,0
+test-46,full,comparison,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-46,no_semantic,comparison,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-46,no_target,comparison,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-46,original,comparison,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-46,single,comparison,systems_databases,answer,0,0.5,0,2,2,1,1,0
+test-46,fixed,comparison,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-47,original,numeric,systems_databases,answer,0,0,0.75,4,4,3,3,0
+test-47,single,numeric,systems_databases,abstention,0 1 2 3,0,0,4,4,0,0,0
+test-48,original,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-49,original,survey,systems_databases,answer,0,0,0.6666666667,3,3,2,2,0
+test-49,single,survey,systems_databases,answer,0 1 2,0,0,3,3,0,0,0
+test-49,fixed,survey,systems_databases,answer,0 1,0,0.3333333333,3,3,1,1,0
+test-49,full,survey,systems_databases,answer,0 1,0,0.3333333333,3,3,1,1,0
+test-49,no_semantic,survey,systems_databases,answer,0 1,0.3333333333,0.3333333333,3,3,1,1,0
+test-49,no_target,survey,systems_databases,answer,0 1,0,0.3333333333,3,3,1,1,0
+test-50,single,fact,systems_databases,answer,0,0.5,0,2,2,1,1,0
+test-50,fixed,fact,systems_databases,citation,0,0.5,0.5,2,2,2,1,0
+test-50,full,fact,systems_databases,citation,0,0,0.5,2,2,2,1,0
+test-50,no_semantic,fact,systems_databases,citation,0,0.5,0.5,2,2,2,1,0
+test-50,no_target,fact,systems_databases,citation,0,0,0.5,2,2,2,1,0
+test-50,original,fact,systems_databases,citation,0,0,0.5,2,2,2,1,0
+test-51,fixed,conflict,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-51,full,conflict,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-51,no_semantic,conflict,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-51,no_target,conflict,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-51,original,conflict,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-51,single,conflict,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-52,full,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-52,no_semantic,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-52,no_target,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-52,original,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-52,fixed,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-53,no_semantic,survey,systems_databases,answer,0,0.75,0.75,4,4,3,3,0
+test-53,no_target,survey,systems_databases,answer,0,0,0.75,4,4,3,3,0
+test-53,original,survey,systems_databases,answer,0 1 2 3,0,0,4,4,2,0,0
+test-53,single,survey,systems_databases,answer,0 1,0.5,0,4,4,2,2,0
+test-53,fixed,survey,systems_databases,answer,0,0.75,0.75,4,4,3,3,0
+test-53,full,survey,systems_databases,answer,0,0,0.75,4,4,3,3,0
+test-54,no_target,fact,systems_databases,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-54,original,fact,systems_databases,answer,0,0,0.6666666667,3,3,2,2,0
+test-54,single,fact,systems_databases,answer,0,0.6666666667,0,3,3,2,2,0
+test-54,fixed,fact,systems_databases,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-54,full,fact,systems_databases,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-54,no_semantic,fact,systems_databases,answer,0,0.6666666667,0.6666666667,3,3,2,2,0
+test-55,original,comparison,systems_databases,answer,1,0,0.5,2,2,1,1,0
+test-55,single,comparison,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-55,fixed,comparison,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-55,full,comparison,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-55,no_semantic,comparison,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-55,no_target,comparison,systems_databases,answer,0 1,0,0,2,2,0,0,0
+test-56,fixed,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-56,full,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-56,no_semantic,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-56,no_target,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-56,original,unanswerable,systems_databases,refusal,,,,0,0,0,0,0
+test-57,fixed,numeric,astronomy,retrieval,0 1,0,0,1,2,0,0,0
+test-57,full,numeric,astronomy,retrieval,0 1,0,0,1,2,1,0,0
+test-57,no_semantic,numeric,astronomy,retrieval,0 1,0,0,1,2,0,0,0
+test-57,no_target,numeric,astronomy,retrieval,0 1,0,0,1,2,0,0,0
+test-57,original,numeric,astronomy,retrieval,0,0,0.5,1,2,1,1,0
+test-57,single,numeric,astronomy,retrieval,0,0.5,0,1,2,1,1,0
+test-58,full,comparison,astronomy,answer,0 1,0,0,2,2,0,0,0
+test-58,no_semantic,comparison,astronomy,answer,0 1,0,0,2,2,0,0,0
+test-58,no_target,comparison,astronomy,answer,0 1,0,0,2,2,0,0,0
+test-58,original,comparison,astronomy,answer,0 1,0,0,2,2,0,0,0
+test-58,single,comparison,astronomy,answer,0,0.5,0,2,2,1,1,0
+test-58,fixed,comparison,astronomy,answer,0 1,0,0,2,2,0,0,0
+test-59,no_semantic,survey,astronomy,citation,0 1,0.3333333333,0.3333333333,3,3,3,1,0
+test-59,no_target,survey,astronomy,citation,0 1,0,0.3333333333,3,3,3,1,0
+test-59,original,survey,astronomy,citation,1,0,0.6666666667,3,3,3,2,0
+test-59,single,survey,astronomy,abstention,0 1 2,0,0,3,3,0,0,0
+test-59,fixed,survey,astronomy,citation,0 1,0.3333333333,0.3333333333,3,3,3,1,0
+test-59,full,survey,astronomy,citation,0 1,0,0.3333333333,3,3,3,1,0
+test-60,no_target,unanswerable,astronomy,refusal,,,,0,0,0,0,0
+test-60,original,unanswerable,astronomy,refusal,,,,0,0,0,0,0
+test-60,fixed,unanswerable,astronomy,refusal,,,,0,0,0,0,0
+test-60,full,unanswerable,astronomy,refusal,,,,0,0,0,0,0
+test-60,no_semantic,unanswerable,astronomy,refusal,,,,0,0,0,0,0
