@@ -56,7 +56,7 @@ def read_snapshot(url, state):
     from langgraph.checkpoint.postgres import PostgresSaver
 
     if state["settings"].get("strong"):
-        from research.strong_project import workflow
+        from research.live_sources import workflow
     elif state["settings"].get("matrix"):
         from research.project_matrix import workflow
     else:
@@ -201,14 +201,23 @@ def main():
     modes.add_argument("--quality", action="store_true")
     modes.add_argument("--matrix", action="store_true")
     modes.add_argument("--strong", action="store_true")
-    parser.add_argument(
+    fixtures = parser.add_mutually_exclusive_group()
+    fixtures.add_argument(
+        "--browser-survey",
+        action="store_true",
+        help="Positive control with the first registered quality24 browser scenario",
+    )
+    fixtures.add_argument(
         "--comparison",
         action="store_true",
         help="Second strong recovery scenario on the same two public PDFs",
     )
     args = parser.parse_args()
-    if args.comparison and not args.strong:
-        parser.error("--comparison requires --strong")
+    if (args.comparison or args.browser_survey) and not args.strong:
+        parser.error("These fixtures require --strong")
+    survey = None
+    if args.browser_survey:
+        survey = json.loads((ROOT / "studio/tests/quality24-cases.json").read_text("utf-8"))[0]
     args.matrix = args.matrix or args.strong
     synthesis, quality = args.synthesis, args.quality or args.matrix
     generative = synthesis or quality
@@ -230,6 +239,8 @@ def main():
     base = f"http://127.0.0.1:{port}"
     stop = ROOT / f".local/stop-research-{port}"
     evidence = {"schema": schema, "time": now()}
+    if survey:
+        evidence["positive_control"] = survey
     outputs = ROOT / ".local" / schema
     outputs.mkdir()
 
@@ -280,7 +291,7 @@ def main():
                 client.post(
                     route,
                     json={
-                        "topic": (
+                        "topic": survey["topic"] if survey else (
                             "Compare DPR and ColBERTv2. How is the question represented, how are matches scored, and which information can each scoring method use? Synthesize the contrast in your own words."
                             if args.comparison
                             else "How do dense retrievers encode questions?"
@@ -291,10 +302,13 @@ def main():
                 .json()
             )
             path = route + "/" + pr["id"]
-            with (ROOT / ".local/agent-demos/DPR.pdf").open("rb") as file:
-                client.post(path + "/papers", files={"file": file}).raise_for_status()
-            if generative:
-                with (ROOT / ".local/agent-demos/ColBERTv2.pdf").open("rb") as file:
+            files = [ROOT / ".local/agent-demos/DPR.pdf"]
+            if survey:
+                files = [ROOT / f".local/quality24/{slug}.pdf" for slug in survey["input"]]
+            elif generative:
+                files.append(ROOT / ".local/agent-demos/ColBERTv2.pdf")
+            for pdf in files:
+                with pdf.open("rb") as file:
                     client.post(path + "/papers", files={"file": file}).raise_for_status()
             run = (
                 client.post(

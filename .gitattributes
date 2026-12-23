@@ -3,6 +3,8 @@
 *.jsonl text eol=lf
 *.md text eol=lf
 *.svg text eol=lf
+# The experimental seals include the raw bytes of these annotation files.
+eval*/heldout/*.txt text eol=lf
 # The Phase 11 evaluation froze the exact bytes before testing the holdout.
 benchmarks/v5/protocol.md -text
 benchmarks/v5/answer_rubric.json -text

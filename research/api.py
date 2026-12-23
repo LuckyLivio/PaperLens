@@ -332,7 +332,7 @@ def install(app):
         async with jobs().device:
             if current.get("atom_id"):
                 if current.get("writer"):
-                    from .strong_verify import validate
+                    from .live_sources import validate
                 elif old.get("matrix"):
                     from .matrix_write import validate
                 else:

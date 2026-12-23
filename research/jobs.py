@@ -79,7 +79,7 @@ class Jobs:
                 enhanced = options.get("generative") and options.get("quality")
                 agent = project_matrix if options.get("matrix") else quality
                 if options.get("strong"):
-                    from . import strong_project as agent
+                    from . import live_sources as agent
                 build = agent.workflow if enhanced else workflow
                 app = build(saver, partial(self.store.index, pid))
                 while not self.closing.is_set():
