@@ -80,6 +80,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("split", choices=["dev", "heldout"])
     p.add_argument("dest", type=Path)
-    p.add_argument("tracks", nargs="+", choices=["matrix", "small", "large", "oss"])
+    p.add_argument("tracks", nargs="+", choices=["matrix", "small", "large", "large-context", "oss"])
     args = p.parse_args()
     screen_all(args.split, args.tracks, args.dest)

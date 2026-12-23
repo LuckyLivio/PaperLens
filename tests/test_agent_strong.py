@@ -141,3 +141,21 @@ def test_explicit_fallback(monkeypatch):
     monkeypatch.setattr(graph.matrix_graph, "write", lambda s, local: dict(detail="source", insights=[]))
     out = graph.write(dict(shortlist=EV, table_mode=False, warnings=[]))
     assert out["strong"]["status"] == "fallback" and out["warnings"]
+
+
+def test_qualification_and_adjacent_sentences():
+    text = "The method skips the first stage in Eq. (2). We then train with small windows. The decoder optimizes labels directly."
+    card = EV[0] | dict(text=text)
+    assert check.premise({"text": "Decoder skips a stage."}, card) == text
+    status, _ = check.scope(
+        "Fast Mapper is the control. We call this variant Fast Mapper.", "Mapper is the control."
+    )
+    assert status == "insufficient"
+    assert check.scope("We use 12000 samples.", "We use 12,000 samples.")[0] == ""
+    assert check.scope(text, "Both studies optimize labels directly.")[0] == "insufficient"
+
+
+def test_regenerated_claim_cannot_invent_a_source():
+    rows, _, _ = parse("[E1] Regional sampling supports forty partitions.")
+    item = rows[0] | dict(passages=["A new text not in the source."])
+    assert check.verify([item], EV, DOCS)[0]["status"] == "insufficient"

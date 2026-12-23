@@ -120,7 +120,7 @@ def measured(q, docs, pool, base, arm, model, client):
     b = dict(
         tokens=usage.get("input", 0) + usage.get("output", 0),
         completion_tokens=usage.get("output", 0),
-        calls=4,
+        calls=base["budget"]["calls"] - int(base["budget"]["tokens"] > 0) + int(bool(usage)),
         max_calls=64,
         max_tokens=rt.CTX,
         retries=0,
@@ -156,6 +156,7 @@ def run(split, track, resume):
             "small": ["small"],
             "large": ["large"],
             "oss": ["oss", "oss-guided", "oss-pages", "oss-oracle"],
+            "large-context": ["large-pages", "large-oracle"],
         }[track]
     matrix = OUT / f"{split}-matrix.jsonl.gz"
     path = OUT / f"{split}-{track}.jsonl.gz"
@@ -164,7 +165,8 @@ def run(split, track, resume):
         raise FileExistsError(path.name)
     if track == "matrix" and fact_model.active() != fact_model.SMALL:
         raise ValueError("matrix requires 1.7B")
-    if track == "large" and os.getenv("PAPERLENS_FACT_MODEL") != fact_model.LARGE:
+    runner = track.split("-")[0]
+    if runner == "large" and os.getenv("PAPERLENS_FACT_MODEL") != fact_model.LARGE:
         raise ValueError("set PAPERLENS_FACT_MODEL=Qwen3-8B-NF4")
     bases = {i["id"]: i for i in rows(matrix)} if track != "matrix" else {}
     prefix = rows(log) if log.exists() else []
@@ -184,7 +186,7 @@ def run(split, track, resume):
         if len(prefix) > len(order):
             raise ValueError("Unexpected extra rows")
         with (
-            rt.server() if track == "oss" else nullcontext(None if track == "matrix" else Qwen(TAGS[track]))
+            rt.server() if track == "oss" else nullcontext(None if track == "matrix" else Qwen(TAGS[runner]))
         ) as client:
             for i, (q, arm) in enumerate(order[len(prefix) :], len(prefix)):
                 if track == "matrix":
@@ -193,7 +195,7 @@ def run(split, track, resume):
                 else:
                     base = bases[q["id"]]
                     assert base["topic"] == q["topic"] and base["seal"] == seal
-                    data = measured(q, docs, pool, base, arm, TAGS[track], client)
+                    data = measured(q, docs, pool, base, arm, TAGS[runner], client)
                 if track != "oss":
                     import torch
 
@@ -218,7 +220,7 @@ def run(split, track, resume):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "heldout"])
-    parser.add_argument("track", choices=["matrix", *TAGS])
+    parser.add_argument("track", choices=["matrix", *TAGS, "large-context"])
     parser.add_argument("--resume", action="store_true")
     a = parser.parse_args()
     run(a.split, a.track, a.resume)

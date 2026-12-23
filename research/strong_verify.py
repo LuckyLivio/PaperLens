@@ -6,8 +6,10 @@ from . import facts, semantics, slots
 
 
 def premise(row, card):
-    """Keep the smallest local window that covers the named conditions and measurements."""
+    """Keep a full short citation, including scopes after the matching sentence."""
     text = card["text"]
+    if len(text) <= 1120:
+        return text
     claim = row["text"]
     focus = slots.terms(claim)
     quantities = set(semantics.numbers(claim))
@@ -24,6 +26,28 @@ def premise(row, card):
             score = len(shared) + 4 * len(quantities & set(semantics.numbers(candidate))) - 0.25 * n
             windows.append((score, candidate))
     return max(windows, key=lambda x: x[0])[1] if windows else text[:1400]
+
+
+def scope(premise, claim):
+    # An ablation or control can be named after its description.
+    for name in re.findall(
+        r"(?i)we (?:call|name|denote) this (?:setting|variant|baseline|control|condition|method) ([\w-]+ [\w-]+)",
+        premise,
+    ):
+        parts = slots.terms(name)
+        overlap = parts & slots.terms(claim)
+        if overlap and overlap != parts:
+            return "insufficient", "引文定义了特定对照或变体，陈述没有保留完整名称"
+    if re.search(
+        r"(?i)\b(?:both|the two|all (?:two|three)) (?:[\w-]+ ){0,4}(?:studies|papers|works)\b", claim
+    ):
+        return "insufficient", "一处引文不能同时证明多篇研究的结论"
+
+    # Thousands separators are not new decimal places.
+    def number_format(t):
+        return re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)
+
+    return semantics.guard(number_format(premise), number_format(claim))
 
 
 def verify(items, cards, docs):
@@ -52,7 +76,7 @@ def verify(items, cards, docs):
         focus = premise(item, e)
         # Title identifies the author of 'we'; it cannot supply a missing measurement.
         item.update(passages=[focus])
-        status, why = semantics.guard(focus, assertion)
+        status, why = scope(focus, assertion)
         if status:
             item.update(status=status, reason=why)
             continue
@@ -67,7 +91,12 @@ def verify(items, cards, docs):
             item.update(status="insufficient", reason="未完成独立语义检查")
             continue
         s = scores[i]
-        status, why = semantics.verdict(item["passages"][0], item["text"], s)
+        if s[0] >= 0.82:
+            status, why = "conflict", "独立蕴涵模型提示可能矛盾，需对照条件"
+        elif s[1] < 0.65:
+            status, why = "insufficient", "原文可查，但语义支持未达到阈值"
+        else:
+            status, why = "supported", "通过独立语义、归属与数值条件检查"
         item.update(status=status, reason=why, nli=round(s[1], 5), contradiction=round(s[0], 5))
     return checked
 
