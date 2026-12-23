@@ -53,6 +53,8 @@ def box(page, coords):
 
 
 def ingest(project, data, name, meta=None):
+    from .tables import aligned, captions, link_captions, nearby, overlaps
+
     if len(data) > PDF_LIMIT or not data.startswith(b"%PDF-") or not name.lower().endswith(".pdf"):
         raise ValueError("需要有效的 PDF，最大 48 MiB")
     digest = sha256(data).hexdigest()
@@ -60,12 +62,16 @@ def ingest(project, data, name, meta=None):
     pid = meta.get("id") or digest[:24]
     version = meta.get("version", 1)
     rows, seen = [], set()
+    references = []
     with PDF_LOCK, pymupdf.open(stream=data, filetype="pdf") as doc:
         if doc.needs_pass or not 1 <= len(doc) <= 150:
             raise ValueError("仅支持未加密 PDF，最多 150 页")
         title = meta.get("title") or doc.metadata.get("title") or Path(name).stem
         for page in doc:
-            for b in page.get_text("blocks", sort=True):
+            blocks = page.get_text("blocks", sort=True)
+            titles = list(captions(page, blocks))
+            references.extend(titles)
+            for b in blocks:
                 if b[6] != 0:
                     continue
                 text = " ".join(
@@ -82,12 +88,17 @@ def ingest(project, data, name, meta=None):
                     )
                 if len(rows) > 3000:
                     raise ValueError("超过 3000 个文本块，请缩小页码范围")
-            if page.number < 35 and re.search(r"\bTable\s+\d", page.get_text(), re.I):
+            if titles or (
+                page.number < 35 and any(re.search(r"\bTable\s+\d", b[4], re.IGNORECASE) for b in blocks)
+            ):
                 try:
-                    from .tables import aligned
-
-                    rows.extend(aligned(page, pid, version))
+                    detected = list(aligned(page, pid, version, titles))
+                    rows.extend(detected)
                     for t in page.find_tables(strategy="lines_strict").tables[:6]:
+                        coords = box(page, t.bbox)
+                        ref = nearby(t.bbox, titles)
+                        if not ref or any(overlaps(coords, e["bbox"]) for e in detected):
+                            continue
                         # A partial cell can change a measurement. Reject oversized tables as a unit.
                         cells = [[(v or "").replace("\x00", " ") for v in row] for row in t.extract()]
                         if (
@@ -95,19 +106,28 @@ def ingest(project, data, name, meta=None):
                             and max(map(len, cells)) <= 16
                             and sum(len(v) for row in cells for v in row) <= 12000
                         ):
+                            positions = [[box(page, c) if c else [] for c in r.cells] for r in t.rows]
                             rows.append(
                                 card(
                                     pid,
-                                    "\n".join(" | ".join(r) for r in cells),
+                                    ref["text"] + "\n" + "\n".join(" | ".join(r) for r in cells),
                                     page.number + 1,
-                                    box(page, t.bbox),
+                                    coords,
                                     "table",
                                     version,
                                     cells=cells,
+                                    aligned=False,
+                                    cell_bboxes=positions,
+                                    row_context={},
+                                    header_bboxes=[[b] if b else [] for b in positions[0]],
+                                    caption=ref["text"],
+                                    caption_bbox=ref["bbox"],
+                                    table_number=ref["table_number"],
                                 )
                             )
                 except (ValueError, RuntimeError, IndexError):
                     continue
+    link_captions(rows, references)
     if not rows:
         raise ValueError("没有可提取的文本。扫描件请使用单篇工作台 MinerU OCR。")
     dest = pdf_path(project, digest)
@@ -115,15 +135,15 @@ def ingest(project, data, name, meta=None):
     if not dest.exists():
         dest.write_bytes(data)
     return (
-        dict(year="", url="", source="local", abstract="")
+        {"year": "", "url": "", "source": "local", "abstract": ""}
         | meta
-        | dict(
-            id=pid,
-            title=" ".join(title.replace("\x00", " ").split())[:400],
-            has_pdf=True,
-            access="fulltext",
-            digest=digest,
-            version=version,
-            blocks=list({r["id"]: r for r in rows}.values()),
-        )
+        | {
+            "id": pid,
+            "title": " ".join(title.replace("\x00", " ").split())[:400],
+            "has_pdf": True,
+            "access": "fulltext",
+            "digest": digest,
+            "version": version,
+            "blocks": list({r["id"]: r for r in rows}.values()),
+        }
     )
