@@ -1,0 +1,895 @@
+{
+  "reviewer": "Single independent AI review of local Qwen outputs. Not human or official.",
+  "rubric_source": "https://raw.githubusercontent.com/AkariAsai/ScholarQABench/95e6fc52b0a8a0ce0a74956029991e3bb00c38b9/data/scholarqa_cs/test_configs_snippets.json",
+  "license": "https://opendatacommons.org/licenses/by/1-0/",
+  "input_sha256": {
+    "scholar_cs.jsonl": "3dbf05410c8f4d8301ee2b92f8afd32bef64023a0295afa4e59d04136b0056cf",
+    "scholar_corpus.jsonl": "78d158db07dbd77dc4f1da06414e635aa1199f9b2c59f3b07517f5d2cf929cd3",
+    "pilot.jsonl": "63714fcb9a7dc4050d5007a5df7815b28ccfb2c347f9ae084ad6398f131029c5"
+  },
+  "summary": {
+    "seconds": 20.026666900000237,
+    "tokens": 3121,
+    "input_tokens": 2728,
+    "completion_tokens": 393,
+    "retries": 4,
+    "all_cards_verified": 67,
+    "generated": {
+      "eligible": 1,
+      "passed": 1,
+      "items": 22,
+      "weighted_macro": 0.03636363636363636,
+      "complete": 0
+    },
+    "combined": {
+      "eligible": 19,
+      "passed": 6,
+      "items": 22,
+      "weighted_macro": 0.3316017316017316,
+      "complete": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "scholar-000",
+      "case_id": "d44280651a6fb71d56ee96834e180fa6",
+      "seconds": 12.146086599999762,
+      "tokens": 816,
+      "input_tokens": 745,
+      "completion_tokens": 71,
+      "retries": 1,
+      "all_cards_verified": 15,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "status": "insufficient",
+          "origin": "model",
+          "evidence_ids": [
+            "cd2f4ff7371a27963e7afb97",
+            "83b0ed65259aedf2beea2666",
+            "e3fc3a5c0bd661118cc61468",
+            "cd86a791007f0e6ddb9a4733",
+            "2ecac8c9a42e1a1a61578e07",
+            "9efa6a2e468652ce30d90005"
+          ],
+          "text_sha256": "002d8706d62aee0a9d1d46af88ad715326539d211fd6a58034f0197e4f968c16",
+          "nli": 0.06139,
+          "reason": "原文可查，但语义支持未达到阈值"
+        },
+        {
+          "id": "4c4b559124fc1ecbf734c501",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "cd2f4ff7371a27963e7afb97"
+          ],
+          "text_sha256": "cf06dc137fb3b15699cc59b959dfb734407a5dbd469f7b18b3ab8a8dd54b9ab2",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "669c823d0e61980c44514e68",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "83b0ed65259aedf2beea2666"
+          ],
+          "text_sha256": "03a714bea603367ab15e2a52aa3a82764731232c6222437324f7bc82c89650d9",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "c0e6cf86bfd15103ac657bac",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "cd86a791007f0e6ddb9a4733"
+          ],
+          "text_sha256": "99317d38295226e6f7551b0c0c90d0b18bd7677e4d7a3506ea535043552f52e2",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "165528593271fccd609b8c28",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "2ecac8c9a42e1a1a61578e07"
+          ],
+          "text_sha256": "0760ee22adfbb91bd440dc04c7c893a081909452ee6252cc615f5c128e0bc3b5",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        }
+      ],
+      "cited_cards": {
+        "2ecac8c9a42e1a1a61578e07": {
+          "paper_id": "arxiv:2604.05067",
+          "start": 1070,
+          "end": 1291,
+          "sha256": "0760ee22adfbb91bd440dc04c7c893a081909452ee6252cc615f5c128e0bc3b5"
+        },
+        "83b0ed65259aedf2beea2666": {
+          "paper_id": "arxiv:2104.04706",
+          "start": 111,
+          "end": 202,
+          "sha256": "03a714bea603367ab15e2a52aa3a82764731232c6222437324f7bc82c89650d9"
+        },
+        "9efa6a2e468652ce30d90005": {
+          "paper_id": "arxiv:2604.05067",
+          "start": 472,
+          "end": 671,
+          "sha256": "695e091fdac7d1714e6363cef41f192dd13e3227a9255f64f25b01e827c32ac0"
+        },
+        "cd2f4ff7371a27963e7afb97": {
+          "paper_id": "arxiv:2104.04706",
+          "start": 0,
+          "end": 110,
+          "sha256": "cf06dc137fb3b15699cc59b959dfb734407a5dbd469f7b18b3ab8a8dd54b9ab2"
+        },
+        "cd86a791007f0e6ddb9a4733": {
+          "paper_id": "arxiv:2604.05067",
+          "start": 1292,
+          "end": 1512,
+          "sha256": "99317d38295226e6f7551b0c0c90d0b18bd7677e4d7a3506ea535043552f52e2"
+        },
+        "e3fc3a5c0bd661118cc61468": {
+          "paper_id": "arxiv:2104.04706",
+          "start": 426,
+          "end": 574,
+          "sha256": "b41c36ca640dfdb4d2bae47ecdcf51d8ef724e90bef5d247e6432f99bfceab62"
+        }
+      },
+      "generated_indices": [],
+      "combined_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "note": "未通过的综合把语法树处理泛化到两套数据，第二套数据缺少对应依据。",
+      "items": [
+        {
+          "index": 0,
+          "name": "most_important_item_0",
+          "weight": 0.13333333333333333,
+          "label": "开头定义类型推断目的",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            1,
+            4
+          ],
+          "positive_evidence_ids": [],
+          "reason": "开头是数据集介绍，末段才提及预测对象，未给出一般定义。"
+        },
+        {
+          "index": 1,
+          "name": "most_important_item_1",
+          "weight": 0.13333333333333333,
+          "label": "解释 Python 自动推断的重要性",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [],
+          "positive_evidence_ids": [],
+          "reason": "没有讨论动态类型带来的分析困难或自动推断的用途。"
+        },
+        {
+          "index": 2,
+          "name": "most_important_item_2",
+          "weight": 0.13333333333333333,
+          "label": "统一评测的必要性与多种指标",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            3
+          ],
+          "positive_evidence_ids": [],
+          "reason": "工具相对表现没有给出统一评测的理由或可比较指标。"
+        },
+        {
+          "index": 3,
+          "name": "most_important_item_3",
+          "weight": 0.13333333333333333,
+          "label": "列举公开数据集并分别介绍",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            1,
+            2,
+            4
+          ],
+          "positive_evidence_ids": [],
+          "reason": "列出 ManyTypes4Py 与 Typilus，但只介绍前者规模，未交代后者特征与公开性。"
+        },
+        {
+          "index": 4,
+          "name": "nice_to_have_item_0",
+          "weight": 0.06666666666666667,
+          "label": "解释推断方法的不同类别",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            3
+          ],
+          "positive_evidence_ids": [],
+          "reason": "提及深度学习和静态工具的例子，未解释两类方法的区别。"
+        }
+      ],
+      "weighted_coverage": {
+        "generated": 0.0,
+        "combined": 0.0
+      }
+    },
+    {
+      "id": "scholar-032",
+      "case_id": "00bdd80debc8549198001289188c6bea",
+      "seconds": 1.263853299999937,
+      "tokens": 434,
+      "input_tokens": 388,
+      "completion_tokens": 46,
+      "retries": 0,
+      "all_cards_verified": 12,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "status": "supported",
+          "origin": "model",
+          "evidence_ids": [
+            "e2feef176406b43597cc6f3c",
+            "2b5d39279a0c7d46c5727acf",
+            "fea24da008c27ef549f33124",
+            "924383c48adb7b3336fe3413"
+          ],
+          "text_sha256": "1b73167157d225523131e7e9371b464b668127ace759f140c5618885265aceec",
+          "nli": 0.98149,
+          "reason": "语义支持检查及数值、设备、限定词检查通过"
+        },
+        {
+          "id": "a1f31f8f360fec6d1d2c5fc7",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "e2feef176406b43597cc6f3c"
+          ],
+          "text_sha256": "39cdf3d54fed9f5fc73006dc6c0704b8a9fe0140ad882dfafd4d449b54b4bd02",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "06794d73e3a4a200bfdfd03f",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "2b5d39279a0c7d46c5727acf"
+          ],
+          "text_sha256": "37066e2cde224702643bb105bd30f5b42717cf3b97f9bad91e6e525f01135e70",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "cbb5b540a47f724eab68a824",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "fea24da008c27ef549f33124"
+          ],
+          "text_sha256": "5d17c1966ebf65814dc3b5d8b388cb101b912c5c4ac4a2f657cd238e07b1f4ea",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "98d51a6c81d32941c6355ad5",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "924383c48adb7b3336fe3413"
+          ],
+          "text_sha256": "e28453daf0555210a7ce61bebd6c54b6dbb8ea0dfcf0c8251df00a51c6d9d971",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        }
+      ],
+      "cited_cards": {
+        "2b5d39279a0c7d46c5727acf": {
+          "paper_id": "arxiv:2012.02028",
+          "start": 0,
+          "end": 288,
+          "sha256": "37066e2cde224702643bb105bd30f5b42717cf3b97f9bad91e6e525f01135e70"
+        },
+        "924383c48adb7b3336fe3413": {
+          "paper_id": "arxiv:2107.10326",
+          "start": 1353,
+          "end": 1484,
+          "sha256": "e28453daf0555210a7ce61bebd6c54b6dbb8ea0dfcf0c8251df00a51c6d9d971"
+        },
+        "e2feef176406b43597cc6f3c": {
+          "paper_id": "arxiv:2012.02028",
+          "start": 289,
+          "end": 648,
+          "sha256": "39cdf3d54fed9f5fc73006dc6c0704b8a9fe0140ad882dfafd4d449b54b4bd02"
+        },
+        "fea24da008c27ef549f33124": {
+          "paper_id": "arxiv:2107.10326",
+          "start": 862,
+          "end": 1040,
+          "sha256": "5d17c1966ebf65814dc3b5d8b388cb101b912c5c4ac4a2f657cd238e07b1f4ea"
+        }
+      },
+      "generated_indices": [
+        0
+      ],
+      "combined_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "note": "唯一通过的综合主要由 OATS 支持。COfEE 的事件抽取证据不足以单独支持摘要流程。",
+      "items": [
+        {
+          "index": 0,
+          "name": "most_important_item_0",
+          "weight": 0.10909090909090909,
+          "label": "开头定义本体",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            0,
+            1
+          ],
+          "positive_evidence_ids": [],
+          "reason": "模型和摘录都直接进入操作步骤，未定义本体。"
+        },
+        {
+          "index": 1,
+          "name": "most_important_item_1",
+          "weight": 0.10909090909090909,
+          "label": "说明本体用于摘要的动机",
+          "generated": 1,
+          "combined": 1,
+          "nearby_insights": [
+            0,
+            1,
+            2
+          ],
+          "positive_evidence_ids": [
+            "e2feef176406b43597cc6f3c"
+          ],
+          "reason": "模型明确将本体用于筛选相关材料，再按用户提问生成摘要。OATS 直接支持这一用途。"
+        },
+        {
+          "index": 2,
+          "name": "most_important_item_2",
+          "weight": 0.10909090909090909,
+          "label": "构建困难、专家与 ML 或 LLM 自动构建",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            3
+          ],
+          "positive_evidence_ids": [],
+          "reason": "模型未谈构建。COfEE 摘录提到专家与数据驱动，未解释困难及自动构建。"
+        },
+        {
+          "index": 3,
+          "name": "most_important_item_3",
+          "weight": 0.10909090909090909,
+          "label": "多种融合途径及与信息检索的联系",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            0,
+            1
+          ],
+          "positive_evidence_ids": [],
+          "reason": "模型和摘录只给出一种先筛选再问答的流程，未类比其他信息检索任务。"
+        },
+        {
+          "index": 4,
+          "name": "most_important_item_4",
+          "weight": 0.10909090909090909,
+          "label": "新闻摘要中的本体辅助信息抽取案例",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            1,
+            3,
+            4
+          ],
+          "positive_evidence_ids": [],
+          "reason": "摘要系统与事件抽取分属两篇论文，没有展示新闻摘要中的组合。"
+        },
+        {
+          "index": 5,
+          "name": "nice_to_have_item_0",
+          "weight": 0.05454545454545454,
+          "label": "举例说明用于摘要的机器学习模型",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            0,
+            1
+          ],
+          "positive_evidence_ids": [],
+          "reason": "问答模型是泛称，未举出具体模型。"
+        }
+      ],
+      "weighted_coverage": {
+        "generated": 0.18181818181818182,
+        "combined": 0.18181818181818182
+      }
+    },
+    {
+      "id": "scholar-039",
+      "case_id": "2dc0ff181a621680dde0a48e0d63f0d9",
+      "seconds": 2.5663187000000107,
+      "tokens": 716,
+      "input_tokens": 612,
+      "completion_tokens": 104,
+      "retries": 1,
+      "all_cards_verified": 14,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "status": "insufficient",
+          "origin": "model",
+          "evidence_ids": [
+            "d45a79b9e3d4f11154687648",
+            "ead774538d6b661f6721cbca",
+            "d68f8c7f19c1521f65a04047",
+            "d46995a95832fb4dd4230ef1"
+          ],
+          "text_sha256": "a50413a998d32a0f776c8684f26c66aa0fda86f7d1ef832bfe7380eeb7521ebb",
+          "nli": 0.10958,
+          "reason": "原文可查，但语义支持未达到阈值"
+        },
+        {
+          "id": "99590f50d2bb50ebcea4e63d",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "d45a79b9e3d4f11154687648"
+          ],
+          "text_sha256": "bbe34a28361bf8b756470508c4c1de497f971350398fb855235ba7ef6d6de370",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "cc96db93135ebb4e2fb90fc9",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "ead774538d6b661f6721cbca"
+          ],
+          "text_sha256": "fc57c3388e6b6d8060ed02dc82047f0dc7834c9807f852f83cc42ca506806f2a",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "6a187dcdbd1ba2dd1160b365",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "d46995a95832fb4dd4230ef1"
+          ],
+          "text_sha256": "7c6b86817c6f2d5cf40320c3c4ed3c397f5adda1e9ff155c5a9a258ae6a10f95",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        }
+      ],
+      "cited_cards": {
+        "d45a79b9e3d4f11154687648": {
+          "paper_id": "arxiv:2104.03057",
+          "start": 353,
+          "end": 601,
+          "sha256": "bbe34a28361bf8b756470508c4c1de497f971350398fb855235ba7ef6d6de370"
+        },
+        "d46995a95832fb4dd4230ef1": {
+          "paper_id": "arxiv:2410.03761",
+          "start": 555,
+          "end": 789,
+          "sha256": "7c6b86817c6f2d5cf40320c3c4ed3c397f5adda1e9ff155c5a9a258ae6a10f95"
+        },
+        "d68f8c7f19c1521f65a04047": {
+          "paper_id": "arxiv:2104.03057",
+          "start": 0,
+          "end": 155,
+          "sha256": "9193cf45fd54c421540587f430b30b9f5db6209c0172025fd689a99fd6e2b289"
+        },
+        "ead774538d6b661f6721cbca": {
+          "paper_id": "arxiv:2104.03057",
+          "start": 1014,
+          "end": 1150,
+          "sha256": "fc57c3388e6b6d8060ed02dc82047f0dc7834c9807f852f83cc42ca506806f2a"
+        }
+      },
+      "generated_indices": [],
+      "combined_indices": [
+        1,
+        2,
+        3
+      ],
+      "note": "未通过的综合与两篇摘要中的方法概述接近，语义阈值可能误拒了可用信息。",
+      "items": [
+        {
+          "index": 0,
+          "name": "most_important_item_0",
+          "weight": 0.17142857142857143,
+          "label": "开头定义引文图及研究意义",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            1
+          ],
+          "positive_evidence_ids": [],
+          "reason": "直接介绍 CGSum，未定义图的节点、关系或研究意义。"
+        },
+        {
+          "index": 1,
+          "name": "most_important_item_1",
+          "weight": 0.17142857142857143,
+          "label": "引文图在科研文本建模中的用法",
+          "generated": 0,
+          "combined": 1,
+          "nearby_insights": [
+            1
+          ],
+          "positive_evidence_ids": [
+            "d45a79b9e3d4f11154687648"
+          ],
+          "reason": "按具体摘要任务计，CGSum 同时利用源论文和参考文献的信息。摘录没有交代神经网络结构。"
+        },
+        {
+          "index": 2,
+          "name": "most_important_item_2",
+          "weight": 0.17142857142857143,
+          "label": "说明引文图如何改善模型表现",
+          "generated": 0,
+          "combined": 1,
+          "nearby_insights": [
+            1,
+            2
+          ],
+          "positive_evidence_ids": [
+            "d45a79b9e3d4f11154687648",
+            "ead774538d6b661f6721cbca"
+          ],
+          "reason": "两条摘录把参考文献补充的上下文与理解和摘要质量联系起来。这是论文作者的定性结论。"
+        },
+        {
+          "index": 3,
+          "name": "nice_to_have_item_0",
+          "weight": 0.08571428571428572,
+          "label": "引文图与神经模型融合的挑战",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            3
+          ],
+          "positive_evidence_ids": [],
+          "reason": "只介绍了聚类方法，没有讨论融合难点。"
+        }
+      ],
+      "weighted_coverage": {
+        "generated": 0.0,
+        "combined": 0.5714285714285715
+      }
+    },
+    {
+      "id": "scholar-062",
+      "case_id": "6453c86c72949978fb8db5405b48c923",
+      "seconds": 2.656021800000417,
+      "tokens": 795,
+      "input_tokens": 678,
+      "completion_tokens": 117,
+      "retries": 1,
+      "all_cards_verified": 14,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "status": "insufficient",
+          "origin": "model",
+          "evidence_ids": [
+            "c870f72f1ff69b03a5b38b5e",
+            "2fa0c50f39973e72f7062e64",
+            "d60e96403a5c628cd336eecb",
+            "9caa5c03e07ed80edadb7547"
+          ],
+          "text_sha256": "6f846c037953ee17a0b2f9c154859ebfd7416629bc2587bea20b8f8ca6da923e",
+          "nli": 0.01452,
+          "reason": "原文可查，但语义支持未达到阈值"
+        },
+        {
+          "id": "f8eab11a4f3bae1e3046e110",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "c870f72f1ff69b03a5b38b5e"
+          ],
+          "text_sha256": "0a1dd6eef3ece681c2cc5c39b5be36fad85846e24dce450c8376926a0492e065",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "cda8156edbf0c57cfa371693",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "2fa0c50f39973e72f7062e64"
+          ],
+          "text_sha256": "2d86efcaa05f8f3a61cb304a100c49a69a078dcd4030a10e45ac817d3ee1706e",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "1bb9ab6b7bd455260a77fa5d",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "d60e96403a5c628cd336eecb"
+          ],
+          "text_sha256": "45f66541e96ba5a61600a7325fa7b1308f049df8741bc569d55649d06915b55b",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        }
+      ],
+      "cited_cards": {
+        "2fa0c50f39973e72f7062e64": {
+          "paper_id": "arxiv:2307.06135",
+          "start": 0,
+          "end": 125,
+          "sha256": "2d86efcaa05f8f3a61cb304a100c49a69a078dcd4030a10e45ac817d3ee1706e"
+        },
+        "9caa5c03e07ed80edadb7547": {
+          "paper_id": "arxiv:2307.06135",
+          "start": 259,
+          "end": 398,
+          "sha256": "4dbb5b19fb9c87955330916a883672d6643688b6148d0c2188c848e0b0246f76"
+        },
+        "c870f72f1ff69b03a5b38b5e": {
+          "paper_id": "arxiv:2310.07263",
+          "start": 189,
+          "end": 332,
+          "sha256": "0a1dd6eef3ece681c2cc5c39b5be36fad85846e24dce450c8376926a0492e065"
+        },
+        "d60e96403a5c628cd336eecb": {
+          "paper_id": "arxiv:2307.06135",
+          "start": 898,
+          "end": 1198,
+          "sha256": "45f66541e96ba5a61600a7325fa7b1308f049df8741bc569d55649d06915b55b"
+        }
+      },
+      "generated_indices": [],
+      "combined_indices": [
+        1,
+        2,
+        3
+      ],
+      "note": "未通过的综合与完整摘要有关联，但 CoPAL 所引单句只交代研究方向，未覆盖纠错机制。",
+      "items": [
+        {
+          "index": 0,
+          "name": "most_important_item_0",
+          "weight": 0.17142857142857143,
+          "label": "LLM 机器人规划应用背景",
+          "generated": 0,
+          "combined": 1,
+          "nearby_insights": [
+            1,
+            2
+          ],
+          "positive_evidence_ids": [
+            "c870f72f1ff69b03a5b38b5e",
+            "2fa0c50f39973e72f7062e64"
+          ],
+          "reason": "两条摘录交代通用规划智能体及机器人任务与运动规划的应用背景。"
+        },
+        {
+          "index": 1,
+          "name": "most_important_item_1",
+          "weight": 0.17142857142857143,
+          "label": "机器人规划有效性的实验证据",
+          "generated": 0,
+          "combined": 1,
+          "nearby_insights": [
+            2,
+            3
+          ],
+          "positive_evidence_ids": [
+            "2fa0c50f39973e72f7062e64",
+            "d60e96403a5c628cd336eecb"
+          ],
+          "reason": "SayPlan 摘录给出两个环境中的长程任务规划结果。不能据此推断普遍成功率。"
+        },
+        {
+          "index": 2,
+          "name": "most_important_item_2",
+          "weight": 0.17142857142857143,
+          "label": "机器人规划中的局限",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            2,
+            3
+          ],
+          "positive_evidence_ids": [],
+          "reason": "评估场景的规模没有说明模型可能失败的条件。"
+        },
+        {
+          "index": 3,
+          "name": "nice_to_have_item_0",
+          "weight": 0.08571428571428572,
+          "label": "指出成功规划所用具体大模型",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            1,
+            2
+          ],
+          "positive_evidence_ids": [],
+          "reason": "只出现 LLM 泛称，未列底层模型。"
+        }
+      ],
+      "weighted_coverage": {
+        "generated": 0.0,
+        "combined": 0.5714285714285715
+      }
+    },
+    {
+      "id": "scholar-108",
+      "case_id": "983e73defc06e6794a856330905dc787",
+      "seconds": 1.3943865000001097,
+      "tokens": 360,
+      "input_tokens": 305,
+      "completion_tokens": 55,
+      "retries": 1,
+      "all_cards_verified": 12,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "status": "insufficient",
+          "origin": "model",
+          "evidence_ids": [
+            "950135dc1e5c23596b859575",
+            "4b2374b6360513947319ad97",
+            "cf1d55c4e78213db734c3ca8",
+            "245b40b83034a568b681a870"
+          ],
+          "text_sha256": "3d850546a750c1f5caedc656f1308b635c05b2396c9e12f0da258f1cb246cbbd",
+          "nli": 0.00158,
+          "reason": "原文可查，但语义支持未达到阈值"
+        },
+        {
+          "id": "05ef9e8a7f10c124f60eb1e5",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "950135dc1e5c23596b859575"
+          ],
+          "text_sha256": "99b3243b30095c3daf3b20b371e66cf64c757dd6fd2d76038109cae272835b44",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "08ab0d03b7a41322289f2fcc",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "4b2374b6360513947319ad97"
+          ],
+          "text_sha256": "30bbded2ee812696cf5d987a89e0e573f0c130d93658dc44b8191cf8deef817b",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "e382fb38cb0a670264651d69",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "cf1d55c4e78213db734c3ca8"
+          ],
+          "text_sha256": "8993e6508ebe78dd387d77611a5a133fa906407329ae3807bc275a61a1274a38",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        },
+        {
+          "id": "99fbc3992980bdb46d6806c3",
+          "status": "supported",
+          "origin": "extract",
+          "evidence_ids": [
+            "245b40b83034a568b681a870"
+          ],
+          "text_sha256": "1b064c0aa7a89a05f5c672759f52ae2b6d16ce8c8a06f8a6fbc44cec04de53ae",
+          "nli": null,
+          "reason": "原文摘录，仅确认来源与主题词，需结合综合结论判断适用范围"
+        }
+      ],
+      "cited_cards": {
+        "245b40b83034a568b681a870": {
+          "paper_id": "arxiv:2412.07207",
+          "start": 590,
+          "end": 835,
+          "sha256": "1b064c0aa7a89a05f5c672759f52ae2b6d16ce8c8a06f8a6fbc44cec04de53ae"
+        },
+        "4b2374b6360513947319ad97": {
+          "paper_id": "arxiv:2402.08114",
+          "start": 866,
+          "end": 998,
+          "sha256": "30bbded2ee812696cf5d987a89e0e573f0c130d93658dc44b8191cf8deef817b"
+        },
+        "950135dc1e5c23596b859575": {
+          "paper_id": "arxiv:2402.08114",
+          "start": 0,
+          "end": 134,
+          "sha256": "99b3243b30095c3daf3b20b371e66cf64c757dd6fd2d76038109cae272835b44"
+        },
+        "cf1d55c4e78213db734c3ca8": {
+          "paper_id": "arxiv:2412.07207",
+          "start": 255,
+          "end": 380,
+          "sha256": "8993e6508ebe78dd387d77611a5a133fa906407329ae3807bc275a61a1274a38"
+        }
+      },
+      "generated_indices": [],
+      "combined_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "note": "未通过的综合混合微调收益与偏好查询方法。对应摘录能支持各自部分，不能当作同一个实验。",
+      "items": [
+        {
+          "index": 0,
+          "name": "most_important_item_0",
+          "weight": 0.19999999999999998,
+          "label": "开头介绍主动学习",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            1,
+            4
+          ],
+          "positive_evidence_ids": [],
+          "reason": "开头谈微调对齐，主动选择查询只在末尾的具体方法中出现。"
+        },
+        {
+          "index": 1,
+          "name": "most_important_item_1",
+          "weight": 0.19999999999999998,
+          "label": "主动学习在 LLM 微调中的收益",
+          "generated": 0,
+          "combined": 1,
+          "nearby_insights": [
+            1,
+            2
+          ],
+          "positive_evidence_ids": [
+            "950135dc1e5c23596b859575",
+            "4b2374b6360513947319ad97"
+          ],
+          "reason": "主动偏好学习论文的两条摘录报告了成对偏好微调速度和最终表现的改善。另一篇的选问收益不用于推断微调表现。"
+        },
+        {
+          "index": 2,
+          "name": "most_important_item_2",
+          "weight": 0.19999999999999998,
+          "label": "主动学习在 LLM 上的挑战",
+          "generated": 0,
+          "combined": 0,
+          "nearby_insights": [
+            3,
+            4
+          ],
+          "positive_evidence_ids": [],
+          "reason": "提到减轻人工负担，但未解释主动学习用于大模型时遇到的困难。"
+        }
+      ],
+      "weighted_coverage": {
+        "generated": 0.0,
+        "combined": 0.3333333333333333
+      }
+    }
+  ]
+}
