@@ -12,8 +12,8 @@ from .checks import adjudicate, contradictions, figures
 from .documents import MAX_PAPERS, PDF_LIMIT, PDF_LOCK, ingest, pdf_path
 from .engine import initial, section_id, summarize
 from .jobs import ACTIVE, event, status
+from .reader_bridge import imported, list_ready
 from .store import now, public
-from .reader_bridge import list_ready, imported
 
 
 class Body(BaseModel):
@@ -30,6 +30,7 @@ class Run(Body):
     section: str | None = None
     full: bool = False
     generative: bool = False
+    quality: bool = False
     review: bool = False
     model: bool = False
     online: bool = False
@@ -59,6 +60,11 @@ def detach(p, paper):
     p["insights"] = [r for r in p.get("insights", []) if paper not in r.get("dependencies", [])]
     p["measurements"] = [r for r in p.get("measurements", []) if paper != r["paper_id"]]
     p["gaps"] = []
+    p.pop("rounds", None)
+    p["chosen_pointers"] = [row for row in p.get("chosen_pointers", []) if row["paper_id"] != paper]
+    if p.get("slot_plan"):
+        p["insights"] = [i for i in p["insights"] if i["origin"] != "gap"]
+        p.pop("coverage", None)
     p["sections"] = [x for x in p["sections"] if x["id"] != section_id(paper)]
     p.get("fingerprints", {}).pop(paper, None)
     rebuild(p)
@@ -134,6 +140,8 @@ def install(app):
     def run(pid: str, opts: Run):
         with jobs().guard:
             p = get(pid, True)
+            if opts.quality and (opts.review or not opts.generative):
+                raise HTTPException(422, "逐事实核验需要综合写作，请先取消 2.1 分项综述")
             if opts.online and not opts.sources:
                 raise HTTPException(422, "请至少选择一个公开文献来源")
             if opts.section and not any(s["id"] == opts.section for s in p["sections"]):
@@ -262,8 +270,9 @@ def install(app):
     @router.patch("/projects/{pid}/insights/{cid}")
     async def edit_insight(pid: str, cid: str, body: Edit):
         """Review a new human revision without changing an archived machine answer."""
-        from .synthesis import verify
         from time import perf_counter
+
+        from .synthesis import verify
 
         if len(body.text) > 650:
             raise HTTPException(422, "请把修订拆为不超过 650 字符的英文陈述")
@@ -289,8 +298,16 @@ def install(app):
         state = old | dict(insights=[revised], analysis={"synthesis_plan": {"missing": ""}})
         started = perf_counter()
         async with jobs().device:
-            result = await asyncio.to_thread(verify, state)
-        if state.get("settings", {}).get("review"):
+            if current.get("atom_id"):
+                from .inquiry import validate
+
+                checked_items = await asyncio.to_thread(
+                    validate, old["slot_plan"], [revised], old["evidence"], old["papers"]
+                )
+                result = {"insights": checked_items, "warnings": old.get("warnings", [])}
+            else:
+                result = await asyncio.to_thread(verify, state)
+        if not current.get("atom_id") and state.get("settings", {}).get("review"):
             from .review import attribution
 
             result.update(attribution(state, result))
@@ -309,6 +326,14 @@ def install(app):
                         if i["status"] != "supported" and i["title"] != "独立方法背景"
                     )
                 )
+                if current.get("atom_id"):
+                    from .inquiry import explain, report
+
+                    plan = p["slot_plan"]
+                    p["coverage"] = report(plan, p["insights"], p["papers"], [])
+                    p["synthesis"] = (
+                        explain(plan, p["insights"], p["coverage"]) + " " + summarize(p)
+                    ).strip()
                 p["warnings"] = result["warnings"]
                 event(
                     p,

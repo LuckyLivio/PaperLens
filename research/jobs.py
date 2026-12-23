@@ -8,6 +8,7 @@ from time import perf_counter
 
 from langgraph.checkpoint.postgres import PostgresSaver
 
+from . import quality
 from .engine import initial, workflow
 from .observability import emit
 from .review import prepare
@@ -31,7 +32,7 @@ def event(p, node, detail, ms=0, tokens=0):
             detail=detail,
             ms=round(ms, 2),
             tokens=tokens,
-            cost=0 if not tokens or p.get("provider") == "Qwen3-1.7B" else None,
+            cost=0 if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4"} else None,
         )
     )
     emit(p, p["trace"][-1])
@@ -74,7 +75,10 @@ class Jobs:
         cfg = {"configurable": {"thread_id": pid + ":" + rid}, "recursion_limit": 22}
         try:
             with PostgresSaver.from_conn_string(self.store.url) as saver:
-                app = workflow(saver, partial(self.store.index, pid))
+                options = self.store.get(pid)["settings"]
+                enhanced = options.get("generative") and options.get("quality")
+                build = quality.workflow if enhanced else workflow
+                app = build(saver, partial(self.store.index, pid))
                 while not self.closing.is_set():
                     # A broken session releases the database lock. Do not resume its work.
                     self.lease.execute("SELECT 1")
@@ -96,10 +100,16 @@ class Jobs:
                         p["active_node"] = node
                         self.store.save(p)
                     start = perf_counter()
-                    payload = prepare(snapshot.values, node) if snapshot.values else initial(p, p["settings"])
+                    if enhanced:
+                        payload = None if snapshot.values else quality.initial(p, p["settings"])
+                    else:
+                        payload = (
+                            prepare(snapshot.values, node) if snapshot.values else initial(p, p["settings"])
+                        )
                     locked = self.device is not None and node in (
                         "planner",
                         "evidence_agent",
+                        "analysis_agent",
                         "writing",
                         "verification",
                     )
@@ -143,6 +153,9 @@ class Jobs:
                 self.store.save(p)
 
     def publish(self, p, result):
+        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds"):
+            if k not in result:
+                p.pop(k, None)
         for k in (
             "papers",
             "insights",
@@ -158,6 +171,10 @@ class Jobs:
             "warnings",
             "budget",
             "saved_plan",
+            "chosen_pointers",
+            "slot_plan",
+            "coverage",
+            "rounds",
             "fingerprints",
             "synthesis",
             "attempted",

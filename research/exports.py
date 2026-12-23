@@ -59,7 +59,7 @@ def blocks(project):
     yield "h1", project.get("title") or project["topic"]
     if project.get("title") and project["title"] != project["topic"]:
         yield "p", project["topic"]
-    yield "note", f"PaperLens Agent 2.1   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    yield "note", f"PaperLens Agent 2.2   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
     if project.get("synthesis"):
         yield "p", project["synthesis"]
     if project.get("insights"):
