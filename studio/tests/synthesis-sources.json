@@ -1,0 +1,29 @@
+[
+  {
+    "name": "SAM",
+    "origin": "https://arxiv.org/abs/2304.02643v1",
+    "sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb"
+  },
+  {
+    "name": "MobileSAM",
+    "origin": "https://arxiv.org/abs/2306.14289v2",
+    "sha256": "499874fda6321c8e9171e9bceadc5b26bb0d5584396b56d6376173033e2e2f6d"
+  },
+  {
+    "name": "EdgeSAM",
+    "origin": "https://arxiv.org/abs/2312.06660v3",
+    "sha256": "6497b7b62fd33d833f848cee05eed775f48c7fad44a006c0771b255897c35563"
+  },
+  {
+    "name": "BLEURT",
+    "origin": "https://aclanthology.org/2020.acl-main.704.pdf",
+    "sha256": "eb1e72dd696858aa5dc5daf9eab76813895e25f7e9cd6d19157a295b2d787efc",
+    "license": "CC BY 4.0"
+  },
+  {
+    "name": "COMET",
+    "origin": "https://aclanthology.org/2020.emnlp-main.213.pdf",
+    "sha256": "b852d8db07905ed912366d06e898a40388bc7de5abb0a9ce310bac0e5b8947b3",
+    "license": "CC BY 4.0"
+  }
+]
