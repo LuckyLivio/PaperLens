@@ -1,0 +1,5 @@
+﻿left,right,metric,prefer,paired,mean_delta,wins,ties,losses,n_eff,p_two_sided,clusters,ci_low,ci_high
+matrix,v22,selected_recall,higher,52,-0.03525641026,6,35,11,17,0.3323059082,13,-0.1185897436,0.05769230769
+matrix,v22,selected_given_retrieved,higher,48,-0.1006944444,5,32,11,16,0.2101135254,13,-0.2210900706,0.02777777778
+matrix,one,selected_recall,higher,52,0.07692307692,9,43,0,9,0.00390625,13,0.03205128205,0.1282051282
+matrix,one,selected_given_retrieved,higher,49,0.1054421769,9,40,0,9,0.00390625,13,0.04666666667,0.170212766

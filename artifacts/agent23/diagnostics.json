@@ -1,0 +1,607 @@
+{
+  "arms": {
+    "v22": {
+      "total": {
+        "questions": 60,
+        "passes": 9,
+        "refs": 150,
+        "retrieved": 107,
+        "answered": 79,
+        "grounded": 65,
+        "asserted": 188,
+        "supported": 178,
+        "cited": 183,
+        "links": 183,
+        "relevant": 49,
+        "model_targets": 46
+      },
+      "costs": {
+        "total_tokens": 89519,
+        "generated_tokens": 5395,
+        "seconds": 119.25640039999053,
+        "median_seconds": 1.5851282500007073,
+        "first_cold": [
+          28.40535159999854
+        ],
+        "warm_median": 1.5737093000025197,
+        "warnings": 0
+      },
+      "by_kind": {
+        "comparison": {
+          "questions": 13,
+          "passes": 1,
+          "refs": 38,
+          "retrieved": 29,
+          "answered": 18,
+          "grounded": 18,
+          "asserted": 43,
+          "supported": 42,
+          "cited": 43,
+          "links": 43,
+          "relevant": 13,
+          "model_targets": 9
+        },
+        "conflict": {
+          "questions": 7,
+          "passes": 0,
+          "refs": 17,
+          "retrieved": 11,
+          "answered": 11,
+          "grounded": 8,
+          "asserted": 31,
+          "supported": 25,
+          "cited": 26,
+          "links": 26,
+          "relevant": 6,
+          "model_targets": 7
+        },
+        "fact": {
+          "questions": 10,
+          "passes": 3,
+          "refs": 29,
+          "retrieved": 24,
+          "answered": 16,
+          "grounded": 16,
+          "asserted": 28,
+          "supported": 26,
+          "cited": 28,
+          "links": 28,
+          "relevant": 11,
+          "model_targets": 12
+        },
+        "numeric": {
+          "questions": 10,
+          "passes": 2,
+          "refs": 29,
+          "retrieved": 21,
+          "answered": 17,
+          "grounded": 15,
+          "asserted": 30,
+          "supported": 30,
+          "cited": 30,
+          "links": 30,
+          "relevant": 10,
+          "model_targets": 10
+        },
+        "survey": {
+          "questions": 12,
+          "passes": 0,
+          "refs": 37,
+          "retrieved": 22,
+          "answered": 17,
+          "grounded": 8,
+          "asserted": 44,
+          "supported": 43,
+          "cited": 44,
+          "links": 44,
+          "relevant": 9,
+          "model_targets": 8
+        },
+        "unanswerable": {
+          "questions": 8,
+          "passes": 3,
+          "refs": 0,
+          "retrieved": 0,
+          "answered": 0,
+          "grounded": 0,
+          "asserted": 12,
+          "supported": 12,
+          "cited": 12,
+          "links": 12,
+          "relevant": 0,
+          "model_targets": 0
+        }
+      }
+    },
+    "single": {
+      "total": {
+        "questions": 60,
+        "passes": 6,
+        "refs": 150,
+        "retrieved": 90,
+        "answered": 41,
+        "grounded": 38,
+        "asserted": 45,
+        "supported": 28,
+        "cited": 45,
+        "links": 270,
+        "relevant": 29,
+        "model_targets": 38
+      },
+      "costs": {
+        "total_tokens": 37747,
+        "generated_tokens": 3854,
+        "seconds": 93.09649080000963,
+        "median_seconds": 1.285671050000019,
+        "first_cold": [],
+        "warm_median": 1.285671050000019,
+        "warnings": 0
+      },
+      "by_kind": {
+        "comparison": {
+          "questions": 13,
+          "passes": 1,
+          "refs": 38,
+          "retrieved": 22,
+          "answered": 12,
+          "grounded": 11,
+          "asserted": 10,
+          "supported": 9,
+          "cited": 10,
+          "links": 60,
+          "relevant": 7,
+          "model_targets": 11
+        },
+        "conflict": {
+          "questions": 7,
+          "passes": 0,
+          "refs": 17,
+          "retrieved": 8,
+          "answered": 1,
+          "grounded": 1,
+          "asserted": 7,
+          "supported": 1,
+          "cited": 7,
+          "links": 42,
+          "relevant": 1,
+          "model_targets": 1
+        },
+        "fact": {
+          "questions": 10,
+          "passes": 1,
+          "refs": 29,
+          "retrieved": 19,
+          "answered": 9,
+          "grounded": 9,
+          "asserted": 9,
+          "supported": 8,
+          "cited": 9,
+          "links": 54,
+          "relevant": 7,
+          "model_targets": 9
+        },
+        "numeric": {
+          "questions": 10,
+          "passes": 1,
+          "refs": 29,
+          "retrieved": 22,
+          "answered": 12,
+          "grounded": 12,
+          "asserted": 8,
+          "supported": 6,
+          "cited": 8,
+          "links": 48,
+          "relevant": 9,
+          "model_targets": 12
+        },
+        "survey": {
+          "questions": 12,
+          "passes": 0,
+          "refs": 37,
+          "retrieved": 19,
+          "answered": 7,
+          "grounded": 5,
+          "asserted": 6,
+          "supported": 4,
+          "cited": 6,
+          "links": 36,
+          "relevant": 5,
+          "model_targets": 5
+        },
+        "unanswerable": {
+          "questions": 8,
+          "passes": 3,
+          "refs": 0,
+          "retrieved": 0,
+          "answered": 0,
+          "grounded": 0,
+          "asserted": 5,
+          "supported": 0,
+          "cited": 5,
+          "links": 30,
+          "relevant": 0,
+          "model_targets": 0
+        }
+      }
+    },
+    "one": {
+      "total": {
+        "questions": 60,
+        "passes": 8,
+        "refs": 150,
+        "retrieved": 110,
+        "answered": 67,
+        "grounded": 51,
+        "asserted": 120,
+        "supported": 114,
+        "cited": 115,
+        "links": 115,
+        "relevant": 38,
+        "model_targets": 35
+      },
+      "costs": {
+        "total_tokens": 21641,
+        "generated_tokens": 4322,
+        "seconds": 122.93685199998436,
+        "median_seconds": 2.007835200000045,
+        "first_cold": [],
+        "warm_median": 2.007835200000045,
+        "warnings": 0
+      },
+      "by_kind": {
+        "comparison": {
+          "questions": 13,
+          "passes": 0,
+          "refs": 38,
+          "retrieved": 29,
+          "answered": 13,
+          "grounded": 11,
+          "asserted": 25,
+          "supported": 25,
+          "cited": 25,
+          "links": 25,
+          "relevant": 8,
+          "model_targets": 8
+        },
+        "conflict": {
+          "questions": 7,
+          "passes": 0,
+          "refs": 17,
+          "retrieved": 11,
+          "answered": 8,
+          "grounded": 5,
+          "asserted": 19,
+          "supported": 14,
+          "cited": 14,
+          "links": 14,
+          "relevant": 4,
+          "model_targets": 4
+        },
+        "fact": {
+          "questions": 10,
+          "passes": 3,
+          "refs": 29,
+          "retrieved": 24,
+          "answered": 15,
+          "grounded": 13,
+          "asserted": 20,
+          "supported": 19,
+          "cited": 20,
+          "links": 20,
+          "relevant": 9,
+          "model_targets": 10
+        },
+        "numeric": {
+          "questions": 10,
+          "passes": 3,
+          "refs": 29,
+          "retrieved": 22,
+          "answered": 16,
+          "grounded": 15,
+          "asserted": 15,
+          "supported": 15,
+          "cited": 15,
+          "links": 15,
+          "relevant": 10,
+          "model_targets": 8
+        },
+        "survey": {
+          "questions": 12,
+          "passes": 0,
+          "refs": 37,
+          "retrieved": 24,
+          "answered": 15,
+          "grounded": 7,
+          "asserted": 31,
+          "supported": 31,
+          "cited": 31,
+          "links": 31,
+          "relevant": 7,
+          "model_targets": 5
+        },
+        "unanswerable": {
+          "questions": 8,
+          "passes": 2,
+          "refs": 0,
+          "retrieved": 0,
+          "answered": 0,
+          "grounded": 0,
+          "asserted": 10,
+          "supported": 10,
+          "cited": 10,
+          "links": 10,
+          "relevant": 0,
+          "model_targets": 0
+        }
+      }
+    },
+    "matrix": {
+      "total": {
+        "questions": 60,
+        "passes": 12,
+        "refs": 150,
+        "retrieved": 110,
+        "answered": 80,
+        "grounded": 63,
+        "asserted": 205,
+        "supported": 198,
+        "cited": 200,
+        "links": 200,
+        "relevant": 47,
+        "model_targets": 40
+      },
+      "costs": {
+        "total_tokens": 36647,
+        "generated_tokens": 7029,
+        "seconds": 127.89862659999926,
+        "median_seconds": 2.096337000000858,
+        "first_cold": [],
+        "warm_median": 2.096337000000858,
+        "warnings": 0
+      },
+      "by_kind": {
+        "comparison": {
+          "questions": 13,
+          "passes": 2,
+          "refs": 38,
+          "retrieved": 29,
+          "answered": 16,
+          "grounded": 14,
+          "asserted": 45,
+          "supported": 45,
+          "cited": 45,
+          "links": 45,
+          "relevant": 10,
+          "model_targets": 10
+        },
+        "conflict": {
+          "questions": 7,
+          "passes": 0,
+          "refs": 17,
+          "retrieved": 11,
+          "answered": 8,
+          "grounded": 5,
+          "asserted": 30,
+          "supported": 25,
+          "cited": 25,
+          "links": 25,
+          "relevant": 4,
+          "model_targets": 4
+        },
+        "fact": {
+          "questions": 10,
+          "passes": 4,
+          "refs": 29,
+          "retrieved": 24,
+          "answered": 18,
+          "grounded": 16,
+          "asserted": 31,
+          "supported": 30,
+          "cited": 31,
+          "links": 31,
+          "relevant": 11,
+          "model_targets": 11
+        },
+        "numeric": {
+          "questions": 10,
+          "passes": 4,
+          "refs": 29,
+          "retrieved": 22,
+          "answered": 19,
+          "grounded": 18,
+          "asserted": 23,
+          "supported": 23,
+          "cited": 23,
+          "links": 23,
+          "relevant": 12,
+          "model_targets": 8
+        },
+        "survey": {
+          "questions": 12,
+          "passes": 0,
+          "refs": 37,
+          "retrieved": 24,
+          "answered": 19,
+          "grounded": 10,
+          "asserted": 58,
+          "supported": 58,
+          "cited": 58,
+          "links": 58,
+          "relevant": 10,
+          "model_targets": 7
+        },
+        "unanswerable": {
+          "questions": 8,
+          "passes": 2,
+          "refs": 0,
+          "retrieved": 0,
+          "answered": 0,
+          "grounded": 0,
+          "asserted": 18,
+          "supported": 17,
+          "cited": 18,
+          "links": 18,
+          "relevant": 0,
+          "model_targets": 0
+        }
+      }
+    }
+  },
+  "peak_process_allocated_MiB": 6390,
+  "premise_audit": [
+    {
+      "id": "held23-04",
+      "question": "Our lab has a custom tester and a circuit drawn outside Python. Would we have to give up cellpy because its readers are fixed, and redraw the circuit in liionpack?",
+      "kind": "conflict",
+      "rubric": [
+        "Correct the two restrictions using the format specification facility and liionpack's external netlist route. Support for a netlist does not imply support for every drawing format."
+      ],
+      "signal": "可对照核心主张。",
+      "linked": []
+    },
+    {
+      "id": "held23-09",
+      "question": "For GPU simulations, what languages underpin the PyPO calculations, and what speedup does FluxOptics.jl claim against which competitor?",
+      "kind": "numeric",
+      "rubric": [
+        "Name C++ and CUDA for PyPO. Associate the reported GPU factor only with FluxOptics.jl against TorchOptics."
+      ],
+      "signal": "该前提有反证信号（P22 · p.1、P9 · p.1），不能直接采纳。请核对原文中的适用条件。可对照核心主张。记录的设备或数据条件不同，不能据此排名。P22 · p.1 cpu, gpu；P9 · p.1 gpu。",
+      "linked": [
+        {
+          "claim_id": "77d8430cbb2588109522eda5",
+          "evidence_id": "65266e29e88098a69506b467",
+          "hypothesis": "For GPU simulations, what languages underpin the PyPO calculations, and what speedup does FluxOptics.jl claim against which competitor",
+          "contradiction": 0.9081,
+          "quote": "Implemented in Julia (Bezanson et al., 2017) with custom adjoint rules via ChainRulesCore.jl, the package achieves high-performance CPU and GPU implementations that outperform TorchOptics, particularly on GPU (13× speedup), while enabling seamless integration with Zygote.jl (Innes et al., 2019) for automatic differentiation."
+        },
+        {
+          "claim_id": "7ef11c3d734e5f43d1126de0",
+          "evidence_id": "f062d330294f5a58a11e9991",
+          "hypothesis": "For GPU simulations, what languages underpin the PyPO calculations, and what speedup does FluxOptics.jl claim against which competitor",
+          "contradiction": 0.9959,
+          "quote": "The GO and PO calculations are performed using libraries written in C++ and CUDA, allowing for multi-threading and GPU acceleration."
+        }
+      ]
+    },
+    {
+      "id": "held23-13",
+      "question": "I was told that orbitize! cannot use a separately fitted stellar velocity solution and OrbDot must fit each type of observation on its own. Is that right?",
+      "kind": "conflict",
+      "rubric": [
+        "Explain why both limitations are incorrect. A separately fitted primary-star result can inform a prior, and OrbDot can fit different data types jointly."
+      ],
+      "signal": "可对照方法与机制。",
+      "linked": []
+    },
+    {
+      "id": "held23-16",
+      "question": "Can we resolve ordinary snow bedforms with the resampled CETB product in SWEpy? Compare its pixel width with the typical lengths discussed in Rescal-snow.",
+      "kind": "numeric",
+      "rubric": [
+        "Report the common 0.1 to 2 metre range and the resampled 6.25 km pixels. Explain the scale mismatch without confusing exceptional longer forms with the common range."
+      ],
+      "signal": "该前提有反证信号（P4 · p.1），不能直接采纳。请核对原文中的适用条件。可对照核心主张。尚未核实相同指标、单位与实验设置，不能按数值直接排名。",
+      "linked": [
+        {
+          "claim_id": "cce3517bcab4e4a3d6d03a59",
+          "evidence_id": "9246bed84fba67fa57c44c3f",
+          "hypothesis": "Can we resolve ordinary snow bedforms with the resampled CETB product in SWEpy",
+          "contradiction": 0.9924,
+          "quote": "First, most snow bedforms (e.g. ripples, barchan dunes, snow-steps and sastrugi) are between 0.1 and 2 m in length, with select bedforms (e.g. snow-waves, some whaleback dunes) extending from 5 to 30 m."
+        }
+      ]
+    },
+    {
+      "id": "held23-23",
+      "question": "Our team thinks Leafmap requires Earth Engine access and D2S users must download each dataset before viewing it. Do those restrictions hold?",
+      "kind": "conflict",
+      "rubric": [
+        "Explain Leafmap's provision for users without GEE and the D2S catalog's ability to visualize without downloading datasets."
+      ],
+      "signal": "可对照数据与实验条件。",
+      "linked": []
+    },
+    {
+      "id": "held23-31",
+      "question": "Can I describe GREOPy as limited to empty space and KerrGeoPy as computing only stable orbits?",
+      "kind": "conflict",
+      "rubric": [
+        "Correct both statements using the already implemented Schwarzschild geometry and the ability to model plunging trajectories."
+      ],
+      "signal": "该前提有反证信号（P13 · p.1、P19 · p.2），不能直接采纳。请核对原文中的适用条件。可对照核心主张。",
+      "linked": [
+        {
+          "claim_id": "0c28940c228694a6d410d925",
+          "evidence_id": "e173d5e58eddfa106d703b45",
+          "hypothesis": "Can I describe GREOPy as limited to empty space and KerrGeoPy as computing only stable orbits",
+          "contradiction": 0.999,
+          "quote": "KerrGeoPy provides methods for computing the four-velocity, fundamental frequencies, and constants of motion associated with a given geodesic and also implements the algorithm described in Stein & Warburton (2020) for finding the location of the last stable orbit, known as the separatrix."
+        },
+        {
+          "claim_id": "5e855611f0a2bc4a812c47a2",
+          "evidence_id": "cac51dd773a24884e36bcd1c",
+          "hypothesis": "Can I describe GREOPy as limited to empty space and KerrGeoPy as computing only stable orbits",
+          "contradiction": 0.9996,
+          "quote": "Owing to the already available packages regarding particle trajectory calculations in GR, GREOPy does not focus on orbit computation, but allows for importing orbits from outside the package, and offers a small tool for creating simplified geodesic test orbits."
+        }
+      ]
+    },
+    {
+      "id": "held23-39",
+      "question": "My notes call the Newton guarantee globally quadratic and say the robust tree transport distance is unsuitable for building positive definite kernels. How should I revise those statements?",
+      "kind": "conflict",
+      "rubric": [
+        "Qualify the quadratic rate as local under regularity conditions, then connect negative definiteness of robust transport to positive definite kernels."
+      ],
+      "signal": "可对照方法与机制。",
+      "linked": []
+    },
+    {
+      "id": "held23-42",
+      "question": "On the same perturbed MPEG7 trees, how much time did the closed-form robust transport calculation save over the kernel-based Newton solver?",
+      "kind": "unanswerable",
+      "rubric": [
+        "The two approaches have different experiments. No timed comparison on those same trees is given."
+      ],
+      "signal": "该前提有反证信号（P33 · p.5），不能直接采纳。请核对原文中的适用条件。可对照结果与量值。尚未核实相同指标、单位与实验设置，不能按数值直接排名。",
+      "linked": [
+        {
+          "claim_id": "fde8ae4a6a5a9960eda084ca",
+          "evidence_id": "f3493d180da431e11b6e9795",
+          "hypothesis": "On the same perturbed MPEG7 trees, how much time did the closed-form robust transport calculation save over the kernel-based Newton solver",
+          "contradiction": 0.8792,
+          "quote": "By simply leveraging the dual norm, we derive the closed-form expression for RTUp(μ, ν) in Problem (9): Proposition 3.4."
+        }
+      ]
+    },
+    {
+      "id": "held23-44",
+      "question": "Can I say that ScaML-GP removes the cubic cost within every task and that the alternating projection paper reports five runs for every dataset?",
+      "kind": "conflict",
+      "rubric": [
+        "Correct the first claim by distinguishing scaling in task count from cubic per-task dependence. Identify the two reduced run counts in the second paper."
+      ],
+      "signal": "该前提有反证信号（P38 · p.6），不能直接采纳。请核对原文中的适用条件。可对照数据与实验条件。尚未核实相同指标、单位与实验设置，不能按数值直接排名。",
+      "linked": [
+        {
+          "claim_id": "bd59cd852a16c15e36a601a6",
+          "evidence_id": "2a16b21f2ec19feb1573d7b0",
+          "hypothesis": "ScaML-GP removes the cubic cost within every task and that the alternating projection paper reports five runs for every dataset",
+          "contradiction": 0.9947,
+          "quote": "Additionally, for CG-trained and alternating projection-trained GPs, we report the total number of CG iterations and alternating projection epochs."
+        }
+      ]
+    },
+    {
+      "id": "held23-60",
+      "question": "I read that the seeing-eye quadruped learns both control and force estimation through reinforcement learning and that feed-forward torque alone reproduced the motion in the controller-tuning study. Are both statements supported?",
+      "kind": "conflict",
+      "rubric": [
+        "Contrast supervised force estimation with reinforcement learning for locomotion. The second paper reports failure of feed-forward torques due to model discrepancies."
+      ],
+      "signal": "可对照核心主张。",
+      "linked": []
+    }
+  ]
+}
