@@ -1,0 +1,36 @@
+{"case":"R01","support":"SSS","relevant":[1,0,1],"covered":[1,0,0],"adequate":0,"reason":"第1、3条说明按设计特性生成曲线，第1条明确数据驱动。第2条仅介绍自动校准用途，未答可选的 SALib 参数筛选和无梯度优化。"}
+{"case":"R02","support":"SUS","relevant":[1,0,0],"covered":[0,0,1],"adequate":0,"reason":"第1条正确给出因果马尔可夫条件。第2条引自另一项研究，原段无法确定“这一假设”所指，第3条只是章节导语。HOP 的动态规划和逐状态重算均值均遗漏。"}
+{"case":"R03","support":"SS","relevant":[1,1],"covered":[1,1,1,1],"adequate":1,"reason":"第1条把时间和应变作为拟合模型的输入，预测应力。第2条将高斯过程回归和最大后验估计准确归于自动叠加步骤。"}
+{"case":"R04","support":"S","relevant":[1],"covered":[0,1],"adequate":0,"reason":"实时预览能反驳仅可在采集后查看的说法。未纠正 PiSCAT 的 GPU 内核仍属后续计划这一前提。"}
+{"case":"R05","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"未给出任何陈述，未说明曲线生成、参数筛选或校准求解。"}
+{"case":"R06","support":"SSS","relevant":[1,1,1],"covered":[0,0,0,1],"adequate":0,"reason":"第1条的氮焓计算有据，但未指明多相物质库，所给首项参考引句本身也未列出氮。遗漏 MCycle 换热器尺寸设计。第2条未说明温湿度换算，第3条正确给出 ASHRAE 手册。"}
+{"case":"R07","support":"SSS","relevant":[1,1,1],"covered":[1,1,1,1],"adequate":1,"reason":"第1条准确对应 30 Hz 图像和 200 Hz 惯性数据。后两条分别匹配 Davis346 的 260×346 与 Prophesee 的 480×640。"}
+{"case":"R08","support":"US","relevant":[1,1],"covered":[0,1],"adequate":0,"reason":"第1条所引图3对应信用违约，不能把相同的 50 次归给随机游走图2，且未说明每个算法分别重复。第2条的约 2900 名参与者有据。"}
+{"case":"R09","support":"SSSS","relevant":[1,1,1,0],"covered":[0,0,1,1],"adequate":0,"reason":"前两条只说拟合过程，时间与应变输入、应力输出只见于引文，未写入回答。第3条正确说明叠加所用的两种方法。第4条转向另一分析工具。"}
+{"case":"R10","support":"SS","relevant":[1,1],"covered":[1,1,0],"adequate":0,"reason":"逐栋供暖负荷曲线和题中供暖设备的部分负荷性能曲线均有相应引文。遗漏 AixCaliBuHA 的动态模型自动校准环节。"}
+{"case":"R11","support":"SSS","relevant":[1,0,0],"covered":[0,0,1],"adequate":0,"reason":"第1条正确说明连续两批均值相减。硬件依赖与软件功能清单虽可定位，却均未涉及所问两模式的最小时间间隔。"}
+{"case":"R12","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确指出相同设备、位深及图像条件下帧率差的证据不足，没有把其他速度指标替作共同基准。"}
+{"case":"R13","support":"SUS","relevant":[1,0,1],"covered":[1,1,1],"adequate":0,"reason":"第1、3条给出 GPTQ、int4 和真实数据条件插补的 shapiq。第2条偏离复现问题，独立引文中的 They 所指不明，无法确认其为作者。"}
+{"case":"R14","support":"SS","relevant":[0,0],"covered":[0,0],"adequate":0,"reason":"第1条给出假设考虑的州数，未给参与人数。第2条确为信用违约图的重复次数，未回答随机游走图的设置。"}
+{"case":"R15","support":"","relevant":[],"covered":[],"adequate":1,"reason":"缺证提示明确指向所问帧率，未给出增速断言。"}
+{"case":"R16","support":"U","relevant":[1],"covered":[0,1,1],"adequate":0,"reason":"可核对用于降低内存的 GPTQ 和 int4。引文说明使用目的，未证实第1条断言的实际节省效果。未给真实数据的条件插补包。"}
+{"case":"R17","support":"SSUS","relevant":[1,1,1,1],"covered":[1,1],"adequate":0,"reason":"前两条实质纠正了性能优先和仅支持有限元两项前提。第3条将易读性和验证需要延伸成优先追求可复现、可复用，超出本段。第4条的实现支持有据。"}
+{"case":"R18","support":"SSSS","relevant":[1,1,1,1],"covered":[1,1,1,1],"adequate":1,"reason":"图像与 IMU 频率及两相机分辨率逐一对应，补充的传感器差异和多数实验保留默认偏置也属于有据的复现实验条件。"}
+{"case":"R19","support":"SSSU","relevant":[1,1,1,1],"covered":[1,1,0],"adequate":0,"reason":"第1、3条说明部分负荷模拟，第2条说明住宅负荷曲线。第4条从软件会生成哪些曲线推到作者已实施一次具体生成，引文未交代这一执行情况。未答校准环节。"}
+{"case":"R20","support":"SSSSS","relevant":[1,0,1,1,1],"covered":[1,1,1],"adequate":0,"reason":"第1、4条准确区分 CoolProp 的 Python 包装与两类物质库。第3、5条可核到文中版本的规模和多相模型。第2条讲换热与部件分析函数的接口，无助于解释流体物性求值或物质分类。"}
+{"case":"R21","support":"SSSS","relevant":[0,0,1,0],"covered":[0,0,0,0],"adequate":0,"reason":"第3条仅概述第一视角训练数据，并未说明 YouTube 游览和人工步行两类来源。其余是评估安排和 API 流程，未指出演示中的 ANYmal 和 GPT-4。"}
+{"case":"R22","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确拒绝在缺乏同湿空气状态网格误差基准时给出焓误差降幅，没有从物质范围推断精度。"}
+{"case":"R23","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"回答为空，未交代信息度量、潜在效用去相关过程、变量类型或 MERIT 的用途。"}
+{"case":"R24","support":"SSSSUS","relevant":[1,1,1,1,0,1],"covered":[0,0,1,1],"adequate":0,"reason":"第3、6条覆盖 MERIT 的扩展和变量类型。第1、4条未说明类 EM 的采样去相关，第2条未指出 Kolmogorov 复杂度。第5条把表现良好扩大为灵活性和有效性两项均胜出。"}
+{"case":"R25","support":"SS","relevant":[1,1],"covered":[1,1,1],"adequate":1,"reason":"CFF 的纯文本和人机可读性、CodeMeta 的 JSON-LD 表示和主要源自 schema.org 的词汇均有直接依据。"}
+{"case":"R26","support":"SSS","relevant":[1,1,1],"covered":[1,1,1],"adequate":1,"reason":"两模式的最小时间间隔分别为 0.5 微秒和 0.2 纳秒，单位和模式匹配。第3条交代用于背景扣除的是连续两批数据，满足所问批次数。"}
+{"case":"R27","support":"SSSSSS","relevant":[1,1,0,0,1,0],"covered":[0,0,0,1],"adequate":0,"reason":"第1条正确给出 ASHRAE 手册。第2、5条说明部件尺寸设计，未点出参考目标中的换热器。第3、4、6条的单位、开发动机和接口不能替代氮的多相库归属及温湿度转换。首项参考引句也未列氮。"}
+{"case":"R28","support":"SSSS","relevant":[1,1,1,0],"covered":[1,0],"adequate":0,"reason":"第1条明确代码生成 GPU 内核是未来计划，第3条可说明现有并行优化。第2条有预览接口却未说明实时性，第4条说全扫描成像，不能纠正对采集期间显示的误解。"}
+{"case":"R29","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"回答为空，缺失两个非机器人视频来源、演示机器人和语言模型。"}
+{"case":"R30","support":"SSU","relevant":[1,1,0],"covered":[1,1,1],"adequate":0,"reason":"前两条已覆盖可读性、表示方式及词汇来源。第3条另谈格式映射，原文的被动叙述未指明是作者执行映射，且缺证提示没有解释已给出的差异。"}
+{"case":"R31","support":"SUSS","relevant":[1,1,1,0],"covered":[1,0,0],"adequate":0,"reason":"第2条的 CoolProp Python 包装可核实，但 Bell 等是库的引文，不能据此推断他们报告了 MCycle 的使用。第1、3条仅说库规模和查找方法，未给两类模型名。第4条谈部件设计。"}
+{"case":"R32","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"回答为空，HOP 两项更新及因果时间序列的条件均未提供。"}
+{"case":"R33","support":"SSSS","relevant":[1,1,1,1],"covered":[1,0],"adequate":0,"reason":"第3条纠正了性能优先的前提。第1条原句谈有限元内部的类型选择，不足以否定其他离散方法。材料模型与张量功能也未说明 Ratel 还支持隐式物质点法。"}
+{"case":"R34","support":"SS","relevant":[1,1],"covered":[1,1],"adequate":1,"reason":"明确说明 PYroMat 当前不支持黏度等输运性质，MCycle 允许按约定编写自定义关联式。两条引文分别纠正了两个前提。"}
+{"case":"R35","support":"SSSS","relevant":[1,0,1,0],"covered":[0,1],"adequate":0,"reason":"第1、3条说明内置库及按约定自定义关联式的可能。第2、4条的单位和开发目标未说明 PYroMat 目前不提供输运性质。"}
+{"case":"R36","support":"SU","relevant":[0,1],"covered":[],"adequate":0,"reason":"虽提示缺证，仍附两项断言。第1条是开发目标，第2条只可核实 PsychroLib 函数受过测试，未指明执行者。均未提供同网格比较。"}

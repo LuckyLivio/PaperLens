@@ -1,0 +1,5 @@
+Experiment 0a10b9e8c30c959c7edab01afdf3a52a90d8176246341646a2fb0efcab25832c
+Verified 324 output records and 36 masked review decisions.
+matrix empty claims 1 supported and relevant 38 {'comparison': '0/4', 'conflict': '0/3', 'fact': '0/2', 'numeric': '1/3', 'survey': '0/4', 'unanswerable': '1/2'}
+focus empty claims 6 supported and relevant 26 {'comparison': '1/4', 'conflict': '1/3', 'fact': '0/2', 'numeric': '2/3', 'survey': '1/4', 'unanswerable': '2/2'}
+Masked review W/L/T 5 0 13 paired sign p 0.0625

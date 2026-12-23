@@ -1,0 +1,242 @@
+{
+  "totals": {
+    "matrix": {
+      "questions": 18,
+      "complete": 2,
+      "claims": 63,
+      "supported": 56,
+      "contradicted": 0,
+      "relevant": 41,
+      "covered": 24,
+      "targets": 49
+    },
+    "focus": {
+      "questions": 18,
+      "complete": 7,
+      "claims": 30,
+      "supported": 27,
+      "contradicted": 0,
+      "relevant": 29,
+      "covered": 28,
+      "targets": 49
+    }
+  },
+  "records": [
+    {
+      "id": "held24-06",
+      "arm": "matrix",
+      "case": "R01",
+      "complete": 0
+    },
+    {
+      "id": "held24-41",
+      "arm": "matrix",
+      "case": "R02",
+      "complete": 0
+    },
+    {
+      "id": "held24-19",
+      "arm": "focus",
+      "case": "R03",
+      "complete": 1
+    },
+    {
+      "id": "held24-13",
+      "arm": "focus",
+      "case": "R04",
+      "complete": 0
+    },
+    {
+      "id": "held24-06",
+      "arm": "focus",
+      "case": "R05",
+      "complete": 0
+    },
+    {
+      "id": "held24-01",
+      "arm": "focus",
+      "case": "R06",
+      "complete": 0
+    },
+    {
+      "id": "held24-46",
+      "arm": "focus",
+      "case": "R07",
+      "complete": 1
+    },
+    {
+      "id": "held24-28",
+      "arm": "focus",
+      "case": "R08",
+      "complete": 0
+    },
+    {
+      "id": "held24-19",
+      "arm": "matrix",
+      "case": "R09",
+      "complete": 0
+    },
+    {
+      "id": "held24-07",
+      "arm": "focus",
+      "case": "R10",
+      "complete": 0
+    },
+    {
+      "id": "held24-10",
+      "arm": "matrix",
+      "case": "R11",
+      "complete": 0
+    },
+    {
+      "id": "held24-14",
+      "arm": "focus",
+      "case": "R12",
+      "complete": 1
+    },
+    {
+      "id": "held24-33",
+      "arm": "matrix",
+      "case": "R13",
+      "complete": 0
+    },
+    {
+      "id": "held24-28",
+      "arm": "matrix",
+      "case": "R14",
+      "complete": 0
+    },
+    {
+      "id": "held24-14",
+      "arm": "matrix",
+      "case": "R15",
+      "complete": 1
+    },
+    {
+      "id": "held24-33",
+      "arm": "focus",
+      "case": "R16",
+      "complete": 0
+    },
+    {
+      "id": "held24-15",
+      "arm": "focus",
+      "case": "R17",
+      "complete": 0
+    },
+    {
+      "id": "held24-46",
+      "arm": "matrix",
+      "case": "R18",
+      "complete": 1
+    },
+    {
+      "id": "held24-07",
+      "arm": "matrix",
+      "case": "R19",
+      "complete": 0
+    },
+    {
+      "id": "held24-02",
+      "arm": "focus",
+      "case": "R20",
+      "complete": 0
+    },
+    {
+      "id": "held24-51",
+      "arm": "matrix",
+      "case": "R21",
+      "complete": 0
+    },
+    {
+      "id": "held24-05",
+      "arm": "focus",
+      "case": "R22",
+      "complete": 1
+    },
+    {
+      "id": "held24-37",
+      "arm": "focus",
+      "case": "R23",
+      "complete": 0
+    },
+    {
+      "id": "held24-37",
+      "arm": "matrix",
+      "case": "R24",
+      "complete": 0
+    },
+    {
+      "id": "held24-24",
+      "arm": "focus",
+      "case": "R25",
+      "complete": 1
+    },
+    {
+      "id": "held24-10",
+      "arm": "focus",
+      "case": "R26",
+      "complete": 1
+    },
+    {
+      "id": "held24-01",
+      "arm": "matrix",
+      "case": "R27",
+      "complete": 0
+    },
+    {
+      "id": "held24-13",
+      "arm": "matrix",
+      "case": "R28",
+      "complete": 0
+    },
+    {
+      "id": "held24-51",
+      "arm": "focus",
+      "case": "R29",
+      "complete": 0
+    },
+    {
+      "id": "held24-24",
+      "arm": "matrix",
+      "case": "R30",
+      "complete": 0
+    },
+    {
+      "id": "held24-02",
+      "arm": "matrix",
+      "case": "R31",
+      "complete": 0
+    },
+    {
+      "id": "held24-41",
+      "arm": "focus",
+      "case": "R32",
+      "complete": 0
+    },
+    {
+      "id": "held24-15",
+      "arm": "matrix",
+      "case": "R33",
+      "complete": 0
+    },
+    {
+      "id": "held24-04",
+      "arm": "focus",
+      "case": "R34",
+      "complete": 1
+    },
+    {
+      "id": "held24-04",
+      "arm": "matrix",
+      "case": "R35",
+      "complete": 0
+    },
+    {
+      "id": "held24-05",
+      "arm": "matrix",
+      "case": "R36",
+      "complete": 0
+    }
+  ]
+}
