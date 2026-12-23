@@ -1,0 +1,44 @@
+[
+  {
+    "topic": "视觉控制中，多视角图像如何用于动作预测和奖励学习？比较前提与评测环境。",
+    "seconds": 7.119991699999446,
+    "plan": {
+      "queries": [
+        "multi-view image-based action prediction",
+        "reward learning in visual control"
+      ],
+      "facets": [
+        "preliminary conditions",
+        "evaluation environments"
+      ]
+    },
+    "total_tokens": 429,
+    "provider": "Qwen3-1.7B",
+    "stream_chunks": 20,
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tool": "research_plan",
+    "peak_cuda_bytes": 3515138560
+  },
+  {
+    "topic": "How do conformal predictors deal with changing distributions and missing inputs?",
+    "seconds": 1.1813560999999027,
+    "plan": {
+      "queries": [
+        "conformal predictors",
+        "handling changing distributions",
+        "missing inputs in machine learning"
+      ],
+      "facets": [
+        "conformal prediction",
+        "distributional shifts",
+        "input missingness"
+      ]
+    },
+    "total_tokens": 430,
+    "provider": "Qwen3-1.7B",
+    "stream_chunks": 23,
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tool": "research_plan",
+    "peak_cuda_bytes": 3515138560
+  }
+]
