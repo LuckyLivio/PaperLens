@@ -1,0 +1,150 @@
+{
+  "anchors": 421,
+  "answerable": 96,
+  "blocks": 273,
+  "by_kind_references": {
+    "comparison": 99,
+    "conflict": 66,
+    "fact": 82,
+    "numeric": 66,
+    "survey": 108
+  },
+  "clusters": 18,
+  "computations": 28,
+  "controls": {
+    "cells_sharing_a_block_with_another_reference_cell": 95,
+    "complete_reference_sets": 96,
+    "missing_links": 421,
+    "omitted_atoms": 421,
+    "rational_recomputations": 28,
+    "refusal_vs_empty": 12,
+    "wrong_binding_trials": 95,
+    "wrong_bindings_accepted_by_legacy": 93,
+    "wrong_cell_values": 108,
+    "wrong_papers": 421
+  },
+  "cross_paper_numeric": 4,
+  "cross_table_numeric": 8,
+  "curation_runtime": {
+    "beautifulsoup4": "4.15.0",
+    "pymupdf": "1.26.3",
+    "python": "3.12.10"
+  },
+  "distinct_tables": 42,
+  "external_sha256": {
+    "artifacts/qasper_source.json": "7375c8b80fa4418d6ca1008db4c3bbe4fec3c747dc0e658587faddc047f963b5",
+    "eval23/heldout/qasper_titles.sha256": "f458cea217326d6ac97a66b0f1900199e1e2e0809ba6b3e94df7facf47c6aecb",
+    "eval26/dev/papers.jsonl": "040036424f172b024beae145c46851a21e07acbabd8c0403e3874c8cfb4b1a70",
+    "eval26/dev/prompts.jsonl": "45e43f5df69c62cd951caa7bd7eaeb30a864ffed483cbba1e7b95b9e022dcd9c",
+    "general_eval/metrics.py": "ab3ded274787be3e667a691d38718e03e193e5931ffb6d9d66bc4ba651daec15"
+  },
+  "format": "paperlens-qa-2.6.0",
+  "full_blocks": 10060,
+  "full_papers_sha256": "4fa90c5f24e756fecebd0dbc8e4d50d7f2ae28338a74139463f428f1eb539b54",
+  "kinds": {
+    "comparison": 21,
+    "conflict": 18,
+    "fact": 21,
+    "numeric": 18,
+    "survey": 18,
+    "unanswerable": 12
+  },
+  "language": "en",
+  "multihop_comparison": 21,
+  "operators": {
+    "add": 2,
+    "divide": 2,
+    "mean": 1,
+    "percentage": 2,
+    "relative_change": 2,
+    "subtract": 19
+  },
+  "pages": 955,
+  "paper_groups": 18,
+  "papers": 54,
+  "papers_per_question": [
+    3
+  ],
+  "pdf_bytes": 166181817,
+  "publications": {
+    "Asian Conference on Machine Learning, PMLR 260": 2,
+    "Conference on Uncertainty in Artificial Intelligence, PMLR 286": 1,
+    "International Conference on Machine Learning, PMLR 267": 26,
+    "Journal of Open Source Software": 9,
+    "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)": 16
+  },
+  "questions": 108,
+  "scripts_sha256": {
+    "annotation.py": "4081762a594f29621c926502ba21d7a797ad7c90b08b668520ca6df3d46ed857",
+    "audit.py": "b2dc3c3ccdf81254c41674ef7cd0e03fb7780b959a8701848bf7e89f7eac74df",
+    "controls.py": "75da835b051feafda3ad01168f25dbaf2ab9398c2e4776b2fa0b3cdf128f8e40",
+    "extract.py": "696ec13be8967c59276eab75d5b5a71ec3ee6209d56eda7264490ea312af4d84",
+    "prepare.py": "91f604d436d658d26f6dc25270be1647b8ef8e258dff8490c696fe4280f02943",
+    "release.py": "40e78de40ab8f0c33c42343b744cc31b6cdf393cb1a1745138a5889763d347a9",
+    "separation.py": "7570b0d51a40ff306037f14f61218f8c835bea7db9d053d81507282a7e5219e4",
+    "sources.py": "bdce45f046969914001281b6c8687ed72d207600c0603e0bbc543de472a2a424"
+  },
+  "separation": {
+    "historical_development_overlaps_flagged": 0,
+    "historical_fields_sha256": "7beda9072faebd8314ed91bb4034911d0e353d9b2a657ad301ef6ba970a9d3e1",
+    "historical_paper_records_before_qasper_union": 522,
+    "historical_records_with_blocks_or_abstract": 386,
+    "historical_unique_prompts_checked_for_similarity": 5187,
+    "historical_unique_titles_checked_for_similarity": 2035,
+    "max_prompt_trigram_Jaccard": 0.1,
+    "max_prompt_word_Jaccard": 0.41667,
+    "max_shared_pdf_fraction": 0.067197,
+    "max_shared_quote_fraction": 0.004695,
+    "max_title_trigram_Jaccard": 0.3,
+    "max_title_word_Jaccard": 0.46667,
+    "qasper_question_records": 5049,
+    "qasper_title_hashes": 1585,
+    "references_with_any_shared_12gram": 4,
+    "training_validation_test_manifest_ids_within_qasper": {
+      "data_manifest.json": 220,
+      "v2/data_manifest.json": 1447
+    }
+  },
+  "sha256": {
+    "NOTICES.md": "3fb92dc1b3b76339279838e8b082cf65949af261041ab9e699fd349f1ba1dcc9",
+    "README.md": "23abeb042dab5a00b5f990f9e8be898a60864cee10f91849b7d59c1336b342ad",
+    "SCHEMA.md": "8b28eca5b5271d9e03c210a9b21a088599b7e6604360f7f1d89ad9ce58ac1dce",
+    "SOURCES.md": "25df1c93b8e548a7a585e488fd7db0a2bd5196cf052427a9cdbd75981bbc76a8",
+    "STRESS.md": "5dc9479ac09f9264871b93b8cfe1e1978adedfd515e39be7dfbe41e981e8f7a1",
+    "annotations.txt": "e283bd1064235b5190b15d6b0991e76bff8caba6c032fa2ec39594560a1021d6",
+    "inputs.jsonl": "448542ee8d44d278ced200e764f19cb1827af1fb2aa8d23ea30090b721c9d514",
+    "legacy_stress.jsonl": "f5a39c89875d68148b3cf1f9c1e1dca2fde07c1d6a410c6ace2d2c4ed6b4bbf9",
+    "locators.jsonl": "60d31be2d9e5148f43913251b251019aee4fd2ceb9b087393d4f8e75a4166d68",
+    "papers.jsonl": "a4864c0eaeb5a5af65489202aecf385a4b0f221f95df59fce8e0756d284f1fae",
+    "prompts.jsonl": "08c8d069d7a376eb4df9c13e521a5159cc1cf7aa7779a9aee35ea058b1a91ea3",
+    "questions.jsonl": "8415a1ee210f380e54c884a07c2393f2067d58ee7a95c1a8f447d31cf5987f8c"
+  },
+  "skills": {
+    "condition": 70,
+    "cross_table": 12,
+    "lookup": 9,
+    "multihop": 44,
+    "single": 53,
+    "table": 32
+  },
+  "table_cell_anchors": 108,
+  "targets_per_question": {
+    "0": 12,
+    "3": 19,
+    "4": 42,
+    "5": 18,
+    "6": 14,
+    "7": 2,
+    "8": 1
+  },
+  "text_pages": 955,
+  "unique_blocks_cited": 222,
+  "years": {
+    "2018": 2,
+    "2021": 1,
+    "2022": 1,
+    "2024": 1,
+    "2025": 47,
+    "2026": 2
+  }
+}

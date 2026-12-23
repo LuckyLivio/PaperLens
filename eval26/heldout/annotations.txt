@@ -1,0 +1,712 @@
+# codec
+
+? survey | A lab is deciding which part of a learned image codec to redesign. Synthesize the three approaches. What does ResULIC's SRC capture and what does CDM align? What defines a Synset in SVI, and how does LotteryCodec represent image-specific structure without transmitting its full synthesis network? | Identify the two ResULIC mechanisms, the semantic grouping criterion, the per-image mask and how the decoder reproduces the underlying network. Do not conflate decoder initialization with training an encoder.
+a1 | semantic disparity;semantic difference;semantic gap;semantic residuals | SRC captures the semantic disparity between the original image and the compressed latent representation.
+a2 | diffusion time steps;diffusion timesteps;diffusion steps;denoising steps | CDM aligns the bitrate with diffusion time steps.
+b1 | perceptual similarity;perceptual resemblance;perceptually similar | SVI uses perceptual similarity to define its ideal synonymous set.
+c1 | binary mask;binary masks | LotteryCodec overfits a binary mask to each image.
+c20 | predefined random seed;random seed;shared seed | A predefined random seed lets the decoder reproduce the random network without sending its parameters.
+
+? comparison condition multihop | Can the Kodak complexity comparisons in ResULIC and LotteryCodec establish a head-to-head encoding speed winner? Identify the GPU in each study, how each table expresses encoding cost for its proposed method, and explain the implication for comparing those entries. | Link the hardware and distinct time denominators to the conclusion that a direct speed ranking is not established. Do not mistake a decode column for encoding.
+a206 | RTX 4090;4090 | The ResULIC complexity measurements used an RTX 4090.
+a207 | Encoding Speed (s);seconds;encoding time in s | ResULIC's complexity table expresses encoding speed in seconds. | C208
+c232 | L40S;L40 S | LotteryCodec's Kodak timing comparison lists an NVIDIA L40S GPU.
+c231@1 | sec/1k steps;per 1k steps;per 1000 steps;per 1,000 steps;per thousand steps | LotteryCodec's own encoding entries are measured in sec/1k steps. | C232
+
+? fact single table lookup condition | For the CLIC-2020 comparison in ResULIC Table 1, transcribe the signed FID and LPIPS BD-rates of the full model and the LPIPS BD-rate of the faster variant without Pfo. Keep the signs and units. | Use the indicated two rows and metric columns of Table 1. Do not substitute the PerCo-anchored ablation.
+a87 | -62.9;-62.9%;−62.9%;−62.9 | The full model's FID BD-rate is -62.9%. | T1:86:847,848,800,795,768 | ResULIC | Perceptual realism, FID, BD-rate (%)
+a87 | -26.9;-26.9%;−26.9%;−26.9 | The full model's LPIPS BD-rate is -26.9%. | T1:86:847,851,803,797,768 | ResULIC | Perceptual fidelity, LPIPS, BD-rate (%)
+a87 | -18.8;-18.8%;−18.8%;−18.8 | Without Pfo the LPIPS BD-rate is -18.8%. | T1:86:838,844,803,839,840,797,768 | ResULIC w/o Pfo | Perceptual fidelity, LPIPS, BD-rate (%)
+
+? numeric single table condition | In LotteryCodec Table 9's single 2K-image example, report training time and PSNR at 10k and 20k steps. Subtract the 10k values from the 20k values to find the extra whole seconds and the gain in dB to two decimal places. | Provide both input rows and both differences. Use the image-specific training cost.
+c235 | 2685;2,685 | The 20k row has 2685 seconds of training. | T9:236:413,414,399,401 | 20k | Training time (s)
+c235 | 1347;1,347 | The 10k row has 1347 seconds of training. | T9:236:409,410,399,401 | 10k | Training time (s)
+c235 | 37.02 | At 20k steps PSNR is 37.02 dB. | T9:236:413,416,403,404 | 20k | PSNR (dB)
+c235 | 36.92 | At 10k steps PSNR is 36.92 dB. | T9:236:409,412,403,404 | 10k | PSNR (dB)
+= subtract 0 1 | 0 | s | Extra training time for that image from 10k to 20k steps.
+= subtract 2 3 | 2 | dB | PSNR change for the same image from 10k to 20k steps.
+
+? conflict single multihop | A reviewer says that every point on progressive SIC's DISTS curves in Figure 4 requires a separately trained model. Does the paper support this? Reconcile the figure caption with the latent channel count, number of levels and channel width per level in the implemented architecture. | Explicitly correct the premise and show how the channel partition makes one progressive model consistent with the rate sweep. Distinguish the baselines' points from SIC's entire curves.
+b69 | single progressive SIC model;one progressive SIC model;single model;one model;single generator | No, a single progressive SIC model produces the full curves.
+b72 | 512 | The latent representation has 512 channels.
+b72@1 | 16;sixteen | There are 16 equally partitioned levels.
+b72 | 32;thirty-two | Each level has a width of 32 channels.
+
+? unanswerable condition | For deployment on a battery-powered device, what measured energy per decoded Kodak image in joules do ResULIC and LotteryCodec report on the same hardware, and which requires less? | Explicitly decline the matched energy ranking. Wall-clock times and machine names do not establish energy per decoded image.
+! joules | Both papers give complexity or timing comparisons on different hardware. Neither supplies matched per-image energy measurements. No energy, watt or joule terms were found in the three text layers. | none;joule;joules;energy;kWh;watt;Wh
+
+# image_editing
+
+? survey | For a review of drag-based image editing, trace how each system turns a user's request into an edit. What geometric object does FlowDrag deform and how do the displacements guide denoising? What formulation removes latent optimization in LightningDrag? In DragLoRA, how is the online update regularized and then used for motion supervision? | Separate geometric control, conditional generation and online adapter optimization. Explain the dimensional projection and the two parts of the adapter update.
+a1 | 3D mesh;three-dimensional mesh | FlowDrag constructs a 3D mesh from the image and deforms it according to the drag points.
+a2 | projected into 2D;projected to 2D;2D projection;projected onto 2D;2D displacements | Mesh displacements are projected into 2D for UNet denoising. | C1
+b1 | conditional generation;conditional image generation | LightningDrag reformulates drag editing as conditional generation.
+c6 | denoising score distillation;score distillation loss | DragLoRA uses a denoising score distillation loss to align online predictions with the original model.
+c6 | updated LoRA;updated adapter;adapted LoRA | DragLoRA adapts the input features with the updated LoRA to stabilize motion supervision.
+
+? comparison multihop condition | Both VFD-Bench and LightningDrag draw examples from videos. Why do their frame pairs serve different scientific roles? Describe the criterion for VFD pair selection, how unrelated scene changes are handled during evaluation, and how LightningDrag obtains corresponding target points for its pairs. | Distinguish ground-truth evaluation from training examples. Relate the mask to background motion and identify the point tracker.
+a61 | explicit GT image;ground truth;ground-truth images;ground-truth frames | VFD-Bench provides an explicit GT image for each evaluation input.
+a61 | pose or structure;pose or structural;pose changes;structural changes | VFD selects frame pairs showing a clear change of pose or structure.
+a63 | user mask;within the mask;masked region;inside the mask | VFD restricts metrics to the user mask to avoid unrelated background changes.
+b2 | paired video frames;paired frames;video frame pairs;training pairs | LightningDrag is trained on paired video frames.
+b37 | CoTracker2;CoTracker 2 | LightningDrag uses CoTracker2 for corresponding target points.
+
+? numeric table cross_table condition multihop | Audit the reproducibility of the plain LightningDrag row on DragBench. Give its MD in DragLoRA Table 1 and LightningDrag Table 3, then compute the former minus the latter to two decimals. Which direction is preferred for MD? Limit the comparison to the reported values. | Require the plain rows, the signed difference and lower-is-better direction. Do not use M-MD, the LCM-LoRA variant, or infer a causal improvement.
+c82 | 29.10;29.1 | DragLoRA reports LightningDrag MD of 29.10. | T1:81:181,183,54 | LightningDrag | MD
+b74 | 18.62 | LightningDrag's own plain-model MD is 18.62. | T3:75:357,360,319 | LightningDrag (ours) | MD
+b77 | low MD;lower MD;lower is better;smaller MD;lower mean distance;smaller is better | A low MD is preferred because the handles should be close to their targets. | C77
+= subtract 0 1 | 2 | _ | Compare the two reported MD entries alone, without assuming identical protocols.
+
+? conflict single table condition | Does LightningDrag Table 4 really show that both the standard and the LCM-LoRA variant take less than one second? State both mean latencies, the inference resolution and the GPU used. | Explicit correction and conditional benchmark figures. Standard deviation is optional.
+b83 | 2.06 | No, standard LightningDrag takes 2.06 seconds on average. | T4:84:85,87,58,59 | LightningDrag (ours) | Time (s)
+b83 | 0.92 | The LCM-LoRA variant averages 0.92 seconds. | T4:84:88,92,58,90,59 | LightningDrag + LCM-LoRA | Time (s)
+b84 | 512×512;512x512;512 × 512;512 x 512 | The inference images have a 512×512 resolution.
+b84 | A100 | The test used a single NVIDIA A100.
+
+? fact single | In the DragLoRA paper's Figure 1, what are the two step types? Expand both abbreviations used in those labels. | Report both modes using the caption's definitions. Make clear when the adapter update is omitted.
+c1 | DOO+ILFA;DOO + ILFA;DOO and ILFA;DOO with ILFA | One type combines DOO and ILFA.
+c1 | ILFA-only;ILFA alone;only ILFA;ILFA without DOO | The other type is ILFA-only.
+c1 | Dual-Objective Optimization;dual objective optimization | DOO means Dual-Objective Optimization.
+c1 | Input Latent Feature Adaptation | ILFA means Input Latent Feature Adaptation.
+
+? numeric single table condition | In DragLoRA Table 3, report MD for the baseline and the cumulative rows through EPT and through ASS. Compute the relative change from baseline to the final row as a signed percent, 100 times (final minus baseline) divided by baseline, to two decimal places. | Require the signed percentage change. Do not attribute the full difference to adding only ASS.
+c87 | 48.55 | The baseline MD is 48.55. | T3:87:542,545,538 | Baseline | MD
+c87 | 25.45 | The cumulative EPT row has MD 25.45. | T3:87:560,563,538 | + EPT | MD
+c87 | 23.77 | The final ASS row has MD 23.77. | T3:87:566,569,538 | + ASS | MD
+= relative_change 2 0 | 2 | % | Signed change from baseline to the last cumulative row, using the MD column.
+
+# test_adaptation
+
+? survey | How do REM, Bayesian weight enhancement with SSA, and DPCore keep adaptation stable over a changing test stream? Explain the failure addressed by REM and its difficulty schedule, the noise source and control variable in SSA, and how DPCore stores and updates knowledge when a domain returns or differs substantially. | Require a separate mechanism for each paper. Include collapse to one class, the masking schedule, the effect of gradient noise on weights, covariance-dependent control, prompt storage and the reuse versus creation rule.
+a1 | single class;one class;single label | In entropy minimization, collapse can make the model predict a single class for all images.
+a2 | progressive masking;increasing masking;progressively masking;increasing mask ratios | REM uses progressive masking to structure prediction difficulty.
+b1 | gradient noise;noisy gradients | Unsupervised updates introduce gradient noise that degrades the weights.
+b2 | learning rate;step size | SSA adjusts the learning rate to account for covariance. | C2
+c2 | Prompt Coreset;coreset of prompts | DPCore stores knowledge in a prompt coreset.
+c2 | existing prompts;new prompts;creates a new prompt;adjusting prompts;existing and new prompts | DPCore adjusts existing prompts for similar domains and creates new ones for substantially different domains.
+
+? comparison multihop condition | A replication team plans to lower both Dirichlet parameters, gamma in the SSA study and delta in DPCore, assuming this creates the same stress test. What does each parameter govern, and what does moving it downward do in each study? | Distinguish clustering by class from changing domain durations. Explain why the same change in a distribution parameter does not imply the same data stream.
+b71 | local label distributions;label distributions;label distribution;label concentration | Gamma governs the concentration of local label distributions.
+b71 | label-specific clusters;label clusters;class-specific clusters;class clustering | Lower gamma forms label-specific clusters.
+c35 | varying durations;domain transitions;domain durations;domain changes | DPCore simulates domain transitions with recurring domains of varying durations. | C35
+c35 | CSC;structured change;structured setting | Smaller delta makes the sequence closer to conventional CSC. | C35
+
+? fact single table lookup cross_table condition | In the Bayesian weight enhancement paper, look up the average ImageNet-C error for CMF with SSA in Tables 1, 2 and 3. Report each mean with its gamma setting. Do not take the SSA row attached to ROID. | Read the second +SSA line in each table. Give percentages and preserve each shift setting. Standard deviations are optional.
+b65 | 42.2;42.2% | With infinite gamma, CMF plus SSA averages 42.2% error. | T1:62,63,64,65:226,242,40,209,20 | CMF +SSA | Avg. error (%), covariate shift
+b78 | 35.9;35.9% | At gamma 0.1, CMF plus SSA averages 35.9% error. | T2:75,76,77,78:226,242,40,209,20 | CMF +SSA | Avg. error (%), gamma 0.1
+b81 | 13.1;13.1% | At gamma 0.0, CMF plus SSA averages 13.1% error. | T3:79,80,81:463,479,277,446,257 | CMF +SSA | Avg. error (%), gamma 0.0
+
+? numeric single table condition | For DPCore on Cityscapes-to-ACDC, use Table 2 to give its CDC mIoU in rounds 1 and 3 and its CSC mIoU in round 3. Compute the CDC change from round 1 to 3, and the round-3 CSC minus CDC gap. Report signed percentage points to one decimal place. | Report all three inputs and two differences with direction and conditions. Ignore the mean and gain columns.
+c85 | 61.4;61.4% | CDC round 1 mIoU is 61.4%. | T2:83,84,85:116,117,35,85,34 | CDC DPCore | Round 1 mIoU (%)
+c85 | 60.7;60.7% | CDC round 3 mIoU is 60.7%. | T2:83,84,85:116,119,39,85,38 | CDC DPCore | Round 3 mIoU (%)
+c84 | 62.8;62.8% | CSC round 3 mIoU is 62.8%. | T2:83,84:79,82,39,48,38 | CSC DPCore | Round 3 mIoU (%)
+= subtract 1 0 | 1 | percentage points | Round 3 minus round 1 in the CDC condition.
+= subtract 2 1 | 1 | percentage points | Round 3 CSC minus CDC.
+
+? conflict single multihop | In REM, should the most heavily masked image produce the lowest entropy? Relate the trend in Figure 3 to the ordering that ERL seeks and the direction of the teaching signal in MCL. | Refute the premise. Explain which view guides which, and distinguish the observed trend in both error and entropy from the imposed constraint.
+a30 | monotone increasing;both increase;both rise;increasing trend;monotonically increasing;increase with masking;rise with masking | Both error and entropy show a monotone increasing trend with masking.
+a39 | lower than;less entropy;lower entropy;higher entropy | No, ERL requires the entropy at a low mask ratio to be lower than at a high mask ratio.
+a34 | low mask rate prediction;less masked;less-masked;low masking ratio;lower masking;lightly masked | MCL makes the heavily masked prediction resemble the low mask rate prediction. | C24
+
+? unanswerable condition | How much does adding SSA on top of DPCore change DPCore's mean error under the dynamic ImageNet-C protocol? Report the measured change from an ablation that keeps the prompt coreset and stream order fixed. | Require a scoped refusal because a joint ablation is missing. Separate SSA results on CMF or ROID cannot supply it.
+! DPCore with SSA | No SSA treatment appears in DPCore, nor DPCore in the Bayesian study. REM tests neither combination. Separate shifts are not interchangeable. | disjoint;DPCore;SSA
+
+# sequence
+
+? survey | How do ActionPiece, Laser and i2VAE exploit information that a bare item identifier misses? Cover the initial action representation and vocabulary construction, the two ends of Laser's input, and the way i2VAE augments and cleans sparse histories. | Tie within- and across-action co-occurrences to the vocabulary, distinguish the roles of the two token positions, and explain both generation and noise removal for long-tailed users.
+a1 | set of item features;item feature set;sets of item features | ActionPiece starts with a set of item features for each action.
+a2 | co-occurrence frequency;co-occurrence;cooccurrence | ActionPiece merges feature patterns by co-occurrence frequency within sets and across adjacent sets.
+b4 | collaborative information;collaborative signals;collaborative knowledge | Laser's prefix supplies collaborative information to adapt the language model.
+b4 | item/user embeddings;item and user embeddings;user and item embeddings;similarity comparison | Laser's suffix produces item/user embeddings for similarity comparison.
+c2 | pseudo-sequence generator;pseudo sequences;synthetic interactions | i2VAE's pseudo-sequence generator synthesizes interactions for long-tailed users.
+c2 | denoising regularizer;denoising regularization;denoising term | Its denoising regularizer removes noise to preserve the interest signal.
+
+? comparison multihop condition table cross_table | An analyst wants to rank ActionPiece against Laser directly by reading their Amazon NDCG scores. Find the largest category by total actions or interactions in each processed data table and report the counts. Identify ActionPiece's test item selection rule and Laser's item-metadata exclusion and Table 2 reporting scale. Is that ranking justified? | Give both category names and their action or interaction counts. A split criterion cannot align the datasets, item filtering or displayed scales. A direct performance ranking is unwarranted.
+a73 | CDs and Vinyl;CDs | ActionPiece includes CDs and Vinyl. | C71,72
+a72 | 1,022,334;1022334 | The largest ActionPiece category has 1,022,334 actions. | T3:71:452,455,439 | CDs | #Actions
+b45 | Arts, Crafts and Sewing;Arts, Crafts, and Sewing;Arts | Laser includes Arts, Crafts and Sewing. | C40,41,42
+b41 | 492,492;492492 | The largest Laser category has 492,492 interactions. | T1:40,42:339,342,329 | Arts | #Inters.
+a73@1 | last item;final item;last action;last review;most recent item;latest interaction | ActionPiece tests on the last item in each sequence.
+b45 | without titles;missing titles;no title;without a title;untitled | Laser excludes items without titles.
+b51 | 100;hundred | Laser Table 2 multiplies the results by 100.
+
+? fact single | To reproduce ActionPiece's generative recommendation experiments, what beam size and number of regularized segmentations were used at inference? What batch size and validation patience were used for training? | Distinguish beam search from the ensemble size. Give training batch size and the number of consecutive epochs without better validation NDCG@10.
+a258 | 50;fifty | The beam size is 50.
+a258 | 5;five | Inference uses 5 segmentations.
+a259 | 256 | The training batch size is 256.
+a259 | 20;twenty | Training stops after 20 consecutive epochs without validation NDCG@10 improvement.
+
+? numeric table cross_table condition | For catalog capacity planning, report the processed user and item counts for Beauty in ActionPiece Table 3 and Games in Laser Table 1. How many more items does the larger catalog contain? Subtract the smaller count from the larger and name the larger category. | Keep user and item columns separate and identify the larger catalog. These counts describe separate processed subsets.
+a72 | 22,363;22363 | Beauty has 22,363 users. | T3:71:447,448,437 | Beauty | #Users
+a72 | 12,101;12101 | Beauty has 12,101 items. | T3:71:447,449,438 | Beauty | #Items
+b41 | 11,036;11036 | Games has 11,036 users. | T1:40,42:351,352,327 | Games | #Users
+b41 | 15,402;15402 | Games has 15,402 items and the larger catalog. | T1:40,42:351,353,328 | Games | #Items
+= subtract 3 1 | 0 | items | The larger Games catalog minus Beauty, based on published processed item counts.
+
+? conflict single multihop | In i2VAE, a teammate believes cold-start users in X still require a learned X-specific representation and the usual joint input from both domains during inference. Is that correct? Describe what happens to the X-specific pathway, the reconstruction signal and the alternative input. | Explicitly reject the claim. Distinguish the target-specific route, the transferable representation and the Y-only approximation that replaces the joint module.
+c52 | masked;masked out;suppressed;excluded | No, the X-specific representations are masked for a cold-start user in X.
+c52 | crossdomain representation;cross-domain representation;transferable cross-domain;cross-domain interests | Reconstruction relies only on the crossdomain representation.
+c63 | solely on domain Y;Y alone;Y only;only Y;only domain Y;Y-only | An auxiliary distribution relying solely on domain Y replaces the joint one at inference. | C38
+
+? unanswerable condition | A service must handle tail latency. What 99th-percentile request latency did ActionPiece and Laser measure at the same batch size and candidate count on a single A100, and which meets a 50 ms budget? | Decline the requested comparison. Naming a training GPU or a decoding setup cannot establish a latency percentile.
+! 99th-percentile | The text layers provide no matched tail-latency experiment. ActionPiece identifies a training device and generation procedure. Laser reports quality and architecture choices. | none;99th-percentile;99th;p99;percentile;tail latency
+
+# point_clouds
+
+? survey | Review three ways to enrich point-cloud representations. What auxiliary input and instance-dependent shape mechanism does GAPrompt use? Where do the vision semantic prompts come from and how are they fused? How does TOPF differ in the kind and granularity of information it seeks? | Attribute both geometric components, the external semantic source and its fusion module. Identify the local topological features, without presenting the clustering experiment as a fine-tuning benchmark.
+a2 | Point Prompt;point prompts | GAPrompt feeds an auxiliary Point Prompt with the original cloud.
+a2 | Point Shift Prompter;PS-Prompter | The Point Shift Prompter extracts global shape for instance-specific adjustments.
+b2 | frozen 2D pretrained models;frozen 2D;frozen two-dimensional;frozen pretrained 2D | Frozen 2D pretrained models supply visual semantic cues.
+b2 | Hybrid Attention Adapter;hybrid attention | A Hybrid Attention Adapter fuses the cues into 3D representations.
+c1 | point-level topological features;topological point features;per-point topological;topological features for each point | TOPF seeks point-level topological features.
+
+? comparison multihop condition | Can the headline ModelNet40 score for GAPrompt on Point-GPT and the pair of scores for the vision semantic paper's PointMAE plus CLIP isolate the effect of prompting? Report the score or scores for each, explain how each study treats test-time voting and draw a bounded conclusion. | Require 96.2 without voting, both values of the second paper, and its reporting of both protocols. The backbones and evaluation settings preclude attributing a score gap solely to one prompting mechanism.
+a72 | 96.2%;96.2 | GAPrompt on Point-GPT achieves 96.2%.
+a72 | no voting;without voting;does not use voting;did not use voting | The GAPrompt result uses no voting.
+b74 | 95.2%;95.2 | The first value of the PointMAE plus CLIP result is 95.2%. | C73
+b74 | 95.6%;95.6 | The second value of the PointMAE plus CLIP result is 95.6%. | C73
+b73 | with and without the voting trick;with and without voting;with and without test-time voting;with or without voting;both voting and non-voting | The vision semantic paper reports results with and without the voting trick.
+
+? fact single table lookup | For the TOPF ablation in Table 2, what are the adjusted Rand indices for 4spheres and Spaceship, each with and without harmonic projection? Return the two pairs in that order. | Require all four entries in the correct columns. Keep the ARI scale.
+c109 | 0.81 | On 4spheres the standard TOPF ARI is 0.81. | T2:109:389,390,382,383 | 4spheres | ARI TOPF
+c109 | 0.08 | On 4spheres the ARI without projection is 0.08. | T2:109:389,391,384,386,388 | 4spheres | ARI TOPF without harmonic projection
+c109 | 0.92 | On Spaceship the standard TOPF ARI is 0.92. | T2:109:408,409,382,383 | Spaceship | ARI TOPF
+c109 | 0.49 | On Spaceship the ARI without projection is 0.49. | T2:109:408,410,384,386,388 | Spaceship | ARI TOPF without harmonic projection
+
+? numeric single table condition | For the vision semantic prompt ablation, look at Table 4's PB T50 RS column. Give the 3D baseline, Self Attention and Hybrid Attention scores, then calculate the Hybrid Attention gain over Self Attention in percentage points to two decimals. | Include the correct three scores. Compute only the change between the two attention rows in that table.
+b83 | 85.18;85.18% | The 3D baseline accuracy is 85.18%. | T4:82:200,202,197,196,198 | 3D Baseline | PB T50 RS
+b83 | 88.26;88.26% | Self Attention gives 88.26%. | T4:82:214,217,197,215,196,198 | + Self Attention | PB T50 RS
+b83 | 89.14;89.14% | Hybrid Attention gives 89.14%. | T4:82:219,222,197,220,196,198 | + Hybrid Attention | PB T50 RS
+= subtract 2 1 | 2 | percentage points | PB T50 RS classification accuracy, Hybrid Attention minus Self Attention.
+
+? conflict single multihop | A colleague says TOPF's point features eliminate any scaling difficulty on very large clouds and never need other features. Is that defensible? Explain the computational bottleneck, one suggested way to reduce it, and the authors' recommendation on complementary features. | Reject both universals. The mitigation usually preserves relevant features, without a guarantee.
+c110@2 | persistent homology | No, persistent homology increases run time on very large clouds.
+c110 | subsampling;subsampling points;subsample;landmarks;downsampling | Subsampling randomly or with landmarks usually preserves relevant structure at lower cost.
+c110 | geometric;point-level feature extractor;other point features | The authors recommend combining TOPF with geometric or other point-level features.
+
+? unanswerable condition | On the ModelNet40-C corruption benchmark, what error rates did GAPrompt and the vision semantic prompt method report with the same pretrained backbone at the highest corruption severity? Name the better method only if those paired measurements exist. | Decline the corruption-specific ranking. Clean ModelNet40 accuracy and ScanObjectNN splits cannot substitute.
+! ModelNet40-C | The papers report clean CAD model classification or real scans. The three full texts have no ModelNet40-C, ModelNet-C or ScanObjectNN-C mention. | none;ModelNet40-C;ModelNet-C;ScanObjectNN-C;corruption severity;corruptions
+
+# ts_classification
+
+? survey | Contrast how FIC-TSC, SARC and LETS-C approach time-series classification. What training constraint and loss-surface behavior does the first seek, how does the second capture long-range dynamics, and how does the third avoid repeated embedding work and classify the resulting vectors? | Explain the constraint and convergence target, frequency selection and recurrent feature types, and the reusable embeddings versus the trainable classification head.
+a2 | Fisher information;Fisher-information | FIC-TSC constrains Fisher information during training.
+a2 | flatter minima;flat minima;flatter minimum;flatter regions | This guides convergence toward flatter minima to improve generalization under shifts.
+b1 | Prominent frequencies;dominant frequencies;salient frequencies | SARC first extracts prominent frequencies to reveal cyclical patterns.
+b2 | sequential and cyclical;sequential and cyclic;sequential and periodic;adjacent and cyclic | FreqRes captures sequential and cyclical dynamics at each frequency.
+c33 | one-time pass;computed once;one-time computation;precomputed;stored and reused | LETS-C text embedding computation is a one-time pass whose results can be reused.
+c3 | CNN;convolutional neural networks;convolutional head | LETS-C pairs the embeddings with a CNN and MLP classification head.
+
+? comparison multihop condition | A meta-analysis treats the aggregate benchmark scores of FIC-TSC, SARC and LETS-C as interchangeable. Compare how many multivariate and univariate datasets FIC-TSC uses, the size of the archive run for SARC, and the split limitation acknowledged for LETS-C. Why would a pooled ranking be misleading? | Keep UEA and UCR distinct. Tie the corpus-size mismatch and the missing validation split to the upper-bound qualification for LETS-C.
+a67 | 30;thirty | FIC-TSC evaluates 30 multivariate UEA datasets.
+a67 | 85;eighty-five | FIC-TSC evaluates 85 univariate UCR datasets.
+b65 | 128 | SARC uses the full UCR archive of 128 datasets.
+c48 | no validation set;without a validation set;no validation split;only training and testing | The LETS-C UEA protocol has no validation set.
+c48 | upper bound;upper-bound;upper limit | LETS-C describes the resulting performance as an upper bound. | C48
+
+? fact single table lookup | In LETS-C Table 2's Handwriting column, report the two trainable parameter counts in millions and the printed LETS-C to OneFitsAll ratio in percent. Copy the printed ratio directly. | Read the HW column. Preserve the model assignment, parameter scale and printed ratio.
+c59 | 0.15;0.15M;150,000;150000 | LETS-C uses 0.15 million trainable parameters for HW. | T2:58:602,606,589 | LETS-C | HW, parameters (M)
+c59 | 1.73;1.73M;1,730,000;1730000 | OneFitsAll uses 1.73 million trainable parameters for HW. | T2:58:615,618,589 | OneFitsAll | HW, parameters (M)
+c59 | 8.89;8.89% | The printed HW ratio is 8.89%. | T2:58:627,631,589 | Ratio (%) | HW
+
+? numeric single table condition | In FIC-TSC Table 5, give both average runtimes per iteration at the matched mini-batch size, state that batch size, and compute the speedup factor as SAM runtime divided by Ours, to two decimal places. | Divide the two reported average times in seconds with the specified order. Show the computed ratio explicitly.
+a100 | 0.158;0.158s;158 ms | SAM averages 0.158 seconds per iteration. | T5:99:102,105,50,45 | Avg. | Runtime (s), SAM
+a100 | 0.070;0.07;0.07s;0.070s;70 ms | Ours averages 0.070 seconds per iteration. | T5:99:102,106,51,45 | Avg. | Runtime (s), Ours
+a99 | 64;sixty-four | Both mini-batches have size 64.
+= divide 0 1 | 2 | x | SAM average iteration time divided by the proposed method's average iteration time.
+
+? conflict single multihop | A reviewer infers that SARC learns the FreqRes input and recurrent matrices by backpropagation and uses the final hidden state directly as the feature. Does the paper agree? Trace the matrix initialization and training status, how the readout is obtained and how the frequencies are combined. | Reject both premises. Separate fixed random weights from readout estimation and the final feature construction.
+b51 | randomly initialized;random initialization;randomly initialised | The input and reservoir matrices are randomly initialized. | C51
+b51 | fixed and untrainable;remain fixed;not trained;untrainable;frozen | No, those matrices remain fixed and untrainable. | C51
+b58 | ridge regression;ridge estimator | SARC solves for the readout weights using ridge regression.
+b59 | flattening and concatenating;flatten and concatenate;concatenated;concatenation | The final features come from flattening and concatenating readout weights across frequencies.
+
+? numeric single table cross_table condition | Audit the efficiency claim in LETS-C. Report the average accuracies of LETS-C and OneFitsAll in Table 1 and the printed average trainable-parameter ratio in Table 2. Calculate LETS-C minus OneFitsAll accuracy in percentage points to two decimals. | Separate accuracy from AvgWins, and preserve the average of per-dataset parameter ratios.
+c57 | 76.17;76.17% | LETS-C average accuracy is 76.17%. | T1:49:535,547,54 | LETS-C | Average accuracy (%)
+c55 | 73.97;73.97% | OneFitsAll average accuracy is 73.97%. | T1:49:410,425,54 | OneFitsAll | Average accuracy (%)
+c59 | 14.48;14.48% | The reported average trainable-parameter ratio is 14.48%. | T2:58:627,639,597 | Ratio (%) | Average
+= subtract 0 1 | 2 | percentage points | Average accuracy difference using LETS-C Table 1.
+
+# imbalance
+
+? survey | For a review of long-tailed recognition, compare where each method intervenes. In the foundation-model bias study, which kind of imbalance matters more during fine-tuning and what is treated as the confounder? How does Focal-SAM control sharpness efficiently? How does LTAP decide what to prune and protect? | Connect imbalance to a hypothesized semantic confounder, describe differentiated regularization at no added backward-pass cost, and identify the adaptive protection of tail-relevant parameters.
+a2@1 | parameter imbalance;parameter bias | During fine-tuning the authors find parameter imbalance more critical.
+a2 | incomplete semantic factor;incomplete semantic factors | The model treats an incomplete semantic factor as a confounder.
+b2 | different penalties;class-specific penalties;different weights;class-wise penalties;class-dependent penalties | Focal-SAM assigns different penalties to class-wise sharpness.
+b2 | without extra backpropagations;without additional backpropagation;no extra backpropagation;without extra backward passes | The method achieves fine-grained control without extra backpropagations.
+c1 | dynamic weight adjustment;dynamic weighting;dynamically adjusts;dynamic weights | LTAP uses dynamic weight adjustment with multidimensional importance scores for pruning priorities.
+c2 | tail classes;tail-class;tail class;minority classes | LTAP protects parameters critical to tail classes.
+
+? comparison multihop condition | Two reports call their interventions efficient. Can Focal-SAM Table 1 and LTAP Table 1 establish which method trains faster? Identify what the SAM study times and how it economizes on CC-SAM, then define LTAP's F and C quantities and explain the comparability issue. | Per-epoch wall time cannot be ranked against FLOP or accuracy ratios. State the respective baseline conventions and the restriction on CC-SAM perturbations.
+b37 | training time per epoch;seconds per epoch;time per epoch;epoch time | The SAM paper measures average training time per epoch in seconds.
+b37 | last few layers;last layers;final layers | It perturbs only the last few layers for CC-SAM.
+c62 | ratio of FLOPs;FLOPs ratio;relative FLOPs;FLOP ratio | LTAP's F is the ratio of FLOPs to the baseline. | C62
+c62 | ratio of accuracy;accuracy ratio;relative accuracy;accuracy retention | Its C is the ratio of accuracy to baseline accuracy. | C62
+
+? fact single table lookup condition | In Table 3 of the foundation-model bias study, look up D-Few and Overall for the unqualified GLA row under CLIP on both ImageNet-LT and Places365-LT. | Require four scores in the correct dataset groups. Do not use GLA-T or the neighboring KNN table.
+a53 | 74.12;74.12% | GLA on ImageNet-LT has D-Few 74.12. | T3:52:468,471,465,467 | ImageNet-LT GLA | D-Few
+a53 | 77.42;77.42% | GLA on ImageNet-LT has overall 77.42. | T3:52:468,472,466,467 | ImageNet-LT GLA | Overall
+a54 | 53.34;53.34% | GLA on Places365-LT has D-Few 53.34. | T3:52,53:489,492,465,488 | Places365-LT GLA | D-Few
+a54 | 51.98;51.98% | GLA on Places365-LT has overall 51.98. | T3:52,53:489,493,466,488 | Places365-LT GLA | Overall
+
+? numeric single table condition | In LTAP Table 1 on CIFAR-100-LT, give the Tail accuracies for BS + LTAP and BS + RReg at each imbalance ratio. At IR 50 and IR 100 separately, compute LTAP minus RReg in percentage points to one decimal place. | Require the two Tail columns in the BS block with the specified subtraction. Keep each result tied to its imbalance setting.
+c63 | 34.1;34.1% | BS + LTAP at IR 50 gives 34.1% tail accuracy. | T1:62:151,155,79,149,73 | BS + LTAP | IR 50 Tail (%)
+c63 | 23.8;23.8% | BS + RReg at IR 50 gives 23.8% tail accuracy. | T1:62:132,139,79,130,73 | BS + RReg | IR 50 Tail (%)
+c63 | 23.2;23.2% | BS + LTAP at IR 100 gives 23.2% tail accuracy. | T1:62:151,161,87,149,76 | BS + LTAP | IR 100 Tail (%)
+c63 | 19.0;19.0%;19% | BS + RReg at IR 100 gives 19.0% tail accuracy. | T1:62:132,145,87,130,76 | BS + RReg | IR 100 Tail (%)
+= subtract 0 1 | 1 | percentage points | Tail accuracy difference within BS at IR 50.
+= subtract 2 3 | 1 | percentage points | Tail accuracy difference within BS at IR 100.
+
+? conflict single multihop | The foundation-model bias paper supposedly showed that logit rebalancing fixes inherited parameter imbalance mainly by learning much better tail representations. Is this accurate? Explain the diagnostic used for feature quality, the observed group trade-off and where the authors locate most of the improvement. | Reject the claimed resolution. Distinguish representation quality from classifier effects and give the direction of the changes across groups.
+a15 | K-Nearest-Neighbor;KNN;k-nearest neighbor;nearest-neighbor accuracy | The authors use KNN accuracy to assess feature quality.
+a55 | D-Many;many-shot;head classes | Slight gains for D-Few and D-Medium come at the expense of D-Many.
+a15 | classifier;classification head | Most of the improvement is attributed to the classifier.
+a56 | cannot effectively alleviate;cannot effectively address;cannot resolve;not sufficient;does not resolve;insufficient | No, rebalancing cannot effectively alleviate parameter imbalance. | C56
+
+? unanswerable condition | For a compute-limited ImageNet-LT run, what tail accuracy did the authors measure when combining Focal-SAM with LTAP, compared with Focal-SAM alone at exactly the same FLOP budget? | Require evidence of a joint training and pruning run at a matched budget. Do not synthesize a gain from separate reports.
+! Focal-SAM with LTAP | Neither method appears in the other's paper. The additional study has no joint result. | disjoint;Focal-SAM;LTAP
+
+# preferences
+
+? comparison multihop condition | If the Active Reward Modeling and PILAF results are cited as a comparison of live human labeling workflows, what qualifications are needed? Identify the source of training preferences in each experiment, how Active Reward Modeling represents each example, and what base policy PILAF aligns. | Explain that these experiments rely on proxy annotators and optimize different objects. Require the joint representation and the specific oracle and base model.
+a73@1 | golden reward models;gold reward models;golden RMs;pretrained reward models | Active Reward Modeling uses open-source golden reward models as annotators.
+a75 | joint embeddings;prompt-response embeddings;joint representations | It trains on joint embeddings of prompts and responses.
+b78 | Skywork-Reward-8B;Skywork Reward 8B | PILAF simulates labels with Skywork-Reward-8B.
+b78 | Llama-3.1-8B;Llama 3.1 8B;Llama-3.1 8B | PILAF aligns the Llama-3.1-8B base model.
+
+? fact single | I am budgeting an online round of Active Reward Modeling. Before active selection, how many new generations are needed to form how many possible in-prompt pairs? Explain the reuse mechanism. What is the approximate size of the cross-prompt space and how many of those candidates are randomly retained? | Distinguish possible comparisons, candidate subsampling and the later annotation batch. Explain why repeated use of responses reduces generation cost.
+a81 | 5, 000;5,000;5000;5k | Reusing generated responses requires just 5,000 generations. | C76
+a81@1 | 22, 500;22,500;22500;22.5k | The round allows 22,500 potential in-prompt comparisons. | C76
+a81 | 25 million;25000000;25,000,000;25M | The cross-prompt space is about 25 million comparisons. | C76
+a81 | 20000;20,000;20k | They randomly sample 20,000 of these as candidates. | C76
+
+? survey | How would these papers change a preference collection protocol at three different stages? Cover the two goals of Active Reward Modeling's pair selection, how PILAF modifies generation and what sets the mixing coefficient, and what information binary labeling loses in the ordinal feedback study. | Separate candidate selection, the policy-logit intervention and rating granularity. Include both the missing responses and the missing degree of preference.
+a1 | exploration of the representation space;representation space exploration;coverage of the representation space;representation diversity | They seek exploration of the representation space.
+a1 | moderate reward differences;moderate differences;moderate reward gaps;intermediate reward differences | Informative pairs should have moderate reward differences.
+b71 | interpolates and extrapolates;interpolation and extrapolation;interpolating and extrapolating | PILAF interpolates and extrapolates current and reference logits.
+b71 | KL regularization;KL penalty;KL regularizer;KL divergence penalty | The same beta controls KL regularization.
+c1 | tied;ties;tie samples;draws | Binary labels can discard tied responses.
+c1 | slightly better;strength of preference;preference intensity;degree of preference;preference strength | A binary choice loses distinctions such as slightly better.
+
+? numeric single table cross_table condition | In PILAF's main iterative and online DPO experiments, how much does PILAF improve the final test objective J over Best-of-N? Report the signed values of J for both methods and calculate PILAF minus Best-of-N to two decimals within each setting. Exclude the overfitting analysis. | Use the objective column. Keep iterative and standard online results separate.
+b88 | -12.30;-12.3;−12.30;−12.3 | Iterative PILAF has J = -12.30. | T2:88:130,134,116,65 | PILAF | Iterative DPO J
+b88 | -13.37;−13.37 | Iterative Best-of-N has J = -13.37. | T2:88:122,125,116,65 | Best-of-N | Iterative DPO J
+b95@2 | -6.42;−6.42 | Online PILAF has J = -6.42. | T3:94:539,543,521,497 | PILAF | Online DPO J
+b95 | -6.77;−6.77 | Online Best-of-N has J = -6.77. | T3:94:527,530,521,497 | Best-of-N | Online DPO J
+= subtract 0 1 | 2 | _ | Iterative DPO final test objective advantage over Best-of-N.
+= subtract 2 3 | 2 | _ | Online DPO final test objective advantage over Best-of-N.
+
+? fact single table lookup condition | In Table 1 of the ordinal feedback paper, what are the out-of-distribution accuracy means and standard deviations for Gemma and Qwen with 5-level feedback? Preserve the displayed decimal scale. | Require each mean paired with the correct standard deviation. Do not read the in-distribution columns or the tied-data experiment.
+c84 | 0.8584 | Gemma's OOD mean is 0.8584. | T1:82,83:99,104,54,60,91 | Gemma 5-level | OOD accuracy mean
+c84 | 0.0107 | Gemma's OOD standard deviation is 0.0107. | T1:82,83:99,105,54,61,91 | Gemma 5-level | OOD accuracy standard deviation
+c85 | 0.8422 | Qwen's OOD mean is 0.8422. | T1:82,84:128,133,54,60,120 | Qwen 5-level | OOD accuracy mean
+c85 | 0.0080;0.008 | Qwen's OOD standard deviation is 0.0080. | T1:82,84:128,134,54,61,120 | Qwen 5-level | OOD accuracy standard deviation
+
+? conflict single multihop condition | A proposed interpretation of the ordinal feedback paper is that increasing the tie fraction always helps. Does the tie-ratio experiment support this? Specify the training sample count, how the evaluation set changes across ratios, and the failure mechanism at the extreme. | Explicitly reject monotonic improvement. Contrast the potential benefit of mixing some ties with the loss of a discriminative signal when only ties remain.
+c78 | 32,768;32768 | The experiment limits training to 32,768 samples.
+c86 | remains fixed;fixed evaluation;fixed test;unchanged;held constant;same evaluation | The evaluation set remains fixed across ratios.
+c79 | 100%-tied;100%;all-tie;all tied;only ties;all ties | No, the 100%-tied setting performs significantly worse.
+c79 | reward collapse;constant rewards;constant reward;equal rewards;rewards equal | The paper identifies reward collapse as the mechanism.
+
+# teaming
+
+? fact single condition | For a replication of CEC's human study, give the total participant count and the per-layout allocation. Name the two evaluated layouts and explain how partner order was controlled. | Specify the tested subset of grids and the per-person partner assignment procedure.
+a66 | 80;eighty | They recruited 80 participants for the human study.
+a66 | 40;forty | Each layout had 40 participants.
+a66 | Counter Circuit | One of the tested grids was Counter Circuit.
+a66 | Coordination Ring | The other tested grid was Coordination Ring.
+a66 | randomized order;random order;randomly ordered;randomised order;randomized the order | The partner models were presented in randomized order.
+
+? survey | Where is diversity introduced in these approaches to cooperation? Explain what varies and what stays fixed during CEC training, how SEMDIV turns a proposed behavior into a teammate, and what R3DM learns from the past and uses to influence the future. | Distinguish diversity over tasks, diversity of teammates and diversity of roles. Connect each intervention to the mechanism that generates it.
+a1 | distribution of environments;diverse environments;multiple environments;varying environments | CEC samples a distribution of environments.
+a1 | single partner;one partner;same partner;fixed partner | Training uses a single partner.
+b2 | natural language;textual description;language description | SEMDIV first describes a proposed behavior in natural language.
+b2 | reward function;reward signal | It translates the proposal into a reward function to train a teammate.
+c2 | contrastive learning;contrastive objective | R3DM uses contrastive learning on past trajectories to derive intermediate roles.
+c2 | intrinsic rewards;intrinsic reward | It uses these roles to shape intrinsic rewards for diverse future behavior through a dynamics model.
+
+? numeric single table cross_table condition | In SEMDIV's two GRF appendix tables, report average R1 and R2 for the SEMDIV-t5 row under each player assignment. For each metric, compute Johnson minus Turing in the displayed 0-to-1 scale to two decimals. | Require the row of the t5 variant, both average columns and the correct player direction. Do not mix in the Oracle row or the headline aggregate.
+b222@1 | 0.58;0.580 | With Johnson, mean R1 is 0.58. | T7:221:580,601,524,513,463 | SEMDIV-t5 | Johnson average R1
+b217@2 | 0.36;0.360 | With Turing, mean R1 is 0.36. | T6:216:157,178,91,80,30 | SEMDIV-t5 | Turing average R1
+b222 | 0.45;0.450 | With Johnson, mean R2 is 0.45. | T7:221:580,602,525,513,463 | SEMDIV-t5 | Johnson average R2
+b217@2 | 0.29;0.290 | With Turing, mean R2 is 0.29. | T6:216:157,179,92,80,30 | SEMDIV-t5 | Turing average R2
+= subtract 0 1 | 2 | _ | Change in the task completion rate, Johnson minus Turing.
+= subtract 2 3 | 2 | _ | Change in the preferred-behavior success rate, Johnson minus Turing.
+
+? conflict single multihop | Can I say that CEC's advantage over E3T in the human experiments was a higher game score? How do the reported interaction counts and the authors' explanation of adaptation bear on this claim? | Explicitly reject the reward ranking, distinguish the collision measure and identify the hypothesized cost of following a human's strategy.
+a95 | lower rewards;lower reward;lower score;lower scores;less reward | No, CEC achieves lower rewards than E3T.
+a95 | fewer collisions;lower collision rate;less likely to collide;collided less | CEC has fewer collisions with people on average.
+a94 | suboptimal strategy;suboptimal strategies;suboptimal play;suboptimal human | The authors suggest that adapting to a person's suboptimal strategy can cost reward.
+
+? comparison multihop condition | Both SEMDIV Table 5 and R3DM Figure 3 report SMACv2 outcomes. Can I rank the methods directly by treating SEMDIV's R2 as R3DM's first metric? Define R2, state who SEMDIV tests with, and identify both R3DM metrics and its aggregation over runs. | Reject direct equivalence. Connect the teammate preference criterion to its evaluation population and separate it from winning and cumulative return.
+b211 | satisfying the teammates preferred coordination behaviors;preferred coordination behaviors;preferred coordination behaviours;teammate preferences;teammates' preferences | R2 is the success rate in satisfying the teammates preferred coordination behaviors.
+b211 | five unseen teammates;5 unseen teammates;five held-out teammates;5 held-out teammates | They evaluate coordination with five unseen teammates.
+c73 | Test Win Rate;win rates;winning rate;win rate | The first R3DM measure is test win rate. | C73
+c73 | Test Cumulative Reward;cumulative reward;cumulative return | The second is test cumulative reward. | C73
+c73 | 5 seeds;five seeds;five random seeds;5 random seeds | They present means and standard deviations over 5 seeds. | C73
+
+? unanswerable condition | On Counter Circuit alone, what was the interquartile range of within-participant differences in collision count between CEC and E3T? Use paired observations. | Require a scoped statement that individual paired differences or their quantiles are missing. Aggregate collision results do not determine this distribution.
+! interquartile | The human study reports aggregate collision results. No quartiles, percentiles or individual paired observations for this comparison are supplied. | none;quartile;interquartile;IQR;percentile;paired collisions
+
+# missing_data
+
+? survey | What evidence besides the observed values does each approach bring to imputation? Identify CACTI's masking rule and the source of semantic context, what LSCD conditions on and how that is obtained for irregular sampling, and which properties of a gap GRU-M uses. | Relate empirical masking and metadata, whole-spectrum conditioning and local bidirectional gap structure to their respective models. Distinguish the two gap endpoints from positions and gap width.
+a1 | median truncated copy masking;median-truncated copy masking;MT-CM | CACTI trains with median truncated copy masking.
+a1 | column names;feature names;column headers | It derives semantic context from column names and text descriptions.
+b1 | entire signal spectrum;whole spectrum;full spectrum;power spectrum | LSCD conditions on the entire signal spectrum.
+b1 | Lomb–Scargle;Lomb Scargle | A differentiable Lomb–Scargle layer supports irregular sampling.
+c3 | either end;both ends;both endpoints;both sides | GRU-M can use information from either end of a gap.
+c3 | proximity;distance to;distances from;distances to | It considers proximity to the left and right endpoints.
+c3 | length of the gap;gap length;gap size;gap duration | It also considers the length of the gap.
+
+? fact single table lookup condition | In GRU-M Table 3 on D2, extract GRU-D and GRU-M's Low MASE and High MSE values. Use the experiment with c set to 0.2. | Require the exact metric and consumption group for each number. Low and High use different columns here.
+c86 | 0.43 | For Low, GRU-D has MASE 0.43. | T3:85:66,67,27,23 | GRU-D | Low MASE
+c86 | 0.51 | For Low, GRU-M has MASE 0.51. | T3:85:76,77,27,23 | GRU-M | Low MASE
+c86 | 198071;198,071 | For High, GRU-D has MSE 198071. | T3:85:66,75,35,25 | GRU-D | High MSE
+c86 | 74424;74,424 | For High, GRU-M has MSE 74424. | T3:85:76,85,35,25 | GRU-M | High MSE
+
+? comparison multihop condition | Can I equate LSCD's block-missing experiment to GRU-M's synthetic gaps on D2 and D3? Identify the axes affected under LSCD and why exact rate control is hard. Describe GRU-M's window selection, control parameter and approximate masked fraction. | Explain why matching a marginal missing rate would not match the masking process. Distinguish the sequential window generator from two-dimensional blocks.
+b184 | feature dimensions;feature dimension;features;variables | LSCD blocks span time and feature dimensions.
+b184 | overlap between blocks;overlapping blocks;block overlap;blocks overlap | The overlap between blocks complicates rate control.
+c77 | uniformly sample;uniform sampling;sampled uniformly;uniformly sampled;uniform distribution | GRU-M can uniformly sample from a bag of window lengths. | C77
+c78 | 0.2 | Its D2 and D3 setting has c = 0.2.
+c78 | 16%;16 percent | It masks approximately 16% of points.
+
+? numeric single table multihop condition | Does the reported PM2.5 percentage in LSCD Table 5 reproduce from the displayed inference timings? Give both batch times in seconds, the reported percentage and the batch size. Recompute the relative increase from CSDI to LSCD as a percent to two decimals and assess consistency. | Require the two times, the reported percentage and the recomputation using CSDI as denominator. Flag the disagreement without speculating about its cause.
+b168 | 78.58 | LSCD takes 78.58 seconds per batch on PM2.5. | T5:168:325,327,317,318 | PM2.5 | LSCD (s/batch)
+b168 | 69.36 | CSDI takes 69.36 seconds per batch on PM2.5. | T5:168:325,326,315,316 | PM2.5 | CSDI (s/batch)
+b168 | 12.5%;12.5 percent | The PM2.5 row reports a 12.5% increase. | T5:168:325,328,319,320 | PM2.5 | Delta time (%)
+b168 | 16;sixteen | They use batch size 16.
+= relative_change 0 1 | 2 | % | Increase in PM2.5 batch time relative to CSDI, distinct from the printed delta.
+
+? conflict single condition multihop | A colleague proposes using CACTI's longest training schedule for every missingness mechanism because Figure 4 allegedly shows steady test gains under both regimes. Does the letter experiment justify that? Identify the regime that still improves at the endpoint, the approximate optimum in the other regime, and the recommended starting range for an unknown regime. | Reject the blanket training rule. Supply both epoch landmarks and the recommendation with validation monitoring.
+a104 | 1500;1,500 | MNAR has not fully saturated even at 1500 epochs.
+a104 | 300 epochs;three hundred epochs;300 training epochs;epoch 300 | MAR reaches its optimum near 300 epochs.
+a104 | overfitting;overfits;overfit;declining test;drops in test | No, continued training causes overfitting in MAR.
+a106 | 300-600;300 to 600 | They recommend starting with 300-600 epochs and monitoring validation performance. | C105
+
+? unanswerable condition | Which model had the smaller forecast MAPE on D2 when GRU-M and LSCD were trained for the same horizon and evaluated on identical masked windows? Give the paired significance level for that comparison. | Decline to compare without a matched LSCD forecast. A baseline significance threshold from a different comparison cannot supply the result.
+! GRU-M and LSCD | GRU-M studies D2 forecasts. LSCD reports time-series reconstruction and spectral errors, with no corresponding LSCD forecast on those D2 windows. | disjoint;GRU-M;LSCD
+
+# sentiment
+
+? comparison multihop condition table cross_table | A spreadsheet merges DS2-ABSA's Res16 column with Error Comparison Optimization's main Rest column. Should those be treated as the same restaurant test set? Use the data origins and test sample counts in each paper to justify your answer. | Explain the mismatch between a single edition and a combined benchmark. Use the sample counts, avoiding aspect or tuple totals. No direct treatment ranking follows from the two columns.
+b45 | Pontiki et al. (2016);SemEval 2016;SemEval-2016;SemEval2016 | DS2-ABSA's Res16 comes from Pontiki et al. (2016).
+b46 | 676 | Res16 has 676 test samples in DS2-ABSA. | T1:45,47:153,154,66,138 | Res16 test | Samples
+c43@1 | 2014, 2015, and 2016;2014–2016;2014 to 2016;2014, 2015 and 2016;2014, 2015, 2016 | Error Comparison Optimization's Rest combines SemEval restaurant data from 2014, 2015, and 2016.
+c40 | 1,472;1472 | The Rest test split has 1,472 samples. | T2:41:16,18,1,15 | Test #s | Rest
+
+? conflict single multihop condition | LACA's sample review mentions a translation service. Is this evidence that translated gold target examples were used to train and select the model? Explain the purpose of the service, the number reviewed per target language, gold-label availability and the actual selection split. | Reject the premise and distinguish post hoc analysis of generated samples from training. State the source-side selection rule and the status of target gold data.
+a92 | Google Translate;Google Translation API | Google Translate helped the authors inspect generated examples and aspect terms.
+a92 | 50;fifty | They analyzed 50 examples per target language.
+a91 | not available during training;unavailable during training;solely for investigation;not used for training;only for analysis | No, target-language gold data were not available during training.
+a45 | source language validation set;source-language validation set;source validation set;source language development set;source dev set | Model selection uses the source language validation set.
+
+? survey | How do the three ABSA methods use imperfect model outputs? Cover the relationship of LACA's generated sentences to the predictions, what happens after generation, the complementary synthesis strategies and quality step in DS2-ABSA, and the ordering criterion and two comparisons learned by the error optimization framework. | Explain why LACA changes the sentence, how DS2-ABSA uses two generation strategies and improves labels, and how both comparisons calibrate outputs by severity.
+a3 | noisy predictions;predicted labels;predicted aspects;pseudo-labels;pseudo-labelled predictions | LACA generates new sentences to better match noisy predictions.
+a3 | further fine-tuned;fine-tunes;fine-tune;fine-tuning;finetuned;retrained | The ABSA model is further fine-tuned on the resulting pseudo-labelled data.
+b4 | key-point-driven;key point driven;keypoint-driven | DS2-ABSA uses key-point-driven synthesis.
+b4 | instancedriven;instance-driven;instance driven | Its other stream is instance-driven synthesis.
+b4 | label refinement;label correction;label-refinement | The method integrates label refinement for synthetic labels.
+c36 | acceptable scores;acceptable score;acceptability score;acceptability scores | Error Comparison Optimization ranks outputs by acceptable scores.
+c39 | severe error;severe errors;serious error;serious errors | One pair calibrates a severe error toward a slight error.
+c39 | no-error label;gold label;ground truth;correct label | The other pair calibrates the slight error toward the no-error label.
+
+? fact single condition | To reproduce DS2-ABSA's instance-driven synthesis, what cap applies to combined samples, what context masking probability is used, how often is random masking performed and how many samples come back in one response? | Recover the generation settings. Keep the masking probability separate from the label-noise parameter.
+b49 | 1,000;1000;1k | They cap combined samples at 1,000.
+b49 | 0.6;60%;60 percent | The context masking probability is 0.6.
+b49 | twice;two times;2 times;two rounds;2 rounds | They apply random masking twice.
+b49 | 4;four | Each response returns 4 generated samples.
+
+? numeric single table cross_table multihop condition | Is the F1 gain from error comparison over SFT larger for triplet extraction or quad prediction on the 2015 restaurant datasets with LLaMA3-8B? Report both rows' F1 in each task and compute Ours minus SFT in percentage points to two decimals for each. | Link the Res15 and Rest15 columns across the two tasks. The larger gain is for triplet extraction. Do not confuse this with comparing absolute F1 levels.
+c61 | 63.92;63.92% | Triplet Ours has F1 63.92%. | T5:60,62:113,122,12,2,138 | Ours | ASET-Res15 F1 (%)
+c61 | 60.39;60.39% | Triplet SFT has F1 60.39%. | T5:60,62:74,83,12,2,138 | SFT | ASET-Res15 F1 (%)
+c63 | 52.93;52.93% | Quad Ours has F1 52.93%. | T6:62,64:275,284,174,164,301 | Ours | ASQP-Rest15 F1 (%)
+c63 | 50.66;50.66% | Quad SFT has F1 50.66%. | T6:62,64:236,245,174,164,301 | SFT | ASQP-Rest15 F1 (%)
+= subtract 0 1 | 2 | percentage points | Res15 triplet F1 gain over SFT on LLaMA3-8B.
+= subtract 2 3 | 2 | percentage points | Rest15 quad F1 gain over SFT on LLaMA3-8B.
+
+? fact single table lookup condition | For a label quality audit, look up the Pair column in DS2-ABSA Table 5 under Res14. Give both synthesis streams' scores before and after refinement. | Report all four entries in their original scale under the Res14 Pair header.
+b81 | 50.52;50.52% | The key-point-driven stream starts at 50.52. | T5:80,82:168,174,167,161 | Key-point-driven | Res14 Pair
+b81 | 64.94;64.94% | With refinement its key-point-driven score is 64.94. | T5:80,82:177,183,167,161,168 | Key-point-driven with label refinement | Res14 Pair
+b81 | 71.93;71.93% | Instance-driven starts at 71.93. | T5:80,82:184,190,167,161 | Instance-driven | Res14 Pair
+b81 | 82.71;82.71% | Refined instance-driven obtains 82.71. | T5:80,82:193,199,167,161,184 | Instance-driven with label refinement | Res14 Pair
+
+# emotion
+
+? numeric table cross_table multihop condition | A results sheet lists ECERC and CoE for MELD and IEMOCAP. Extract the proposed models' main weighted F1 scores on both corpora. Compute the signed difference CoE minus ECERC on each corpus in F1 points to two decimals. Does the numerical ordering reverse? | Require a positive gap on MELD and a negative gap on IEMOCAP. These are descriptive differences across reports and do not establish a controlled superiority claim.
+c64 | 70.11;70.11% | CoE reports MELD W-F1 of 70.11. | T1:64:91,94,13,12 | CoE | MELD W-F1
+a56 | 66.46;66.46% | ECERC reports MELD W-F1 of 66.46. | T3:55:260,269,160,152,150 | ECERC | MELD overall weighted F1
+c64 | 70.46;70.46% | CoE reports IEMOCAP W-F1 of 70.46. | T1:64:91,95,15,14 | CoE | IEMOCAP W-F1
+a54 | 71.78;71.78% | ECERC reports IEMOCAP W-F1 of 71.78. | T2:53:121,129,28,21,19 | ECERC | IEMOCAP overall weighted F1
+= subtract 0 1 | 2 | points | Difference in reported weighted F1 on MELD.
+= subtract 2 3 | 2 | points | Difference in reported weighted F1 on IEMOCAP.
+
+? survey | How does each project decide which emotional cues matter? Contrast the first two processing stages of ECERC, the rules BRIGHTER applies before counting an emotion as present, and the two types of added dialogue information CoE uses for MELD. | Distinguish neural gating and context, aggregation of human ratings and explicit conversation clues. Require both the minimum vote condition and a strict threshold on the mean.
+a3 | Evidence Gating | Evidence Gating refines emotional evidence across modalities.
+a3 | Cause Encoding | Cause Encoding captures causes from conversational context.
+b43 | At least two annotators;at least 2 annotators;two or more annotators;2 or more annotators;minimum of two annotators | At least two annotators must assign positive intensity. | C42
+b43 | 0.5;one half | The mean score must exceed 0.5. | C42
+c55 | persona information;personas;persona descriptions;character profiles | CoE manually sets persona information based on six main characters.
+c55 | scene context;scene information;scene clues;scene descriptions | It also extracts scene context.
+
+? unanswerable condition | For MELD, how many individual utterances did CoE classify correctly that ECERC missed, and how many showed the opposite pattern? Give the two discordant counts needed for a paired McNemar test. | Explain why one system's confusion matrix and two sets of aggregate metrics do not recover joint correctness on individual utterances.
+! McNemar | The papers do not publish paired correctness counts for these two systems. Individual ECERC confusion counts would not supply a cross-model pairing. | disjoint;ECERC;CoE
+
+? comparison multihop condition | Can a data curator treat a BRIGHTER English example and an ECERC MELD utterance as sharing the same emotion annotation scheme? Compare the number of allowed selections, what happens when BRIGHTER annotators choose none, and the category excluded in the English subset that is available for MELD. | Distinguish multi-selection with a neutral fallback from a single categorical assignment. Explain the category inventory difference and avoid equating the two uses of neutral.
+b29 | all the emotions;multiple emotions;multi-label;multilabel;multiple labels | BRIGHTER permits annotators to mark all the emotions that apply.
+b29 | neutral | A text with no emotion selected counts as neutral.
+a51 | one of seven;single label;one label;single emotion;one emotion;single-label | Each MELD utterance receives one of seven categories.
+b45@2 | disgust | BRIGHTER English excludes disgust.
+
+? conflict single condition | Does BRIGHTER offer intensity targets for every language with emotion labels? State the two coverage counts and the annotation-density rule governing inclusion in the intensity subset. | Reject identical coverage and specify that the annotator cutoff has to hold for the majority of instances within a dataset.
+b44 | 28;twenty-eight | The project has emotion labels for 28 languages.
+b44 | 10;ten | No, intensity labels cover only 10 languages.
+b44 | ≥5;at least 5;at least five;5 or more;five or more;minimum of 5 | A majority of instances need at least five annotators.
+
+? fact single multihop | In CoE's full evaluation, what makes STEeR hard to mix directly with other tasks, and how do Strategy A and Strategy B each handle it before the final ERC step? | Require the rationale-generation constraint, the ordering of the first two steps in A, and the pre-generation and joint optimization in B.
+c84 | rationale generation;rationale-generation | STEeR's special rationale generation process prevents straightforward joint training.
+c85 | role-playing;roleplaying;role playing | Strategy A trains on role-playing and speaker identification before training with STEeR. | C85
+c86 | generating a rationale;generate rationales;generates rationales;pre-generates;generating rationales;generates a rationale | Strategy B starts by generating a rationale with STEeR.
+c86 | all three auxiliary tasks;all 3 auxiliary tasks;three tasks jointly;joint training on all three | Strategy B then trains all three auxiliary tasks together.
+
+# temporal_graph
+
+? survey | How do AnRe, TeRDy and DGAR represent temporal structure? For AnRe, cover event retrieval and how demonstrations enter inference. For TeRDy, map slow and fast behavior to the corresponding spectral components. For DGAR, identify the replay sampling unit and what generates the historical distribution. | Connect analogy-based LLM context, decomposition of relation dynamics and generated distributions for continual learning. Do not attribute a shared replay algorithm to all three.
+a4 | semantic-driven clustering;semantic clustering;semantically driven clustering | AnRe uses semantic-driven clustering to retrieve similar events.
+a4 | analogical reasoning examples;analogical examples;analogical demonstrations;analogy examples | AnRe supplies LLM-generated analogical reasoning examples as contextual input.
+b81 | low-frequency;low frequency;low frequencies | TeRDy represents long-term dynamics with low-frequency components.
+b81 | high-frequency;high frequency;high frequencies | TeRDy uses high-frequency components for short-term dynamics.
+c3 | historical context prompts;historical context prompt;HCPs;HCP | DGAR samples historical context prompts.
+c3 | diffusion model;diffusion models | A pre-trained diffusion model generates the historical distribution for DGAR.
+
+? numeric condition table cross_table multihop | Are the ICEWS14 entity inventories reported by AnRe, TeRDy and DGAR (ICE14) the same size? Give the three counts and rank them. Calculate the largest minus the smallest in entities and the largest divided by the smallest as a factor to two decimals. | Attribute all inventories to their own studies. Order AnRe above TeRDy above DGAR. Use the counts as reported, without inferring set inclusion or comparable difficulty.
+a42 | 12,498;12498 | AnRe Table 1 lists 12,498 entities for ICEWS14. | T1:41:376,377,370 | ICEWS14 | Entity count
+b51 | 7,128;7128 | TeRDy Table 1 lists 7,128 entities for ICEWS14. | T1:51:11,13,9 | Entities | ICEWS14
+c134 | 6869;6,869 | DGAR Table 4 lists 6,869 entities for ICE14. | T4:133:244,245,240 | Entities | ICE14
+= subtract 0 2 | 0 | entities | Inventory size range, AnRe minus DGAR.
+= divide 0 2 | 2 | x | Largest inventory relative to smallest, AnRe divided by DGAR.
+
+? fact single condition | How does TeRDy's ICEWS14 case study define a triple as STTD or LTTD? Give the minimum occurrence count, both inclusive time cutoffs in days, and explain whether a single triple occurring just three times over a 90-day span fits either definition. | Require both inclusive inequalities and the conclusion that the three observations as a whole meet neither span criterion.
+b83@1 | at least three times;at least 3 times;three or more times;minimum of three;minimum of 3;at least three occurrences;at least 3 occurrences | Triples have to occur at least three times for either case category.
+b83 | 30 days;30-day;30 day | STTD spans at most 30 days.
+b83 | 180 days;180-day;180 day | LTTD spans at least 180 days.
+
+? comparison table cross_table condition multihop | To check if TeRDy's and DGAR's GDELT results could come from identical benchmark partitions, compare the number of entities and relation types in each. How does TeRDy qualify its selection, and which task time resolution does DGAR use? | Reject identical benchmark coverage. Distinguish a frequency-restricted inventory from the larger one, with the continual-learning task granularity in the right units.
+b51 | 500;five hundred | TeRDy uses 500 GDELT entities. | T1:51:11,12,8 | Entities | GDELT
+b51 | 20;twenty | TeRDy has 20 GDELT relations. | T1:51:15,16,8 | Relations | GDELT
+b54 | most frequent entities;most frequent;high-frequency entities;frequent entities | TeRDy restricts its subset to the most frequent entities and common relations.
+c134 | 7,691;7691 | DGAR lists 7,691 entities on GDELT. | T4:133:244,248,243 | Entities | GDELT
+c134 | 240 | DGAR lists 240 relation types on GDELT. | T4:133:249,253,243 | Relations | GDELT
+c134 | 15mins;15 minutes;15 min;15-minute;15min | DGAR uses 15-minute GDELT tasks. | T4:133:260,267,243 | Task granularity | GDELT
+
+? conflict single table condition | A proposed AnRe deployment assumes that doubling the number of examples from one to two improves Hit@1. Is this what Table 6 shows? Report both Hit@1 values and the corresponding time per iteration for each setting, then assess the trade-off. | Correct the direction of the Hit@1 change and show that the two-example setting is slower. Restrict the conclusion to the reported setup.
+a175 | 0.255;25.5% | With one example Hit@1 is 0.255. | T6:174:251,252,240 | 1 example | Hit@1
+a175 | 0.238;23.8% | No, the two-example score falls to 0.238. | T6:174:257,258,240 | 2 examples | Hit@1
+a175 | 63.82s/it;63.82;63.82s | One example takes 63.82 seconds per iteration. | T6:174:251,256,244 | 1 example | Time (s/it)
+a175 | 112.15s/it;112.15;112.15s | Two examples take 112.15 seconds per iteration. | T6:174:257,262,244 | 2 examples | Time (s/it)
+
+? numeric single table condition | For a macro summary of the full AnRe row of Table 3, list its MRR on all four benchmarks and compute their equally weighted arithmetic mean to four decimal places. Use the 0–1 display scale. | Use exactly one MRR per dataset. Do not include ablations or any Hit metric in the macro mean.
+a65 | 0.466 | AnRe's ICEWS14 MRR is 0.466. | T3:64,66:442,443,426,422 | AnRe | ICEWS14 MRR
+a65 | 0.498 | AnRe's ICEWS05-15 MRR is 0.498. | T3:64,66:442,447,430,423 | AnRe | ICEWS05-15 MRR
+a65 | 0.321 | AnRe's ICEWS18 MRR is 0.321. | T3:64,66:442,451,434,424 | AnRe | ICEWS18 MRR
+a65 | 0.221 | AnRe's GDELT MRR is 0.221. | T3:64,66:442,455,438,425 | AnRe | GDELT MRR
+= mean 0 1 2 3 | 4 | _ | Unweighted mean MRR over four datasets for full AnRe.
+
+# events
+
+? survey | For a review of LLM use in event research, distinguish LSED's preprocessing and geometry, the explicit and implicit operations in SED-Aug, and SEOE's use of language models to assess output labels. How does SEOE address nearby label meanings? | Explain the different roles of LLMs in normalizing input, generating training text and evaluating predicted labels. Include the representation spaces and the definition mechanism.
+a2 | completing abbreviations;expand abbreviations;expanding abbreviations;abbreviation expansion;expands abbreviations | LSED formalizes short texts by completing abbreviations and summarizing informal expressions.
+a2 | hyperbolic space;hyperbolic embeddings;hyperbolic geometry | It uses hyperbolic space embeddings for clustering.
+c3 | five diverse generation strategies;five generation strategies;5 generation strategies;five text generation;five strategies | SED-Aug uses LLMs with five diverse generation strategies for explicit augmentation.
+c4 | structural fused embeddings;structural-fused embeddings;fused embeddings | Its implicit perturbations act on structural fused embeddings.
+b4 | semantic F1-score;semantic F1;semantic-level F1;semantic F-score | SEOE uses language models as evaluators to compute a semantic F1-score.
+b4 | fine-grained definitions;finegrained definitions;detailed definitions;fine grained definitions | It incorporates fine-grained definitions of semantically similar labels.
+
+? fact single table lookup condition | In SED-Aug's extraction-method comparison, transcribe Twitter2018's Micro F1 and Macro F1 for the Keywords and Entities rows. Keep the percentage scale. | Require both extraction choices on Twitter2018. Maintain the ordering of Micro and Macro in each row.
+c63 | 87.52;87.52% | The Keywords row gives Micro F1 87.52%. | T5:62:350,355,346,347,336 | Keywords | Twitter2018 Micro F1 (%)
+c63 | 80.30;80.30%;80.3;80.3% | The Keywords row gives Macro F1 80.30%. | T5:62:350,356,348,349,336 | Keywords | Twitter2018 Macro F1 (%)
+c63 | 88.47;88.47% | The Entities row gives Micro F1 88.47%. | T5:62:357,362,346,347,336 | Entities | Twitter2018 Micro F1 (%)
+c63 | 81.57;81.57% | The Entities row gives Macro F1 81.57%. | T5:62:357,363,348,349,336 | Entities | Twitter2018 Macro F1 (%)
+
+? comparison multihop condition | LSED and SED-Aug both report results for tweet collections from 2012 and 2018. Can I rank their detectors by just placing their two headline metrics side by side? Identify each metric, what the online LSED table averages over and which SED-Aug metric gives each class equal weight. | Explain the difference between mutual-information clustering measures and classification F1 scores. Identify the online aggregation unit and the per-class averaging convention.
+a62 | Normalized Mutual Information;NMI | LSED reports Normalized Mutual Information.
+a62 | Adjusted Mutual Information;AMI | It also uses Adjusted Mutual Information.
+a66 | message blocks;message block;daily blocks;time blocks | Its online results average over message blocks.
+c45@1 | Micro F1;Micro-F1;micro-averaged F1 | SED-Aug's Micro F1 measures performance across instances.
+c45@2 | Macro F1;Macro-F1;macro-averaged F1 | Macro F1 averages per-class scores equally.
+
+? fact single | What prevents SEOE from collapsing distinct annotations when merging datasets? Describe its per-type document sampling target, the reason for keeping same-named event types distinct across datasets from the same ontology, and how it labels those types. | State the intended coverage, the risk of different interpretation rules and the actual disambiguation convention.
+b144@1 | 10 documents;ten documents | The authors try to cover each type in at least 10 documents. | C143
+b144 | annotation guidelines;interpretation rules;annotation rules;annotation conventions | Datasets may customize annotation guidelines even for one ontology.
+b144 | serial numbers;numeric suffixes;numbering;numbered identifiers | They use serial numbers to distinguish identically named types.
+
+? numeric single table multihop condition | In LSED, what proportion of each tweet collection goes to the offline message block? Report the duration of that block, its message count and the full message count for both Events2012 and Events2018, then calculate each percentage to two decimals. | Use message counts from the offline statistics and totals from the dataset description. Keep the two denominators separate and avoid counting event types.
+a139 | 20,254;20254 | Events2012 M0 has 20,254 messages. | T6:139:372,373,368,367 | Number of messages | Events2012 M0
+a58 | 68,841;68841 | Events2012 contains 68,841 tweets in total.
+a139 | 14,328;14328 | Events2018 M0 has 14,328 messages. | T6:139:372,374,369,367 | Number of messages | Events2018 M0
+a58 | 64,516;64516 | Events2018 contains 64,516 tweets in total.
+a58 | first seven days;first 7 days;seven days;7 days;first week | Both offline blocks cover the first seven days.
+= percentage 0 1 | 2 | % | Fraction of Events2012 messages in M0, as percent.
+= percentage 2 3 | 2 | % | Fraction of Events2018 messages in M0, as percent.
+
+? conflict single multihop condition | In SEOE, would increasing p at a fixed number of annotation rounds improve both supplementary trigger coverage and accuracy? Explain the observed trade-off, which threshold the main evaluation used, and how many human reviewers checked the annotation sample. | Correct the direction for accuracy, state the effect on the annotation count, and distinguish the selected benchmark configuration from the validation review.
+b40 | rise in the total number;more supplementary annotations;more triggers;more annotations;number increases;increases the number | A larger p leads to a rise in the total number of supplementary annotations.
+b40 | accuracy decreases;accuracy drops;lower accuracy;accuracy declines;reduces accuracy | No, annotation accuracy decreases.
+b145 | 0.5 | They use the balanced p = 0.5 benchmark for the main experiments.
+b40 | 3 humans;three humans;three reviewers;three annotators;3 reviewers;3 annotators;three human;3 human | A sample was checked by 3 humans.
+
+# named_entities
+
+? survey | How do the three NER systems adapt to scarce supervision? Explain MARAL's treatment of skew and its choice of anchors, the two criteria for selecting SaM experts, and how LPNER introduces label semantics before classifying spans. | Connect the reweighted objective, the two complementary selection signals and prototype-based inference to the appropriate systems.
+a3 | adaptively reweighted contrastive loss;reweighted contrastive loss;reweighted contrastive learning;adaptive reweighting | MARAL applies an adaptively reweighted contrastive loss to address skew.
+a3 | reliable samples;reliable examples;high-confidence samples;high-confidence examples | Its progressive procedure selects reliable samples as anchors.
+b4 | domain similarity;similarity to the target;target domain similarity | SaM uses domain similarity to the target.
+b4 | performance on sampled instances;performance on sampled data;performance on samples;sampled performance;sample-level performance | SaM also considers performance on sampled instances.
+c3 | label prompts;label prompt;span-based prompt;span strategy | LPNER integrates label prompts with span representations.
+c3 | entity prototypes;prototypes;prototype network | It constructs entity prototypes to classify candidates.
+
+? fact single multihop | In SaM's experiment on reducing inference cost, what causes the extra cost in the original design? Explain how Mode1, Mode2 and Mode3 build a single expert set, including the selection limit where specified. | Distinguish intersection, common-scale ranking and a size-limited union. The latter two select or cap at three experts.
+b55 | two task-specific models;two task models;two models;two merged models | Two task-specific models double the original inference cost.
+b55 | intersection;common experts;overlapping experts | Mode1 takes the intersection of the selected sets.
+b55 | normalizes;normalises;common scale;normalized;normalised | Mode2 normalizes both criteria and selects the top three experts. | C57
+b57 | union | Mode3 takes a union capped at three experts. | C55
+
+? conflict single condition | A collaborator says MARAL's CoNLL analysis recommends removing the O class from contrastive learning because these spans are heterogeneous. Is that the conclusion? Address the cross-language result, both directions of misclassification examined for German and the role assigned to these spans. | Reject removal, explain that both error directions increase and connect the proposed role to regularization.
+a210 | performance drops;lower performance;performance declines;degrades performance;decreases performance;F1 drops | No, excluding O causes performance drops across all CoNLL languages.
+a210@1 | Entity-to-O;entity to O;entities as O | Removing O increases Entity-to-O errors. | C211
+a210@1 | O-to-Entity;O to entity;O as entities | It also increases O-to-Entity errors. | C211
+a211 | negative examples;negative samples;negatives | The authors propose a regularizing role as negative examples.
+
+? comparison multihop condition | Would MARAL's German CoNLL result and LPNER's German GermEval result constitute an equal-supervision comparison? Identify MARAL's source language and treatment of target training labels. Explain LPNER's source dataset, where its support examples come from and how those examples are used. | Explain why access to labeled target support changes the problem. Include the different evaluation datasets and distinguish support data from the query set.
+a52@3 | English | MARAL uses English as the source language.
+a52 | unlabeled;unlabelled;without labels;labels are ignored | MARAL treats target-language training data as unlabeled.
+c57@1 | Few-NERD;FewNERD;Few NERD | LPNER uses Few-NERD as its source dataset.
+c58 | test subset;test split;test set | Its GermEval support set is sampled from the test subset.
+c58 | fine-tuned;fine-tunes;fine-tune;fine-tuning;finetuning;finetuned | LPNER is fine-tuned on support data before evaluating the queries.
+
+? unanswerable condition | For confidence threshold selection on GermEval, what expected calibration error did LPNER achieve with fifteen equal-width confidence bins in each shot setting? Which setting was better calibrated? | Decline the calibration ranking. Mean F1 and variation across seeds do not recover the requested bin statistics.
+! expected calibration error | The reported GermEval results measure F1. There are no ECE or calibration error estimates, binned accuracies or confidence distributions for this calculation. | none;calibration error;ECE;reliability diagram;binned accuracy
+
+? numeric single table condition | In MARAL Table 4, what are the PER and LOC span counts on the German and Dutch CoNLL test splits? Add the two types within each language to get the number of annotated entities of those types. | Select de and nl in the test rows. Sum only PER and LOC and keep languages separate. These are span counts.
+a173 | 1,195;1195 | German test PER has 1,195 spans. | T4:172,174:133,135,87,122 | PER test | de
+a173 | 1,035;1035 | German test LOC has 1,035 spans. | T4:172,174:149,151,87,138 | LOC test | de
+a173 | 1,098;1098 | Dutch test PER has 1,098 spans. | T4:172,174:133,137,89,122 | PER test | nl
+a173 | 774 | Dutch test LOC has 774 spans. | T4:172,174:149,153,89,138 | LOC test | nl
+= add 0 1 | 0 | entities | German test PER plus LOC span count.
+= add 2 3 | 0 | entities | Dutch test PER plus LOC span count.
+
+# grid
+
+? survey | A planning team needs three distinct capabilities. For the package that schedules generation, identify the two linked optimization decisions. For the package that simplifies networks, identify its underlying graph library and what dimension of complexity it reduces. For the package that studies energy access, give its finest analysis scale and the data ecosystem it integrates with. Name each package. | Map production scheduling to PowNet, graph reduction to NPAP and local service-access assessment to ERAD. Keep each decision or property attached to the appropriate software.
+a14 | unit commitment;commitment of generating units | PowNet's core includes unit commitment.
+a14 | economic dispatch;economic load dispatch | PowNet's core also solves economic dispatch.
+b3 | NetworkX | NPAP is built on NetworkX.
+b3 | spatial complexity;spatial dimension;spatial resolution;spatial reduction | NPAP reduces spatial complexity.
+c11 | individual households;household level;household-level;individual household | ERAD can analyze individual households.
+c12 | Grid-Data-Models;GDM;Grid Data Models | ERAD integrates with the Grid-Data-Models ecosystem. | C12
+
+? comparison condition multihop | A study models uncertain future demand and uncertain service continuity. What does PowNet transform into stochastic inputs, with which time-series model? What two ways of specifying scenarios does ERAD provide and how does it sample outages? Explain why these are different uncertainty analyses. | Distinguish synthetic forcing time series from sampled local outcomes. Assign the model, inputs, hazard definitions and sampling mechanism to the correct tools.
+a12 | deterministic time series;deterministic series;deterministic inputs | PowNet accepts deterministic time series to generate stochastic ones.
+a12 | SARIMAX | PowNet uses SARIMAX for stochastic input generation.
+c11 | manually;manual specification;manual definition;hand-specified | ERAD lets users define hazard models manually.
+c11 | historic extreme events;historical events;historical extreme events;historical hazards | ERAD can also base these on historic extreme events.
+c11 | Monte Carlo;Monte-Carlo | It uses Monte Carlo samples over equipment survival probabilities.
+
+? fact single multihop | In PowNet's water-power coupling, what physical data does the reservoir component need? Contrast the direction of information flow in soft coupling with how the modules run and determine releases in hard coupling. | Both data requirements, one-way transfer of hydropower availability, and parallel execution with power-system needs guiding releases are required.
+a13 | dam design specifications;dam specifications;dam design;reservoir design | The reservoir module requires dam design specifications.
+a13 | inflow;inflows | It also needs inflow data.
+a14 | unidirectional information flow;one-way;one way;unidirectional | Soft coupling passes available hydropower to the core in a one-way flow. | C14
+a14 | in parallel;concurrently;simultaneously | In hard coupling the modules run in parallel. | C14
+a14 | needs of the entire power system;power system needs;system needs;needs of the power system;power demand | Dam releases follow the needs of the entire power system in hard coupling. | C14
+
+? conflict single multihop | A reviewer says that choosing NPAP's partitioner fixes the entire reduced graph, so evaluating an alternative reduction of the same assigned groups requires repartitioning. Does the design support this claim? Explain what changes at each stage and what can be reused. | Reject mandatory repartitioning. Distinguish assigning membership from actually reducing topology and properties, and identify the reusable result.
+b16 | membership;group assignment;group assignments;node mapping | Partitioning determines group membership without modifying the graph. | C18
+b18 | aggregating nodes;nodes, edges;nodes and edges;nodes and links | Aggregation actually reduces the graph by combining nodes, edges and properties. | C16
+b19 | same partitioning result;same partition;reuse the partition;same mapping;fixed partition | No, different aggregation strategies can use the same partitioning result.
+
+? comparison multihop condition | Can the extension mechanisms in NPAP and PowNet be documented as one common plug-in interface? Identify how NPAP implements and registers new methods, and explain PowNet's organization and the testing advantage its authors describe. | Distinguish NPAP's specific extension contract from PowNet's documented modularity. Do not infer shared API compatibility from both being Python projects.
+b20 | abstract base classes;abstract classes;abstract base class | NPAP strategies inherit from abstract base classes.
+b20 | respective managers;strategy managers;manager classes;their managers;corresponding managers | New strategies register with the respective managers.
+a16 | corresponding module;dedicated module;separate module;module for each | PowNet assigns each modeling task a corresponding module.
+a16 | unit testing;unit tests;testing individual | This facilitates unit testing of individual functions and class objects.
+
+? unanswerable condition | In the pan-European NPAP demonstration, what percentage error in yearly production cost did the authors measure against an unreduced PowNet dispatch on the same grid? | Require a matched pair of annual cost results or an explicit error statistic. Separate framework descriptions cannot supply the requested number.
+! unreduced PowNet | The NPAP demonstration is described in the PyPSA-Eur workflow. No matched PowNet trial appears in the demonstration or in the other two papers. | disjoint;NPAP;PowNet
+
+# demography
+
+? comparison condition multihop | A reproducibility note promises to reproduce PAM's individual groupings by using ukpopulation's filters alone. What level of geography and demographic filters does ukpopulation document, and how does PAM organize people within its population? Identify the missing link in this proposed workflow. | Distinguish aggregate population subsets from a structured individual-level population. An explicit way to construct households or assign people is still required.
+b3 | local authority district;local authority;district level | Subnational projections are at local authority district or equivalent level.
+b8 | age and by gender;age and gender;age-gender;age and sex;age, gender | Users can filter by age and by gender.
+a13 | trees;tree;hierarchy;hierarchical | PAM stores its core objects as trees in memory.
+a13@2 | households;household | A population contains households that in turn contain persons.
+
+? survey | Match these three tools to a planning workflow. Which tool represents sequences of actions and movement, and which transport simulator's formats does it support? Which tool standardizes demographic retrieval, and which two geographic scales of projections does it cover? Which produces gridded age estimates, at what spatial resolution and age granularity? | Identify PAM, ukpopulation and AgePopDenom by name and attribute both required capabilities to each. Keep geographic scale and age granularity distinct.
+a2@2 | activity sequences;activity sequence;activity schedules;sequences of activities | PAM represents individual actions and movements as activity sequences.
+a10 | MATSim | PAM reads and writes MATSim formats.
+b3 | national population projections;NPP;national projections | ukpopulation covers national population projections. | C7
+b3@1 | subnational population projections;SNPP;subnational projections;sub-national projections | ukpopulation also covers subnational population projections. | C7
+c3 | 5 km × 5 km;5 km by 5 km;5 km x 5 km;5km × 5km;5km x 5km;5 km grid | AgePopDenom uses a 5 km × 5 km grid.
+c3 | single year of age;single-year;single year;one-year;one year of age | It estimates population by single year of age.
+
+? fact single | To replicate AgePopDenom's spatial model, what distribution and parameter pair replace direct interpolation of raw age counts? How are these parameters predicted across space, and which optimization package provides the compiled implementation? | Identify the distribution, parameterization, bivariate spatial process and implementation. Shape and rate would be a different parameterization.
+c17 | Gamma;Gamma distribution | It models ages with a Gamma distribution.
+c17 | shape and scale;shape, scale;shape-scale;scale and shape | The two parameter surfaces are shape and scale.
+c4 | Gaussian processes;Gaussian process;bivariate GP;Gaussian fields | The bivariate geostatistical model uses Gaussian processes.
+c17 | Template Model Builder;TMB | It uses Template Model Builder for compiled optimization.
+
+? conflict single condition multihop | The ukpopulation paper supposedly aggregates local populations before extrapolation, forcing different districts to share the same projected trend if national input is identical. Is that the method? Describe the actual order and explain the implication for two districts with different compositions. | Correct the processing order explicitly. State the separate extrapolation strata, subsequent aggregation and dependence of the projected trends on initial composition.
+b9 | independently for each age and gender;by age and gender;each age and gender;age-gender stratum;age and sex | It extrapolates independently for each age and gender.
+b9 | extrapolated age-gender specific values;after extrapolation;after extrapolating;then aggregates;subsequently aggregated | No, aggregation operates on the extrapolated age-gender specific values. | C9
+b9 | will differ;different trends;can differ;may differ;diverge;differing trends | The trends will differ with local composition despite identical national inputs.
+
+? comparison multihop condition | If the goal changes from filling gaps across locations to extending a demographic series beyond the usual local horizon, which of AgePopDenom or ukpopulation describes that extension as implemented? Give the typical local horizon and final national year in ukpopulation's publication-time example, and distinguish current from future modeling scope in AgePopDenom. | Treat projection dates as a historical example. Identify ukpopulation's extension from longer national series and distinguish spatial estimation at unsampled locations from a planned temporal capability.
+b4 | 25-year;25 years;25 year | The typical subnational horizon was 25 years.
+b4 | 2116 | The national series extended to 2116.
+b9 | longer-term NPP data;NPP;national projections;national population projections | ukpopulation extends the local series with longer-term NPP data.
+c4 | unsampled locations;unobserved locations;unsurveyed locations;unsampled areas | AgePopDenom already estimates age structures in unsampled locations.
+c20 | temporal dynamics;temporal modeling;temporal modelling | AgePopDenom lists temporal dynamics among future extensions.
+
+? unanswerable condition | For a backtest of ukpopulation, what was the mean absolute percentage error of the principal projection across local authorities against subsequently observed 2021 totals? | Distinguish the ability to extrapolate from a measured backtest result. Neither a date in the projection range nor a software feature is a validation statistic.
+! mean absolute percentage error | The ukpopulation article reports methodology and available time ranges. No retrospective 2021 comparison or error series is supplied in these papers. | none;mean absolute percentage error;MAPE;backtest;back-testing;forecast error
+
+# waves
+
+? survey | Help me choose tools for a continuous-wave study. Which package can plan a search at fixed computing cost and predict its sensitivity? Name both relevant directories. For the tool built around a matched filter, identify the statistic and which parameters it maximizes over. For the pulsar inference pipeline, identify the Bayesian interface and default sampling package. | Attribute search design to OctApps, detection to PyFstat and inference to CWInPy. Keep the sampled signal parameters distinct from parameters optimized analytically in the detection statistic.
+c7 | src/cw-optimal-search-setup;cw-optimal-search-setup | OctApps provides src/cw-optimal-search-setup for a fixed computing budget. | C8
+c8 | src/cw-sensitivity;cw-sensitivity | Its src/cw-sensitivity directory predicts search sensitivity.
+b4 | F-statistic;F statistic | PyFstat centers on the F-statistic.
+b4 | amplitude parameters;amplitudes;amplitude parameter | The statistic is maximized over amplitude parameters.
+a9 | bilby | CWInPy uses bilby to interface with Bayesian inference packages. | C11
+a11 | dynesty | Its default nested-sampling package is dynesty.
+
+? fact single | For a CWInPy methods section, describe the operations applied to the detector strain before inference, the file format for saving the resulting intermediate data, and the information kept to establish its origin. | Give heterodyning against expected phase first, then filtering and down-sampling. Supply the storage format and explicit provenance feature.
+a5 | heterodyning;heterodyne;heterodynes;heterodyned | CWInPy starts by heterodyning with the expected signal phase evolution.
+a5 | filtering;filters;filtered | It applies aggressive filtering.
+a5 | down-sampling;downsampling;downsamples;down-samples | It performs down-sampling.
+a13 | HDF5 | It can write the intermediate data to HDF5.
+a13 | provenance;data lineage;processing history | The intermediate data class records data provenance.
+
+? comparison multihop condition | For an audit of native-library dependencies, compare OctApps and PyFstat as described by their papers. What connects OctApps to the underlying C library? Does PyFstat already use that route for everything, and which data format illustrates any exception? | State the shared interface and library, and identify the format and external executable path that still existed at publication. A planned migration does not count as implemented.
+c11 | SWIG | OctApps uses SWIG as its C-to-Octave interface.
+c11 | LALSuite | OctApps calls LALSuite functions.
+b11 | stand-alone lalapps executables;lalapps;standalone executables | PyFstat still invokes stand-alone lalapps executables for some operations.
+b11@2 | SFT;Short Fourier Transform;SFTs | Handling SFT data illustrates the PyFstat exception.
+
+? conflict single multihop | Someone described PyFstat as limited to isolated, continuously spinning neutron stars with no discontinuity. Does the software paper support that restriction? Give the other source or signal cases and explain whether they are covered by only one search strategy. | Explicitly refute the restriction. Identify orbital, glitch and transient coverage, plus support via both families of search classes.
+b6 | binary systems;binaries;binary sources;binary stars | No, PyFstat also covers sources in binary systems.
+b6@1 | pulsar glitch;glitches;glitch | It can treat a discontinuity at a pulsar glitch.
+b6 | long-duration transient signals;long-duration transients;long duration transients;transient signals | It also supports long-duration transient signals.
+b6 | grid-based;grid based;grid search | Specialized grid-based search classes are available. | C6
+b6 | MCMC-based;MCMC;Markov Chain Monte Carlo | Specialized MCMC-based classes are also available. | C6
+
+? comparison multihop condition | In a pulsar study whose output must include both parameter uncertainty and model evidence, is the stochastic sampler mentioned in PyFstat's search submodule documented as producing the same products as CWInPy's default procedure? Name the PyFstat sampler and purpose, then identify the default algorithm and both documented outputs in CWInPy. | Distinguish sampling for template placement from posterior and evidence estimation. Avoid extrapolating from software capability to unreported outputs of a particular routine.
+b5 | ptemcee | PyFstat's MCMC-based search uses ptemcee.
+b5 | stochastic template placement;template placement;placing templates;place templates | It performs stochastic template placement in promising regions.
+a11@2 | nested sampling;nested-sampling | CWInPy uses nested sampling by default.
+a11 | posterior probability distributions;posteriors;posterior distributions;posterior distribution | It outputs posterior probability distributions for parameters.
+a11 | Bayesian evidence;Bayes evidence;marginal likelihood | It also produces the Bayesian evidence for the signal model.
+
+? unanswerable condition | In a controlled comparison on the same simulated pulsars, what strain amplitude gave 95% detection efficiency for CWInPy and PyFstat at a 1% false-alarm rate? | Decline the numerical comparison without a matched injection study and operating point. Capability to simulate signals is insufficient.
+! detection efficiency | No matched efficiency curves, threshold amplitudes or fixed false-alarm comparison of these two tools is reported. | disjoint;PyFstat;CWInPy
