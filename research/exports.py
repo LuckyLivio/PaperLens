@@ -64,6 +64,8 @@ def blocks(project):
         yield "p", project["synthesis"]
     if project.get("insights"):
         yield "h2", "跨文献综合与核验"
+        if any(item["origin"] == "model" for item in project["insights"]):
+            yield "note", "自动核验可能漏掉归因和条件错误。请逐篇核对研究对象、实验条件和结论。"
         for item in project["insights"]:
             labels_for_item = [cite(eid) for eid in refs(item)]
             label = {
@@ -75,10 +77,18 @@ def blocks(project):
             if item.get("edited"):
                 label = "人工修订"
             verdict = STATUS[item["status"]]
-            if item["origin"] == "extract" and item["status"] == "supported":
-                verdict = "引文已核对"
+            if item["status"] == "supported":
+                verdict = {"extract": "引文已核对", "model": "自动核验通过", "calculation": "原表复算通过"}.get(
+                    item["origin"], verdict
+                )
             yield "h3", item["title"] + " · " + label + " · " + verdict
             yield "p", item["text"] + " " + " ".join(f"[{eid}]" for eid in labels_for_item)
+            if item["origin"] == "model" and re.search(r"\bPaper [A-Z]\b", item["text"]):
+                ordered = dict.fromkeys(evidence.get(eid, {}).get("paper_id") for eid in refs(item))
+                yield "note", " · ".join(
+                    f"Paper {chr(65+i)} → {names.get(pid, '未知来源')} {papers.get(pid, {}).get('title', '')}"
+                    for i, pid in enumerate(ordered)
+                )
             yield "note", item["reason"] + " · " + item["scope"] + " · " + identity(item)
     if project.get("warnings"):
         yield "h2", "检索与核验限制"

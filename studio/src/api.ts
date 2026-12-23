@@ -70,8 +70,13 @@ export type Insight = {
     eid: string; scope: string; names: string[]; values: number[]; raw: string[]; rows: number[]; column: number
   }
 }
-export const insightVerdict = (item: Insight) =>
-  item.origin==='extract' && item.status==='supported' ? '引文已核对' : verdicts[item.status]
+export const insightVerdict = (item: Insight) => {
+  if (item.status!=='supported') return verdicts[item.status]
+  if (item.origin==='extract') return '引文已核对'
+  if (item.origin==='model') return '自动核验通过'
+  if (item.origin==='calculation') return '原表复算通过'
+  return verdicts[item.status]
+}
 export const insightOrigin = (item: Insight) => item.edited ? '人工修订' : origins[item.origin]
 export const editableInsight = (item:Insight) => item.origin==='model' && item.scope!=='同表对照'
 export type DataPoint = {

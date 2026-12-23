@@ -1,0 +1,14 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test compat.spec.ts -g inspect saved synthesis|map generated paper letters
+
+
+Running 2 tests using 1 worker
+
+(node:12740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\compat.spec.ts:79:1 › inspect saved synthesis and translation results without generating new output (1.3s)
+Checked 11 paper mappings without writes in project 850fcd5dfe1d4eb48f76c11fa5dfcf22
+  ok 2 tests\compat.spec.ts:134:1 › map generated paper letters to each insight in first-citation order (677ms)
+
+  2 passed (2.7s)

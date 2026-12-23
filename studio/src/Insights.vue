@@ -73,6 +73,7 @@ function locatorText(item: Insight) {
       <h2><Combine/>综合结论</h2>
       <small title="自动核验仍可能有误，请结合原文复核。">{{ summary }}</small>
     </div>
+    <small v-if="items.some(item=>item.origin==='model')">自动核验可能漏掉归因和条件错误。请逐篇核对研究对象、实验条件和结论。</small>
     <div v-for="(item,k) in items" :key="item.id" class="insight"
       :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
       <div class="head">

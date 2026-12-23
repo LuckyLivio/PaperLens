@@ -1,0 +1,62 @@
+{
+  "review.md": {
+    "bytes": 22177,
+    "sha256": "2d70907f1089220df01d08124b984230497b517e950b1d7e45f2242648282644",
+    "insight_ids": 9
+  },
+  "review.pdf": {
+    "bytes": 73945,
+    "sha256": "115768278afb3e2e12b46702a49ce42bafe65e9e3289c2018718d72c7f253bd0",
+    "insight_ids": 9
+  },
+  "review.docx": {
+    "bytes": 45700,
+    "sha256": "d6675e21f7d12001938eb3120dec16c12b536d144e6c855f662b0c5b59c5367f",
+    "insight_ids": 9
+  },
+  "review.csv": {
+    "bytes": 44905,
+    "sha256": "ef72a8ee811bb0dadbca65a50f5e9da589059330efd818e017650e3507164909",
+    "insight_ids": 9
+  },
+  "phone.md": {
+    "bytes": 17362,
+    "sha256": "f18b153ad20eaffabafca7348e209de3d89f9945abfcd3dcae6e6fa0cbf2935e",
+    "insight_ids": 5
+  },
+  "phone.pdf": {
+    "bytes": 74868,
+    "sha256": "115c48f3228fcd54d2eb78e18944ba0700b31210bc39bab11c5e777ec9bda94f",
+    "insight_ids": 5
+  },
+  "phone.docx": {
+    "bytes": 45024,
+    "sha256": "f4cbb7aabd796a4571ab7bec06531fe558999877dd4162379ceb2b018cf170a3",
+    "insight_ids": 5
+  },
+  "phone.csv": {
+    "bytes": 43205,
+    "sha256": "c2d7129dea455e89b223e2ce5d05b89faa5d1616f073f55d7aa36feacbfcc76c",
+    "insight_ids": 5
+  },
+  "translation.md": {
+    "bytes": 16191,
+    "sha256": "2e654d1c0ebbcd08d7272660fc8d7613ebf33a0bcce2ac070228624ac7ab55f9",
+    "insight_ids": 3
+  },
+  "translation.pdf": {
+    "bytes": 66416,
+    "sha256": "b9bb0fe54c881095ad6ad54b9a74e5a78bdfdd69de23702c8cc1366cdfc16f3d",
+    "insight_ids": 3
+  },
+  "translation.docx": {
+    "bytes": 43843,
+    "sha256": "7435df1c18db6e74b39d70b6129ae0e6cd3121790178183fb5f93dd2212cac7b",
+    "insight_ids": 3
+  },
+  "translation.csv": {
+    "bytes": 30660,
+    "sha256": "b268fb023a9318b9b8879a4c7018c4fc005e5a7f3da0e20a4c55d023223104a6",
+    "insight_ids": 3
+  }
+}

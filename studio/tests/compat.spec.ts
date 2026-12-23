@@ -98,6 +98,8 @@ test('inspect saved synthesis and translation results without generating new out
     for (const [i,item] of p.insights!.entries()) {
       const card = page.locator('.insight').nth(i)
       await expect(card).toContainText(item.text)
+      if (item.origin==='model' && item.status==='supported') await expect(card.locator('.tag')).toHaveText('自动核验通过')
+      if (item.origin==='calculation' && item.status==='supported') await expect(card.locator('.tag')).toHaveText('原表复算通过')
       const edit = card.getByRole('button',{name:'人工修订'})
       if (item.origin==='model' && item.scope!=='同表对照') {
         await edit.click()

@@ -82,3 +82,13 @@ def test_pdf_pagination_and_fonts(snapshot):
             "https://arxiv.org/abs/2005.11401"
         }
         assert all(box[2] < 560 for page in doc for box in page.get_text("words"))
+
+
+def test_export_preserves_local_paper_order_and_marks_automatic_checks(snapshot):
+    snapshot["insights"] = [
+        dict(id="cross", title="对照", origin="model", status="supported", scope="text",
+             evidence_ids=["summary", "excerpt"], reason="test", text="Paper A differs from Paper B.")
+    ]
+    md = render(snapshot, "md").decode()
+    assert "自动核验通过" in md and "自动核验可能漏掉归因" in md
+    assert md.index("Paper A → P2") < md.index("Paper B → P1")
