@@ -1,0 +1,4 @@
+﻿arm,questions,calls,seconds,mean,median,p95,shared_seconds,model_seconds,load,gpu_sample_MiB,tokens,input,output,reasoning,final_channel,editor_labels,generated_stages,truncated,length_questions,empty_output,with_assertions,no_assertions,claims,verified_model,answer_tokens,explicit_gap,refused,model_drafts,localized_rechecks,duplicate_verification_of_primary,template_drift,source_drafts,notices
+anchor,12,35,160.483,13.374,10.797,26.517,20.436,126.767,6.579,13386,178878,165139,13739,3401,7527,324,33,2,2,0,8,4,16,16,3271,1,1,66,0,False,0,0,2
+old-check,12,35,154.785,12.899,10.753,24.011,20.436,126.767,6.579,13386,178878,165139,13739,3401,7527,324,33,2,2,0,9,3,17,17,3271,1,1,66,0,True,0,0,2
+pages,12,35,135.893,11.324,11.337,18.248,20.436,114.125,0,13469,175165,163326,11839,2434,7821,309,34,1,1,0,8,4,19,16,2897,1,1,61,0,False,0,1,1

@@ -1,0 +1,4 @@
+﻿arm,questions,calls,seconds,mean,median,p95,shared_seconds,model_seconds,load,gpu_sample_MiB,tokens,input,output,reasoning,final_channel,editor_labels,generated_stages,truncated,length_questions,empty_output,with_assertions,no_assertions,claims,verified_model,answer_tokens,explicit_gap,refused,model_drafts,localized_rechecks,duplicate_verification_of_primary,template_drift,source_drafts,notices
+edit,12,33,120.468,10.039,8.464,21.041,20.436,86.562,6.907,13460,126677,117259,9418,2667,6421,354,33,0,0,0,7,5,21,20,3158,3,1,72,1,False,0,74,0
+old-check,12,33,115.151,9.596,8.453,18.674,20.436,86.562,6.907,13460,126677,117259,9418,2667,6421,354,33,0,0,0,7,5,20,19,3158,3,1,72,0,True,0,74,0
+draft,12,23,82.748,6.896,6.714,11.332,20.436,60.969,0,13445,95870,89497,6373,2462,3681,354,23,0,0,0,7,5,18,17,3141,3,1,72,1,False,0,74,0
