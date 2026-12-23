@@ -80,6 +80,9 @@ const post = (data?: unknown): RequestInit => data
 async function request(url: string, options: RequestInit = {}) {
   const response = await fetch(url, { cache: 'no-store', ...options })
   if (!response.ok) {
+    if (options.body instanceof FormData && response.status === 422) {
+      throw new Error('PDF 导入失败。请选择带文字层的未加密 PDF，最多 150 页、48 MiB。扫描件可在单篇阅读使用 MinerU。')
+    }
     const detail = (await response.json().catch(() => ({}))).detail
     const description = Array.isArray(detail) ? detail.map(d => d.msg).join(' / ') : detail
     throw new Error(typeof description === 'string' ? description : '本地服务返回 HTTP ' + response.status)

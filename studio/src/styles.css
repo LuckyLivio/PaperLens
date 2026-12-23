@@ -122,7 +122,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .back { font-size:13px; color:var(--muted); border-right:1px solid var(--line); padding-right:14px }
 .project-strip h1 { font-size:15px; margin:0 }
 .project-strip .controls { margin-left:auto; flex:none }
-.columns { display:grid; grid-template-columns:clamp(232px,18vw,290px) minmax(0,1fr) clamp(310px,25vw,460px); flex:1; min-height:0 }
+.columns { display:grid; grid-template-columns:clamp(232px,18vw,290px) minmax(0,1fr) clamp(310px,25vw,460px); grid-template-rows:minmax(0,1fr); flex:1; min-height:0 }
 .planner,.inspector { background:#f8f9fd; min-height:0; min-width:0 }
 .planner { padding:20px 17px; border-right:1px solid var(--line); overflow:auto; font-size:13px }
 .planner h2 { font-size:14px }
@@ -143,7 +143,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .step.current { color:var(--accent) }
 .step i { width:6px; height:6px; margin-left:4px; box-shadow:none }
 .usage { margin-top:18px }
-.middle,.inspector { display:flex; flex-direction:column; min-width:0 }
+.middle,.inspector { display:flex; flex-direction:column; min-width:0; min-height:0 }
 .tabs { height:49px; flex:none; border-bottom:1px solid var(--line); gap:clamp(14px,1.4vw,24px); padding:0 22px; background:white; overflow-x:auto; font-size:13px }
 .content,.cards { flex:1; overflow:auto; min-height:0; overscroll-behavior:contain }
 .content { padding:28px clamp(22px,3vw,68px) 90px; line-height:1.8 }
@@ -170,7 +170,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .inspector { border-left:1px solid var(--line) }
 .inspector .tabs { background:transparent }
 .inspector .filter { margin:14px 14px 2px }
-.cards { padding:12px 14px 40px }
+.cards { position:relative; padding:12px 14px 40px }
 .card { background:white; border:1px solid var(--line); border-radius:9px; padding:14px; margin-bottom:11px; font-size:13px; overflow-wrap:anywhere }
 .card.selected { border-color:#738adc; box-shadow:0 0 0 2px #e2e8ff }
 .doc-title { display:block; text-align:left; white-space:normal; font-weight:625; font-size:13.5px; margin:10px 0 8px; overflow-wrap:anywhere }
@@ -179,7 +179,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .meta small,.card .row small,.remove { margin-left:auto }
 .card .row { margin-top:12px }
 .card .caption { font-size:12px; color:var(--muted); margin-top:10px }
-.card blockquote { white-space:pre-wrap; line-height:1.72; color:#3b4862; max-height:240px; overflow:auto }
+.card blockquote { position:relative; white-space:pre-wrap; line-height:1.72; color:#3b4862; max-height:240px; overflow:auto }
 .card mark { background:#ffebaf; color:var(--ink) }
 .card details>summary { color:var(--accent) }
 .remove { color:#77829b }

@@ -1,0 +1,479 @@
+{
+  "folder": ".local/agent-browser/final",
+  "snapshots": {
+    "retrieval": {
+      "sha256": "a91b110969deeee0cdaac90fec9405ad34cfc4dddab935733d445111c9e657c1",
+      "project": "768f521c974542b3a675afbd267b2ee4",
+      "run": "5c69e2cd354b46f7b04f2197757787bc",
+      "at": "2026-12-23T07:51:18.446631+00:00",
+      "status": "completed",
+      "provider": "deterministic",
+      "ranker": "paperrank",
+      "nodes": [
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization"
+      ],
+      "tokens": 0,
+      "calls": 2,
+      "decisions": [
+        "deterministic · 4 项 · paperrank",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 16 条 · 2 篇重排 · 0 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        1,
+        1
+      ],
+      "evidence": 16,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 5
+    },
+    "incremental": {
+      "sha256": "96bd557ed42ee4d449b67bcc3661ed9b507b10ecc44b0f7be491a41724dcce59",
+      "project": "768f521c974542b3a675afbd267b2ee4",
+      "run": "abccdbc3f09748fd9ee168969b80cd3a",
+      "at": "2026-12-23T07:51:22.381399+00:00",
+      "status": "completed",
+      "provider": "deterministic",
+      "ranker": "paperrank",
+      "nodes": [
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization"
+      ],
+      "tokens": 0,
+      "calls": 1,
+      "decisions": [
+        "deterministic · 4 项 · paperrank",
+        "仅使用项目内 3 篇文献",
+        "paperrank · 24 条 · 1 篇重排 · 2 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        1,
+        1,
+        1
+      ],
+      "evidence": 24,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 5
+    },
+    "pretraining": {
+      "sha256": "2b649d2b547b43d236f833a199d1822715e7c3f077d0d8f251ef69dae071ca19",
+      "project": "cc31d6a65c7f42929cc91a1f903ff5d9",
+      "run": "18bd314fbd934114976feb1ef62b3b1e",
+      "at": "2026-12-23T07:51:38.023289+00:00",
+      "status": "completed",
+      "provider": "Qwen3-1.7B",
+      "ranker": "paperrank",
+      "nodes": [
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization"
+      ],
+      "tokens": 433,
+      "calls": 3,
+      "decisions": [
+        "Qwen3-1.7B · 4 项 · paperrank",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 16 条 · 2 篇重排 · 0 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        1,
+        1
+      ],
+      "evidence": 16,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 1
+    },
+    "negation": {
+      "sha256": "0683b1a0f04ec7bda0418a9acbec8527387abfb08359766551b22024d3d9d990",
+      "project": "cc31d6a65c7f42929cc91a1f903ff5d9",
+      "run": "18bd314fbd934114976feb1ef62b3b1e",
+      "at": "2026-12-23T07:51:38.489768+00:00",
+      "status": "completed",
+      "provider": "Qwen3-1.7B",
+      "ranker": "paperrank",
+      "nodes": [
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization",
+        "verification"
+      ],
+      "tokens": 433,
+      "calls": 3,
+      "decisions": [
+        "Qwen3-1.7B · 4 项 · paperrank",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 16 条 · 2 篇重排 · 0 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        2,
+        1
+      ],
+      "evidence": 16,
+      "claims": [
+        "conflict",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 0
+    },
+    "local-revision": {
+      "sha256": "503dacee030986e4350878f0d44a46155dfffa5ac85a248eca8f8a988cce3a2b",
+      "project": "cc31d6a65c7f42929cc91a1f903ff5d9",
+      "run": "c181d50dd7d34cfc9ba7a76a6214fe63",
+      "at": "2026-12-23T07:51:38.867505+00:00",
+      "status": "completed",
+      "provider": "Qwen3-1.7B",
+      "ranker": "paperrank",
+      "nodes": [
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization"
+      ],
+      "tokens": 0,
+      "calls": 1,
+      "decisions": [
+        "沿用同一主题和模型的已核验检索计划",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 16 条 · 1 篇重排 · 1 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        4,
+        1
+      ],
+      "evidence": 16,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 1
+    },
+    "resumed": {
+      "sha256": "da3b212928209a9b684172848ec2d2ae55d1c17800bfdd443bae97d0894a8c49",
+      "project": "9eefd36cd8e7443b9aa1077b2a8a4da0",
+      "run": "fd6143f872164f5cb1d3fc8cb11a6638",
+      "at": "2026-12-23T07:51:43.302850+00:00",
+      "status": "completed",
+      "provider": "deterministic",
+      "ranker": "paperrank",
+      "nodes": [
+        "pause",
+        "pause",
+        "resume",
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization"
+      ],
+      "tokens": 0,
+      "calls": 2,
+      "decisions": [
+        "deterministic · 4 项 · paperrank",
+        "仅使用项目内 2 篇文献",
+        "paperrank · 16 条 · 2 篇重排 · 0 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        1,
+        1
+      ],
+      "evidence": 16,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 5
+    },
+    "cancelled": {
+      "sha256": "3673a54af4948225a7033284e6166cc1c2a54486b51c5e629227c91790414efb",
+      "project": "9eefd36cd8e7443b9aa1077b2a8a4da0",
+      "run": "7a08f9dd5ae949e4b6485c35969de578",
+      "at": "2026-12-23T07:51:43.652338+00:00",
+      "status": "cancelled",
+      "provider": "deterministic",
+      "ranker": "paperrank",
+      "nodes": [
+        "cancel"
+      ],
+      "tokens": 0,
+      "calls": 0,
+      "decisions": [],
+      "papers": [
+        "fulltext",
+        "fulltext"
+      ],
+      "section_versions": [
+        1,
+        1
+      ],
+      "evidence": 16,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 5
+    },
+    "source-added": {
+      "sha256": "6a6ac70e29203f007c1bcde78bdbabc504dcacd9e70258ca20f9e3226521ae22",
+      "project": "db1e9bb5dfae4b84825e6746b3dba5fc",
+      "run": "",
+      "at": "2026-12-23T07:51:49.789467+00:00",
+      "status": "idle",
+      "ranker": "paperrank",
+      "nodes": [],
+      "tokens": 0,
+      "calls": 0,
+      "decisions": [],
+      "papers": [
+        "fulltext"
+      ],
+      "section_versions": [],
+      "evidence": 0,
+      "claims": [],
+      "charts": 0
+    },
+    "source-replaced": {
+      "sha256": "c2ba0682564caba1f7a7ebc9949055cd6624a68e2288cd49370396850b136ed2",
+      "project": "db1e9bb5dfae4b84825e6746b3dba5fc",
+      "run": "",
+      "at": "2026-12-23T07:51:51.778059+00:00",
+      "status": "idle",
+      "ranker": "paperrank",
+      "nodes": [],
+      "tokens": 0,
+      "calls": 0,
+      "decisions": [],
+      "papers": [
+        "fulltext"
+      ],
+      "section_versions": [],
+      "evidence": 0,
+      "claims": [],
+      "charts": 0
+    },
+    "public-search": {
+      "sha256": "b7766a26e9cda2a4a556be3cd91b267aa64a70897946a1789c8fc56c654bfa86",
+      "project": "ab7e61938c5046daba4bf97ebacfe451",
+      "run": "a6f91602e07346f5b22e673652a945e3",
+      "at": "2026-12-23T07:51:47.779277+00:00",
+      "status": "completed",
+      "provider": "deterministic",
+      "ranker": "paperrank",
+      "nodes": [
+        "planner",
+        "retrieval",
+        "evidence_agent",
+        "analysis_agent",
+        "writing",
+        "verification",
+        "supervisor",
+        "visualization"
+      ],
+      "tokens": 0,
+      "calls": 7,
+      "decisions": [
+        "deterministic · 3 项 · paperrank",
+        "MCP literature_search · dense passage retrieval · 0 请求 · 4 缓存 · 4 新文献 · 2 次 open_pdf",
+        "paperrank · 20 条 · 4 篇重排 · 0 篇复用"
+      ],
+      "papers": [
+        "fulltext",
+        "fulltext",
+        "abstract",
+        "abstract"
+      ],
+      "section_versions": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "evidence": 20,
+      "claims": [
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "charts": 1
+    }
+  },
+  "downloads": {
+    "csv": {
+      "bytes": 21288,
+      "sha256": "3740147897388c4cfa680c00aad800720620c65487fbd4a7558fa8f7685def3b"
+    },
+    "md": {
+      "bytes": 12072,
+      "sha256": "cd4f78714039d37cab106f74247eb3491ede225af43e49a9d0fa9522bc0772f0"
+    },
+    "pdf": {
+      "bytes": 60856,
+      "sha256": "252ef68dda815d299c84dad011603d7873bc948244b1c03b3251e4c492d0157d"
+    },
+    "docx": {
+      "bytes": 42783,
+      "sha256": "727fbd141b56970866581e699717b3869ac755d855615dd45370f058c43eb321"
+    }
+  },
+  "reused_sections": 2,
+  "dpr_table": [
+    {
+      "id": "15995f21a663d6253787f135",
+      "unit": "原表数值",
+      "title": "Dense Passage Retrieval for Open-Domain  · p.12 · Top-1",
+      "values": [
+        {
+          "label": "Gold",
+          "value": 44.9,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        },
+        {
+          "label": "Dist. Sup.",
+          "value": 43.9,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "18ee2bbf8caae8523017cd66",
+      "unit": "原表数值",
+      "title": "Dense Passage Retrieval for Open-Domain  · p.12 · Top-5",
+      "values": [
+        {
+          "label": "Gold",
+          "value": 66.8,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        },
+        {
+          "label": "Dist. Sup.",
+          "value": 65.3,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "d2f9f456f9f4d2b7220eed5d",
+      "unit": "原表数值",
+      "title": "Dense Passage Retrieval for Open-Domain  · p.12 · Top-20",
+      "values": [
+        {
+          "label": "Gold",
+          "value": 78.1,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        },
+        {
+          "label": "Dist. Sup.",
+          "value": 77.1,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "acebd3e26094f9232ff5df00",
+      "unit": "原表数值",
+      "title": "Dense Passage Retrieval for Open-Domain  · p.12 · Top-100",
+      "values": [
+        {
+          "label": "Gold",
+          "value": 85,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        },
+        {
+          "label": "Dist. Sup.",
+          "value": 84.4,
+          "evidence_id": "9c67344dab3919cd08a9f26a"
+        }
+      ],
+      "version": 1
+    }
+  ],
+  "browser_inputs_sha256": "2ca751b57f0d3f9a7ee9e0f80d9b95c8963031e1009f266dd77789a1c22d870c"
+}

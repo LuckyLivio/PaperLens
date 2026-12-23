@@ -22,7 +22,9 @@ const graph = computed(() => {
   const p = project.value
   const current = section.value
   const claims = p.claims.filter(c => current?.claim_ids.includes(c.id))
-  const evidence = p.evidence.filter(e => claims.some(c => c.evidence_ids.includes(e.id)))
+  const claimed = p.evidence.filter(e => claims.some(c => c.evidence_ids.includes(e.id)))
+  const evidence = p.evidence.filter(e => claimed.includes(e) || (e.kind==='table' &&
+    claimed.some(c => c.paper_id===e.paper_id) && charts.value.some(c => c.values.some(v => ids(v).includes(e.id)))))
   const papers = p.papers.filter(d => evidence.some(e => e.paper_id === d.id))
   const figures = charts.value.filter(c => c.values.some(v => evidence.some(e => ids(v).includes(e.id))))
   const rows = Math.max(2, papers.length, evidence.length, claims.length + figures.length)
@@ -30,7 +32,7 @@ const graph = computed(() => {
   const edges = [
     ...evidence.map(e => link(e.paper_id, e.id)),
     ...claims.flatMap(c => c.evidence_ids.map(id => link(id,c.id))),
-    ...figures.flatMap(c => c.values.flatMap(ids).filter(id => evidence.some(e => e.id === id)).map(id => link(id,c.id))),
+    ...figures.flatMap(c => [...new Set(c.values.flatMap(ids))].filter(id => evidence.some(e => e.id === id)).map(id => link(id,c.id))),
     ...claims.map(c => link(c.id, current.id)),
   ]
   const columns = [

@@ -22,7 +22,9 @@ Push-Location studio
 $env:PAPERLENS_E2E_URL = 'http://127.0.0.1:8770'
 $env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
 $env:PAPERLENS_LIVE = '1'
+$env:PAPERLENS_E2E_MODEL = '1'
 npm.cmd run test:e2e
+if ($LASTEXITCODE -eq 0) { node tests/summary.mjs }
 Pop-Location
 ```
 
@@ -42,3 +44,15 @@ Pop-Location
 - 没有可比、可追溯的数据时图表为空。引文支持状态来自后端规则，仍需人工判断问题相关性、实验条件和因果推论。报告使用 Vue 转义文本和固定图表类型，不执行论文里的 HTML、脚本或指令。
 - 标签页刷新恢复已提交项目与运行状态。未保存的编辑框文本不会写入浏览器持久缓存。已完成任务的历史快照按运行 ID 读取，历史引用直接查看原摘录，避免误跳到替换后的新版 PDF。
 - 在不超过 1060 像素的视口，用项目栏左右分栏按钮展开计划和证据。桌面三栏适合现场演示。
+
+## 2026-12-23 Chrome 验收
+
+[原始终端日志](acceptance/playwright.log)记录 6 项连续通过，用时 41.3 秒，单浏览器串行执行。运行标签为 `final`，在 PowerShell 设置 `PAPERLENS_LIVE=1`、`PAPERLENS_E2E_MODEL=1`。[运行摘要](acceptance/summary.json)来自后端快照，包含项目、运行、节点、调用、token、各节版本、引用状态和文件摘要。原始快照、导出文件和更多截图保留于 `.local/agent-browser/final/`。这些示例仅用于检查工作流，不能替代独立测试集。
+
+- [检索报告](acceptance/report.png)初次为两篇、两节、4 条结论。追加 RAG 后为三篇、三节、6 条结论。旧两节保留原 ID、版本和结论 ID，Trace 记录重排 1 篇，复用 2 篇。该任务启用了 PaperRank，采用确定性规划。另测 390 像素窄屏点击引文。
+- [研究图谱](acceptance/graph.png)显示第一节与相关表格、图表的关系。点击 [Top-20 图表](acceptance/table-chart.png)后的证据链接，已对照 [DPR 原文第 12 页表 5](acceptance/table-pdf.png)核实 Gold 78.1 和 Dist. Sup. 77.1。这是 DPR 论文在 Natural Questions 开发集上报告的数据，不能用作 PaperLens 评测成绩。
+- [预训练问题](acceptance/pretraining.png)使用本地 Qwen3-1.7B 做规划，首轮 433 tokens。用受控否定词编辑第一条后识别为冲突，恢复原句后重新核验。重做第一节时复用规划，新增规划 tokens 为 0。第二节版本仍为 1。报告中的引文可以逐条回查，未穷尽论文预训练步骤。
+- 公开检索触发了 MCP。此次查询命中 4 个缓存，检索阶段新增 HTTP 请求为 0，取回 2 篇全文、2 篇仅摘要。单独网络实测见[文献工具说明](../docs/agent-literature.md)。暂停、刷新、继续、取消由浏览器执行，进程终止和重启由[后端恢复测试](../artifacts/agent/recovery.json)独立执行。
+- 初次巡检暴露了 Windows 下 PDF worker MIME 类型错误，以及后端 422 通用提示缺少文件要求两个问题。前者通过构建时改用 .js 扩展名解决，后者补充了文件限制和扫描件处理指引。早期失败日志保留在 `.local/agent-browser/trial.log`、`.local/agent-browser/acceptance.log`。最终文件测试覆盖错误恢复、重复文件、替换和移除。
+
+截图中的论文作者及来源为 [Karpukhin 等，2020](https://aclanthology.org/2020.emnlp-main.550/)、[Santhanam 等，2022](https://aclanthology.org/2022.naacl-main.272/)、[Devlin 等，2019](https://aclanthology.org/N19-1423/) 和 [Beltagy 等，2019](https://aclanthology.org/D19-1371/)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。工作台对公开原文进行了文本抽取、断行整理、定位高亮及图表重绘。截图未拼接或编辑。

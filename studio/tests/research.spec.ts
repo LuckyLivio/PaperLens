@@ -76,6 +76,7 @@ async function inspect(page: Page, data: Project) {
   await cite.click()
   const evidence = data.evidence.find(e => e.id === data.claims.find(c => c.evidence_ids.length)?.evidence_ids[0])!
   await expect(page.locator('.card.selected blockquote')).toHaveText(evidence.text)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
   await shot(page,'report')
   await page.locator('.card.selected').getByRole('button',{ name:'定位原文' }).click()
   const box = page.getByTestId('highlight')
@@ -98,6 +99,27 @@ async function inspect(page: Page, data: Project) {
   await expect(page.getByTestId('plot').locator('svg')).toBeVisible()
   await page.locator('.data-row button').last().click()
   await shot(page,'chart')
+  const table = data.charts.find(c => /p\.12 · Top-20$/i.test(c.title))
+  if (ranker==='paperrank') expect(table, 'DPR Top-20 table not recovered').toBeDefined()
+  if (table) {
+    await page.getByLabel('选择图表').selectOption(table.id)
+    const source = data.evidence.find(e => e.id===table.values[0].evidence_id)!
+    expect(source.kind).toBe('table')
+    expect(source.page).toBe(12)
+    for (const [index,v] of table.values.entries()) {
+      const row = page.locator('.data-row').nth(index)
+      await expect(row).toContainText(v.label)
+      await expect(row).toContainText(String(v.value))
+      expect(source.text).toContain(String(v.value))
+    }
+    await page.locator('.data-row button').first().click()
+    await expect(page.locator('.card.selected blockquote')).toHaveText(source.text)
+    await shot(page,'table-chart')
+    await page.locator('.card.selected').getByRole('button',{ name:'定位原文' }).click()
+    await expect(page.getByTestId('highlight')).toBeVisible()
+    await shot(page,'table-pdf')
+    await page.getByRole('button',{name:'关闭原文'}).click()
+  }
   await page.getByRole('button',{name:'证据图谱'}).click()
   await expect(page.getByTestId('plot').locator('svg')).toBeVisible()
   await expect(page.locator('.legend')).toBeVisible()
@@ -147,6 +169,11 @@ test('retrieval methods, evidence coordinates, exports and incremental follow-up
   await expect(page.locator('a.item[href="#project/'+second.id+'"]')).toHaveCount(3)
   await page.locator('a.item[href="#project/'+second.id+'"]').first().click()
   await expect(page.locator('.report-section')).toHaveCount(3)
+  await page.setViewportSize({ width:390, height:840 })
+  await page.locator('.claim .cite:enabled').first().click()
+  await expect(page.locator('.card.selected')).toBeVisible()
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(390)
+  await shot(page,'mobile')
 })
 
 test('scientific pretraining, claim edit, conflict check and section refresh', async ({page}) => {

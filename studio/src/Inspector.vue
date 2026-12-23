@@ -32,11 +32,11 @@ function fragments(e: Evidence, claims: Claim[]) {
 watch(() => props.selection, async () => {
   term.value = ''
   await nextTick()
-  const target = pane.value?.querySelector('.selected')
+  const target = pane.value?.querySelector<HTMLElement>('.selected')
   if (target) {
-    target.scrollIntoView({ block: 'nearest' })
+    pane.value?.scrollTo(0,target.offsetTop-12)
     const mark = target.querySelector('mark')
-    if (mark) mark.scrollIntoView({block:'nearest'})
+    if (mark) mark.parentElement?.scrollTo(0,mark.offsetTop-36)
   }
   else pane.value?.scrollTo(0,0)
 })

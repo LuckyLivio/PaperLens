@@ -1,0 +1,27 @@
+
+> paperlens-research@2.0.0 test:e2e
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+(node:12596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+retrieval completed 768f521c974542b3a675afbd267b2ee4 5c69e2cd354b46f7b04f2197757787bc sections 2 claims 4
+incremental completed 768f521c974542b3a675afbd267b2ee4 abccdbc3f09748fd9ee168969b80cd3a sections 3 claims 6
+  ok 1 tests\research.spec.ts:149:1 › retrieval methods, evidence coordinates, exports and incremental follow-up (12.0s)
+pretraining completed cc31d6a65c7f42929cc91a1f903ff5d9 18bd314fbd934114976feb1ef62b3b1e sections 2 claims 4
+negation completed cc31d6a65c7f42929cc91a1f903ff5d9 18bd314fbd934114976feb1ef62b3b1e sections 2 claims 4
+local-revision completed cc31d6a65c7f42929cc91a1f903ff5d9 c181d50dd7d34cfc9ba7a76a6214fe63 sections 2 claims 4
+  ok 2 tests\research.spec.ts:179:1 › scientific pretraining, claim edit, conflict check and section refresh (16.0s)
+resumed completed 9eefd36cd8e7443b9aa1077b2a8a4da0 fd6143f872164f5cb1d3fc8cb11a6638 sections 2 claims 4
+cancelled cancelled 9eefd36cd8e7443b9aa1077b2a8a4da0 7a08f9dd5ae949e4b6485c35969de578 sections 2 claims 4
+  ok 3 tests\research.spec.ts:208:1 › execution controls and project reopen (4.2s)
+  ok 4 tests\research.spec.ts:224:1 › local form validation and navigation to legacy reader and lab (600ms)
+public-search completed ab7e61938c5046daba4bf97ebacfe451 a6f91602e07346f5b22e673652a945e3 sections 4 claims 9
+  ok 5 tests\research.spec.ts:235:1 › online MCP lookup from a public question (4.3s)
+source-added idle db1e9bb5dfae4b84825e6746b3dba5fc  sections 0 claims 0
+source-replaced idle db1e9bb5dfae4b84825e6746b3dba5fc  sections 0 claims 0
+  ok 6 tests\research.spec.ts:255:1 › invalid PDF recovery, deduplication, replacement and removal (3.4s)
+
+  6 passed (41.3s)
