@@ -1,0 +1,99 @@
+{
+  "geometry.py": [
+    [
+      13,
+      14,
+      [
+        "from .layout_headers import headings, row_names"
+      ]
+    ],
+    [
+      172,
+      173,
+      []
+    ],
+    [
+      194,
+      196,
+      [
+        "            row = [*side, *parts]",
+        "            if not row:",
+        "                continue"
+      ]
+    ],
+    [
+      197,
+      198,
+      [
+        "                row = row[-1:]"
+      ]
+    ],
+    [
+      199,
+      202,
+      [
+        "            row_box = box(page, combine([w for w in row if w not in stub]).rect)"
+      ]
+    ],
+    [
+      253,
+      256,
+      []
+    ],
+    [
+      266,
+      269,
+      [
+        "                \"notes\": _join(candidate.notes),",
+        "                \"note_bboxes\": [box(page, w.rect) for w in candidate.notes],"
+      ]
+    ]
+  ],
+  "layout_regions.py": [
+    [
+      11,
+      12,
+      [
+        "    r\"(?:\\s*[.:—–-]|\\s*$|\\s+(?=[A-Z]))\","
+      ]
+    ]
+  ],
+  "layout_headers.py": [
+    [
+      4,
+      5,
+      []
+    ],
+    [
+      8,
+      9,
+      [
+        "from .layout_values import FLAGS"
+      ]
+    ],
+    [
+      176,
+      180,
+      []
+    ],
+    [
+      183,
+      184,
+      []
+    ],
+    [
+      203,
+      267,
+      []
+    ]
+  ],
+  "layout_values.py": [
+    [
+      44,
+      60,
+      [
+        "    {\"-\", \"–\", \"—\", \"−\", \"--\", \"/\", \"\\\\\", \"n/a\", \"N/A\", \"NA\", \"n/a.\", \"N/A.\"}"
+      ]
+    ]
+  ]
+}

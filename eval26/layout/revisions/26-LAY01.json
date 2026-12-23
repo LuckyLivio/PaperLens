@@ -1,0 +1,111 @@
+{
+  "geometry.py": [
+    [
+      6,
+      7,
+      []
+    ],
+    [
+      15,
+      17,
+      []
+    ],
+    [
+      49,
+      52,
+      [
+        "        measurement(seq[start - 1].text) or seq[start - 1].text in BLANK"
+      ]
+    ],
+    [
+      81,
+      128,
+      [
+        "def _heading(header, centers, cutoff):"
+      ]
+    ],
+    [
+      129,
+      132,
+      []
+    ],
+    [
+      144,
+      145,
+      [
+        "            for x, target in zip(centers, layers, strict=True):",
+        "                parent = min(heads, key=lambda w: abs(w.x - x))"
+      ]
+    ],
+    [
+      182,
+      185,
+      [
+        "            and all(w.text.endswith(\"%\") for w in cells)",
+        "            and len({w.text for w in cells}) < width"
+      ]
+    ],
+    [
+      214,
+      215,
+      [
+        "            layers, titles = _heading(above, centers, cutoff)"
+      ]
+    ],
+    [
+      248,
+      256,
+      []
+    ],
+    [
+      273,
+      274,
+      [
+        "                if not parsed:"
+      ]
+    ]
+  ],
+  "layout_regions.py": [
+    [
+      3,
+      4,
+      []
+    ],
+    [
+      107,
+      117,
+      [
+        "                seq.append(Span(*line[\"bbox\"], text))"
+      ]
+    ],
+    [
+      141,
+      164,
+      []
+    ],
+    [
+      174,
+      185,
+      []
+    ],
+    [
+      193,
+      194,
+      [
+        "def regions(page):"
+      ]
+    ],
+    [
+      233,
+      234,
+      [
+        "                if distance > 42 and not (sections and distance < 90):"
+      ]
+    ],
+    [
+      264,
+      289,
+      []
+    ]
+  ]
+}

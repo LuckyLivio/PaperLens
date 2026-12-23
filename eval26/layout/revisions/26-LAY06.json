@@ -1,0 +1,145 @@
+{
+  "geometry.py": [
+    [
+      172,
+      173,
+      [
+        "        return [], \"\""
+      ]
+    ],
+    [
+      176,
+      177,
+      [
+        "    panel = _join(grid.sections)"
+      ]
+    ],
+    [
+      191,
+      194,
+      [
+        "            panel = _join(grid.sections + stub)"
+      ]
+    ],
+    [
+      199,
+      203,
+      []
+    ],
+    [
+      208,
+      218,
+      [
+        "            row_box = frame.box(combine([w for w in parts if w not in stub]).rect)"
+      ]
+    ],
+    [
+      224,
+      227,
+      []
+    ],
+    [
+      230,
+      230,
+      [
+        "                unit, origin = resolve_unit(unit, row_name, column, panel, caption)"
+      ]
+    ],
+    [
+      251,
+      252,
+      []
+    ],
+    [
+      255,
+      256,
+      [
+        "    return cells, panel"
+      ]
+    ],
+    [
+      275,
+      282,
+      [
+        "        notes = list(candidate.notes)",
+        "        if any(c[\"marks\"] and c[\"marks\"] in candidate.title.text for c in cells):",
+        "            notes.append(candidate.title)"
+      ]
+    ],
+    [
+      291,
+      292,
+      [
+        "                \"panel\": panel,"
+      ]
+    ],
+    [
+      293,
+      296,
+      [
+        "                \"notes\": _join(notes),",
+        "                \"note_bboxes\": [frame.box(w.rect) for w in notes],",
+        "                \"panel_bboxes\": [frame.box(w.rect) for w in candidate.sections],"
+      ]
+    ]
+  ],
+  "layout_regions.py": [
+    [
+      189,
+      194,
+      []
+    ]
+  ],
+  "layout_values.py": [
+    [
+      30,
+      31,
+      []
+    ],
+    [
+      76,
+      77,
+      [
+        "    if len(text) > 96:"
+      ]
+    ],
+    [
+      82,
+      85,
+      [
+        "    if match[\"pre\"] and unit != \"%\":"
+      ]
+    ],
+    [
+      103,
+      108,
+      [
+        "        and text[max(0, m.start() - 10) : m.start()].endswith(\"measured\")"
+      ]
+    ],
+    [
+      125,
+      127,
+      [
+        "        if field == \"panel\":",
+        "            text = re.sub(r\"^\\([a-z]\\)\\s+\", \"\", text)"
+      ]
+    ],
+    [
+      130,
+      134,
+      [
+        "                if (",
+        "                    match[1].lower() not in (row + \" \" + column + \" \" + panel).lower()",
+        "                    and match[1].isupper()"
+      ]
+    ],
+    [
+      135,
+      139,
+      [
+        "                    matches = matches - {canonical(match[2])}"
+      ]
+    ]
+  ]
+}

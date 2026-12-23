@@ -1,0 +1,256 @@
+{
+  "geometry.py": [
+    [
+      13,
+      14,
+      []
+    ],
+    [
+      61,
+      61,
+      [
+        "",
+        "",
+        "def _groups(rows):",
+        "    \"\"\"Look for a repeated prefix label separated from the per-row identifier.\"\"\"",
+        "    labels = [phrases(prefix) for prefix, _ in rows]",
+        "    explicit = [i for i, p in enumerate(labels) if len(p) > 1]",
+        "    if len(explicit) < 2 or len(explicit) == len(rows):",
+        "        return labels",
+        "    boundary = min(p[-1].x0 for p in labels)",
+        "    # A spanning label belongs to the rows on its right, never other grid regions.",
+        "    if explicit[0] or any(labels[i][-2].x1 >= boundary for i in explicit):",
+        "        return labels",
+        "    inherited = []",
+        "    result = []",
+        "    for parts in labels:",
+        "        if len(parts) > 1:",
+        "            inherited = parts[:-1]",
+        "        result.append([*inherited, parts[-1]])",
+        "    return result",
+        "",
+        "",
+        "def _spans(heads, centers):",
+        "    \"\"\"Ordered nonempty parent spans minimizing offset to each child run centre.\"\"\"",
+        "    if len(heads) == 1:",
+        "        return [heads[0]] * len(centers)",
+        "    possible = {0: (0, [])}",
+        "    for h, parent in enumerate(heads):",
+        "        new = {}",
+        "        for start, (cost, path) in possible.items():",
+        "            for stop in range(start + 1, len(centers) - len(heads) + h + 2):",
+        "                x = (centers[start] + centers[stop - 1]) / 2",
+        "                error = cost + (parent.x - x) ** 2",
+        "                if stop not in new or error < new[stop][0]:",
+        "                    new[stop] = (error, path + [parent] * (stop - start))",
+        "        possible = new",
+        "    return possible[len(centers)][1]",
+        "",
+        "",
+        "def _enclosed(header, centers, verticals):",
+        "    \"\"\"Use actual vertical separators for wrapped, independently centred labels.\"\"\"",
+        "    if len(centers) < 2 or len(header) < 2:",
+        "        return",
+        "    ys = [w.y for row in header for w in row]",
+        "    boundaries = sorted(",
+        "        {",
+        "            round(x, 1)",
+        "            for x, y0, y1 in verticals",
+        "            if y0 <= min(ys) + 0.6 and y1 >= max(ys) - 0.6",
+        "        }",
+        "    )",
+        "    if not boundaries:",
+        "        return",
+        "    slots = []",
+        "    for x in centers:",
+        "        left = max((v for v in boundaries if v < x), default=None)",
+        "        right = min((v for v in boundaries if v > x), default=float(\"inf\"))",
+        "        if left is None or slots and left <= slots[-1][0]:",
+        "            return",
+        "        group = [w for line in header for w in line if left < w.x < right]",
+        "        if not group:",
+        "            return",
+        "        slots.append((left, combine(group)))",
+        "    return [[label] for _, label in slots], [",
+        "        w for line in header for w in line if w.x < slots[0][0]",
+        "    ]",
+        "",
+        "",
+        "def _heading(header, centers, cutoff, verticals):",
+        "    \"\"\"Read header spans bottom-up. A parent can govern several leaf columns.\"\"\"",
+        "    frames = _enclosed(header, centers, verticals)",
+        "    if frames:",
+        "        return frames",
+        "    layers = [[] for _ in centers]",
+        "    stub = []",
+        "    for line in reversed(header):",
+        "        groups = phrases(line)",
+        "        heads = [g for g in groups if g.x > cutoff]",
+        "        stub[:0] = [g for g in groups if g.x <= cutoff]",
+        "        if not heads:",
+        "            continue",
+        "        if len(heads) == len(centers):",
+        "            for target, item in zip(layers, heads, strict=True):",
+        "                target.insert(0, item)",
+        "        elif len(heads) < len(centers):",
+        "            for parent, target in zip(_spans(heads, centers), layers, strict=True):",
+        "                target.insert(0, parent)",
+        "        else:",
+        "            assigned = [[] for _ in centers]",
+        "            for word in heads:",
+        "                j = min(range(len(centers)), key=lambda col: abs(centers[col] - word.x))",
+        "                assigned[j].append(word)",
+        "            for target, group in zip(layers, assigned, strict=True):",
+        "                if group:",
+        "                    target.insert(0, combine(group))",
+        "    return layers, stub"
+      ]
+    ],
+    [
+      116,
+      125,
+      [
+        "        if len(above[-1]) == 1 and (len(above) > 1 or last) and width > 1:"
+      ]
+    ],
+    [
+      128,
+      129,
+      [
+        "            layers, titles = _heading(above, centers, cutoff, grid.verticals)"
+      ]
+    ],
+    [
+      140,
+      141,
+      [
+        "        labels = _groups(body)"
+      ]
+    ],
+    [
+      155,
+      170,
+      [
+        "    content = lines(grid.words)"
+      ]
+    ],
+    [
+      191,
+      193,
+      []
+    ],
+    [
+      199,
+      200,
+      [
+        "            row_box = box(page, combine(row).rect)"
+      ]
+    ],
+    [
+      275,
+      276,
+      [
+        "    if variant not in {\"flat\", \"v1\"}:"
+      ]
+    ]
+  ],
+  "layout_regions.py": [
+    [
+      95,
+      97,
+      []
+    ],
+    [
+      99,
+      100,
+      [
+        "def _labels(tp):"
+      ]
+    ],
+    [
+      105,
+      105,
+      [
+        "            if line[\"dir\"][0] < 0.95:",
+        "                continue"
+      ]
+    ],
+    [
+      106,
+      110,
+      []
+    ],
+    [
+      202,
+      204,
+      [
+        "    refs = _labels(tp)"
+      ]
+    ],
+    [
+      206,
+      207,
+      []
+    ],
+    [
+      259,
+      269,
+      []
+    ],
+    [
+      279,
+      281,
+      []
+    ]
+  ],
+  "layout_headers.py": [
+    [
+      0,
+      197,
+      []
+    ]
+  ],
+  "layout_values.py": [
+    [
+      12,
+      12,
+      [
+        "_LETTERS = r\"[A-Za-z]+\""
+      ]
+    ],
+    [
+      20,
+      26,
+      [
+        "_UNIT_LABEL = re.compile(rf\"[\\[(]\\s*({_UNIT})\\s*[\\])]|(?:^|\\s)in\\s+({_UNIT})(?!\\w)\")"
+      ]
+    ],
+    [
+      44,
+      45,
+      [
+        "    {\"-\", \"–\", \"—\", \"−\", \"--\", \"/\", \"\\\\\", \"n/a\", \"N/A\", \"NA\", \"×\", \"✓\", \"✗\"}"
+      ]
+    ],
+    [
+      46,
+      47,
+      []
+    ],
+    [
+      78,
+      88,
+      [
+        "def _labels(text):",
+        "    found = {canonical(m[1] or m[2]) for m in _UNIT_LABEL.finditer(text)}"
+      ]
+    ],
+    [
+      103,
+      106,
+      [
+        "        matches = _labels(text)"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "geometry.py": [
+    [
+      10,
+      10,
+      [
+        "import pymupdf",
+        "",
+        "from ..documents import box"
+      ]
+    ],
+    [
+      11,
+      12,
+      [
+        "from .layout_regions import combine, lines, phrases, regions"
+      ]
+    ],
+    [
+      150,
+      151,
+      [
+        "def _cells(page, grid, mode):"
+      ]
+    ],
+    [
+      198,
+      200,
+      [
+        "            row_box = box(page, combine([w for w in parts if w not in stub]).rect)",
+        "            row_headers = [{\"text\": w.text, \"bbox\": box(page, w.rect)} for w in row]"
+      ]
+    ],
+    [
+      222,
+      223,
+      [
+        "                        \"bbox\": box(page, value.rect),"
+      ]
+    ],
+    [
+      224,
+      225,
+      [
+        "                        \"column_bbox\": box(page, combine(heads).rect),"
+      ]
+    ],
+    [
+      227,
+      228,
+      [
+        "                            {\"text\": w.text, \"bbox\": box(page, w.rect)} for w in heads"
+      ]
+    ],
+    [
+      239,
+      244,
+      [
+        "    for candidate in sorted(regions(page), key=lambda g: g.distance):",
+        "        rect = pymupdf.Rect(candidate.area)"
+      ]
+    ],
+    [
+      249,
+      250,
+      [
+        "        cells, panel = _cells(page, candidate, mode)"
+      ]
+    ],
+    [
+      261,
+      262,
+      []
+    ],
+    [
+      264,
+      265,
+      [
+        "                \"caption_bbox\": box(page, candidate.title.rect),"
+      ]
+    ],
+    [
+      266,
+      267,
+      [
+        "                \"bbox\": box(page, candidate.area),"
+      ]
+    ],
+    [
+      268,
+      270,
+      [
+        "                \"note_bboxes\": [box(page, w.rect) for w in notes],",
+        "                \"panel_bboxes\": [box(page, w.rect) for w in candidate.sections],"
+      ]
+    ]
+  ],
+  "layout_regions.py": [
+    [
+      9,
+      11,
+      []
+    ],
+    [
+      18,
+      67,
+      []
+    ],
+    [
+      219,
+      220,
+      [
+        "def _rulings(page):"
+      ]
+    ],
+    [
+      222,
+      225,
+      [
+        "    for item in page.get_cdrawings():",
+        "        x0, y0, x1, y1 = item[\"rect\"]"
+      ]
+    ],
+    [
+      249,
+      251,
+      [
+        "def _candidates(page):",
+        "    tp = page.get_textpage(flags=pymupdf.TEXTFLAGS_WORDS)",
+        "    # Avoid enumerating potentially complex vector plots on pages without captions.",
+        "    if not re.search(r\"\\b(?:table|tab\\.)\\s+\", tp.extractText(), re.IGNORECASE):",
+        "        return"
+      ]
+    ],
+    [
+      257,
+      258,
+      [
+        "    groups, verticals = _rulings(page)"
+      ]
+    ],
+    [
+      265,
+      266,
+      [
+        "                (s.y0 for _, s in aligned if s.y0 > title.y1), default=page.rect.height"
+      ]
+    ],
+    [
+      275,
+      276,
+      [
+        "                if above and rules[0] < 0.08 * page.rect.height and len(rules) > 3:"
+      ]
+    ],
+    [
+      333,
+      335,
+      [
+        "def regions(page):",
+        "    candidates = list(_candidates(page))"
+      ]
+    ]
+  ]
+}

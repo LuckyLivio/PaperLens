@@ -1,0 +1,86 @@
+{
+  "geometry.py": [
+    [
+      125,
+      129,
+      []
+    ]
+  ],
+  "layout_regions.py": [
+    [
+      35,
+      42,
+      []
+    ],
+    [
+      70,
+      71,
+      [
+        "            rotated = page.get_textpage(",
+        "                flags=pymupdf.TEXTFLAGS_WORDS, clip=clip, matrix=matrix",
+        "            )",
+        "            yield Frame(page, rotated, matrix, ~matrix, clip.height, angle)"
+      ]
+    ],
+    [
+      154,
+      155,
+      [
+        "def _labels(tp, rotated):"
+      ]
+    ],
+    [
+      157,
+      158,
+      [
+        "    for block in tp.extractDICT()[\"blocks\"]:"
+      ]
+    ],
+    [
+      161,
+      166,
+      [
+        "            if line[\"dir\"][0] < 0.95:",
+        "                if text and abs(line[\"dir\"][1]) > 0.99:",
+        "                    rotated.append(Span(*line[\"bbox\"], text))"
+      ]
+    ],
+    [
+      168,
+      169,
+      [
+        "                item = Span(*line[\"bbox\"], text)"
+      ]
+    ],
+    [
+      258,
+      259,
+      [
+        "    refs = _labels(tp, rotated)"
+      ]
+    ],
+    [
+      262,
+      263,
+      [
+        "    words = [Span(*w[:5]) for w in tp.extractWORDS() if w[4].strip()]"
+      ]
+    ]
+  ],
+  "layout_values.py": [
+    [
+      15,
+      16,
+      [
+        "    rf\"(?P<value>{_NUMBER})(?P<pre>%?)\""
+      ]
+    ],
+    [
+      88,
+      89,
+      [
+        "        match[\"marks\"],"
+      ]
+    ]
+  ]
+}
