@@ -1,0 +1,85 @@
+{
+  "data": "3b88a92aaf944f6072409d497bdedb6e6520f483febf3b5dc5aa3b1e9ffd8148",
+  "legacy": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+  "features": [
+    "qwen_cosine",
+    "bm25_minmax",
+    "query_term_coverage",
+    "query_paragraph_jaccard",
+    "qwen_relative_rank",
+    "qwen_gap_to_best",
+    "query_idf_coverage",
+    "v2b",
+    "v2b_z",
+    "qwen_z",
+    "bm25_z",
+    "qwen_rr",
+    "v2b_rr",
+    "bm25_rr",
+    "log_length",
+    "numeric_fraction",
+    "number_request",
+    "number_alignment",
+    "content_overlap",
+    "pair_overlap",
+    "named_overlap",
+    "relative_position",
+    "adjacent_cos",
+    "cosine_advantage",
+    "v2b_gap",
+    "bm25_gap",
+    "log_pool",
+    "cosine_spread",
+    "query_length",
+    "quote_overlap"
+  ],
+  "device": "cpu",
+  "code": {
+    "paperlens/rank_v26/features.py": "399d4c6ef1666abd450fd582dd1feb19e785e438563cfd2ae02069446f1abf50",
+    "paperlens/rank_v2/mining.py": "98394c6eb5cabaca89bc6344eb174909976e73940e550b9d5811456476dfa4ea",
+    "eval26/prepare.py": "61b58a98fc750d501bc8126f5ee0ff91269608b623191c0f1df092d40e100aaf"
+  },
+  "inputs": {
+    "train": {
+      "id": "train",
+      "papers": 823,
+      "queries": 2098,
+      "paragraphs": 44208,
+      "pairs": 115090,
+      "gold": 3588,
+      "protections": {
+        "negative_pairs": 111471,
+        "no_negatives": 0,
+        "downweighted_pool_observed_extractive_span": 155,
+        "excluded_ambiguous_evidence": 15,
+        "downweighted_pool_partial_evidence_overlap": 22,
+        "excluded_evidence_duplicate": 16
+      },
+      "seconds": 6.4497,
+      "features_sha256": "c984ca8d9a075bf51afbf53e2d4fa448d3bc2637ebb9103b4ffeb38b486fbe6f",
+      "ids_sha256": "3b70b12c0f35fff1016b86adbd967400f455d756a85141e72254ae0ffbd96d5b",
+      "source": {
+        "index.json": "78413b595e76c72439f6bc8cd9f630dbba1b580c73d9ceaf6a299ca4a266d1e8",
+        "paragraph_vectors.npy": "eae3e834de4f072bf0a37433bb083e9ec9924e42b739363e295de6cb19a3d900",
+        "query_vectors.npy": "5385c4ae85a078a74f2865339d00f2d484c04ee865d0b48cd3b155827228021b"
+      }
+    },
+    "validation": {
+      "id": "validation",
+      "papers": 276,
+      "queries": 888,
+      "paragraphs": 13145,
+      "pairs": 41861,
+      "gold": 1779,
+      "protections": {},
+      "seconds": 1.4808,
+      "features_sha256": "a8f6dcd09a19471170c24f927e87e71876bed0c7296c8b1d4b6ab2b808817f16",
+      "ids_sha256": "fa62e952e1046f6d452546ec121c05da49a8befdc5af670eb14b4774f169314c",
+      "source": {
+        "index.json": "7c91aa5e0f52f6b6f69fdedcfffb0bc45a2cbac4e49912522dee4218040bb2ac",
+        "paragraph_vectors.npy": "f4367a663e78c41d864c6c11bc4fae9e33d39c63d9a0bdf4c85b22ca01ebc9a6",
+        "query_vectors.npy": "bfd82a8fb15ea8b38f683fcb24309115afd1192756146d808db359511cd50846"
+      }
+    }
+  }
+}
