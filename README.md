@@ -6,7 +6,7 @@
 
 **2.2 新项目默认逐事实核验**。先从多篇原文选取独立证据，再分别改写并核对。改写不能通过时会明确显示原句或待补证。检查报告时请同时看来源、原句、实验条件和核验原因。新版本仍可能漏掉关键事实。勾选分项综述可切回 2.1 的分项写作，关闭综合写作可使用 2.0 摘录模式。
 
-[复现与技术说明](docs/AGENT22.md) · [开发诊断及 8B 对照](eval22/DEVELOPMENT.md) · [独立论文和许可](eval22/heldout/README.md) · [浏览器验收及失败记录](studio/acceptance-22/README.md)
+[2.2 正式结果与失败分析](eval22/RESULTS.md) · [复现与技术说明](docs/AGENT22.md) · [开发诊断及 8B 对照](eval22/DEVELOPMENT.md) · [独立论文和许可](eval22/heldout/README.md) · [浏览器验收及失败记录](studio/acceptance-22/README.md)
 
 ## 在已配置的 Windows 工作区启动
 
@@ -38,6 +38,10 @@ Invoke-RestMethod http://127.0.0.1:8770/api/health
 
 | 评测 | 实测 | 适用范围 |
 |---|---|---|
+| [2.2 独立留出](artifacts/agent22/heldout/report.md) | 2.1 完整 7/73，单次 10/73，2.2 默认 12/73，补检 11/73 | 48 篇、16 主题。整题差异未确认，配对 p=0.267，综述 0/16 |
+| [2.2 既有 60 题回归](artifacts/agent22/regression/report.md) | 12/60 到 17/60，生成内容有出处目标宏召回 12.33% 到 36% | 已知题，不算新留出 |
+| [2.2 摘要专家要求复核](eval22/SCHOLAR22_RESULTS.md) | 只计模型归纳 4/22，含摘录 6/22 | 五题均未全部达标，AI 复核 |
+| [2.2 增量](artifacts/agent22/increment.md) | 加回与热全量证据 12/12 一致，完整归纳 10/12 一致 | 12 道开发题，8,990 对 14,465 token |
 | [2.1 跨领域](artifacts/agent21/test/report.md) | 原排序摘录 3/60，单次 RAG 11/60，固定 11/60，完整 12/60 | 45 篇、565 段。自动条件完成，含 10 道缺证题。完整与固定 p=1 |
 | [2.1 增量](artifacts/agent21/test/incremental.csv) | 10/10 文本、状态和引文一致，8,348 → 6,863 token | 加回来源，10 组仅 3 组节约生成 |
 | [2.1 分项写作复核](artifacts/agent21/review-challenge.json) | 带出处召回 29.63% → 45.37%，完整完成均为 1/12 | 新增 9 篇隔离论文，累计 token 为 4.28 倍 |

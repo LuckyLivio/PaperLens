@@ -1,5 +1,7 @@
 # PaperLens Agent 2.2 复试与复现说明
 
+[正式结果与失败分析](../eval22/RESULTS.md) · [新旧实测与配对区间](../artifacts/agent22/heldout/report.md) · [验收摘要](../artifacts/agent22/acceptance.json)
+
 ## 先跑工作台
 
 在已准备好的 Windows 环境执行 `.\start-agent.cmd`，打开 [工作台](http://127.0.0.1:8770/research/) 或 [原单篇阅读器](http://127.0.0.1:8770/)。首次安装沿用 [部署说明](AGENT-SETUP.md)，保留项目自己的训练、解析与 Agent 环境，按文档安装本地模型、PostgreSQL 与 pgvector。已有模型、数据和旧项目不会由版本更新重新训练或清空。可用 `.\stop-agent.ps1` 停服。
@@ -65,6 +67,8 @@ Remove-Item Env:\PAPERLENS_FACT_MODEL
 & $py -m eval22.report --input artifacts/agent22/heldout.jsonl.gz --questions eval22/heldout/questions.jsonl --reference fixed --out .local/agent22/recount
 & $py -m eval22.report --input artifacts/agent22/regression.jsonl.gz --questions general_eval/test.jsonl --reference fixed --out .local/agent22/regression-recount
 ~~~
+
+首次执行 `-m eval22.profile` 用开发题测独立空向量库、热模型和复用三种情况，已有同名输出时拒绝覆盖。`-m eval22.flow_report` 复算各阶段的目标得失，`-m eval22.secondary` 复算补充配对统计。重建匿名核查时依次执行 `-m eval22.prepare_audit` 与 `-m eval22.semantic_audit`，使用已冻结的人工智能判断文件，仅能复算记录，不能当作新审阅。上述命令均以项目 `$py` 运行。
 
 ## 回退
 
