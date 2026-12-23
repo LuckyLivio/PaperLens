@@ -45,6 +45,7 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
   expect(matrix.papers.slice().sort()).toEqual([...files.keys()].sort())
   expect(matrix.dimensions.length).toBeGreaterThan(0)
   expect(matrix.cells).toHaveLength(matrix.dimensions.length*matrix.papers.length)
+  if (p.synthesis) await expect(page.locator('article .synthesis')).toHaveText(p.synthesis)
   const facts=p.insights ?? []
   await expect(page.locator('.insight')).toHaveCount(facts.length)
   const leads=matrix.leads || []
@@ -96,6 +97,7 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
   await page.getByRole('button',{name:'查看证据矩阵'}).click()
   const table=page.getByRole('table',{name:'证据矩阵'})
   await expect(table).toBeVisible()
+  if (matrix.assessment) await expect(page.locator('.matrix .synthesis')).toHaveText(matrix.assessment)
   await expect(table.locator('td')).toHaveCount(matrix.cells.length)
   await expect(table.locator('thead .doc-title')).toHaveCount(files.size)
   await capture(page,name+'-matrix')
@@ -162,14 +164,23 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
   console.log(name,'cells',links.length,'model',facts.filter(f=>f.origin==='model').length,
     'extract',facts.filter(f=>f.origin==='extract').length,'PDFs opened',opened.size)
   expect.soft(opened.size,'Source PDFs reachable through matrix citations').toBe(files.size)
-  const saveMd=page.waitForEvent('download',{timeout:120_000})
-  await page.locator('.downloads summary').click()
-  await page.getByRole('button',{name:'Markdown',exact:true}).click()
-  const path=join(root,name+'.md')
-  await (await saveMd).saveAs(path)
-  const md=await readFile(path,'utf8')
+  for(const ext of ['md','csv','docx','pdf']) {
+    const receive=page.waitForEvent('download',{timeout:120_000})
+    await page.locator('.downloads summary').click()
+    const label=ext==='md'?'Markdown':ext.toUpperCase()
+    await page.getByRole('button',{name:label,exact:true}).click()
+    const file=await receive
+    const path=join(root,name+'.'+ext)
+    await file.saveAs(path)
+    expect.soft(file.suggestedFilename()).toBe('PaperLens-'+p.id.slice(0,8)+'.'+ext)
+    expect.soft((await readFile(path)).length,'Nonempty '+ext).toBeGreaterThan(0)
+    await expect(page.locator('.toast')).toHaveCount(0)
+  }
+  const md=await readFile(join(root,name+'.md'),'utf8')
   expect.soft(md).toContain('PaperLens Agent 2.3')
   expect.soft(md).toContain('证据矩阵')
+  expect.soft(md).toContain(p.run_id)
+  console.log(name,'downloaded Markdown, CSV, DOCX and PDF')
 }
 
 async function run(page:Page,name:string,topic:string,ids:string[],initial=false) {
@@ -211,7 +222,12 @@ test('three Gaussian splatting studies',async({page})=>{
 })
 
 test('video understanding with an unsupported shared condition',async({page})=>{
-  await create(page,'video',['li25cg','santos25a'])
+  const p=await create(page,'video',['li25cg','santos25a'])
+  const comparisons=p.papers.map(doc=>({
+    title:doc.title,sha256:doc.digest,cells:p.matrix!.cells.filter(c=>c.paper_id===doc.id),
+    claims:p.insights?.filter(item=>item.evidence_ids.some(eid=>p.evidence.some(e=>e.id===eid && e.paper_id===doc.id))),
+  }))
+  await save('video-conditions',{topic:p.topic,synthesis:p.synthesis,gaps:p.gaps,comparisons})
 })
 
 test('formal proof methods, incremental addition, archival citations',async({page})=>{
@@ -232,9 +248,15 @@ test('formal proof methods, incremental addition, archival citations',async({pag
   const reused=next.insights?.filter(i=>!i.changed && p.insights?.some(old=>old.id===i.id && old.version===i.version && old.text===i.text))
   const newId=next.papers.find(s=>!p.papers.some(old=>old.id===s.id))!.id
   const fresh=next.insights?.filter(i=>i.dependencies?.includes(newId))
-  await save('delta',{old:p.run_id,updated:next.run_id,unchanged,reused,fresh,previous:p.matrix,current:next.matrix})
+  const freshSupported=fresh?.filter(i=>i.status==='supported' && i.evidence_ids.some(eid=>
+    next.evidence.some(e=>e.id===eid && e.paper_id===newId)
+    && next.matrix!.cells.some(c=>c.paper_id===newId && c.claim_ids.includes(i.id) && c.evidence_ids.includes(eid))))
+  const lost=p.insights?.filter(old=>!next.insights?.some(i=>i.id===old.id))
+  await save('delta',{old:p.run_id,updated:next.run_id,unchanged,reused,fresh,freshSupported,lost,previous:p.matrix,current:next.matrix})
   console.log('Incremental unchanged sections',unchanged.length,'reused facts',reused?.length,'new paper facts',fresh?.length)
   expect.soft(fresh?.length ?? 0,'New paper used in synthesis').toBeGreaterThan(0)
+  expect.soft(freshSupported?.length ?? 0,'Verified new paper statement linked to its own matrix citation').toBeGreaterThan(0)
+  expect.soft(unchanged.length,'Preserve at least one unchanged original section').toBeGreaterThan(0)
   await page.getByRole('button',{name:'研究记忆'}).click()
   await page.locator('.record').filter({hasText:p.run_id}).getByRole('button',{name:'查看运行版本'}).click()
   await expect(page.locator('.archive .insight')).toHaveCount(p.insights!.length)

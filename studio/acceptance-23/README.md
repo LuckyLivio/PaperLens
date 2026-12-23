@@ -49,3 +49,17 @@ npm.cmd run test:e2e -- quality23.spec.ts
 ```
 
 Look under `.local/agent-browser/<PAPERLENS_E2E_RUN>/` for inputs, completed project JSON, citations, exported Markdown, screenshots and version deltas. The real PDFs are in `.local/quality23/`. Browser checks cover request flags, full project state, source digests, matrix coordinates, claim IDs, citation targets, PDF page and highlight bounds, archive and export. Timing measured here includes browser interaction and API waiting. No repeated trial is used to pick a best score.
+
+## Second-run checks
+
+Repeat the complete suite in a new directory after the source-coverage change. The papers, prompts, AI scoring criteria and denominators above stay fixed. Report every run, including failures. Use a separate compatibility replay and avoid editing existing projects. In addition to the original checks, capture the per-source video condition rows, lost facts, all reused sections and supported citations specific to the new paper. Save Markdown, PDF, DOCX and CSV downloads for **every** run. From the repository root after running the suite, keep the same environment variable for the following offline checks.
+
+```powershell
+.venv-agent/Scripts/python.exe -B -X utf8 studio/tests/audit_quality23.py $env:PAPERLENS_E2E_RUN
+.venv-agent/Scripts/python.exe -B -X utf8 studio/tests/verify_exports23.py $env:PAPERLENS_E2E_RUN
+.venv-agent/Scripts/python.exe -B -X utf8 -m pytest -q tests/test_agent_exports.py tests/test_agent_export23.py
+```
+
+The two verification scripts create `source-audit.json` and `export-checks.json` and refuse to overwrite earlier results. They do not create downloads. Markdown is read as UTF-8 and checked for headings. DOCX is opened with python-docx and the entire ZIP package is checked for CRC failures. PyMuPDF renders every PDF page and searches for the original IDs. These three formats must include the project, run, matrix, insight and matrix evidence IDs. CSV is parsed with strict quoting and checked against the saved cell dimensions, labels, statuses, leads, claim IDs and evidence-to-paper connections. These checks do not certify display in all office suites or the correctness of generated prose.
+
+During offline preparation, regenerating the saved first-run proof project with the pre-fix renderer exposed a missing table body and two missing evidence IDs after a page boundary. Other IDs containing `ff` could be extracted as the single ligature U+FB00. Commit `63f020a` uses [PyMuPDF Story](https://pymupdf.readthedocs.io/en/latest/classes/story-class.html) to fit each group of rows before drawing it and uses fixed-width ID text. The original proof export probe produced 3 pages. The same snapshot after repair produced 4, retaining the previously missing references. A CPU check of all four stored snapshots after repair found 43 of 43 tested searchable IDs in the regenerated PDFs. The actual browser downloads are checked separately.
