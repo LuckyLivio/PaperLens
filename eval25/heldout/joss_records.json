@@ -1,0 +1,204 @@
+{
+  "08936": {
+    "title": "Qualpal: Qualitative Color Palettes for Everyone",
+    "authors": [
+      "Johan Larsson"
+    ],
+    "year": 2025,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=color",
+    "atom_sha256": "2309175810654f921604299b04a848f3118e64d14d50bc36722d68878501814a"
+  },
+  "07120": {
+    "title": "colorspace: A Python Toolbox for Manipulating and Assessing Colors and Palettes",
+    "authors": [
+      "Reto Stauffer",
+      "Achim Zeileis"
+    ],
+    "year": 2024,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=color",
+    "atom_sha256": "2309175810654f921604299b04a848f3118e64d14d50bc36722d68878501814a"
+  },
+  "00690": {
+    "title": "qualtRics: retrieve survey data using the Qualtrics API",
+    "authors": [
+      "Jasper Ginn"
+    ],
+    "year": 2018,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=survey",
+    "atom_sha256": "b8da27d8166efab21d8358bf03490edf436d06350d49b2719666ce228272f868"
+  },
+  "08382": {
+    "title": "baysc: An R package for Bayesian survey clustering",
+    "authors": [
+      "Stephanie M. Wu",
+      "Matthew R. Williams",
+      "Terrance D. Savitsky",
+      "Briana J.k. Stephenson"
+    ],
+    "year": 2026,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=survey",
+    "atom_sha256": "b8da27d8166efab21d8358bf03490edf436d06350d49b2719666ce228272f868"
+  },
+  "06181": {
+    "title": "dropout: an R Package for Addressing Dropouts, Missing Values, and Sectional Challenges in Survey Data Analysis",
+    "authors": [
+      "Hendrik Mann"
+    ],
+    "year": 2024,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=survey",
+    "atom_sha256": "b8da27d8166efab21d8358bf03490edf436d06350d49b2719666ce228272f868"
+  },
+  "04588": {
+    "title": "floodlight - A high-level, data-driven sports analytics framework",
+    "authors": [
+      "Dominik Raabe",
+      "Henrik Biermann",
+      "Manuel Bassek",
+      "Martin Wohlan",
+      "Rumena Komitova",
+      "Robert Rein",
+      "Tobias Kuppens Groot",
+      "Daniel Memmert"
+    ],
+    "year": 2022,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=sports",
+    "atom_sha256": "1d64ab95d20f62953e9d4f15615eeda0d8023a37d1acfd13499616404e1ee130"
+  },
+  "04362": {
+    "title": "Pose2Sim: An open-source Python package for multiview markerless kinematics",
+    "authors": [
+      "David Pagnon",
+      "Mathieu Domalain",
+      "Lionel Reveret"
+    ],
+    "year": 2022,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=sports",
+    "atom_sha256": "1d64ab95d20f62953e9d4f15615eeda0d8023a37d1acfd13499616404e1ee130"
+  },
+  "06849": {
+    "title": "Sports2D: Compute 2D human pose and angles from a video or a webcam",
+    "authors": [
+      "David Pagnon",
+      "HunMin Kim"
+    ],
+    "year": 2024,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=sports",
+    "atom_sha256": "1d64ab95d20f62953e9d4f15615eeda0d8023a37d1acfd13499616404e1ee130"
+  },
+  "04825": {
+    "title": "Hexatomic: An extensible, OS-independent platform for deep multi-layer linguistic annotation of corpora",
+    "authors": [
+      "Stephan Druskat",
+      "Thomas Krause",
+      "Clara Lachenmaier",
+      "Bastian Bunzeck"
+    ],
+    "year": 2023,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=linguistics",
+    "atom_sha256": "064aee6480b1fc29249073696d0931c9ad65f7733974310051270e3aaa26d21c"
+  },
+  "04140": {
+    "title": "Lexedata: A toolbox to edit CLDF lexical datasets",
+    "authors": [
+      "Gereon A. Kaiping",
+      "Melvin S. Steiger",
+      "Natalia Chousou-Polydouri"
+    ],
+    "year": 2022,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=linguistics",
+    "atom_sha256": "064aee6480b1fc29249073696d0931c9ad65f7733974310051270e3aaa26d21c"
+  },
+  "02989": {
+    "title": "pygamma-agreement: Gamma γ measure for inter/intra-annotator agreement in Python",
+    "authors": [
+      "Hadrien Titeux",
+      "Rachid Riad"
+    ],
+    "year": 2021,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=linguistics",
+    "atom_sha256": "064aee6480b1fc29249073696d0931c9ad65f7733974310051270e3aaa26d21c"
+  },
+  "03522": {
+    "title": "Taguette: open-source qualitative data analysis",
+    "authors": [
+      "Rémi Rampin",
+      "Vicky Rampin"
+    ],
+    "year": 2021,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=qualitative",
+    "atom_sha256": "71ae8a099ccb5aae7e5fcc7f36b5ac4944932f9dbd98a3eee512be66180585e8"
+  },
+  "02506": {
+    "title": "DearScholar: A mobile application to conduct qualitative and quantitative diary research",
+    "authors": [
+      "Peter M. Kruyen"
+    ],
+    "year": 2020,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=qualitative",
+    "atom_sha256": "71ae8a099ccb5aae7e5fcc7f36b5ac4944932f9dbd98a3eee512be66180585e8"
+  },
+  "05135": {
+    "title": "LaMa: a thematic labelling web application",
+    "authors": [
+      "Victoria Bogachenkova",
+      "Eduardo Costa Martins",
+      "Jarl Jansen",
+      "Ana-Maria Olteniceanu",
+      "Bartjan Henkemans",
+      "Chinno Lavin",
+      "Linh Nguyen",
+      "Thea Bradley",
+      "Veerle Fürst",
+      "Hossain Muhammad Muctadir",
+      "Mark van den Brand",
+      "Loek Cleophas",
+      "Alexander Serebrenik"
+    ],
+    "year": 2023,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=qualitative",
+    "atom_sha256": "71ae8a099ccb5aae7e5fcc7f36b5ac4944932f9dbd98a3eee512be66180585e8"
+  },
+  "05995": {
+    "title": "Jobflow: Computational Workflows Made Simple",
+    "authors": [
+      "Andrew S. Rosen",
+      "Max Gallant",
+      "Janine George",
+      "Janosh Riebesell",
+      "Hrushikesh Sahasrabuddhe",
+      "Jimmy-Xuan Shen",
+      "Mingjian Wen",
+      "Matthew L. Evans",
+      "Guido Petretto",
+      "David Waroquiers",
+      "Gian-Marco Rignanese",
+      "Kristin A. Persson",
+      "Anubhav Jain",
+      "Alex M. Ganose"
+    ],
+    "year": 2024,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=workflow",
+    "atom_sha256": "3887b0140466c3f6466e084ad0c91006d4c48d5532f0f2bc1c99b413051fec46"
+  },
+  "03274": {
+    "title": "funsies: A minimalist, distributed and dynamic workflow engine",
+    "authors": [
+      "Cyrille Lavigne",
+      "Alán Aspuru-Guzik"
+    ],
+    "year": 2021,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=workflow",
+    "atom_sha256": "3887b0140466c3f6466e084ad0c91006d4c48d5532f0f2bc1c99b413051fec46"
+  },
+  "00737": {
+    "title": "Cylc: A Workflow Engine for Cycling Systems",
+    "authors": [
+      "Hilary J. Oliver",
+      "Matthew Shin",
+      "Oliver Sanders"
+    ],
+    "year": 2018,
+    "atom": "https://joss.theoj.org/papers/search.atom?q=workflow",
+    "atom_sha256": "3887b0140466c3f6466e084ad0c91006d4c48d5532f0f2bc1c99b413051fec46"
+  }
+}

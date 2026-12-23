@@ -1,0 +1,97 @@
+{
+  "anchors": {
+    "appendix": 18,
+    "body": 164
+  },
+  "at_least_20_pages": 8,
+  "blocks": {
+    "abstract": 39,
+    "appendix": 1086,
+    "body": 2016
+  },
+  "body_at_least_100_chars": 3073,
+  "clusters": {
+    "color": 5,
+    "curvature": 4,
+    "linguistics": 5,
+    "multitask": 5,
+    "outliers": 5,
+    "payoffs": 4,
+    "qualitative": 4,
+    "selection": 5,
+    "spiking": 4,
+    "sports": 5,
+    "survey": 4,
+    "symbolic": 5,
+    "weak_labels": 5,
+    "workflow": 5
+  },
+  "external_sha256": {
+    "eval22/heldout/audit.py": "d2cf2826feb0c5dc8ad088c9d12b384f2bde74f16add2da75758274171418073",
+    "eval22/sealed.py": "99a27de6a25b3b484416901b82d30d83f9d5f11a318f143c47f5f0695e2d901f",
+    "eval23/heldout/qasper_titles.sha256": "f458cea217326d6ac97a66b0f1900199e1e2e0809ba6b3e94df7facf47c6aecb",
+    "general_eval/metrics.py": "ab3ded274787be3e667a691d38718e03e193e5931ffb6d9d66bc4ba651daec15"
+  },
+  "kinds": {
+    "comparison": 14,
+    "conflict": 10,
+    "fact": 9,
+    "numeric": 9,
+    "survey": 14,
+    "unanswerable": 9
+  },
+  "max_pages": 38,
+  "pages": 430,
+  "papers": 34,
+  "papers_per_question": {
+    "0": 9,
+    "2": 50,
+    "3": 6
+  },
+  "publications": {
+    "AISTATS 2023, PMLR 206": 4,
+    "ICML 2023, PMLR 202": 12,
+    "Journal of Open Source Software": 17,
+    "UAI 2023, PMLR 216": 1
+  },
+  "questions": 65,
+  "separation": {
+    "overlap": 0,
+    "previous_cross_paper_prompts": 381,
+    "previous_titles": 399,
+    "qasper_titles": 1585
+  },
+  "sha256": {
+    "NOTICES.md": "6a93f6f7a159d28842902d5849da07202cab1bb5b2cf356a54c0d38453b059fd",
+    "README.md": "61bc7cdff12a7aabe499d0a59a37811c935a4623341e3dda3cbb6c38ef8b7fd2",
+    "SOURCES.md": "74554a11bdb14a6f2948a403f2c970b1d11c65da120ce4abcb91d0998c755960",
+    "annotations.txt": "4dd8b0654d24d2a5830106506cda5fe3967e9c862744f7d026b8d5ca27d83ace",
+    "audit.py": "51a0f41d3083e6d3d4df107a8fd56de02e1ba296865b698c0cb5fec0ab764bf0",
+    "extract.py": "26c8f6ef81eb07c97f6a8b868d092e96e4ccdf2b7a16c79176e8140cf9f737ea",
+    "joss_records.json": "d807aa1f62608d53959f9ffc5ac498b0bd36df57802257c55fb729dfd6167ab4",
+    "locators.jsonl": "53fe69699c67f0d2010833569333d39981fc5eadfac148c458ce97d3cb3c06d4",
+    "papers.jsonl": "0485a1f109754d0d799ca8b1d9f2858018b77e03d9013426cc948ae9ebd35a5f",
+    "questions.jsonl": "e56b85c48da8094c1b2212ba46452ab3a2b7fbef2416fe60f51eb2405bf01d65",
+    "sources.py": "fb4e1ceea4e3b2a6c20755e016a5c4ef62e9398ef5b1aed62315ef57a5a804cf",
+    "verify_oracle.py": "b89726698fe2648317210b840674865c20e8d7809bbb5cd9ae85ab1453a2510e"
+  },
+  "table_cell_anchors": 28,
+  "targets_per_question": {
+    "0": 9,
+    "2": 10,
+    "3": 22,
+    "4": 24
+  },
+  "text_pages": 371,
+  "unique_blocks_cited": 119,
+  "years": {
+    "2018": 2,
+    "2020": 1,
+    "2021": 3,
+    "2022": 3,
+    "2023": 19,
+    "2024": 4,
+    "2025": 1,
+    "2026": 1
+  }
+}
