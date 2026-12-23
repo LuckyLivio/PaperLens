@@ -1,0 +1,194 @@
+{
+  "04757": {
+    "year": 2022,
+    "title": "PYroMat: A Python package for thermodynamic properties",
+    "authors": [
+      "Christopher Martin",
+      "Joseph Ranalli",
+      "Jacob Moore"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=thermodynamics",
+    "sha256": "da81f1ccd3ac70db119ada080435860e5dc7a5116e836ce0966cd646f4738608"
+  },
+  "00710": {
+    "year": 2018,
+    "title": "MCycle: A Python package for 1D sizing and analysis of thermodynamic power cycles",
+    "authors": [
+      "Momar G-o Hughes"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=thermodynamics",
+    "sha256": "da81f1ccd3ac70db119ada080435860e5dc7a5116e836ce0966cd646f4738608"
+  },
+  "01137": {
+    "year": 2019,
+    "title": "PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air",
+    "authors": [
+      "D. Meyer",
+      "D. Thevenard"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=thermodynamics",
+    "sha256": "da81f1ccd3ac70db119ada080435860e5dc7a5116e836ce0966cd646f4738608"
+  },
+  "03861": {
+    "year": 2022,
+    "title": "AixCaliBuHA: Automated calibration of building and HVAC systems",
+    "authors": [
+      "Fabian Wüllhorst",
+      "Thomas Storek",
+      "Philipp Mehrfeld",
+      "Dirk Müller"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=buildings",
+    "sha256": "adca6f7626805f8c2f1d34ae3a9ffb2714076b040995233cfd318ff12a069da7"
+  },
+  "04876": {
+    "year": 2023,
+    "title": "Copper: a performance curve generator for building energy simulation",
+    "authors": [
+      "Jérémy Lerond",
+      "Aowabin Rahman",
+      "Jian Zhang",
+      "Michael Rosenberg"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=buildings",
+    "sha256": "adca6f7626805f8c2f1d34ae3a9ffb2714076b040995233cfd318ff12a069da7"
+  },
+  "07657": {
+    "year": 2025,
+    "title": "Districtgenerator: Generating building-specific load profiles for residential districts.",
+    "authors": [
+      "Sarah Henn",
+      "Joel David Schölzel",
+      "Tobias Beckhölter",
+      "Carla Wüller",
+      "Rawad Hamze",
+      "Dirk Müller"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=buildings",
+    "sha256": "adca6f7626805f8c2f1d34ae3a9ffb2714076b040995233cfd318ff12a069da7"
+  },
+  "04024": {
+    "year": 2022,
+    "title": "PiSCAT: A Python Package for Interferometric Scattering Microscopy",
+    "authors": [
+      "Houman Mirzaalian Dastjerdi",
+      "Reza Gholami Mahmoodabadi",
+      "Matthias Bär",
+      "Vahid Sandoghdar",
+      "Harald Köstler"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=microscopy",
+    "sha256": "39331ebdec7c88c34161b7b47320d380688d07b0abbbac9b3790dd261ac897b3"
+  },
+  "07125": {
+    "year": 2024,
+    "title": "BrightEyes-MCS: a control software for multichannel scanning microscopy",
+    "authors": [
+      "Mattia Donato",
+      "Eli Slenders",
+      "Alessandro Zunino",
+      "Luca Bega",
+      "Giuseppe Vicidomini"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=microscopy",
+    "sha256": "39331ebdec7c88c34161b7b47320d380688d07b0abbbac9b3790dd261ac897b3"
+  },
+  "04644": {
+    "year": 2022,
+    "title": "SpmImage Tycoon: Organize and analyze scanning probe microscopy data",
+    "authors": [
+      "Alexander Riss"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=microscopy",
+    "sha256": "39331ebdec7c88c34161b7b47320d380688d07b0abbbac9b3790dd261ac897b3"
+  },
+  "04389": {
+    "year": 2022,
+    "title": "Mechkit: A continuum mechanics toolkit in Python",
+    "authors": [
+      "Julian Karl Bauer",
+      "Philipp Lothar Kinon",
+      "Jonas Hund",
+      "Lisa Latussek",
+      "Nils Meyer",
+      "Thomas Böhlke"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=mechanics",
+    "sha256": "291c988e48e10867ffcb0bb1349109171a3d6f82f1e7c6d83994e7f77bc3d04d"
+  },
+  "09160": {
+    "year": 2025,
+    "title": "FElupe: Finite element analysis for continuum mechanics of solid bodies",
+    "authors": [
+      "Andreas Dutzler",
+      "Martin Leitner"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=mechanics",
+    "sha256": "291c988e48e10867ffcb0bb1349109171a3d6f82f1e7c6d83994e7f77bc3d04d"
+  },
+  "08388": {
+    "year": 2026,
+    "title": "Ratel: Performance portable solid mechanics with libCEED and PETSc",
+    "authors": [
+      "Zachary R. Atkins",
+      "Jed Brown",
+      "Fabio Di Gioacchino",
+      "Layla Ghaffari",
+      "Zachariah T. Irwin",
+      "Rezgar Shakeri",
+      "Karen Stengel",
+      "Jeremy L. Thompson"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=mechanics",
+    "sha256": "291c988e48e10867ffcb0bb1349109171a3d6f82f1e7c6d83994e7f77bc3d04d"
+  },
+  "01700": {
+    "year": 2019,
+    "title": "RHEOS.jl -- A Julia Package for Rheology Data Analysis",
+    "authors": [
+      "Jonathan Louis Kaplan",
+      "Alessandra Bonfanti",
+      "Alexandre J. Kabla"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=rheology",
+    "sha256": "35675aedcaee4f4da03d96d6c50d8a5c66de92cd040dede1d65000451522c530"
+  },
+  "08753": {
+    "year": 2026,
+    "title": "hermes-rheo: An open-source Python package for rheological data analysis",
+    "authors": [
+      "Alessandro Perego",
+      "Matthew J.l. Mills",
+      "Damien C. Vadillo"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=rheology",
+    "sha256": "35675aedcaee4f4da03d96d6c50d8a5c66de92cd040dede1d65000451522c530"
+  },
+  "03900": {
+    "year": 2021,
+    "title": "cffr: Generate Citation File Format Metadata for R Packages",
+    "authors": [
+      "Diego Hernangómez"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=citation",
+    "sha256": "ef0812a0a1ecd6c2eb9701df0bacdd82af441254428f7419a82fc0a285d07365"
+  },
+  "00454": {
+    "year": 2017,
+    "title": "Generating CodeMeta Metadata for R Packages",
+    "authors": [
+      "Carl Boettiger"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=citation",
+    "sha256": "ef0812a0a1ecd6c2eb9701df0bacdd82af441254428f7419a82fc0a285d07365"
+  },
+  "04458": {
+    "year": 2022,
+    "title": "CiteLang: Modeling the Research Software Ecosystem",
+    "authors": [
+      "Vanessa Sochat"
+    ],
+    "source": "https://joss.theoj.org/papers/search.atom?q=citation",
+    "sha256": "ef0812a0a1ecd6c2eb9701df0bacdd82af441254428f7419a82fc0a285d07365"
+  }
+}
