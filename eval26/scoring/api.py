@@ -156,6 +156,10 @@ def raw_positions(target, targets, text):
             NEGATED.search(left)
             or SPREAD.search(left)
             or conflicting_labels(target, targets, content, value)
+            or (
+                target.axis_check
+                and target.axis_check.contradicts(left, content[value.end :])
+            )
         ):
             continue
         results.append(value)

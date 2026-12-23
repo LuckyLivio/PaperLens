@@ -1,10 +1,11 @@
 """Paired fault injection for the citation and answer proxies. Public development sources only."""
 
-import argparse
 import hashlib
 import json
 import re
 from collections import defaultdict
+from copy import copy
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
@@ -296,62 +297,47 @@ def summary(records):
     return output
 
 
+def preceding(engine):
+    """Disable only the new veto. The full pre-change snapshot is immutable."""
+    previous = copy(engine)
+    previous.labels = {
+        key: [replace(t, axis_check=None) for t in refs]
+        for key, refs in engine.labels.items()
+    }
+    return previous
+
+
+def verify(records, skipped):
+    result = json.loads((HERE / "summary.json").read_text(encoding="utf8"))
+    expected = (HERE / "cases.jsonl").read_text(encoding="utf8")
+    lines = "".join(encode(r) + "\n" for r in records)
+    if (
+        lines != expected
+        or sha(lines.encode()) != result["case_sha256"]
+        or len(records) != result["pairs"]
+        or skipped != result["skipped"]
+        or summary(records) != result["groups"]
+    ):
+        raise ValueError("Baseline probes differ from the committed snapshot")
+    return result
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--create",
-        action="store_true",
-        help="Save initial expected results, refusing to overwrite.",
-    )
-    args = parser.parse_args()
     engine, paths = scoring_inputs()
     rows, mapping = source_controls(engine, paths)
     skipped = []
     with patch.object(old, "source", lambda split: engine.pool.corpus):
-        records = list(probes(engine, mapping, rows, skipped))
-    lines = "".join(encode(r) + "\n" for r in records)
-    files = [
-        "eval26/scoring/api.py",
-        "eval26/scoring/source.py",
-        "eval26/scoring/numbers.py",
-        "eval26/scoring/check_dev.py",
-        "general_eval/metrics.py",
-        "research/accuracy/sources.py",
-        "research/accuracy/geometry.py",
-        "eval26/scoring/validation/stress.py",
-    ] + [
-        f"eval{v}/dev/{k}.jsonl"
-        for v in ("24", "25", "26")
-        for k in ("questions", "locators", "papers")
+        records = list(probes(preceding(engine), mapping, rows, skipped))
+    result = verify(records, skipped)
+    changed = [
+        path
+        for path, prior in result["sha256"].items()
+        if sha((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) != prior
     ]
-    result = {
-        "name": "26-SCORE-FAULT01",
-        "domain": "public development only",
-        "inference": False,
-        "case_order": ["legacy", "strict"],
-        "pairs": len(records),
-        "skipped": skipped,
-        "sha256": {
-            f: sha((ROOT / f).read_bytes().replace(b"\r\n", b"\n")) for f in files
-        },
-        "case_sha256": sha(lines.encode()),
-        "groups": summary(records),
-    }
-    results = {
-        "cases.jsonl": lines,
-        "summary.json": json.dumps(result, indent=2, sort_keys=True) + "\n",
-    }
-    if args.create and any((HERE / name).exists() for name in results):
-        raise FileExistsError("Validation snapshot already present")
-    for name, text in results.items():
-        path = HERE / name
-        if args.create:
-            with path.open("x", encoding="utf8", newline="\n") as out:
-                out.write(text)
-        elif path.read_text(encoding="utf8") != text:
-            raise ValueError(
-                f"Development probe outputs or input digest changed: {name}"
-            )
+    print(
+        "Verified the 0c01648 behavior. Changed source files since that commit:",
+        changed,
+    )
     for key, g in result["groups"].items():
         print(
             key,

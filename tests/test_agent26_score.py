@@ -422,3 +422,82 @@ def test_integrity_check_recomputes_instead_of_trusting_reference():
                 validate_calculation(
                     c | {"operands": ["100000", *c["operands"][1:]]}, q["refs"]
                 )
+
+
+def independent_headers():
+    """A made-up PDF word fixture. No workbench table or inferred metadata."""
+    from eval26.scoring.axes import Word
+
+    words = []
+
+    def line(height, group, start, stride, values):
+        for i, token in enumerate(values.split()):
+            left = start + i * stride
+            words.append(Word(left, height, left + 10, height + 8, token, group))
+
+    line(0, 0, 55, 60, "Score Latency")
+    line(10, 0, 10, 30, "Trial 0.1 0.2 0.1 0.2")
+    line(20, 1, 10, 30, "Alpha 11 13 17 19")
+    line(30, 1, 10, 30, "Beta 21 23 27 29")
+    line(40, 1, 10, 30, "Gamma 31 13 37 39")
+    indices = [7, 9, 4, 0]
+    loc = {
+        "word_indices": indices,
+        "table_words_xy": [[words[i].text, words[i].x0, words[i].y0] for i in indices],
+        "cell_bbox": [70, 20, 80, 28],
+    }
+    return words, loc, {"answer": "13"}
+
+
+@pytest.mark.parametrize(
+    "left,right,contradiction",
+    [
+        ("alpha under score / 0.1 at ", "", True),
+        ("在 latency / 0.2 条件下，alpha 的值为 ", "", True),
+        ("the value was ", " for beta on score / 0.2.", True),
+        ("表中数值 ", " 对应 beta 的 score / 0.2。", True),
+        ("alpha under score / 0.2 at ", "", False),
+        ("evaluated at the specified rate ", "", False),
+        ("the statistic was ", " for alpha under score / 0.2.", False),
+        ("the statistic was ", ", beta under score / 0.2 was 23.", False),
+        ("gamma under score / 0.2 at ", "", False),
+        ("unlike alpha, beta under score / 0.2 at ", "", False),
+        ("zeta under score / 0.2 at ", "", False),
+        ("beta under the test setting returned ", "", False),
+    ],
+)
+def test_independent_word_scope(left, right, contradiction):
+    from eval26.scoring.axes import index
+
+    binding = index(*independent_headers())
+    assert binding and binding.contradicts(left, right) is contradiction
+
+
+@pytest.mark.parametrize(
+    "flaw", ["label", "word_index", "raw_cell", "target", "geometry"]
+)
+def test_unconfirmed_layout_does_not_introduce_new_veto(flaw):
+    from dataclasses import replace
+
+    from eval26.scoring.axes import index
+
+    words, loc, ref = independent_headers()
+    if flaw == "label":
+        loc["table_words_xy"][2][0] = "0.9"
+    elif flaw == "word_index":
+        loc["word_indices"][0] = 1000
+    elif flaw == "raw_cell":
+        loc["cell_bbox"] = [100, 20, 110, 28]
+    elif flaw == "target":
+        ref["answer"] = "99"
+    else:
+        words[7] = replace(words[7], block=9)
+    assert index(words, loc, ref) is None
+
+
+def test_no_variant_uses_an_unmarked_axis(data):
+    engine, _ = data
+    checks = [
+        t.axis_check for targets in engine.labels.values() for t in targets if t.cell
+    ]
+    assert len(checks) == 34 and all(checks)

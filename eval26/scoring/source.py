@@ -8,6 +8,7 @@ from pathlib import Path
 
 from general_eval.metrics import has, norm
 
+from . import axes
 from .numbers import amounts, clean, identifier, measure, scalar
 
 
@@ -50,6 +51,7 @@ class Page:
     height: float
     rotation: tuple
     blocks: tuple
+    words: tuple = ()
 
     def box(self, b):
         import pymupdf
@@ -79,14 +81,20 @@ def with_geometry(papers, pdf_by_id):
                 if len(doc) != paper["pages"]:
                     raise ValueError(f"Page count mismatch for {pid}")
                 for page in doc:
-                    blocks = tuple(
-                        (tuple(b[:4]), folded(b[4])) for b in page.get_text("blocks")
-                    )
+                    raw = page.get_text("blocks")
+                    blocks = tuple((tuple(b[:4]), folded(b[4])) for b in raw)
+                    words = ()
+                    if any(
+                        re.search(r"(?i)\b(?:table|tab\.?)\s*[a-z]?\d+", b[4])
+                        for b in raw
+                    ):
+                        words = tuple(axes.Word(*w[:6]) for w in page.get_text("words"))
                     pages[page.number + 1] = Page(
                         page.rect.width,
                         page.rect.height,
                         tuple(page.rotation_matrix),
                         blocks,
+                        words,
                     )
             cache[pid] = digest, pages
         prior, pages = cache[pid]
@@ -203,6 +211,7 @@ class Target:
     column: str
     cell: tuple | None
     boxes: tuple
+    axis_check: axes.AxisCheck | None = None
 
     @classmethod
     def from_label(cls, ref, loc, paper):
@@ -216,7 +225,10 @@ class Target:
                 boxes = [page.box(b) for b in loc["source_boxes"]]
             elif "pdf_block" in loc and 0 <= loc["pdf_block"] < len(page.blocks):
                 boxes = [page.box(page.blocks[loc["pdf_block"]][0])]
-        return cls(ref, loc, page, row, column, cell if page else None, tuple(boxes))
+        check = axes.index(page.words, loc, ref) if cell and page else None
+        return cls(
+            ref, loc, page, row, column, cell if page else None, tuple(boxes), check
+        )
 
     def text_hit(self, e, body):
         quote = folded(self.ref["quote"])
