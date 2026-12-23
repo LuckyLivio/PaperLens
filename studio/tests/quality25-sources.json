@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tiwari25b",
+    "title": "QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache",
+    "authors": "Rishabh Tiwari, Haocheng Xi, Aditya Tomar, Coleman Richard Charles Hooper, Sehoon Kim, Maxwell Horton, Mahyar Najibi, Michael W. Mahoney, Kurt Keutzer, Amir Gholami",
+    "source": "https://proceedings.mlr.press/v267/tiwari25b.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/tiwari25b/tiwari25b.pdf",
+    "sha256": "bd03fa0774367f71341711f797546bd44002d2325e5db465afa7fcf818400573",
+    "pages": 19,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "chen25s",
+    "title": "RAPID: Long-Context Inference with Retrieval-Augmented Speculative Decoding",
+    "authors": "Guanzheng Chen, Qilong Feng, Jinjie Ni, Xin Li, Michael Qizhe Shieh",
+    "source": "https://proceedings.mlr.press/v267/chen25s.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25s/chen25s.pdf",
+    "sha256": "ff39e9a605d8a90bf0fa7fb7db3f0ad2699d2443834839e6a01b48105f7e2098",
+    "pages": 15,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "hou25h",
+    "title": "BanditSpec: Adaptive Speculative Decoding via Bandit Algorithms",
+    "authors": "Yunlong Hou, Fengzhuo Zhang, Cunxiao Du, Xuan Zhang, Jiachun Pan, Tianyu Pang, Chao Du, Vincent Tan, Zhuoran Yang",
+    "source": "https://proceedings.mlr.press/v267/hou25h.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hou25h/hou25h.pdf",
+    "sha256": "8fd97746a13f171a876f2d6015f50e09128ef1030a7ddec1929a5201d19022ad",
+    "pages": 35,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "li25a",
+    "title": "One Diffusion Step to Real-World Super-Resolution via Flow Trajectory Distillation",
+    "authors": "Jianze Li, Jiezhang Cao, Yong Guo, Wenbo Li, Yulun Zhang",
+    "source": "https://proceedings.mlr.press/v267/li25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25a/li25a.pdf",
+    "sha256": "7e8d8dfbc5efe19fa415e2f51631376cb575627f0cc90a64ae5ca8ee8bb1f75c",
+    "pages": 10,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "qu25h",
+    "title": "Visual Autoregressive Modeling for Image Super-Resolution",
+    "authors": "Yunpeng Qu, Kun Yuan, Jinhua Hao, Kai Zhao, Qizhi Xie, Ming Sun, Chao Zhou",
+    "source": "https://proceedings.mlr.press/v267/qu25h.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/qu25h/qu25h.pdf",
+    "sha256": "1eba2e84e7f821087a473c2ddd30730f2e0cf57f8cb3a8f669ed1bf571daa4d2",
+    "pages": 23,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "galoaa25a",
+    "title": "More Than Meets the Eye: Enhancing Multi-Object Tracking Even with Prolonged Occlusions",
+    "authors": "Bishoy Galoaa, Somaieh Amraee, Sarah Ostadabbas",
+    "source": "https://proceedings.mlr.press/v267/galoaa25a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/galoaa25a/galoaa25a.pdf",
+    "sha256": "204d3313b40b21909ec123f3f2538720f7c4adccca743abef6e4464409e93a22",
+    "pages": 11,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "tang25p",
+    "title": "S2-Track: A Simple yet Strong Approach for End-to-End 3D Multi-Object Tracking",
+    "authors": "Tao Tang, Lijun Zhou, Pengkun Hao, Zihang He, Kalok Ho, Shuo Gu, Zhihui Hao, Haiyang Sun, Kun Zhan, Peng Jia, Xianpeng Lang, Xiaodan Liang",
+    "source": "https://proceedings.mlr.press/v267/tang25p.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/tang25p/tang25p.pdf",
+    "sha256": "a737bc6e6fc24ef849562db83ba8109cf8a69708494c22b2f7f25d96e14d629a",
+    "pages": 17,
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "zhao25e",
+    "title": "Efficient Motion Prompt Learning for Robust Visual Tracking",
+    "authors": "Jie Zhao, Xin Chen, Yongsheng Yuan, Michael Felsberg, Dong Wang, Huchuan Lu",
+    "source": "https://proceedings.mlr.press/v267/zhao25e.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhao25e/zhao25e.pdf",
+    "sha256": "f30c5fe53fa0d5c35b85fb9e80a1a805c2c7916baf4e5093d2a8a05d823ffe38",
+    "pages": 18,
+    "license": "CC BY 4.0"
+  }
+]

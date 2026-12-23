@@ -1,0 +1,28 @@
+[
+  {
+    "key": "survey",
+    "input": [
+      "tiwari25b",
+      "chen25s"
+    ],
+    "added": "hou25h",
+    "topic": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms."
+  },
+  {
+    "key": "premise",
+    "input": [
+      "li25a",
+      "qu25h"
+    ],
+    "topic": "Do FluxSR and VARSR both use a multi-step diffusion model as their main super-resolution generator at inference? Contrast the actual generation procedures, the role of distillation in FluxSR and the role of diffusion in VARSR."
+  },
+  {
+    "key": "tracking",
+    "input": [
+      "galoaa25a",
+      "tang25p",
+      "zhao25e"
+    ],
+    "topic": "From the experimental tables, give MOTA and FPS for MOTE in the zero-shot SportsMOT evaluation, AMOTA and MOTA for S2-Track-F with ViT-L on the nuScenes test set, and FPS for OSTrack with MPT at batch size 128. Keep the settings separate. Can these results establish a head-to-head ranking?"
+  }
+]
