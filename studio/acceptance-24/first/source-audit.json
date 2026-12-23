@@ -1,0 +1,1373 @@
+[
+  {
+    "case": "hypergraph",
+    "input": {
+      "topic": "Compare how SPHINX, HYGMA and SHARP-Distill use hypergraphs. How is structure learned or constructed, what information guides it, and how are other signals combined?",
+      "ids": [
+        "duta25a",
+        "liu25af",
+        "forouzandeh25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "ad612bf4b3084c849a73b566578244b2",
+    "run": "5e38bb3181004fd6ae529fe124169dba",
+    "status": "completed",
+    "project_sha256": "aa710c1c76fc21659433631818ba2d5d1d0dacf4b68f118b5599c92611ff3ba8",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 55539,
+      "budget": {
+        "calls": 7,
+        "tokens": 9569,
+        "elapsed": 50.266489199992066,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 35840,
+        "completion_tokens": 2728
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "43fc14a4a022352106919782",
+        "version": 1,
+        "text": "The authors introduce SPHINX, a model that learns to infer a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal, to facilitate higher-order processing even when a hypergraph structure is not available.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9898210763931274,
+        "passages": [
+          "To facilitate higher-order processing, even when a hypergraph structure is not available, we introduce SPHINX, a model that learns to infer a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal."
+        ],
+        "links": [
+          {
+            "id": "d60c97583c726e086221a9b6",
+            "source": "duta25a",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.240802,
+              0.443234,
+              0.615563
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5f66b724af3b80828532823e",
+        "version": 1,
+        "text": "The authors propose a framework that dynamically constructs and updates hypergraph structures through spectral clustering on agents’ state histories, enabling higher-order relationships to emerge naturally from agent interactions.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9926087260246277,
+        "passages": [
+          "The proposed framework dynamically constructs and updates hypergraph structures through spectral clustering on agents’ state histories, enabling higher-order relationships to emerge naturally from agent interactions."
+        ],
+        "links": [
+          {
+            "id": "948a156d985a42cc929a1277",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.122552,
+              0.269488,
+              0.443239,
+              0.674629
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "8f314e59536fdfa797251287",
+        "version": 1,
+        "text": "This paper proposes SHARP-Distill (Speedy Hypergraph And Review-based Personalised Distillation), a novel knowledge distillation approach based on the teacher-student framework that combines Hypergraph Neural Networks (HGNNs) with language models to enhance recommendation quality while significantly improving inference time.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源与原句，未验证推论",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "This paper proposes SHARP-Distill (Speedy Hypergraph And Review-based Personalised Distillation), a novel knowledge distillation approach based on the teacher-student framework that combines Hypergraph Neural Networks (HGNNs) with language models to enhance recommendation quality while significantly improving inference time."
+        ],
+        "links": [
+          {
+            "id": "1a84731450e85f23b303df61",
+            "source": "forouzandeh25a",
+            "page": 1,
+            "bbox": [
+              0.122552,
+              0.269953,
+              0.443099,
+              0.614831
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "060ca382a72bbafe027c38a6",
+        "version": 1,
+        "text": "The authors' SPHINX model learns sparse and intuitive hypergraph structures, alleviating the slot collapsing behavior.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9927331209182739,
+        "passages": [
+          "In contrast, our SPHINX model learns sparse and intuitive hypergraph structures, alleviating the slot collapsing behaviour."
+        ],
+        "links": [
+          {
+            "id": "8fdb04838ac3204c208575fc",
+            "source": "duta25a",
+            "page": 15,
+            "bbox": [
+              0.090588,
+              0.306913,
+              0.88756,
+              0.380111
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "3022cd936e70332e3041ea66",
+        "version": 1,
+        "text": "The authors propose HYGMA, a novel framework that leverages hypergraph networks to capture and adapt the complex relationships in multi-agent systems.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9941960573196411,
+        "passages": [
+          "To address these limitations, this paper proposes HYGMA (HYpergraph Grouping for Multi-Agent coordination), a novel framework that leverages hypergraph networks to capture and adapt the complex relationships in multi-agent systems."
+        ],
+        "links": [
+          {
+            "id": "af8d550103cee4dfbabbb8a3",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.563887,
+              0.887408,
+              0.893492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "44bf15e6738d047158c194ef",
+        "version": 1,
+        "text": "The authors propose SHARP-Distill, a knowledge distillation framework combining HGNNs and pre-trained language models for high-speed recommender systems.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9853003621101379,
+        "passages": [
+          "In this paper, we propose SHARP-Distill, a knowledge distillation framework combining HGNNs and pre-trained language models for high-speed recommender systems."
+        ],
+        "links": [
+          {
+            "id": "2b8804ad970cc602c990a22c",
+            "source": "forouzandeh25a",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.804097,
+              0.887411,
+              0.892119
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "e3acb8559e2baf444fc421b6",
+        "version": 1,
+        "text": "仍缺少对应证据 · what information guides it",
+        "origin": "gap",
+        "status": "insufficient",
+        "reason": "仍缺少对应证据 · what information guides it",
+        "changed": true,
+        "nli": null,
+        "passages": [],
+        "links": []
+      }
+    ],
+    "summary": "可对照方法与机制。",
+    "gaps": [
+      "仍缺少对应证据 · what information guides it"
+    ],
+    "strong": {
+      "info": "本地增强推理失败，已回退到 2.3 · ValueError",
+      "model": "Qwen3-1.7B",
+      "status": "fallback",
+      "attempt": {
+        "input": 6102,
+        "finish": "length",
+        "output": 2560,
+        "seconds": 19.312,
+        "decode_tps": 143.27620556233055,
+        "prompt_tps": 4235.182414067857,
+        "load_seconds": 6.844,
+        "reasoning_separated": true
+      },
+      "seconds": 33.37
+    },
+    "matrix": {
+      "id": "bf367b00a90081979d0b41f3",
+      "cells": [
+        {
+          "id": "d8529abf17f622d8dc4415c6",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [
+            "43fc14a4a022352106919782",
+            "060ca382a72bbafe027c38a6"
+          ],
+          "dimension": "method",
+          "fingerprint": "56c94d4ca0b0ece7400539c4",
+          "evidence_ids": [
+            "d60c97583c726e086221a9b6",
+            "8fdb04838ac3204c208575fc"
+          ]
+        },
+        {
+          "id": "37bec6c1fbb96066a1a0ee1b",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "5f66b724af3b80828532823e",
+            "3022cd936e70332e3041ea66"
+          ],
+          "dimension": "method",
+          "fingerprint": "6b79f5e0bb6adb78c7cfa335",
+          "evidence_ids": [
+            "948a156d985a42cc929a1277",
+            "af8d550103cee4dfbabbb8a3"
+          ]
+        },
+        {
+          "id": "0a1d1e3c523c37bc18fc7a53",
+          "reason": "仅核对来源与原句，未验证推论 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "c0b0fc839d9e34e91c26f81c",
+          "claim_ids": [
+            "8f314e59536fdfa797251287",
+            "44bf15e6738d047158c194ef"
+          ],
+          "dimension": "method",
+          "fingerprint": "a8051c460b054d91b7bfb7d7",
+          "evidence_ids": [
+            "1a84731450e85f23b303df61",
+            "2b8804ad970cc602c990a22c"
+          ]
+        }
+      ],
+      "leads": [
+        "43fc14a4a022352106919782",
+        "5f66b724af3b80828532823e",
+        "8f314e59536fdfa797251287"
+      ],
+      "alerts": [],
+      "papers": [
+        "8a4f042abfead3459d57d2c0",
+        "b1294a9478b044ee71ec391a",
+        "c0b0fc839d9e34e91c26f81c"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how SPHINX"
+        }
+      ],
+      "fingerprint": "dcb2ed06c37d227dc817a11a",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "03627db8f5260a24c8f05e35",
+        "version": 1
+      },
+      {
+        "id": "d72381ec0ce8def6c46f0115",
+        "version": 1
+      },
+      {
+        "id": "b293e14b3dedcbc7cd36fd81",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "duta25a": 25,
+      "liu25af": 25,
+      "forouzandeh25a": 30
+    },
+    "pdf_views": [
+      "duta25a",
+      "forouzandeh25a",
+      "liu25af"
+    ],
+    "md_sha256": "2161ef8e61f866f216eb491aa1abedfc03a2f48b61039014e36f1e02229908e3"
+  },
+  {
+    "case": "audio",
+    "input": {
+      "topic": "Do both audio generation systems rely only on text prompts? Contrast their conditioning inputs and describe how each method produces or controls sound at inference.",
+      "ids": [
+        "huang25ap",
+        "li25ai"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "49467766a83a45d38a339fa694a34c91",
+    "run": "c0cbd993d195490ebd6080016332446a",
+    "status": "completed",
+    "project_sha256": "ef3afc1eaf86829418a334de9609e97bbaafb3a4237fb28e551e3febb7a1a158",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 45898,
+      "budget": {
+        "calls": 6,
+        "tokens": 9500,
+        "elapsed": 42.02329549999922,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 35840,
+        "completion_tokens": 2686
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "871ccef09a97762465dc3496",
+        "version": 1,
+        "text": "We show audio generation results for our method and the baselines, each of which is conditioned on an image, text, or segmentation mask.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 原文可查，但语义支持未达到阈值",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "We show audio generation results for our method and the baselines, each of which is conditioned on an image, text, or segmentation mask."
+        ],
+        "links": [
+          {
+            "id": "fe22da7dd2872cba81c83448",
+            "source": "li25ai",
+            "page": 7,
+            "bbox": [
+              0.090003,
+              0.264709,
+              0.884706,
+              0.292594
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5213a29cc77f3875385bdc0f",
+        "version": 1,
+        "text": "The authors conducted a system-level comparison of various text-to-audio generation models, evaluating their performance on both objective and subjective metrics.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9782183766365051,
+        "passages": [
+          "System level comparison of various text-to-audio generation models and their performance on objective and subjective metrics."
+        ],
+        "links": [
+          {
+            "id": "1bbacd8bde03fb00c26fd9c5",
+            "source": "huang25ap",
+            "page": 6,
+            "bbox": [
+              0.089694,
+              0.096378,
+              0.887275,
+              0.204567
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "5f3d5b043174ab081a9451e1",
+        "version": 1,
+        "text": "The authors state that, given a text prompt tq describing the desired sound and a noise vector ε ∼N(0, I), the model iteratively denoises the latent variables over N steps to generate the corresponding audio.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9771476984024048,
+        "passages": [
+          "Specifically, given a text prompt tq describing the desired sound and a noise vector ε ∼N(0, I), the model iteratively denoises the latent variables over N steps to generate the corresponding audio."
+        ],
+        "links": [
+          {
+            "id": "d15ab8f36c2d086bd04de539",
+            "source": "li25ai",
+            "page": 3,
+            "bbox": [
+              0.090181,
+              0.610876,
+              0.475643,
+              0.744415
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "322757543abfbce6f30fc1f2",
+        "version": 1,
+        "text": "The authors report that text-to-audio generation synthesizes realistic sounds or music given a natural language prompt.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9816843867301941,
+        "passages": [
+          "Text-to-audio generation synthesizes realistic sounds or music given a natural language prompt."
+        ],
+        "links": [
+          {
+            "id": "479f46d48723f3e156d6b617",
+            "source": "huang25ap",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.285858,
+              0.44324,
+              0.675901
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "260b1675f9c8064e57cfbf6f",
+        "version": 1,
+        "text": "仍缺少对应证据 · Contrast their conditioning inputs / controls sound at inference",
+        "origin": "gap",
+        "status": "insufficient",
+        "reason": "仍缺少对应证据 · Contrast their conditioning inputs / controls sound at inference",
+        "changed": true,
+        "nli": null,
+        "passages": [],
+        "links": []
+      }
+    ],
+    "summary": "该前提有反证信号（P2 · p.7、P1 · p.6、P1 · p.1），不能直接采纳。请核对原文中的适用条件。可对照方法与机制。",
+    "gaps": [
+      "仍缺少对应证据 · Contrast their conditioning inputs / controls sound at inference"
+    ],
+    "strong": {
+      "info": "本地增强推理失败，已回退到 2.3 · ValueError",
+      "model": "Qwen3-1.7B",
+      "status": "fallback",
+      "attempt": {
+        "input": 6257,
+        "finish": "length",
+        "output": 2560,
+        "seconds": 19.531,
+        "decode_tps": 142.70343771968047,
+        "prompt_tps": 3922.630701591057,
+        "load_seconds": 8.375,
+        "reasoning_separated": true
+      },
+      "seconds": 34.28
+    },
+    "matrix": {
+      "id": "8cebb42934c97a2e67ccd763",
+      "cells": [
+        {
+          "id": "343b6ad6e56d71d1c4b1b74e",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "9ce2a258311afe29e7aee266",
+          "claim_ids": [
+            "5213a29cc77f3875385bdc0f"
+          ],
+          "dimension": "method",
+          "fingerprint": "69091048640ba2fd141f24c6",
+          "evidence_ids": [
+            "1bbacd8bde03fb00c26fd9c5"
+          ]
+        },
+        {
+          "id": "47f594339b935d4246326b47",
+          "reason": "仅核对来源，保留原文 · 原文可查，但语义支持未达到阈值 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "824e1a6441f825fbacb9410c",
+          "claim_ids": [
+            "871ccef09a97762465dc3496",
+            "5f3d5b043174ab081a9451e1"
+          ],
+          "dimension": "method",
+          "fingerprint": "145f541d7d0f6cc613b951da",
+          "evidence_ids": [
+            "fe22da7dd2872cba81c83448",
+            "d15ab8f36c2d086bd04de539"
+          ]
+        },
+        {
+          "id": "d74380181174987e7cbb3e8c",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "9ce2a258311afe29e7aee266",
+          "claim_ids": [
+            "322757543abfbce6f30fc1f2"
+          ],
+          "dimension": "finding",
+          "fingerprint": "9a4e8c846fb6724fe5fba6a4",
+          "evidence_ids": [
+            "479f46d48723f3e156d6b617"
+          ]
+        },
+        {
+          "id": "1357885953135bc342083e56",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "824e1a6441f825fbacb9410c",
+          "claim_ids": [],
+          "dimension": "finding",
+          "fingerprint": "2b7ef6a736012045b1644721",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "5f3d5b043174ab081a9451e1",
+        "5213a29cc77f3875385bdc0f"
+      ],
+      "alerts": [
+        {
+          "claim_id": "322757543abfbce6f30fc1f2",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "479f46d48723f3e156d6b617",
+          "contradiction": 0.9882
+        },
+        {
+          "claim_id": "871ccef09a97762465dc3496",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "fe22da7dd2872cba81c83448",
+          "contradiction": 0.9987
+        },
+        {
+          "claim_id": "5213a29cc77f3875385bdc0f",
+          "hypothesis": "both audio generation systems rely only on text prompts",
+          "evidence_id": "1bbacd8bde03fb00c26fd9c5",
+          "contradiction": 0.9982
+        }
+      ],
+      "papers": [
+        "9ce2a258311afe29e7aee266",
+        "824e1a6441f825fbacb9410c"
+      ],
+      "version": 1,
+      "assessment": "该前提有反证信号（P2 · p.7、P1 · p.6、P1 · p.1），不能直接采纳。请核对原文中的适用条件。可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Contrast their conditioning inputs and describe how each method produces or controls sound at inference."
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Do both audio generation systems rely only on text prompts? Contrast their conditioning inputs and describe how each method produces or controls sound at inference."
+        }
+      ],
+      "fingerprint": "664c99545b2a5b1fd25deb2e",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "af25e39871900432fffa67ca",
+        "version": 1
+      },
+      {
+        "id": "ced02febf2173eb3eb0f411c",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "huang25ap": 21,
+      "li25ai": 25
+    },
+    "pdf_views": [
+      "huang25ap",
+      "li25ai"
+    ],
+    "md_sha256": "5f3ababd0452a32ac4f633a416ce4f38cf04303529641b8b18e44af064133ef3"
+  },
+  {
+    "case": "continual",
+    "input": {
+      "topic": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions, and how does the mechanism work?",
+      "ids": [
+        "chen25bt",
+        "szatkowski25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "f7abc0dd07eb4b53b743b85f3250c346",
+    "run": "e054766ef26c47af8732cb22228f5295",
+    "status": "completed",
+    "project_sha256": "b2a79d0165c452bb026dd37ac81506816e677b8632999937e619f7d90a476dba",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "Qwen3-1.7B",
+    "timing": {
+      "durationMs": 90749,
+      "budget": {
+        "calls": 6,
+        "tokens": 9721,
+        "elapsed": 43.501309900002525,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 35840,
+        "completion_tokens": 2665
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "3f198a6cbd99ad52fb4afcb1",
+        "version": 1,
+        "text": "Various continual learning approaches have been proposed to mitigate the issue of catastrophic forgetting, broadly categorized into three types.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 改写省略了关键内容",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Various continual learning approaches have been proposed to mitigate the issue of catastrophic forgetting, broadly categorized into three types."
+        ],
+        "links": [
+          {
+            "id": "a473bc999f2344400874338a",
+            "source": "chen25bt",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.742351,
+              0.88741,
+              0.905885
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "55d8a537215cee2c9fbb00a4",
+        "version": 1,
+        "text": "Continual learning methods (Parisi et al., 2019; De Lange et al., 2021; Masana et al., 2022) can be broadly categorized into three types: regularizationbased, replay-based, and parameter-isolation methods.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": true,
+        "nli": null,
+        "passages": [
+          "Continual learning methods (Parisi et al., 2019; De Lange et al., 2021; Masana et al., 2022) can be broadly categorized into three types: regularizationbased, replay-based, and parameter-isolation methods."
+        ],
+        "links": [
+          {
+            "id": "51929d3d1d60237820156e1b",
+            "source": "szatkowski25a",
+            "page": 3,
+            "bbox": [
+              0.087887,
+              0.308869,
+              0.475791,
+              0.548112
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "02405bb2a38c7acd58b42e9f",
+        "version": 1,
+        "text": "The authors conduct comparative tests against different continual learning methods to demonstrate the effectiveness of their approach.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.9879267811775208,
+        "passages": [
+          "In order to demonstrate the effectiveness of our approach, we conduct comparative tests against different continual learning methods."
+        ],
+        "links": [
+          {
+            "id": "3e4d2455237d4ab6c3edc096",
+            "source": "chen25bt",
+            "page": 7,
+            "bbox": [
+              0.502353,
+              0.730354,
+              0.887556,
+              0.894086
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "8b4b7bf30904ede21000c0bf",
+        "version": 1,
+        "text": "The authors found that the gains in the exemplar-based approach are likely due to the network’s enhanced ability to retain knowledge during training, which aligns with their earlier findings in Section 3.1.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": true,
+        "nli": 0.98460453748703,
+        "passages": [
+          "The gains in the exemplar-based approach are likely due to the network’s enhanced ability to retain knowledge during training, which aligns with our earlier findings in Section 3.1."
+        ],
+        "links": [
+          {
+            "id": "bf2e8e888231f9134f910382",
+            "source": "szatkowski25a",
+            "page": 5,
+            "bbox": [
+              0.090003,
+              0.543084,
+              0.47565,
+              0.782014
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "976b1d25b752bee59ef11d03",
+        "version": 1,
+        "text": "仍缺少对应证据 · improve predictions",
+        "origin": "gap",
+        "status": "insufficient",
+        "reason": "仍缺少对应证据 · improve predictions",
+        "changed": true,
+        "nli": null,
+        "passages": [],
+        "links": []
+      }
+    ],
+    "summary": "可对照方法与机制、结果与量值。",
+    "gaps": [
+      "仍缺少对应证据 · improve predictions"
+    ],
+    "strong": {
+      "info": "本地增强推理失败，已回退到 2.3 · ValueError",
+      "model": "Qwen3-1.7B",
+      "status": "fallback",
+      "attempt": {
+        "input": 6472,
+        "finish": "length",
+        "output": 2560,
+        "seconds": 19.469,
+        "decode_tps": 143.39720588947287,
+        "prompt_tps": 3991.883006741545,
+        "load_seconds": 8.203,
+        "reasoning_separated": true
+      },
+      "seconds": 33.94
+    },
+    "matrix": {
+      "id": "95f99ce0279ca22e9fc11d12",
+      "cells": [
+        {
+          "id": "40396c3d7f998da889bb9a89",
+          "reason": "仅核对来源，保留原文 · 改写省略了关键内容 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "3f198a6cbd99ad52fb4afcb1",
+            "02405bb2a38c7acd58b42e9f"
+          ],
+          "dimension": "method",
+          "fingerprint": "087d9c352e222cab57b7f5a2",
+          "evidence_ids": [
+            "a473bc999f2344400874338a",
+            "3e4d2455237d4ab6c3edc096"
+          ]
+        },
+        {
+          "id": "31ff60b243b7863924a30949",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "55d8a537215cee2c9fbb00a4",
+            "8b4b7bf30904ede21000c0bf"
+          ],
+          "dimension": "method",
+          "fingerprint": "f781bf98218a8874912d7717",
+          "evidence_ids": [
+            "51929d3d1d60237820156e1b",
+            "bf2e8e888231f9134f910382"
+          ]
+        },
+        {
+          "id": "99dfd1269f0173bc45021096",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "02405bb2a38c7acd58b42e9f"
+          ],
+          "dimension": "result",
+          "fingerprint": "7549578544037b49047d8c6a",
+          "evidence_ids": [
+            "3e4d2455237d4ab6c3edc096"
+          ]
+        },
+        {
+          "id": "407b8e7f15dc50197fb1d5a8",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "8b4b7bf30904ede21000c0bf"
+          ],
+          "dimension": "result",
+          "fingerprint": "d453cf7e19e851ea70293a70",
+          "evidence_ids": [
+            "bf2e8e888231f9134f910382"
+          ]
+        }
+      ],
+      "leads": [
+        "02405bb2a38c7acd58b42e9f",
+        "8b4b7bf30904ede21000c0bf"
+      ],
+      "alerts": [],
+      "papers": [
+        "07751ed14aa8e3dcc3deb730",
+        "06603ed95731971b6b4a230c"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制、结果与量值。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        },
+        {
+          "id": "result",
+          "label": "结果与量值",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        }
+      ],
+      "fingerprint": "2edbb0dd839b6bbcf67c7db0",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "a659c7372237c61c7c675591",
+        "version": 1
+      },
+      {
+        "id": "c95c7fc4e32e3a895ca0761c",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "chen25bt": 25,
+      "szatkowski25a": 19
+    },
+    "pdf_views": [
+      "chen25bt",
+      "szatkowski25a"
+    ],
+    "md_sha256": "fc16779feb9cb9c83e0dc63a2a89658aff98b1135c801b51736b26023746e94a"
+  },
+  {
+    "case": "added",
+    "input": {
+      "topic": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions, and how does the mechanism work?",
+      "ids": [
+        "chen25bt",
+        "szatkowski25a",
+        "urettini25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "f7abc0dd07eb4b53b743b85f3250c346",
+    "run": "3d72bf19b56a4433a71057924755cefc",
+    "status": "completed",
+    "project_sha256": "44e10b9962a61c3585a899a1d4db14fd5336bff257e7308a96d85be6acb42769",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "原文与表格",
+    "timing": {
+      "durationMs": 36628,
+      "budget": {
+        "calls": 4,
+        "tokens": 9945,
+        "elapsed": 35.012066699997376,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 35840,
+        "completion_tokens": 2560
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "3f198a6cbd99ad52fb4afcb1",
+        "version": 1,
+        "text": "Various continual learning approaches have been proposed to mitigate the issue of catastrophic forgetting, broadly categorized into three types.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 改写省略了关键内容",
+        "changed": false,
+        "nli": null,
+        "passages": [
+          "Various continual learning approaches have been proposed to mitigate the issue of catastrophic forgetting, broadly categorized into three types."
+        ],
+        "links": [
+          {
+            "id": "a473bc999f2344400874338a",
+            "source": "chen25bt",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.742351,
+              0.88741,
+              0.905885
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "55d8a537215cee2c9fbb00a4",
+        "version": 1,
+        "text": "Continual learning methods (Parisi et al., 2019; De Lange et al., 2021; Masana et al., 2022) can be broadly categorized into three types: regularizationbased, replay-based, and parameter-isolation methods.",
+        "origin": "extract",
+        "status": "supported",
+        "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定",
+        "changed": false,
+        "nli": null,
+        "passages": [
+          "Continual learning methods (Parisi et al., 2019; De Lange et al., 2021; Masana et al., 2022) can be broadly categorized into three types: regularizationbased, replay-based, and parameter-isolation methods."
+        ],
+        "links": [
+          {
+            "id": "51929d3d1d60237820156e1b",
+            "source": "szatkowski25a",
+            "page": 3,
+            "bbox": [
+              0.087887,
+              0.308869,
+              0.475791,
+              0.548112
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "02405bb2a38c7acd58b42e9f",
+        "version": 1,
+        "text": "The authors conduct comparative tests against different continual learning methods to demonstrate the effectiveness of their approach.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": false,
+        "nli": 0.9879267811775208,
+        "passages": [
+          "In order to demonstrate the effectiveness of our approach, we conduct comparative tests against different continual learning methods."
+        ],
+        "links": [
+          {
+            "id": "3e4d2455237d4ab6c3edc096",
+            "source": "chen25bt",
+            "page": 7,
+            "bbox": [
+              0.502353,
+              0.730354,
+              0.887556,
+              0.894086
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "8b4b7bf30904ede21000c0bf",
+        "version": 1,
+        "text": "The authors found that the gains in the exemplar-based approach are likely due to the network’s enhanced ability to retain knowledge during training, which aligns with their earlier findings in Section 3.1.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "changed": false,
+        "nli": 0.98460453748703,
+        "passages": [
+          "The gains in the exemplar-based approach are likely due to the network’s enhanced ability to retain knowledge during training, which aligns with our earlier findings in Section 3.1."
+        ],
+        "links": [
+          {
+            "id": "bf2e8e888231f9134f910382",
+            "source": "szatkowski25a",
+            "page": 5,
+            "bbox": [
+              0.090003,
+              0.543084,
+              0.47565,
+              0.782014
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "976b1d25b752bee59ef11d03",
+        "version": 1,
+        "text": "仍缺少对应证据 · improve predictions",
+        "origin": "gap",
+        "status": "insufficient",
+        "reason": "仍缺少对应证据 · improve predictions",
+        "changed": true,
+        "nli": null,
+        "passages": [],
+        "links": []
+      }
+    ],
+    "summary": "可对照方法与机制、结果与量值。暂无直接依据的来源为P3。",
+    "gaps": [
+      "仍缺少对应证据 · improve predictions"
+    ],
+    "strong": {
+      "info": "本地增强推理失败，已回退到 2.3 · ValueError",
+      "model": "原文与表格",
+      "status": "fallback",
+      "attempt": {
+        "input": 7385,
+        "finish": "length",
+        "output": 2560,
+        "seconds": 20.031,
+        "decode_tps": 140.58594949190183,
+        "prompt_tps": 4045.001670582951,
+        "load_seconds": 8.156,
+        "reasoning_separated": true
+      },
+      "seconds": 29.94
+    },
+    "matrix": {
+      "id": "95f99ce0279ca22e9fc11d12",
+      "cells": [
+        {
+          "id": "40396c3d7f998da889bb9a89",
+          "reason": "仅核对来源，保留原文 · 改写省略了关键内容 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "3f198a6cbd99ad52fb4afcb1",
+            "02405bb2a38c7acd58b42e9f"
+          ],
+          "dimension": "method",
+          "fingerprint": "087d9c352e222cab57b7f5a2",
+          "evidence_ids": [
+            "a473bc999f2344400874338a",
+            "3e4d2455237d4ab6c3edc096"
+          ]
+        },
+        {
+          "id": "31ff60b243b7863924a30949",
+          "reason": "仅核对来源，保留原文 · 缺少原句的适用条件或限定 / 来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "55d8a537215cee2c9fbb00a4",
+            "8b4b7bf30904ede21000c0bf"
+          ],
+          "dimension": "method",
+          "fingerprint": "f781bf98218a8874912d7717",
+          "evidence_ids": [
+            "51929d3d1d60237820156e1b",
+            "bf2e8e888231f9134f910382"
+          ]
+        },
+        {
+          "id": "dd879ddde28dec9411728634",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "229525664627123d0f4fa24b",
+          "claim_ids": [],
+          "dimension": "method",
+          "fingerprint": "7200e669001c09aec7eee67b",
+          "evidence_ids": []
+        },
+        {
+          "id": "99dfd1269f0173bc45021096",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "07751ed14aa8e3dcc3deb730",
+          "claim_ids": [
+            "02405bb2a38c7acd58b42e9f"
+          ],
+          "dimension": "result",
+          "fingerprint": "7549578544037b49047d8c6a",
+          "evidence_ids": [
+            "3e4d2455237d4ab6c3edc096"
+          ]
+        },
+        {
+          "id": "407b8e7f15dc50197fb1d5a8",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "06603ed95731971b6b4a230c",
+          "claim_ids": [
+            "8b4b7bf30904ede21000c0bf"
+          ],
+          "dimension": "result",
+          "fingerprint": "d453cf7e19e851ea70293a70",
+          "evidence_ids": [
+            "bf2e8e888231f9134f910382"
+          ]
+        },
+        {
+          "id": "7e40d1adc37f91c39dce34d7",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "229525664627123d0f4fa24b",
+          "claim_ids": [],
+          "dimension": "result",
+          "fingerprint": "1c55ebe331cc26946815bff5",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "02405bb2a38c7acd58b42e9f",
+        "8b4b7bf30904ede21000c0bf"
+      ],
+      "alerts": [],
+      "papers": [
+        "07751ed14aa8e3dcc3deb730",
+        "06603ed95731971b6b4a230c",
+        "229525664627123d0f4fa24b"
+      ],
+      "version": 2,
+      "assessment": "可对照方法与机制、结果与量值。暂无直接依据的来源为P3。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        },
+        {
+          "id": "result",
+          "label": "结果与量值",
+          "query": "Compare these continual learning methods. What mechanism does each introduce to retain earlier knowledge or improve predictions"
+        }
+      ],
+      "fingerprint": "55dbd1c41479edafd0edad78",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "a659c7372237c61c7c675591",
+        "version": 1
+      },
+      {
+        "id": "c95c7fc4e32e3a895ca0761c",
+        "version": 1
+      },
+      {
+        "id": "8c68094981119159a37fed1e",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "chen25bt": 25,
+      "szatkowski25a": 19,
+      "urettini25a": 23
+    },
+    "pdf_views": [
+      "chen25bt",
+      "szatkowski25a"
+    ],
+    "md_sha256": "1c992cdfbc699ff76c80319211d95e72fc1e9dbda4ac99025b533c45bb9461aa"
+  }
+]

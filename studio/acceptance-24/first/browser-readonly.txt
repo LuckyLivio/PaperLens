@@ -1,0 +1,10 @@
+  ok 1 tests\compat.spec.ts:6:1 › new and legacy projects preserve distinct defaults (7ms)
+  ok 2 tests\compat.spec.ts:34:1 › review opt-in respects writing mode on desktop and mobile (1.1s)
+  ok 3 tests\compat.spec.ts:109:1 › read archived pre-synthesis project and its citations (469ms)
+  ok 4 tests\compat.spec.ts:146:1 › inspect saved synthesis and translation results without generating new output (1.2s)
+Checked 11 paper mappings without writes in project 850fcd5dfe1d4eb48f76c11fa5dfcf22
+  ok 5 tests\compat.spec.ts:204:1 › map generated paper letters to each insight in first-citation order (691ms)
+  ok 6 tests\compat.spec.ts:243:1 › reopen 2.2 without opting into matrix mode or changing a saved report (460ms)
+  ok 7 tests\compat.spec.ts:268:1 › read-only matrix layout and archived lead comparison (1.8s)
+  ok 8 tests\compat.spec.ts:330:1 › reopen enhanced reports, edited drafts and original evidence without writing (1.1s)
+  8 passed (7.5s)

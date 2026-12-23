@@ -1,0 +1,38 @@
+hypergraph project ad612bf4b3084c849a73b566578244b2 run 5e38bb3181004fd6ae529fe124169dba completed ms 55539 tokens 9569
+hypergraph cells 3 model 5 extract 1 PDFs opened 3
+hypergraph downloaded Markdown, CSV, DOCX and PDF
+  x  1 tests\quality24.spec.ts:8:1 › enhanced report compares three hypergraph methods (59.5s)
+audio project 49467766a83a45d38a339fa694a34c91 run c0cbd993d195490ebd6080016332446a completed ms 45898 tokens 9500
+audio cells 4 model 3 extract 1 PDFs opened 2
+audio downloaded Markdown, CSV, DOCX and PDF
+  x  2 tests\quality24.spec.ts:12:1 › enhanced report compares incompatible audio inputs (49.2s)
+continual project f7abc0dd07eb4b53b743b85f3250c346 run e054766ef26c47af8732cb22228f5295 completed ms 90749 tokens 9721
+continual cells 4 model 2 extract 2 PDFs opened 2
+continual downloaded Markdown, CSV, DOCX and PDF
+added project f7abc0dd07eb4b53b743b85f3250c346 run 3d72bf19b56a4433a71057924755cefc completed ms 36628 tokens 9945
+added cells 6 model 2 extract 2 PDFs opened 2
+added downloaded Markdown, CSV, DOCX and PDF
+Incremental unchanged sections 2 reused facts 4 new paper facts 0
+  x  3 tests\quality24.spec.ts:16:1 › enhanced report keeps prior evidence when adding a continual learning study (2.2m)
+    Error: 本地增强推理失败，已回退到 2.3 · ValueError
+    Expected: "ready"
+    Received: "fallback"
+    Error: 本地增强推理失败，已回退到 2.3 · ValueError
+    Expected: "ready"
+    Received: "fallback"
+    Error: 本地增强推理失败，已回退到 2.3 · ValueError
+    Expected: "ready"
+    Received: "fallback"
+    Error: 本地增强推理失败，已回退到 2.3 · ValueError
+    Expected: "ready"
+    Received: "fallback"
+    Error: Source PDFs reachable through matrix citations
+    Expected: 3
+    Received: 2
+    Error: New paper used in synthesis
+    Expected: > 0
+    Received:   0
+    Error: Verified new paper statement linked to its own matrix citation
+    Expected: > 0
+    Received:   0
+  3 failed
