@@ -56,7 +56,7 @@ def read_snapshot(url, state):
     from langgraph.checkpoint.postgres import PostgresSaver
 
     if state["settings"].get("matrix"):
-        from research.matrix_graph import workflow
+        from research.project_matrix import workflow
     else:
         from research.quality import workflow
 

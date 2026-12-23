@@ -8,7 +8,7 @@ from time import perf_counter
 
 from langgraph.checkpoint.postgres import PostgresSaver
 
-from . import matrix_graph, quality
+from . import project_matrix, quality
 from .engine import initial, workflow
 from .observability import emit
 from .review import prepare
@@ -77,7 +77,7 @@ class Jobs:
             with PostgresSaver.from_conn_string(self.store.url) as saver:
                 options = self.store.get(pid)["settings"]
                 enhanced = options.get("generative") and options.get("quality")
-                agent = matrix_graph if options.get("matrix") else quality
+                agent = project_matrix if options.get("matrix") else quality
                 build = agent.workflow if enhanced else workflow
                 app = build(saver, partial(self.store.index, pid))
                 while not self.closing.is_set():

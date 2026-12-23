@@ -327,7 +327,7 @@ def install(app):
                 )
                 result = {"insights": checked_items, "warnings": old.get("warnings", [])}
                 if old.get("matrix"):
-                    from .matrix_report import assess
+                    from .project_matrix import assess
 
                     result["alerts"] = await asyncio.to_thread(
                         assess,
