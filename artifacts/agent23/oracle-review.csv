@@ -1,0 +1,29 @@
+id,ref,paper,page,answer,final_auto,final_sources,final_ai,final_reason,oracle_status,oracle_target,decision,ai_verdict,oracle_reason
+dev23-01,0,kim20a,2,fairness–confusion tensor,0,3:p8:db234d0f,off_topic,图注谈分组和收敛，未给混淆矩阵按保护属性扩轴。,supported,yes,accept,ok,准确保留混淆矩阵增加保护属性轴。
+dev23-01,1,martinez20a,2,worst group conditional risk,0,2:p3:676b510a,off_topic,讨论等风险分类器表现，没给最小化最坏组风险的选择规则。,supported,yes,accept,ok,保留有效分类器、最差组条件风险和自适应损失优化。
+dev23-01,2,saha20c,1,correct responses,0,1:p2:32dc4c24 4:p1:462b4e36,off_topic,提及理解、情感和预测因素，没说按答对题数评分。,supported,yes,accept,ok,准确概括逐人累计答对数。
+dev23-02,0,kim20a,2,linear/quadratic functions,0,2:p9:b202d363,partial,第9页给出张量函数，但未说线性或二次形式。,supported,yes,accept,ok,保留多数概念和函数类型，插入 tensor 使精确短语不匹配。
+dev23-02,1,martinez20a,1,Pareto optimality,1,3:p1:d14f03ba,hit,第1页原句说明用帕累托最优定义有效分类器。,supported,yes,fallback,false_reject,保留群体风险权衡和帕累托判据，未发现系统所称的实验条件变化。
+dev23-03,0,kim20a,2,incompatibility,0,2:p8:b52294dc,partial,第8页已证明不总兼容，但未给原目标对数据和模型假设的限定。,supported,yes,accept,ok,保留不兼容及强假设限定。
+dev23-03,1,martinez20a,1,zero risk disparity,1,1:p1:5ef5e724,hit,原句保留弱势群体不直接获益时不强制零差距。,supported,yes,fallback,false_reject,完整保留不强制零风险差距的例外条件。
+dev23-05,0,bahri20a,1,intermediate representations,1,1:p1:07ec8852 4:p1:bce66deb,hit,明确初始模型的中间表示用于过滤可疑样本。,supported,yes,accept,ok,保留表示与过滤用途，省略预备模型的阶段说明。
+dev23-05,1,han20c,1,stochastic gradient ascent,0,3:p3:c0eec269,off_topic,只摘出算法编号并在 Eq. 截断，未给坏样本的更新方向。,supported,yes,accept,ok,SGA 与学习率缩小均明确，缩写在原句已定义。
+dev23-05,2,jiang20c,4,synthetic and web label noise,0,2:p9:a3f0e561,hit,第9页综合结论仍明确包含合成噪声及真实网络噪声，目标在第4页。,supported,yes,accept,ok,两类噪声均明确。主语重复但未引入另一种处理机制。
+dev23-06,0,bahri20a,1,presence and absence,1,1:p1:6a4f387e,hit,明确有无干净样本均有效。,supported,yes,accept,ok,保留有无干净样本两种情形。
+dev23-06,1,han20c,2,some data,1,2:p2:cb4a8922,hit,保留部分数据与全部数据的差别，引文将权重衰减列为参数收缩实例。,supported,yes,accept,ok,两类方法作用范围区分正确。
+dev23-07,0,bahri20a,7,150 epochs,1,2:p7:c8ebd49a,hit,明确 CIFAR100 对应 150 轮。,supported,yes,accept,ok,保留两个数据集各自的训练轮数。
+dev23-07,1,jiang20c,4,"54,400",1,3:p4:fa240d75,hit,"摘录区分图像与标注数，Mini-ImageNet 错标 54,400 张。",partial,yes,fallback,caution,目标数字仍在，但约八十万标注被改为精确值，图像也简写为标签。
+dev23-09,0,hamer20a,2,ensemble method,1,2:p2:416b5483,hit,FedBoost 被明确称为通信高效的集成方法。,supported,yes,accept,ok,通信高效的集成方法与原句一致。
+dev23-09,1,karimireddy20a,1,client-drift,0,3:p2:fcf19a82,off_topic,只谈异质性、通信和客户采样，未明确矫正漂移。,partial,yes,accept,false_accept,尝试校正改成已经校正，且从算法名推断作用机制。
+dev23-09,2,rothchild20a,4,Count Sketch,0,4:p0:90492330,hit,摘要明确用 Count Sketch 压缩更新，命中压缩工具。未展开本地梯度步骤。,supported,yes,accept,ok,局部随机梯度和 Count Sketch 对应。只述采用批次的情形。
+dev23-10,0,hamer20a,6,pre-trained hypotheses,1,1:p6:acb1b9bd,partial,命中预训练假设，却将随机选择 N 个客户改为从 N 个客户中抽，未保留样本大小。,partial,partial,accept,false_accept,原文 N 为抽出的客户数，改为从 N 个客户抽取；每假设的概率也像整组概率。
+dev23-10,1,rothchild20a,3,sketches,0,2:p3:8fa1d426,hit,同页同引文用 sketch representations 表示梯度草图，词面规则只列复数。,supported,yes,accept,ok,局部梯度的草图发往云端，单数表述等义。
+dev23-11,0,karimireddy20a,4,2 clients,1,1:p4:4deaade5,hit,交代示例中两客户、三本地步。observed 仅按图示观察理解。,supported,yes,accept,ok,示意图中两个数字对应正确，不能据此宣称实测。
+dev23-11,1,rothchild20a,8,"10,000",0,,missing,没有 FetchSGD 的 CIFAR10 客户数。,partial,no,fallback,caution,两组数值配对正确，但省掉 CIFAR10 和 CIFAR100，无法判定所问数据集对应哪一组。
+dev23-13,0,foster20a,2,online regression oracle,0,3:p0:7cdb95d2,partial,摘要正确说明由在线回归构造算法，未写可实现条件，不能补成完整保证。,partial,partial,accept,false_accept,按标准归约术语把方向写反。应当由回归 oracle 构造算法，即把上下文老虎机问题归约到在线回归。
+dev23-13,1,zhou20a,1,UCB strategy,0,2:p2:8f9a516e,hit,第2页明确神经网络预测奖励并以上置信界探索，目标在第1页。,gap,no,gap,not_checked,生成阶段已输出缺证提示，原句有充分信息，未进入语义核验。
+dev23-13,2,si20a,2,historical data,0,1:p5:a1c7da10 4:p2:3bd26b0c,off_topic,只说鲁棒评估方案与环境改变，没有历史数据这一来源。,supported,yes,accept,ok,保留利用历史数据估计鲁棒策略价值。
+dev23-14,0,foster20a,2,oracle,1,2:p2:aabdf3bd 4:p5:5864c0ec,hit,直接给出内存和运行时间继承自 oracle 的关系。,supported,yes,accept,ok,两类资源约束均准确。
+dev23-14,1,zhou20a,3,neural network gradient,0,1:p2:8f9a516e 3:p2:2a87f09c,partial,说到上界和计算参数，未指出网络梯度定义随机特征映射。,supported,yes,accept,ok,明确特征映射由网络梯度定义。
+dev23-15,0,zhou20a,1,bounded,0,,missing,没有 NeuralUCB 的有界性条件。,supported,yes,fallback,false_reject,有界但不作结构假设与原文一致。
+dev23-15,1,si20a,3,structural assumption,0,2:p3:c61011aa,partial,表述非参数设定，未明说条件均值奖励无结构假设，尚不足以直接反驳线性前提。,supported,partial,accept,ok,非参数设定与一般分布属实，却遗漏对条件均值没有结构假设的直接表述。
