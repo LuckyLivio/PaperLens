@@ -3,19 +3,21 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import re
 from time import perf_counter
 
 from eval25.corpus import OUT as HISTORY
 from eval25.corpus import benchmark
 from eval25.trial import assess
-from research import compose25, reading25
+from research import compose25, reading25, strong_answer
 from research import strong_runtime as rt
 
 from .anchors import api
 from .ledger import OUT, ROOT, experiment, read, sha
 
 SOURCE = HISTORY / "heldout-retrieve.jsonl.gz"
-ARMS = {"A": "evidence", "B": "retrieval", "C": "context"}
+ARMS = {"A": "evidence", "B": "retrieval", "C": "context", "K": "replay25"}
 
 
 def config(arm):
@@ -53,14 +55,21 @@ def writer(arm, tag, resume=False):
     if arm == "B":
         retrieval = {r["id"]: r["oracle_seed"] for r in read(OUT / "26-R01.jsonl.gz")}
     with (
-        experiment(tag, [b["id"] for b in bases], config(arm), resume=resume) as (n, save),
+        experiment(tag, [b["id"] for b in bases], config(arm), resume=resume) as (
+            n,
+            save,
+        ),
         rt.server() as client,
     ):
         for b in bases[n:]:
             start = perf_counter()
             qid, plan = b["id"], b["slot_plan"]
             assert b["topic"] == plan["question"]
-            cards = api.cards(qid, ARMS[arm])
+            cards = (
+                reading25.allocate(plan, b["seed"], pool, "core")
+                if arm == "K"
+                else api.cards(qid, ARMS[arm])
+            )
             if arm == "B":
                 lookup = {x["id"]: x for x in pool}
                 seed = [lookup[eid] for eid in retrieval[qid]]
@@ -70,6 +79,17 @@ def writer(arm, tag, resume=False):
                 inputs = api.rendered(qid)
                 assert [e["id"] for e in inputs] == [e["id"] for e in cards]
             answer = compose25.compose(client, plan, docs, inputs, "core")
+            if arm == "K":
+                prompt = strong_answer.messages(b["topic"], docs, answer["evidence"])
+                rendered = client.post(
+                    "/apply-template", {"messages": prompt, "reasoning_effort": "low"}
+                )["prompt"]
+                answer["template_digest"] = hashlib.sha256(
+                    rendered.encode()
+                ).hexdigest()
+                answer["calendar"] = re.findall(
+                    r"Current date: (\d{4}-\d{2}-\d{2})", rendered[:500]
+                )
             if arm == "C":
                 # Transcribed table rows are a view. Score against the unmodified PDF blocks.
                 answer["rendered"] = answer["evidence"]
@@ -89,9 +109,7 @@ def writer(arm, tag, resume=False):
                         "tokens": usage["input"] + usage["output"],
                         "calls": usage["calls"],
                     },
-                    "seconds": perf_counter()
-                    - start
-                    + usage.get("load_seconds", 0),
+                    "seconds": perf_counter() - start + usage.get("load_seconds", 0),
                     "device_MiB": rt.vram()[0],
                 }
             )

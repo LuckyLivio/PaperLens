@@ -109,7 +109,7 @@ def adjudicate(row, q, labels, group):
             "ai_covered": "",
         }
     votes = ai["labels"]
-    covers = {i for j in published for i in votes[j]["covers"]}
+    covers = covered_by(votes, published)
     corrected = bool(set(ai["correction"]) & set(published))
     supported = sum(votes[j]["s"] == "S" for j in published)
     refusal = not published and any(c["origin"] == "gap" for c in row["insights"])
@@ -139,6 +139,21 @@ def adjudicate(row, q, labels, group):
         "fully_supported": supported,
         "ai_covered": len(covers),
     }
+
+
+def covered_by(votes, published):
+    kept = set(published)
+    complete = set()
+    for j in kept:
+        for i in votes[j]["covers"]:
+            dependencies = votes[j].get("requires", [])
+            if isinstance(dependencies, dict):
+                dependencies = dependencies.get(str(i), [])
+            if not set(dependencies) <= set(range(len(votes))):
+                raise ValueError("Invalid claim dependency")
+            if set(dependencies) <= kept:
+                complete.add(i)
+    return complete
 
 
 def flow_report(rows, stages):
