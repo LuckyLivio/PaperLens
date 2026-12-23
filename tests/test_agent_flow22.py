@@ -1,0 +1,32 @@
+"""Analysis does not use model output to construct reference labels."""
+
+from eval22.flow_report import delta, failure_order
+
+
+def test_first_failure_uses_direct_reference_provenance():
+    q = dict(id="test", domain="d", kind="fact", refs=[dict(page=i, paper_id=str(i)) for i in range(5)])
+    rows = list(failure_order(q, {1, 2, 3, 4}, {2, 3, 4}, {3}, {4}))
+    assert [r["first_break"] for r in rows] == ["retrieval", "selection", "writing", "verification", "linked"]
+    assert rows[4]["draft"] == 0 and rows[4]["final"] == 1
+
+
+def test_round_costs_and_lost_references():
+    a = dict(
+        insights=[dict(id="fact", status="supported", text="first")],
+        evidence=[dict(id="c1")],
+        seconds=1,
+        metrics=dict(counts=dict(retrieved=2), hits=dict(cited=[1, 2]), complete=1),
+    )
+    b = dict(
+        id="sample",
+        insights=[dict(id="fact", status="supported", text="second")],
+        evidence=[dict(id="c1"), dict(id="c2")],
+        seconds=3,
+        budget=dict(tokens=110),
+        rounds=[dict(tokens=70, covered=1), dict(tokens=110, covered=2)],
+        metrics=dict(counts=dict(retrieved=3), hits=dict(cited=[2]), complete=0),
+    )
+    row = delta(a, b)
+    assert row["tokens_extra"] == 40 and row["retrieval_diff"] == 1
+    assert row["new_targets"] == 0 and row["lost_targets"] == 1
+    assert row["additional_ids"] == "c2" and row["complete_diff"] == -1
