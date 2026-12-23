@@ -27,7 +27,7 @@ def guard(rows, papers, shortlist=()):
             continue
         expected = row["dependencies"]
         orders = [library]
-        if not row.get("edited"):
+        if not row.get("edited") and row.get("changed", True):
             orders.append(catalog)
         if any(order[int(label) - 1 : int(label)] != expected for label in labels for order in orders):
             output[-1] = row | dict(
@@ -46,11 +46,61 @@ def validate(plan, items, evidence, papers):
     return guard(strong_verify.validate(plan, revised, evidence, papers), papers)
 
 
+def added_cards(s):
+    """Reuse the old answers as context; allocate the citation budget to additions.
+
+    Only pure additions qualify, and only if every original paper still has an
+    independently supported statement. All other edits take the full candidate path.
+    """
+    if s["table_mode"] or s["settings"].get("full") or s["settings"].get("online"):
+        return []
+    old = set(s.get("previous_matrix", {}).get("papers", []))
+    ids = [p["id"] for p in s["papers"]]
+    added = [pid for pid in ids if pid not in old]
+    if not old or not old.issubset(ids) or not added or set(added) != set(s["affected"]):
+        return []
+    retained = strong_project.retain(s)
+    if not old.issubset(x["dependencies"][0] for x in retained):
+        return []
+    if any(x["status"] == "supported" and len(x["dependencies"]) > 1 for x in s["insights"]):
+        return []
+    pools = {pid: {} for pid in added}
+    # Full per-paper retrieval includes the overview, field matches and ranked
+    # paragraphs that were squeezed out of the cross-paper shortlist.
+    for e in s["evidence"] + s["shortlist"]:
+        if e["paper_id"] in pools:
+            pools[e["paper_id"]].setdefault(e["id"], e)
+    if not all(pools.values()) or len(added) > 12:
+        return []
+    groups = [list(g.values()) for g in pools.values()]
+    return [g[i] for i in range(12) for g in groups if i < len(g)][:12]
+
+
+def write(s):
+    cards = added_cards(s)
+    if not cards:
+        return strong_project.write(s)
+    out = strong_project.write(s | dict(shortlist=cards))
+    if out["strong"]["status"] == "ready":
+        catalog = list(dict.fromkeys(e["paper_id"] for e in cards))
+        out["strong"]["added_sources"] = catalog
+        out["strong"]["info"] += f" · 增量取证 {len(catalog)} 篇"
+        out["detail"] += f" · 增量取证 {len(catalog)} 篇"
+        cited = {p for i in out["insights"] for p in i["dependencies"]}
+        if missing := set(catalog) - cited:
+            out["warnings"] += [
+                f"新增资料中有 {len(missing)} 篇未生成可定位的陈述，建议调整范围或全量重新生成。"
+            ]
+    return out
+
+
 def check(s):
     out = strong_project.check(s)
     if s["strong"]["status"] != "ready":
         return out
-    rows = guard(out["insights"], s["papers"], s["shortlist"])
+    catalog = s["strong"].get("added_sources")
+    order = [dict(paper_id=pid) for pid in catalog] if catalog else s["shortlist"]
+    rows = guard(out["insights"], s["papers"], order)
     n = sum(r["status"] != o["status"] for r, o in zip(rows, out["insights"], strict=True))
     if n:
         plan = s["slot_plan"]
@@ -80,7 +130,7 @@ def workflow(saver=None, index=None):
         index,
         state=strong_project.State,
         overrides={
-            "writing": strong_project.write,
+            "writing": write,
             "verification": check,
             "visualization": strong_project.finish,
         },

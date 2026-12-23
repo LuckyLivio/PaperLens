@@ -1,0 +1,102 @@
+[
+  {
+    "case": "pair",
+    "format": "md",
+    "valid": true,
+    "run_id": "374cd1866c17494cada4d9007cb7ca2c",
+    "sha256": "ac414645ddedd0a0a3cb18d6b08858643ef60b6f58935cb1fd0e99ec73eaed23",
+    "bytes": 20202,
+    "headings": 33,
+    "statements": 11,
+    "matrix_evidence_ids": 8,
+    "required_unicode_normalization": []
+  },
+  {
+    "case": "pair",
+    "format": "docx",
+    "valid": true,
+    "run_id": "374cd1866c17494cada4d9007cb7ca2c",
+    "sha256": "137669709956fc40a1b44d0a3f213c772cdf2e1b689357ab0575f7dd4b6aeca5",
+    "bytes": 44493,
+    "paragraphs": 109,
+    "tables": 2,
+    "statements": 11,
+    "matrix_evidence_ids": 8,
+    "required_unicode_normalization": []
+  },
+  {
+    "case": "pair",
+    "format": "pdf",
+    "valid": true,
+    "run_id": "374cd1866c17494cada4d9007cb7ca2c",
+    "sha256": "6e70191d046cc521e9ff782b8f45c8888d08536ab3cbe7f4087d508381547cd6",
+    "bytes": 129318,
+    "pages_rendered": 7,
+    "searchable_ids": 22,
+    "statements": 11,
+    "matrix_evidence_ids": 8,
+    "required_unicode_normalization": []
+  },
+  {
+    "case": "pair",
+    "format": "csv",
+    "valid": true,
+    "run_id": "374cd1866c17494cada4d9007cb7ca2c",
+    "sha256": "df4df55dc3c2addad7ea49d00c3dbba431785a638280aa0db000546f050c0a3f",
+    "bytes": 58967,
+    "rows": 104,
+    "cells": 4,
+    "statements": 11,
+    "evidence": 72
+  },
+  {
+    "case": "added",
+    "format": "md",
+    "valid": true,
+    "run_id": "f47ec2f7f35b47b68a99e4d95cb00600",
+    "sha256": "a945242058f06a597e46f64a2f4cca2c147e92699153334fd9c268ec39cc7ad6",
+    "bytes": 26141,
+    "headings": 37,
+    "statements": 9,
+    "matrix_evidence_ids": 7,
+    "required_unicode_normalization": []
+  },
+  {
+    "case": "added",
+    "format": "docx",
+    "valid": true,
+    "run_id": "f47ec2f7f35b47b68a99e4d95cb00600",
+    "sha256": "ba50f3888dae8a5a071dc7c248a334921d446908f5f04e616a66a0c0f596535c",
+    "bytes": 46762,
+    "paragraphs": 130,
+    "tables": 2,
+    "statements": 9,
+    "matrix_evidence_ids": 7,
+    "required_unicode_normalization": []
+  },
+  {
+    "case": "added",
+    "format": "pdf",
+    "valid": true,
+    "run_id": "f47ec2f7f35b47b68a99e4d95cb00600",
+    "sha256": "c5bf00bc544ce76c54763755e026d7e25644ce05d80fd4c491efe2924e35aacd",
+    "bytes": 136964,
+    "pages_rendered": 8,
+    "searchable_ids": 19,
+    "statements": 9,
+    "matrix_evidence_ids": 7,
+    "required_unicode_normalization": []
+  },
+  {
+    "case": "added",
+    "format": "csv",
+    "valid": true,
+    "run_id": "f47ec2f7f35b47b68a99e4d95cb00600",
+    "sha256": "43804b83d12af6dedfc729bd1048b3a0acf3294d7072f981138f044e145a2ed9",
+    "bytes": 80861,
+    "rows": 137,
+    "cells": 6,
+    "statements": 9,
+    "evidence": 98
+  }
+]

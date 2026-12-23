@@ -151,11 +151,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run")
     parser.add_argument("--version", choices=GROUPS, default="23")
+    parser.add_argument("--increment", action="store_true", help="Check pair and added in the separate increment24 run")
     args = parser.parse_args()
+    if args.increment and args.version != "24":
+        parser.error("--increment requires --version 24")
     require(re.fullmatch(r"[\w-]+", args.run), "Invalid run label")
     folder = DIRECTORY / args.run
     records = []
-    for case in GROUPS[args.version]:
+    for case in (("pair", "added") if args.increment else GROUPS[args.version]):
         for kind in ("md", "docx", "pdf", "csv"):
             item = {"case": case, "format": kind, "valid": False}
             try:

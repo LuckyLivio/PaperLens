@@ -67,3 +67,65 @@ def test_checked_snapshot_conforms_to_publication(monkeypatch):
         strong_project, "check", lambda s: dict(insights=[raw | dict(status="insufficient", editor=False)])
     )
     assert any("没有陈述通过核验" in x for x in live.check(s)["warnings"])
+
+
+def addition():
+    return dict(
+        settings={},
+        previous_matrix={"papers": ["b"]},
+        table_mode=False,
+        affected=["a"],
+        papers=PAPERS,
+        evidence=CARDS,
+        shortlist=[CARDS[0]],
+        topic=PLAN["question"],
+        insights=[row("The approach infers a graph.")],
+    )
+
+
+def test_pure_addition_uses_new_paper_without_discarding_project_context(monkeypatch):
+    state = addition()
+    assert live.added_cards(state) == [CARDS[1]]
+
+    def capture(s):
+        assert s["shortlist"] == [CARDS[1]] and s["evidence"] == CARDS
+        return dict(strong={"status": "ready", "info": ""}, detail="", warnings=[], insights=s["insights"])
+
+    monkeypatch.setattr(strong_project, "write", capture)
+    result = live.write(state)
+    assert result["strong"]["added_sources"] == ["a"]
+    assert result["warnings"] and state["shortlist"] == [CARDS[0]]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"table_mode": True},
+        {"settings": {"full": True}},
+        {"settings": {"online": True}},
+        {"previous_matrix": {"papers": ["b", "deleted"]}},
+        {"topic": "Another scope"},
+        {"insights": []},
+        {"affected": ["a", "b"]},
+        {"affected": []},
+    ],
+)
+def test_do_not_scope_replacements_deletions_or_missing_memory(change):
+    assert not live.added_cards(addition() | change)
+
+
+def test_multiple_new_papers_use_round_robin_and_keep_limit():
+    state = addition()
+    state["papers"] = PAPERS + [dict(id="c", title="New")]
+    state["affected"] = ["a", "c"]
+    state["evidence"] = (
+        CARDS + [dict(CARDS[1], id=str(i)) for i in range(15)] + [dict(CARDS[1], id="other", paper_id="c")]
+    )
+    selected = live.added_cards(state)
+    assert len(selected) == 12 and selected[1]["paper_id"] == "c"
+
+
+def test_retained_paper_label_is_not_bound_to_new_catalog():
+    item = row("P2 infers the graph.") | {"changed": False}
+    assert live.guard([item], PAPERS, [CARDS[1]]) == [item]
+    assert live.guard([item], PAPERS[::-1], [CARDS[1]])[0]["status"] == "insufficient"

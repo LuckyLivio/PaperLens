@@ -1,0 +1,1102 @@
+[
+  {
+    "case": "pair",
+    "input": {
+      "topic": "Compare how the methods in these papers construct or learn hypergraphs. For each method, what information guides the structure and how does the method use it?",
+      "ids": [
+        "duta25a",
+        "liu25af"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "914eb7b45c5f45caa885db5c5731a3dc",
+    "run": "374cd1866c17494cada4d9007cb7ca2c",
+    "status": "completed",
+    "project_sha256": "4abeeec8db088bea1502a43a1d828c31975229b76b9e7e50388f05063c885e50",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 58880,
+      "budget": {
+        "calls": 6,
+        "tokens": 12782,
+        "elapsed": 55.865049199997884,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "completion_tokens": 4924
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "3e730fb9c96a71bcf3384c2d",
+        "version": 1,
+        "text": "SPHINX learns a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99377,
+        "passages": [
+          "To facilitate higher-order processing, even when a hypergraph structure is not available, we introduce SPHINX, a model that learns to infer a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal."
+        ],
+        "links": [
+          {
+            "id": "d60c97583c726e086221a9b6",
+            "source": "duta25a",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.240802,
+              0.443234,
+              0.615563
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "222f5eb2b3e8646447d04fda",
+        "version": 1,
+        "text": "SPHINX predicts the latent hypergraph based on input features X, then feeds it into a hypergraph network for final prediction.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99563,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "884f2450dd31dd45199fd4d8",
+        "version": 1,
+        "text": "SPHINX uses soft clustering of highly correlated nodes and differentiable k-subset sampling to produce a discrete hypergraph.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99062,
+        "passages": [
+          "Motivated by these, we introduce Structural Prediction using Hypergraph Inference Network (SPHINX), a model for unsupervised latent hypergraph inference, that can be used in conjunction with any recent models designed for hypergraph processing. SPHINX models the hyperedge discovery as a clustering problem, adapting a soft clustering algorithm to sequentially identify subsets of highly correlated nodes, corresponding to each hyperedge. To produce a discrete hypergraph structure, we take advantage of the recent development in differentiable k-subset sampling (Ahmed et al., 2023; Minervini et al., 2023), obtaining a more effective training procedure, that eliminates the necessity for heavy regularisation. While classical selection methods such as Gumbel-Softmax (Jang et al., 2017) fail to control the sparsity of the hypergraph, our constrained k-subset sampling produces a more accurate latent structure."
+        ],
+        "links": [
+          {
+            "id": "4db5bf5086a7612705650da3",
+            "source": "duta25a",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.659573,
+              0.887415,
+              0.898646
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "c09384c1fbf18966fdd85a1e",
+        "version": 1,
+        "text": "SPHINX produces a sparse and discrete hypergraph structure that can be used inside any existing hypergraph processing model.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.98867,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "87aeda455760b870442beb7b",
+        "version": 1,
+        "text": "SPHINX is end-to-end differentiable.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.98285,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "23068ec7e802e5e5af1b5083",
+        "version": 1,
+        "text": "HYGMA constructs hypergraphs via spectral clustering on agents’ state histories.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99564,
+        "passages": [
+          "To address these limitations, this paper proposes HYGMA (HYpergraph Grouping for Multi-Agent coordination), a novel framework that leverages hypergraph networks to capture and adapt the complex relationships in multi-agent systems. Unlike traditional graph-based approaches that can only model pairwise interactions, hypergraph networks naturally represent higher-order relationships among multiple agents (Kim et al., 2024), enabling more expressive and efficient group coordination. The proposed framework dynamically constructs hypergraph structures through spectral clustering on agents’ state histories, allowing agent groups to form and evolve based on their actual coordination needs during task execution."
+        ],
+        "links": [
+          {
+            "id": "af8d550103cee4dfbabbb8a3",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.563887,
+              0.887408,
+              0.893492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ce620e54c4f8e5cb817407a9",
+        "version": 1,
+        "text": "HYGMA constructs hypergraph G=(V,E,W) with hyperedges connecting agents in each group, weighted by silhouette score.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.98774,
+        "passages": [
+          "Based on the grouping structure obtained from dynamic spectral clustering, we construct a hypergraph G = (V, E, W) where vertices V represent agents and hyperedges E capture the intra-group relationships. Specifically, for each group identified in Section 3.2, we create a hyperedge connecting all agents within that group, with the edge weight in W reflecting the group cohesion measured by the silhouette score. This dynamic hypergraph construction allows us to model complex, higher-order relationships that naturally emerge from agent interactions. Within this dynamic hypergraph structure, we employ an attentionenhanced hypergraph convolution network to generate personalized information embeddings for each agent. For a node i at layer l, the feature update follows:"
+        ],
+        "links": [
+          {
+            "id": "a8e4dc7fc0376304ad60f883",
+            "source": "liu25af",
+            "page": 5,
+            "bbox": [
+              0.088685,
+              0.203282,
+              0.475649,
+              0.412189
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ea1cd2834383963573e883ca",
+        "version": 1,
+        "text": "HYGMA uses an attention-enhanced hypergraph convolution network to process the hypergraph.",
+        "origin": "model",
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "changed": true,
+        "nli": 0.42467,
+        "passages": [
+          "Based on the grouping structure obtained from dynamic spectral clustering, we construct a hypergraph G = (V, E, W) where vertices V represent agents and hyperedges E capture the intra-group relationships. Specifically, for each group identified in Section 3.2, we create a hyperedge connecting all agents within that group, with the edge weight in W reflecting the group cohesion measured by the silhouette score. This dynamic hypergraph construction allows us to model complex, higher-order relationships that naturally emerge from agent interactions. Within this dynamic hypergraph structure, we employ an attentionenhanced hypergraph convolution network to generate personalized information embeddings for each agent. For a node i at layer l, the feature update follows:"
+        ],
+        "links": [
+          {
+            "id": "a8e4dc7fc0376304ad60f883",
+            "source": "liu25af",
+            "page": 5,
+            "bbox": [
+              0.088685,
+              0.203282,
+              0.475649,
+              0.412189
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "b51a37049e46502a57a1fd80",
+        "version": 1,
+        "text": "HYGMA is implemented in both value-based and policy-based learning paradigms.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.9905,
+        "passages": [
+          "The proposed HYGMA framework enhances multi-agent reinforcement learning through dynamic grouping and hypergraph-based information processing. The core components include a dynamic spectral clustering module for adaptive group formation, a hypergraph convolution network with multi-head attention for intra-group information processing. The method has been implemented in both value-based and policy-based learning paradigms.The overall architecture of our proposed method is illustrated in"
+        ],
+        "links": [
+          {
+            "id": "24fb5b64a77341231b6b1375",
+            "source": "liu25af",
+            "page": 3,
+            "bbox": [
+              0.090003,
+              0.772004,
+              0.475647,
+              0.905468
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "035d2f9c9646a697ab8cf700",
+        "version": 1,
+        "text": "HYGMA’s hypergraph structure enhances value-based implementation by providing contextual information for agents.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99472,
+        "passages": [
+          "The hypergraph structure particularly enhances the valuebased implementation by providing contextual information that helps individual agents understand their role within different coordination patterns. This addresses a fundamental limitation of traditional value factorization methods: while they can learn joint action-values, they struggle to identify dynamic coordination relationships. By integrating HGCN-extracted features into the Q-function, agents learn to consider both individual utility and group-level coordination simultaneously, leading to more effective collaborative strategies."
+        ],
+        "links": [
+          {
+            "id": "fa7e0b0404e584bb574f1857",
+            "source": "liu25af",
+            "page": 6,
+            "bbox": [
+              0.090003,
+              0.087617,
+              0.475648,
+              0.25124
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "9c9ddbd54c955f2c55e798f6",
+        "version": 1,
+        "text": "HYGMA’s hypergraph structure facilitates more effective information exchange between agents.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": true,
+        "nli": 0.99628,
+        "passages": [
+          "2. Efficient Information Flow: The hypergraph structure facilitates more effective information exchange between agents, leading to faster convergence and better performance despite using fewer parameters than complex architectures like QPLEX and RIIT."
+        ],
+        "links": [
+          {
+            "id": "d6248db1a85eff5be544b199",
+            "source": "liu25af",
+            "page": 21,
+            "bbox": [
+              0.102789,
+              0.723223,
+              0.886742,
+              0.766009
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "SPHINX learns a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal. [P1 · p.1]\nSPHINX predicts the latent hypergraph based on input features X, then feeds it into a hypergraph network for final prediction. [P1 · p.3]\nSPHINX uses soft clustering of highly correlated nodes and differentiable k-subset sampling to produce a discrete hypergraph. [P1 · p.1]\nSPHINX produces a sparse and discrete hypergraph structure that can be used inside any existing hypergraph processing model. [P1 · p.3]\nSPHINX is end-to-end differentiable. [P1 · p.3]\nHYGMA constructs hypergraphs via spectral clustering on agents’ state histories. [P2 · p.1]\nHYGMA constructs hypergraph G=(V,E,W) with hyperedges connecting agents in each group, weighted by silhouette score. [P2 · p.5]\nHYGMA is implemented in both value-based and policy-based learning paradigms. [P2 · p.3]\nHYGMA’s hypergraph structure enhances value-based implementation by providing contextual information for agents. [P2 · p.6]\nHYGMA’s hypergraph structure facilitates more effective information exchange between agents. [P2 · p.21]",
+    "gaps": [
+      "原文可查，但语义支持未达到阈值"
+    ],
+    "strong": {
+      "info": "输入 7858 · 输出 4924 tokens · 读取 48 段 · 保留 0 条 · 新写 11 条",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 2,
+        "input": 7858,
+        "effort": "medium",
+        "finish": "stop",
+        "output": 4924,
+        "review": {
+          "input": 2296,
+          "finish": "stop",
+          "output": 643,
+          "seconds": 4.782,
+          "decode_tps": 151.92756320967564,
+          "prompt_tps": 4527.876217014638,
+          "final_tokens": 54,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "seconds": 36.454,
+        "drafting": {
+          "input": 5562,
+          "effort": "medium",
+          "finish": "stop",
+          "output": 4281,
+          "seconds": 31.672,
+          "decode_tps": 141.2372794875225,
+          "prompt_tps": 4102.63824275492,
+          "final_tokens": 263,
+          "load_seconds": 6.812,
+          "output_limit": 6144,
+          "reasoning_separated": true
+        },
+        "decisions": {
+          "035d2f9c9646a697ab8cf700": true,
+          "222f5eb2b3e8646447d04fda": true,
+          "23068ec7e802e5e5af1b5083": true,
+          "3e730fb9c96a71bcf3384c2d": true,
+          "87aeda455760b870442beb7b": true,
+          "884f2450dd31dd45199fd4d8": true,
+          "9c9ddbd54c955f2c55e798f6": true,
+          "b51a37049e46502a57a1fd80": true,
+          "c09384c1fbf18966fdd85a1e": true,
+          "ce620e54c4f8e5cb817407a9": true,
+          "ea1cd2834383963573e883ca": true
+        },
+        "decode_tps": 141.2372794875225,
+        "prompt_tps": 4102.63824275492,
+        "final_tokens": 317,
+        "load_seconds": 6.812,
+        "output_limit": 6144,
+        "reasoning_separated": true
+      },
+      "policy": "focus",
+      "status": "ready",
+      "seconds": 44.94
+    },
+    "matrix": {
+      "id": "41b8045a404209c9050a030c",
+      "cells": [
+        {
+          "id": "d8529abf17f622d8dc4415c6",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [
+            "3e730fb9c96a71bcf3384c2d",
+            "222f5eb2b3e8646447d04fda",
+            "884f2450dd31dd45199fd4d8",
+            "c09384c1fbf18966fdd85a1e"
+          ],
+          "dimension": "method",
+          "fingerprint": "bab425b6500393ae5299fe78",
+          "evidence_ids": [
+            "d60c97583c726e086221a9b6",
+            "55fc50cdb665f38b5cee3389",
+            "4db5bf5086a7612705650da3"
+          ]
+        },
+        {
+          "id": "37bec6c1fbb96066a1a0ee1b",
+          "reason": "通过独立语义、归属与数值条件检查 / 原文可查，但语义支持未达到阈值",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "23068ec7e802e5e5af1b5083",
+            "ce620e54c4f8e5cb817407a9",
+            "ea1cd2834383963573e883ca",
+            "b51a37049e46502a57a1fd80"
+          ],
+          "dimension": "method",
+          "fingerprint": "057e3542ac246c73d58a30ed",
+          "evidence_ids": [
+            "af8d550103cee4dfbabbb8a3",
+            "a8e4dc7fc0376304ad60f883",
+            "24fb5b64a77341231b6b1375"
+          ]
+        },
+        {
+          "id": "c8eeb32cc6c9cbe413b0a3e0",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [
+            "87aeda455760b870442beb7b"
+          ],
+          "dimension": "finding",
+          "fingerprint": "75fd6a8efc3694ba795c0aba",
+          "evidence_ids": [
+            "55fc50cdb665f38b5cee3389"
+          ]
+        },
+        {
+          "id": "94aa89bbfe46c5420d3746f4",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "035d2f9c9646a697ab8cf700",
+            "9c9ddbd54c955f2c55e798f6"
+          ],
+          "dimension": "finding",
+          "fingerprint": "d8dd44191a3c12b8aa3c17b2",
+          "evidence_ids": [
+            "fa7e0b0404e584bb574f1857",
+            "d6248db1a85eff5be544b199"
+          ]
+        }
+      ],
+      "leads": [
+        "222f5eb2b3e8646447d04fda",
+        "23068ec7e802e5e5af1b5083"
+      ],
+      "alerts": [],
+      "papers": [
+        "8a4f042abfead3459d57d2c0",
+        "b1294a9478b044ee71ec391a"
+      ],
+      "version": 1,
+      "assessment": "可对照方法与机制。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how the methods in these papers construct or learn hypergraphs. For each method"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how the methods in these papers construct or learn hypergraphs. For each method, what information guides the structure and how does the method use it?"
+        }
+      ],
+      "fingerprint": "642076871b0301abaa6f4da6",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "03627db8f5260a24c8f05e35",
+        "version": 1
+      },
+      {
+        "id": "d72381ec0ce8def6c46f0115",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "duta25a": 39,
+      "liu25af": 33
+    },
+    "pdf_views": [
+      "duta25a",
+      "liu25af"
+    ],
+    "md_sha256": "ac414645ddedd0a0a3cb18d6b08858643ef60b6f58935cb1fd0e99ec73eaed23"
+  },
+  {
+    "case": "added",
+    "input": {
+      "topic": "Compare how the methods in these papers construct or learn hypergraphs. For each method, what information guides the structure and how does the method use it?",
+      "ids": [
+        "duta25a",
+        "liu25af",
+        "forouzandeh25a"
+      ],
+      "mode": {
+        "strong": true,
+        "matrix": true,
+        "quality": true,
+        "generative": true,
+        "review": false,
+        "model": false,
+        "online": false,
+        "adaptive": false,
+        "ranker": "paperrank"
+      }
+    },
+    "project": "914eb7b45c5f45caa885db5c5731a3dc",
+    "run": "f47ec2f7f35b47b68a99e4d95cb00600",
+    "status": "completed",
+    "project_sha256": "e8bd1d66f95a7f65ec77bf9648bd9bf8402712d93e4ce620e85492d797517796",
+    "settings": {
+      "full": false,
+      "model": false,
+      "matrix": true,
+      "online": false,
+      "ranker": "paperrank",
+      "review": false,
+      "strong": true,
+      "quality": true,
+      "section": null,
+      "sources": [
+        "arxiv",
+        "crossref",
+        "pubmed"
+      ],
+      "adaptive": false,
+      "generative": true
+    },
+    "provider": "gpt-oss-20b-MXFP4",
+    "timing": {
+      "durationMs": 64649,
+      "budget": {
+        "calls": 6,
+        "tokens": 22115,
+        "elapsed": 63.293141399997694,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 52224,
+        "length_retries": 1,
+        "completion_tokens": 6705
+      },
+      "status": "completed"
+    },
+    "statements": [
+      {
+        "id": "3e730fb9c96a71bcf3384c2d",
+        "version": 1,
+        "text": "SPHINX learns a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.99377,
+        "passages": [
+          "To facilitate higher-order processing, even when a hypergraph structure is not available, we introduce SPHINX, a model that learns to infer a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal."
+        ],
+        "links": [
+          {
+            "id": "d60c97583c726e086221a9b6",
+            "source": "duta25a",
+            "page": 1,
+            "bbox": [
+              0.12256,
+              0.240802,
+              0.443234,
+              0.615563
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "222f5eb2b3e8646447d04fda",
+        "version": 1,
+        "text": "SPHINX predicts the latent hypergraph based on input features X, then feeds it into a hypergraph network for final prediction.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.99563,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "884f2450dd31dd45199fd4d8",
+        "version": 1,
+        "text": "SPHINX uses soft clustering of highly correlated nodes and differentiable k-subset sampling to produce a discrete hypergraph.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.99062,
+        "passages": [
+          "Motivated by these, we introduce Structural Prediction using Hypergraph Inference Network (SPHINX), a model for unsupervised latent hypergraph inference, that can be used in conjunction with any recent models designed for hypergraph processing. SPHINX models the hyperedge discovery as a clustering problem, adapting a soft clustering algorithm to sequentially identify subsets of highly correlated nodes, corresponding to each hyperedge. To produce a discrete hypergraph structure, we take advantage of the recent development in differentiable k-subset sampling (Ahmed et al., 2023; Minervini et al., 2023), obtaining a more effective training procedure, that eliminates the necessity for heavy regularisation. While classical selection methods such as Gumbel-Softmax (Jang et al., 2017) fail to control the sparsity of the hypergraph, our constrained k-subset sampling produces a more accurate latent structure."
+        ],
+        "links": [
+          {
+            "id": "4db5bf5086a7612705650da3",
+            "source": "duta25a",
+            "page": 1,
+            "bbox": [
+              0.502353,
+              0.659573,
+              0.887415,
+              0.898646
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "c09384c1fbf18966fdd85a1e",
+        "version": 1,
+        "text": "SPHINX produces a sparse and discrete hypergraph structure that can be used inside any existing hypergraph processing model.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.98867,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "87aeda455760b870442beb7b",
+        "version": 1,
+        "text": "SPHINX is end-to-end differentiable.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.98285,
+        "passages": [
+          "The processing stages of our method are summarized in Figure 1. First, we predict the latent hypergraph based on the input features X. The inferred hypergraph structure is then fed into a hypergraph network to obtain the final prediction. To fulfil our goal of obtaining a generally applicable method, easy to optimize and compatible with any hypergraph architecture, our method needs to satisfy two important characteristics. Firstly, the pipeline needs to be end-to-end differentiable, such that the latent hypergraph inference can be trained in a weakly supervised fashion, solely from the downstream signal. Secondly, it needs to produce a sparse and discrete structure, such that it can be used inside any existing hypergraph processing model."
+        ],
+        "links": [
+          {
+            "id": "55fc50cdb665f38b5cee3389",
+            "source": "duta25a",
+            "page": 3,
+            "bbox": [
+              0.501848,
+              0.692951,
+              0.887408,
+              0.886764
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "23068ec7e802e5e5af1b5083",
+        "version": 1,
+        "text": "HYGMA constructs hypergraphs via spectral clustering on agents’ state histories.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.99564,
+        "passages": [
+          "To address these limitations, this paper proposes HYGMA (HYpergraph Grouping for Multi-Agent coordination), a novel framework that leverages hypergraph networks to capture and adapt the complex relationships in multi-agent systems. Unlike traditional graph-based approaches that can only model pairwise interactions, hypergraph networks naturally represent higher-order relationships among multiple agents (Kim et al., 2024), enabling more expressive and efficient group coordination. The proposed framework dynamically constructs hypergraph structures through spectral clustering on agents’ state histories, allowing agent groups to form and evolve based on their actual coordination needs during task execution."
+        ],
+        "links": [
+          {
+            "id": "af8d550103cee4dfbabbb8a3",
+            "source": "liu25af",
+            "page": 1,
+            "bbox": [
+              0.501768,
+              0.563887,
+              0.887408,
+              0.893492
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "ce620e54c4f8e5cb817407a9",
+        "version": 1,
+        "text": "HYGMA constructs hypergraph G=(V,E,W) with hyperedges connecting agents in each group, weighted by silhouette score.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.98774,
+        "passages": [
+          "Based on the grouping structure obtained from dynamic spectral clustering, we construct a hypergraph G = (V, E, W) where vertices V represent agents and hyperedges E capture the intra-group relationships. Specifically, for each group identified in Section 3.2, we create a hyperedge connecting all agents within that group, with the edge weight in W reflecting the group cohesion measured by the silhouette score. This dynamic hypergraph construction allows us to model complex, higher-order relationships that naturally emerge from agent interactions. Within this dynamic hypergraph structure, we employ an attentionenhanced hypergraph convolution network to generate personalized information embeddings for each agent. For a node i at layer l, the feature update follows:"
+        ],
+        "links": [
+          {
+            "id": "a8e4dc7fc0376304ad60f883",
+            "source": "liu25af",
+            "page": 5,
+            "bbox": [
+              0.088685,
+              0.203282,
+              0.475649,
+              0.412189
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "035d2f9c9646a697ab8cf700",
+        "version": 1,
+        "text": "HYGMA’s hypergraph structure enhances value-based implementation by providing contextual information for agents.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.99472,
+        "passages": [
+          "The hypergraph structure particularly enhances the valuebased implementation by providing contextual information that helps individual agents understand their role within different coordination patterns. This addresses a fundamental limitation of traditional value factorization methods: while they can learn joint action-values, they struggle to identify dynamic coordination relationships. By integrating HGCN-extracted features into the Q-function, agents learn to consider both individual utility and group-level coordination simultaneously, leading to more effective collaborative strategies."
+        ],
+        "links": [
+          {
+            "id": "fa7e0b0404e584bb574f1857",
+            "source": "liu25af",
+            "page": 6,
+            "bbox": [
+              0.090003,
+              0.087617,
+              0.475648,
+              0.25124
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      },
+      {
+        "id": "9c9ddbd54c955f2c55e798f6",
+        "version": 1,
+        "text": "HYGMA’s hypergraph structure facilitates more effective information exchange between agents.",
+        "origin": "model",
+        "status": "supported",
+        "reason": "通过独立语义、归属与数值条件检查",
+        "changed": false,
+        "nli": 0.99628,
+        "passages": [
+          "2. Efficient Information Flow: The hypergraph structure facilitates more effective information exchange between agents, leading to faster convergence and better performance despite using fewer parameters than complex architectures like QPLEX and RIIT."
+        ],
+        "links": [
+          {
+            "id": "d6248db1a85eff5be544b199",
+            "source": "liu25af",
+            "page": 21,
+            "bbox": [
+              0.102789,
+              0.723223,
+              0.886742,
+              0.766009
+            ],
+            "same_paper": true,
+            "in_box": true,
+            "in_card": true
+          }
+        ]
+      }
+    ],
+    "summary": "SPHINX learns a latent hypergraph structure in an unsupervised way, solely from the final task-dependent signal. [P1 · p.1]\nSPHINX predicts the latent hypergraph based on input features X, then feeds it into a hypergraph network for final prediction. [P1 · p.3]\nSPHINX uses soft clustering of highly correlated nodes and differentiable k-subset sampling to produce a discrete hypergraph. [P1 · p.1]\nSPHINX produces a sparse and discrete hypergraph structure that can be used inside any existing hypergraph processing model. [P1 · p.3]\nSPHINX is end-to-end differentiable. [P1 · p.3]\nHYGMA constructs hypergraphs via spectral clustering on agents’ state histories. [P2 · p.1]\nHYGMA constructs hypergraph G=(V,E,W) with hyperedges connecting agents in each group, weighted by silhouette score. [P2 · p.5]\nHYGMA’s hypergraph structure enhances value-based implementation by providing contextual information for agents. [P2 · p.6]\nHYGMA’s hypergraph structure facilitates more effective information exchange between agents. [P2 · p.21]",
+    "gaps": [],
+    "strong": {
+      "info": "输入 15410 · 输出 6705 tokens · 读取 48 段 · 保留 9 条 · 新写 9 条 · 首次达到上限，已改用低推理强度重试一次",
+      "model": "gpt-oss-20b-MXFP4",
+      "usage": {
+        "calls": 3,
+        "input": 15410,
+        "effort": "low",
+        "finish": "stop",
+        "output": 6705,
+        "review": {
+          "input": 2066,
+          "finish": "stop",
+          "output": 311,
+          "seconds": 2.484,
+          "decode_tps": 155.72536876772003,
+          "prompt_tps": 4524.579680563798,
+          "final_tokens": 44,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "seconds": 52.202000000000005,
+        "drafting": {
+          "input": 6672,
+          "effort": "low",
+          "finish": "stop",
+          "output": 250,
+          "seconds": 3.25,
+          "decode_tps": 141.56068092393076,
+          "prompt_tps": 4658.5151960318835,
+          "final_tokens": 221,
+          "load_seconds": 0,
+          "output_limit": 2560,
+          "reasoning_separated": true
+        },
+        "decisions": {
+          "3d8b6602794f2934a1b592d3": false,
+          "3e730fb9c96a71bcf3384c2d": true,
+          "5a6e0980510c54d5e73435b3": true,
+          "682ec4f16ce794d86aeed146": false,
+          "87aeda455760b870442beb7b": true,
+          "884f2450dd31dd45199fd4d8": true,
+          "9c9ddbd54c955f2c55e798f6": true,
+          "c4b1298653026c612d5bb7d2": true,
+          "ce620e54c4f8e5cb817407a9": true
+        },
+        "decode_tps": 141.56068092393076,
+        "prompt_tps": 4658.5151960318835,
+        "final_tokens": 265,
+        "length_retry": {
+          "input": 6672,
+          "finish": "length",
+          "output": 6144,
+          "seconds": 46.468,
+          "decode_tps": 136.95381278924333,
+          "prompt_tps": 4207.979646295092,
+          "load_seconds": 6.828,
+          "output_limit": 6144,
+          "reasoning_separated": true
+        },
+        "load_seconds": 6.828,
+        "output_limit": 2560,
+        "reasoning_separated": true
+      },
+      "policy": "focus",
+      "status": "ready",
+      "seconds": 60.72
+    },
+    "matrix": {
+      "id": "41b8045a404209c9050a030c",
+      "cells": [
+        {
+          "id": "d8529abf17f622d8dc4415c6",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [
+            "3e730fb9c96a71bcf3384c2d",
+            "222f5eb2b3e8646447d04fda",
+            "884f2450dd31dd45199fd4d8",
+            "c09384c1fbf18966fdd85a1e"
+          ],
+          "dimension": "method",
+          "fingerprint": "bab425b6500393ae5299fe78",
+          "evidence_ids": [
+            "d60c97583c726e086221a9b6",
+            "55fc50cdb665f38b5cee3389",
+            "4db5bf5086a7612705650da3"
+          ]
+        },
+        {
+          "id": "37bec6c1fbb96066a1a0ee1b",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 2,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "23068ec7e802e5e5af1b5083",
+            "ce620e54c4f8e5cb817407a9"
+          ],
+          "dimension": "method",
+          "fingerprint": "ecfdacb74281bb577ad45e5a",
+          "evidence_ids": [
+            "af8d550103cee4dfbabbb8a3",
+            "a8e4dc7fc0376304ad60f883"
+          ]
+        },
+        {
+          "id": "0a1d1e3c523c37bc18fc7a53",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "c0b0fc839d9e34e91c26f81c",
+          "claim_ids": [],
+          "dimension": "method",
+          "fingerprint": "677c4f82fa806fff98cc042f",
+          "evidence_ids": []
+        },
+        {
+          "id": "c8eeb32cc6c9cbe413b0a3e0",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "8a4f042abfead3459d57d2c0",
+          "claim_ids": [
+            "87aeda455760b870442beb7b"
+          ],
+          "dimension": "finding",
+          "fingerprint": "75fd6a8efc3694ba795c0aba",
+          "evidence_ids": [
+            "55fc50cdb665f38b5cee3389"
+          ]
+        },
+        {
+          "id": "94aa89bbfe46c5420d3746f4",
+          "reason": "通过独立语义、归属与数值条件检查",
+          "status": "supported",
+          "version": 1,
+          "paper_id": "b1294a9478b044ee71ec391a",
+          "claim_ids": [
+            "035d2f9c9646a697ab8cf700",
+            "9c9ddbd54c955f2c55e798f6"
+          ],
+          "dimension": "finding",
+          "fingerprint": "d8dd44191a3c12b8aa3c17b2",
+          "evidence_ids": [
+            "fa7e0b0404e584bb574f1857",
+            "d6248db1a85eff5be544b199"
+          ]
+        },
+        {
+          "id": "c3736f408d1b80d15eaecfa3",
+          "reason": "未定位到这一维度的直接证据",
+          "status": "insufficient",
+          "version": 1,
+          "paper_id": "c0b0fc839d9e34e91c26f81c",
+          "claim_ids": [],
+          "dimension": "finding",
+          "fingerprint": "80db3a3b7ccacfa8709036a1",
+          "evidence_ids": []
+        }
+      ],
+      "leads": [
+        "222f5eb2b3e8646447d04fda",
+        "23068ec7e802e5e5af1b5083"
+      ],
+      "alerts": [],
+      "papers": [
+        "8a4f042abfead3459d57d2c0",
+        "b1294a9478b044ee71ec391a",
+        "c0b0fc839d9e34e91c26f81c"
+      ],
+      "version": 2,
+      "assessment": "可对照方法与机制。暂无直接依据的来源为P3。",
+      "dimensions": [
+        {
+          "id": "method",
+          "label": "方法与机制",
+          "query": "Compare how the methods in these papers construct or learn hypergraphs. For each method"
+        },
+        {
+          "id": "finding",
+          "label": "补充发现",
+          "query": "Compare how the methods in these papers construct or learn hypergraphs. For each method, what information guides the structure and how does the method use it?"
+        }
+      ],
+      "fingerprint": "13f5a832f904a9b21f05121c",
+      "lead_dimension": "method"
+    },
+    "sections": [
+      {
+        "id": "03627db8f5260a24c8f05e35",
+        "version": 1
+      },
+      {
+        "id": "d72381ec0ce8def6c46f0115",
+        "version": 1
+      },
+      {
+        "id": "b293e14b3dedcbc7cd36fd81",
+        "version": 1
+      }
+    ],
+    "evidence_counts": {
+      "duta25a": 39,
+      "liu25af": 34,
+      "forouzandeh25a": 25
+    },
+    "pdf_views": [
+      "duta25a",
+      "liu25af"
+    ],
+    "md_sha256": "a945242058f06a597e46f64a2f4cca2c147e92699153334fd9c268ec39cc7ad6"
+  }
+]

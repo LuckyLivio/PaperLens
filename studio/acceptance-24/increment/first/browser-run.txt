@@ -1,0 +1,12 @@
+pair project 914eb7b45c5f45caa885db5c5731a3dc run 374cd1866c17494cada4d9007cb7ca2c completed ms 58880 tokens 12782
+pair cells 4 model 11 extract 0 PDFs opened 2
+pair downloaded Markdown, CSV, DOCX and PDF
+added project 914eb7b45c5f45caa885db5c5731a3dc run f47ec2f7f35b47b68a99e4d95cb00600 completed ms 64649 tokens 22115
+added cells 6 model 9 extract 0 PDFs opened 2
+added downloaded Markdown, CSV, DOCX and PDF
+Incremental unchanged sections 2 reused facts 9 new paper facts 0
+Still supported with unchanged ID, version, text and citation 9
+    Error: Source PDFs reachable through matrix citations
+    Error: New paper used in synthesis
+    Error: Verified new paper statement linked to its own matrix citation
+  1 failed

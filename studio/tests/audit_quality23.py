@@ -83,7 +83,8 @@ def main():
     sources = {s["sha256"]: s for s in json.loads(manifest.read_text(encoding="utf8"))}
     folder = OUTPUT / args.run
     cases = args.cases or GROUPS[args.version]
-    if not set(cases) <= set(GROUPS[args.version]):
+    control = args.version == "24" and tuple(cases) == ("pair", "added")
+    if not control and not set(cases) <= set(GROUPS[args.version]):
         raise ValueError("Unknown browser case")
     records = [audit(folder, name, sources, suite) for name in cases]
     for record in records:
