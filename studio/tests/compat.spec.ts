@@ -74,6 +74,8 @@ test('read archived pre-synthesis project and its citations', async ({page}) => 
   page.on('pageerror',e => errors.push(e.message))
   await page.goto('/research/#project/'+previous.id)
   await expect(page.getByLabel('综合写作')).not.toBeChecked()
+  await expect(page.getByLabel('2.2 逐事实核验')).not.toBeChecked()
+  await expect(page.getByLabel('2.2 逐事实核验')).toBeDisabled()
   await expect(page.locator('.report-section')).toHaveCount(project.sections.length)
   await expect(page.locator('.insight')).toHaveCount(0)
   await page.locator('.claim .cite').first().click()
@@ -104,6 +106,8 @@ test('inspect saved synthesis and translation results without generating new out
     const p:Project = JSON.parse(await readFile(join(root,key+'.json'),'utf8'))
     expect(p.id).toMatch(/^[a-f0-9]{32}$/)
     await page.goto('/research/#project/'+p.id)
+    await expect(page.getByLabel('综合写作')).toBeChecked()
+    await expect(page.getByLabel('2.2 逐事实核验')).not.toBeChecked()
     const count = p.insights?.length ?? 0
     expect(count).toBeGreaterThan(0)
     await expect(page.locator('.insight')).toHaveCount(count)

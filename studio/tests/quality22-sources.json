@@ -1,0 +1,72 @@
+[
+  {
+    "id": "huang24q",
+    "title": "BiLLM: Pushing the Limit of Post-Training Quantization for LLMs",
+    "authors": "Wei Huang, Yangdong Liu, Haotong Qin, Ying Li, Shiming Zhang, Xianglong Liu, Michele Magno, Xiaojuan Qi",
+    "source": "https://proceedings.mlr.press/v235/huang24q.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/huang24q/huang24q.pdf",
+    "sha256": "335901480942b89b6f58111f55854c5a6a1c1a30b610ee6cc053435abe1df510",
+    "pages": 20,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "kim24f",
+    "title": "SqueezeLLM: Dense-and-Sparse Quantization",
+    "authors": "Sehoon Kim, Coleman Richard Charles Hooper, Amir Gholami, Zhen Dong, Xiuyu Li, Sheng Shen, Michael W. Mahoney, Kurt Keutzer",
+    "source": "https://proceedings.mlr.press/v235/kim24f.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/kim24f/kim24f.pdf",
+    "sha256": "fc871b2d9bd57785ce2629fbd6b083dfa8f7925a7640d006ed4b9742c3f941c8",
+    "pages": 23,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "egiazarian24a",
+    "title": "Extreme Compression of Large Language Models via Additive Quantization",
+    "authors": "Vage Egiazarian, Andrei Panferov, Denis Kuznedelev, Elias Frantar, Artem Babenko, Dan Alistarh",
+    "source": "https://proceedings.mlr.press/v235/egiazarian24a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/egiazarian24a/egiazarian24a.pdf",
+    "sha256": "11571d421f2ad3c92c22a5922bba5f3b07b4d46e868928892d84e96e7ff82f9e",
+    "pages": 20,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "lin24n",
+    "title": "SparseTSF: Modeling Long-term Time Series Forecasting with *1k* Parameters",
+    "authors": "Shengsheng Lin, Weiwei Lin, Wentai Wu, Haojun Chen, Junjie Yang",
+    "source": "https://proceedings.mlr.press/v235/lin24n.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/lin24n/lin24n.pdf",
+    "sha256": "9f6b2587f0ed6329f5e8e569993714e78246edde48462d8599ec1716d4f63d33",
+    "pages": 16,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "ilbert24a",
+    "title": "SAMformer: Unlocking the Potential of Transformers in Time Series Forecasting with Sharpness-Aware Minimization and Channel-Wise Attention",
+    "authors": "Romain Ilbert, Ambroise Odonnat, Vasilii Feofanov, Aladin Virmaux, Giuseppe Paolo, Themis Palpanas, Ievgen Redko",
+    "source": "https://proceedings.mlr.press/v235/ilbert24a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/ilbert24a/ilbert24a.pdf",
+    "sha256": "131eee97a109af742072435d29fe41e020ced8709657d07ae62bfcf8502491f4",
+    "pages": 31,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "zamfir24a",
+    "title": "See More Details: Efficient Image Super-Resolution by Experts Mining",
+    "authors": "Eduard Zamfir, Zongwei Wu, Nancy Mehta, Yulun Zhang, Radu Timofte",
+    "source": "https://proceedings.mlr.press/v235/zamfir24a.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zamfir24a/zamfir24a.pdf",
+    "sha256": "e1feb1b6f11cb20679818206ea8ab58e1b64b4f1a19e87438007850bf6432da9",
+    "pages": 16,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "zhang24cc",
+    "title": "Lightweight Image Super-Resolution via Flexible Meta Pruning",
+    "authors": "Yulun Zhang, Kai Zhang, Luc Van Gool, Martin Danelljan, Fisher Yu",
+    "source": "https://proceedings.mlr.press/v235/zhang24cc.html",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhang24cc/zhang24cc.pdf",
+    "sha256": "3714560b57a5b52245f47c8361d8fdf9303421b98989c4f6ed969673db8526d7",
+    "pages": 10,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]
