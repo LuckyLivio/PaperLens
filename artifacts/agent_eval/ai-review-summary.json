@@ -1,0 +1,57 @@
+{
+  "n": 56,
+  "agree": 56,
+  "mismatches": [],
+  "by_method": {
+    "single": {
+      "n": 8,
+      "correct_ai": 3,
+      "correct_auto": 3,
+      "preserves_conditions": 3,
+      "agree": 8
+    },
+    "no_verify": {
+      "n": 8,
+      "correct_ai": 5,
+      "correct_auto": 5,
+      "preserves_conditions": 5,
+      "agree": 8
+    },
+    "fixed": {
+      "n": 8,
+      "correct_ai": 5,
+      "correct_auto": 5,
+      "preserves_conditions": 5,
+      "agree": 8
+    },
+    "original": {
+      "n": 8,
+      "correct_ai": 3,
+      "correct_auto": 3,
+      "preserves_conditions": 3,
+      "agree": 8
+    },
+    "no_adaptive": {
+      "n": 8,
+      "correct_ai": 7,
+      "correct_auto": 7,
+      "preserves_conditions": 7,
+      "agree": 8
+    },
+    "full": {
+      "n": 8,
+      "correct_ai": 8,
+      "correct_auto": 8,
+      "preserves_conditions": 8,
+      "agree": 8
+    },
+    "no_rank": {
+      "n": 8,
+      "correct_ai": 8,
+      "correct_auto": 8,
+      "preserves_conditions": 8,
+      "agree": 8
+    }
+  },
+  "type": "AI review blinded to method. Not human annotation. Descriptive subset only."
+}
