@@ -46,6 +46,28 @@ Chrome 在本机单工作线程运行，默认访问 [工作台](http://127.0.0.
 - **时间序列。** 两篇的原句选择都返回 0。SparseTSF 第 5 页的默认值未入候选，SAMformer 第 16 页的 512 输入窗口语句已入候选却未被选中。系统误报缺证，未满足双来源与双 PDF 定位断言。
 - **超分与能耗。** FMP 的联合裁剪有据，SeemoRe 主要给出性能概述，漏掉专家机制，一处模型改写还漏了轻量 Transformer 的限制。追问时系统明确指出缺少 Pixel 9 测量，没有编造能耗，但同时给出一条独立方法背景。原脚本严格要求缺证时零条通过核验的模型句，因此该组失败。
 
+## 第二轮与验收条件补充
+
+按原有断言，三组测试用时约 1.2 分钟，全部通过。15 次综合引文点击均可在原 PDF 对应区域找到所选原句。详见[日志节选](recheck.log)、[运行指标和校验值](recheck.json)、[量化引文截图](recheck-quant-citation-kim24f.png)与[输入长度截图](recheck-forecast-citation-ilbert24a.png)。原始文件位于 `.local/agent-browser/v22-check/`。
+
+- 量化组追加前后各四条，复用两条，新论文两条仍属相关工作，未交代加性码本，旧方法句仍退出综合。追加运行消耗 1,739 tokens，高于初次的 1,408，不能凭此案例声称节省调用成本。
+- 时间序列组至少引用两篇文章，但只给了 SAMformer 的 512，SparseTSF 的 720 仍缺失。回答还把表注对改进栏的解释改写成了有改进，超出了该引文的范围。只验来源数量会漏掉这些问题。
+- 轻量超分组补充了 Manga109 上的实验结果，但仍未说明专家机制，一条比较仍缺轻量模型的范围限定。能耗追问正确提示缺证，未加模型背景句，本次追问为 0 tokens。
+
+为落实首轮前确定的数值核对标准，第二轮后新增[输入长度检查](../tests/forecast22.ts)，原有断言全部保留。按论文原件 SHA-256、论文 ID、证据 ID 和所选原句逐一核对。数字既要在报告中对应输入字段，也要出现在所引原句的输入字段旁。SparseTSF 必须保留默认设置，不能拿其他基线、消融或预测跨度代替。SAMformer 使用论文内明确说明全体输入或实验窗口的句子。该正则覆盖本样例的常见英文表述，不能替代人工判断。对首轮与第二轮保存快照离线复查分别命中 0/2、1/2，第二轮仅命中 ilbert24a 第 5 页。后续运行会在本机写入 `forecast-windows.json`。这一变更增加了断言，不改变题目、文献或产品输入。
+
+2.2 的手机表格回归在第一次离线补证时失败，未进入外部检索。见[错误节选](recheck-sam.log)与[原始 Trace](recheck-sam.json)。表格路径没有初始化逐事实覆盖数据，第二轮读取缺失字段引发 KeyError。失败截图保存在 `.local/agent-browser/v22-check-sam/playwright-failures/`。旧项目兼容检查则[五项通过](recheck-compat.log)，包含只读访问 2.0 项目、2.1 综合结论及 11 处论文字母对应关系。运行这些历史检查需要相同项目数据库与先前验收目录。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_RUN = 'v22-compat-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$env:PAPERLENS_E2E_LEGACY = 'final'
+$env:PAPERLENS_E2E_VIEW = 'v21-final'
+$env:PAPERLENS_E2E_REVIEW_VIEW = 'v21-facet-final'
+npm.cmd run test:e2e -- compat.spec.ts
+Pop-Location
+```
+
 ## 沿用 2.1 的手机表格用例
 
 [原用例](../tests/synthesis.spec.ts)在项目内导入 SAM 和 MobileSAM 后，先检查缺证，再仅向 arXiv 检索公开论文。若未获得可用的 EdgeSAM 全文，原脚本会记录原因并导入本地原件。资料准备见 [2.1 说明](../README.md#21-综合研究与验收)。设置 `PAPERLENS_E2E_SAM22=1` 只会把这一条测试切到 2.2，保留缺证、单元格定位、图表数值、引用与四种导出断言。未设置时仍使用 2.1。该回归例不计入上面三组新论文。

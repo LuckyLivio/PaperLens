@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
 import { insightVerdict, type Project, type Evidence } from '../src/api'
+import { checkWindows } from './forecast22'
 
 type Source = { id:string; title:string; pages:number; sha256:string }
 const sources:Source[] = JSON.parse(readFileSync(resolve('tests/quality22-sources.json'),'utf8'))
@@ -205,7 +206,13 @@ test('quantization, same-question incremental addition and archived version',asy
 })
 
 test('forecasting with different input lengths',async({page})=>{
-  await create(page,'forecast',['lin24n','ilbert24a'])
+  const p=await create(page,'forecast',['lin24n','ilbert24a'])
+  const checks=checkWindows(p,sources)
+  await save('forecast-windows',checks)
+  for (const row of checks) {
+    console.log('Input window',row.method,row.length,'matched citations',row.evidence.length)
+    expect.soft(row.evidence.length,row.method+' default input length '+row.length+' in its own paper and displayed fact').toBeGreaterThan(0)
+  }
 })
 
 test('super-resolution methods, then an unsupported device measurement',async({page})=>{
