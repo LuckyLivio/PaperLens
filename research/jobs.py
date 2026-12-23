@@ -33,7 +33,7 @@ def event(p, node, detail, ms=0, tokens=0):
             ms=round(ms, 2),
             tokens=tokens,
             cost=0
-            if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4", "gpt-oss-20b-MXFP4"}
+            if not tokens or p.get("provider") in {"Qwen3-1.7B", "Qwen3-8B-NF4", "gpt-oss-20b-MXFP4", "gemma-4-12B-it-Q4_0"}
             else None,
         )
     )
@@ -81,7 +81,9 @@ class Jobs:
                 enhanced = options.get("generative") and options.get("quality")
                 agent = project_matrix if options.get("matrix") else quality
                 if options.get("strong"):
-                    if options.get("composer") == "2.5":
+                    if options.get("composer") == "2.6":
+                        from . import desk26 as agent
+                    elif options.get("composer") == "2.5":
                         from . import desk25 as agent
                     else:
                         from . import live_sources as agent
@@ -168,7 +170,7 @@ class Jobs:
                 self.store.save(p)
 
     def publish(self, p, result):
-        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds", "matrix", "strong"):
+        for k in ("chosen_pointers", "slot_plan", "coverage", "rounds", "matrix", "strong", "accuracy26"):
             if k not in result:
                 p.pop(k, None)
         for k in (
@@ -194,6 +196,7 @@ class Jobs:
             "synthesis",
             "matrix",
             "strong",
+            "accuracy26",
             "attempted",
             "provider",
         ):

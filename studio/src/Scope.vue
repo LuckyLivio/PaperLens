@@ -14,6 +14,7 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'st
     else s.matrix = false
   }
   if (!s.matrix) s.strong=false
+  if (!s.strong && s.ranker==='v2b') s.ranker='paperrank'
 }
 </script>
 
@@ -35,11 +36,13 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'st
         <Globe2 v-if="settings.online"/><HardDrive v-else/>联网检索
       </label>
       <details class="options" @keydown.esc="($event.currentTarget as HTMLDetailsElement).open=false">
-        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.strong ? ' · 本地增强' : settings.matrix ? ' · 矩阵' : '' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
+        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : settings.ranker === 'v2b' ? 'V2-B' : 'BM25' }}{{ settings.strong ? ' · 本地增强' : settings.matrix ? ' · 矩阵' : '' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
         <div class="option-body">
           <label>证据排序
             <select v-model="settings.ranker">
-              <option value="paperrank">PaperRank</option><option value="bm25">BM25</option>
+              <option value="paperrank">{{ settings.strong && enhancement.composer==='2.6' ? 'PaperRank 2.6' : 'PaperRank' }}</option>
+              <option v-if="settings.strong && enhancement.composer==='2.6'" value="v2b">PaperRank V2-B</option>
+              <option value="bm25">BM25</option>
             </select>
           </label>
           <label><input type="checkbox" v-model="settings.model"/>本地模型规划</label>

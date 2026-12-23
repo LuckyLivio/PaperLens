@@ -20,7 +20,7 @@ export const nodeName = (name: string) => ({
 } as Record<string,string>)[name] || name
 export type Status = keyof typeof states
 export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
-export type Enhancement = { available:boolean; model:string; info:string; default:boolean }
+export type Enhancement = { available:boolean; model:string; info:string; default:boolean; composer?:string }
 export type StageUsage = {
   name:string; input:number; output:number; final_tokens:number; reasoning_tokens?:number
   seconds:number; finish:string
@@ -40,7 +40,7 @@ export type Settings = {
   matrix: boolean
   strong: boolean
   review: boolean
-  ranker: 'paperrank' | 'bm25'
+  ranker: 'paperrank' | 'v2b' | 'bm25'
   sources: (keyof typeof sourceNames)[]
 }
 export type Run = Settings & { topic: string; section?: string; full?: boolean }
@@ -80,6 +80,9 @@ export type Insight = {
   status: Exclude<keyof typeof verdicts, 'unchecked'>; reason: string
   origin: keyof typeof origins; locator: boolean; scope: string; changed: boolean
   nli?: number | null; dependencies?: string[]; missing?: string; edited?: boolean
+  kind?: string; verification_status?: 'SUPPORTED'|'PARTIALLY_SUPPORTED'|'INSUFFICIENT'|'CONTRADICTED'
+  repaired_from?: string
+  bindings?: { paper_id:string; evidence_id:string; page:number; supporting_quote:string }[]
   editor?: boolean | null; contradiction?: number | null
   second_opinion?: {
     run_id:string; seconds:number; tokens:number; vote:boolean; valid:boolean
@@ -91,13 +94,16 @@ export type Insight = {
   }
 }
 export const insightVerdict = (item: Insight) => {
+  if (item.verification_status==='PARTIALLY_SUPPORTED') return '部分支持'
   if (item.status!=='supported') return verdicts[item.status]
   if (item.origin==='extract') return '引文已核对'
   if (item.origin==='model') return '自动核验通过'
   if (item.origin==='calculation') return '原表复算通过'
   return verdicts[item.status]
 }
-export const insightOrigin = (item: Insight) => item.edited ? '人工修订' : origins[item.origin]
+const claims:Record<string,string> = { reported:'文献报告', joint:'共同发现', difference:'研究差异',
+  inference:'据原文推断', incomparable:'不可直接比较', correction:'前提核对', measurement:'原表数值' }
+export const insightOrigin = (item: Insight) => item.edited ? '人工修订' : claims[item.kind ?? ''] ?? origins[item.origin]
 export const editableInsight = (item:Insight) => item.origin==='model' && item.scope!=='同表对照'
 export type DataPoint = {
   label: string; value: number; evidence_id: string; evidence_ids?: string[]; row?: number; col?: number
@@ -136,7 +142,7 @@ export function defaults(enhancement?:Enhancement): Settings {
 }
 export const orderedSynthesis = (p:Project) => p.strong?.status==='ready' && !!p.insights?.length
 export function canReread(p:Project,i:Insight) {
-  if (p.status!=='completed' || p.settings?.composer!=='2.5' || p.strong?.status!=='ready' ||
+  if (p.status!=='completed' || !['2.5','2.6'].includes(p.settings?.composer ?? '') || p.strong?.status!=='ready' ||
       (p.strong.rereads ?? 0)>=3 || i.second_opinion || i.origin!=='model' || i.edited ||
       i.editor!==false || i.status!=='insufficient' || !i.locator ||
       !((i.nli ?? 0)>=0.8 && (i.contradiction ?? 1)<0.10) ||

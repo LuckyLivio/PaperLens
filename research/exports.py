@@ -58,7 +58,8 @@ def blocks(project):
     yield "h1", project.get("title") or project["topic"]
     if project.get("title") and project["title"] != project["topic"]:
         yield "p", project["topic"]
-    yield "note", f"PaperLens Agent 2.5   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    version = project.get("settings", {}).get("composer") or ("2.6" if project.get("accuracy26") else "2.5")
+    yield "note", f"PaperLens Agent {version}   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
     enhanced = project.get("strong", {}).get("status") == "ready"
     if enhanced:
         yield "note", project["strong"]["model"] + " · " + project["strong"]["info"]
@@ -85,7 +86,11 @@ def blocks(project):
             }[item["origin"]]
             if item.get("edited"):
                 label = "人工修订"
+            elif item.get("kind") == "measurement":
+                label = "原表数值"
             verdict = STATUS[item["status"]]
+            if item.get("verification_status") == "PARTIALLY_SUPPORTED":
+                verdict = "部分有据，未纳入结论"
             if item["status"] == "supported":
                 verdict = {
                     "extract": "引文已核对",

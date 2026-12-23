@@ -65,7 +65,10 @@ const groups = computed(() => {
     // The export synopsis repeats these statements. Keep writer order and
     // the original citation buttons, including after a manual correction.
     const main=rows.filter(i=>i.status==='supported' && i.origin!=='gap' && i.number
-      && i.references.every(r=>r.card?.paper_id===i.source?.id))
+      && (props.project.settings?.composer==='2.6'
+        ? i.bindings?.length===i.references.length && i.references.every(({id,card},n)=>
+            !!card?.paper && i.bindings?.[n]?.evidence_id===id && i.bindings[n]?.paper_id===card.paper_id)
+        : i.references.every(r=>r.card?.paper_id===i.source?.id)))
     return [
       { kind:'ordered', heading:'', rows:main },
       { kind:'additional', heading:'待核验、冲突与缺口', rows:rows.filter(i=>!main.includes(i)) },
@@ -119,7 +122,7 @@ async function checkAgain(item:Insight) {
   }
 }
 const summary = computed(() => [...Object.values(origins),'人工修订'].flatMap(label => {
-  const group = items.value.filter(i => insightOrigin(i)===label)
+  const group = items.value.filter(i => (i.edited ? '人工修订' : origins[i.origin])===label)
   if (!group.length) return []
   if (label===origins.gap || label===origins.extract) return [label+' '+group.length+' 条']
   return [label+'通过 '+group.filter(i=>i.status==='supported').length+'/'+group.length]
@@ -171,7 +174,15 @@ function locatorText(item: Insight) {
       <div v-for="(item,k) in group.rows" :key="item.id" class="insight" tabindex="-1"
         :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
         <div class="head">
-          <template v-if="(group.kind==='lead' || group.kind==='ordered') && item.source">
+          <template v-if="group.kind==='ordered' && item.documents.length>1">
+            <strong>{{ insightOrigin(item) }}</strong>
+            <template v-for="d in item.documents" :key="d.id">
+              <button v-if="d.paper && !archived" class="text page-label" :title="d.paper.title"
+                @click="$emit('select','',d.id)">P{{ project.papers.findIndex(p=>p.id===d.id)+1 }}</button>
+              <span v-else class="page-label">P{{ project.papers.findIndex(p=>p.id===d.id)+1 }}</span>
+            </template>
+          </template>
+          <template v-else-if="(group.kind==='lead' || group.kind==='ordered') && item.source">
             <strong class="paper-no">P{{ item.number }}</strong>
             <span v-if="archived" class="paper-label" :title="item.source.title">{{ item.short }}</span>
             <button v-else class="paper-label" :title="item.source.title"
@@ -218,6 +229,7 @@ function locatorText(item: Insight) {
         <small v-if="item.missing" class="missing"><b>缺失条件</b> {{ item.missing }}</small>
         <div class="byline">
           <span :class="{ 'human-edit':item.edited }">{{ insightOrigin(item) }}</span>
+          <span v-if="item.repaired_from">补证后复核</span>
           <span class="locator"><LocateFixed/>{{ locatorText(item) }}</span>
           <span v-if="typeof item.nli==='number' && Number.isFinite(item.nli)"
             title="模型对证据与结论之间蕴涵关系的评分，未校准为概率。">语义支持分 {{ item.nli.toFixed(3) }}</span>
@@ -236,7 +248,7 @@ function locatorText(item: Insight) {
         </div>
         <form v-if="editable(item) && editing===item.id" class="edit-insight" @submit.prevent="submit(item)">
           <textarea aria-label="修订综合结论" v-model="draft" rows="5" maxlength="650" :disabled="locked"/>
-          <small>使用原引用重新核验英文陈述，保留运行时的历史版本。{{ draft.length }} / 650</small>
+          <small>使用原引用重新核验陈述，保留运行时的历史版本。{{ draft.length }} / 650</small>
           <div class="row">
             <button class="primary" :disabled="locked || !draft.trim() || draft.trim()===item.text || draft.length>650">保存并核验</button>
             <button type="button" :disabled="locked" @click="editing=''">取消</button>

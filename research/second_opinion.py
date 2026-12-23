@@ -23,10 +23,10 @@ def eligible(p, cid):
     strong = p.get("strong", {})
     if (
         p["status"] != "completed"
-        or p.get("settings", {}).get("composer") != "2.5"
+        or p.get("settings", {}).get("composer") not in {"2.5", "2.6"}
         or strong.get("status") != "ready"
     ):
-        raise HTTPException(409, "仅已完成的 2.5 本地增强回答支持单句复核")
+        raise HTTPException(409, "仅已完成的 2.5 或 2.6 本地增强回答支持单句复核")
     row = next((r for r in p["insights"] if r["id"] == cid), None)
     if not row:
         raise HTTPException(404, "找不到该陈述")
@@ -161,12 +161,13 @@ def apply(p, checked, rebuild):
     strong["reread_tokens"] = strong.get("reread_tokens", 0) + cost["tokens"]
     p["insights"] = [checked if r["id"] == cid else r for r in p["insights"]]
     plan = p["slot_plan"]
-    p["coverage"] = inquiry.report(plan, p["insights"], p["papers"], [])
+    if p["settings"].get("composer") != "2.6":
+        p["coverage"] = inquiry.report(plan, p["insights"], p["papers"], [])
+        p["gaps"] = list(dict.fromkeys(i["reason"] for i in p["insights"] if i["status"] != "supported"))
+        p["matrix"]["alerts"] = project_matrix.assess(plan, p["insights"])
+    rebuild(p)
     if p["coverage"]["supported"]:
         p["warnings"] = [w for w in p["warnings"] if not w.startswith("没有陈述通过核验。")]
-    p["gaps"] = list(dict.fromkeys(i["reason"] for i in p["insights"] if i["status"] != "supported"))
-    p["matrix"]["alerts"] = project_matrix.assess(plan, p["insights"])
-    rebuild(p)
     event(
         p,
         "verification",
@@ -186,10 +187,15 @@ def register(router, jobs, get, save, rebuild):
             if initial["run_id"] != original["run_id"] or initial["updated_at"] != original["updated_at"]:
                 raise HTTPException(409, "等待期间项目已变化，请刷新后再复核")
             row, source = eligible(original, cid)
-            if not rt.capability()["available"]:
-                raise HTTPException(503, "本地增强不可用")
             try:
-                checked = await asyncio.to_thread(reread, original, row, source)
+                if original["settings"].get("composer") == "2.6":
+                    from .accuracy import edits
+
+                    checked = await asyncio.to_thread(edits.reread, original, row)
+                else:
+                    if not rt.capability()["available"]:
+                        raise HTTPException(503, "本地增强不可用")
+                    checked = await asyncio.to_thread(reread, original, row, source)
             except (OSError, RuntimeError, ValueError, MemoryError, subprocess.SubprocessError):
                 raise HTTPException(503, "未完成单句复核，请检查本地模型与显存") from None
 

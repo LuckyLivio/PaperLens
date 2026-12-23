@@ -1,7 +1,6 @@
 """Loopback FastAPI endpoints for persistent research projects."""
 
 import asyncio
-import os
 from typing import Literal
 from uuid import uuid4
 
@@ -38,7 +37,7 @@ class Run(Body):
     model: bool = False
     online: bool = False
     adaptive: bool = False
-    ranker: Literal["paperrank", "bm25"] = "paperrank"
+    ranker: Literal["paperrank", "v2b", "bm25"] = "paperrank"
     sources: list[Literal["arxiv", "crossref", "pubmed"]] = Field(
         default=["arxiv", "crossref", "pubmed"], max_length=3
     )
@@ -50,6 +49,14 @@ class Edit(Body):
 
 def rebuild(p):
     p["charts"] = figures(p["papers"], p["evidence"], p["claims"], p["charts"])
+    if p.get("settings", {}).get("composer") == "2.6":
+        from .accuracy import report
+
+        if p.get("strong") and p.get("slot_plan", {}).get("requirements"):
+            report.update(p)
+        else:
+            p["synthesis"] = report.render(p.get("insights", []), p["papers"], {e["id"]: e for e in p["evidence"]})
+        return
     from .measures import charts
 
     p["charts"] = list(charts(p.get("insights", []))) + p["charts"]
@@ -88,6 +95,7 @@ def detach(p, paper):
     p.pop("rounds", None)
     p.pop("matrix", None)
     p.pop("strong", None)
+    p.pop("accuracy26", None)
     p["chosen_pointers"] = [row for row in p.get("chosen_pointers", []) if row["paper_id"] != paper]
     if p.get("slot_plan"):
         p["insights"] = [i for i in p["insights"] if i["origin"] != "gap"]
@@ -117,9 +125,13 @@ def install(app):
 
     @router.get("/strong")
     def strong():
+        from .accuracy import policy
         from .strong_runtime import capability
 
-        if os.getenv("PAPERLENS_COMPOSER") == "2.4":
+        composer = policy.composer()
+        if composer == "2.6":
+            return policy.capability()
+        if composer == "2.4":
             return capability() | dict(composer="2.4")
         from .desk25 import MODES, policy_name
 
@@ -203,10 +215,21 @@ def install(app):
                 attempts=0,
                 active_node="planner",
             )
-            if opts.strong and os.getenv("PAPERLENS_COMPOSER") != "2.4":
-                from .desk25 import policy_name
+            if opts.strong:
+                from .accuracy import policy
 
-                p["settings"].update(composer="2.5", reading=policy_name())
+                composer = policy.composer()
+                if composer == "2.6":
+                    if not policy.capability()["available"]:
+                        raise HTTPException(503, policy.capability()["info"])
+                    profile = policy.selected(p["settings"])
+                    p["settings"].update(composer="2.6", reading=profile.revision, profile26=profile.payload())
+                elif composer == "2.5":
+                    from .desk25 import policy_name
+
+                    p["settings"].update(composer="2.5", reading=policy_name())
+            if opts.ranker == "v2b" and p["settings"].get("composer") != "2.6":
+                raise HTTPException(422, "单独选择 V2-B 仅用于 2.6 本地增强")
             if (
                 previous.get("strong")
                 and opts.strong
@@ -334,7 +357,7 @@ def install(app):
         from .synthesis import verify
 
         if len(body.text) > 650:
-            raise HTTPException(422, "请把修订拆为不超过 650 字符的英文陈述")
+            raise HTTPException(422, "请把修订拆为不超过 650 字符的陈述")
         old = await asyncio.to_thread(get, pid, True)
         if old["status"] != "completed":
             raise HTTPException(409, "请先完成当前运行")
@@ -358,7 +381,17 @@ def install(app):
         state = old | dict(insights=[revised], analysis={"synthesis_plan": {"missing": ""}})
         started = perf_counter()
         async with jobs().device:
-            if current.get("atom_id"):
+            if old["settings"].get("composer") == "2.6":
+                from .accuracy import edits
+
+                try:
+                    replacement, usage = await asyncio.to_thread(edits.review, old, revised)
+                except (KeyError, TypeError, ValueError):
+                    raise HTTPException(422, "修订内容、原文绑定或本次核验无效，原版本未修改") from None
+                except (OSError, RuntimeError, MemoryError):
+                    raise HTTPException(503, "本地核验不可用，原版本未修改") from None
+                result = {"insights": [replacement], "warnings": old.get("warnings", []), "usage26": usage}
+            elif current.get("atom_id"):
                 if current.get("writer"):
                     if old["settings"].get("composer") == "2.5":
                         from .desk25 import validate
@@ -402,7 +435,10 @@ def install(app):
                         if i["status"] != "supported" and i["title"] != "独立方法背景"
                     )
                 )
-                if current.get("atom_id"):
+                if "usage26" in result:
+                    p["strong"].setdefault("edits", []).append({"claim": cid, **result["usage26"]})
+                    rebuild(p)
+                elif current.get("atom_id"):
                     from .inquiry import explain, report
 
                     plan = p["slot_plan"]
@@ -419,6 +455,7 @@ def install(app):
                     "verification",
                     f"人工修订 {cid} · {checked['reason']}",
                     (perf_counter() - started) * 1000,
+                    result.get("usage26", {}).get("tokens", 0),
                 )
                 return save(p)
 
