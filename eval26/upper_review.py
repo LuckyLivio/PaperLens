@@ -94,6 +94,8 @@ def make():
 
 
 def report():
+    from .statistics import paired
+
     payload, key = packets()
     marks = read(ANSWERS)
     decisions = {x["case"]: x for x in marks}
@@ -136,6 +138,33 @@ def report():
             }
         )
     print(counts)
+    labels = {
+        x["id"]: x["cluster"] for x in read(ROOT / "eval25/heldout/questions.jsonl")
+    }
+    intervals = {}
+    for arm in ARMS[1:]:
+        by_arm = {
+            a: sorted((i for i in by_id if i["arm"] == a), key=lambda i: i["id"])
+            for a in ("low", arm)
+        }
+        assert [i["id"] for i in by_arm["low"]] == [i["id"] for i in by_arm[arm]]
+        groups = [labels[i["id"]] for i in by_arm[arm]]
+        for numerator, denominator in (
+            ("complete", None),
+            ("hits", "facts"),
+            ("supported", "claims"),
+        ):
+            arms = [
+                [
+                    [i[numerator], i[denominator] if denominator else 1]
+                    for i in by_arm[a]
+                ]
+                for a in ("low", arm)
+            ]
+            intervals[arm + "_" + numerator] = paired(groups, *arms, exact=True)
+    (OUT / "upper_intervals.json").write_text(
+        json.dumps(intervals, indent=2) + "\n", encoding="utf8", newline="\n"
+    )
     (OUT / "upper_review.json").write_text(
         json.dumps(
             {"results": counts, "cases": by_id, "sha256": sha(ANSWERS)}, indent=2

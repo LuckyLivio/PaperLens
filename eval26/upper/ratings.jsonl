@@ -1,0 +1,168 @@
+{"case": "U001", "support": "SSS", "covers": [1, 2, 3], "complete": 0, "why": "供应商独立性有据，但未给出核心结构依赖的NumPy和pandas。置信度加权和两种文件映射正确。"}
+{"case": "U002", "support": "SSSS", "covers": [1, 2, 3], "complete": 0, "why": "TeamProperty表示每帧团队信息属实，不能替代用于追踪的XY。"}
+{"case": "U003", "support": "SSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "两文均列Butterworth，另有Savitzky-Golay，零相位的两类对象齐全。"}
+{"case": "U004", "support": "SS", "covers": [0, 2], "complete": 0, "why": "有序因子和可选二元结局正确，未体现聚类输入变量之间的相关性。"}
+{"case": "U005", "support": "SS", "covers": [0, 1], "complete": 1, "why": "非Pareto驻点与场景理解的NYUv2分别可查。"}
+{"case": "U006", "support": "SSSS", "covers": [0, 1], "complete": 1, "why": "连续两句确定文本投锥和图像入锥，另两句完整给出GIN到DiffHypCon。"}
+{"case": "U007", "support": "SS", "covers": [0, 1], "complete": 1, "why": "两个全称命题均明确驳回，限定了表示能力和不可见适应过程。"}
+{"case": "U008", "support": "SSSPS", "covers": [0, 1, 3], "complete": 0, "why": "定理还要求满足引理1，单有查询预言机不能作为充分条件。泛化、福利和策略不变性有据。"}
+{"case": "U009", "support": "CP", "covers": [0, 2], "complete": 0, "why": "2到3个模块提升0.29%可查，但将两个模块的训练时间增幅25.5%错安到增加第三个时。仿真器两项先决条件齐全，另称不受循环结构限制却漏原文自环限定。"}
+{"case": "U010", "support": "SSSSSSP", "covers": [0, 1, 2], "complete": 0, "why": "联合建模有据，但未说明聚类测量误差传入结果回归的方向，且把交互编码说成处理不确定性的机制。"}
+{"case": "U011", "support": "SSSSSSSU", "covers": [0, 1, 2], "complete": 0, "why": "已驳回两项错误前提。末句仅引到一个未完的条件从句，不能断言另有必需条件。"}
+{"case": "U012", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "推荐模型和必需条件分清，列出替代模型及两个可接受运动平面。"}
+{"case": "U013", "support": "SS", "covers": [0, 1, 2, 3], "complete": 1, "why": "两预测器对应分布、无标签增广及梯度方向触发条件均明确。"}
+{"case": "U014", "support": "PSS", "covers": [1, 2], "complete": 0, "why": "第一条引用仅称缺失值汇总，未说明逐题。该信息在另一条引用中，不能替第一句补证。"}
+{"case": "U015", "support": "PS", "covers": [0], "complete": 0, "why": "部分信息用于训练以降低测试依赖，不能据此断言测试时实际提供了哪些信息。搜索时更新属实，但漏多数据集。"}
+{"case": "U016", "support": "PPS", "covers": [2], "complete": 0, "why": "Shape-guided行数字可见，所引片段无表头、计时单位和设备，不能绑定2.05及13.5%的含义。另一表的AUC行列齐全。"}
+{"case": "U017", "support": "SSSSSSSSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "下载解包、个人退出位置和联合建模传播测量误差均逐句有据。"}
+{"case": "U018", "support": "CS", "covers": [1], "complete": 0, "why": "把类型正确率0.35误读为R²均值，后者应为0.86。域外解题率和不可直接判断胜者的边界正确。"}
+{"case": "U019", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "模块数、准确率和训练秒数列对齐，学习率没有误用正则项。"}
+{"case": "U020", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "说明、标记片段数和实体详情页都明确。"}
+{"case": "U021", "support": "SPPP", "covers": [0, 1], "complete": 0, "why": "轨道平均和可见适应得到POMDP的核心结论有据。收敛缺假设，等变不能推成不变，策略如何使用动态最优回应也未给出。"}
+{"case": "U022", "support": "SSSSS", "covers": [0, 1, 2], "complete": 1, "why": "导出包含说明和关联高亮计数，LaMa可在相应详情页查看修改。"}
+{"case": "U023", "support": "SSSSSSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "仅用图文对、蕴涵偏序、邻居颜色迭代嵌套、端到端可训的双曲嵌入俱全。"}
+{"case": "U024", "support": "", "covers": [], "complete": 0, "why": "无原稿句，所有必要事实都缺。"}
+{"case": "U025", "support": "SSSSSSS", "covers": [0, 1, 2], "complete": 1, "why": "可在本机运行和不需编程直接排除两项强制要求，也说明了Python命令行实现。"}
+{"case": "U026", "support": "SSSS", "covers": [0, 1, 2], "complete": 1, "why": "明确支持手工导入，区分完全退出、跳过整节、孤立NA，已否定两项全称。"}
+{"case": "U027", "support": "SSSP", "covers": [0, 1, 3], "complete": 0, "why": "有颜色类迭代和嵌套，但未说聚合邻居。末句所引仅给出可微树嵌入，题名泛称保距，未限定保持哪种距离。"}
+{"case": "U028", "support": "PS", "covers": [2], "complete": 0, "why": "仅引数值行看不到时间、显存表头和硬件条件。另一表可核实最后一列AUC。"}
+{"case": "U029", "support": "SPPPSSSSSS", "covers": [0, 2, 3], "complete": 0, "why": "把训练表达式集合也称为额外输入、把变异操作本身当作策略适应依据均不充分。掩码虽有引用但未交代在训练时使用。"}
+{"case": "U030", "support": "SPSPPPS", "covers": [0, 1, 2, 3], "complete": 0, "why": "基本机制齐全，但把支配全部任务当既定做法，混同启发式与序贯优化，奖励和过拟合归因也超出各自引用。"}
+{"case": "U031", "support": "SSSSS", "covers": [0, 1, 2], "complete": 1, "why": "即时更新类型和减少偏差的项目配置均答出，附加缺口仅限更具体的分配机制。"}
+{"case": "U032", "support": "PSSP", "covers": [0, 1, 2], "complete": 0, "why": "首句的免写脚本只由第二句另引的片段支撑，前两句合看覆盖实现和使用要求。末句把可选的版本管理说成实现依赖。"}
+{"case": "U033", "support": "SSSS", "covers": [1, 3], "complete": 0, "why": "未点明只靠图文对，也省略了节点颜色如何聚合邻居信息。"}
+{"case": "U034", "support": "PPSS", "covers": [2, 3], "complete": 0, "why": "前两条引文无Gisette列名和错误率表头，无法从三组结果确认数据集。MNIST两项可核验。"}
+{"case": "U035", "support": "SSSSSSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "四项覆盖，但另称没有热图效果的原因，与已引的明度单调性和红绿对比衰减相抵触。"}
+{"case": "U036", "support": "PSSSSS", "covers": [1, 2], "complete": 0, "why": "首句所引只支持缺失值统计，逐题粒度另见未由该句引用的段落。"}
+{"case": "U037", "support": "SSSSS", "covers": [0, 1, 2], "complete": 1, "why": "逐元素相加、束搜索、评价网络平衡少访问节点与有前景的表达式均明确。"}
+{"case": "U038", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "概括同时保留了融合和解码方法、评价网络与两个搜索考量。"}
+{"case": "U039", "support": "SPSSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "各核心事实已覆盖，但第二句的引文从谓语开始，缺“每类特征流形”这一跨页主语，不能仅凭当句引用核实。"}
+{"case": "U040", "support": "SS", "covers": [0, 1], "complete": 1, "why": "两条独立引用分别说明受罚点和多任务视觉数据集。"}
+{"case": "U041", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "导出的额外字段和追踪记录的查看页面均明确。"}
+{"case": "U042", "support": "SSSPSSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "条件输入、缺失掩码、初始化和模仿学习有据，另称连同MCTS各策略一起微调超出引用。"}
+{"case": "U043", "support": "SSSSS", "covers": [0, 1, 2], "complete": 1, "why": "明确区分依赖任务与未受影响分支，也限定Cylc并行到任务依赖允许的范围。"}
+{"case": "U044", "support": "SSPP", "covers": [0, 1, 2], "complete": 0, "why": "权重对应、SAC和损失下降奖励均可查。第三句引用未给离策略最大熵，末句额外指定评论器功能及缓冲记录类型。"}
+{"case": "U045", "support": "SP", "covers": [0, 1], "complete": 0, "why": "全启用行及方向匹配。FixMatch片段虽有行列数值，却未说明六动物、CIFAR-10和完全失配条件。"}
+{"case": "U046", "support": "SSSSSSS", "covers": [0, 1, 2], "complete": 1, "why": "双目标解耦、按方向忽略无标记梯度及步长过大导致损失上升都有直接引用。"}
+{"case": "U047", "support": "SS", "covers": [0, 1], "complete": 1, "why": "受罚点类别和NYUv2的场景理解用途已分别答明。"}
+{"case": "U048", "support": "SP", "covers": [0, 1], "complete": 0, "why": "列出两池类别有据。后文仅说所有方法使用同一骨干，当前引段未交代CIFAR实验范围。"}
+{"case": "U049", "support": "SSPS", "covers": [0, 1, 2], "complete": 0, "why": "实时同步和多人配置齐全，但减少偏差的多人标注本身不能证明独立复核，尤其标签会即时共享。"}
+{"case": "U050", "support": "SPP", "covers": [0, 1, 3], "complete": 0, "why": "梯度两路及自适应核有据。隐函数定理结论漏成立条件，末句又把固定替代核具体归给SML，引用未说明。"}
+{"case": "U051", "support": "SSSP", "covers": [0, 1], "complete": 0, "why": "两个全称均已驳回，额外把可构造可解的POMDP当作学习失败的原因，因果不足。"}
+{"case": "U052", "support": "SSSS", "covers": [0, 1, 2], "complete": 1, "why": "明确驳回只能在线导出与缺项即退出，给出手动数据及另外两类缺失。"}
+{"case": "U053", "support": "SPS", "covers": [0, 1, 2], "complete": 0, "why": "两种机制与步长限制齐全，中句从有条件舍弃梯度扩大到确保更新不抵消监督损失，超出该段。"}
+{"case": "U054", "support": "SSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "无关特征风险、与ReliefF的临时组合、当前策略构造训练集和随机子集下降均有据。"}
+{"case": "U055", "support": "UP", "covers": [], "complete": 0, "why": "第一条错引另一数据集且误用缺组件行，故按本句来源判无据。第二条数字可见，但引用不能验证完全失配条件。"}
+{"case": "U056", "support": "SS", "covers": [0, 2], "complete": 0, "why": "版本管理和直接在CLDF使用Lexstat答对，未说明每份语料文档各有独立文件。"}
+{"case": "U057", "support": "SP", "covers": [1, 2], "complete": 0, "why": "有训练成本取舍与两项先决条件，但未说2到3的0.29%增量，且引文未明定每个神经元均须给出信息。"}
+{"case": "U058", "support": "SSSU", "covers": [0, 1], "complete": 0, "why": "反例和不可见适应均答出，最后把可能失败的情形称为领导者学习的必要条件，指代倒置且无据。"}
+{"case": "U059", "support": "PPSP", "covers": [2], "complete": 0, "why": "Raw裸行无法确认指标，两个福利值均错位。跟随者PG表头完整，领导者PG角色却在另一段。"}
+{"case": "U060", "support": "SSSSSS", "covers": [0, 1, 2], "complete": 1, "why": "桌面单用户模式与多标签直接驳回两项限制，也说明视角名和配置阶段。"}
+{"case": "U061", "support": "PPSS", "covers": [2, 3], "complete": 0, "why": "前表多列无数据集及指标标题。MNIST给出预算列和两条行名，可核对。"}
+{"case": "U062", "support": "PPPP", "covers": [], "complete": 0, "why": "第一处虽有宽度、方向和数字，但没有零样本及Recall@5的度量说明。第二处缺Cornell和Texas列名及节点准确率标题。"}
+{"case": "U063", "support": "SSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "两种分布与预测器对应，增广和按梯度方向舍弃无标记贡献完整。"}
+{"case": "U064", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "正确区分延迟返回的OutputReference、Redis后端和无需中央调度的分布式执行。"}
+{"case": "U065", "support": "SSSS", "covers": [0, 1, 2], "complete": 1, "why": "桌面单用户、多标签与创建项目时配置视角均明确，否定了两项限制。"}
+{"case": "U066", "support": "SS", "covers": [0], "complete": 0, "why": "方向和GIN均正确，按题面已给出聚合模型，但缺参考事实明确列出的后接DiffHypCon。"}
+{"case": "U067", "support": "SSS", "covers": [0], "complete": 0, "why": "pal4起始色相变化真实，也反驳固定调色板。仅列pal3名称，未给指定的三角彩度路径，题面接受的例子可能宽于参考。"}
+{"case": "U068", "support": "SSS", "covers": [0, 1, 2], "complete": 0, "why": "三项参考值齐全，但只到计算距离矩阵，未说明从候选中选择最终调色板的步骤。"}
+{"case": "U069", "support": "SSSSSS", "covers": [0, 1], "complete": 1, "why": "自定义候选、三角彩度路径及起始色相变化均有出处，排除预设不可改。"}
+{"case": "U070", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "明确区分依赖失败传播与正常分支保留，交代并行周期受任务依赖约束。"}
+{"case": "U071", "support": "SSP", "covers": [1, 2], "complete": 0, "why": "漏彩虹图红绿对比衰减。局部无改进不保证最大值，且声称无热图原因与已有解释相抵触。"}
+{"case": "U072", "support": "SC", "covers": [0], "complete": 0, "why": "判异常须低于阈值有据，漏选阈值方法。把明确允许异常的研究设定说成假定全干净，未说明全量最小化重构误差的风险。"}
+{"case": "U073", "support": "PSS", "covers": [1, 2], "complete": 0, "why": "受访者级退出、设计权重和抽样调整有据，逐题层级未在第一句引用中明示。"}
+{"case": "U074", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "两项均反驳，明确任务依赖限制并行及异常仅取消依赖任务。"}
+{"case": "U075", "support": "CS", "covers": [1], "complete": 0, "why": "0.35为类型正确率，不是R²均值。域外全表达式优化的66.2与不可直接排名正确。"}
+{"case": "U076", "support": "SSS", "covers": [0, 1, 3], "complete": 0, "why": "说明了洛伦兹模型、相似度负号及Sarkar来源，未说WL树嵌入采用庞加莱球。"}
+{"case": "U077", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "区分同步全部变更与共享新增标签，并给出减少偏差的可选多人设置。"}
+{"case": "U078", "support": "SC", "covers": [0], "complete": 0, "why": "新序列局部原型正确。查询标签被指为自编码器适应依据，但文中适应依赖支持集，查询用于AUC反传，未答无标签支持集。"}
+{"case": "U079", "support": "SSSSSSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "四项均答出。又称缺Cylc派发机制，与已给出的元调度及任务依赖限制冲突。"}
+{"case": "U080", "support": "SS", "covers": [], "complete": 0, "why": "题面要求的方向和GIN有据，但两条参考事实还明确列了锥形区域和后接的DiffHypCon，回答未列。"}
+{"case": "U081", "support": "SSSSSS", "covers": [0, 1], "complete": 0, "why": "版本管理和文档级存储齐全。虽答自动同源词检测直通CLDF，未点明使用Lexstat。"}
+{"case": "U082", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "两模块相应的准确率、训练秒数和阴阳数据集的学习率均可查。"}
+{"case": "U083", "support": "SSSPS", "covers": [0, 1, 3], "complete": 0, "why": "福利反例、评估标准及不变性正确。缺少引理条件，不能仅凭查询预言机保证该构造。"}
+{"case": "U084", "support": "PP", "covers": [], "complete": 0, "why": "两行数值与参考相符，拒绝跨数据集排名合理，但各自引文缺数据集及指标列头。"}
+{"case": "U085", "support": "SSSSS", "covers": [0, 1, 2], "complete": 1, "why": "数据存储接口、抽象类及日期时间重复标准均明确。"}
+{"case": "U086", "support": "SSSS", "covers": [1, 2], "complete": 0, "why": "两个存储及标签差异有据，但未表明原型表示的是正常动态，也未限定未见目标任务。"}
+{"case": "U087", "support": "PPSS", "covers": [2, 3], "complete": 0, "why": "Gisette表缺列名，无法确认对应错误率。MNIST两项有明确的特征预算与行名。"}
+{"case": "U088", "support": "SSSPS", "covers": [0], "complete": 0, "why": "训练后可移除有明文。循环连接未保留原文对自环的限定，不能概括为任意连接。"}
+{"case": "U089", "support": "SSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "两类移动设备收集、分层标签和按消息拆分分别有据，未虚构联动流程。"}
+{"case": "U090", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "readSurvey可导入手工文件，dropout区分退出、跳节和单项缺失。"}
+{"case": "U091", "support": "SS", "covers": [0, 1], "complete": 1, "why": "特征值分解加速是建议，连续松弛是离散优化方法，未夸大实测效果。"}
+{"case": "U092", "support": "SSSSSSSSSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "说明参数凸组合、当前与期望进度差、逐任务零理想损失以及按奖励学习分配权重。"}
+{"case": "U093", "support": "SSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "现代笔记本的输入、输出和秒数齐全。起始色相指调色板起点，与整体色相分布区分合理。"}
+{"case": "U094", "support": "PPSS", "covers": [2, 3], "complete": 0, "why": "未说逐次交换至无法改善，且把可选的背景和色觉投影扩大为保证或常规流程。两种热图的明度差异有据。"}
+{"case": "U095", "support": "SSSS", "covers": [0, 1, 2], "complete": 0, "why": "采样、默认距离和函数名齐全，但没讲候选如何选出调色板，也未解释中性点向两端发散的适用性。"}
+{"case": "U096", "support": "SPS", "covers": [0, 1, 2], "complete": 0, "why": "三项主张的独立分句有据，但从条件性忽略梯度推到确保不逆监督目标的保证，原文未给出。"}
+{"case": "U097", "support": "SSSS", "covers": [0, 1, 2], "complete": 0, "why": "全局正常动态、两类存储及源目标标签差异正确，未明确目标任务是未见任务。"}
+{"case": "U098", "support": "SSS", "covers": [0, 1, 2], "complete": 0, "why": "采样、距离和中点两侧发散有据。没有从距离矩阵进一步选择调色板的过程。"}
+{"case": "U099", "support": "SSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "两种几何模型区分正确，训练相似度有负号，也给出所推广的原始树嵌入算法。"}
+{"case": "U100", "support": "SPSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "四项均由各自分句支撑。第二句所引开头缺跨页主语，不能独立证明为每个类别学习特征流形。"}
+{"case": "U101", "support": "SS", "covers": [0, 1], "complete": 0, "why": "给出了有序因子和相关类别变量。提及二元结局，但未交代它是可选的。"}
+{"case": "U102", "support": "SSSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "正常动态、编码局部几何与外观的两种存储、源和未见目标的标签差异完整。"}
+{"case": "U103", "support": "CS", "covers": [1], "complete": 0, "why": "R²均值错取类型正确率0.35。域外66.2%可查，没有据此判胜负。"}
+{"case": "U104", "support": "PPPP", "covers": [], "complete": 0, "why": "两个检索方向与数值有迹可循，但无零样本或Recall@5标识。WLHN行没有数据集列名和指标表头。"}
+{"case": "U105", "support": "SSSSSSS", "covers": [0, 1, 2], "complete": 1, "why": "延迟引用对象、Redis连接及无中央调度三者均有直接引用。"}
+{"case": "U106", "support": "SSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "双平台收集、标签层级和LaMa拆分明确。附加缺口只涉及题目未要求的Taguette细节。"}
+{"case": "U107", "support": "SS", "covers": [0, 1], "complete": 1, "why": "可移除替代模块，方法允许循环并原样保留自环限制，两项前提均已驳回。"}
+{"case": "U108", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "项目Salt XML、词汇CLDF和底层CSVW对应无误。"}
+{"case": "U109", "support": "SSSSSSSSSSS", "covers": [0, 1, 3], "complete": 0, "why": "两路梯度、放电时刻应用隐函数定理及核的自适应均有据，但未交代权重梯度良定义所需的条件。"}
+{"case": "U110", "support": "SPS", "covers": [0, 1, 2, 3], "complete": 0, "why": "已说明风险、ReliefF组合和随机替代当前策略导致下降。引用把未来的单变量方案与现有临时组合相邻讨论，不能据此给ReliefF定性为单变量。"}
+{"case": "U111", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "融合算子、解码方式和有评价网络参与的探索利用取舍完整。"}
+{"case": "U112", "support": "SSSPSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "两路梯度、一般条件下的定理和核的时序适应均可查。第四句额外比较替代梯度反传的误差，所引只有精确计算的机制。"}
+{"case": "U113", "support": "SSSS", "covers": [0, 1, 2], "complete": 1, "why": "两套存储方案和底层规范分清，文档独立存储也有依据。"}
+{"case": "U114", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "延迟求值引用、轻量进程连接Redis执行任务及去中心化执行均直接可查。"}
+{"case": "U115", "support": "SPSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "主要机制都能在正确分句确认，第二句的“每类特征流形”依赖没有引到的上一页主语。"}
+{"case": "U116", "support": "SS", "covers": [0, 1, 2, 3], "complete": 1, "why": "1000个输入选出10色、约0.1秒和起点绿色200的意义分明。"}
+{"case": "U117", "support": "SSSS", "covers": [0, 1], "complete": 1, "why": "自定义子空间与pal3三角彩度变化明确反驳不可更改的前提。"}
+{"case": "U118", "support": "CSSS", "covers": [2, 3], "complete": 0, "why": "TeamProperty被错作轨迹数据。交互对象名称正确但遗漏逐帧这一限定。RTMLib和多帧跟踪均正确。"}
+{"case": "U119", "support": "SSSSSP", "covers": [0, 1, 2, 3], "complete": 0, "why": "动态作业、按输出回溯和受依赖约束的周期并行均齐，末句把后者扩大为防止资源冲突。"}
+{"case": "U120", "support": "SS", "covers": [0, 1], "complete": 1, "why": "部分条件用于训练以降低测试依赖。搜索时同时在多份数据上微调，驳回两项断言。"}
+{"case": "U121", "support": "PP", "covers": [], "complete": 0, "why": "两段只有方法名和数字行，缺数据集与列头。第二文的绝对误差还误取为0.2090，未解释跨数据集排名限制。"}
+{"case": "U122", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "maggma、Maker及日期时间周期标准准确对应三项需求。"}
+{"case": "U123", "support": "SP", "covers": [0, 1], "complete": 0, "why": "本地使用和Python命令行实现有据。但仅凭命令行实现和已有脚本，不能说明设计上不要求用户编写程序。"}
+{"case": "U124", "support": "SSCP", "covers": [0, 1], "complete": 0, "why": "第一表两个方向有据。75.45属于Pseudo列，原版FixMatch为78.45。组合值虽匹配，未引六动物完全失配条件。"}
+{"case": "U125", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "有序因子、相关类别变量、可选二元结局完整。"}
+{"case": "U126", "support": "PPPP", "covers": [], "complete": 0, "why": "四个数均与目标行相符，所引均缺数据集及指标表头。称缺排名信息未阐明数据集不同无法直接排名。"}
+{"case": "U127", "support": "SSSSSSSP", "covers": [0, 1, 2, 3], "complete": 0, "why": "请求解包、退出位置及联合建模传播误差明确。末句再把捕获交互作用的编码归作处理不确定性，引用未说明这种作用。"}
+{"case": "U128", "support": "CSSS", "covers": [2, 3], "complete": 0, "why": "TeamProperty不是追踪数据对象XY。交互对象未说明逐帧，另两项正确。"}
+{"case": "U129", "support": "SS", "covers": [0, 1], "complete": 1, "why": "只将GPU加速作为特征值分解建议，连续松弛用于梯度优化。"}
+{"case": "U130", "support": "SSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "共有滤波器、另一种低通及零相位可作用的两项运动量齐全。"}
+{"case": "U131", "support": "SSSSSSPSSSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "组合阅读时下一句补出了引理1，故四项覆盖。单独核第七句的充分条件表述仍比定理宽。"}
+{"case": "U132", "support": "SSSPSPP", "covers": [0, 1, 2, 3], "complete": 0, "why": "核心分句足以覆盖。把通用序贯目标归给启发式版本，推断拟合不足导致过拟合，末句引段未说梯度平衡的互补性。"}
+{"case": "U133", "support": "PPPP", "covers": [], "complete": 0, "why": "检索片段未指明度量是零样本Recall@5，分类片段缺列名和指标。数值吻合不足以验证。"}
+{"case": "U134", "support": "SSPS", "covers": [0, 1, 2], "complete": 0, "why": "控制器、输入输出和奖励有据。第三句引文只指明选择SAC，最大熵和离策略的说明在另段。"}
+{"case": "U135", "support": "PPSP", "covers": [2], "complete": 0, "why": "Raw行两项错位且缺表头，跟随者PG可核。0.156所在段缺领导者PG标题，尾部标题属于下一组PPO。"}
+{"case": "U136", "support": "SS", "covers": [0, 1], "complete": 0, "why": "阈值方向与选取方法正确，但包内明确有异常污染支持集的风险，错误声称缺失另一文证据。"}
+{"case": "U137", "support": "SS", "covers": [0, 1], "complete": 0, "why": "文档单独存储及本地版本控制有据，直通CLDF的自动检测未给参考指定的Lexstat名称。"}
+{"case": "U138", "support": "SSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "两个预测目标、数据增广和方向不一致的梯度处理分别明确。"}
+{"case": "U139", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "Salt XML、CLDF及CSVW对应三个层次均正确。"}
+{"case": "U140", "support": "SSP", "covers": [0, 1], "complete": 0, "why": "标注与无标注池的类数和范围均有据。固定骨干名称正确，但该句引用未限定CIFAR。"}
+{"case": "U141", "support": "PS", "covers": [1, 2], "complete": 0, "why": "表列Accuracy 72.84未明示百分比，严格单位核验不补百分号。秒数和另一文学习率可核。"}
+{"case": "U142", "support": "SSSSSS", "covers": [1, 2, 3], "complete": 0, "why": "说明供应商独立但漏NumPy、pandas两项基础库，其余加权重建和两种文件用途可核实。"}
+{"case": "U143", "support": "SSSSS", "covers": [0, 1], "complete": 1, "why": "轨道平均保证等变，另文由适应可见得到POMDP，且收敛只作为标准假设下的预期。"}
+{"case": "U144", "support": "SSSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "洛伦兹、负距离、庞加莱球和所推广的Sarkar算法均有充分引用。"}
+{"case": "U145", "support": "PPSP", "covers": [2], "complete": 0, "why": "四数词面均对，但Raw裸行缺游戏类型和福利指标，领导者PG标题在上一段。仅跟随者PG完整可定位。"}
+{"case": "U146", "support": "SSP", "covers": [0, 1], "complete": 0, "why": "两池类别有据，后段确认共用骨干，不能单独核实是CIFAR这组比较。"}
+{"case": "U147", "support": "SSS", "covers": [0, 1, 2], "complete": 1, "why": "存储解耦、类构造和日历循环规范分别有据。"}
+{"case": "U148", "support": "SC", "covers": [0, 1], "complete": 0, "why": "异常方向和阈值方法明确，却对另一研究重复了全干净的错误前提，也漏对所有重构误差求最小的风险。"}
+{"case": "U149", "support": "SSSS", "covers": [0, 1, 2], "complete": 1, "why": "本机单用户、支持多标签和创建项目时配置标签类型都有据。"}
+{"case": "U150", "support": "SSSSS", "covers": [0, 1], "complete": 1, "why": "以部分条件训练样本和搜索中跨数据集微调明确驳回两项错误前提。"}
+{"case": "U151", "support": "SCSSSS", "covers": [0, 1, 2], "complete": 0, "why": "三项目标事实覆盖，但额外把两个模块下的25.5%和3.19%错当作从一个增至两个的边际变化。"}
+{"case": "U152", "support": "SS", "covers": [0, 1, 2], "complete": 1, "why": "推荐不等于强制，列明可选模型，且将可接受的二维运动限于额状和矢状平面。"}
+{"case": "U153", "support": "SSSSPS", "covers": [0, 1, 3], "complete": 0, "why": "说明输出请求后回溯，但没有明确回溯到无依赖节点。请求会导致工作进程建立连接的因果关系未给出。"}
+{"case": "U154", "support": "SS", "covers": [0], "complete": 0, "why": "新序列局部原型和标注查询集用途正确，漏掉无标签支持集。"}
+{"case": "U155", "support": "SSSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "日记收集平台、层级标签和多消息拆分完整。额外缺口涉及未要求的交叉功能，无错误否认。"}
+{"case": "U156", "support": "SS", "covers": [0, 1], "complete": 1, "why": "训练后移除模块和有自环限定的循环网络适用性直接反驳两个限制。"}
+{"case": "U157", "support": "SSSSSSSSSSP", "covers": [0, 1, 2], "complete": 0, "why": "机制、奖励和控制器齐备，末句将可提高样本效率写为确定改善。"}
+{"case": "U158", "support": "SSSSSPS", "covers": [0, 1, 3], "complete": 0, "why": "图节点、Lexstat和混合整数规划正确。未说明对标注序列的一致性测量，且引用未给所写优化目标和具体约束。"}
+{"case": "U159", "support": "PSSP", "covers": [1, 2, 3], "complete": 0, "why": "未交代输入用于限制预测，还添加与S拼接的做法。搜索学习的独立分句有据，但末句引文未说跨数据集微调及选择最优解。"}
+{"case": "U160", "support": "SSSSP", "covers": [0, 1, 2, 3], "complete": 0, "why": "数量、时间和绿色起点正确。末句把pal3当成仅改起始色相的直接对照，原文未说二者其余属性完全相同。"}
+{"case": "U161", "support": "SPS", "covers": [0, 1, 2, 3], "complete": 0, "why": "选择无关特征、组合对象与随机替代的效果均可查。但引用没有明确把ReliefF归为单变量准则。"}
+{"case": "U162", "support": "SSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "共同的Butterworth、附加的Savitzky-Golay及两个运动量全部明确。"}
+{"case": "U163", "support": "SSSSSSSPSSS", "covers": [0, 1, 2, 3], "complete": 0, "why": "所需四项完整。第八句把应提供机会校正值的设计要求写成已实现的特性，引用未作这一确认。"}
+{"case": "U164", "support": "SSS", "covers": [0], "complete": 0, "why": "有局部原型和标注查询集，未说明支持集无标签。另称采样后没有更多位置说明，却漏了查询集用于AUC反传。"}
+{"case": "U165", "support": "SSS", "covers": [0, 1], "complete": 1, "why": "特征值分解只作为潜在加速点，离散目标的连续松弛和梯度用途明确。"}
+{"case": "U166", "support": "SSSSS", "covers": [0, 1], "complete": 1, "why": "轨道平均与等变、适应可见与POMDP分别有据，收敛保留标准假设。"}
+{"case": "U167", "support": "SSSSSS", "covers": [0, 1, 2, 3], "complete": 1, "why": "框架底层库和供应商独立性明确，三角重建权重与逐人姿势、角度文件映射正确。"}
+{"case": "U168", "support": "PPS", "covers": [2], "complete": 0, "why": "Shape-guided数字行未含设备及各列含义，不能单独确认秒数与RGB内存。另一表能核实764任务对应AUC。"}
