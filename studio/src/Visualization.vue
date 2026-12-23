@@ -4,7 +4,7 @@ import { init, use, type ECharts, type EChartsCoreOption } from 'echarts/core'
 import { BarChart, GraphChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
-import type { Project } from './api'
+import { verdicts, type Project } from './api'
 
 use([BarChart, GraphChart, GridComponent, TooltipComponent, SVGRenderer])
 const props = defineProps<{ project: Project; view: 'charts' | 'graph' }>()
@@ -16,22 +16,25 @@ const ids = (v: { evidence_id: string; evidence_ids?: string[] }) => v.evidence_
 const charts = computed(() => project.value.charts.filter(c => c.values.length >= 2 &&
   c.values.every(v => Number.isFinite(v.value) && ids(v).every(id => project.value.evidence.some(e => e.id === id)))))
 const chart = computed(() => charts.value.find(c => c.id === selection.value) ?? charts.value[0])
-const sections = computed(() => project.value.sections)
+const sections = computed(() => project.value.insights?.length ? [
+  { id:'summary', title:'综合结论', claim_ids:[] as string[] }, ...project.value.sections,
+] : project.value.sections)
 const section = computed(() => sections.value.find(s => s.id === selection.value) ?? sections.value[0])
+const overview = computed(() => section.value?.id==='summary')
 const graph = computed(() => {
   const p = project.value
   const current = section.value
-  const claims = p.claims.filter(c => current?.claim_ids.includes(c.id))
+  const claims = overview.value ? p.insights ?? [] : p.claims.filter(c => current?.claim_ids.includes(c.id))
   const claimed = p.evidence.filter(e => claims.some(c => c.evidence_ids.includes(e.id)))
-  const evidence = p.evidence.filter(e => claimed.includes(e) || (e.kind==='table' &&
+  const evidence = overview.value ? claimed : p.evidence.filter(e => claimed.includes(e) || (e.kind==='table' &&
     claimed.some(c => c.paper_id===e.paper_id) && charts.value.some(c => c.values.some(v => ids(v).includes(e.id)))))
   const papers = p.papers.filter(d => evidence.some(e => e.paper_id === d.id))
-  const figures = charts.value.filter(c => c.values.some(v => evidence.some(e => ids(v).includes(e.id))))
+  const figures = overview.value ? [] : charts.value.filter(c => c.values.some(v => evidence.some(e => ids(v).includes(e.id))))
   const rows = Math.max(2, papers.length, evidence.length, claims.length + figures.length)
   const link = (source: string, target: string) => ({ source, target })
   const edges = [
     ...evidence.map(e => link(e.paper_id, e.id)),
-    ...claims.flatMap(c => c.evidence_ids.map(id => link(id,c.id))),
+    ...claims.flatMap(c => c.evidence_ids.filter(id => evidence.some(e => e.id===id)).map(id => link(id,c.id))),
     ...figures.flatMap(c => [...new Set(c.values.flatMap(ids))].filter(id => evidence.some(e => e.id === id)).map(id => link(id,c.id))),
     ...claims.map(c => link(c.id, current.id)),
   ]
@@ -39,11 +42,12 @@ const graph = computed(() => {
     papers.map(p => ({ id:p.id, label:'P'+(project.value.papers.indexOf(p)+1), text:p.title, pid:p.id, eid:'' })),
     evidence.map(e => ({ id:e.id, label:'E'+(p.evidence.indexOf(e)+1), text:e.text, eid:e.id, pid:'' })),
     [
-      ...claims.map(c => ({ id:c.id, label:'C'+(p.claims.indexOf(c)+1), text:c.text, eid:c.evidence_ids[0], pid:'' })),
+      ...claims.map((c,i) => ({ id:c.id, label:overview.value ? 'I'+(i+1) : 'C'+(p.claims.indexOf(c)+1),
+        text:verdicts[c.status]+' · '+c.text, eid:c.evidence_ids.find(id => evidence.some(e => e.id===id)) ?? '', pid:'' })),
       ...figures.map(f => ({ id:f.id, label:'F'+(p.charts.indexOf(f)+1), text:f.title,
         eid:f.values.flatMap(ids).find(id => evidence.some(e => e.id===id))!, pid:'' })),
     ],
-    current ? [{ id:current.id, label:'S'+(p.sections.indexOf(current)+1), text:current.title,
+    current ? [{ id:current.id, label:overview.value ? 'R' : 'S'+(p.sections.findIndex(s => s.id===current.id)+1), text:current.title,
       eid:evidence[0]?.id, pid:'' }] : [],
   ]
   const nodes = columns.flatMap((col,x) => col.map((node, y) => ({
@@ -93,7 +97,7 @@ watch([host,option], () => {
       if (props.view==='charts') emit('select',chart.value.values[p.dataIndex].evidence_id)
       else if (p.dataType==='node') {
         const item = graph.value.nodes[p.dataIndex]
-        emit('select',item.eid,item.pid)
+        if (item.eid || item.pid) emit('select',item.eid,item.pid)
       }
     })
   }
@@ -105,11 +109,12 @@ onBeforeUnmount(dispose)
 <template>
   <h1>{{ view==='graph' ? '证据图谱' : '数据图表' }}</h1>
   <template v-if="view==='graph'">
-    <p class="hint">按章节展示文献、证据、结论或图表的依赖。点击节点查看来源。</p>
+    <p class="hint">{{ overview ? '连线表示引用依赖，支持程度见下方核验结果。' : '按章节展示文献、证据、结论或图表的依赖。' }}点击节点查看来源。</p>
     <select v-if="section" aria-label="选择章节" :value="section.id" @change="selection=($event.target as HTMLSelectElement).value">
       <option v-for="s in sections" :key="s.id" :value="s.id">{{ s.title }}</option>
     </select>
-    <div v-if="ready" class="legend"><span>文献 P</span><span>证据 E</span><span>结论 C / 图表 F</span><span>章节 S</span></div>
+    <div v-if="ready" class="legend"><span>文献 P</span><span>证据 E</span>
+      <span>{{ overview ? '综合结论 I' : '结论 C / 图表 F' }}</span><span>{{ overview ? '报告 R' : '章节 S' }}</span></div>
     <p v-else class="placeholder">本节还没有证据连接。</p>
   </template>
   <template v-else-if="chart">
@@ -120,6 +125,14 @@ onBeforeUnmount(dispose)
   </template>
   <p v-else class="placeholder">暂无足够的可比数据，未绘图。</p>
   <div v-if="ready" ref="host" :style="{height:height+'px'}" data-testid="plot"/>
+  <template v-if="view==='graph' && overview">
+    <div v-for="(item,i) in project.insights" :key="item.id" class="data-row graph-insight">
+      <strong>I{{ i+1 }}</strong><span>{{ item.title }}</span><b class="tag" :class="item.status">{{ verdicts[item.status] }}</b>
+      <template v-for="(e,j) in project.evidence" :key="e.id">
+        <button v-if="item.evidence_ids.includes(e.id)" class="cite" @click="emit('select',e.id)">[{{ j+1 }}]</button>
+      </template>
+    </div>
+  </template>
   <template v-if="view==='charts' && chart">
     <div v-for="(v,i) in chart.values" :key="i" class="data-row">
       <span>{{ v.label }}</span><strong>{{ v.value }} {{ chart.unit }}</strong>

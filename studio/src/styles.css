@@ -150,6 +150,7 @@ nav b { font-size:11px; font-weight:620; padding:0 6px; background:#edf0f7; colo
 .content>:first-child { margin-top:0 }
 .activity { color:var(--accent); background:var(--tint); border-radius:7px; padding:8px 12px; margin-bottom:16px; font-size:13px }
 .eyebrow { font-weight:520; letter-spacing:.02em }
+.article-heading { margin:26px 0 12px }
 .synthesis { background:var(--base); border-left:3px solid #93a4df; padding:10px 14px; margin:0 0 18px; font-size:13px; color:#404e68 }
 .report-stats { color:#4c6089; display:flex; align-items:center; gap:8px; font-size:13px; margin:-6px 0 24px }
 .report-stats button { margin-left:auto }
@@ -201,6 +202,9 @@ td button { display:block; text-align:left; white-space:normal; font-weight:440;
 .data-row span { width:60% }
 .data-row strong { white-space:nowrap; margin-left:auto }
 .data-row { gap:6px }
+.graph-insight { flex-wrap:wrap; justify-content:flex-start }
+.graph-insight strong { color:var(--accent); margin-left:0 }
+.graph-insight span { flex:1; min-width:120px }
 .data-row:hover { background:var(--base) }
 .mobile,.shade { display:none }
 
@@ -260,5 +264,5 @@ dialog::backdrop,.shade { background:#0d1a37a1 }
   .back { padding-right:8px }
   .project-strip .primary,.project-strip .secondary { padding:5px 8px; min-height:28px }
   .toast { width:max-content }
-  .options .option-body { right:0 }
+  .options .option-body { left:0 }
 }

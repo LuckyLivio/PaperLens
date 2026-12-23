@@ -1,0 +1,110 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { CircleHelp, Combine, LocateFixed } from '@lucide/vue'
+import { api, origins, sourceLink, verdicts, type Insight, type Project } from './api'
+
+const props = defineProps<{ project: Project; focus?: string; archived?: boolean }>()
+defineEmits<{ select: [string, string?] }>()
+const papers = computed(() => new Map(props.project.papers.map(p => [p.id,p])))
+const evidence = computed(() => new Map(props.project.evidence.map((e,i) => [
+  e.id, { ...e, number:i+1, paper:papers.value.get(e.paper_id) },
+])))
+const unresolved = computed(() => [...new Set((props.project.gaps ?? []).filter(Boolean))])
+const items = computed(() => (props.project.insights ?? []).map(item => ({
+  ...item,
+  references:[...new Set(item.evidence_ids)].map(id => ({ id, card:evidence.value.get(id) })),
+  documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
+})))
+function locatorText(item: Insight) {
+  const refs = item.evidence_ids.map(id => evidence.value.get(id))
+  if (!refs.length) return '无出处'
+  if (refs.every(e => e?.kind==='abstract')) return '仅摘要'
+  if (refs.some(e => !e)) return '引用不完整'
+  if (!item.locator) return '未完整定位'
+  if (refs.some(e => e?.kind==='abstract')) return '含摘要引文'
+  return '原文可定位'
+}
+</script>
+
+<template>
+  <section v-if="items.length || unresolved.length" class="insights" aria-label="综合研究结论">
+    <div v-if="items.length" class="head">
+      <h2><Combine/>综合结论</h2>
+      <small>{{ items.filter(i => i.status==='supported').length }} / {{ items.length }} 条有证据支持</small>
+    </div>
+    <div v-for="(item,k) in items" :key="item.id" class="insight"
+      :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
+      <div class="head">
+        <strong>{{ item.title || '结论 ' + (k+1) }}</strong>
+        <span class="tag" :class="item.status">{{ verdicts[item.status] }}</span>
+      </div>
+      <p>{{ item.text }}
+        <template v-if="!archived">
+          <button class="cite" v-for="{id,card} in item.references" :key="id"
+            :class="{ chosen: focus===id }" :disabled="!card"
+            :title="card ? card.paper?.title + (card.page ? ' · p.'+card.page : ' · 摘要') : '引用已失效'"
+            @click="$emit('select',id)">[{{ card?.number ?? '?' }}]</button>
+        </template>
+      </p>
+      <small v-if="item.scope" class="boundary"><b>适用范围</b> {{ item.scope }}</small>
+      <small v-if="item.missing" class="missing"><b>缺失条件</b> {{ item.missing }}</small>
+      <div class="byline">
+        <span>{{ origins[item.origin] }}</span>
+        <span class="locator"><LocateFixed/>{{ locatorText(item) }}</span>
+        <span v-if="typeof item.nli==='number' && Number.isFinite(item.nli)"
+          title="模型对证据与结论之间蕴涵关系的评分，未校准为概率。">语义支持分 {{ item.nli.toFixed(3) }}</span>
+        <span>v{{ item.version }}{{ item.changed ? item.version>1 ? ' · 本轮更新' : ' · 本轮新增' : '' }}</span>
+      </div>
+      <details class="rationale" :open="item.status!=='supported'">
+        <summary>核验依据</summary>
+        <small>{{ item.reason || '未提供核验说明' }}</small>
+        <small v-if="item.nli!=null">语义支持分衡量文本之间的蕴涵关系，未校准为概率。</small>
+        <div v-for="{id,paper} in item.documents" :key="id">
+          <button v-if="paper && !archived" class="text" @click="$emit('select','',id)">{{ paper.title }}</button>
+          <small v-else>{{ paper?.title || '缺少文献 · '+id }}</small>
+        </div>
+        <small>结论 ID · {{ item.id }}</small>
+      </details>
+      <template v-if="archived">
+        <details class="archive-source" v-for="{id,card} in item.references" :key="id">
+          <summary>[{{ card?.number ?? '?' }}] {{ card?.paper?.title || '引用已失效' }}</summary>
+          <template v-if="card">
+            <p>{{ card.text }}</p>
+            <a v-if="card.page && card.paper?.has_pdf" target="_blank" rel="noreferrer"
+              :href="api.archivedPdf(project.id,project.run_id,card.paper_id,card.page)">打开此版本 PDF · p.{{ card.page }}</a>
+            <a v-else-if="card.paper && sourceLink(card.paper.url)" :href="card.paper.url" target="_blank" rel="noreferrer">查看摘要来源</a>
+          </template>
+        </details>
+      </template>
+    </div>
+    <div v-if="unresolved.length" class="open-questions">
+      <h2><CircleHelp/>未解决的问题</h2>
+      <ul><li v-for="question in unresolved" :key="question">{{ question }}</li></ul>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.insights { margin:18px 0 26px }
+.insights h2 { font-size:16px }
+.insights h2 svg { color:var(--accent) }
+.insight { padding:16px 0 14px; border-bottom:1px solid var(--line) }
+.insight.chosen { background:#f4f6ff; margin-inline:-12px; padding-inline:12px; border-radius:6px }
+.insight .head { align-items:flex-start; font-size:15px }
+.insight strong { overflow-wrap:anywhere }
+.insight p { margin:6px 0; line-height:1.8; white-space:pre-line; font-size:15px }
+.boundary,.missing { margin:4px 0; color:#445475; font-size:13px }
+.boundary b,.missing b { margin-right:5px; font-size:12px }
+.missing { color:#8b4d18 }
+.byline { display:flex; gap:3px 14px; flex-wrap:wrap; margin-top:9px; font-size:12px; color:var(--muted) }
+.locator { display:flex; gap:4px; align-items:center }
+.locator svg { height:13px; width:13px }
+.rationale { font-size:12px; color:var(--accent); margin:4px 0 0 }
+.rationale summary::after { content:'＋' }
+.rationale[open] summary::after { content:'−' }
+.rationale button,.archive-source summary { white-space:normal; overflow-wrap:anywhere; text-align:left }
+.rationale button { padding:3px 0 }
+.open-questions { padding:14px 16px; background:#fff8ef; border-left:3px solid #d9974a; margin-top:15px }
+.open-questions h2,.open-questions h2 svg { color:#7b461c; font-size:14px }
+.open-questions ul { margin:6px 0 0; padding-left:20px; font-size:13px }
+</style>

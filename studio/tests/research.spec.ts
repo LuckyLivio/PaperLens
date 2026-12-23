@@ -18,6 +18,8 @@ test.beforeEach(async ({ page, baseURL }) => {
   })
   await page.goto('/research/')
   await expect(page.getByRole('heading', { name:'新建研究' })).toBeVisible()
+  // Preserve the extraction-only baseline for these regression tests.
+  await page.getByLabel('综合写作').uncheck()
 })
 test.afterEach(async () => expect(issues).toEqual([]))
 

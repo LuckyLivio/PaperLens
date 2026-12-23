@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { ArrowUpRight } from '@lucide/vue'
 import { api, dateTime, dimensions, states, verdicts, message, type Project } from './api'
+import Insights from './Insights.vue'
 const props = defineProps<{ project: Project; view: 'trace' | 'history' | 'compare' }>()
 defineEmits<{ select: [eid: string, pid?: string]; topic: [topic: string] }>()
 const selected = ref('')
@@ -56,6 +57,7 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
         </button>
       </div>
       <div v-if="revision && revision.run_id===h.run_id" class="archive">
+        <Insights :project="revision" archived/>
         <p>{{ revision.synthesis }}</p>
         <section v-for="s in revision.sections" :key="s.id">
           <h3>{{ s.title }} · v{{ s.version }}</h3>
@@ -67,7 +69,7 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
               <summary>{{ e.page ? 'p. '+e.page : '摘要' }} · {{ e.id }}</summary>
               <p>{{ e.text }}</p>
               <a v-if="e.page" target="_blank" rel="noreferrer"
-                :href="'/api/research/projects/'+project.id+'/revisions/'+h.run_id+'/papers/'+e.paper_id+'/pdf#page='+e.page">打开此版本 PDF · p.{{ e.page }}</a>
+                :href="api.archivedPdf(project.id,h.run_id,e.paper_id,e.page)">打开此版本 PDF · p.{{ e.page }}</a>
             </details>
           </div>
         </section>

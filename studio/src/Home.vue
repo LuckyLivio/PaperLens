@@ -57,11 +57,11 @@ function launch() {
         </g>
       </svg>
       <h1>新建研究</h1>
-      <p>输入英文研究问题，比较多篇论文，并逐条核验报告中的引用。</p>
+      <p>用中文或英文提问，比较多篇论文，核对结论的适用条件与出处。</p>
     </section>
     <div class="composer" @drop.prevent="add($event.dataTransfer?.files ?? null)" @dragover.prevent>
       <label class="project-name"><FolderPen/><input v-model="title" placeholder="项目名称（选填）" maxlength="240" aria-label="项目名称"/></label>
-      <textarea v-model="topic" placeholder="例如，How do dense and sparse retrieval compare on BEIR?" aria-label="研究问题" rows="3" maxlength="512" @keydown.ctrl.enter="launch"/>
+      <textarea v-model="topic" placeholder="输入研究问题，可指定要比较的方法、数据集或实验条件" aria-label="研究问题" rows="3" maxlength="512" @keydown.ctrl.enter="launch"/>
       <div class="filelist" v-if="files.length">
         <button v-for="(file, i) in files" :key="i" @click="files.splice(i,1)">
           <FileText/><span>{{ file.name }}</span><X/>

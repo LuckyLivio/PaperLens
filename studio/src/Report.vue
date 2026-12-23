@@ -2,12 +2,13 @@
 import { computed, ref } from 'vue'
 import { ChartColumn, FileSearch, Pencil, RotateCw, ShieldCheck } from '@lucide/vue'
 import { verdicts, type Claim, type Project } from './api'
+import Insights from './Insights.vue'
 
 const props = defineProps<{
   project: Project; locked: boolean; focus: string
   revise: (cid: string, text: string) => Promise<boolean | undefined>
 }>()
-defineEmits<{ select: [string]; run: [string]; charts: [] }>()
+defineEmits<{ select: [string,string?]; run: [string]; charts: [] }>()
 const editing = ref('')
 const draft = ref('')
 const claims = computed(() => new Map(props.project.claims.map(c => [c.id,c])))
@@ -26,12 +27,14 @@ async function submit() {
 <template>
   <article>
     <h1>{{ published || project.topic }}</h1>
+    <Insights :project="project" :focus="focus" @select="(eid,pid) => $emit('select',eid,pid)"/>
+    <h2 v-if="sections.length && (project.insights?.length || project.gaps?.length)" class="article-heading">逐篇原文摘录</h2>
     <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
     <div class="report-stats" v-if="project.claims.length">
-      <ShieldCheck/>{{ supported }} / {{ project.claims.length }} 条结论有证据支持
+      <ShieldCheck/>{{ supported }} / {{ project.claims.length }} 条摘录有证据支持
       <button v-if="project.charts.length" class="text" @click="$emit('charts')"><ChartColumn/>查看图表 ({{ project.charts.length }})</button>
     </div>
-    <div v-if="!sections.length" class="placeholder"><FileSearch/>尚未生成报告</div>
+    <div v-if="!sections.length && !project.insights?.length && !project.gaps?.length" class="placeholder"><FileSearch/>尚未生成报告</div>
     <section class="report-section" v-for="(section, i) in sections" :key="section.id">
       <div class="head">
         <h2><span>{{ String(i+1).padStart(2,'0') }}</span>{{ section.title }}</h2>

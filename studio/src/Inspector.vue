@@ -14,6 +14,7 @@ const match = (s: string) => s.toLowerCase().includes(term.value.toLowerCase())
 const papers = computed(() => props.project.papers.filter(p => match(p.title + ' ' + p.source)))
 const cards = computed(() => props.project.evidence.map((e, i) => ({
   e, i, doc: publications.value.get(e.paper_id), claims: props.project.claims.filter(c => c.evidence_ids.includes(e.id)),
+  insights: (props.project.insights ?? []).filter(c => c.evidence_ids.includes(e.id)),
 })).filter(c => match(c.e.text + ' ' + c.doc?.title)))
 function fragments(e: Evidence, claims: Claim[]) {
   const spans = e.id===props.focus ? claims
@@ -68,7 +69,7 @@ watch(() => props.selection, async () => {
       <div v-if="!papers.length" class="placeholder">没有匹配的文献</div>
     </template>
     <template v-else>
-      <div class="card" v-for="{ e,i,doc,claims } in cards" :key="e.id" :class="{ selected: focus===e.id }">
+      <div class="card" v-for="{ e,i,doc,claims,insights } in cards" :key="e.id" :class="{ selected: focus===e.id }">
         <div class="meta"><b>[{{ i+1 }}]</b>
           <span class="tag">{{ e.kind==='table' ? '表格' : e.kind==='abstract' ? '仅摘要' : '正文' }}</span>
           <span v-if="e.page">p. {{ e.page }}</span>
@@ -76,6 +77,9 @@ watch(() => props.selection, async () => {
         </div>
         <button class="doc-title" @click="emit('select','',e.paper_id)">{{ doc?.title || e.paper_id }}</button>
         <blockquote><component v-for="(part,k) in fragments(e,claims)" :key="k" :is="part.marked ? 'mark' : 'span'">{{ part.text }}</component></blockquote>
+        <div v-for="item in insights" :key="item.id" class="caption">
+          <span class="tag" :class="item.status">{{ verdicts[item.status] }}</span> 综合 · {{ item.title }}
+        </div>
         <div v-for="c in claims" :key="c.id" class="caption"><span class="tag" :class="c.status">{{ c.facet }} {{ verdicts[c.status] }}</span> {{ c.reason }}</div>
         <div class="row" v-if="doc">
           <button class="text" v-if="doc.has_pdf && e.page" @click="emit('pdf',doc,e)"><LocateFixed/>定位原文</button>

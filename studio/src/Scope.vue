@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Globe2, HardDrive, SlidersHorizontal } from '@lucide/vue'
+import { Globe2, HardDrive, NotebookPen, SlidersHorizontal } from '@lucide/vue'
 import { sourceNames, type Settings } from './api'
 const settings = defineModel<Settings>({ required: true })
 </script>
@@ -7,22 +7,28 @@ const settings = defineModel<Settings>({ required: true })
 <template>
   <section class="scope">
     <div class="row">
+      <label class="switch" title="使用本地模型和已提取的证据生成跨文献综合报告">
+        <input type="checkbox" v-model="settings.generative"/><NotebookPen/>综合写作
+      </label>
+      <label class="switch" title="证据不足时扩展检索。未开启联网时只使用本项目文献。">
+        <input type="checkbox" v-model="settings.adaptive"/>自适应检索
+      </label>
       <label class="switch"><input type="checkbox" v-model="settings.online"/>
         <Globe2 v-if="settings.online"/><HardDrive v-else/>联网检索
       </label>
       <details class="options" @keydown.esc="($event.currentTarget as HTMLDetailsElement).open=false">
-        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.adaptive ? ' · 自适应' : '' }}{{ settings.model ? ' · 模型' : '' }}</summary>
+        <summary><SlidersHorizontal/>{{ settings.ranker === 'paperrank' ? 'PaperRank' : 'BM25' }}{{ settings.model ? ' · 模型规划' : '' }}</summary>
         <div class="option-body">
           <label>证据排序
             <select v-model="settings.ranker">
               <option value="paperrank">PaperRank</option><option value="bm25">BM25</option>
             </select>
           </label>
-          <label><input type="checkbox" v-model="settings.adaptive"/>自适应检索（实验）</label>
           <label><input type="checkbox" v-model="settings.model"/>本地模型规划</label>
         </div>
       </details>
     </div>
+    <small v-if="settings.adaptive && !settings.online">缺证时仅在本项目内扩大检索。</small>
     <div v-if="settings.online" class="providers">
       <label v-for="(name, id) in sourceNames" :key="id">
         <input type="checkbox" :value="id" v-model="settings.sources"/>{{ name }}

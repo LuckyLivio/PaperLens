@@ -5,6 +5,7 @@ export const states = {
 export const verdicts = {
   supported: '有证据支持', conflict: '存在冲突', insufficient: '证据不足', unchecked: '未核验',
 }
+export const origins = { model: '模型归纳', extract: '原文提取', calculation: '数据计算', gap: '证据缺口' }
 export const access = { metadata: '仅元数据', abstract: '仅摘要', fulltext: '全文' }
 export const sourceNames = { arxiv: 'arXiv', crossref: 'Crossref', pubmed: 'PubMed' }
 export const dimensions = {
@@ -13,6 +14,7 @@ export const dimensions = {
 export const nodeName = (name: string) => ({
   planner: '规划研究', retrieval: '文献检索', evidence_agent: '证据排序',
   analysis_agent: '跨文献分析', writing: '报告编写', verification: '逐条核验',
+  synthesis: '综合写作', insights: '综合结论', synthesis_verification: '核查综合结论',
   supervisor: '评估证据缺口', visualization: '汇总图表', pause: '暂停',
   recovery: '恢复检查点', checkpoint: '检查点',
 } as Record<string,string>)[name] || name
@@ -22,6 +24,7 @@ export type Settings = {
   online: boolean
   adaptive: boolean
   model: boolean
+  generative: boolean
   ranker: 'paperrank' | 'bm25'
   sources: (keyof typeof sourceNames)[]
 }
@@ -43,6 +46,12 @@ export type Claim = {
   id: string; text: string; evidence_ids: string[]; status: keyof typeof verdicts; reason: string; version: number
   facet?: string
 }
+export type Insight = {
+  id: string; version: number; title: string; text: string; evidence_ids: string[]
+  status: Exclude<keyof typeof verdicts, 'unchecked'>; reason: string
+  origin: keyof typeof origins; locator: boolean; scope: string; changed: boolean
+  nli?: number | null; dependencies?: string[]; missing?: string
+}
 export type Chart = {
   id: string; title: string; unit: string; version: number
   values: { label: string; value: number; evidence_id: string; evidence_ids?: string[] }[]
@@ -50,6 +59,7 @@ export type Chart = {
 export type Project = Summary & {
   error: string; plan: string[]; run_id: string; settings: Settings
   papers: Paper[]; evidence: Evidence[]; claims: Claim[]; charts: Chart[]
+  insights?: Insight[]; gaps?: string[]
   sections: { id: string; title: string; claim_ids: string[]; version: number }[]
   comparison: ({ paper_id: string } & Record<keyof typeof dimensions, string>)[]
   trace: { node: string; run_id: string; detail: string; ms: number; tokens: number; cost: number | null; at: string }[]
@@ -59,11 +69,12 @@ export type Project = Summary & {
 }
 
 export function defaults(): Settings {
-  return { online: false, adaptive: false, model:false, ranker: 'paperrank', sources: ['arxiv', 'crossref', 'pubmed'] }
+  return { online: false, adaptive: false, model:false, generative:true, ranker: 'paperrank', sources: ['arxiv', 'crossref', 'pubmed'] }
 }
 export function settingsFor(p: Project): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
-  return { online, adaptive, model, ranker, sources }
+  // Projects saved before cross-paper writing retain their original run mode.
+  return { online, adaptive, model, ranker, sources, generative: p.settings?.generative === true }
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
 export const isLocked = (s: Status) => inFlight(s) || s === 'paused'
@@ -97,6 +108,8 @@ export const api = {
   library: () => json<LibraryItem[]>('/api/research/library'),
   project: (id: string) => json<Project>(path(id)),
   revision: (id: string, rid: string) => json<Project>(path(id) + '/revisions/' + encodeURIComponent(rid)),
+  archivedPdf: (id: string, rid: string, pid: string, page: number) =>
+    path(id) + '/revisions/' + encodeURIComponent(rid) + '/papers/' + encodeURIComponent(pid) + '/pdf#page=' + page,
   create: (topic: string, title?: string) => json<Project>('/api/research/projects', post({ topic, title })),
   upload: (id: string, file: File, replace?: string) => {
     const data = new FormData()
