@@ -85,6 +85,26 @@ if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.p
 
 复查界面时中间轮目录的两张附加截图 `*-review.png` 被新截图替换，原摘要中这两个截图的哈希仅指上次复查。各轮正式截图、研究快照及导出均保留。只读复查脚本现已改为向独立运行目录写入。
 
+### 可选分项综述
+
+[桌面](acceptance-21/review-1500.png)和[手机](acceptance-21/review-390.png)均可开启**分项综述**，新项目默认关闭。此开关依赖综合写作，关闭综合写作时自动清空。根据问题和证据选择可对比的维度，分项归纳与核验会使用额外 tokens。报告内 Paper A、B 等字母随每条结论的引用顺序重新编号，可点击对应文献或证据。
+
+专项使用开发题 `dev-05`，离线运行 PaperRank 和综合写作，关闭模型规划、自适应检索。三篇输入为 [Jiang 等的 VIMA](https://proceedings.mlr.press/v202/jiang23b.html)、[Ma 等的 LIV](https://proceedings.mlr.press/v202/ma23b.html) 和 [Seo 等的多视角世界模型](https://proceedings.mlr.press/v202/seo23a.html)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提取并高亮原文。完整署名见[来源清单](../general_eval/SOURCES.md)。用官方 PDF 填充 `artifacts/general_eval/cache/` 中的 `jiang23b.pdf`、`ma23b.pdf`、`seo23a.pdf`，测试会比对[开发数据的 SHA-256](../general_eval/dev_papers.jsonl)。这里只使用该题的三篇 PDF，不能与留出全库评测直接比较。
+
+[初次检查](acceptance-21/review-first.log)跑通，耗时 25.8 秒，[结果](acceptance-21/review-first.json)包含 6 条模型归纳和 6 条摘录。模型归纳中只有 3 条通过自动核验，主要发现对照有重复，1 条原文在断行处截断。界面补充了字母与文献的对应关系，[只读复查](acceptance-21/review-letters.log)核对了 11 处映射，[截图](acceptance-21/review-first.png)保留了未通过核验的综合句。
+
+过滤不完整摘录后，[最终 Chrome 检查](acceptance-21/review.log)用时 19.2 秒，运行记录 2,206 tokens。[复跑结果](acceptance-21/review.json)保留了 3 条原文摘录，6 条模型归纳仍只有 3 条通过核验。[分项截图](acceptance-21/review.png)中，方法对照混淆了训练阶段的辅助摄像头与部署时的单摄像头，系统标为证据不足。主要发现对照仍有重复。[字母映射复查](acceptance-21/review-final-letters.log)逐一点击核对了 11 处来源，4 种导出共核对 14 个引文 ID。原始文件见 `.local/agent-browser/v21-facet-final/`。
+
+```powershell
+Push-Location studio
+$env:PAPERLENS_E2E_RUN = Get-Date -Format 'yyyyMMdd-HHmmss'
+$env:PAPERLENS_E2E_SYNTHESIS = '1'
+$env:PAPERLENS_E2E_REVIEW = '1'
+npm.cmd run test:e2e -- synthesis.spec.ts -g 'facet review on three'
+Pop-Location
+if ($LASTEXITCODE -eq 0) { .\.venv-agent\Scripts\python.exe studio/tests/audit.py }
+```
+
 ### 修订综合结论
 
 任务完成后，在模型归纳下选择**人工修订**。修改一条英文陈述，最多 650 字符，保存后按既有引用重新核验。当前报告会把人工修订单列，原始运行版本仍在研究记忆中。同表对照、原文摘录、表格复算和历史快照均只读。未经保存的修改仅保留在当前编辑框中，切换页面前请先保存。

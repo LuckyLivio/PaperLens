@@ -1,0 +1,13 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test compat.spec.ts -g paper letters
+
+
+Running 1 test using 1 worker
+
+(node:29752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Checked 11 paper mappings without writes in project 850fcd5dfe1d4eb48f76c11fa5dfcf22
+  ok 1 tests\compat.spec.ts:132:1 › map generated paper letters to each insight in first-citation order (862ms)
+
+  1 passed (1.5s)

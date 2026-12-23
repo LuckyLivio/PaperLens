@@ -1,0 +1,225 @@
+{
+  "local_directory": ".local/agent-browser/v21-facet-final",
+  "snapshots": {
+    "review": {
+      "id": "850fcd5dfe1d4eb48f76c11fa5dfcf22",
+      "run_id": "7338f0ee0db940c6b0327bea9eb3845e",
+      "updated_at": "2026-12-23T08:54:50.873021+00:00",
+      "status": "completed",
+      "topic": "Outline three different ways of using visual information for robotic control, from specifying tasks to assigning rewards and learning from multiple cameras.",
+      "settings": {
+        "full": false,
+        "model": false,
+        "online": false,
+        "ranker": "paperrank",
+        "review": true,
+        "section": null,
+        "sources": [
+          "arxiv",
+          "crossref",
+          "pubmed"
+        ],
+        "adaptive": false,
+        "generative": true
+      },
+      "budget": {
+        "calls": 4,
+        "tokens": 2206,
+        "elapsed": 11.516735300001528,
+        "retries": 0,
+        "max_calls": 64,
+        "max_tokens": 12288,
+        "completion_tokens": 297
+      },
+      "gaps": [
+        "原文可查，但语义支持未达到阈值"
+      ],
+      "sha256": "24eab2bb0ae70404e0fa02212177e911310446f517987403cf8f7cfbcd1d794f",
+      "papers": [
+        {
+          "id": "bbd044f3d0cf9025430c9595",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "d508f9ffaf438f3c8e0f69f5",
+          "source": "local",
+          "access": "fulltext"
+        },
+        {
+          "id": "6cc37e7ff8011f2ddf6865b9",
+          "source": "local",
+          "access": "fulltext"
+        }
+      ],
+      "evidence_count": 35,
+      "insights": [
+        {
+          "id": "03ffa77ab582fc76cda286c1",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.14309,
+          "version": 1,
+          "evidence_ids": [
+            "420767f9106684513aca9d36",
+            "0ba993cd7d8cafccc4c01549",
+            "f713e1b2b74deb90aedd375b",
+            "6298994ff89168af6a7e4557",
+            "fcd0bd05744a86d13278e778",
+            "46c62309d69e2fe9dcd8598e"
+          ],
+          "text": "Paper A describes three cameras used for multi-view visual control in robotic tasks, with aggregate learning curves showing performance improvements. Paper B introduces LIV, a method that combines language and image representations with mutual information contrastive learning for robotic control. Paper C presents VIMA, which uses a pre-trained language model to encode textual and visual prompts and decode robot actions for environment interactions."
+        },
+        {
+          "id": "cb42d7664f50a3d689d2f1df",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.00921,
+          "version": 1,
+          "evidence_ids": [
+            "23b2d2d6ab2900ca255cd93c",
+            "afef907ff1a4c624ea511db8",
+            "684cfe640c78737a04cbd62e"
+          ],
+          "text": "Paper A describes a single-view control setup where a single camera is used to train an agent, without the aid of auxiliary cameras. Paper B compares the LIV objective to other methods, showing its effectiveness in joint vision-language representation and reward learning for control. Paper C introduces VIMA, a multi-modal agent that processes multiple cameras to control a robot arm."
+        },
+        {
+          "id": "6db3bf0b9d80525508e5b6ee",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.80076,
+          "version": 1,
+          "evidence_ids": [
+            "672a3c2bfb90f9f8594fda35",
+            "afef907ff1a4c624ea511db8"
+          ],
+          "text": "Paper A (seo23a) demonstrates the effectiveness of MV-MWM in visual robotic manipulation setups. Paper B (ma23b) evaluates LIV vision-language representations for grounding language-based task specifications into visual state-based rewards. Paper A (seo23a) uses multiple visual setups to show MV-MWM's effectiveness."
+        },
+        {
+          "id": "4f5683ae7f4d8da4b58ee4d2",
+          "origin": "model",
+          "status": "insufficient",
+          "locator": true,
+          "nli": 0.04943,
+          "version": 1,
+          "evidence_ids": [
+            "0ba993cd7d8cafccc4c01549"
+          ],
+          "text": "Paper A (seo23a) reports three cameras and aggregate learning curves for viewpoint-robust control."
+        },
+        {
+          "id": "f4c9f55b95c581f40263a9bd",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.99375,
+          "version": 1,
+          "evidence_ids": [
+            "6298994ff89168af6a7e4557"
+          ],
+          "text": "Paper A introduces a method to train a multi-modal representation using mutual information contrastive learning, which encodes a universal value function for tasks specified as language or image goals."
+        },
+        {
+          "id": "61c00c8fab48036432215218",
+          "origin": "model",
+          "status": "supported",
+          "locator": true,
+          "nli": 0.98657,
+          "version": 1,
+          "evidence_ids": [
+            "46c62309d69e2fe9dcd8598e"
+          ],
+          "text": "Paper A reports that multimodal prompts can be used to specify tasks in robotic control."
+        },
+        {
+          "id": "9899865ad026536514cb8261",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "420767f9106684513aca9d36"
+          ],
+          "text_sha256": "8810001ef0df84f681c4c5624234908aa907da0862e706f64fe8b3bdf546bfa8"
+        },
+        {
+          "id": "078153d70325267a16de7069",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "6298994ff89168af6a7e4557"
+          ],
+          "text_sha256": "247a6e36eba9a299517d32a7139a40dd01b5d35c5c87e3cad50c0da2df19ca80"
+        },
+        {
+          "id": "1323a1bd070af4364af99030",
+          "origin": "extract",
+          "status": "supported",
+          "locator": true,
+          "nli": null,
+          "version": 1,
+          "evidence_ids": [
+            "fcd0bd05744a86d13278e778"
+          ],
+          "text_sha256": "83bb3a96355a146c39a0ae56756b61ce821a926cee5a1ddd7d796a13decb786f"
+        }
+      ],
+      "steps": [
+        "仅使用项目内 3 篇文献",
+        "paperrank · 35 条 · 3 篇重排 · 0 篇复用",
+        "模型写作 6 条 · 复用 0 条 · 2206 tokens",
+        "已定位 9 条 · 语义核验 6 条 · 缺口 1 项",
+        "结束检索，保留未解决的核验状态"
+      ]
+    }
+  },
+  "inputs": {
+    "review": [
+      {
+        "id": "bbd044f3d0cf9025430c9595",
+        "name": "jiang23b",
+        "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+        "sha256": "bbd044f3d0cf9025430c9595086eaa2eccd69488c3c3d0d7b661eb19e8459e50"
+      },
+      {
+        "id": "d508f9ffaf438f3c8e0f69f5",
+        "name": "ma23b",
+        "url": "https://proceedings.mlr.press/v202/ma23b.html",
+        "sha256": "d508f9ffaf438f3c8e0f69f5b99fab121694d51c704c7e50a19f1f9641863108"
+      },
+      {
+        "id": "6cc37e7ff8011f2ddf6865b9",
+        "name": "seo23a",
+        "url": "https://proceedings.mlr.press/v202/seo23a.html",
+        "sha256": "6cc37e7ff8011f2ddf6865b9c4c7288a1ef2dd94a3bcd413da6fc9f32c717ab6"
+      }
+    ]
+  },
+  "exports": {
+    "review": {
+      "pdf_pages": 7,
+      "csv_records": 67,
+      "verified_distinct_citations": 14,
+      "sha256": {
+        "csv": "ef72a8ee811bb0dadbca65a50f5e9da589059330efd818e017650e3507164909",
+        "md": "3395e2184c69b382f211b9005e9d313997c3f23f11b7c82b27d1d6a58e9cbe08",
+        "pdf": "8615343d08e22f71a050f452acbb2cd4d216113f0f775d2b2f032a672357633b",
+        "docx": "633c23fce09b6f19c7d15d404b80bb313cfb9779f6da64b58f507f90cfb23984"
+      }
+    }
+  },
+  "screenshots_sha256": {
+    "review-citations.png": "bf6f056904ebde1e53b38846ca3c1c568796e85b2d8df288c00e04b97549c8c0",
+    "review-facets.png": "b44865c165b2c03ea1919b2451ceca3a79f134831365f69036beaf6b29da403c",
+    "review-graph.png": "4e22ba12cdc190e686f3b7bdd13cda3d4f1a83cc23d643824cd6bae621803e1a",
+    "review-trace.png": "ebc3d2f79401cb4d199305233ad60f0df322a49807d2784c02a51a4c66d773ef",
+    "review.png": "71430c762fa6d58fa9dc771226929afee5ab92edfbaaad19de365cece79b274f"
+  }
+}
