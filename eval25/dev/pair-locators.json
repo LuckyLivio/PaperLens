@@ -1,0 +1,207 @@
+{
+  "classes": {
+    "supported": 15,
+    "conflict": 9,
+    "insufficient": 6
+  },
+  "kinds": {
+    "attribution": 2,
+    "unsupported": 1,
+    "scope": 1,
+    "negation": 1,
+    "variant": 1,
+    "dataset": 1,
+    "table_column": 1,
+    "incomparable": 1,
+    "numeric": 1,
+    "causality": 1,
+    "partial": 2,
+    "units": 1,
+    "necessity": 1
+  },
+  "pairs_sha256": "55bc2e6e9d64a1a581ec3786b482e645e224d9f296f88a480c4b56931fb4972b",
+  "papers_sha256": "32a7e4215d5cc98096ef90fe1e250e46b98cdd053857732b66a6d5c5f9127f89",
+  "script_sha256": "f78facd7f0131776ee7094d9ca2e35dd601315d7193488a856666c0b0e12ca15",
+  "locations": [
+    {
+      "lines": [
+        1,
+        2
+      ],
+      "paper_id": "bu24a",
+      "block": 13,
+      "page": 2,
+      "start": 1058,
+      "end": 1717,
+      "premise_sha256": "8c7a266f31dd7df7f1fd73129c8b9159859f1515d11205345be0e531f7c00163"
+    },
+    {
+      "lines": [
+        3,
+        4
+      ],
+      "paper_id": "bu24a",
+      "block": 101,
+      "page": 9,
+      "start": 819,
+      "end": 937,
+      "premise_sha256": "2b9e1ecba5cb3c017cacc2a6fc532be07c3a768aafe8e4f7de7929d8429dd486"
+    },
+    {
+      "lines": [
+        5,
+        6
+      ],
+      "paper_id": "fuchsgruber24a",
+      "block": 30,
+      "page": 3,
+      "start": 3994,
+      "end": 4688,
+      "premise_sha256": "09f69f2622d282f1134f994bed727826bfb3667d592e8a64218aca44bfd97c79"
+    },
+    {
+      "lines": [
+        7,
+        8
+      ],
+      "paper_id": "fuchsgruber24a",
+      "block": 44,
+      "page": 4,
+      "start": 4071,
+      "end": 4628,
+      "premise_sha256": "2c14719c7c6e75ebd50c37474d24ffdf49e68eab95950ec16591d63ab0196957"
+    },
+    {
+      "lines": [
+        9,
+        10
+      ],
+      "paper_id": "ma24r",
+      "block": 33,
+      "page": 4,
+      "start": 316,
+      "end": 704,
+      "premise_sha256": "4f1de69cce6ecb20810dbc3b372ad215eb6e62ba5715f6eab8572214b39ac934"
+    },
+    {
+      "lines": [
+        11,
+        12
+      ],
+      "paper_id": "ma24r",
+      "block": 71,
+      "page": 7,
+      "start": 2548,
+      "end": 2987,
+      "premise_sha256": "ea5173d8922ba22eba60c5f63652e34ef6aa3122078629c0625c52bb86983cd3"
+    },
+    {
+      "lines": [
+        13,
+        14
+      ],
+      "paper_id": "moon24a",
+      "block": 40,
+      "page": 5,
+      "start": 78,
+      "end": 740,
+      "premise_sha256": "a41a9026934573b23012151598ef45f70a3760c9882c91878c592b0bbc8d6933"
+    },
+    {
+      "lines": [
+        15,
+        16
+      ],
+      "paper_id": "moon24a",
+      "block": 71,
+      "page": 8,
+      "start": 430,
+      "end": 704,
+      "premise_sha256": "70f9b1945f0593d89063e93f0ff0dbe2b18d5871254bc0bb0e6ba1268e955f47"
+    },
+    {
+      "lines": [
+        17,
+        18
+      ],
+      "paper_id": "tang24f",
+      "block": 87,
+      "page": 7,
+      "start": 3709,
+      "end": 4160,
+      "premise_sha256": "accc0a6c915736faeb078a011a765719581d407d70c6934a13099111a684b84a"
+    },
+    {
+      "lines": [
+        19,
+        20
+      ],
+      "paper_id": "tang24f",
+      "block": 94,
+      "page": 8,
+      "start": 1855,
+      "end": 2441,
+      "premise_sha256": "72850a3404467d3e9bde414aa8bf91feba53fb223a7fe09819710c10216914fe"
+    },
+    {
+      "lines": [
+        21,
+        22
+      ],
+      "paper_id": "lin24t",
+      "block": 46,
+      "page": 4,
+      "start": 4391,
+      "end": 4984,
+      "premise_sha256": "97d4bbdcb4727341c6185d03f52f784619fedc88f91f7efe0ee433df8443cdff"
+    },
+    {
+      "lines": [
+        23,
+        24
+      ],
+      "paper_id": "lin24t",
+      "block": 59,
+      "page": 5,
+      "start": 4447,
+      "end": 5040,
+      "premise_sha256": "614f2647cea39e1ec6b7f4a631e4779eb3daa577f8e57eca663daf63b7abc128"
+    },
+    {
+      "lines": [
+        25,
+        26
+      ],
+      "paper_id": "lin24t",
+      "block": 96,
+      "page": 12,
+      "start": 486,
+      "end": 695,
+      "premise_sha256": "07fe25011aafad09250b25620442af6cc6091ba02f8efe13dc2903894fd4f9cf"
+    },
+    {
+      "lines": [
+        27,
+        28
+      ],
+      "paper_id": "wang24cg",
+      "block": 77,
+      "page": 6,
+      "start": 2016,
+      "end": 2497,
+      "premise_sha256": "5bddaa198a72b46bfefe2200af5616f2b0167d73df65d8b811208c0e9861eb5f"
+    },
+    {
+      "lines": [
+        29,
+        30
+      ],
+      "paper_id": "wang24cg",
+      "block": 89,
+      "page": 7,
+      "start": 1594,
+      "end": 1885,
+      "premise_sha256": "f42aae78196ef03f41cc65d53364ce9559165c6f2c952d5e3a42636305551113"
+    }
+  ]
+}
