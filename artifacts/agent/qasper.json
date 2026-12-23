@@ -1,0 +1,78 @@
+{
+  "questions": 1113,
+  "papers": 348,
+  "candidate_pairs": 53504,
+  "shared_feature_wall_seconds": 0.9548977999997987,
+  "ranking_device": "cpu",
+  "candidate_policy": "same-paper/full",
+  "methods": {
+    "bm25": {
+      "mrr": 0.36847174095346025,
+      "recall@1": 0.12094745750406127,
+      "recall@3": 0.28653276970395064,
+      "recall@5": 0.3944272480269717,
+      "recall@10": 0.5717875654128096,
+      "rank_mean_ms": 0.007591823906955203,
+      "rank_p95_ms": 0.015300000086426735
+    },
+    "qwen": {
+      "mrr": 0.5451961583236525,
+      "recall@1": 0.22547391146849197,
+      "recall@3": 0.426205517972307,
+      "recall@5": 0.548065554880804,
+      "recall@10": 0.7092249977544179,
+      "rank_mean_ms": 0.007571338720814018,
+      "rank_p95_ms": 0.015300000086426735
+    },
+    "fusion": {
+      "mrr": 0.47564818461231,
+      "recall@1": 0.18358850019901232,
+      "recall@3": 0.38159227244539407,
+      "recall@5": 0.5008517901765526,
+      "recall@10": 0.6842904720452548,
+      "rank_mean_ms": 0.0115790655889382,
+      "rank_p95_ms": 0.019480000264593372
+    },
+    "paperrank": {
+      "mrr": 0.49521033598986813,
+      "recall@1": 0.20029394928995675,
+      "recall@3": 0.38097065942768454,
+      "recall@5": 0.48818499411516625,
+      "recall@10": 0.6695846764338713,
+      "rank_mean_ms": 0.04009002695320493,
+      "rank_p95_ms": 0.05069999997431296
+    },
+    "ablated": {
+      "mrr": 0.5182178817836052,
+      "recall@1": 0.21133473378483988,
+      "recall@3": 0.39087664011924966,
+      "recall@5": 0.511025341871725,
+      "recall@10": 0.6631929499706439,
+      "rank_mean_ms": 0.04192120395143188,
+      "rank_p95_ms": 0.05454000001918756
+    },
+    "selected_random_only": {
+      "mrr": 0.6111610781062811,
+      "recall@1": 0.276790250116367,
+      "recall@3": 0.5084303604504901,
+      "recall@5": 0.6149557376739518,
+      "recall@10": 0.7604633240034973,
+      "rank_mean_ms": 0.2537533692651228,
+      "rank_p95_ms": 0.4259400001501484
+    }
+  },
+  "utc": "2026-12-23T07:30:41+00:00",
+  "predictions": ".local\\agent-baseline\\2026-12-23T07-30-39+00-00\\replay_predictions.jsonl",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "checkpoint": "46020db14ec1ab541f079778182cb264447d4206f8b515cdb2de0da3f88a1090",
+  "inputs": {
+    "heading_vectors.npy": "5c85eae0b76e69c0dde20c23c4922bc9ca2ba5bba641c34157910b1642632448",
+    "index.json": "d91c87a1b1e70eed1541b5e31256f907b9b85a9685041a0a657f65f394ad400a",
+    "paragraph_vectors.npy": "a85b431f01839edc096aaab99af4dab086446c5b3cfd74cf2c48c08cfdf81273",
+    "query_vectors.npy": "b5adc48656f630cba8f328e4518ccbf51bb136ca51a5dddf50064743b95a410a"
+  },
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "vram_bytes": 17066360832,
+  "matches_frozen_metrics": true
+}
