@@ -1,0 +1,14 @@
+fields:
+  basic_info:
+    - {name: model, description: Hub organization and model ID, detail_level: brief, required: true}
+    - {name: role, description: Intended comparison role, detail_level: brief, required: true}
+    - {name: revision, description: Immutable repository commit, detail_level: brief, required: true}
+    - {name: source, description: Pinned metadata endpoint, detail_level: medium, required: true}
+    - {name: card_license, description: Repository license tag at the exact revision, detail_level: brief, required: true}
+    - {name: gated, description: Hub access flag at time of review, detail_level: brief, required: true}
+  technical_features:
+    - {name: files, description: Candidate weight files with byte counts and Hub SHA256 metadata, detail_level: detailed, required: true}
+    - {name: selected_bytes, description: Total selected file bytes excluding unlisted dependencies and runtime memory, detail_level: brief, required: true}
+    - {name: caveat, description: Scope and interpretation caveat, detail_level: medium, required: true}
+    - {name: label_order, description: Indexed NLI output labels if applicable, detail_level: brief, required: false}
+uncertain: []

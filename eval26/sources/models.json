@@ -1,0 +1,853 @@
+[
+  {
+    "model": "ggml-org/gpt-oss-20b-GGUF",
+    "role": "generation",
+    "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+    "source": "https://huggingface.co/api/models/ggml-org/gpt-oss-20b-GGUF/revision/41e8a94d15d62070b36cf4553a0250717ecf46b8?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "gpt-oss-20b-MXFP4.gguf": {
+        "bytes": 12109566624,
+        "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+      }
+    },
+    "selected_bytes": 12109566624,
+    "caveat": "Historical 2.5 text weights. Requires Harmony-compatible template and output channels.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-1.7B",
+    "role": "generation",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-1.7B/revision/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model-00001-of-00002.safetensors": {
+        "bytes": 3441185608,
+        "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 622329984,
+        "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+      }
+    },
+    "selected_bytes": 4063515592,
+    "caveat": "Historical small local model. Stored file size excludes runtime buffers.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-8B",
+    "role": "generation",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/b968826d9c46dd6066d109eabc6255188de91218?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model-00001-of-00005.safetensors": {
+        "bytes": 3996250744,
+        "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f"
+      },
+      "model-00002-of-00005.safetensors": {
+        "bytes": 3993160032,
+        "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282"
+      },
+      "model-00003-of-00005.safetensors": {
+        "bytes": 3959604768,
+        "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836"
+      },
+      "model-00004-of-00005.safetensors": {
+        "bytes": 3187841392,
+        "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a"
+      },
+      "model-00005-of-00005.safetensors": {
+        "bytes": 1244659840,
+        "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+      }
+    },
+    "selected_bytes": 16381516776,
+    "caveat": "Cached source weights. Prior NF4 allocation happened at runtime.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-14B-GGUF",
+    "role": "generation",
+    "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-14B-GGUF/revision/530227a7d994db8eca5ab5ced2fb692b614357fd?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "Qwen3-14B-Q4_K_M.gguf": {
+        "bytes": 9001752960,
+        "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0"
+      }
+    },
+    "selected_bytes": 9001752960,
+    "caveat": "Publisher conversion. Requires per-model template and context test.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3.5-4B",
+    "role": "generation",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3.5-4B/revision/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors-00001-of-00002.safetensors": {
+        "bytes": 5329398688,
+        "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+      },
+      "model.safetensors-00002-of-00002.safetensors": {
+        "bytes": 3990429408,
+        "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+      }
+    },
+    "selected_bytes": 9319828096,
+    "caveat": "Original multimodal checkpoint. Verify installed runtime compatibility before use.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3.5-9B",
+    "role": "generation",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B/revision/c202236235762e1c871ad0ccb60c8ee5ba337b9a?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors-00001-of-00004.safetensors": {
+        "bytes": 5276436216,
+        "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+      },
+      "model.safetensors-00002-of-00004.safetensors": {
+        "bytes": 5335161512,
+        "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+      },
+      "model.safetensors-00003-of-00004.safetensors": {
+        "bytes": 5368717440,
+        "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+      },
+      "model.safetensors-00004-of-00004.safetensors": {
+        "bytes": 3325995712,
+        "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+      }
+    },
+    "selected_bytes": 19306310880,
+    "caveat": "Original multimodal checkpoint. A separate conversion is required for GGUF.",
+    "uncertain": []
+  },
+  {
+    "model": "ggml-org/Qwen3.8-27B-GGUF",
+    "role": "generation",
+    "revision": "04022f64f79dd60cc01a1916a0021683f6bf5a06",
+    "source": "https://huggingface.co/api/models/ggml-org/Qwen3.8-27B-GGUF/revision/04022f64f79dd60cc01a1916a0021683f6bf5a06?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "Qwen3.8-27B-Q4_K_M.gguf": {
+        "bytes": 19403678976,
+        "sha256": "53c76c79094c8f908c185c12a7b341454be014f18bf43f140c4589890657c8cb"
+      }
+    },
+    "selected_bytes": 19403678976,
+    "caveat": "Text weight file alone exceeds the target GPU capacity.",
+    "uncertain": []
+  },
+  {
+    "model": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "role": "generation",
+    "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+    "source": "https://huggingface.co/api/models/ggml-org/Qwen4-35B-A3B-GGUF/revision/3491e7cd686ae33d406931faf76db98fc6cb9c06?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf": {
+        "bytes": 10948032,
+        "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+      },
+      "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf": {
+        "bytes": 27989660224,
+        "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+      },
+      "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf": {
+        "bytes": 4897230240,
+        "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+      }
+    },
+    "selected_bytes": 32897838496,
+    "caveat": "Three model shards only. Active parameters do not define resident bytes.",
+    "uncertain": []
+  },
+  {
+    "model": "google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "role": "generation",
+    "revision": "b6ed86275a6a5735884e208bfed95b445a684ca2",
+    "source": "https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-unquantized/revision/b6ed86275a6a5735884e208bfed95b445a684ca2?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 23919549408,
+        "sha256": "26f2cee4292298a3f9f92209643c37c80e34e011381e22434088870d9439a0a0"
+      }
+    },
+    "selected_bytes": 23919549408,
+    "caveat": "Unquantized source of ggml-org Q4_0 conversion. No inference result.",
+    "uncertain": []
+  },
+  {
+    "model": "ggml-org/gemma-4-12B-it-GGUF",
+    "role": "generation",
+    "revision": "501d13dba70e3c02b1b12c78fd9e6b08ad413960",
+    "source": "https://huggingface.co/api/models/ggml-org/gemma-4-12B-it-GGUF/revision/501d13dba70e3c02b1b12c78fd9e6b08ad413960?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "gemma-4-12B-it-Q4_0.gguf": {
+        "bytes": 7219673216,
+        "sha256": "3712b9bd32cae83a22f67ee7a4466d8d7a4f21646ac8a07d19bf9418e8767a70"
+      }
+    },
+    "selected_bytes": 7219673216,
+    "caveat": "QAT conversion, language model only. Excludes optional projector and assistant.",
+    "uncertain": []
+  },
+  {
+    "model": "ggml-org/gemma-4-E4B-it-GGUF",
+    "role": "generation",
+    "revision": "8903cb408c7df39cde2ed15fac397e6d7be92951",
+    "source": "https://huggingface.co/api/models/ggml-org/gemma-4-E4B-it-GGUF/revision/8903cb408c7df39cde2ed15fac397e6d7be92951?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "gemma-4-E4B-it-Q4_0.gguf": {
+        "bytes": 4590807392,
+        "sha256": "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2"
+      }
+    },
+    "selected_bytes": 4590807392,
+    "caveat": "Language model only. Token handling differs from 12B.",
+    "uncertain": []
+  },
+  {
+    "model": "microsoft/Phi-4-reasoning-vision-15B",
+    "role": "generation",
+    "revision": "c3e4fac79ddace21976ced56fbf1564b8bd8c89f",
+    "source": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning-vision-15B/revision/c3e4fac79ddace21976ced56fbf1564b8bd8c89f?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "model-00001-of-00007.safetensors": {
+        "bytes": 4933656472,
+        "sha256": "df55fbc1ae0c0bc05382b542ecbfcc790b64b5a3c8ebde66823a1815fd24c97a"
+      },
+      "model-00002-of-00007.safetensors": {
+        "bytes": 4954690712,
+        "sha256": "16628c381bfd03d814535ef49d2ae75c083cc07ae679e409081f5fd247ef8525"
+      },
+      "model-00003-of-00007.safetensors": {
+        "bytes": 4902241352,
+        "sha256": "1acfe85da02a69ed35e2ab76e2da29ae9a0c3b040dacc0f63b8497a6ccd4a29a"
+      },
+      "model-00004-of-00007.safetensors": {
+        "bytes": 4771169120,
+        "sha256": "a0cbd06d44679f61afab76f66cae70ca831e4aaeee2a29e36b4db4f5c2df3235"
+      },
+      "model-00005-of-00007.safetensors": {
+        "bytes": 4771169120,
+        "sha256": "fd41f7de7b9a60e1950c56247c8c0d7135c7ab2568507a2db3e6fb09054aded4"
+      },
+      "model-00006-of-00007.safetensors": {
+        "bytes": 4878604168,
+        "sha256": "0942ab288370b0d9bc7f861c4475285ac72790de97bea6bd9b0e93329c85831f"
+      },
+      "model-00007-of-00007.safetensors": {
+        "bytes": 1027604608,
+        "sha256": "10e987e926e6bbf6f34d54ba8c0f4033a827626398bf52419d139afbef07cea6"
+      }
+    },
+    "selected_bytes": 30239135552,
+    "caveat": "Original multimodal checkpoint. Weights alone exceed GPU capacity.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "role": "embedding",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/revision/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 1191586416,
+        "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      }
+    },
+    "selected_bytes": 1191586416,
+    "caveat": "Pinned 2.5 encoder. Existing PaperRank checkpoint depends on its features.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "role": "embedding",
+    "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/revision/5cf2132abc99cad020ac570b19d031efec650f2b?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4965826464,
+        "sha256": "e70bfe3c970523fb7ef4eddffed2254ce3f1e7150c3de2af4342de129dd756f8"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3077765624,
+        "sha256": "ed1b87c8e9eb7e535a1a155e4fd00d9f4dba80e58a6db48a4c9f82cede7079c1"
+      }
+    },
+    "selected_bytes": 8043592088,
+    "caveat": "A different encoder requires a fresh index and compatible reranking features.",
+    "uncertain": []
+  },
+  {
+    "model": "BAAI/bge-m3",
+    "role": "embedding",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "source": "https://huggingface.co/api/models/BAAI/bge-m3/revision/5617a9f61b028005a4858fdac845db406aefb181?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "pytorch_model.bin": {
+        "bytes": 2271145830,
+        "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+      }
+    },
+    "selected_bytes": 2271145830,
+    "caveat": "Base checkpoint entry only. Evaluation of sparse and multi-vector modes needs additional artifacts.",
+    "uncertain": []
+  },
+  {
+    "model": "google/embeddinggemma-2",
+    "role": "embedding",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "source": "https://huggingface.co/api/models/google/embeddinggemma-2/revision/f9972ac22e696a105c482202646979e33e4b5a1e?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 1488915288,
+        "sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79"
+      }
+    },
+    "selected_bytes": 1488915288,
+    "caveat": "Multimodal alternative. Evaluate query and document instructions independently.",
+    "uncertain": []
+  },
+  {
+    "model": "jinaai/jina-embeddings-v5.1-omni-nano-retrieval",
+    "role": "embedding",
+    "revision": "9dbc46298b9c94942a0c6546e551daad0a7b7fa6",
+    "source": "https://huggingface.co/api/models/jinaai/jina-embeddings-v5.1-omni-nano-retrieval/revision/9dbc46298b9c94942a0c6546e551daad0a7b7fa6?blobs=true",
+    "card_license": "cc-by-nc-4.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 1895317312,
+        "sha256": "ec591b0873ada71e348bbb0409bea5e4df41546fc724274250406e318ae533cd"
+      }
+    },
+    "selected_bytes": 1895317312,
+    "caveat": "Retrieval-specific model. License includes a noncommercial restriction.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "role": "reranking",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-Reranker-0.6B/revision/e61197ed45024b0ed8a2d74b80b4d909f1255473?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 1191588280,
+        "sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b"
+      }
+    },
+    "selected_bytes": 1191588280,
+    "caveat": "Historical score is the last-token yes-minus-no logit.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-Reranker-4B",
+    "role": "reranking",
+    "revision": "22e683669bc0f0bd69640a1354a6d0aebcfeede5",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-Reranker-4B/revision/22e683669bc0f0bd69640a1354a6d0aebcfeede5?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4058781760,
+        "sha256": "cf2e87cbf71fa628961532232e04dd6c19702a0a057f5e2aff95ea1aca4fd488"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3984833200,
+        "sha256": "78946d22b7f6456ea7a5358dbdf3982de36c5bac1f166a5fd58e18e31db8048a"
+      }
+    },
+    "selected_bytes": 8043614960,
+    "caveat": "Cross-encoder. Limit reranking to a measured candidate budget.",
+    "uncertain": []
+  },
+  {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "role": "reranking",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "source": "https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/revision/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 2271071852,
+        "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+      }
+    },
+    "selected_bytes": 2271071852,
+    "caveat": "Cross-encoder. Relevance scores are not entailment decisions.",
+    "uncertain": []
+  },
+  {
+    "model": "jinaai/jina-reranker-v3.5",
+    "role": "reranking",
+    "revision": "e8a93f33f0b22108f8c2364f8484ce3422552fbc",
+    "source": "https://huggingface.co/api/models/jinaai/jina-reranker-v3.5/revision/e8a93f33f0b22108f8c2364f8484ce3422552fbc?blobs=true",
+    "card_license": "cc-by-nc-4.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 1193708152,
+        "sha256": "50c684b703a1770389cd2992c6ca3c5f76ad0a270e975374c182cde3e5dfb6fe"
+      }
+    },
+    "selected_bytes": 1193708152,
+    "caveat": "Check local implementation requirements and noncommercial restriction.",
+    "uncertain": []
+  },
+  {
+    "model": "vidore/colpali-v1.3",
+    "role": "visual-retrieval",
+    "revision": "b5c6dd62125326e6f0b540c1f7b36e901cdc0a11",
+    "source": "https://huggingface.co/api/models/vidore/colpali-v1.3/revision/b5c6dd62125326e6f0b540c1f7b36e901cdc0a11?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "adapter_model.safetensors": {
+        "bytes": 78625112,
+        "sha256": "1f2fb23f46e0f545ee309449f02f9a31236a36dc76da24b9f8e6a8dd4fda66f3"
+      }
+    },
+    "selected_bytes": 78625112,
+    "caveat": "Adapter only. Review the PaliGemma base model terms separately.",
+    "uncertain": []
+  },
+  {
+    "model": "vidore/colqwen2-v1.0",
+    "role": "visual-retrieval",
+    "revision": "2b6ac8fb37f46a49e4841e599583d00ae8a20117",
+    "source": "https://huggingface.co/api/models/vidore/colqwen2-v1.0/revision/2b6ac8fb37f46a49e4841e599583d00ae8a20117?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "adapter_model.safetensors": {
+        "bytes": 74018232,
+        "sha256": "fc856312174dc99a4c7f88a2c54d9590a3b3f5b5a86e2728d7138c7f4758c6d5"
+      }
+    },
+    "selected_bytes": 74018232,
+    "caveat": "Adapter only, excludes base model and visual index.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-VL-Embedding-2B",
+    "role": "visual-retrieval",
+    "revision": "9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-VL-Embedding-2B/revision/9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 4255140312,
+        "sha256": "c73fa9caeddeb3ff831d46c085a7a5708343248ca777e90f2d486964464509c1"
+      }
+    },
+    "selected_bytes": 4255140312,
+    "caveat": "Page retrieval requires rendering and does not recover cell coordinates.",
+    "uncertain": []
+  },
+  {
+    "model": "Qwen/Qwen3-VL-Reranker-2B",
+    "role": "visual-retrieval",
+    "revision": "4bd860ac4f15ad1897a214615cccc700f8f71818",
+    "source": "https://huggingface.co/api/models/Qwen/Qwen3-VL-Reranker-2B/revision/4bd860ac4f15ad1897a214615cccc700f8f71818?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 4255140312,
+        "sha256": "466ec01961061e9d7f804b4fb1625fb6f406106cd1567e026096d4736fa9d5b9"
+      }
+    },
+    "selected_bytes": 4255140312,
+    "caveat": "Pairwise visual relevance model. Requires a separate page shortlist.",
+    "uncertain": []
+  },
+  {
+    "model": "opendatalab/MinerU-4_models_onnx",
+    "role": "parser",
+    "revision": "e4fc880d61ed921c967ce796f2f9ec0956f65dce",
+    "source": "https://huggingface.co/api/models/opendatalab/MinerU-4_models_onnx/revision/e4fc880d61ed921c967ce796f2f9ec0956f65dce?blobs=true",
+    "card_license": "[uncertain]",
+    "gated": false,
+    "files": {
+      "Table/PP-LCNet_x1_0_table_cls.onnx": {
+        "bytes": 6776877,
+        "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+      },
+      "Table/slanet-plus.onnx": {
+        "bytes": 7758650,
+        "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+      },
+      "Table/unet.onnx": {
+        "bytes": 8335007,
+        "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+      }
+    },
+    "selected_bytes": 22870534,
+    "caveat": "Historical table components only. No license tag on the pinned repository revision.",
+    "uncertain": [
+      "card_license"
+    ]
+  },
+  {
+    "model": "jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF",
+    "role": "parser",
+    "revision": "9185688a0495e1577d521a757c7c0b62dd38ca48",
+    "source": "https://huggingface.co/api/models/jinzhenj/MinerU2.5-Pro-2605-1.2B-GGUF/revision/9185688a0495e1577d521a757c7c0b62dd38ca48?blobs=true",
+    "card_license": "[uncertain]",
+    "gated": false,
+    "files": {
+      "MinerU2.5-Pro-2605-1.2B-Q8_0.gguf": {
+        "bytes": 531066496,
+        "sha256": "3f3523429c880d675c0330cb3de78240452bc40a961d037e24f91ab8488f03e7"
+      },
+      "mmproj-MinerU2.5-Pro-2605-1.2B-Q8_0.gguf": {
+        "bytes": 709409600,
+        "sha256": "b6c08ab50352677f7396af45ee60682f353f55488e26911d8154bfc37514d3f8"
+      }
+    },
+    "selected_bytes": 1240476096,
+    "caveat": "Historical parser conversion, including projector. No license tag on this revision.",
+    "uncertain": [
+      "card_license"
+    ]
+  },
+  {
+    "model": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+    "role": "parser",
+    "revision": "08aaea840498d49ce16247b6263196cf02814885",
+    "source": "https://huggingface.co/api/models/opendatalab/MinerU2.5-Pro-2605-1.2B/revision/08aaea840498d49ce16247b6263196cf02814885?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 2312126640,
+        "sha256": "abf8681ca63b8dec7b67de257af47b821f179442f72998d0696ae2ed9232a5f0"
+      }
+    },
+    "selected_bytes": 2312126640,
+    "caveat": "Original model card. Conversion and software terms require separate review.",
+    "uncertain": []
+  },
+  {
+    "model": "opendatalab/MinerU-4.5_models_onnx",
+    "role": "parser",
+    "revision": "c1c1ce8617bb98df6bf67a2b3ee09bed8bfa16dc",
+    "source": "https://huggingface.co/api/models/opendatalab/MinerU-4.5_models_onnx/revision/c1c1ce8617bb98df6bf67a2b3ee09bed8bfa16dc?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "Table/LynxTSR/eyes_splitter.onnx": {
+        "bytes": 43789130,
+        "sha256": "49fce9ac7aed286352c6590e5e3fd954039b309ada764f92d6a0c49566402198"
+      },
+      "Table/LynxTSR/head.onnx": {
+        "bytes": 4194299,
+        "sha256": "f1e88cd6255c7083ce0a49fbd0210949686a0be921984e21e5507d9b114103bb"
+      },
+      "Table/unet.onnx": {
+        "bytes": 8335007,
+        "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+      }
+    },
+    "selected_bytes": 56318436,
+    "caveat": "Only UNet and LynxTSR table weights. Excludes OCR and layout components.",
+    "uncertain": []
+  },
+  {
+    "model": "docling-project/TableFormerV2",
+    "role": "parser",
+    "revision": "e41ba5da7ef69004f4b329168791c2987abf917c",
+    "source": "https://huggingface.co/api/models/docling-project/TableFormerV2/revision/e41ba5da7ef69004f4b329168791c2987abf917c?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 209735468,
+        "sha256": "8a640f1e6d4c69769e8bb968bfe29596559817bf165441e1dd5c69186663aa25"
+      }
+    },
+    "selected_bytes": 209735468,
+    "caveat": "Preview model for cropped table structure and cell coordinates. Needs text matching.",
+    "uncertain": []
+  },
+  {
+    "model": "microsoft/table-transformer-structure-recognition-v1.1-all",
+    "role": "parser",
+    "revision": "7587a7ef111d9dcbf8ac695f1376ab7014340a0c",
+    "source": "https://huggingface.co/api/models/microsoft/table-transformer-structure-recognition-v1.1-all/revision/7587a7ef111d9dcbf8ac695f1376ab7014340a0c?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 115437156,
+        "sha256": "9df416575a3a36ebd0129342d4f597f14d6e5170268f3d52d28584ab4466a501"
+      }
+    },
+    "selected_bytes": 115437156,
+    "caveat": "Structure recognition only. Detection and text extraction are separate.",
+    "uncertain": []
+  },
+  {
+    "model": "cross-encoder/nli-deberta-v3-small",
+    "role": "nli",
+    "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "source": "https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-small/revision/fa2804872c3b4bd748f38c0185cc85775361e735?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 567605820,
+        "sha256": "ebc79588dd73ccfb6a3f6078519cfbf512c5305384c5ea1845bc71cd32216e86"
+      }
+    },
+    "selected_bytes": 567605820,
+    "caveat": "Historical English NLI. Requires a local premise window that contains the evidence.",
+    "label_order": [
+      "contradiction",
+      "entailment",
+      "neutral"
+    ],
+    "uncertain": []
+  },
+  {
+    "model": "cross-encoder/nli-deberta-v3-base",
+    "role": "nli",
+    "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "source": "https://huggingface.co/api/models/cross-encoder/nli-deberta-v3-base/revision/6c749ce3425cd33b46d187e45b92bbf96ee12ec7?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 737726552,
+        "sha256": "d8148c6d49e0a7925134294c56326c71fe0ab1dc390e37355e00c7efbb488afa"
+      }
+    },
+    "selected_bytes": 737726552,
+    "caveat": "English alternative with matching label order. Revalidate score thresholds.",
+    "label_order": [
+      "contradiction",
+      "entailment",
+      "neutral"
+    ],
+    "uncertain": []
+  },
+  {
+    "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "role": "nli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "source": "https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/revision/6f5cf0a2b59cabb106aca4c287eed12e357e90eb?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 368877646,
+        "sha256": "06d6fd89edd4f97816831626daafbdb0b029cf63bae8edc0bccab1d64e2e7707"
+      }
+    },
+    "selected_bytes": 368877646,
+    "caveat": "English alternative. Explicitly map labels before comparing decisions.",
+    "label_order": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "uncertain": []
+  },
+  {
+    "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "role": "nli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "source": "https://huggingface.co/api/models/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli/revision/8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 557652046,
+        "sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e"
+      }
+    },
+    "selected_bytes": 557652046,
+    "caveat": "Multilingual NLI. Cross-language evidence support needs direct paired calibration.",
+    "label_order": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "uncertain": []
+  },
+  {
+    "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "role": "nli",
+    "revision": "b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+    "source": "https://huggingface.co/api/models/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7/revision/b5113eb38ab63efdd7f280f8c144ea8b13f978ce?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 557652046,
+        "sha256": "7c8e29f1115986d032e92b0fbaa0bdef1062a46f658b08705f237c05014a8541"
+      }
+    },
+    "selected_bytes": 557652046,
+    "caveat": "Multilingual NLI. XNLI does not certify English premise to Chinese claim entailment.",
+    "label_order": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "uncertain": []
+  },
+  {
+    "model": "lytang/MiniCheck-Flan-T5-Large",
+    "role": "verification",
+    "revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+    "source": "https://huggingface.co/api/models/lytang/MiniCheck-Flan-T5-Large/revision/96eafd01cee2d16cf81aaa2fb226b14f422a37b3?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "pytorch_model.bin": {
+        "bytes": 3132786242,
+        "sha256": "41291881e13c6235ed47149cec903bee9493e45d9d7325587a9fa2e266c526c0"
+      }
+    },
+    "selected_bytes": 3132786242,
+    "caveat": "Binary support classifier. No direct contradiction class. Only checkpoint metadata inspected.",
+    "uncertain": []
+  },
+  {
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "role": "decision",
+    "revision": "cb83b363e8cbef0b2345a5f656eee0c5fc820146",
+    "source": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/revision/cb83b363e8cbef0b2345a5f656eee0c5fc820146?blobs=true",
+    "card_license": "openmdw-1.1",
+    "gated": false,
+    "files": {
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4999723728,
+        "sha256": "ac1ec6b8189f867d27614747c03dbcc537b47fe6b0c0d7377e0e37b0e96d1cb7"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4999819336,
+        "sha256": "165a2e1be3da6ce8e32feb0e30506bbb605f59eabb3d003e1910d5d94ac9137b"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4915916168,
+        "sha256": "d79962cd5fb59efe2e18ff2b024877c270950877785af9edf55463a6506b9248"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 2063684560,
+        "sha256": "48624310c2c413eff054fda2bd1cdb0dc27ce65b820d31c1c554879332499c55"
+      }
+    },
+    "selected_bytes": 16979143792,
+    "caveat": "Original card lists OpenMDW-1.1 and a Linux runtime.",
+    "uncertain": []
+  },
+  {
+    "model": "ggml-org/NVIDIA-Nemotron-3.5-Decision-8B-GGUF",
+    "role": "decision",
+    "revision": "be8a762f2ec4572a4e1498fd080c122e4cdbda04",
+    "source": "https://huggingface.co/api/models/ggml-org/NVIDIA-Nemotron-3.5-Decision-8B-GGUF/revision/be8a762f2ec4572a4e1498fd080c122e4cdbda04?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "NVIDIA-Nemotron-3.5-Decision-8B-Q4_K_M.gguf": {
+        "bytes": 5765711136,
+        "sha256": "70d8ea741be0d1a896dac4b4dc57c750ac62a994dc919e5c47e6c72e8c0a0768"
+      }
+    },
+    "selected_bytes": 5765711136,
+    "caveat": "Conversion license tag differs from parent. Requires dedicated decision API rather than chat.",
+    "uncertain": []
+  },
+  {
+    "model": "OpenSciLM/OpenScholar_Retriever",
+    "role": "embedding",
+    "revision": "ef4f3120d33b3ca57e12fce2b369f5982a7bb929",
+    "source": "https://huggingface.co/api/models/OpenSciLM/OpenScholar_Retriever/revision/ef4f3120d33b3ca57e12fce2b369f5982a7bb929?blobs=true",
+    "card_license": "apache-2.0",
+    "gated": false,
+    "files": {
+      "pytorch_model.bin": {
+        "bytes": 435633182,
+        "sha256": "fb5226976e362e070ad5b3f6c5bd38ed03a770b7d349b9334e4db8d61cc5f8fa"
+      }
+    },
+    "selected_bytes": 435633182,
+    "caveat": "Research-specific encoder. Metadata review only, original checkpoint is in pickle format.",
+    "uncertain": []
+  },
+  {
+    "model": "OpenSciLM/OpenScholar_Reranker",
+    "role": "reranking",
+    "revision": "f371d9d9a5c47d5b89dfa130d8d6fa303f27126e",
+    "source": "https://huggingface.co/api/models/OpenSciLM/OpenScholar_Reranker/revision/f371d9d9a5c47d5b89dfa130d8d6fa303f27126e?blobs=true",
+    "card_license": "mit",
+    "gated": false,
+    "files": {
+      "model.safetensors": {
+        "bytes": 2239614572,
+        "sha256": "a094204493283b1a87cf2d59674fe0db1f04891f0667b6d84368042a51c07e90"
+      }
+    },
+    "selected_bytes": 2239614572,
+    "caveat": "Scientific English. Hub header says MIT but the card prose says Apache-2.0. Verify terms before reuse.",
+    "uncertain": []
+  },
+  {
+    "model": "OpenSciLM/Llama-3.1_OpenScholar-8B",
+    "role": "generation",
+    "revision": "8f9c03066206880174d24f083dc46afa61a0c7a7",
+    "source": "https://huggingface.co/api/models/OpenSciLM/Llama-3.1_OpenScholar-8B/revision/8f9c03066206880174d24f083dc46afa61a0c7a7?blobs=true",
+    "card_license": "llama3.1",
+    "gated": false,
+    "files": {
+      "pytorch_model.bin": {
+        "bytes": 16060624390,
+        "sha256": "b6a517c767242bf9babfe9d150fb0d42bcf4c1b8f1f9f6f244243a872953dd99"
+      }
+    },
+    "selected_bytes": 16060624390,
+    "caveat": "Base terms and Hub license tag differ from the card prose. No redistribution or integration selected.",
+    "uncertain": []
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "id": "26-LIT01",
+  "scope": "2.5 archive only, post hoc description. No model run, training, relabeling or selection.",
+  "input_sha256_text_lf": {
+    "heldout.jsonl.gz": "e15c5233aefde7f21b6a1f40ccbb90253bcd280526113f27b8e9bb90cd8d0096",
+    "report/targets.csv": "6cf964cab6b40f47d7562fca4c8350d0cf25b69170ddf8723815214bcd73eb4f",
+    "audit-key.json": "e19f3cea0312fe17ceed8faa1a9a7c8ba9a6a0eb5171d574683dd3824e8e16a8",
+    "anonymous-decisions.jsonl": "332f2ee419acb341a3ee84a760d242eb66d2686d60bed3ce7f9aa361ced14c1d"
+  },
+  "paired_target_changes": {
+    "anchor -> pages": {
+      "neither": {
+        "n": 23,
+        "before_neither": 23,
+        "accepted_neither": 23
+      },
+      "new": {
+        "n": 15,
+        "before_neither": 10,
+        "accepted_neither": 11,
+        "before_gain": 5,
+        "accepted_gain": 4
+      },
+      "lost": {
+        "n": 1,
+        "before_neither": 1,
+        "accepted_neither": 1
+      },
+      "both": {
+        "n": 143,
+        "before_neither": 40,
+        "accepted_neither": 70,
+        "before_retained": 73,
+        "accepted_retained": 45,
+        "before_gain": 13,
+        "accepted_gain": 13,
+        "before_loss": 17,
+        "accepted_loss": 15
+      }
+    },
+    "solo-pages -> pages": {
+      "neither": {
+        "n": 24,
+        "before_neither": 24,
+        "accepted_neither": 24
+      },
+      "new": {},
+      "lost": {},
+      "both": {
+        "n": 158,
+        "before_neither": 53,
+        "accepted_neither": 82,
+        "before_retained": 79,
+        "accepted_retained": 46,
+        "accepted_loss": 14,
+        "before_gain": 12,
+        "accepted_gain": 16,
+        "before_loss": 14
+      }
+    },
+    "core -> old-check": {
+      "neither": {
+        "n": 38,
+        "before_neither": 38,
+        "accepted_neither": 38
+      },
+      "new": {},
+      "lost": {},
+      "both": {
+        "n": 144,
+        "before_neither": 52,
+        "accepted_neither": 80,
+        "before_retained": 92,
+        "accepted_retained": 64
+      }
+    }
+  },
+  "published_by_route": {
+    "v24": {
+      "extract": {
+        "published_all": 15,
+        "audited": 9,
+        "S": 9,
+        "C": 0,
+        "U": 0,
+        "supported_and_relevant": 8
+      },
+      "nli_ge_065": {
+        "published_all": 44,
+        "audited": 17,
+        "S": 16,
+        "C": 0,
+        "U": 1,
+        "supported_and_relevant": 15
+      },
+      "nli_lt_065": {
+        "published_all": 33,
+        "audited": 9,
+        "S": 6,
+        "C": 0,
+        "U": 3,
+        "supported_and_relevant": 5
+      }
+    },
+    "core": {
+      "extract": {
+        "published_all": 5,
+        "audited": 4,
+        "S": 4,
+        "C": 0,
+        "U": 0,
+        "supported_and_relevant": 4
+      },
+      "nli_ge_065": {
+        "published_all": 80,
+        "audited": 38,
+        "S": 32,
+        "C": 0,
+        "U": 6,
+        "supported_and_relevant": 27
+      },
+      "nli_lt_065": {
+        "published_all": 54,
+        "audited": 33,
+        "S": 17,
+        "C": 0,
+        "U": 16,
+        "supported_and_relevant": 16
+      }
+    }
+  }
+}
