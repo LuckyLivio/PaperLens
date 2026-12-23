@@ -54,10 +54,10 @@ $py = '.\.venv-agent\Scripts\python.exe'
 & $py -X utf8 -m eval23.dev_report
 & $py -X utf8 -m eval23.report
 & $py -X utf8 -m eval23.regression
-.\scripts\test-agent22.ps1 -Live -Legacy
+.\scripts\test-agent23.ps1 -Live -Legacy -Recovery
 ~~~
 
-历史目录名 test-agent22 会自动发现所有 test_agent 开头的用例，包含 2.3。上述汇总命令读取已经归档的评分，未重新调用模型。下列命令使用同一份 seal 在独立本地目录复跑。名称自行指定，已完成的副本不会被覆盖。中断时仅同名运行加 --resume。
+测试入口先检查实验指纹和数据，再调用既有的 test-agent22 自动发现所有 test_agent 开头的用例，最后可用 -Recovery 检查服务进程切换。上述汇总命令读取已经归档的评分，未重新调用模型。下列命令使用同一份 seal 在独立本地目录复跑。名称自行指定，已完成的副本不会被覆盖。中断时仅同名运行加 --resume。
 
 ~~~powershell
 & $py -X utf8 -m eval23.replay replicate01 heldout

@@ -339,7 +339,10 @@ def main():
         / ("agent23" if args.matrix else "agent22" if quality else "agent21" if synthesis else "agent")
     )
     target.mkdir(parents=True, exist_ok=True)
-    (target / "recovery.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    path = target / "recovery.json"
+    if args.matrix and path.exists():
+        path = target / ("recovery-" + evidence["run_id"] + ".json")
+    path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
