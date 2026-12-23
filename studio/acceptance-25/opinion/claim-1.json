@@ -1,0 +1,119 @@
+{
+  "before": {
+    "id": "51348c5dbe5f58607eddab92",
+    "nli": 0.99481,
+    "axes": [
+      "method"
+    ],
+    "text": "RAPID’s RAG drafter serves as an ideal draft model for long‑context inference, enabling efficient speculation while leveraging retrieval‑augmented knowledge.",
+    "scope": "RAPID: Long-Context Inference with Retrieval-Augmented Speculative Decoding",
+    "title": "方法与机制 · RAPID: Long-Context Inference with Retrieval-Augmented Specu",
+    "editor": false,
+    "origin": "model",
+    "reason": "逐句复读无法确认引文切题且支持全部陈述",
+    "status": "insufficient",
+    "writer": "gpt-oss-20b-MXFP4",
+    "atom_id": "51348c5dbe5f58607eddab92",
+    "changed": true,
+    "locator": true,
+    "version": 1,
+    "passages": [
+      "In this work, we introduce Retrieval-Augmented SPeculatIve Decoding (RAPID), to bridge the gap of SD for accelerating long-context inference while enhancing generation quality. RAPID employs a RAG drafter—the draft LLM operating on shortened context from RAG—to speculate the generation of long-context LLM following the SD process. We propose that RAG drafter can serve as ideal draft model for long-context target LLM, as it"
+    ],
+    "question": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+    "slot_ids": [
+      "cc03f6ff59b94092a92d5e5f",
+      "6c1ee9db254eda4fd4c43684",
+      "692d12b623b3abec66ff7b71"
+    ],
+    "fingerprint": "372ba189baac5a20dd8c07e1",
+    "dependencies": [
+      "ff39e9a605d8a90bf0fa7fb7"
+    ],
+    "evidence_ids": [
+      "32b67d58fe5e12d13b45dcc9"
+    ],
+    "term_overlap": 0.7059,
+    "contradiction": 0.00034,
+    "first_verdict": {
+      "nli": 0.99481,
+      "reason": "逐句复读无法确认引文切题且支持全部陈述",
+      "status": "insufficient"
+    }
+  },
+  "after": {
+    "id": "51348c5dbe5f58607eddab92",
+    "nli": 0.99481,
+    "axes": [
+      "method"
+    ],
+    "text": "RAPID’s RAG drafter serves as an ideal draft model for long‑context inference, enabling efficient speculation while leveraging retrieval‑augmented knowledge.",
+    "scope": "RAPID: Long-Context Inference with Retrieval-Augmented Speculative Decoding",
+    "title": "方法与机制 · RAPID: Long-Context Inference with Retrieval-Augmented Specu",
+    "editor": true,
+    "origin": "model",
+    "reason": "独立语义核验与本次单句复核通过。原批次复读曾否决，请核对原文",
+    "status": "supported",
+    "writer": "gpt-oss-20b-MXFP4",
+    "atom_id": "51348c5dbe5f58607eddab92",
+    "changed": true,
+    "locator": true,
+    "version": 2,
+    "passages": [
+      "In this work, we introduce Retrieval-Augmented SPeculatIve Decoding (RAPID), to bridge the gap of SD for accelerating long-context inference while enhancing generation quality. RAPID employs a RAG drafter—the draft LLM operating on shortened context from RAG—to speculate the generation of long-context LLM following the SD process. We propose that RAG drafter can serve as ideal draft model for long-context target LLM, as it"
+    ],
+    "question": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+    "slot_ids": [
+      "cc03f6ff59b94092a92d5e5f",
+      "6c1ee9db254eda4fd4c43684",
+      "692d12b623b3abec66ff7b71"
+    ],
+    "fingerprint": "372ba189baac5a20dd8c07e1",
+    "dependencies": [
+      "ff39e9a605d8a90bf0fa7fb7"
+    ],
+    "evidence_ids": [
+      "32b67d58fe5e12d13b45dcc9"
+    ],
+    "contradiction": 0.00034,
+    "term_overlap": 0.7059,
+    "first_verdict": {
+      "status": "supported",
+      "reason": "通过独立语义、归属与数值条件检查",
+      "nli": 0.99481
+    },
+    "second_opinion": {
+      "run_id": "ee84cd91512442f8a57351324b32dd86",
+      "seconds": 10.397,
+      "vote": true,
+      "valid": true,
+      "previous": {
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "status": "insufficient",
+        "version": 1,
+        "editor": false,
+        "nli": 0.99481,
+        "contradiction": 0.00034
+      },
+      "tokens": 625,
+      "stage": {
+        "name": "单句复核",
+        "effort": "low",
+        "papers": [],
+        "input": 431,
+        "output": 194,
+        "final_tokens": 4,
+        "seconds": 1.485,
+        "finish": "stop",
+        "template_tokens": 431,
+        "output_limit": 2560,
+        "load_seconds": 6.797,
+        "decode_tps": 161.7764902716169,
+        "prompt_tps": 1477.0745014445172,
+        "reasoning_separated": true,
+        "reasoning_tokens": 180
+      }
+    }
+  },
+  "run": "ee84cd91512442f8a57351324b32dd86"
+}

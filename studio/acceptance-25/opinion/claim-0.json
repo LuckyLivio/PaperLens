@@ -1,0 +1,119 @@
+{
+  "before": {
+    "id": "de48a620028bdf9e541a5092",
+    "nli": 0.93431,
+    "axes": [
+      "method"
+    ],
+    "text": "During decoding, QuantSpec loads only the upper 4‑bit KV cache for draft token generation, then loads both upper and lower 4‑bit representations for verification, dequantizing them to INT8 for the target model.",
+    "scope": "QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache",
+    "title": "方法与机制 · QuantSpec: Self-Speculative Decoding with Hierarchical Quant",
+    "editor": false,
+    "origin": "model",
+    "reason": "逐句复读无法确认引文切题且支持全部陈述",
+    "status": "insufficient",
+    "writer": "gpt-oss-20b-MXFP4",
+    "atom_id": "de48a620028bdf9e541a5092",
+    "changed": true,
+    "locator": true,
+    "version": 1,
+    "passages": [
+      "Then in the decoding stage, when generating draft tokens, we only load the upper 4-bit of the KV cache and achieve speedup by significantly reducing the memory load/store operations. When verifying these draft tokens, we load both the upper and lower 4-bit KV cache representations and dequantize them into their INT8 representation to achieve performance that is comparable with an FP16 KV cache. If the fullprecision buffer is saturated, after verification we quantize and clear one-half of the full-precision buffer to prepare for the next round of generation."
+    ],
+    "question": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+    "slot_ids": [
+      "cc03f6ff59b94092a92d5e5f",
+      "6c1ee9db254eda4fd4c43684",
+      "692d12b623b3abec66ff7b71"
+    ],
+    "fingerprint": "10c03305f66c5be01db3d91c",
+    "dependencies": [
+      "bd03fa0774367f71341711f7"
+    ],
+    "evidence_ids": [
+      "263394386b24acded3760aa1"
+    ],
+    "term_overlap": 0.7619,
+    "contradiction": 0.00434,
+    "first_verdict": {
+      "nli": 0.93431,
+      "reason": "逐句复读无法确认引文切题且支持全部陈述",
+      "status": "insufficient"
+    }
+  },
+  "after": {
+    "id": "de48a620028bdf9e541a5092",
+    "nli": 0.93431,
+    "axes": [
+      "method"
+    ],
+    "text": "During decoding, QuantSpec loads only the upper 4‑bit KV cache for draft token generation, then loads both upper and lower 4‑bit representations for verification, dequantizing them to INT8 for the target model.",
+    "scope": "QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache",
+    "title": "方法与机制 · QuantSpec: Self-Speculative Decoding with Hierarchical Quant",
+    "editor": true,
+    "origin": "model",
+    "reason": "独立语义核验与本次单句复核通过。原批次复读曾否决，请核对原文",
+    "status": "supported",
+    "writer": "gpt-oss-20b-MXFP4",
+    "atom_id": "de48a620028bdf9e541a5092",
+    "changed": true,
+    "locator": true,
+    "version": 2,
+    "passages": [
+      "Then in the decoding stage, when generating draft tokens, we only load the upper 4-bit of the KV cache and achieve speedup by significantly reducing the memory load/store operations. When verifying these draft tokens, we load both the upper and lower 4-bit KV cache representations and dequantize them into their INT8 representation to achieve performance that is comparable with an FP16 KV cache. If the fullprecision buffer is saturated, after verification we quantize and clear one-half of the full-precision buffer to prepare for the next round of generation."
+    ],
+    "question": "Compare how these papers make speculative decoding more efficient. For each method, explain what changes during inference, which information it uses, and how it drafts, verifies or adapts the decoding configuration. Distinguish the roles of the different mechanisms.",
+    "slot_ids": [
+      "cc03f6ff59b94092a92d5e5f",
+      "6c1ee9db254eda4fd4c43684",
+      "692d12b623b3abec66ff7b71"
+    ],
+    "fingerprint": "10c03305f66c5be01db3d91c",
+    "dependencies": [
+      "bd03fa0774367f71341711f7"
+    ],
+    "evidence_ids": [
+      "263394386b24acded3760aa1"
+    ],
+    "contradiction": 0.00434,
+    "term_overlap": 0.7619,
+    "first_verdict": {
+      "status": "supported",
+      "reason": "通过独立语义、归属与数值条件检查",
+      "nli": 0.93431
+    },
+    "second_opinion": {
+      "run_id": "ee84cd91512442f8a57351324b32dd86",
+      "seconds": 15.102,
+      "vote": true,
+      "valid": true,
+      "previous": {
+        "reason": "逐句复读无法确认引文切题且支持全部陈述",
+        "status": "insufficient",
+        "version": 1,
+        "editor": false,
+        "nli": 0.93431,
+        "contradiction": 0.00434
+      },
+      "tokens": 723,
+      "stage": {
+        "name": "单句复核",
+        "effort": "low",
+        "papers": [],
+        "input": 590,
+        "output": 133,
+        "final_tokens": 4,
+        "seconds": 1.125,
+        "finish": "stop",
+        "template_tokens": 590,
+        "output_limit": 2560,
+        "load_seconds": 7.047,
+        "decode_tps": 164.08522487134226,
+        "prompt_tps": 1884.899716945568,
+        "reasoning_separated": true,
+        "reasoning_tokens": 119
+      }
+    }
+  },
+  "run": "ee84cd91512442f8a57351324b32dd86"
+}

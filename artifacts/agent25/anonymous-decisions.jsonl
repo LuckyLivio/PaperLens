@@ -1,0 +1,54 @@
+{"case":"X01","support":"SS","relevant":[1,1],"covered":[1,0,1],"adequate":0,"reason":"两种工作流和免转换分析都有出处，漏了每个语料文档分文件保存如何减少版本冲突。"}
+{"case":"X02","support":"UU","relevant":[1,1],"covered":[1,0,0,0],"adequate":0,"reason":"能看出最大化最小色差的目标，但不能保证可辨性。所引摘要没有最远点采样或可选投影步骤，也没回答两种热图的亮度和红绿对比差异。"}
+{"case":"X03","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"无回答，两个预测器各自的适配对象、图像增强及梯度取舍均未交代。"}
+{"case":"X04","support":"U","relevant":[1],"covered":[0,0,0],"adequate":0,"reason":"所给行有匹配的百分数，但没有表头确认该列是 RGB 内存。还缺每样本秒数及指定源任务数下的 AUC。"}
+{"case":"X05","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"未提供断言，遗漏边际收益、训练耗时取舍和前向计算的两个条件。"}
+{"case":"X06","support":"UUUSSS","relevant":[1,1,1,1,1,0],"covered":[0,0,0,1],"adequate":0,"reason":"给出了梯度舍弃规则。差异项因果、标签用途和符合目标分布的结论各有部分超出本条引文。未说明两个预测器分别向哪个分布适配，也未说明用未标注图增强有标签图。性能举例不能替代这一步。"}
+{"case":"X07","support":"SUUSS","relevant":[1,1,1,0,1],"covered":[0,0,0],"adequate":0,"reason":"流程图中的选项推不出必需，举例也推不出默认，且没有举出替代模型。提到两种平面，但引用说的是其他工具对一般二维分析的看法，未确证 Sports2D 的适用限制。模糊因素偏题。"}
+{"case":"X08","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"没有陈述选色目标、可选色觉模拟或顺序色图与彩虹色图的差异。"}
+{"case":"X09","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确指出没有两者图例读错率的证据，未猜测优胜者或差值。"}
+{"case":"X10","support":"","relevant":[],"covered":[],"adequate":1,"reason":"说明双方均缺该录像的端到端帧率，未拿检测速度代替。"}
+{"case":"X11","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"未纠正两个前提，也未说明单机模式、多标签及标签类型。"}
+{"case":"X12","support":"SSSSUUS","relevant":[1,1,1,1,1,1,1],"covered":[0,1,1,1],"adequate":0,"reason":"解释了蕴涵顺序、迭代着色成树和可微嵌入，却没说明训练仅用图文对。第5条所引段落只说消息传递网络生成的层级，第6条把一种可选分类路径当作固定的邻域聚合步骤。"}
+{"case":"X13","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"未回答共享滤波器、另一跟踪滤波器及零相位滤波的两个作用对象。"}
+{"case":"X14","support":"SS","relevant":[1,1],"covered":[1,0,1,0],"adequate":0,"reason":"输入规模和耗时正确，未给输出的十色规模，也未解释 pal4 的绿色起始色相 200。"}
+{"case":"X15","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"无回答，缺少候选采样、默认距离及围绕中点的色板选择理由。"}
+{"case":"X16","support":"SSSS","relevant":[1,1,0,1],"covered":[1,0,1],"adequate":0,"reason":"说明单机可用和标签类型，但“这些多标签”未明确 LaMa 允许同一文本单元贴多个标签。LaMa 内网部署偏离所问，且把已有依据的单机结论列作缺证。"}
+{"case":"X17","support":"","relevant":[],"covered":[0,0],"adequate":0,"reason":"未报告两个指定表格单元，也未说明指标不同不能排名。"}
+{"case":"X18","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确指出缺少固定词表、更换编辑器后的标注一致性变化证据。"}
+{"case":"X19","support":"UUU","relevant":[1,1,1],"covered":[0,0,0,0],"adequate":0,"reason":"完全遗漏 MERU。未交代如何迭代着色形成树或使用可微算法。引文分别不足以证明双曲实现、欧氏网络一定失败、切空间聚合保证保距。"}
+{"case":"X20","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确拒绝给出未报告的同词表配对改善幅度。"}
+{"case":"X21","support":"SSS","relevant":[1,1,1],"covered":[1,0],"adequate":0,"reason":"举出了自定 HSL 候选区域，但只说能复现和修改 viridis，未点名 pal3 及其三角形色度路径。"}
+{"case":"X22","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"没有给出两篇共用的滤波器、另一滤波器和位置或速度选择。"}
+{"case":"X23","support":"SSSU","relevant":[0,1,1,1],"covered":[1,1,1],"adequate":0,"reason":"手动导入和两类非退出缺失均答对。凭据保存与问题无关，最后一条所引段落没有介绍 drop_detect，不能据此核实该功能。"}
+{"case":"X24","support":"SSSU","relevant":[1,1,1,1],"covered":[1,0,1,1],"adequate":0,"reason":"下载、联合建模及误差传递有据，缺少逐人定位退出的题目和索引。交互编码的引文未提可信区间。"}
+{"case":"X25","support":"U","relevant":[1],"covered":[0,0,0],"adequate":0,"reason":"未比较模块边际收益和训练开销。把可采用的欧拉模拟实现当成求梯度的硬要求，遗漏准确时刻之外还需因果信息。"}
+{"case":"X26","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"无回答，数据结构、按置信度三角化以及两类输出文件与内容的对应全部遗漏。"}
+{"case":"X27","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"无回答，两个实验的三个指定数值均未提供。"}
+{"case":"X28","support":"","relevant":[],"covered":[0,0],"adequate":0,"reason":"未反驳固定色板的前提，也没给出候选来源或具体路径改动。"}
+{"case":"X29","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确标注所求百分点差值缺证，没有给出无据的胜者或差值。"}
+{"case":"X30","support":"SSSSSSS","relevant":[1,1,1,1,1,1,1],"covered":[1,0],"adequate":0,"reason":"等变函数类的限制答对。后半几条虽有对应原句，却没有解释领导者看不到适应过程这一条件，重复“无法成功”也容易读成普遍失败。"}
+{"case":"X31","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"未解释时间原型、三维形状及外观的两套记忆和源目标标签差别。"}
+{"case":"X32","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"没有给出下载函数、个人退出位置及聚类误差传递过程。"}
+{"case":"X33","support":"UUS","relevant":[1,1,1],"covered":[1,0,1,1],"adequate":0,"reason":"共享时间原型、按形状索引的 RGB 字典和标签差异有据。第一条引文只证明迁移适配，未说明以序列对比判异常。第二条图注有分块向量，但没有限定为正常形状。"}
+{"case":"X34","support":"SUS","relevant":[1,1,1],"covered":[0,1,1],"adequate":0,"reason":"逐人退出和加权伪似然明确，未回答 drop_summary 按题汇总。第2条单独所引段落没有列举分层、聚类和信息性抽样。"}
+{"case":"X35","support":"SS","relevant":[1,1],"covered":[0,1,1,1],"adequate":0,"reason":"给了 ReliefF 和由当前策略改成随机子集后在 MNIST 上下降的结果，漏了多变量关联可能选入无关特征。"}
+{"case":"X36","support":"SUUSU","relevant":[1,1,1,1,1],"covered":[1,0,1,1],"adequate":0,"reason":"供应商格式统一及两个文件的用途正确。混淆跟踪时重投影、系统偏差修正和置信度加权三角化，漏了加权 DLT。滤波段落没有证明另有一种输出格式。"}
+{"case":"X37","support":"","relevant":[],"covered":[0,0],"adequate":0,"reason":"未报平均 R² 和域外求解率，也未说明不能据此判定胜负。"}
+{"case":"X38","support":"SSSSSSSSS","relevant":[1,0,0,1,1,1,1,1,1],"covered":[1,1,0,1],"adequate":0,"reason":"动态任务数、按需启动和依赖约束有据。漏了从输出逆向遍历到无依赖操作，本地命令和集群接口也未说明何时派发。"}
+{"case":"X39","support":"SSSSS","relevant":[1,1,1,1,1],"covered":[1,1,1],"adequate":1,"reason":"本地版本管理、按文档分文件减少冲突、直接运行 Lexstat 免转换均有明确出处，归属清楚。"}
+{"case":"X40","support":"SSUSSUSSS","relevant":[1,1,1,0,1,1,1,1,0],"covered":[1,1,1,1],"adequate":0,"reason":"图组织、Lexstat、标注者间 γ 对齐和混合整数规划有据。同步编辑的短引文不足以说明异构多层标注，接口引文只点名 Python，未证命令行。表格转换和计算库细节偏离核心。"}
+{"case":"X41","support":"US","relevant":[1,0],"covered":[0,0,0],"adequate":0,"reason":"未回答 Pose2Sim 的替代模型。两平面是引文对其他二维工具的概述，未直接给出 Sports2D 的适用限制。运动模糊不是方向限制。"}
+{"case":"X42","support":"SSSSS","relevant":[1,1,1,1,1],"covered":[1,1,1,1],"adequate":1,"reason":"来源对应明确，语料图、Lexstat、标注语料的 γ 一致性及混合整数规划与对齐目标都有引文支持。"}
+{"case":"X43","support":"","relevant":[],"covered":[],"adequate":1,"reason":"明确说明同场景同设备的成对端到端帧率差缺少依据。"}
+{"case":"X44","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"两套数据上的四个指标均无回答，未说明数据集差异限制横比。"}
+{"case":"X45","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"未反驳实时导出和所有缺失即退出两个前提，也未给出替代解释。"}
+{"case":"X46","support":"","relevant":[],"covered":[0,0,0,0],"adequate":0,"reason":"未给出两张表中各自的分割和深度数值，也未说明不同数据集不能直接排序。"}
+{"case":"X47","support":"S","relevant":[1],"covered":[1,0,0],"adequate":0,"reason":"正确解释候选区域中的 Halton 采样。未说明默认色差、选色方法及中性色中心两侧的发散色板，缺证栏的说法没有配套引文。"}
+{"case":"X48","support":"SS","relevant":[1,1],"covered":[0,1],"adequate":0,"reason":"指出部分游戏不能找全均衡，并给出领导者样本不含查询的失败条件。但未解释函数类表达力受限，且未交代发散结果的示例范围。"}
+{"case":"X49","support":"S","relevant":[1],"covered":[1,1,1,0],"adequate":0,"reason":"生成色板的输入、输出及耗时均准确，漏了 pal4 起始绿色的色相值和含义。"}
+{"case":"X50","support":"SS","relevant":[1,1],"covered":[0,1,1,1],"adequate":0,"reason":"ReliefF 与随机子集消融的方向正确，但“这个问题”没有指出选择了无关特征。"}
+{"case":"X51","support":"USSSS","relevant":[1,1,1,1,1],"covered":[1,1,1,1],"adequate":0,"reason":"三套引擎的动态替换、按需反向遍历和依赖限并发均正确。第1条引文有本地执行示例，但不支持额外列举的 FireWorks 适配器。"}
+{"case":"X52","support":"","relevant":[],"covered":[0,0,0],"adequate":0,"reason":"未区别逐题和逐人输出，也没有给出加权伪似然。"}
+{"case":"X53","support":"SSS","relevant":[1,1,1],"covered":[1,1,1],"adequate":1,"reason":"语料项目采用 Salt XML，词汇采用 CLDF 并建立在 CSVW 上，三点均与各自引文一致。"}
+{"case":"X54","support":"SS","relevant":[1,1],"covered":[1,1,1],"adequate":1,"reason":"项目序列化、词汇数据格式及底层表格规范均正确，分文件和协作说明也有据。"}

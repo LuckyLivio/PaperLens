@@ -1,0 +1,8 @@
+﻿arm,n,complete,answerable,answerable_complete,conflicts,conflict_detected,refusals,unanswerable,grounded,refs
+v24,65,13,56,4,10,2,9,9,50,182
+rag,65,11,56,2,10,1,9,9,45,182
+core,65,16,56,7,10,3,9,9,64,182
+old-check,65,16,56,7,10,3,9,9,64,182
+anchor,65,13,56,5,10,2,8,9,60,182
+pages,65,16,56,8,10,2,8,9,62,182
+solo-pages,65,16,56,8,10,1,8,9,60,182

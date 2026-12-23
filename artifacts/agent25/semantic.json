@@ -1,0 +1,506 @@
+{
+  "totals": {
+    "v24": {
+      "questions": 27,
+      "complete": 5,
+      "claims": 35,
+      "empty": 17,
+      "supported": 31,
+      "contradictions": 0,
+      "relevant": 32,
+      "supported_relevant": 28,
+      "targets": 81,
+      "covered": 21
+    },
+    "core": {
+      "questions": 27,
+      "complete": 5,
+      "claims": 75,
+      "empty": 7,
+      "supported": 53,
+      "contradictions": 0,
+      "relevant": 69,
+      "supported_relevant": 47,
+      "targets": 81,
+      "covered": 41
+    }
+  },
+  "by_kind": {
+    "v24": {
+      "comparison": 0,
+      "survey": 1,
+      "numeric": 0,
+      "conflict": 0,
+      "unanswerable": 3,
+      "fact": 1
+    },
+    "core": {
+      "survey": 0,
+      "conflict": 0,
+      "unanswerable": 3,
+      "numeric": 0,
+      "comparison": 1,
+      "fact": 1
+    }
+  },
+  "denominators": {
+    "survey": 8,
+    "conflict": 5,
+    "unanswerable": 3,
+    "numeric": 4,
+    "comparison": 6,
+    "fact": 1
+  },
+  "pair": {
+    "metric": "complete",
+    "prefer": "higher",
+    "paired": 27,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "ties": 25,
+    "losses": 1,
+    "n_eff": 2,
+    "p_two_sided": 1.0,
+    "clusters": 14,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "records": {
+    "v24": {
+      "held25-17": {
+        "id": "held25-17",
+        "cluster": "linguistics",
+        "kind": "comparison",
+        "case": "X01",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-48": {
+        "id": "held25-48",
+        "cluster": "weak_labels",
+        "kind": "survey",
+        "case": "X03",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-35": {
+        "id": "held25-35",
+        "cluster": "outliers",
+        "kind": "numeric",
+        "case": "X04",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-53": {
+        "id": "held25-53",
+        "cluster": "spiking",
+        "kind": "comparison",
+        "case": "X05",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-01": {
+        "id": "held25-01",
+        "cluster": "color",
+        "kind": "survey",
+        "case": "X08",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-20": {
+        "id": "held25-20",
+        "cluster": "qualitative",
+        "kind": "conflict",
+        "case": "X11",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-62": {
+        "id": "held25-62",
+        "cluster": "curvature",
+        "kind": "survey",
+        "case": "X12",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-12": {
+        "id": "held25-12",
+        "cluster": "sports",
+        "kind": "comparison",
+        "case": "X13",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-03": {
+        "id": "held25-03",
+        "cluster": "color",
+        "kind": "numeric",
+        "case": "X14",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-02": {
+        "id": "held25-02",
+        "cluster": "color",
+        "kind": "comparison",
+        "case": "X15",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-19": {
+        "id": "held25-19",
+        "cluster": "linguistics",
+        "kind": "unanswerable",
+        "case": "X18",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-11": {
+        "id": "held25-11",
+        "cluster": "sports",
+        "kind": "survey",
+        "case": "X26",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-04": {
+        "id": "held25-04",
+        "cluster": "color",
+        "kind": "conflict",
+        "case": "X28",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-05": {
+        "id": "held25-05",
+        "cluster": "color",
+        "kind": "unanswerable",
+        "case": "X29",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-34": {
+        "id": "held25-34",
+        "cluster": "outliers",
+        "kind": "survey",
+        "case": "X31",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-07": {
+        "id": "held25-07",
+        "cluster": "survey",
+        "kind": "survey",
+        "case": "X32",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-39": {
+        "id": "held25-39",
+        "cluster": "selection",
+        "kind": "comparison",
+        "case": "X35",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-29": {
+        "id": "held25-29",
+        "cluster": "symbolic",
+        "kind": "numeric",
+        "case": "X37",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-24": {
+        "id": "held25-24",
+        "cluster": "workflow",
+        "kind": "survey",
+        "case": "X38",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-10": {
+        "id": "held25-10",
+        "cluster": "sports",
+        "kind": "conflict",
+        "case": "X41",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-16": {
+        "id": "held25-16",
+        "cluster": "linguistics",
+        "kind": "survey",
+        "case": "X42",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-14": {
+        "id": "held25-14",
+        "cluster": "sports",
+        "kind": "unanswerable",
+        "case": "X43",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-57": {
+        "id": "held25-57",
+        "cluster": "multitask",
+        "kind": "numeric",
+        "case": "X44",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-09": {
+        "id": "held25-09",
+        "cluster": "survey",
+        "kind": "conflict",
+        "case": "X45",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-44": {
+        "id": "held25-44",
+        "cluster": "payoffs",
+        "kind": "conflict",
+        "case": "X48",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-06": {
+        "id": "held25-06",
+        "cluster": "survey",
+        "kind": "comparison",
+        "case": "X52",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-15": {
+        "id": "held25-15",
+        "cluster": "linguistics",
+        "kind": "fact",
+        "case": "X53",
+        "complete": 1,
+        "context_hash": null
+      }
+    },
+    "core": {
+      "held25-01": {
+        "id": "held25-01",
+        "cluster": "color",
+        "kind": "survey",
+        "case": "X02",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-48": {
+        "id": "held25-48",
+        "cluster": "weak_labels",
+        "kind": "survey",
+        "case": "X06",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-10": {
+        "id": "held25-10",
+        "cluster": "sports",
+        "kind": "conflict",
+        "case": "X07",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-05": {
+        "id": "held25-05",
+        "cluster": "color",
+        "kind": "unanswerable",
+        "case": "X09",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-14": {
+        "id": "held25-14",
+        "cluster": "sports",
+        "kind": "unanswerable",
+        "case": "X10",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-20": {
+        "id": "held25-20",
+        "cluster": "qualitative",
+        "kind": "conflict",
+        "case": "X16",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-29": {
+        "id": "held25-29",
+        "cluster": "symbolic",
+        "kind": "numeric",
+        "case": "X17",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-62": {
+        "id": "held25-62",
+        "cluster": "curvature",
+        "kind": "survey",
+        "case": "X19",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-19": {
+        "id": "held25-19",
+        "cluster": "linguistics",
+        "kind": "unanswerable",
+        "case": "X20",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-04": {
+        "id": "held25-04",
+        "cluster": "color",
+        "kind": "conflict",
+        "case": "X21",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-12": {
+        "id": "held25-12",
+        "cluster": "sports",
+        "kind": "comparison",
+        "case": "X22",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-09": {
+        "id": "held25-09",
+        "cluster": "survey",
+        "kind": "conflict",
+        "case": "X23",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-07": {
+        "id": "held25-07",
+        "cluster": "survey",
+        "kind": "survey",
+        "case": "X24",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-53": {
+        "id": "held25-53",
+        "cluster": "spiking",
+        "kind": "comparison",
+        "case": "X25",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-35": {
+        "id": "held25-35",
+        "cluster": "outliers",
+        "kind": "numeric",
+        "case": "X27",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-44": {
+        "id": "held25-44",
+        "cluster": "payoffs",
+        "kind": "conflict",
+        "case": "X30",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-34": {
+        "id": "held25-34",
+        "cluster": "outliers",
+        "kind": "survey",
+        "case": "X33",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-06": {
+        "id": "held25-06",
+        "cluster": "survey",
+        "kind": "comparison",
+        "case": "X34",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-11": {
+        "id": "held25-11",
+        "cluster": "sports",
+        "kind": "survey",
+        "case": "X36",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-17": {
+        "id": "held25-17",
+        "cluster": "linguistics",
+        "kind": "comparison",
+        "case": "X39",
+        "complete": 1,
+        "context_hash": null
+      },
+      "held25-16": {
+        "id": "held25-16",
+        "cluster": "linguistics",
+        "kind": "survey",
+        "case": "X40",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-57": {
+        "id": "held25-57",
+        "cluster": "multitask",
+        "kind": "numeric",
+        "case": "X46",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-02": {
+        "id": "held25-02",
+        "cluster": "color",
+        "kind": "comparison",
+        "case": "X47",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-03": {
+        "id": "held25-03",
+        "cluster": "color",
+        "kind": "numeric",
+        "case": "X49",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-39": {
+        "id": "held25-39",
+        "cluster": "selection",
+        "kind": "comparison",
+        "case": "X50",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-24": {
+        "id": "held25-24",
+        "cluster": "workflow",
+        "kind": "survey",
+        "case": "X51",
+        "complete": 0,
+        "context_hash": null
+      },
+      "held25-15": {
+        "id": "held25-15",
+        "cluster": "linguistics",
+        "kind": "fact",
+        "case": "X54",
+        "complete": 1,
+        "context_hash": null
+      }
+    }
+  }
+}

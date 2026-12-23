@@ -4,3 +4,9 @@ Filtered console summary (two pytest suites, original client build, recovery rec
 328 passed, 19 warnings in 56.72s
 83 passed, 6 warnings in 8.73s
 ✓ built in 480ms
+
+After adding the user-initiated review route, .\scripts\test-agent25.ps1 -Live
+343 passed, 19 warnings in 55.31s
+Exit 0
+Separate Playwright test (opinion25.spec.ts)
+1 passed (27.2s)
