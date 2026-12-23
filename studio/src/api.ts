@@ -96,6 +96,7 @@ export type MatrixCell = {
 }
 export type Matrix = {
   id:string; version:number; assessment:string; papers:string[]
+  leads?: string[]; lead_dimension?: string
   dimensions:{ id:string; label:string; query:string }[]
   cells:MatrixCell[]
 }

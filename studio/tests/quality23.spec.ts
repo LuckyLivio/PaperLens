@@ -47,6 +47,37 @@ async function inspect(page:Page,p:Project,name:string,ids:string[]) {
   expect(matrix.cells).toHaveLength(matrix.dimensions.length*matrix.papers.length)
   const facts=p.insights ?? []
   await expect(page.locator('.insight')).toHaveCount(facts.length)
+  const leads=matrix.leads || []
+  await expect(page.locator('.lead .insight')).toHaveCount(leads.length)
+  if(leads.length) {
+    const axis=matrix.dimensions.find(d=>d.id===matrix.lead_dimension)!
+    expect(axis).toBeDefined()
+    await expect(page.locator('.lead h3')).toContainText(axis.label)
+    const compared=new Set<string>()
+    for (const id of leads) {
+      const item=facts.find(f=>f.id===id)!
+      expect(item.status).toBe('supported')
+      const source=p.evidence.find(e=>e.id===item.evidence_ids[0])!.paper_id
+      expect(compared.has(source)).toBe(false)
+      compared.add(source)
+      const card=page.locator('.lead .insight[data-insight-id="'+id+'"]')
+      await expect(card.locator('.paper-no')).toHaveText('P'+(matrix.papers.indexOf(source)+1))
+      await card.locator('.paper-label').click()
+      await expect(page.locator('.inspector .card.selected h3')).toHaveText(p.papers.find(doc=>doc.id===source)!.title)
+      if(item.origin==='model') await expect(card.getByRole('button',{name:'人工修订'})).toBeEnabled()
+    }
+    await page.locator('.lead .cite').first().click()
+    await page.locator('.lead').scrollIntoViewIfNeeded()
+    await capture(page,name+'-lead')
+    const previous=page.viewportSize()!
+    await page.setViewportSize({width:390,height:844})
+    await page.getByRole('button',{name:'收起证据'}).click()
+    await expect(page.locator('.lead')).toBeVisible()
+    await page.locator('.lead').evaluate(el=>el.scrollIntoView({block:'start'}))
+    expect.soft(await page.locator('.lead').evaluate(el=>el.scrollWidth<=el.clientWidth),'Mobile comparison width').toBe(true)
+    await capture(page,name+'-mobile')
+    await page.setViewportSize(previous)
+  }
   for (const item of facts) {
     const card=page.locator('.insight[data-insight-id="'+item.id+'"]')
     await expect(card.locator('p').first()).toContainText(item.text)

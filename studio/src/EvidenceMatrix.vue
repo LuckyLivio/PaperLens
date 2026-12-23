@@ -47,9 +47,9 @@ const rows = computed(() => {
         <thead><tr><th scope="col">维度</th>
           <th v-for="({id,paper},index) in papers" :key="id" scope="col">
             <button v-if="paper && !archived" class="doc-title" @click="$emit('select','',id)">
-              {{ index+1 }} · {{ paper.title }}
+              P{{ index+1 }} · {{ paper.title }}
             </button>
-            <span v-else>{{ index+1 }} · {{ paper?.title || '文献已移除' }}</span>
+            <span v-else>P{{ index+1 }} · {{ paper?.title || '文献已移除' }}</span>
           </th>
         </tr></thead>
         <tbody><tr v-for="row in rows" :key="row.id">

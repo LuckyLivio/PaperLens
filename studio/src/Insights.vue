@@ -45,11 +45,35 @@ const items = computed(() => (props.project.insights ?? []).map(item => {
     citations:references.filter(ref=>ref.card?.paper_id===paper.id),
   })) : []
   const showScope = item.scope && item.scope!==aliases.map(a=>a.paper.title).join(' / ')
+  const source = references[0]?.card?.paper
+  const number = source ? (props.project.matrix?.papers?.indexOf(source.id) ?? -1)+1 : 0
+  const short = source?.title.replace(/\.pdf$/i,'').split(/[:：]/)[0]?.trim() || source?.title
   return {
-    ...item, cells:cells(item), references, aliases, showScope,
+    ...item, cells:cells(item), references, aliases, showScope, source, number, short,
     documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
   }
 }))
+const groups = computed(() => {
+  const rows=items.value
+  const fallback=[{ kind:'all', heading:'', rows }]
+  const matrix=props.project.matrix
+  if (!matrix?.leads?.length) return fallback
+  const dimension=matrix.dimensions?.find(d=>d.id===matrix.lead_dimension)
+  if (!dimension) return fallback
+  // A removed source or an unsupported edit must never appear as a checked comparison.
+  const leadIds=new Set(matrix.leads)
+  const main=rows.filter(item=>leadIds.has(item.id) && item.status==='supported' && item.number
+    && item.references.every(r=>r.card?.paper_id===item.source?.id)
+    && matrix.cells.some(c=>c.paper_id===item.source?.id && c.dimension===dimension.id && c.claim_ids.includes(item.id))
+  ).sort((a,b)=>a.number-b.number)
+  if (new Set(main.map(i=>i.number)).size<2) return fallback
+  const selected=new Set(main.map(i=>i.id))
+  const extra=rows.filter(i=>!selected.has(i.id))
+  return [
+    { kind:'lead', heading:dimension.label+' · 逐篇对照', rows:main },
+    { kind:'additional', heading:'补充依据与缺口', rows:extra },
+  ].filter(g=>g.rows.length)
+})
 const summary = computed(() => [...Object.values(origins),'人工修订'].flatMap(label => {
   const group = items.value.filter(i => insightOrigin(i)===label)
   if (!group.length) return []
@@ -74,79 +98,89 @@ function locatorText(item: Insight) {
       <small title="自动核验仍可能有误，请结合原文复核。">{{ summary }}</small>
     </div>
     <small v-if="items.some(item=>item.origin==='model')">自动核验可能漏掉归因和条件错误。请逐篇核对研究对象、实验条件和结论。</small>
-    <div v-for="(item,k) in items" :key="item.id" class="insight"
-      :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
-      <div class="head">
-        <strong>{{ item.title || '结论 ' + (k+1) }}</strong>
-        <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span>
-      </div>
-      <p :class="{ quote:item.origin==='extract' }">{{ item.text }}
-        <template v-if="!archived && !item.aliases.length">
-          <button class="cite" v-for="{id,card} in item.references" :key="id"
-            :class="{ chosen: focus===id }" :disabled="!card"
-            :title="card ? card.paper?.title + (card.page ? ' · p.'+card.page : ' · 摘要') : '引用已失效'"
-            @click="$emit('select',id)">[{{ card?.number ?? '?' }}]</button>
-        </template>
-      </p>
-      <template v-if="item.aliases.length">
-        <small>字母按本条引用中的论文顺序排列</small>
-        <div class="aliases">
-          <div v-for="{paper,label,citations} in item.aliases" :key="paper.id">
-            <strong>{{ label }}</strong>
-            <span v-if="archived">{{ paper.title }}</span>
-            <button v-else class="text source-name" :title="paper.title" @click="$emit('select','',paper.id)">{{ paper.title }}</button>
-            <template v-if="!archived">
-              <button class="cite" v-for="{id,card} in citations" :key="id" :class="{ chosen: focus===id }"
-                :title="paper.title + (card?.page ? ' · p.'+card.page : ' · 摘要')" @click="$emit('select',id)">[{{ card?.number }}]</button>
-            </template>
-          </div>
-        </div>
-      </template>
-      <small v-if="item.showScope" class="boundary"><b>适用范围</b> {{ item.scope }}</small>
-      <div v-if="item.cells.length" class="byline">
-        <button v-for="cell in item.cells" :key="cell.row" class="text" title="定位单元格与表头" @click="$emit('pdf',cell.paper,cell.target)">
-          <LocateFixed/>{{ cell.name }} · {{ cell.text }}
-        </button>
-      </div>
-      <small v-if="item.missing" class="missing"><b>缺失条件</b> {{ item.missing }}</small>
-      <div class="byline">
-        <span :class="{ 'human-edit':item.edited }">{{ insightOrigin(item) }}</span>
-        <span class="locator"><LocateFixed/>{{ locatorText(item) }}</span>
-        <span v-if="typeof item.nli==='number' && Number.isFinite(item.nli)"
-          title="模型对证据与结论之间蕴涵关系的评分，未校准为概率。">语义支持分 {{ item.nli.toFixed(3) }}</span>
-        <span>v{{ item.version }}{{ item.changed ? item.version>1 ? ' · 本轮更新' : ' · 本轮新增' : '' }}</span>
-        <button v-if="editable(item) && editing!==item.id" class="text" :disabled="locked || !!editing"
-          @click="draft=item.text; editing=item.id"><Pencil/>人工修订</button>
-      </div>
-      <form v-if="editable(item) && editing===item.id" class="edit-insight" @submit.prevent="submit(item)">
-        <textarea aria-label="修订综合结论" v-model="draft" rows="5" maxlength="650" :disabled="locked"/>
-        <small>使用原引用重新核验英文陈述，保留运行时的历史版本。{{ draft.length }} / 650</small>
-        <div class="row">
-          <button class="primary" :disabled="locked || !draft.trim() || draft.trim()===item.text || draft.length>650">保存并核验</button>
-          <button type="button" :disabled="locked" @click="editing=''">取消</button>
-        </div>
-      </form>
-      <details class="rationale" :open="item.status!=='supported'">
-        <summary>核验依据</summary>
-        <small>{{ item.reason || '未提供核验说明' }}</small>
-        <small v-if="item.nli!=null">语义支持分衡量文本之间的蕴涵关系，未校准为概率。</small>
-        <div v-for="{id,paper} in (item.aliases.length ? [] : item.documents)" :key="id">
-          <button v-if="paper && !archived" class="text" @click="$emit('select','',id)">{{ paper.title }}</button>
-          <small v-else>{{ paper?.title || '缺少文献 · '+id }}</small>
-        </div>
-        <small>结论 ID · {{ item.id }}</small>
-      </details>
-      <template v-if="archived">
-        <details class="archive-source" v-for="{id,card} in item.references" :key="id">
-          <summary>[{{ card?.number ?? '?' }}] {{ card?.paper?.title || '引用已失效' }}</summary>
-          <template v-if="card">
-            <p>{{ card.text }}</p>
-            <a v-if="card.page && card.paper?.has_pdf" target="_blank" rel="noreferrer"
-              :href="api.archivedPdf(project.id,project.run_id,card.paper_id,card.page)">打开此版本 PDF · p.{{ card.page }}</a>
-            <a v-else-if="card.paper && sourceLink(card.paper.url)" :href="card.paper.url" target="_blank" rel="noreferrer">查看摘要来源</a>
+    <div v-for="group in groups" :key="group.kind" :class="group.kind">
+      <h3 v-if="group.heading">{{ group.heading }}</h3>
+      <div v-for="(item,k) in group.rows" :key="item.id" class="insight"
+        :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
+        <div class="head">
+          <template v-if="group.kind==='lead' && item.source">
+            <strong class="paper-no">P{{ item.number }}</strong>
+            <span v-if="archived" class="paper-label" :title="item.source.title">{{ item.short }}</span>
+            <button v-else class="paper-label" :title="item.source.title"
+              @click="$emit('select','',item.source.id)">{{ item.short }}</button>
           </template>
+          <strong v-else>{{ item.title || '结论 ' + (k+1) }}</strong>
+          <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span>
+        </div>
+        <p :class="{ quote:item.origin==='extract' }">{{ item.text }}
+          <template v-if="!archived && !item.aliases.length">
+            <button class="cite" v-for="{id,card} in item.references" :key="id"
+              :class="{ chosen: focus===id }" :disabled="!card"
+              :title="card ? card.paper?.title + (card.page ? ' · p.'+card.page : ' · 摘要') : '引用已失效'"
+              @click="$emit('select',id)">[{{ card?.number ?? '?' }}]</button>
+          </template>
+        </p>
+        <template v-if="item.aliases.length">
+          <small>字母按本条引用中的论文顺序排列</small>
+          <div class="aliases">
+            <div v-for="{paper,label,citations} in item.aliases" :key="paper.id">
+              <strong>{{ label }}</strong>
+              <span v-if="archived">{{ paper.title }}</span>
+              <button v-else class="text source-name" :title="paper.title" @click="$emit('select','',paper.id)">{{ paper.title }}</button>
+              <template v-if="!archived">
+                <button class="cite" v-for="{id,card} in citations" :key="id" :class="{ chosen: focus===id }"
+                  :title="paper.title + (card?.page ? ' · p.'+card.page : ' · 摘要')" @click="$emit('select',id)">[{{ card?.number }}]</button>
+              </template>
+            </div>
+          </div>
+        </template>
+        <small v-if="item.showScope && !(group.kind==='lead' && item.source?.title.startsWith(item.scope))"
+          class="boundary"><b>适用范围</b> {{ item.scope }}</small>
+        <div v-if="item.cells.length" class="byline">
+          <button v-for="cell in item.cells" :key="cell.row" class="text" title="定位单元格与表头" @click="$emit('pdf',cell.paper,cell.target)">
+            <LocateFixed/>{{ cell.name }} · {{ cell.text }}
+          </button>
+        </div>
+        <small v-if="item.missing" class="missing"><b>缺失条件</b> {{ item.missing }}</small>
+        <div class="byline">
+          <span :class="{ 'human-edit':item.edited }">{{ insightOrigin(item) }}</span>
+          <span class="locator"><LocateFixed/>{{ locatorText(item) }}</span>
+          <span v-if="typeof item.nli==='number' && Number.isFinite(item.nli)"
+            title="模型对证据与结论之间蕴涵关系的评分，未校准为概率。">语义支持分 {{ item.nli.toFixed(3) }}</span>
+          <span>v{{ item.version }}{{ item.changed ? item.version>1 ? ' · 本轮更新' : ' · 本轮新增' : '' }}</span>
+          <button v-if="editable(item) && editing!==item.id" class="text" :disabled="locked || !!editing"
+            @click="draft=item.text; editing=item.id"><Pencil/>人工修订</button>
+        </div>
+        <form v-if="editable(item) && editing===item.id" class="edit-insight" @submit.prevent="submit(item)">
+          <textarea aria-label="修订综合结论" v-model="draft" rows="5" maxlength="650" :disabled="locked"/>
+          <small>使用原引用重新核验英文陈述，保留运行时的历史版本。{{ draft.length }} / 650</small>
+          <div class="row">
+            <button class="primary" :disabled="locked || !draft.trim() || draft.trim()===item.text || draft.length>650">保存并核验</button>
+            <button type="button" :disabled="locked" @click="editing=''">取消</button>
+          </div>
+        </form>
+        <details class="rationale" :open="item.status!=='supported'">
+          <summary>核验依据</summary>
+          <small>{{ item.reason || '未提供核验说明' }}</small>
+          <small v-if="item.nli!=null">语义支持分衡量文本之间的蕴涵关系，未校准为概率。</small>
+          <div v-for="{id,paper} in (item.aliases.length ? [] : item.documents)" :key="id">
+            <button v-if="paper && !archived" class="text" @click="$emit('select','',id)">{{ paper.title }}</button>
+            <small v-else>{{ paper?.title || '缺少文献 · '+id }}</small>
+          </div>
+          <small>结论 ID · {{ item.id }}</small>
         </details>
-      </template>
+        <template v-if="archived">
+          <details class="archive-source" v-for="{id,card} in item.references" :key="id">
+            <summary>[{{ card?.number ?? '?' }}] {{ card?.paper?.title || '引用已失效' }}</summary>
+            <template v-if="card">
+              <p>{{ card.text }}</p>
+              <a v-if="card.page && card.paper?.has_pdf" target="_blank" rel="noreferrer"
+                :href="api.archivedPdf(project.id,project.run_id,card.paper_id,card.page)">打开此版本 PDF · p.{{ card.page }}</a>
+              <a v-else-if="card.paper && sourceLink(card.paper.url)" :href="card.paper.url" target="_blank" rel="noreferrer">查看摘要来源</a>
+            </template>
+          </details>
+        </template>
+      </div>
     </div>
     <div v-if="unresolved.length" class="open-questions">
       <h2><CircleHelp/>未解决的问题</h2>
@@ -159,6 +193,24 @@ function locatorText(item: Insight) {
 .insights { margin:18px 0 26px }
 .insights h2 { font-size:16px }
 .insights h2 svg { color:var(--accent) }
+.lead { margin-top:15px; border:1px solid #d9e0f4; border-radius:9px; overflow:hidden }
+.lead h3 { margin:0; padding:10px 15px; color:#314378; background:#f0f4ff }
+.lead .insight { padding:12px 15px 10px; margin:0; border-radius:0 }
+.lead .insight:last-child { border-bottom:none }
+.lead .insight .head { align-items:center; gap:8px }
+.lead .paper-no { font-size:12px; color:var(--accent); font-weight:720; flex:none }
+.lead .paper-label { display:block; min-width:0; margin-right:auto; font-weight:620;
+  color:var(--ink); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.lead button.paper-label:hover { color:var(--accent); text-decoration:underline }
+.lead .insight p { font-size:14px; line-height:1.7 }
+.lead .byline { margin-top:6px }
+.additional h3 { margin:24px 0 0; font-size:15px }
+@media (max-width:640px) {
+  .insights>.head { align-items:flex-start; flex-direction:column; gap:3px }
+  .lead .insight { padding:11px }
+  .lead .insight .head { flex-wrap:wrap; gap:5px 7px }
+  .lead .paper-label { max-width:calc(100% - 32px); white-space:normal; text-align:left; overflow-wrap:anywhere }
+}
 .insight { padding:16px 0 14px; border-bottom:1px solid var(--line) }
 .insight.chosen { background:#f4f6ff; margin-inline:-12px; padding-inline:12px; border-radius:6px }
 .insight .head { align-items:flex-start; font-size:15px }
