@@ -178,9 +178,9 @@ async function revise(cid: string, text: string, insight = false) {
           </details>
           <p v-if="active" class="activity"><LoaderCircle class="spin"/>{{ project.sections.length ? '正在更新研究，下方保留上次报告。' : '任务运行中，可关闭页面后继续查看。' }}</p>
           <small v-if="project.sections.length" class="eyebrow">{{ project.papers.length }} 篇文献　/　{{ project.evidence.length }} 条证据　/　{{ dateTime(project.updated_at) }}</small>
-          <Report v-if="tab==='report'" :project="project" :locked="locked" :focus="focus" :revise="revise" @select="select" @run="run" @charts="go('charts')" @pdf="(p,e) => pdf={paper:p,evidence:e}"/>
+          <Report v-if="tab==='report'" :project="project" :locked="locked" :focus="focus" :revise="revise" @select="select" @run="run" @charts="go('charts')" @compare="go('compare')" @pdf="(p,e) => pdf={paper:p,evidence:e}"/>
           <Visualization v-else-if="tab==='graph' || tab==='charts'" :project="project" :view="tab" @select="select" @pdf="(p,e) => pdf={paper:p,evidence:e}"/>
-          <Records v-else :project="project" :view="tab" @select="select" @topic="topic=$event;panel='left'"/>
+          <Records v-else :project="project" :focus="focus" :view="tab" @select="select" @topic="topic=$event;panel='left'"/>
         </div>
       </section>
 

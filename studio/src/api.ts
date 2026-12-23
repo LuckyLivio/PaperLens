@@ -68,6 +68,7 @@ export type Insight = {
   status: Exclude<keyof typeof verdicts, 'unchecked'>; reason: string
   origin: keyof typeof origins; locator: boolean; scope: string; changed: boolean
   nli?: number | null; dependencies?: string[]; missing?: string; edited?: boolean
+  passages?: string[]
   coordinate?: {
     eid: string; scope: string; names: string[]; values: number[]; raw: string[]; rows: number[]; column: number
   }

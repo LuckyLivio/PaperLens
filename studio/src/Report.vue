@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ChartColumn, FileSearch, Pencil, RotateCw, ShieldCheck } from '@lucide/vue'
+import { ChartColumn, FileSearch, Pencil, RotateCw, ShieldCheck, Table2 } from '@lucide/vue'
 import { verdicts, type Claim, type Paper, type PdfTarget, type Project } from './api'
 import Insights from './Insights.vue'
 
@@ -8,7 +8,7 @@ const props = defineProps<{
   project: Project; locked: boolean; focus: string
   revise: (cid: string, text: string, insight?:boolean) => Promise<boolean | undefined>
 }>()
-defineEmits<{ select: [string,string?]; run: [string]; charts: []; pdf: [Paper,PdfTarget] }>()
+defineEmits<{ select: [string,string?]; run: [string]; charts: []; compare: []; pdf: [Paper,PdfTarget] }>()
 const editing = ref('')
 const draft = ref('')
 const claims = computed(() => new Map(props.project.claims.map(c => [c.id,c])))
@@ -27,10 +27,17 @@ async function submit() {
 <template>
   <article>
     <h1>{{ published || project.topic }}</h1>
+    <template v-if="project.matrix?.dimensions?.length">
+      <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
+      <div class="report-stats">
+        <button class="text" @click="$emit('compare')"><Table2/>查看证据矩阵</button>
+        {{ project.matrix.papers.length }} 篇文献 · {{ project.matrix.dimensions.length }} 个维度
+      </div>
+    </template>
     <Insights :project="project" :focus="focus" :locked="locked || !!editing" :revise="(id,text) => revise(id,text,true)"
       @select="(eid,pid) => $emit('select',eid,pid)" @pdf="(p,e) => $emit('pdf',p,e)"/>
     <h2 v-if="sections.length && (project.insights?.length || project.gaps?.length)" class="article-heading">逐篇原文摘录</h2>
-    <p v-if="project.synthesis" class="synthesis">{{ project.synthesis }}</p>
+    <p v-if="project.synthesis && !project.matrix?.dimensions?.length" class="synthesis">{{ project.synthesis }}</p>
     <div class="report-stats" v-if="project.claims.length">
       <ShieldCheck/>{{ supported }} / {{ project.claims.length }} 条摘录有证据支持
       <button v-if="project.charts.length" class="text" @click="$emit('charts')"><ChartColumn/>查看图表 ({{ project.charts.length }})</button>

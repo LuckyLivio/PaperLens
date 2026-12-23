@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowUpRight, BookOpen, LocateFixed, Search, Trash2, X } from '@lucide/vue'
-import { access, insightOrigin, insightVerdict, sourceLink, verdicts, type Claim, type Evidence, type Paper, type Project, type PdfTarget } from './api'
+import { access, insightOrigin, insightVerdict, sourceLink, verdicts, type Claim, type Evidence, type Insight, type Paper, type Project, type PdfTarget } from './api'
 import SourceTable from './SourceTable.vue'
 const props = defineProps<{ project: Project; locked: boolean; focus: string; paper: string; selection: number }>()
 const emit = defineEmits<{
@@ -17,11 +17,13 @@ const cards = computed(() => props.project.evidence.map((e, i) => ({
   e, i, doc: publications.value.get(e.paper_id), claims: props.project.claims.filter(c => c.evidence_ids.includes(e.id)),
   insights: (props.project.insights ?? []).filter(c => c.evidence_ids.includes(e.id)),
 })).filter(c => match(c.e.text + ' ' + c.doc?.title)))
-function fragments(e: Evidence, claims: Claim[]) {
-  const spans = e.id===props.focus ? claims
-    .filter(c => c.status==='supported' && c.text && e.text.includes(c.text))
-    .map(c => ({ start:e.text.indexOf(c.text), text:c.text }))
-    .sort((a,b) => a.start-b.start) : []
+function fragments(e: Evidence, claims: Claim[], insights:Insight[]) {
+  const spans = e.id===props.focus ? [
+    ...claims.filter(c => c.status==='supported').map(c => c.text),
+    ...insights.flatMap(c => c.passages ?? []),
+  ].filter(text => text && e.text.includes(text))
+    .map(text => ({ start:e.text.indexOf(text), text }))
+    .sort((a,b) => a.start-b.start || b.text.length-a.text.length) : []
   let offset = 0
   const parts = []
   for (const s of spans) {
@@ -81,7 +83,7 @@ watch(() => props.selection, async () => {
         <button class="doc-title" @click="emit('select','',e.paper_id)">{{ doc?.title || e.paper_id }}</button>
         <SourceTable v-if="doc && e.kind==='table' && e.cells?.length" :paper="doc" :evidence="e"
           :selection="focus===e.id ? selection : 0" :insights="insights" @pdf="target => emit('pdf',doc!,target)"/>
-        <blockquote v-else><component v-for="(part,k) in fragments(e,claims)" :key="k" :is="part.marked ? 'mark' : 'span'">{{ part.text }}</component></blockquote>
+        <blockquote v-else><component v-for="(part,k) in fragments(e,claims,insights)" :key="k" :is="part.marked ? 'mark' : 'span'">{{ part.text }}</component></blockquote>
         <div v-for="item in insights" :key="item.id" class="caption">
           <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span> {{ insightOrigin(item) }} · {{ item.title }}
         </div>

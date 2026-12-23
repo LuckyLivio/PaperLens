@@ -3,7 +3,8 @@ import { computed, ref } from 'vue'
 import { ArrowUpRight } from '@lucide/vue'
 import { api, dateTime, dimensions, states, verdicts, message, type Project } from './api'
 import Insights from './Insights.vue'
-const props = defineProps<{ project: Project; view: 'trace' | 'history' | 'compare' }>()
+import EvidenceMatrix from './EvidenceMatrix.vue'
+const props = defineProps<{ project: Project; view: 'trace' | 'history' | 'compare'; focus:string }>()
 defineEmits<{ select: [eid: string, pid?: string]; topic: [topic: string] }>()
 const selected = ref('')
 const revision = ref<Project>()
@@ -26,7 +27,11 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
 <template>
   <template v-if="view==='compare'">
     <h1>文献比较</h1>
-    <p class="hint">点击摘录查看来源。空白项表示未提取到对应证据。</p>
+    <template v-if="project.matrix?.dimensions?.length">
+      <EvidenceMatrix :project="project" :matrix="project.matrix" :focus="focus" @select="(eid,pid) => $emit('select',eid,pid)"/>
+      <h2 class="article-heading" v-if="project.comparison.length">逐篇原文摘录</h2>
+    </template>
+    <p class="hint" v-if="project.comparison.length">点击摘录查看来源。空白项表示未提取到对应证据。</p>
     <div class="table-scroll" v-if="project.comparison.length">
       <table>
         <thead><tr><th>比较维度</th><th v-for="c in project.comparison" :key="c.paper_id">
@@ -41,7 +46,7 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
         </tr></tbody>
       </table>
     </div>
-    <p v-else class="placeholder">暂无比较结果。</p>
+    <p v-else-if="!project.matrix?.dimensions?.length" class="placeholder">暂无比较结果。</p>
   </template>
   <template v-else-if="view==='history'">
     <h1>研究记忆</h1>
@@ -57,6 +62,10 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
         </button>
       </div>
       <div v-if="revision && revision.run_id===h.run_id" class="archive">
+        <details v-if="revision.matrix?.dimensions?.length">
+          <summary>查看该版本证据矩阵</summary>
+          <EvidenceMatrix :project="revision" :matrix="revision.matrix" archived/>
+        </details>
         <Insights :project="revision" archived/>
         <p>{{ revision.synthesis }}</p>
         <section v-for="s in revision.sections" :key="s.id">
