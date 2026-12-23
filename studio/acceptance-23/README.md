@@ -2,6 +2,8 @@
 
 [First-run audit with failures and read-only UI retest](first/REVIEW.md)
 
+[Second run, all 13 criteria, incremental changes, downloads and screenshots](second/REVIEW.md)
+
 Registered before running these cases. Three independent examples, four runs, no hidden benchmarks or model tuning. All prompts use full English papers. No search, model planning, extra retrieval or section review. PaperRank, local synthesis, per-fact checks and matrix mode are on. Runs are serial on the local workbench, once per case per revision. Keep failures alongside any later fixes. Tests never poll another user's project.
 
 ## Source papers and licence

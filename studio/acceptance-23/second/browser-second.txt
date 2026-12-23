@@ -1,0 +1,17 @@
+survey project c338c552db4e423e8a1738e7a5755248 run 944f5e6b3a4e4f58a030796bbda41bb0 completed ms 34111 tokens 1168
+survey cells 3 model 5 extract 1 PDFs opened 3
+survey downloaded Markdown, CSV, DOCX and PDF
+  ok 1 tests\quality23.spec.ts:220:1 › three Gaussian splatting studies (39.3s)
+video project 51f05ccbb0c04c37967a7296c7c95f1c run 9d1039e8c6824e72b60eeffae6268821 completed ms 7160 tokens 797
+video cells 4 model 3 extract 1 PDFs opened 2
+video downloaded Markdown, CSV, DOCX and PDF
+  ok 2 tests\quality23.spec.ts:224:1 › video understanding with an unsupported shared condition (10.4s)
+proof project 882fe198bd4c46948105ab9598d5e778 run b124e8d089df4f3da93c7d7a856a2807 completed ms 6818 tokens 654
+proof cells 2 model 1 extract 2 PDFs opened 2
+proof downloaded Markdown, CSV, DOCX and PDF
+added project 882fe198bd4c46948105ab9598d5e778 run 9aeba43a216345d19651fbf2910f853b completed ms 3913 tokens 190
+added cells 3 model 1 extract 3 PDFs opened 3
+added downloaded Markdown, CSV, DOCX and PDF
+Incremental unchanged sections 2 reused facts 3 new paper facts 1
+  ok 3 tests\quality23.spec.ts:233:1 › formal proof methods, incremental addition, archival citations (16.9s)
+  3 passed (1.1m)
