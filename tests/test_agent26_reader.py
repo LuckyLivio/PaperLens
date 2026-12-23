@@ -189,3 +189,38 @@ def test_two_required_papers():
         )["status"]
         != "supported"
     )
+
+
+def test_development_direct_json_uses_cap_and_rejects_unknown_source():
+    import json
+    from types import SimpleNamespace
+
+    from eval26.read_trial import answer
+    from research.accuracy.runtime import GEMMA
+
+    class Client:
+        name = GEMMA
+
+        def generate(self, prompt, *, stage, cap, schema):
+            assert stage == "direct answer JSON"
+            assert cap == 2900 and schema is not None
+            assert CARDS[0]["text"] in prompt[1]["content"]
+            return json.dumps(
+                {
+                    "statements": [
+                        {"text": CARDS[0]["text"], "evidence": "E1"},
+                        {"text": "An unresolved statement.", "evidence": "E99"},
+                    ],
+                    "missing": [],
+                }
+            )
+
+    result = answer(
+        Client(),
+        {"topic": TASK},
+        CTX,
+        SimpleNamespace(mode="direct-json", cap=2900),
+        {},
+    )
+    assert [i["evidence_ids"] for i in result["insights"]] == [["a1"]]
+    assert result["warnings"] == ["Unknown source code"]
