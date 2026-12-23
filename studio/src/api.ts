@@ -29,6 +29,7 @@ export type AspectLink = { aspect:string; claim_ids:string[]; state:'linked'|'op
 export type EnhancementResult = {
   model:string; seconds:number; status:'ready'|'fallback'; info:string
   stages?:StageUsage[]; aspects?:string[]; coverage?:AspectLink[]
+  rereads?:number; reread_tokens?:number
 }
 export type Settings = {
   online: boolean
@@ -79,6 +80,11 @@ export type Insight = {
   status: Exclude<keyof typeof verdicts, 'unchecked'>; reason: string
   origin: keyof typeof origins; locator: boolean; scope: string; changed: boolean
   nli?: number | null; dependencies?: string[]; missing?: string; edited?: boolean
+  editor?: boolean | null; contradiction?: number | null
+  second_opinion?: {
+    run_id:string; seconds:number; tokens:number; vote:boolean; valid:boolean
+    previous:{ reason:string; version:number }
+  }
   passages?: string[]
   coordinate?: {
     eid: string; scope: string; names: string[]; values: number[]; raw: string[]; rows: number[]; column: number
@@ -112,7 +118,7 @@ export type Matrix = {
   cells:MatrixCell[]
 }
 export type Project = Summary & {
-  error: string; plan: string[]; run_id: string; settings: Settings
+  error: string; plan: string[]; run_id: string; settings: Settings & {composer?:string}
   papers: Paper[]; evidence: Evidence[]; claims: Claim[]; charts: Chart[]
   insights?: Insight[]; gaps?: string[]; matrix?: Matrix | null
   strong?: EnhancementResult | null
@@ -129,6 +135,16 @@ export function defaults(enhancement?:Enhancement): Settings {
   return { online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true, strong, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
 }
 export const orderedSynthesis = (p:Project) => p.strong?.status==='ready' && !!p.insights?.length
+export function canReread(p:Project,i:Insight) {
+  if (p.status!=='completed' || p.settings?.composer!=='2.5' || p.strong?.status!=='ready' ||
+      (p.strong.rereads ?? 0)>=3 || i.second_opinion || i.origin!=='model' || i.edited ||
+      i.editor!==false || i.status!=='insufficient' || !i.locator ||
+      !((i.nli ?? 0)>=0.8 && (i.contradiction ?? 1)<0.10) ||
+      i.dependencies?.length!==1 || i.evidence_ids.length!==1 || !i.passages?.[0]) return false
+  const source=p.evidence.find(e=>e.id===i.evidence_ids[0])
+  return !!source && source.paper_id===i.dependencies[0] && source.text.includes(i.passages[0])
+    && p.papers.some(paper=>paper.id===source.paper_id)
+}
 export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
   // Older projects retain their original run mode until explicitly upgraded.
@@ -195,6 +211,7 @@ export const api = {
     encodeURIComponent(cid), { ...post({ text }), method: 'PATCH' }),
   editInsight: (id:string, cid:string, text:string) => json<Project>(path(id) + '/insights/' +
     encodeURIComponent(cid), { ...post({text}), method:'PATCH' }),
+  reread: (id:string,cid:string) => json<Project>(path(id) + '/insights/' + encodeURIComponent(cid) + '/reread',post()),
   events: (id: string) => new EventSource(path(id) + '/events'),
   async download(id: string, format: string) {
     const response = await request(path(id) + '/export/' + format)

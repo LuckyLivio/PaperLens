@@ -96,6 +96,7 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
         <span v-if="project.strong.status==='fallback'" class="tag insufficient">已回退</span>
         <small v-if="project.strong.info">{{ project.strong.info }}</small>
         <WriterStages :stages="project.strong.stages" expanded/>
+        <small v-if="project.strong.rereads">单句复核另计 · {{ project.strong.rereads }} 次 · {{ project.strong.reread_tokens }} tokens</small>
       </template>
       <template v-else>本地增强 · {{ inFlight(project.status) && project.active_node ? nodeName(project.active_node) : states[project.status] }}</template>
     </div>

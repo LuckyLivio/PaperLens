@@ -7,6 +7,7 @@ import Insights from './Insights.vue'
 const props = defineProps<{
   project: Project; locked: boolean; focus: string
   revise: (cid: string, text: string, insight?:boolean) => Promise<boolean | undefined>
+  reread:(cid:string)=>Promise<boolean | undefined>
 }>()
 defineEmits<{ select: [string,string?]; run: [string]; charts: []; compare: []; pdf: [Paper,PdfTarget] }>()
 const editing = ref('')
@@ -34,7 +35,7 @@ async function submit() {
         {{ project.matrix.papers.length }} 篇文献 · {{ project.matrix.dimensions.length }} 个维度
       </div>
     </template>
-    <Insights :project="project" :focus="focus" :locked="locked || !!editing" :revise="(id,text) => revise(id,text,true)"
+    <Insights :project="project" :focus="focus" :locked="locked || !!editing" :revise="(id,text) => revise(id,text,true)" :reread="reread"
       @select="(eid,pid) => $emit('select',eid,pid)" @pdf="(p,e) => $emit('pdf',p,e)"/>
     <h2 v-if="sections.length && (project.insights?.length || project.gaps?.length)" class="article-heading">逐篇原文摘录</h2>
     <p v-if="project.synthesis && !project.matrix?.dimensions?.length && !orderedSynthesis(project)" class="synthesis">{{ project.synthesis }}</p>

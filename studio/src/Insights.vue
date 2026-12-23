@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { CircleHelp, Combine, LocateFixed, Pencil } from '@lucide/vue'
-import { api, cellTarget, editableInsight, insightOrigin, insightVerdict, orderedSynthesis, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
+import { api, canReread, cellTarget, editableInsight, insightOrigin, insightVerdict, orderedSynthesis, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
 import WriterStages from './WriterStages.vue'
 
 const props = defineProps<{
   project: Project; focus?: string; archived?: boolean; locked?:boolean
   revise?:(id:string,text:string)=>Promise<boolean|undefined>
+  reread?:(id:string)=>Promise<boolean|undefined>
 }>()
 defineEmits<{ select: [string, string?]; pdf: [Paper,PdfTarget] }>()
 const editing = ref('')
@@ -109,6 +110,14 @@ function jump(id:string) {
   target?.focus({preventScroll:true})
   target?.scrollIntoView({block:'center'})
 }
+const available = (item:Insight) => !props.archived && !!props.reread && canReread(props.project,item)
+async function checkAgain(item:Insight) {
+  if (props.locked || editing.value || !available(item)) return
+  if (await props.reread!(item.id)) {
+    await nextTick()
+    jump(item.id)
+  }
+}
 const summary = computed(() => [...Object.values(origins),'人工修订'].flatMap(label => {
   const group = items.value.filter(i => insightOrigin(i)===label)
   if (!group.length) return []
@@ -135,6 +144,7 @@ function locatorText(item: Insight) {
     <span v-if="Number.isFinite(project.strong.seconds)">{{ project.strong.seconds.toFixed(1) }} 秒</span>
     <small v-if="project.strong.info">{{ project.strong.info }}</small>
     <WriterStages :stages="project.strong.stages"/>
+    <small v-if="project.strong.rereads">单句复核另计 · 已用 {{ project.strong.rereads }}/3 次 · {{ project.strong.reread_tokens }} tokens</small>
     <details class="aspect-links" v-if="coverage.length">
       <summary>问题核对 · {{ coverage.length }} 项<span v-if="openCount">{{ openCount }} 项未关联</span></summary>
       <small>按关键词关联自动核验通过的结论。请逐项核对是否答全。人工修订后需自行复核。</small>
@@ -212,8 +222,17 @@ function locatorText(item: Insight) {
           <span v-if="typeof item.nli==='number' && Number.isFinite(item.nli)"
             title="模型对证据与结论之间蕴涵关系的评分，未校准为概率。">语义支持分 {{ item.nli.toFixed(3) }}</span>
           <span>v{{ item.version }}{{ item.changed ? item.version>1 ? ' · 本轮更新' : ' · 本轮新增' : '' }}</span>
+          <button v-if="available(item)" type="button" class="text" :disabled="locked || !!editing"
+            title="额外本地调用，最多 3 条，不修改历史快照" @click="checkAgain(item)">单句复核</button>
           <button v-if="editable(item) && editing!==item.id" class="text" :disabled="locked || !!editing"
             @click="draft=item.text; editing=item.id"><Pencil/>人工修订</button>
+        </div>
+        <small v-if="available(item)">单句复核将额外调用一次本地模型，本轮最多 3 条，不修改历史快照。</small>
+        <div v-if="item.second_opinion" class="second-opinion" role="status">
+          <b>单句复核 · {{ !item.second_opinion.valid ? '无有效投票' : item.second_opinion.vote ? '模型同意' : '模型未确认' }}</b>
+          · {{ item.second_opinion.seconds.toFixed(2) }} 秒 · {{ item.second_opinion.tokens }} tokens
+          <div>{{ item.reason }}</div>
+          <small>原判 v{{ item.second_opinion.previous.version }} · {{ item.second_opinion.previous.reason }}</small>
         </div>
         <form v-if="editable(item) && editing===item.id" class="edit-insight" @submit.prevent="submit(item)">
           <textarea aria-label="修订综合结论" v-model="draft" rows="5" maxlength="650" :disabled="locked"/>
@@ -306,6 +325,8 @@ function locatorText(item: Insight) {
 .locator { display:flex; gap:4px; align-items:center }
 .locator svg { height:13px; width:13px }
 .byline button { margin-left:auto }
+.byline button + button { margin-left:0 }
+.second-opinion { background:#f2f5fd; padding:8px 12px; margin-top:8px; color:#34477c; font-size:13px }
 .human-edit { color:#724991; font-weight:620 }
 .edit-insight { margin:10px 0; padding:12px; border:1px solid var(--line); border-radius:8px; background:white }
 .edit-insight small { margin:6px 0 10px }
