@@ -81,6 +81,41 @@ def matrix_text(cells, code=None):
     return "\n".join(f"{x['row']} | {x['column']} = {value(x)}" for x in cells)
 
 
+def grid(cells, *, panel_boxes=()):
+    """Map stable physical cells to the existing table inspector without inventing empty values."""
+    by_col = {}
+    for cell in cells:
+        by_col.setdefault(cell["c"], {})[cell["column"]] = cell
+    rows = grid_rows(cells)
+    if not all(len(col) == 1 for col in by_col.values()) or any(
+        len({cell["row"] for cell in row}) != 1 for row in rows
+    ):
+        return {
+            "cells": [["Row", "Column", "Value"]]
+            + [[x["row"], x["column"], x["value"]] for x in cells],
+            "cell_bboxes": [[[], [], []]]
+            + [[x["row_bbox"], x["column_bbox"], x["bbox"]] for x in cells],
+            "header_bboxes": [[], [], list(panel_boxes)],
+        }
+    cols = sorted(by_col)
+    examples = [next(iter(by_col[i].values())) for i in cols]
+    data = [["Row"] + [x["column"] for x in examples]]
+    boxes = [[[]] + [x["column_bbox"] for x in examples]]
+    headers = [[]] + [
+        [w["bbox"] for w in x.get("column_headers", [])] + list(panel_boxes)
+        for x in examples
+    ]
+    for row in rows:
+        here = {x["c"]: x for x in row}
+        data.append(
+            [row[0]["row"]] + [here[i]["value"] if i in here else "" for i in cols]
+        )
+        boxes.append(
+            [row[0]["row_bbox"]] + [here[i]["bbox"] if i in here else [] for i in cols]
+        )
+    return {"cells": data, "cell_bboxes": boxes, "header_bboxes": headers}
+
+
 def cell_views(table):
     """Partition only between rows. Each partition preserves the complete header and caption."""
     raw = table["cells"]
@@ -129,6 +164,8 @@ def cell_views(table):
             caption=table["caption"],
             caption_bbox=table.get("caption_bbox", []),
             panel=table.get("panel", ""),
+            panel_bboxes=table.get("panel_bboxes", []),
+            note_bboxes=table.get("note_bboxes", []),
             notes=table.get("notes", "")[:480],
             table_id=gid,
             table_bbox=table["bbox"],
@@ -136,6 +173,7 @@ def cell_views(table):
             parts=len(parts),
             observations=subset,
             source_format="table26",
+            **grid(subset, panel_boxes=table.get("panel_bboxes", [])),
         )
         yield item
 
@@ -147,13 +185,20 @@ def measurement(view, cell):
     )
     if original != cell:
         raise ValueError("Foreign or changed cell")
-    text = header(view) + "\n" + matrix_text([original])
+    row = [
+        x
+        for x in view["observations"]
+        if x["r"] == cell["r"] and x["row"] == cell["row"]
+    ]
+    text = header(view) + "\n" + matrix_text(row)
     if view.get("notes"):
         text += "\n" + view["notes"]
     return view | {
         "id": key("cell26", view["id"], cell["cell_id"]),
         "parent_id": view["id"],
         "observations": [cell],
+        "context_cells": [x for x in row if x != cell],
+        **grid(row, panel_boxes=view.get("panel_bboxes", [])),
         "text": text,
         "bbox": cell["bbox"],
         "row_bbox": cell["row_bbox"],
