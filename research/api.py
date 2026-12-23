@@ -13,6 +13,7 @@ from .documents import MAX_PAPERS, PDF_LIMIT, PDF_LOCK, ingest, pdf_path
 from .engine import initial, section_id, summarize
 from .jobs import ACTIVE, event, status
 from .store import now, public
+from .reader_bridge import list_ready, imported
 
 
 class Body(BaseModel):
@@ -153,6 +154,21 @@ def install(app):
             jobs().schedule(p)
             return result
 
+    @router.get("/reader")
+    def reader():
+        return list_ready(app.state.library)
+
+    @router.post("/projects/{pid}/reader/{digest}")
+    def from_reader(pid: str, digest: str):
+        project = get(pid, True)
+        if len(project["papers"]) >= MAX_PAPERS:
+            raise HTTPException(409, "单项目最多 24 篇文献")
+        try:
+            row = imported(app.state.library, pid, digest)
+        except (OSError, KeyError, ValueError, RuntimeError, TypeError) as exc:
+            raise HTTPException(422, "单篇原件与解析结果不匹配或缺少完整页框，请重新解析") from exc
+        return attach(pid, row)
+
     @router.post("/projects/{pid}/papers")
     @router.put("/projects/{pid}/papers/{paper}")
     def upload(pid: str, file: UploadFile, paper: str | None = None):
@@ -163,16 +179,23 @@ def install(app):
         if paper and not old:
             missing()
         try:
-            row = ingest(
-                pid,
-                file.file.read(PDF_LIMIT + 1),
-                file.filename or "",
-                dict(id=paper, version=old["version"] + 1) if old else None,
-            )
+            data = file.file.read(PDF_LIMIT + 1)
+            meta = dict(id=paper, version=old["version"] + 1) if old else None
+            try:
+                row = ingest(pid, data, file.filename or "", meta)
+            except ValueError as exc:
+                if "没有可提取的文本" not in str(exc):
+                    raise
+                from hashlib import sha256
+
+                row = imported(app.state.library, pid, sha256(data).hexdigest(), meta)
         except Exception:
             raise HTTPException(
                 422, "需要可提取文本的未加密 PDF，最多 150 页、48 MiB。扫描件请使用单篇 MinerU。"
             )
+        return attach(pid, row, paper, old)
+
+    def attach(pid, row, paper=None, old=None):
         with jobs().guard:
             p = get(pid, True)
             if any(r.get("digest") == row["digest"] for r in p["papers"]):
