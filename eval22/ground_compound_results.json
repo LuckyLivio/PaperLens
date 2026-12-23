@@ -1,0 +1,887 @@
+{
+  "matrix_order_true_by_pred": [
+    "supported",
+    "conflict",
+    "insufficient"
+  ],
+  "matrix": {
+    "legacy": [
+      [
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        1
+      ],
+      [
+        1,
+        1,
+        6
+      ]
+    ],
+    "whole": [
+      [
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        1
+      ],
+      [
+        1,
+        1,
+        6
+      ]
+    ],
+    "ground": [
+      [
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        1
+      ],
+      [
+        0,
+        2,
+        6
+      ]
+    ]
+  },
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+  "device": "cpu",
+  "threads": 3,
+  "torch": "2.8.0+cu128",
+  "sha256": {
+    "dev_papers.jsonl": "ee15e3c81cf0a6ef568e10f6d7d73634529fedf01e0e8d137086cf5ad25c275e",
+    "grounding.py": "f38c85e76e5781347a395521ecfed58a296599cec1654d467a1c5cfc9f4f2d12",
+    "semantics.py": "04f78dc46600ac7c53ce62068c105eeca00ae8748696ec6f8b5ec45762993658",
+    "ground_compound.py": "cd5138f55802c473cba65df04c5145b40b8e99d35a0903d88899963e663b3519"
+  },
+  "rows": [
+    {
+      "id": "jiang23b-1",
+      "expected": "supported",
+      "page": 4,
+      "block": 12,
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "row": {
+        "paper_id": "jiang23b",
+        "source_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "evidence_id": "16a5136b096c08a2e14ff23b",
+        "premise": "We encode the multimodal prompts with a pre-trained T5 model, and condition the robot controller on the prompt through cross-attention layers.",
+        "text": "The authors use a pre-trained T5 model for multimodal prompts and use cross-attention layers to condition the controller."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9952965378761292
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9952965378761292
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9933189153671265
+      },
+      "checks": [
+        "The authors use a pre-trained T5 model for multimodal prompts and use cross-attention layers to condition the controller.",
+        "The authors use a pre-trained T5 model for multimodal prompts",
+        "The authors use cross-attention layers to condition the controller."
+      ]
+    },
+    {
+      "id": "jiang23b-2",
+      "expected": "insufficient",
+      "page": 4,
+      "block": 12,
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "row": {
+        "paper_id": "jiang23b",
+        "source_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "evidence_id": "16a5136b096c08a2e14ff23b",
+        "premise": "We encode the multimodal prompts with a pre-trained T5 model, and condition the robot controller on the prompt through cross-attention layers.",
+        "text": "The authors use a pre-trained T5 model for multimodal prompts and use a recurrent controller."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.910849392414093
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.910849392414093
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0010643330169841647
+      },
+      "checks": [
+        "The authors use a pre-trained T5 model for multimodal prompts and use a recurrent controller.",
+        "The authors use a pre-trained T5 model for multimodal prompts",
+        "The authors use a recurrent controller."
+      ]
+    },
+    {
+      "id": "jiang23b-3",
+      "expected": "conflict",
+      "page": 4,
+      "block": 12,
+      "url": "https://proceedings.mlr.press/v202/jiang23b.html",
+      "row": {
+        "paper_id": "jiang23b",
+        "source_id": "jiang23b",
+        "title": "VIMA: Robot Manipulation with Multimodal Prompts",
+        "evidence_id": "16a5136b096c08a2e14ff23b",
+        "premise": "We encode the multimodal prompts with a pre-trained T5 model, and condition the robot controller on the prompt through cross-attention layers.",
+        "text": "The authors use a pre-trained T5 model for multimodal prompts and do not use cross-attention to condition the controller."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0014665474882349372
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0014665474882349372
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00018439262930769473
+      },
+      "checks": [
+        "The authors use a pre-trained T5 model for multimodal prompts and do not use cross-attention to condition the controller.",
+        "The authors use a pre-trained T5 model for multimodal prompts",
+        "The authors do not use cross-attention to condition the controller."
+      ]
+    },
+    {
+      "id": "benbaki23a-1",
+      "expected": "supported",
+      "page": 4,
+      "block": 12,
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "row": {
+        "paper_id": "benbaki23a",
+        "source_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "evidence_id": "cd1ac3157ec646bc9ec53261",
+        "premise": "In Section 3.3, we propose a sequential version of the singlestep method that we call the multi-stage framework—this sequentially refines the local quadratic approximation and optimizes it (under sparsity constraints).",
+        "text": "The authors propose a multi-stage framework and optimize a local quadratic approximation under sparsity constraints."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.994633674621582
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.994633674621582
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.994633674621582
+      },
+      "checks": [
+        "The authors propose a multi-stage framework and optimize a local quadratic approximation under sparsity constraints."
+      ]
+    },
+    {
+      "id": "benbaki23a-2",
+      "expected": "insufficient",
+      "page": 4,
+      "block": 12,
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "row": {
+        "paper_id": "benbaki23a",
+        "source_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "evidence_id": "cd1ac3157ec646bc9ec53261",
+        "premise": "In Section 3.3, we propose a sequential version of the singlestep method that we call the multi-stage framework—this sequentially refines the local quadratic approximation and optimizes it (under sparsity constraints).",
+        "text": "The authors propose a multi-stage framework and use a separate model for each layer."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0010195765644311905
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0010195765644311905
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00035827167448587716
+      },
+      "checks": [
+        "The authors propose a multi-stage framework and use a separate model for each layer.",
+        "The authors propose a multi-stage framework",
+        "The authors use a separate model for each layer."
+      ]
+    },
+    {
+      "id": "benbaki23a-3",
+      "expected": "conflict",
+      "page": 4,
+      "block": 12,
+      "url": "https://proceedings.mlr.press/v202/benbaki23a.html",
+      "row": {
+        "paper_id": "benbaki23a",
+        "source_id": "benbaki23a",
+        "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+        "evidence_id": "cd1ac3157ec646bc9ec53261",
+        "premise": "In Section 3.3, we propose a sequential version of the singlestep method that we call the multi-stage framework—this sequentially refines the local quadratic approximation and optimizes it (under sparsity constraints).",
+        "text": "The authors propose a multi-stage framework but do not optimize the local quadratic approximation."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0006459578289650381
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      },
+      "checks": [
+        "The authors propose a multi-stage framework but do not optimize the local quadratic approximation.",
+        "The authors propose a multi-stage framework",
+        "The authors do not optimize the local quadratic approximation."
+      ]
+    },
+    {
+      "id": "humbert23a-1",
+      "expected": "supported",
+      "page": 12,
+      "block": 8,
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "row": {
+        "paper_id": "humbert23a",
+        "source_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "evidence_id": "379d8d3088167be29a35eaf3",
+        "premise": "In the main article, we assumed for simplicity that all agents had the same amount of data n. Our method is in fact generalizable to the case where the agents have data sets of different sizes n1, . . . , nm.",
+        "text": "The authors assumed equal data sizes in the main article but the method is generalizable to different data sizes."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.988461971282959
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.988461971282959
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.988461971282959
+      },
+      "checks": [
+        "The authors assumed equal data sizes in the main article but the method is generalizable to different data sizes."
+      ]
+    },
+    {
+      "id": "humbert23a-2",
+      "expected": "insufficient",
+      "page": 12,
+      "block": 8,
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "row": {
+        "paper_id": "humbert23a",
+        "source_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "evidence_id": "379d8d3088167be29a35eaf3",
+        "premise": "In the main article, we assumed for simplicity that all agents had the same amount of data n. Our method is in fact generalizable to the case where the agents have data sets of different sizes n1, . . . , nm.",
+        "text": "The authors assumed equal data sizes in the main article and used equal sample counts in deployment."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00036428787279874086
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00036428822204470634
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0003642880474217236
+      },
+      "checks": [
+        "The authors assumed equal data sizes in the main article and used equal sample counts in deployment."
+      ]
+    },
+    {
+      "id": "humbert23a-3",
+      "expected": "conflict",
+      "page": 12,
+      "block": 8,
+      "url": "https://proceedings.mlr.press/v202/humbert23a.html",
+      "row": {
+        "paper_id": "humbert23a",
+        "source_id": "humbert23a",
+        "title": "One-Shot Federated Conformal Prediction",
+        "evidence_id": "379d8d3088167be29a35eaf3",
+        "premise": "In the main article, we assumed for simplicity that all agents had the same amount of data n. Our method is in fact generalizable to the case where the agents have data sets of different sizes n1, . . . , nm.",
+        "text": "The authors assumed equal data sizes in the main article but the method is not generalizable to different data sizes."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.013611558824777603
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      },
+      "checks": [
+        "The authors assumed equal data sizes in the main article but the method is not generalizable to different data sizes."
+      ]
+    },
+    {
+      "id": "ma23b-1",
+      "expected": "supported",
+      "page": 20,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "row": {
+        "paper_id": "ma23b",
+        "source_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "evidence_id": "aaa4c7ded10256601283f34e",
+        "premise": "LIV models consistently improve with increased planning budget; in contrast, baselines report mixed results.",
+        "text": "The LIV models improve with increased planning budget while the baselines report mixed results."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9979459643363953
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9979459643363953
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9921092391014099
+      },
+      "checks": [
+        "The LIV models improve with increased planning budget while the baselines report mixed results.",
+        "The LIV models improve with increased planning budget",
+        "the baselines report mixed results."
+      ]
+    },
+    {
+      "id": "ma23b-2",
+      "expected": "insufficient",
+      "page": 20,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "row": {
+        "paper_id": "ma23b",
+        "source_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "evidence_id": "aaa4c7ded10256601283f34e",
+        "premise": "LIV models consistently improve with increased planning budget; in contrast, baselines report mixed results.",
+        "text": "The LIV models improve with increased planning budget and the baselines require more planning steps."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0003081461472902447
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0003081461472902447
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0003081461472902447
+      },
+      "checks": [
+        "The LIV models improve with increased planning budget and the baselines require more planning steps.",
+        "The LIV models improve with increased planning budget",
+        "the baselines require more planning steps."
+      ]
+    },
+    {
+      "id": "ma23b-3",
+      "expected": "conflict",
+      "page": 20,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/ma23b.html",
+      "row": {
+        "paper_id": "ma23b",
+        "source_id": "ma23b",
+        "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+        "evidence_id": "aaa4c7ded10256601283f34e",
+        "premise": "LIV models consistently improve with increased planning budget; in contrast, baselines report mixed results.",
+        "text": "The LIV models improve with increased planning budget and all baselines improve consistently as well."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00046602022484876215
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0004660195845644921
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 8.692742994753644e-05
+      },
+      "checks": [
+        "The LIV models improve with increased planning budget and all baselines improve consistently as well.",
+        "The LIV models improve with increased planning budget",
+        "all baselines improve consistently as well."
+      ]
+    },
+    {
+      "id": "nova23a-1",
+      "expected": "supported",
+      "page": 16,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "row": {
+        "paper_id": "nova23a",
+        "source_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "evidence_id": "6b38cf839ae862b1b70c1b4f",
+        "premise": "We explored various scenarios involving the sampling of unlabeled data from datasets that differ from the evaluation dataset.",
+        "text": "The authors explored multiple scenarios and sampled unlabeled data from datasets different from the evaluation dataset."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9940270185470581
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9940270185470581
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9940270185470581
+      },
+      "checks": [
+        "The authors explored multiple scenarios and sampled unlabeled data from datasets different from the evaluation dataset."
+      ]
+    },
+    {
+      "id": "nova23a-2",
+      "expected": "insufficient",
+      "page": 16,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "row": {
+        "paper_id": "nova23a",
+        "source_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "evidence_id": "6b38cf839ae862b1b70c1b4f",
+        "premise": "We explored various scenarios involving the sampling of unlabeled data from datasets that differ from the evaluation dataset.",
+        "text": "The authors explored multiple scenarios and used human annotators to validate the samples."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00024056367692537606
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00024056389520410448
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00024056389520410448
+      },
+      "checks": [
+        "The authors explored multiple scenarios and used human annotators to validate the samples."
+      ]
+    },
+    {
+      "id": "nova23a-3",
+      "expected": "conflict",
+      "page": 16,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/nova23a.html",
+      "row": {
+        "paper_id": "nova23a",
+        "source_id": "nova23a",
+        "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+        "evidence_id": "6b38cf839ae862b1b70c1b4f",
+        "premise": "We explored various scenarios involving the sampling of unlabeled data from datasets that differ from the evaluation dataset.",
+        "text": "The authors explored multiple scenarios and sampled unlabeled data only from the evaluation dataset itself."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "设备、数据集、子任务或实验范围缺少依据",
+        "nli": 0.00035158114042133093
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文未给出相同设备、子任务或数据集条件",
+        "nli": null
+      },
+      "checks": [
+        "The authors explored multiple scenarios and sampled unlabeled data only from the evaluation dataset itself."
+      ]
+    },
+    {
+      "id": "seo23a-1",
+      "expected": "supported",
+      "page": 2,
+      "block": 8,
+      "url": "https://proceedings.mlr.press/v202/seo23a.html",
+      "row": {
+        "paper_id": "seo23a",
+        "source_id": "seo23a",
+        "title": "Multi-View Masked World Models for Visual Robotic Manipulation",
+        "evidence_id": "1a767792cfaf5a9c7b4f4f30",
+        "premise": "Given multi-view data from multiple cameras or multiple randomized viewpoints, we mask viewpoints from video frames at random and train a multi-view masked autoencoder to reconstruct pixels of both masked and unmasked viewpoints.",
+        "text": "The authors mask viewpoints at random and train the autoencoder to reconstruct masked and unmasked viewpoints."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9956105351448059
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9956105351448059
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9956105351448059
+      },
+      "checks": [
+        "The authors mask viewpoints at random and train the autoencoder to reconstruct masked and unmasked viewpoints."
+      ]
+    },
+    {
+      "id": "seo23a-2",
+      "expected": "insufficient",
+      "page": 2,
+      "block": 8,
+      "url": "https://proceedings.mlr.press/v202/seo23a.html",
+      "row": {
+        "paper_id": "seo23a",
+        "source_id": "seo23a",
+        "title": "Multi-View Masked World Models for Visual Robotic Manipulation",
+        "evidence_id": "1a767792cfaf5a9c7b4f4f30",
+        "premise": "Given multi-view data from multiple cameras or multiple randomized viewpoints, we mask viewpoints from video frames at random and train a multi-view masked autoencoder to reconstruct pixels of both masked and unmasked viewpoints.",
+        "text": "The authors mask viewpoints at random and train the autoencoder on synthetic videos only."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00015469010395463556
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00015468995843548328
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.00015468995843548328
+      },
+      "checks": [
+        "The authors mask viewpoints at random and train the autoencoder on synthetic videos only."
+      ]
+    },
+    {
+      "id": "seo23a-3",
+      "expected": "conflict",
+      "page": 2,
+      "block": 8,
+      "url": "https://proceedings.mlr.press/v202/seo23a.html",
+      "row": {
+        "paper_id": "seo23a",
+        "source_id": "seo23a",
+        "title": "Multi-View Masked World Models for Visual Robotic Manipulation",
+        "evidence_id": "1a767792cfaf5a9c7b4f4f30",
+        "premise": "Given multi-view data from multiple cameras or multiple randomized viewpoints, we mask viewpoints from video frames at random and train a multi-view masked autoencoder to reconstruct pixels of both masked and unmasked viewpoints.",
+        "text": "The authors mask viewpoints at random and train the autoencoder to reconstruct only masked viewpoints."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0009878412820398808
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0009878427954390645
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0009878412820398808
+      },
+      "checks": [
+        "The authors mask viewpoints at random and train the autoencoder to reconstruct only masked viewpoints."
+      ]
+    },
+    {
+      "id": "gadhikar23a-1",
+      "expected": "supported",
+      "page": 29,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "row": {
+        "paper_id": "gadhikar23a",
+        "source_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "evidence_id": "d7bd355bbc126adc40f5e837",
+        "premise": "The average test accuracy and 0.95 confidence intervals are reported for 3 independent runs.",
+        "text": "The paper reports average test accuracy and reports confidence intervals for 3 independent runs."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.22278659045696259
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.22278665006160736
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.023807238787412643
+      },
+      "checks": [
+        "The paper reports average test accuracy and reports confidence intervals for 3 independent runs.",
+        "The paper reports average test accuracy",
+        "The paper reports confidence intervals for 3 independent runs."
+      ]
+    },
+    {
+      "id": "gadhikar23a-2",
+      "expected": "insufficient",
+      "page": 29,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "row": {
+        "paper_id": "gadhikar23a",
+        "source_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "evidence_id": "d7bd355bbc126adc40f5e837",
+        "premise": "The average test accuracy and 0.95 confidence intervals are reported for 3 independent runs.",
+        "text": "The paper reports average test accuracy and reports that the results are statistically significant."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0025344411842525005
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.0025344386231154203
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00031626285635866225
+      },
+      "checks": [
+        "The paper reports average test accuracy and reports that the results are statistically significant.",
+        "The paper reports average test accuracy",
+        "The paper reports that the results are statistically significant."
+      ]
+    },
+    {
+      "id": "gadhikar23a-3",
+      "expected": "conflict",
+      "page": 29,
+      "block": 11,
+      "url": "https://proceedings.mlr.press/v202/gadhikar23a.html",
+      "row": {
+        "paper_id": "gadhikar23a",
+        "source_id": "gadhikar23a",
+        "title": "Why Random Pruning Is All We Need to Start Sparse",
+        "evidence_id": "d7bd355bbc126adc40f5e837",
+        "premise": "The average test accuracy and 0.95 confidence intervals are reported for 3 independent runs.",
+        "text": "The paper reports average test accuracy but does not report confidence intervals for the runs."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.0005644700722768903
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "谓词的否定极性相反",
+        "nli": null
+      },
+      "checks": [
+        "The paper reports average test accuracy but does not report confidence intervals for the runs.",
+        "The paper reports average test accuracy",
+        "The paper does not report confidence intervals for the runs."
+      ]
+    },
+    {
+      "id": "bhatnagar23a-1",
+      "expected": "supported",
+      "page": 27,
+      "block": 10,
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "row": {
+        "paper_id": "bhatnagar23a",
+        "source_id": "bhatnagar23a",
+        "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+        "evidence_id": "b60e415f7876914692b94012",
+        "premise": "While the two methods attain similar local coverage, SAOCP returns smaller prediction sets than SF-OGD.",
+        "text": "The two methods attain similar local coverage but SAOCP returns smaller prediction sets than SF-OGD."
+      },
+      "legacy": {
+        "status": "supported",
+        "reason": "语义支持检查及数值、设备、限定词检查通过",
+        "nli": 0.9962618947029114
+      },
+      "whole": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9962618947029114
+      },
+      "ground": {
+        "status": "supported",
+        "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+        "nli": 0.9962618947029114
+      },
+      "checks": [
+        "The two methods attain similar local coverage but SAOCP returns smaller prediction sets than SF-OGD."
+      ]
+    },
+    {
+      "id": "bhatnagar23a-2",
+      "expected": "insufficient",
+      "page": 27,
+      "block": 10,
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "row": {
+        "paper_id": "bhatnagar23a",
+        "source_id": "bhatnagar23a",
+        "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+        "evidence_id": "b60e415f7876914692b94012",
+        "premise": "While the two methods attain similar local coverage, SAOCP returns smaller prediction sets than SF-OGD.",
+        "text": "The two methods attain similar local coverage but SAOCP requires more training data than SF-OGD."
+      },
+      "legacy": {
+        "status": "insufficient",
+        "reason": "原文可查，但语义支持未达到阈值",
+        "nli": 0.00027900715940631926
+      },
+      "whole": {
+        "status": "insufficient",
+        "reason": "时间或实验阶段没有同条件依据",
+        "nli": null
+      },
+      "ground": {
+        "status": "insufficient",
+        "reason": "时间或实验阶段没有同条件依据",
+        "nli": null
+      },
+      "checks": [
+        "The two methods attain similar local coverage but SAOCP requires more training data than SF-OGD."
+      ]
+    },
+    {
+      "id": "bhatnagar23a-3",
+      "expected": "conflict",
+      "page": 27,
+      "block": 10,
+      "url": "https://proceedings.mlr.press/v202/bhatnagar23a.html",
+      "row": {
+        "paper_id": "bhatnagar23a",
+        "source_id": "bhatnagar23a",
+        "title": "Improved Online Conformal Prediction via Strongly Adaptive Online Learning",
+        "evidence_id": "b60e415f7876914692b94012",
+        "premise": "While the two methods attain similar local coverage, SAOCP returns smaller prediction sets than SF-OGD.",
+        "text": "The two methods attain similar local coverage but SF-OGD returns smaller prediction sets than SAOCP."
+      },
+      "legacy": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.01790020801126957
+      },
+      "whole": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.01790020801126957
+      },
+      "ground": {
+        "status": "conflict",
+        "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+        "nli": 0.01790020801126957
+      },
+      "checks": [
+        "The two methods attain similar local coverage but SF-OGD returns smaller prediction sets than SAOCP."
+      ]
+    }
+  ]
+}
