@@ -1,0 +1,17 @@
+{
+  "general_eval/run21.py": "a755a60661ccba69cc11f89444d1bf3b115ed17aea7b536e6c3f03b0238d3dce",
+  "general_eval/metrics.py": "ab3ded274787be3e667a691d38718e03e193e5931ffb6d9d66bc4ba651daec15",
+  "general_eval/protocol21.md": "3cead5d29353b8870177c5200fa73fa259aa95efcfd74b13a55a2055a74169a8",
+  "general_eval/dev.jsonl": "fc3f56cef0deda3d4e61f4f2304101df6cec3648036d9d782ab1936e4b476af7",
+  "general_eval/test.jsonl": "5df97cbd3e4ae2a64d0dd4c3df414543ab736b89e31e8de0077020cfdded21cf",
+  "general_eval/dev_papers.jsonl": "ee15e3c81cf0a6ef568e10f6d7d73634529fedf01e0e8d137086cf5ad25c275e",
+  "general_eval/test_papers.jsonl": "a5b32c2cc83e0e3da898bccc04aadbd2433d652a4349dbae4e55037593f95a47",
+  "research/synthesis.py": "e41014f1bd30f3ea529531fc286c6896e3b5d2a46c38bcd644399408fcdfbfcb",
+  "research/writer.py": "22858e2d2178cb95b6237de20f855a070d42bea37caff6e5c35ac9b75b1e140a",
+  "research/intent.py": "315f8430f53892668999e454ec8ec03a3db68d4d0f810b16509f770140941b05",
+  "research/measures.py": "5b2a522749249ae03ef870e86f6befb56bd979b55571ae04ec4cb308b356b222",
+  "research/semantics.py": "04f78dc46600ac7c53ce62068c105eeca00ae8748696ec6f8b5ec45762993658",
+  "research/engine.py": "b5714231efd7e7542df6a6241eafe06cb62c77a083c02d6c76b97c6b276c6aa9",
+  "research/provider.py": "48dc86b2654d7c41ee19eeb1942c293cfd3621d18f29ac65a41cfe1783561d89",
+  "research/ranking.py": "b1acfc858247e0e990e53daca4a9cda5b2e41acca64db52cd1b22b1abb44c3bf"
+}

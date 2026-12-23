@@ -301,7 +301,11 @@ def evidence(s, index):
             else ranking.choose(s["topic"], ranked, k, simple)
         )
         if p.get("has_pdf"):
-            table = next((b for b in blocks if b.get("aligned")), None)
+            from .tables import chartable
+
+            table = next((b for b in blocks if chartable(b)), None)
+            if table is None:
+                table = next((b for b in blocks if b.get("aligned")), None)
             if table and not any(x["id"] == table["id"] for x in chosen):
                 chosen = chosen[: k - 1] + [table]
         if opts.get("generative") and p.get("has_pdf"):

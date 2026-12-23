@@ -363,6 +363,23 @@ def _region(page, pid, version, words, titles):
         )
 
 
+def chartable(e):
+    if not e.get("aligned") or e.get("row_context"):
+        return False
+    header, *rows = e["cells"]
+    if not 2 <= len(rows) <= 20 or any(len(row) != len(header) for row in rows):
+        return False
+    if len({r[0] for r in rows}) != len(rows):
+        return False
+    return any(
+        header.count(name) == 1
+        and METRIC.fullmatch(name)
+        and all(VALUE.fullmatch(r[j]) for r in rows)
+        and len({r[j].endswith("%") for r in rows}) == 1
+        for j, name in enumerate(header[1:], 1)
+    )
+
+
 def plots(papers, evidence, claims):
     supported = {c["paper_id"] for c in claims if c["status"] == "supported"}
     names = {p["id"]: p["title"] for p in papers}
