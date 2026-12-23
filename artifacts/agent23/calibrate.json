@@ -1,0 +1,1598 @@
+[
+ {
+  "q": "dev23-01",
+  "case": "positive",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "At the core of our diagnostic lies the fairness–confusion tensor, which is the confusion matrix divided along an additional axis for protected attributes.",
+  "text": "FACT uses a fairness-confusion tensor that adds a protected-attribute axis to the confusion matrix.",
+  "evidence_id": "e1703a298f0b35945c6f27b5",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.0010758236749097705,
+   0.9962149262428284,
+   0.002709177089855075
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "swapped",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "We introduce and discuss minimax Pareto fairness (MMPF), where we select the efficient classifier with the smallest worst group conditional risk, and provide a simple and efficient algorithm to recover this classifier using standard (Stochastic) Gradient Descent on top of an adaptive loss.",
+  "text": "FACT uses a fairness-confusion tensor that adds a protected-attribute axis to the confusion matrix.",
+  "evidence_id": "7059877551e173ff9a8fea5c",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9905999302864075,
+   0.0011696733999997377,
+   0.008230378851294518
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "negated",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "At the core of our diagnostic lies the fairness–confusion tensor, which is the confusion matrix divided along an additional axis for protected attributes.",
+  "text": "It is not true that FACT uses a fairness-confusion tensor that adds a protected-attribute axis to the confusion matrix.",
+  "evidence_id": "e1703a298f0b35945c6f27b5",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9995075464248657,
+   8.559347770642489e-05,
+   0.00040690237074159086
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "positive",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "We introduce and discuss minimax Pareto fairness (MMPF), where we select the efficient classifier with the smallest worst group conditional risk, and provide a simple and efficient algorithm to recover this classifier using standard (Stochastic) Gradient Descent on top of an adaptive loss.",
+  "text": "Minimax Pareto fairness chooses the efficient classifier minimizing the worst group conditional risk.",
+  "evidence_id": "7059877551e173ff9a8fea5c",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9981231093406677
+  },
+  "scores": [
+   0.00046548625687137246,
+   0.9981231093406677,
+   0.0014114424120634794
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "swapped",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "At the core of our diagnostic lies the fairness–confusion tensor, which is the confusion matrix divided along an additional axis for protected attributes.",
+  "text": "Minimax Pareto fairness chooses the efficient classifier minimizing the worst group conditional risk.",
+  "evidence_id": "e1703a298f0b35945c6f27b5",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文未给出相同设备、子任务或数据集条件",
+   "nli": null
+  },
+  "scores": [
+   0.8058591485023499,
+   0.00043211004231125116,
+   0.19370868802070618
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "negated",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "We introduce and discuss minimax Pareto fairness (MMPF), where we select the efficient classifier with the smallest worst group conditional risk, and provide a simple and efficient algorithm to recover this classifier using standard (Stochastic) Gradient Descent on top of an adaptive loss.",
+  "text": "It is not true that Minimax Pareto fairness chooses the efficient classifier minimizing the worst group conditional risk.",
+  "evidence_id": "7059877551e173ff9a8fea5c",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00013219763059169054
+  },
+  "scores": [
+   0.9991408586502075,
+   0.00013219749962445349,
+   0.0007268686313182116
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "positive",
+  "paper_id": "saha20c",
+  "source_id": "saha20c",
+  "premise": "Tallying the number of correct responses to the comprehension questions gives us a comprehension score for each participant.",
+  "text": "The survey scored comprehension by counting each participant's correct responses.",
+  "evidence_id": "906fdb9ac59ff792cafb9604",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9969468712806702
+  },
+  "scores": [
+   0.00017902700346894562,
+   0.9969468712806702,
+   0.0028741052374243736
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "swapped",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "At the core of our diagnostic lies the fairness–confusion tensor, which is the confusion matrix divided along an additional axis for protected attributes.",
+  "text": "The survey scored comprehension by counting each participant's correct responses.",
+  "evidence_id": "e1703a298f0b35945c6f27b5",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00018252854351885617
+  },
+  "scores": [
+   0.8449983596801758,
+   0.00018252988229505718,
+   0.1548190861940384
+  ]
+ },
+ {
+  "q": "dev23-01",
+  "case": "negated",
+  "paper_id": "saha20c",
+  "source_id": "saha20c",
+  "premise": "Tallying the number of correct responses to the comprehension questions gives us a comprehension score for each participant.",
+  "text": "It is not true that The survey scored comprehension by counting each participant's correct responses.",
+  "evidence_id": "906fdb9ac59ff792cafb9604",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00016842859622556716
+  },
+  "scores": [
+   0.9996658563613892,
+   0.00016842859622556716,
+   0.00016573324683122337
+  ]
+ },
+ {
+  "q": "dev23-02",
+  "case": "positive",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "The FACT diagnostic first expresses the majority of group fairness notions as linear/quadratic functions of the elements of this tensor.",
+  "text": "FACT represents most group fairness notions as linear or quadratic functions of tensor entries.",
+  "evidence_id": "06a50c804ee2ada6dba1d5c1",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.998221218585968
+  },
+  "scores": [
+   0.0001505428517702967,
+   0.998221218585968,
+   0.0016282565193250775
+  ]
+ },
+ {
+  "q": "dev23-02",
+  "case": "swapped",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "We formulate fairness as a Multi-Objective Optimization Problem and use Pareto optimality (Mas-Colell et al., 1995) to define the set of all efficient classifiers, meaning that the increase in predictive risk on one group is due to a decrease in the risk of another (no unnecessary harm).",
+  "text": "FACT represents most group fairness notions as linear or quadratic functions of tensor entries.",
+  "evidence_id": "514e85f25fb290be98123e70",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9617695808410645,
+   0.0003411242214497179,
+   0.03788934648036957
+  ]
+ },
+ {
+  "q": "dev23-02",
+  "case": "negated",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "The FACT diagnostic first expresses the majority of group fairness notions as linear/quadratic functions of the elements of this tensor.",
+  "text": "It is not true that FACT represents most group fairness notions as linear or quadratic functions of tensor entries.",
+  "evidence_id": "06a50c804ee2ada6dba1d5c1",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0003727347939275205
+  },
+  "scores": [
+   0.9990109205245972,
+   0.0003727347939275205,
+   0.0006162709323689342
+  ]
+ },
+ {
+  "q": "dev23-02",
+  "case": "positive",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "We formulate fairness as a Multi-Objective Optimization Problem and use Pareto optimality (Mas-Colell et al., 1995) to define the set of all efficient classifiers, meaning that the increase in predictive risk on one group is due to a decrease in the risk of another (no unnecessary harm).",
+  "text": "The multi-objective approach defines efficient classifiers through Pareto optimality across group risks.",
+  "evidence_id": "514e85f25fb290be98123e70",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文未给出相同设备、子任务或数据集条件",
+   "nli": null
+  },
+  "scores": [
+   0.0004334381374064833,
+   0.9937521815299988,
+   0.005814390257000923
+  ]
+ },
+ {
+  "q": "dev23-02",
+  "case": "swapped",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "The FACT diagnostic first expresses the majority of group fairness notions as linear/quadratic functions of the elements of this tensor.",
+  "text": "The multi-objective approach defines efficient classifiers through Pareto optimality across group risks.",
+  "evidence_id": "06a50c804ee2ada6dba1d5c1",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文未给出相同设备、子任务或数据集条件",
+   "nli": null
+  },
+  "scores": [
+   0.3128240704536438,
+   0.08504602313041687,
+   0.6021299362182617
+  ]
+ },
+ {
+  "q": "dev23-02",
+  "case": "negated",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "We formulate fairness as a Multi-Objective Optimization Problem and use Pareto optimality (Mas-Colell et al., 1995) to define the set of all efficient classifiers, meaning that the increase in predictive risk on one group is due to a decrease in the risk of another (no unnecessary harm).",
+  "text": "It is not true that The multi-objective approach defines efficient classifiers through Pareto optimality across group risks.",
+  "evidence_id": "514e85f25fb290be98123e70",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文未给出相同设备、子任务或数据集条件",
+   "nli": null
+  },
+  "scores": [
+   0.9984397292137146,
+   0.0005558931734412909,
+   0.0010044061345979571
+  ]
+ },
+ {
+  "q": "dev23-03",
+  "case": "positive",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "Fairness–fairness trade-offs describe the incompatibility of multiple notions of group fairness (Kleinberg et al., 2017; Chouldechova, 2017; Pleiss et al., 2017; Berk et al., 2018) without some strong assumptions about the data and the model.",
+  "text": "The trade-off analysis describes incompatibility between group fairness notions without strong assumptions on data and model.",
+  "evidence_id": "698fcce295c477736322e31d",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9971259236335754
+  },
+  "scores": [
+   0.00047642854042351246,
+   0.9971259236335754,
+   0.0023976066149771214
+  ]
+ },
+ {
+  "q": "dev23-03",
+  "case": "swapped",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "As a design choice, this implies that a system’s risk is as good as its worst group performance, but we do not enforce zero risk disparity if the disadvantaged groups do not benefit directly.",
+  "text": "The trade-off analysis describes incompatibility between group fairness notions without strong assumptions on data and model.",
+  "evidence_id": "8c4d60a130283ffaca3a7622",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文未给出相同设备、子任务或数据集条件",
+   "nli": null
+  },
+  "scores": [
+   0.35487380623817444,
+   0.015464522875845432,
+   0.6296616196632385
+  ]
+ },
+ {
+  "q": "dev23-03",
+  "case": "negated",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "Fairness–fairness trade-offs describe the incompatibility of multiple notions of group fairness (Kleinberg et al., 2017; Chouldechova, 2017; Pleiss et al., 2017; Berk et al., 2018) without some strong assumptions about the data and the model.",
+  "text": "It is not true that The trade-off analysis describes incompatibility between group fairness notions without strong assumptions on data and model.",
+  "evidence_id": "698fcce295c477736322e31d",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0006648256094194949
+  },
+  "scores": [
+   0.9986617565155029,
+   0.0006648256094194949,
+   0.0006734149064868689
+  ]
+ },
+ {
+  "q": "dev23-03",
+  "case": "positive",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "As a design choice, this implies that a system’s risk is as good as its worst group performance, but we do not enforce zero risk disparity if the disadvantaged groups do not benefit directly.",
+  "text": "The minimax approach does not enforce zero risk disparity when disadvantaged groups do not benefit directly.",
+  "evidence_id": "8c4d60a130283ffaca3a7622",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.5349656343460083
+  },
+  "scores": [
+   0.01379426009953022,
+   0.5349656343460083,
+   0.4512401223182678
+  ]
+ },
+ {
+  "q": "dev23-03",
+  "case": "swapped",
+  "paper_id": "kim20a",
+  "source_id": "kim20a",
+  "premise": "Fairness–fairness trade-offs describe the incompatibility of multiple notions of group fairness (Kleinberg et al., 2017; Chouldechova, 2017; Pleiss et al., 2017; Berk et al., 2018) without some strong assumptions about the data and the model.",
+  "text": "The minimax approach does not enforce zero risk disparity when disadvantaged groups do not benefit directly.",
+  "evidence_id": "698fcce295c477736322e31d",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.0017768384423106909
+  },
+  "scores": [
+   0.0026731539983302355,
+   0.0017768384423106909,
+   0.9955500364303589
+  ]
+ },
+ {
+  "q": "dev23-03",
+  "case": "negated",
+  "paper_id": "martinez20a",
+  "source_id": "martinez20a",
+  "premise": "As a design choice, this implies that a system’s risk is as good as its worst group performance, but we do not enforce zero risk disparity if the disadvantaged groups do not benefit directly.",
+  "text": "It is not true that The minimax approach does not enforce zero risk disparity when disadvantaged groups do not benefit directly.",
+  "evidence_id": "8c4d60a130283ffaca3a7622",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0038813515566289425
+  },
+  "scores": [
+   0.9910518527030945,
+   0.0038813515566289425,
+   0.005066754762083292
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "positive",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "Like Papernot & McDaniel (2018), we use a deep k-NN, in that we use a k-NN on learned intermediate representations of a preliminary model to identify suspicious examples for filtering.",
+  "text": "Deep k-NN filters suspicious examples using learned intermediate representations of a preliminary model.",
+  "evidence_id": "c04b0b766b52619795729143",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9953743815422058
+  },
+  "scores": [
+   0.0004967941786162555,
+   0.9953743815422058,
+   0.0041288998909294605
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "swapped",
+  "paper_id": "han20c",
+  "source_id": "han20c",
+  "premise": "SIGUA works in each mini-batch: it implements SGD on good data as usual, and if there are any bad data, it implements stochastic gradient ascent (SGA) on bad data with a reduced learning rate.",
+  "text": "Deep k-NN filters suspicious examples using learned intermediate representations of a preliminary model.",
+  "evidence_id": "2201a2341b4481bfb23bf8e1",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.5301985740661621,
+   0.0011795602040365338,
+   0.4686218202114105
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "negated",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "Like Papernot & McDaniel (2018), we use a deep k-NN, in that we use a k-NN on learned intermediate representations of a preliminary model to identify suspicious examples for filtering.",
+  "text": "It is not true that Deep k-NN filters suspicious examples using learned intermediate representations of a preliminary model.",
+  "evidence_id": "c04b0b766b52619795729143",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0005932930507697165
+  },
+  "scores": [
+   0.9980505704879761,
+   0.0005932930507697165,
+   0.0013561522355303168
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "positive",
+  "paper_id": "han20c",
+  "source_id": "han20c",
+  "premise": "SIGUA works in each mini-batch: it implements SGD on good data as usual, and if there are any bad data, it implements stochastic gradient ascent (SGA) on bad data with a reduced learning rate.",
+  "text": "SIGUA uses stochastic gradient ascent at a reduced learning rate on bad data in a mini-batch.",
+  "evidence_id": "2201a2341b4481bfb23bf8e1",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9966302514076233
+  },
+  "scores": [
+   0.0007030623964965343,
+   0.9966302514076233,
+   0.0026666754856705666
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "swapped",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "Like Papernot & McDaniel (2018), we use a deep k-NN, in that we use a k-NN on learned intermediate representations of a preliminary model to identify suspicious examples for filtering.",
+  "text": "SIGUA uses stochastic gradient ascent at a reduced learning rate on bad data in a mini-batch.",
+  "evidence_id": "c04b0b766b52619795729143",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9960448145866394,
+   3.632345760706812e-05,
+   0.003918847069144249
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "negated",
+  "paper_id": "han20c",
+  "source_id": "han20c",
+  "premise": "SIGUA works in each mini-batch: it implements SGD on good data as usual, and if there are any bad data, it implements stochastic gradient ascent (SGA) on bad data with a reduced learning rate.",
+  "text": "It is not true that SIGUA uses stochastic gradient ascent at a reduced learning rate on bad data in a mini-batch.",
+  "evidence_id": "2201a2341b4481bfb23bf8e1",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0012587258825078607
+  },
+  "scores": [
+   0.9977060556411743,
+   0.001258720993064344,
+   0.0010352653916925192
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "positive",
+  "paper_id": "jiang20c",
+  "source_id": "jiang20c",
+  "premise": "In this section, we introduce a simple method called MentorMix to overcome both synthetic and web label noise.",
+  "text": "MentorMix targets both synthetic and web label noise.",
+  "evidence_id": "dc4d2fd7c71cd461d17d99a6",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9974756836891174
+  },
+  "scores": [
+   0.00036888918839395046,
+   0.9974756836891174,
+   0.0021554091945290565
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "swapped",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "Like Papernot & McDaniel (2018), we use a deep k-NN, in that we use a k-NN on learned intermediate representations of a preliminary model to identify suspicious examples for filtering.",
+  "text": "MentorMix targets both synthetic and web label noise.",
+  "evidence_id": "c04b0b766b52619795729143",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.015286386013031006,
+   0.0006234231404960155,
+   0.9840901494026184
+  ]
+ },
+ {
+  "q": "dev23-05",
+  "case": "negated",
+  "paper_id": "jiang20c",
+  "source_id": "jiang20c",
+  "premise": "In this section, we introduce a simple method called MentorMix to overcome both synthetic and web label noise.",
+  "text": "It is not true that MentorMix targets both synthetic and web label noise.",
+  "evidence_id": "dc4d2fd7c71cd461d17d99a6",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00023687651264481246
+  },
+  "scores": [
+   0.9974867105484009,
+   0.00023687651264481246,
+   0.0022764173336327076
+  ]
+ },
+ {
+  "q": "dev23-06",
+  "case": "positive",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "We show that the k-NN based method is effective both in the presence and absence of a clean set of samples.",
+  "text": "Deep k-NN was effective with and without a clean sample set.",
+  "evidence_id": "ae60d7e4b93eb33d472ffdad",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9659872055053711
+  },
+  "scores": [
+   0.0002820399822667241,
+   0.9659871459007263,
+   0.03373081237077713
+  ]
+ },
+ {
+  "q": "dev23-06",
+  "case": "swapped",
+  "paper_id": "han20c",
+  "source_id": "han20c",
+  "premise": "A key difference between SIGUA and parameter shrinkage like weight decay is that SIGUA pulls optimization back on some data but parameter shrinkage does the same on all data.",
+  "text": "Deep k-NN was effective with and without a clean sample set.",
+  "evidence_id": "7aed416564b7a72484125fb0",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9961622953414917,
+   1.821736259444151e-05,
+   0.00381958344951272
+  ]
+ },
+ {
+  "q": "dev23-06",
+  "case": "negated",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "We show that the k-NN based method is effective both in the presence and absence of a clean set of samples.",
+  "text": "It is not true that Deep k-NN was effective with and without a clean sample set.",
+  "evidence_id": "ae60d7e4b93eb33d472ffdad",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0013777927961200476
+  },
+  "scores": [
+   0.9976063966751099,
+   0.0013777927961200476,
+   0.0010158374207094312
+  ]
+ },
+ {
+  "q": "dev23-06",
+  "case": "positive",
+  "paper_id": "han20c",
+  "source_id": "han20c",
+  "premise": "A key difference between SIGUA and parameter shrinkage like weight decay is that SIGUA pulls optimization back on some data but parameter shrinkage does the same on all data.",
+  "text": "SIGUA pulls optimization back on some data, whereas parameter shrinkage does so on all data.",
+  "evidence_id": "7aed416564b7a72484125fb0",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9330179691314697
+  },
+  "scores": [
+   0.06409116089344025,
+   0.9330179691314697,
+   0.0028907903470098972
+  ]
+ },
+ {
+  "q": "dev23-06",
+  "case": "swapped",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "We show that the k-NN based method is effective both in the presence and absence of a clean set of samples.",
+  "text": "SIGUA pulls optimization back on some data, whereas parameter shrinkage does so on all data.",
+  "evidence_id": "ae60d7e4b93eb33d472ffdad",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.005194591823965311,
+   0.00032398616895079613,
+   0.9944814443588257
+  ]
+ },
+ {
+  "q": "dev23-06",
+  "case": "negated",
+  "paper_id": "han20c",
+  "source_id": "han20c",
+  "premise": "A key difference between SIGUA and parameter shrinkage like weight decay is that SIGUA pulls optimization back on some data but parameter shrinkage does the same on all data.",
+  "text": "It is not true that SIGUA pulls optimization back on some data, whereas parameter shrinkage does so on all data.",
+  "evidence_id": "7aed416564b7a72484125fb0",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.0019626326393336058
+  },
+  "scores": [
+   0.658693790435791,
+   0.3319748640060425,
+   0.00933136511594057
+  ]
+ },
+ {
+  "q": "dev23-07",
+  "case": "positive",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "We train CIFAR10 for 100 epochs and CIFAR100 for 150 epochs.",
+  "text": "The deep k-NN study trained on CIFAR100 for 150 epochs.",
+  "evidence_id": "1945a42a42fbbb96c38f2a37",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.039450325071811676,
+   0.0005466868169605732,
+   0.9600030183792114
+  ]
+ },
+ {
+  "q": "dev23-07",
+  "case": "swapped",
+  "paper_id": "jiang20c",
+  "source_id": "jiang20c",
+  "premise": "In total, we collect about 800,000 annotations over 212,588 images, out of which there are 54,400 images with incorrect labels on Mini-ImageNet and 12,629 images on Stanford Cars.",
+  "text": "The deep k-NN study trained on CIFAR100 for 150 epochs.",
+  "evidence_id": "0865b17527bb7b4dc7e89af9",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9911296367645264,
+   0.0019346225308254361,
+   0.006935725919902325
+  ]
+ },
+ {
+  "q": "dev23-07",
+  "case": "negated",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "We train CIFAR10 for 100 epochs and CIFAR100 for 150 epochs.",
+  "text": "It is not true that The deep k-NN study trained on CIFAR100 for 150 epochs.",
+  "evidence_id": "1945a42a42fbbb96c38f2a37",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9780585765838623,
+   0.0009098423761315644,
+   0.021031547337770462
+  ]
+ },
+ {
+  "q": "dev23-07",
+  "case": "positive",
+  "paper_id": "jiang20c",
+  "source_id": "jiang20c",
+  "premise": "In total, we collect about 800,000 annotations over 212,588 images, out of which there are 54,400 images with incorrect labels on Mini-ImageNet and 12,629 images on Stanford Cars.",
+  "text": "The controlled noise study counted 54,400 Mini-ImageNet images with incorrect labels.",
+  "evidence_id": "0865b17527bb7b4dc7e89af9",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.0009585157386027277
+  },
+  "scores": [
+   0.0023061041720211506,
+   0.0009585171937942505,
+   0.9967353940010071
+  ]
+ },
+ {
+  "q": "dev23-07",
+  "case": "swapped",
+  "paper_id": "bahri20a",
+  "source_id": "bahri20a",
+  "premise": "We train CIFAR10 for 100 epochs and CIFAR100 for 150 epochs.",
+  "text": "The controlled noise study counted 54,400 Mini-ImageNet images with incorrect labels.",
+  "evidence_id": "1945a42a42fbbb96c38f2a37",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.018449237570166588,
+   0.00026846048422157764,
+   0.9812823534011841
+  ]
+ },
+ {
+  "q": "dev23-07",
+  "case": "negated",
+  "paper_id": "jiang20c",
+  "source_id": "jiang20c",
+  "premise": "In total, we collect about 800,000 annotations over 212,588 images, out of which there are 54,400 images with incorrect labels on Mini-ImageNet and 12,629 images on Stanford Cars.",
+  "text": "It is not true that The controlled noise study counted 54,400 Mini-ImageNet images with incorrect labels.",
+  "evidence_id": "0865b17527bb7b4dc7e89af9",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0002999038842972368
+  },
+  "scores": [
+   0.9861593842506409,
+   0.0002999038842972368,
+   0.013540709391236305
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "positive",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "We propose FEDBOOST, a new communication-efficient ensemble method that is theoretically motivated and has significantly smaller communication overhead, compared to the existing algorithms.",
+  "text": "FedBoost is a communication-efficient ensemble method for federated learning.",
+  "evidence_id": "519613914ae0bfb401ffcbcb",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.0002223647607024759
+  },
+  "scores": [
+   0.00041967694414779544,
+   0.0002223647607024759,
+   0.9993578791618347
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "swapped",
+  "paper_id": "karimireddy20a",
+  "source_id": "karimireddy20a",
+  "premise": "As a solution, we propose a new Stochastic Controlled Averaging algorithm (SCAFFOLD) which tries to correct for this client-drift.",
+  "text": "FedBoost is a communication-efficient ensemble method for federated learning.",
+  "evidence_id": "ce04ea1782b9cf2e89439744",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.8272451758384705,
+   0.005288260523229837,
+   0.16746659576892853
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "negated",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "We propose FEDBOOST, a new communication-efficient ensemble method that is theoretically motivated and has significantly smaller communication overhead, compared to the existing algorithms.",
+  "text": "It is not true that FedBoost is a communication-efficient ensemble method for federated learning.",
+  "evidence_id": "519613914ae0bfb401ffcbcb",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00030792091274634004
+  },
+  "scores": [
+   0.9918461441993713,
+   0.00030792091274634004,
+   0.007846043445169926
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "positive",
+  "paper_id": "karimireddy20a",
+  "source_id": "karimireddy20a",
+  "premise": "As a solution, we propose a new Stochastic Controlled Averaging algorithm (SCAFFOLD) which tries to correct for this client-drift.",
+  "text": "SCAFFOLD aims to correct client-drift in federated learning.",
+  "evidence_id": "ce04ea1782b9cf2e89439744",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.0004366800421848893
+  },
+  "scores": [
+   0.00019724725279957056,
+   0.0004366800421848893,
+   0.9993661046028137
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "swapped",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "We propose FEDBOOST, a new communication-efficient ensemble method that is theoretically motivated and has significantly smaller communication overhead, compared to the existing algorithms.",
+  "text": "SCAFFOLD aims to correct client-drift in federated learning.",
+  "evidence_id": "519613914ae0bfb401ffcbcb",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9476117491722107,
+   0.0005859856610186398,
+   0.05180228501558304
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "negated",
+  "paper_id": "karimireddy20a",
+  "source_id": "karimireddy20a",
+  "premise": "As a solution, we propose a new Stochastic Controlled Averaging algorithm (SCAFFOLD) which tries to correct for this client-drift.",
+  "text": "It is not true that SCAFFOLD aims to correct client-drift in federated learning.",
+  "evidence_id": "ce04ea1782b9cf2e89439744",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00010741334699559957
+  },
+  "scores": [
+   0.9987688660621643,
+   0.00010741334699559957,
+   0.0011237220605835319
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "positive",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "At each iteration in FetchSGD, the ith participating client computes a stochastic gradient gt i using a batch of (or all of) its local data, then compresses gt i using a data structure called a Count Sketch.",
+  "text": "A participating FetchSGD client compresses its local stochastic gradient with a Count Sketch.",
+  "evidence_id": "9930f2dc101d2bb843d62d86",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9956071972846985
+  },
+  "scores": [
+   0.0009935976704582572,
+   0.9956071972846985,
+   0.0033992398530244827
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "swapped",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "We propose FEDBOOST, a new communication-efficient ensemble method that is theoretically motivated and has significantly smaller communication overhead, compared to the existing algorithms.",
+  "text": "A participating FetchSGD client compresses its local stochastic gradient with a Count Sketch.",
+  "evidence_id": "519613914ae0bfb401ffcbcb",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.0024145920760929585,
+   0.0006751490873284638,
+   0.9969102740287781
+  ]
+ },
+ {
+  "q": "dev23-09",
+  "case": "negated",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "At each iteration in FetchSGD, the ith participating client computes a stochastic gradient gt i using a batch of (or all of) its local data, then compresses gt i using a data structure called a Count Sketch.",
+  "text": "It is not true that A participating FetchSGD client compresses its local stochastic gradient with a Count Sketch.",
+  "evidence_id": "9930f2dc101d2bb843d62d86",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00040757187525741756
+  },
+  "scores": [
+   0.9977911710739136,
+   0.00040757187525741756,
+   0.001801236649043858
+  ]
+ },
+ {
+  "q": "dev23-10",
+  "case": "positive",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "During each round t of training, FEDBOOST samples two subsets at the server: a subset of pre-trained hypotheses, where each is selected with probability γk,t, denoted by Ht, and a random subset of N clients, denoted by St.",
+  "text": "Each FedBoost round samples pre-trained hypotheses and a random subset of clients on the server.",
+  "evidence_id": "77477659609269199596a2be",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9948091506958008
+  },
+  "scores": [
+   0.0006820420967414975,
+   0.9948091506958008,
+   0.004508777521550655
+  ]
+ },
+ {
+  "q": "dev23-10",
+  "case": "swapped",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "The FetchSGD algorithm (1) computes gradients locally, and then send sketches (2) of the gradients to the cloud.",
+  "text": "Each FedBoost round samples pre-trained hypotheses and a random subset of clients on the server.",
+  "evidence_id": "29504b9622cb3a873c72ac7e",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9799373745918274,
+   6.746356666553766e-05,
+   0.01999511569738388
+  ]
+ },
+ {
+  "q": "dev23-10",
+  "case": "negated",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "During each round t of training, FEDBOOST samples two subsets at the server: a subset of pre-trained hypotheses, where each is selected with probability γk,t, denoted by Ht, and a random subset of N clients, denoted by St.",
+  "text": "It is not true that Each FedBoost round samples pre-trained hypotheses and a random subset of clients on the server.",
+  "evidence_id": "77477659609269199596a2be",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0019427197985351086
+  },
+  "scores": [
+   0.993377149105072,
+   0.0019427197985351086,
+   0.004680238198488951
+  ]
+ },
+ {
+  "q": "dev23-10",
+  "case": "positive",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "The FetchSGD algorithm (1) computes gradients locally, and then send sketches (2) of the gradients to the cloud.",
+  "text": "FetchSGD sends sketches of locally computed gradients to the cloud.",
+  "evidence_id": "29504b9622cb3a873c72ac7e",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.995859682559967
+  },
+  "scores": [
+   0.0012176854070276022,
+   0.995859682559967,
+   0.00292266346514225
+  ]
+ },
+ {
+  "q": "dev23-10",
+  "case": "swapped",
+  "paper_id": "hamer20a",
+  "source_id": "hamer20a",
+  "premise": "During each round t of training, FEDBOOST samples two subsets at the server: a subset of pre-trained hypotheses, where each is selected with probability γk,t, denoted by Ht, and a random subset of N clients, denoted by St.",
+  "text": "FetchSGD sends sketches of locally computed gradients to the cloud.",
+  "evidence_id": "77477659609269199596a2be",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9992297887802124,
+   1.3979301911604125e-05,
+   0.0007563250255770981
+  ]
+ },
+ {
+  "q": "dev23-10",
+  "case": "negated",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "The FetchSGD algorithm (1) computes gradients locally, and then send sketches (2) of the gradients to the cloud.",
+  "text": "It is not true that FetchSGD sends sketches of locally computed gradients to the cloud.",
+  "evidence_id": "29504b9622cb3a873c72ac7e",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0005599645664915442
+  },
+  "scores": [
+   0.9976638555526733,
+   0.0005599650903604925,
+   0.0017762092174962163
+  ]
+ },
+ {
+  "q": "dev23-11",
+  "case": "positive",
+  "paper_id": "karimireddy20a",
+  "source_id": "karimireddy20a",
+  "premise": "Client-drift in FEDAVG is illustrated for 2 clients with 3 local steps (N = 2, K = 3).",
+  "text": "The FedAvg client-drift illustration uses 2 clients with 3 local steps.",
+  "evidence_id": "9929736388d725b6a23a33cd",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.997534990310669
+  },
+  "scores": [
+   0.0005948271136730909,
+   0.997534990310669,
+   0.0018702202942222357
+  ]
+ },
+ {
+  "q": "dev23-11",
+  "case": "swapped",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "For CIFAR10 (CI- FAR100) we use 10,000 (50,000) clients, yielding 5 (1) images per client.",
+  "text": "The FedAvg client-drift illustration uses 2 clients with 3 local steps.",
+  "evidence_id": "f6b510803cb2cece9157244e",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9503229260444641,
+   0.016887396574020386,
+   0.0327896811068058
+  ]
+ },
+ {
+  "q": "dev23-11",
+  "case": "negated",
+  "paper_id": "karimireddy20a",
+  "source_id": "karimireddy20a",
+  "premise": "Client-drift in FEDAVG is illustrated for 2 clients with 3 local steps (N = 2, K = 3).",
+  "text": "It is not true that The FedAvg client-drift illustration uses 2 clients with 3 local steps.",
+  "evidence_id": "9929736388d725b6a23a33cd",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00035329849924892187
+  },
+  "scores": [
+   0.9979526996612549,
+   0.0003532986738719046,
+   0.001693928730674088
+  ]
+ },
+ {
+  "q": "dev23-11",
+  "case": "positive",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "For CIFAR10 (CI- FAR100) we use 10,000 (50,000) clients, yielding 5 (1) images per client.",
+  "text": "FetchSGD used 10,000 clients for CIFAR10.",
+  "evidence_id": "f6b510803cb2cece9157244e",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.0016784877516329288,
+   0.9941093921661377,
+   0.004212086088955402
+  ]
+ },
+ {
+  "q": "dev23-11",
+  "case": "swapped",
+  "paper_id": "karimireddy20a",
+  "source_id": "karimireddy20a",
+  "premise": "Client-drift in FEDAVG is illustrated for 2 clients with 3 local steps (N = 2, K = 3).",
+  "text": "FetchSGD used 10,000 clients for CIFAR10.",
+  "evidence_id": "9929736388d725b6a23a33cd",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9997945427894592,
+   2.7713345843949355e-05,
+   0.00017765072698239237
+  ]
+ },
+ {
+  "q": "dev23-11",
+  "case": "negated",
+  "paper_id": "rothchild20a",
+  "source_id": "rothchild20a",
+  "premise": "For CIFAR10 (CI- FAR100) we use 10,000 (50,000) clients, yielding 5 (1) images per client.",
+  "text": "It is not true that FetchSGD used 10,000 clients for CIFAR10.",
+  "evidence_id": "f6b510803cb2cece9157244e",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9991880059242249,
+   0.0001638850080780685,
+   0.0006480519659817219
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "positive",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Our main algorithm, SquareCB (Algorithm 1), is a reduction that efficiently and optimally turns any online regression oracle into an algorithm for contextual bandits in the realizable setting.",
+  "text": "In the realizable setting, SquareCB converts an online regression oracle into a contextual bandit algorithm.",
+  "evidence_id": "a8f3fb617fbdd8de242f3c26",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9945926070213318
+  },
+  "scores": [
+   0.0011088050669059157,
+   0.9945926070213318,
+   0.0042986152693629265
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "swapped",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "The new algorithm, NeuralUCB, uses a neural network to learn the unknown reward function, and follows a UCB strategy for exploration.",
+  "text": "In the realizable setting, SquareCB converts an online regression oracle into a contextual bandit algorithm.",
+  "evidence_id": "c62dc361507009b255211a36",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.9802348613739014,
+   0.0001302206510445103,
+   0.019634980708360672
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "negated",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Our main algorithm, SquareCB (Algorithm 1), is a reduction that efficiently and optimally turns any online regression oracle into an algorithm for contextual bandits in the realizable setting.",
+  "text": "It is not true that In the realizable setting, SquareCB converts an online regression oracle into a contextual bandit algorithm.",
+  "evidence_id": "a8f3fb617fbdd8de242f3c26",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0010067950934171677
+  },
+  "scores": [
+   0.9976108074188232,
+   0.001006796141155064,
+   0.0013823501067236066
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "positive",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "The new algorithm, NeuralUCB, uses a neural network to learn the unknown reward function, and follows a UCB strategy for exploration.",
+  "text": "NeuralUCB learns rewards with a neural network and uses a UCB strategy for exploration.",
+  "evidence_id": "c62dc361507009b255211a36",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.995898425579071
+  },
+  "scores": [
+   0.00020809897978324443,
+   0.995898425579071,
+   0.003893438959494233
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "swapped",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Our main algorithm, SquareCB (Algorithm 1), is a reduction that efficiently and optimally turns any online regression oracle into an algorithm for contextual bandits in the realizable setting.",
+  "text": "NeuralUCB learns rewards with a neural network and uses a UCB strategy for exploration.",
+  "evidence_id": "a8f3fb617fbdd8de242f3c26",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.8976444602012634,
+   0.0011181539157405496,
+   0.10123740136623383
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "negated",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "The new algorithm, NeuralUCB, uses a neural network to learn the unknown reward function, and follows a UCB strategy for exploration.",
+  "text": "It is not true that NeuralUCB learns rewards with a neural network and uses a UCB strategy for exploration.",
+  "evidence_id": "c62dc361507009b255211a36",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0002066322776954621
+  },
+  "scores": [
+   0.9952208399772644,
+   0.0014270434621721506,
+   0.003352132625877857
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "positive",
+  "paper_id": "si20a",
+  "source_id": "si20a",
+  "premise": "Second, we provide a novel scheme for distributionally robust policy evaluation (Algorithm 1) that estimates the robust value of any given policy using historical data.",
+  "text": "The robust policy evaluation scheme estimates policy value from historical data.",
+  "evidence_id": "df8a66987a27327c38b23c47",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9971418976783752
+  },
+  "scores": [
+   0.00014435318007599562,
+   0.9971418976783752,
+   0.0027137519791722298
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "swapped",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Our main algorithm, SquareCB (Algorithm 1), is a reduction that efficiently and optimally turns any online regression oracle into an algorithm for contextual bandits in the realizable setting.",
+  "text": "The robust policy evaluation scheme estimates policy value from historical data.",
+  "evidence_id": "a8f3fb617fbdd8de242f3c26",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.00017572310753166676
+  },
+  "scores": [
+   0.034820981323719025,
+   0.00017572310753166676,
+   0.965003252029419
+  ]
+ },
+ {
+  "q": "dev23-13",
+  "case": "negated",
+  "paper_id": "si20a",
+  "source_id": "si20a",
+  "premise": "Second, we provide a novel scheme for distributionally robust policy evaluation (Algorithm 1) that estimates the robust value of any given policy using historical data.",
+  "text": "It is not true that The robust policy evaluation scheme estimates policy value from historical data.",
+  "evidence_id": "df8a66987a27327c38b23c47",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.00017983892757911235
+  },
+  "scores": [
+   0.9988232254981995,
+   0.00017983892757911235,
+   0.0009969345992431045
+  ]
+ },
+ {
+  "q": "dev23-14",
+  "case": "positive",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Moreover, SquareCB inherits the memory and runtime requirements of the oracle.",
+  "text": "SquareCB inherits the memory and runtime requirements of its oracle.",
+  "evidence_id": "4fdd7187314ea6e99b8e323b",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9967085123062134
+  },
+  "scores": [
+   0.0003769247850868851,
+   0.9967085123062134,
+   0.0029145609587430954
+  ]
+ },
+ {
+  "q": "dev23-14",
+  "case": "swapped",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "Unlike NeuralLinear and NeuralLinearLM, NeuralUCB uses the entire DNN to learn the representation and constructs the upper confidence bound based on the random feature mapping defined by the neural network gradient.",
+  "text": "SquareCB inherits the memory and runtime requirements of its oracle.",
+  "evidence_id": "64812b2154ca6c241aeced5b",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.03623386099934578,
+   0.00059422169579193,
+   0.9631718993186951
+  ]
+ },
+ {
+  "q": "dev23-14",
+  "case": "negated",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Moreover, SquareCB inherits the memory and runtime requirements of the oracle.",
+  "text": "It is not true that SquareCB inherits the memory and runtime requirements of its oracle.",
+  "evidence_id": "4fdd7187314ea6e99b8e323b",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0001801856269594282
+  },
+  "scores": [
+   0.9986695051193237,
+   0.0001801861508283764,
+   0.0011502213310450315
+  ]
+ },
+ {
+  "q": "dev23-14",
+  "case": "positive",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "Unlike NeuralLinear and NeuralLinearLM, NeuralUCB uses the entire DNN to learn the representation and constructs the upper confidence bound based on the random feature mapping defined by the neural network gradient.",
+  "text": "NeuralUCB constructs its upper confidence bound using a random feature map defined by the neural network gradient.",
+  "evidence_id": "64812b2154ca6c241aeced5b",
+  "verdict": {
+   "status": "supported",
+   "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+   "nli": 0.9971975088119507
+  },
+  "scores": [
+   0.000335110496962443,
+   0.9971975088119507,
+   0.002467382699251175
+  ]
+ },
+ {
+  "q": "dev23-14",
+  "case": "swapped",
+  "paper_id": "foster20a",
+  "source_id": "foster20a",
+  "premise": "Moreover, SquareCB inherits the memory and runtime requirements of the oracle.",
+  "text": "NeuralUCB constructs its upper confidence bound using a random feature map defined by the neural network gradient.",
+  "evidence_id": "4fdd7187314ea6e99b8e323b",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.07934950292110443,
+   0.0006527404184453189,
+   0.9199976921081543
+  ]
+ },
+ {
+  "q": "dev23-14",
+  "case": "negated",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "Unlike NeuralLinear and NeuralLinearLM, NeuralUCB uses the entire DNN to learn the representation and constructs the upper confidence bound based on the random feature mapping defined by the neural network gradient.",
+  "text": "It is not true that NeuralUCB constructs its upper confidence bound using a random feature map defined by the neural network gradient.",
+  "evidence_id": "64812b2154ca6c241aeced5b",
+  "verdict": {
+   "status": "conflict",
+   "reason": "独立蕴涵模型提示可能矛盾，需对照条件",
+   "nli": 0.0020647747442126274
+  },
+  "scores": [
+   0.9928383231163025,
+   0.0020647747442126274,
+   0.005096909124404192
+  ]
+ },
+ {
+  "q": "dev23-15",
+  "case": "positive",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "Crucially, the analysis makes no modeling assumptions about the reward function, other than that it be bounded.",
+  "text": "NeuralUCB's analysis makes no reward-function modeling assumption beyond requiring that it be bounded.",
+  "evidence_id": "fcbed820880f0d6c4d8725ae",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.005133954808115959,
+   0.22207452356815338,
+   0.7727914452552795
+  ]
+ },
+ {
+  "q": "dev23-15",
+  "case": "swapped",
+  "paper_id": "si20a",
+  "source_id": "si20a",
+  "premise": "In this paper, we do not make any structural assumption on μa(x): we are in the non-parametric contextual bandits regime and work with a general underlying data-generating distributions P0.",
+  "text": "NeuralUCB's analysis makes no reward-function modeling assumption beyond requiring that it be bounded.",
+  "evidence_id": "87a47d0d2018816d7aa691f5",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.16026605665683746,
+   0.0041471426375210285,
+   0.8355867862701416
+  ]
+ },
+ {
+  "q": "dev23-15",
+  "case": "negated",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "Crucially, the analysis makes no modeling assumptions about the reward function, other than that it be bounded.",
+  "text": "It is not true that NeuralUCB's analysis makes no reward-function modeling assumption beyond requiring that it be bounded.",
+  "evidence_id": "fcbed820880f0d6c4d8725ae",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "结论中的具名对象未在所属来源中确认",
+   "nli": null
+  },
+  "scores": [
+   0.5078380107879639,
+   0.32651036977767944,
+   0.16565167903900146
+  ]
+ },
+ {
+  "q": "dev23-15",
+  "case": "positive",
+  "paper_id": "si20a",
+  "source_id": "si20a",
+  "premise": "In this paper, we do not make any structural assumption on μa(x): we are in the non-parametric contextual bandits regime and work with a general underlying data-generating distributions P0.",
+  "text": "The offline contextual bandit study makes no structural assumption on the conditional mean reward function.",
+  "evidence_id": "87a47d0d2018816d7aa691f5",
+  "verdict": {
+   "status": "conflict",
+   "reason": "谓词的否定极性相反",
+   "nli": null
+  },
+  "scores": [
+   0.0037556763272732496,
+   0.0012997855665162206,
+   0.9949445128440857
+  ]
+ },
+ {
+  "q": "dev23-15",
+  "case": "swapped",
+  "paper_id": "zhou20a",
+  "source_id": "zhou20a",
+  "premise": "Crucially, the analysis makes no modeling assumptions about the reward function, other than that it be bounded.",
+  "text": "The offline contextual bandit study makes no structural assumption on the conditional mean reward function.",
+  "evidence_id": "fcbed820880f0d6c4d8725ae",
+  "verdict": {
+   "status": "insufficient",
+   "reason": "原文可查，但语义支持未达到阈值",
+   "nli": 0.00027255414170213044
+  },
+  "scores": [
+   0.0006467550410889089,
+   0.00027255414170213044,
+   0.9990807771682739
+  ]
+ },
+ {
+  "q": "dev23-15",
+  "case": "negated",
+  "paper_id": "si20a",
+  "source_id": "si20a",
+  "premise": "In this paper, we do not make any structural assumption on μa(x): we are in the non-parametric contextual bandits regime and work with a general underlying data-generating distributions P0.",
+  "text": "It is not true that The offline contextual bandit study makes no structural assumption on the conditional mean reward function.",
+  "evidence_id": "87a47d0d2018816d7aa691f5",
+  "verdict": {
+   "status": "conflict",
+   "reason": "谓词的否定极性相反",
+   "nli": null
+  },
+  "scores": [
+   0.09422540664672852,
+   0.014766565524041653,
+   0.8910080194473267
+  ]
+ }
+]
