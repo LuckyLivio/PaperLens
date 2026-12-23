@@ -381,6 +381,13 @@ test('reopen enhanced reports, edited drafts and original evidence without writi
       })
       await page.screenshot({path:join(shots,key+'-matrix.png'),animations:'disabled'})
     }
+    await page.getByRole('button',{name:'Trace',exact:true}).click()
+    const status=page.locator('.writer-status')
+    await expect(status).toContainText('写作模型')
+    await expect(status).toContainText(p.strong!.model)
+    await expect(status).not.toContainText('本轮规划')
+    if(p.strong?.status==='fallback') await expect(status).toContainText('已回退')
+    await page.screenshot({path:join(shots,key+'-trace.png'),animations:'disabled'})
     if(key==='added') {
       const initial=await read('continual')
       expect(initial.id).toBe(p.id)

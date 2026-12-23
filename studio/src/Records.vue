@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ArrowUpRight } from '@lucide/vue'
-import { api, dateTime, dimensions, states, verdicts, message, orderedSynthesis, type Project } from './api'
+import { api, dateTime, dimensions, states, verdicts, message, nodeName, inFlight, orderedSynthesis, type Project } from './api'
 import Insights from './Insights.vue'
 import EvidenceMatrix from './EvidenceMatrix.vue'
 const props = defineProps<{ project: Project; view: 'trace' | 'history' | 'compare'; focus:string }>()
@@ -88,7 +88,15 @@ const title = (id: string) => props.project.papers.find(p => p.id === id)?.title
   </template>
   <template v-else>
     <h1>运行 Trace</h1>
-    <p class="hint" v-if="project.provider">本轮规划 · {{ project.provider }}</p>
+    <div class="hint writer-status" v-if="project.settings?.strong">
+      <template v-if="project.status==='completed' && project.strong?.status">
+        写作模型 · {{ project.strong.model }}
+        <span v-if="project.strong.status==='fallback'" class="tag insufficient">已回退</span>
+        <small v-if="project.strong.info">{{ project.strong.info }}</small>
+      </template>
+      <template v-else>本地增强 · {{ inFlight(project.status) && project.active_node ? nodeName(project.active_node) : states[project.status] }}</template>
+    </div>
+    <p class="hint" v-else-if="project.provider">本轮规划 · {{ project.provider }}</p>
     <details v-if="project.attempted?.length">
       <summary>本轮公开检索式 ({{ project.attempted.length }})</summary>
       <p v-for="(q,i) in project.attempted" :key="i">{{ q }}</p>
