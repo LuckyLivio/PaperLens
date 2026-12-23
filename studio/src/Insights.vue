@@ -44,7 +44,7 @@ function locatorText(item: Insight) {
   <section v-if="items.length || unresolved.length" class="insights" aria-label="综合研究结论">
     <div v-if="items.length" class="head">
       <h2><Combine/>综合结论</h2>
-      <small>{{ items.filter(i => i.status==='supported').length }} / {{ items.length }} 条有证据支持</small>
+      <small title="自动核验仍可能有误，请结合原文复核。">自动核验 · {{ items.filter(i => i.status==='supported').length }} / {{ items.length }} 条有证据支持</small>
     </div>
     <div v-for="(item,k) in items" :key="item.id" class="insight"
       :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">

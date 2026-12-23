@@ -88,10 +88,10 @@ export type Project = Summary & {
 export function defaults(): Settings {
   return { online: false, adaptive: false, model:false, generative:true, ranker: 'paperrank', sources: ['arxiv', 'crossref', 'pubmed'] }
 }
-export function settingsFor(p: Project): Settings {
+export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
   // Projects saved before cross-paper writing retain their original run mode.
-  return { online, adaptive, model, ranker, sources, generative: p.settings?.generative === true }
+  return { online, adaptive, model, ranker, sources:[...sources], generative: p.settings?.generative === true }
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
 export const isLocked = (s: Status) => inFlight(s) || s === 'paused'

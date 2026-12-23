@@ -59,8 +59,9 @@ async function render() {
     painting = sheet.render({ canvas: canvas.value, viewport, annotationMode: AnnotationMode.DISABLE })
     await painting.promise
     const [left, top] = location.value ? props.evidence!.bbox : [0,0]
+    const context = props.evidence?.contextBoxes?.length ? Math.min(viewer.value.clientHeight*0.5,290) : 96
     viewer.value.scrollTo(Math.max(0, left * viewport.width / ratio - 56),
-      Math.max(0, top * viewport.height / ratio - 96))
+      Math.max(0, top * viewport.height / ratio - context))
   } catch (e) {
     if (token === generation) error.value = message(e)
   } finally {

@@ -77,7 +77,8 @@ watch(() => props.selection, async () => {
           <small v-if="Number.isFinite(e.score) && !(e.kind==='table' && e.score===0)" :title="e.id">排序分 {{ e.score.toFixed(3) }}</small>
         </div>
         <button class="doc-title" @click="emit('select','',e.paper_id)">{{ doc?.title || e.paper_id }}</button>
-        <SourceTable v-if="doc && e.kind==='table' && e.cells?.length" :paper="doc" :evidence="e" @pdf="target => emit('pdf',doc!,target)"/>
+        <SourceTable v-if="doc && e.kind==='table' && e.cells?.length" :paper="doc" :evidence="e"
+          :selection="focus===e.id ? selection : 0" :insights="insights" @pdf="target => emit('pdf',doc!,target)"/>
         <blockquote v-else><component v-for="(part,k) in fragments(e,claims)" :key="k" :is="part.marked ? 'mark' : 'span'">{{ part.text }}</component></blockquote>
         <div v-for="item in insights" :key="item.id" class="caption">
           <span class="tag" :class="item.status">{{ verdicts[item.status] }}</span> 综合 · {{ item.title }}
