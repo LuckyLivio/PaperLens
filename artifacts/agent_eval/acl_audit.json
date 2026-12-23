@@ -1,0 +1,130 @@
+[
+  {
+    "id": "dev-01",
+    "url": "https://aclanthology.org/2024.semeval-1.14/",
+    "when": "2026-12-23T07:30:36.652722+00:00",
+    "sha256": "0ef1a8fd5ca717784d4f2260c892981cc3360288c0328e748d0865a2db264326",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "dev-01",
+    "url": "https://aclanthology.org/2024.semeval-1.22/",
+    "when": "2026-12-23T07:30:39.492495+00:00",
+    "sha256": "e14081bf077ccee9f051a8c55829078ddcc1990d652c81304cc53de70dde2180",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "dev-06",
+    "url": "https://aclanthology.org/2024.semeval-1.95/",
+    "when": "2026-12-23T07:30:41.659891+00:00",
+    "sha256": "3474c2a70d5e99ee2b668f410c1b206cfa7298bbe23ded71186e1a13ec6fa866",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "dev-06",
+    "url": "https://aclanthology.org/2024.semeval-1.101/",
+    "when": "2026-12-23T07:30:43.890853+00:00",
+    "sha256": "7638fa1e8be6bbae9c9ecccc5c4eafead0f62561458987b04d5cbf1d602ca175",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-03",
+    "url": "https://aclanthology.org/2024.semeval-1.186/",
+    "when": "2026-12-23T07:30:45.918939+00:00",
+    "sha256": "09c57ffaf93297508858901df16b2d5905339e5ed7733cd13131d4b91aa075d2",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-03",
+    "url": "https://aclanthology.org/2024.semeval-1.260/",
+    "when": "2026-12-23T07:30:48.106541+00:00",
+    "sha256": "e117540b15145e4b1b0af3bf826b04f2cb320b5b79a70554d79a5ef60455fe54",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-14",
+    "url": "https://aclanthology.org/2024.semeval-1.222/",
+    "when": "2026-12-23T07:30:50.292857+00:00",
+    "sha256": "c367d57501434de5bbdffbe1293b0b6c68e5be28277f4d0b1303ea89bb910795",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-14",
+    "url": "https://aclanthology.org/2024.semeval-1.241/",
+    "when": "2026-12-23T07:30:52.502671+00:00",
+    "sha256": "072dc736fb3fb84d4233b50a8fb9f9c741688cb6492f68f3496129db50d94dd9",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-20",
+    "url": "https://aclanthology.org/2024.semeval-1.145/",
+    "when": "2026-12-23T07:30:55.129697+00:00",
+    "sha256": "696a6edec6212dc4dde016d93a66d9d8a5142f4edbae12be0cb2da678bf3ca87",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-20",
+    "url": "https://aclanthology.org/2024.semeval-1.161/",
+    "when": "2026-12-23T07:30:57.314607+00:00",
+    "sha256": "3abf90aeb94ad7aa499b9621fb18ff7027bb474b04524e81b2009114561d4174",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-33",
+    "url": "https://aclanthology.org/2025.semeval-1.98/",
+    "when": "2026-12-23T07:30:59.491075+00:00",
+    "sha256": "e1a6455cdce7aa79730ae1645d0cb8c9fdcf1b50c8eac3e6150944bfef0bcfdd",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-33",
+    "url": "https://aclanthology.org/2025.semeval-1.295/",
+    "when": "2026-12-23T07:31:01.542511+00:00",
+    "sha256": "4733a9e8762d58c931b89d8533ff92d2360651119ba3d01027cad3b1a769841a",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-41",
+    "url": "https://aclanthology.org/2025.semeval-1.53/",
+    "when": "2026-12-23T07:31:03.726664+00:00",
+    "sha256": "a4cee89bca5c753a7d555524ab4c8c0b5d4a28f5bcf8bad5b4ede12a1563d692",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-41",
+    "url": "https://aclanthology.org/2025.semeval-1.55/",
+    "when": "2026-12-23T07:31:05.901522+00:00",
+    "sha256": "a3bc177e33096041444a6ef664d793419a8d0ad5ce2854bf93392df636aef8df",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-47",
+    "url": "https://aclanthology.org/2025.semeval-1.33/",
+    "when": "2026-12-23T07:31:08.084500+00:00",
+    "sha256": "ccd522a729898b20a037c18d9722cd349b988025dc6a00df2df720f304da97e5",
+    "same_abstract": true,
+    "contains_target": true
+  },
+  {
+    "id": "test-47",
+    "url": "https://aclanthology.org/2025.semeval-1.193/",
+    "when": "2026-12-23T07:31:10.271743+00:00",
+    "sha256": "77165aaeefb30989c9fb5a18be7f13fc080a11e6ee6bc62338bc70ccf15b29bc",
+    "same_abstract": true,
+    "contains_target": true
+  }
+]
