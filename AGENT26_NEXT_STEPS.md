@@ -3,7 +3,7 @@
 先读 AGENT26_PROGRESS.md、AGENT26_EXPERIMENTS.jsonl 和本文件。根目录 D:\Projects\PaperLens，PowerShell 7，.venv-agent\Scripts\python.exe -B -X utf8，HF_HUB_OFFLINE 和 TRANSFORMERS_OFFLINE 仅进程设置为 1。所有 GPU 重任务串行，检查 nvidia-smi、活动进程和 .local/agent26 下日志。不要覆盖原始实验。
 
 1. A/B/C/D/F/K 与双方案三种子训练、验证、同证据 AI 核查已完成。GPU 84969，日志 .local/agent26/oe-{3,4}.log。small、qwen 后补 eval26/MODEL_COMPARISON.md 自动分表格，勿用语义评审之外的模型自动结果代替语义成绩。
-2. 开发计划 eval26/DEVELOPMENT_PLAN.md。首先 eval26.read_trial num 26-NUM04、eval26.rank_trial 26-R02 --plan plain 和 26-R03 --plan split，接着 eval26.read_trial plan 26-PL01 以及 eval26.rank_trial 26-R04 --plan 26-PL01。分进程运行 eval26.rank_trial TAG,TAG --score 和 eval26.development_scores TAG。选择相同 shortlist 先做 eval26.read_trial direct 26-Q01 --suite pilot --rank TAG 以及 atoms 26-Q02，再 eval26.check_trial 同一批草稿。开发集用 eval26.semantic 打乱交匿名 AI 检查，规则 eval26/SEMANTIC.md。单独检查全部开发数值、补写、不同排名及生成对照。
+2. NUM04、R02、R03、PL01、R04 已完成，禁止重复启动。先检查串行 Q01/Q02/C01/C02 队列和评分日志 `.local/agent26/resume-*`，保留 Q01 引用格式失败；下一轮应统一生成预算并隔离格式与语义差异。继续用 `eval26.semantic` 遮蔽审查及全部开发数值题验证。`research/accuracy/programs.py` 是原有未跟踪工作，验证前不接入产品。
 3. 阅读调研材料，开发集实施检索、表格、原子事实与核验优化。独立训练、验证、比较后再选择，不复用已曝光历史测试作为新测试。新留出推理前严禁打开其答案，只有独立编题员可读写。
 4. 正式冻结前确认模型、代码、数据、指标、运行限制和生产路径。两版走同一用户选择的每组 3 篇 PDF，主评测只跑一次。生成评分分离。保留全部失败、统计及匿名 AI 核查。完成本地真实浏览器和恢复验证，更新文档。
 
