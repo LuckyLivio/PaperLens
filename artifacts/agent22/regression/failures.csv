@@ -1,0 +1,92 @@
+﻿id,arm,kind,domain,cluster,failure,missing_cited_refs,refs,retrieved,answered,grounded,model_grounded
+test-01,fixed,survey,computer_vision,segmentation,answer,0 1,3,3,1,1,1
+test-03,v21,comparison,computer_vision,segmentation,answer,0,2,2,1,1,1
+test-03,fixed,comparison,computer_vision,segmentation,retrieval,0,2,1,2,1,1
+test-04,fixed,conflict,computer_vision,segmentation,answer,0 1,2,2,0,0,0
+test-04,v21,conflict,computer_vision,segmentation,citation,0 1,2,2,2,0,0
+test-06,fixed,comparison,computer_vision,vision-transformers,retrieval,0,3,2,3,2,2
+test-06,v21,comparison,computer_vision,vision-transformers,retrieval,0 1 2,3,2,3,0,0
+test-07,v21,survey,computer_vision,vision-transformers,retrieval,0 1 2,3,2,0,0,0
+test-07,fixed,survey,computer_vision,vision-transformers,retrieval,1 2,3,1,2,1,1
+test-09,v21,comparison,computer_vision,detection,retrieval,0 1 2,3,2,2,0,0
+test-09,fixed,comparison,computer_vision,detection,retrieval,0 1 2,3,2,0,0,0
+test-10,fixed,fact,computer_vision,detection,answer,0,2,2,1,1,1
+test-11,v21,conflict,computer_vision,detection,retrieval,0 1,2,1,0,0,0
+test-11,fixed,conflict,computer_vision,detection,retrieval,0,2,1,1,1,0
+test-13,v21,survey,acoustics,sound,retrieval,0 2,3,2,1,1,1
+test-13,fixed,survey,acoustics,sound,retrieval,0 1 2,3,2,0,0,0
+test-14,v21,fact,acoustics,sound,answer,0 2,3,3,2,1,1
+test-15,v21,comparison,acoustics,sound,answer,0,3,3,2,2,2
+test-15,fixed,comparison,acoustics,sound,retrieval,0,3,2,2,2,2
+test-16,v21,fact,acoustics,sound,answer,0 1,2,2,0,0,0
+test-17,v21,numeric,acoustics,speech,citation,1,2,2,2,1,0
+test-18,fixed,comparison,acoustics,speech,answer,1,2,2,1,1,1
+test-18,v21,comparison,acoustics,speech,answer,0,2,2,1,1,0
+test-19,v21,fact,acoustics,speech,retrieval,0 1 2,3,0,0,0,0
+test-19,fixed,fact,acoustics,speech,retrieval,0 1,3,2,1,1,1
+test-20,fixed,unanswerable,acoustics,speech,refusal,,0,0,0,0,0
+test-20,v21,unanswerable,acoustics,speech,refusal,,0,0,0,0,0
+test-21,v21,survey,scientific_computing,pde,retrieval,0 1 2,3,2,2,0,0
+test-21,fixed,survey,scientific_computing,pde,retrieval,0 1,3,2,3,1,1
+test-23,v21,comparison,scientific_computing,pde,retrieval,0 1 2,3,1,1,0,0
+test-23,fixed,comparison,scientific_computing,pde,retrieval,0 1,3,1,1,1,1
+test-24,fixed,conflict,scientific_computing,pde,retrieval,0,2,1,1,1,0
+test-24,v21,conflict,scientific_computing,pde,retrieval,0 1,2,1,1,0,0
+test-25,v21,comparison,machine_learning,gnn,answer,0 1,2,2,0,0,0
+test-26,fixed,survey,machine_learning,gnn,answer,0 2,3,3,1,1,0
+test-26,v21,survey,machine_learning,gnn,retrieval,0 1 2,3,2,1,0,0
+test-27,v21,fact,machine_learning,gnn,retrieval,0 1,2,1,0,0,0
+test-27,fixed,fact,machine_learning,gnn,retrieval,0,2,1,1,1,1
+test-28,fixed,unanswerable,machine_learning,gnn,refusal,,0,0,0,0,0
+test-28,v21,unanswerable,machine_learning,gnn,refusal,,0,0,0,0,0
+test-29,v21,survey,natural_language_processing,summary,answer,2,3,3,2,2,0
+test-29,fixed,survey,natural_language_processing,summary,retrieval,2,3,2,2,2,0
+test-30,fixed,comparison,natural_language_processing,summary,abstention,0 1 2 3,4,4,0,0,0
+test-30,v21,comparison,natural_language_processing,summary,answer,0 1,4,4,2,2,0
+test-31,v21,conflict,natural_language_processing,summary,conflict,,2,2,2,2,1
+test-31,fixed,conflict,natural_language_processing,summary,conflict,,2,2,2,2,0
+test-32,fixed,unanswerable,natural_language_processing,summary,refusal,,0,0,0,0,0
+test-32,v21,unanswerable,natural_language_processing,summary,refusal,,0,0,0,0,0
+test-33,v21,numeric,natural_language_processing,translation,retrieval,0,2,1,1,1,1
+test-33,fixed,numeric,natural_language_processing,translation,answer,0,2,2,1,1,1
+test-34,fixed,comparison,natural_language_processing,translation,answer,1,2,2,1,1,1
+test-34,v21,comparison,natural_language_processing,translation,answer,0,2,2,1,1,0
+test-36,fixed,fact,natural_language_processing,translation,retrieval,0,2,1,1,1,1
+test-36,v21,fact,natural_language_processing,translation,retrieval,0 1,2,1,0,0,0
+test-37,v21,survey,natural_language_processing,retrieval,answer,1,3,3,2,2,0
+test-37,fixed,survey,natural_language_processing,retrieval,retrieval,1 2,3,2,1,1,1
+test-38,fixed,numeric,natural_language_processing,retrieval,abstention,0 1 2,3,3,0,0,0
+test-38,v21,numeric,natural_language_processing,retrieval,retrieval,2,3,2,2,2,2
+test-40,fixed,conflict,natural_language_processing,retrieval,answer,0,2,2,1,1,1
+test-40,v21,conflict,natural_language_processing,retrieval,answer,0 1,2,2,0,0,0
+test-41,v21,comparison,natural_language_processing,grammar,retrieval,2,3,2,2,2,2
+test-42,fixed,fact,natural_language_processing,grammar,abstention,0 1 2,3,3,0,0,0
+test-43,v21,survey,natural_language_processing,grammar,retrieval,0 2,3,1,2,1,1
+test-43,fixed,survey,natural_language_processing,grammar,retrieval,0 2,3,2,1,1,1
+test-44,v21,unanswerable,natural_language_processing,grammar,refusal,,0,0,0,0,0
+test-45,v21,survey,systems_databases,database,retrieval,0,3,2,2,2,0
+test-45,fixed,survey,systems_databases,database,retrieval,0,3,2,2,2,2
+test-46,fixed,comparison,systems_databases,database,answer,1,2,2,1,1,1
+test-46,v21,comparison,systems_databases,database,answer,1,2,2,1,1,0
+test-49,v21,survey,systems_databases,storage,answer,0 1,3,3,1,1,0
+test-49,fixed,survey,systems_databases,storage,answer,0 1 2,3,3,0,0,0
+test-50,fixed,fact,systems_databases,storage,citation,0,2,2,2,1,0
+test-50,v21,fact,systems_databases,storage,citation,0,2,2,2,1,0
+test-51,v21,conflict,systems_databases,storage,answer,1,2,2,1,1,0
+test-51,fixed,conflict,systems_databases,storage,answer,0 1,2,2,0,0,0
+test-52,fixed,unanswerable,systems_databases,storage,refusal,,0,0,0,0,0
+test-52,v21,unanswerable,systems_databases,storage,refusal,,0,0,0,0,0
+test-53,v21,survey,systems_databases,parallel,answer,0,4,4,3,3,0
+test-53,fixed,survey,systems_databases,parallel,retrieval,0 1,4,3,2,2,2
+test-54,fixed,fact,systems_databases,parallel,answer,0,3,3,2,2,2
+test-54,v21,fact,systems_databases,parallel,answer,0,3,3,2,2,2
+test-55,v21,comparison,systems_databases,parallel,answer,0 1,2,2,0,0,0
+test-55,fixed,comparison,systems_databases,parallel,answer,0,2,2,1,1,1
+test-56,v21,unanswerable,systems_databases,parallel,refusal,,0,0,0,0,0
+test-57,v21,numeric,astronomy,astronomy,retrieval,0 1,2,1,1,0,0
+test-57,fixed,numeric,astronomy,astronomy,retrieval,0 1,2,1,0,0,0
+test-58,fixed,comparison,astronomy,astronomy,answer,0 1,2,2,0,0,0
+test-58,v21,comparison,astronomy,astronomy,answer,0 1,2,2,0,0,0
+test-59,v21,survey,astronomy,astronomy,citation,0 1,3,3,3,1,0
+test-59,fixed,survey,astronomy,astronomy,citation,1,3,3,3,2,2
+test-60,v21,unanswerable,astronomy,astronomy,refusal,,0,0,0,0,0

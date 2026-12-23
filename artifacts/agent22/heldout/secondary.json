@@ -1,0 +1,58 @@
+[
+  {
+    "metric": "recall_at_10",
+    "prefer": "higher",
+    "paired": 63,
+    "mean_delta": 0.15767195767142858,
+    "wins": 23,
+    "ties": 37,
+    "losses": 3,
+    "n_eff": 26,
+    "p_two_sided": 8.797645568847656e-05,
+    "clusters": 16,
+    "ci_low": 0.07724867724761905,
+    "ci_high": 0.23541666666886718
+  },
+  {
+    "metric": "answerable_complete",
+    "prefer": "higher",
+    "paired": 63,
+    "mean_delta": 0.031746031746031744,
+    "wins": 6,
+    "ties": 53,
+    "losses": 4,
+    "n_eff": 10,
+    "p_two_sided": 0.75390625,
+    "clusters": 16,
+    "ci_low": -0.04838709677419355,
+    "ci_high": 0.109375
+  },
+  {
+    "metric": "conflict_detected",
+    "prefer": "higher",
+    "paired": 8,
+    "mean_delta": -0.375,
+    "wins": 0,
+    "ties": 5,
+    "losses": 3,
+    "n_eff": 3,
+    "p_two_sided": 0.25,
+    "clusters": 8,
+    "ci_low": -0.75,
+    "ci_high": -0.125
+  },
+  {
+    "metric": "correct_refusal",
+    "prefer": "higher",
+    "paired": 10,
+    "mean_delta": 0.3,
+    "wins": 3,
+    "ties": 7,
+    "losses": 0,
+    "n_eff": 3,
+    "p_two_sided": 0.25,
+    "clusters": 10,
+    "ci_low": 0.0,
+    "ci_high": 0.6
+  }
+]

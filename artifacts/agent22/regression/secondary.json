@@ -1,0 +1,58 @@
+[
+  {
+    "metric": "recall_at_10",
+    "prefer": "higher",
+    "paired": 50,
+    "mean_delta": 0.043333333334,
+    "wins": 10,
+    "ties": 34,
+    "losses": 6,
+    "n_eff": 16,
+    "p_two_sided": 0.454498291015625,
+    "clusters": 15,
+    "ci_low": -0.036666666668,
+    "ci_high": 0.12745098039411765
+  },
+  {
+    "metric": "answerable_complete",
+    "prefer": "higher",
+    "paired": 50,
+    "mean_delta": 0.04,
+    "wins": 5,
+    "ties": 42,
+    "losses": 3,
+    "n_eff": 8,
+    "p_two_sided": 0.7265625,
+    "clusters": 15,
+    "ci_low": -0.06,
+    "ci_high": 0.15384615384615385
+  },
+  {
+    "metric": "conflict_detected",
+    "prefer": "higher",
+    "paired": 7,
+    "mean_delta": 0.0,
+    "wins": 0,
+    "ties": 7,
+    "losses": 0,
+    "n_eff": 0,
+    "p_two_sided": null,
+    "clusters": 7,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  {
+    "metric": "correct_refusal",
+    "prefer": "higher",
+    "paired": 10,
+    "mean_delta": 0.3,
+    "wins": 3,
+    "ties": 7,
+    "losses": 0,
+    "n_eff": 3,
+    "p_two_sided": 0.25,
+    "clusters": 10,
+    "ci_low": 0.0,
+    "ci_high": 0.6
+  }
+]

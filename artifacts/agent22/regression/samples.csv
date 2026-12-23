@@ -1,0 +1,121 @@
+﻿id,arm,kind,domain,cluster,scope,mrr,recall_at_5,recall_at_10,paper_recall,evidence_recall,answer_recall,cited_recall,target_precision,citation_support,citation_coverage,correct_refusal,conflict_detected,complete,abstained,hit_at_1,answerable_complete,model_answer_recall,model_cited_recall,model_target_precision,model_citation_support,model_citation_coverage,seconds,tokens,completion_tokens,retries,calls,generated,rewritten,warning_count,refs,retrieved,answered,grounded,asserted,supported,cited,links,relevant,model_refs,model_retrieved,model_answered,model_grounded,model_asserted,model_supported,model_cited,model_links,model_relevant,failure,missing_cited_refs
+test-01,v21,survey,computer_vision,segmentation,answerable,1,0.3333333333,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0,0,,,,4.2021826,1133,144,1,4,2,8,0,3,3,3,3,6,6,6,6,3,3,3,0,0,0,0,0,0,0,,
+test-01,fixed,survey,computer_vision,segmentation,answerable,1,0.6666666667,1,1,1,0.3333333333,0.3333333333,0.25,1,1,,,0,0,1,0,0.3333333333,0.3333333333,0.25,1,1,11.1180615,1750,116,0,5,,,0,3,3,1,1,4,4,4,4,1,3,3,1,1,4,4,4,4,1,answer,0 1
+test-02,fixed,fact,computer_vision,segmentation,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,1,1,0.5,1,1,2.1379202,1445,144,0,5,,,0,3,3,3,3,4,4,4,4,2,3,3,3,3,4,4,4,4,2,,
+test-02,v21,fact,computer_vision,segmentation,answerable,1,1,1,1,1,1,1,0.4,1,1,,,1,0,1,1,0,0,,,,1.5479951,491,58,1,3,1,7,0,3,3,3,3,5,5,5,5,2,3,3,0,0,0,0,0,0,0,,
+test-03,v21,comparison,computer_vision,segmentation,answerable,0.5,0.5,1,1,1,0.5,0.5,0.3333333333,1,1,,,0,0,0,0,0.5,0.5,0.3333333333,1,1,0.7401145,392,31,0,2,1,4,0,2,2,1,1,4,4,4,6,2,2,2,1,1,1,1,1,3,1,answer,0
+test-03,fixed,comparison,computer_vision,segmentation,answerable,1,0.5,0.5,1,0.5,1,0.5,0.25,1,1,,,0,0,1,0,0.5,0.5,0.3333333333,1,1,1.3356361,1435,116,0,5,,,0,2,1,2,1,4,4,4,4,1,2,1,1,1,3,3,3,3,1,retrieval,0
+test-04,fixed,conflict,computer_vision,segmentation,answerable,0.5,1,1,1,1,0,0,0,0.8,0.8,,0,0,0,0,0,0,0,0,1,1,1.4614953,1678,109,0,5,,,0,2,2,0,0,5,4,4,4,0,2,2,0,0,4,4,4,4,0,answer,0 1
+test-04,v21,conflict,computer_vision,segmentation,answerable,0.2,0.5,1,1,1,1,0,0,0.6666666667,1,,0,0,0,0,0,0,0,,,,2.5875084,459,112,1,3,1,3,0,2,2,2,0,3,2,3,4,0,2,2,0,0,0,0,0,0,0,citation,0 1
+test-05,v21,numeric,computer_vision,vision-transformers,answerable,0.5,1,1,1,1,1,1,0.6666666667,1,1,,,1,0,0,1,0,0,,,,1.8704172,1238,78,1,4,2,5,0,3,3,3,3,3,3,3,3,2,3,3,0,0,0,0,0,0,0,,
+test-05,fixed,numeric,computer_vision,vision-transformers,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0.6666666667,0.6666666667,0.3333333333,1,1,2.8279502,2101,264,0,5,,,0,3,3,3,3,4,4,4,4,2,3,3,2,2,3,3,3,3,1,,
+test-06,fixed,comparison,computer_vision,vision-transformers,answerable,0.25,0.6666666667,0.6666666667,1,0.6666666667,1,0.6666666667,0.25,1,1,,,0,0,0,0,0.6666666667,0.6666666667,0.5,1,1,1.3708271,1637,103,0,5,,,0,3,2,3,2,4,4,4,4,1,3,2,2,2,2,2,2,2,1,retrieval,0
+test-06,v21,comparison,computer_vision,vision-transformers,answerable,0.1666666667,0,0.6666666667,1,0.6666666667,1,0,0,1,1,,,0,0,0,0,0,0,,,,1.0986213,464,44,1,3,1,4,0,3,2,3,0,3,3,3,3,0,3,2,0,0,0,0,0,0,0,retrieval,0 1 2
+test-07,v21,survey,computer_vision,vision-transformers,answerable,0.2,0.3333333333,0.6666666667,1,0.6666666667,0,0,0,1,1,,,0,0,0,0,0,0,,,,2.5672611,933,110,1,4,2,9,0,3,2,0,0,6,6,6,6,0,3,2,0,0,0,0,0,0,0,retrieval,0 1 2
+test-07,fixed,survey,computer_vision,vision-transformers,answerable,0.09090909091,0,0,1,0.3333333333,0.6666666667,0.3333333333,0.25,0.75,1,,,0,0,0,0,0.3333333333,0.3333333333,0.5,0.5,1,1.3137944,1529,94,0,5,,,0,3,1,2,1,4,3,4,4,1,3,1,1,1,2,1,2,2,1,retrieval,1 2
+test-08,fixed,unanswerable,computer_vision,vision-transformers,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.3448689,0,,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-08,v21,unanswerable,computer_vision,vision-transformers,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.0933865,0,,1,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-09,v21,comparison,computer_vision,detection,answerable,1,0.6666666667,0.6666666667,1,0.6666666667,0.6666666667,0,0,1,1,,,0,0,1,0,0,0,,,,1.6537216,514,66,1,3,1,4,0,3,2,2,0,3,3,3,3,0,3,2,0,0,0,0,0,0,0,retrieval,0 1 2
+test-09,fixed,comparison,computer_vision,detection,answerable,0.3333333333,0.6666666667,0.6666666667,1,0.6666666667,0,0,0,1,1,,,0,0,0,0,0,0,0,1,1,1.579893,1086,81,0,5,,,0,3,2,0,0,2,2,2,2,0,3,2,0,0,2,2,2,2,0,retrieval,0 1 2
+test-10,fixed,fact,computer_vision,detection,answerable,1,1,1,1,1,0.5,0.5,0.5,1,1,,,0,0,1,0,0.5,0.5,0.5,1,1,1.0995366,1125,44,0,5,,,0,2,2,1,1,2,2,2,2,1,2,2,1,1,2,2,2,2,1,answer,0
+test-10,v21,fact,computer_vision,detection,answerable,0.5,1,1,1,1,1,1,0.6666666667,1,1,,,1,0,0,1,0,0,,,,1.5327917,729,63,1,4,2,5,0,2,2,2,2,3,3,3,3,2,2,2,0,0,0,0,0,0,0,,
+test-11,v21,conflict,computer_vision,detection,answerable,0.3333333333,0.5,0.5,1,0.5,0,0,0,0.75,1,,0,0,0,0,0,0,0,,,,3.3101923,921,150,1,4,2,5,0,2,1,0,0,4,3,4,7,0,2,1,0,0,0,0,0,0,0,retrieval,0 1
+test-11,fixed,conflict,computer_vision,detection,answerable,0.1428571429,0,0.5,1,0.5,0.5,0.5,0.25,0.8,0.8,,0,0,0,0,0,0,0,0,1,1,1.882952,1729,120,0,5,,,0,2,1,1,1,5,4,4,4,1,2,1,0,0,1,1,1,1,0,retrieval,0
+test-12,fixed,unanswerable,computer_vision,detection,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.4000508,0,,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-12,v21,unanswerable,computer_vision,detection,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.0971831,0,,1,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-13,v21,survey,acoustics,sound,answerable,0.2,0.3333333333,0.6666666667,1,0.6666666667,0.3333333333,0.3333333333,0.2222222222,1,1,,,0,0,0,0,0.3333333333,0.3333333333,0.2,1,1,0.9796188,524,43,0,2,1,5,0,3,2,1,1,5,5,5,9,2,3,2,1,1,1,1,1,5,1,retrieval,0 2
+test-13,fixed,survey,acoustics,sound,answerable,0.5,0.3333333333,0.3333333333,1,0.6666666667,0,0,0,1,1,,,0,0,0,0,0,0,0,1,1,1.6950447,1692,112,0,5,,,0,3,2,0,0,4,4,4,4,0,3,2,0,0,4,4,4,4,0,retrieval,0 1 2
+test-14,fixed,fact,acoustics,sound,answerable,0.5,0.3333333333,1,1,1,1,1,0.5,1,1,,,1,0,0,1,1,1,0.5,1,1,1.1296834,1531,100,0,5,,,0,3,3,3,3,4,4,4,4,2,3,3,3,3,4,4,4,4,2,,
+test-14,v21,fact,acoustics,sound,answerable,0.5,1,1,1,1,0.6666666667,0.3333333333,0.1666666667,1,1,,,0,0,0,0,0.6666666667,0.3333333333,0.1428571429,1,1,1.824822,1066,75,1,4,2,8,0,3,3,2,1,6,6,6,12,2,3,3,2,1,1,1,1,7,1,answer,0 2
+test-15,v21,comparison,acoustics,sound,answerable,0.5,0.6666666667,1,1,1,0.6666666667,0.6666666667,0.2857142857,1,1,,,0,0,0,0,0.6666666667,0.6666666667,0.25,1,1,2.0274614,828,85,1,4,2,5,0,3,3,2,2,4,4,4,7,2,3,3,2,2,1,1,1,4,1,answer,0
+test-15,fixed,comparison,acoustics,sound,answerable,1,0.6666666667,0.6666666667,1,0.6666666667,0.6666666667,0.6666666667,0.25,1,1,,,0,0,1,0,0.6666666667,0.6666666667,0.25,1,1,1.8453669,1433,135,0,5,,,0,3,2,2,2,4,4,4,4,1,3,2,2,2,4,4,4,4,1,retrieval,0
+test-16,fixed,fact,acoustics,sound,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,1,1,0.5,1,1,1.2411327,1620,102,0,5,,,0,2,2,2,2,4,4,4,4,2,2,2,2,2,4,4,4,4,2,,
+test-16,v21,fact,acoustics,sound,answerable,1,0.5,1,1,1,0,0,0,1,1,,,0,0,1,0,0,0,,,,2.4069095,1119,102,1,4,2,8,0,2,2,0,0,5,5,5,5,0,2,2,0,0,0,0,0,0,0,answer,0 1
+test-17,v21,numeric,acoustics,speech,answerable,0.5,0.5,1,1,1,1,0.5,0.3333333333,1,1,,,0,0,0,0,0,0,,,,2.5097533,594,112,1,3,1,4,0,2,2,2,1,3,3,3,3,1,2,2,0,0,0,0,0,0,0,citation,1
+test-17,fixed,numeric,acoustics,speech,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0.5,0.5,0.5,1,1,1.901801,1955,176,0,5,,,0,2,2,2,2,4,4,4,4,2,2,2,1,1,2,2,2,2,1,,
+test-18,fixed,comparison,acoustics,speech,answerable,0.1666666667,0,1,1,1,0.5,0.5,0.25,1,1,,,0,0,0,0,0.5,0.5,0.3333333333,1,1,1.8442927,1566,135,0,5,,,0,2,2,1,1,4,4,4,4,1,2,2,1,1,3,3,3,3,1,answer,1
+test-18,v21,comparison,acoustics,speech,answerable,0.1666666667,0,0.5,1,1,0.5,0.5,0.25,1,1,,,0,0,0,0,0,0,,,,1.7665986,832,74,1,4,2,6,0,2,2,1,1,4,4,4,4,1,2,2,0,0,0,0,0,0,0,answer,0
+test-19,v21,fact,acoustics,speech,answerable,0,0,0,1,0,0,0,0,1,1,,,0,0,0,0,0,0,,,,1.4418358,888,59,1,4,2,6,0,3,0,0,0,4,4,4,4,0,3,0,0,0,0,0,0,0,0,retrieval,0 1 2
+test-19,fixed,fact,acoustics,speech,answerable,0.1428571429,0,0.6666666667,1,0.6666666667,0.3333333333,0.3333333333,0.25,1,1,,,0,0,0,0,0.3333333333,0.3333333333,0.3333333333,1,1,2.0054704,2027,139,0,5,,,0,3,2,1,1,4,4,4,4,1,3,2,1,1,3,3,3,3,1,retrieval,0 1
+test-20,fixed,unanswerable,acoustics,speech,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,0,1,1,1.3286651,940,46,0,5,,,0,0,0,0,0,2,2,2,2,0,0,0,0,0,1,1,1,1,0,refusal,
+test-20,v21,unanswerable,acoustics,speech,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,4.5534363,1086,197,1,4,2,8,0,0,0,0,0,4,4,4,4,0,0,0,0,0,0,0,0,0,0,refusal,
+test-21,v21,survey,scientific_computing,pde,answerable,0.125,0,0.6666666667,1,0.6666666667,0.6666666667,0,0,1,1,,,0,0,0,0,0,0,,,,4.3481124,1166,187,1,4,2,6,0,3,2,2,0,4,4,4,4,0,3,2,0,0,0,0,0,0,0,retrieval,0 1 2
+test-21,fixed,survey,scientific_computing,pde,answerable,0.5,0.3333333333,0.6666666667,1,0.6666666667,1,0.3333333333,0.25,1,1,,,0,0,0,0,1,0.3333333333,0.25,1,1,1.3700928,1873,113,0,5,,,0,3,2,3,1,4,4,4,4,1,3,2,3,1,4,4,4,4,1,retrieval,0 1
+test-22,fixed,numeric,scientific_computing,pde,answerable,1,1,1,1,1,1,1,0.6666666667,1,1,,,1,0,1,1,0,0,,,,1.2746895,1466,60,0,5,,,0,4,4,4,4,3,3,3,3,2,4,4,0,0,0,0,0,0,0,,
+test-22,v21,numeric,scientific_computing,pde,answerable,1,1,1,1,1,1,1,0.6666666667,1,1,,,1,0,1,1,0,0,,,,1.4525431,394,59,1,3,1,4,0,4,4,4,4,3,3,3,3,2,4,4,0,0,0,0,0,0,0,,
+test-23,v21,comparison,scientific_computing,pde,answerable,0.5,0.3333333333,0.3333333333,1,0.3333333333,0.3333333333,0,0,1,1,,,0,0,0,0,0,0,0,1,1,1.1887491,401,51,0,2,1,3,0,3,1,1,0,3,3,3,4,0,3,1,0,0,1,1,1,2,0,retrieval,0 1 2
+test-23,fixed,comparison,scientific_computing,pde,answerable,1,0.3333333333,0.3333333333,1,0.3333333333,0.3333333333,0.3333333333,0.25,1,1,,,0,0,1,0,0.3333333333,0.3333333333,0.3333333333,1,1,1.4014661,1409,85,0,5,,,0,3,1,1,1,4,4,4,4,1,3,1,1,1,3,3,3,3,1,retrieval,0 1
+test-24,fixed,conflict,scientific_computing,pde,answerable,1,0.5,0.5,1,0.5,0.5,0.5,0.5,0.6666666667,0.6666666667,,0,0,0,1,0,0,0,,,,1.2023139,1052,39,0,5,,,0,2,1,1,1,3,2,2,2,1,2,1,0,0,0,0,0,0,0,retrieval,0
+test-24,v21,conflict,scientific_computing,pde,answerable,1,0.5,0.5,1,0.5,0.5,0,0,0.8,1,,0,0,0,1,0,0,0,,,,4.839865,1127,217,1,4,2,8,0,2,1,1,0,5,4,5,9,0,2,1,0,0,0,0,0,0,0,retrieval,0 1
+test-25,v21,comparison,machine_learning,gnn,answerable,0.3333333333,0.5,1,1,1,0,0,0,1,1,,,0,0,0,0,0,0,,,,2.1415139,764,94,1,4,2,5,0,2,2,0,0,3,3,3,3,0,2,2,0,0,0,0,0,0,0,answer,0 1
+test-25,fixed,comparison,machine_learning,gnn,answerable,1,0.5,1,1,1,1,1,0.5,1,1,,,1,0,1,1,1,1,0.6666666667,1,1,1.3835327,1713,103,0,5,,,0,2,2,2,2,4,4,4,4,2,2,2,2,2,3,3,3,3,2,,
+test-26,fixed,survey,machine_learning,gnn,answerable,0.5,1,1,1,1,0.3333333333,0.3333333333,0.25,1,1,,,0,0,0,0,0,0,0,1,1,1.1646946,1599,81,0,5,,,0,3,3,1,1,4,4,4,4,1,3,3,0,0,3,3,3,3,0,answer,0 2
+test-26,v21,survey,machine_learning,gnn,answerable,0.3333333333,0.3333333333,0.3333333333,1,0.6666666667,0.3333333333,0,0,1,1,,,0,0,0,0,0,0,,,,2.3963374,1002,104,1,4,2,6,0,3,2,1,0,4,4,4,4,0,3,2,0,0,0,0,0,0,0,retrieval,0 1 2
+test-27,v21,fact,machine_learning,gnn,answerable,0.07142857143,0,0,1,0.5,0,0,0,1,1,,,0,0,0,0,0,0,,,,2.6545112,862,109,1,4,2,6,0,2,1,0,0,4,4,4,4,0,2,1,0,0,0,0,0,0,0,retrieval,0 1
+test-27,fixed,fact,machine_learning,gnn,answerable,0.09090909091,0,0,1,0.5,0.5,0.5,0.5,1,1,,,0,0,0,0,0.5,0.5,0.5,1,1,1.1001682,1064,44,0,5,,,0,2,1,1,1,2,2,2,2,1,2,1,1,1,2,2,2,2,1,retrieval,0
+test-28,fixed,unanswerable,machine_learning,gnn,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,0,1,1,1.2446968,1496,45,0,5,,,0,0,0,0,0,2,2,2,2,0,0,0,0,0,2,2,2,2,0,refusal,
+test-28,v21,unanswerable,machine_learning,gnn,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,3.2777482,1065,138,1,4,2,8,0,0,0,0,0,5,5,5,5,0,0,0,0,0,0,0,0,0,0,refusal,
+test-29,v21,survey,natural_language_processing,summary,answerable,1,0.3333333333,0.6666666667,1,1,0.6666666667,0.6666666667,0.3333333333,1,1,,,0,0,1,0,0,0,,,,3.7789954,1209,169,1,4,2,9,0,3,3,2,2,6,6,6,6,2,3,3,0,0,0,0,0,0,0,answer,2
+test-29,fixed,survey,natural_language_processing,summary,answerable,1,0.3333333333,0.6666666667,1,0.6666666667,0.6666666667,0.6666666667,0.5,1,1,,,0,0,1,0,0,0,,,,1.4080312,1592,116,0,5,,,0,3,2,2,2,4,4,4,4,2,3,2,0,0,0,0,0,0,0,retrieval,2
+test-30,fixed,comparison,natural_language_processing,summary,answerable,0.3333333333,0.5,1,1,1,0,0,,,,,,0,1,0,0,0,0,,,,0.5157312,579,4,0,4,,,0,4,4,0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0,abstention,0 1 2 3
+test-30,v21,comparison,natural_language_processing,summary,answerable,1,0.5,0.5,1,1,0.5,0.5,0.08333333333,1,1,,,0,0,1,0,0,0,0,1,1,1.1128058,494,50,0,2,1,7,0,4,4,2,2,7,7,7,12,1,4,4,0,0,1,1,1,6,0,answer,0 1
+test-31,v21,conflict,natural_language_processing,summary,answerable,0.1428571429,0,1,1,1,1,1,0.375,1,1,,0,0,0,0,0,0.5,0.5,0.25,1,1,1.4018224,481,63,0,2,1,5,0,2,2,2,2,5,5,5,8,3,2,2,1,1,1,1,1,4,1,conflict,
+test-31,fixed,conflict,natural_language_processing,summary,answerable,1,1,1,1,1,1,1,0.5,1,1,,0,0,0,1,0,0.5,0,0,1,1,1.5982608,1562,128,0,5,,,0,2,2,2,2,4,4,4,4,2,2,2,1,0,1,1,1,1,0,conflict,
+test-32,fixed,unanswerable,natural_language_processing,summary,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,1.2487395,1139,64,0,5,,,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0,0,refusal,
+test-32,v21,unanswerable,natural_language_processing,summary,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,0.9747605,721,38,1,4,2,5,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0,0,refusal,
+test-33,v21,numeric,natural_language_processing,translation,answerable,1,0.5,0.5,1,0.5,0.5,0.5,0.2,1,1,,,0,0,1,0,0.5,0.5,0.1666666667,1,1,2.3575782,1079,99,1,4,2,6,0,2,1,1,1,5,5,5,10,2,2,1,1,1,1,1,1,6,1,retrieval,0
+test-33,fixed,numeric,natural_language_processing,translation,answerable,1,1,1,1,1,0.5,0.5,0.25,1,1,,,0,0,1,0,0.5,0.5,0.25,1,1,1.9162496,1790,141,0,5,,,0,2,2,1,1,4,4,4,4,1,2,2,1,1,4,4,4,4,1,answer,0
+test-34,fixed,comparison,natural_language_processing,translation,answerable,1,1,1,1,1,0.5,0.5,0.25,1,1,,,0,0,1,0,0.5,0.5,0.3333333333,1,1,1.2424405,1266,82,0,5,,,0,2,2,1,1,4,4,4,4,1,2,2,1,1,3,3,3,3,1,answer,1
+test-34,v21,comparison,natural_language_processing,translation,answerable,1,1,1,1,1,0.5,0.5,0.3333333333,1,1,,,0,0,1,0,0,0,,,,2.2421652,744,96,1,4,2,5,0,2,2,1,1,3,3,3,3,1,2,2,0,0,0,0,0,0,0,answer,0
+test-35,v21,conflict,natural_language_processing,translation,answerable,0.5,0.5,0.5,1,1,1,1,0.2727272727,1,1,,1,1,0,0,1,0,0,,,,4.4991928,1007,197,1,4,2,8,0,2,2,2,2,6,6,6,11,3,2,2,0,0,0,0,0,0,0,,
+test-35,fixed,conflict,natural_language_processing,translation,answerable,0.5,0.5,0.5,1,1,1,1,0.5,0.8,0.8,,1,1,0,0,1,0.5,0.5,0.5,1,1,1.2936452,1229,89,0,5,,,0,2,2,2,2,5,4,4,4,2,2,2,1,1,2,2,2,2,1,,
+test-36,fixed,fact,natural_language_processing,translation,answerable,0.5,0.5,0.5,1,0.5,0.5,0.5,0.25,1,1,,,0,0,0,0,0.5,0.5,0.3333333333,1,1,1.2463085,1325,121,0,5,,,0,2,1,1,1,4,4,4,4,1,2,1,1,1,3,3,3,3,1,retrieval,0
+test-36,v21,fact,natural_language_processing,translation,answerable,1,0.5,0.5,1,0.5,0,0,0,1,1,,,0,0,1,0,0,0,0,1,1,0.7237992,369,31,0,2,1,5,0,2,1,0,0,5,5,5,8,0,2,1,0,0,1,1,1,4,0,retrieval,0 1
+test-37,v21,survey,natural_language_processing,retrieval,answerable,1,0.6666666667,1,1,1,0.6666666667,0.6666666667,0.3333333333,1,1,,,0,0,1,0,0,0,,,,4.3412779,1270,191,1,4,2,9,0,3,3,2,2,6,6,6,6,2,3,3,0,0,0,0,0,0,0,answer,1
+test-37,fixed,survey,natural_language_processing,retrieval,answerable,1,0.6666666667,0.6666666667,1,0.6666666667,0.3333333333,0.3333333333,0.5,1,1,,,0,0,1,0,0.3333333333,0.3333333333,0.5,1,1,1.0396226,1220,43,0,5,,,0,3,2,1,1,2,2,2,2,1,3,2,1,1,2,2,2,2,1,retrieval,1 2
+test-38,fixed,numeric,natural_language_processing,retrieval,answerable,1,1,1,1,1,0,0,,,,,,0,1,1,0,0,0,,,,0.4606017,961,6,0,4,,,0,3,3,0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,abstention,0 1 2
+test-38,v21,numeric,natural_language_processing,retrieval,answerable,1,0.6666666667,0.6666666667,0.5,0.6666666667,0.6666666667,0.6666666667,0.3333333333,0.75,1,,,0,0,1,0,0.6666666667,0.6666666667,0.3333333333,0,1,1.316204,397,54,0,2,1,4,0,3,2,2,2,4,3,4,6,2,3,2,2,2,1,0,1,3,1,retrieval,2
+test-39,v21,fact,natural_language_processing,retrieval,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0,0,,,,1.4008496,952,56,1,4,2,6,0,2,2,2,2,4,4,4,4,2,2,2,0,0,0,0,0,0,0,,
+test-39,fixed,fact,natural_language_processing,retrieval,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0.5,0.5,0.3333333333,1,1,1.2126209,1537,92,0,5,,,0,2,2,2,2,4,4,4,4,2,2,2,1,1,3,3,3,3,1,,
+test-40,fixed,conflict,natural_language_processing,retrieval,answerable,1,1,1,1,1,0.5,0.5,0.3333333333,1,1,,0,0,0,1,0,0.5,0.5,0.5,1,1,1.1421933,1037,77,0,5,,,0,2,2,1,1,3,3,3,3,1,2,2,1,1,2,2,2,2,1,answer,0
+test-40,v21,conflict,natural_language_processing,retrieval,answerable,1,0.5,0.5,1,1,0,0,0,1,1,,0,0,0,1,0,0,0,,,,2.8231625,889,124,1,4,2,6,0,2,2,0,0,4,4,4,10,0,2,2,0,0,0,0,0,0,0,answer,0 1
+test-41,v21,comparison,natural_language_processing,grammar,answerable,1,0.6666666667,0.6666666667,1,0.6666666667,0.6666666667,0.6666666667,0.25,1,1,,,0,0,1,0,0.6666666667,0.6666666667,0.25,1,1,0.8728942,403,39,0,2,1,5,0,3,2,2,2,5,5,5,8,2,3,2,2,2,1,1,1,4,1,retrieval,2
+test-41,fixed,comparison,natural_language_processing,grammar,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0.6666666667,0.6666666667,0.3333333333,1,1,1.2165497,1727,97,0,5,,,0,3,3,3,3,4,4,4,4,2,3,3,2,2,3,3,3,3,1,,
+test-42,fixed,fact,natural_language_processing,grammar,answerable,1,1,1,1,1,0,0,,,,,,0,1,1,0,0,0,,,,0.4245562,0,,0,2,,,0,3,3,0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,abstention,0 1 2
+test-42,v21,fact,natural_language_processing,grammar,answerable,0.3333333333,1,1,1,1,1,1,0.5714285714,1,1,,,1,0,0,1,1,1,0.5,1,1,2.3990656,928,106,1,4,2,5,0,3,3,3,3,4,4,4,7,4,3,3,3,3,1,1,1,4,2,,
+test-43,v21,survey,natural_language_processing,grammar,answerable,0.1666666667,0,0.3333333333,1,0.3333333333,0.6666666667,0.3333333333,0.1666666667,1,1,,,0,0,0,0,0.6666666667,0.3333333333,0.1666666667,1,1,1.2772407,509,57,0,2,1,7,0,3,1,2,1,7,7,7,12,2,3,1,2,1,1,1,1,6,1,retrieval,0 2
+test-43,fixed,survey,natural_language_processing,grammar,answerable,1,0.3333333333,0.6666666667,1,0.6666666667,0.3333333333,0.3333333333,0.25,0.75,1,,,0,0,1,0,0.3333333333,0.3333333333,0.5,0.5,1,1.2668721,1500,96,0,5,,,0,3,2,1,1,4,3,4,4,1,3,2,1,1,2,1,2,2,1,retrieval,0 2
+test-44,fixed,unanswerable,natural_language_processing,grammar,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.4665384,755,4,0,4,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-44,v21,unanswerable,natural_language_processing,grammar,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,1.3157666,797,52,1,4,2,5,0,0,0,0,0,3,3,3,3,0,0,0,0,0,0,0,0,0,0,refusal,
+test-45,v21,survey,systems_databases,database,answerable,0.25,0.3333333333,0.6666666667,1,0.6666666667,0.6666666667,0.6666666667,0.3333333333,1,1,,,0,0,0,0,0,0,,,,4.940343,1257,222,1,4,2,10,0,3,2,2,2,6,6,6,6,2,3,2,0,0,0,0,0,0,0,retrieval,0
+test-45,fixed,survey,systems_databases,database,answerable,0.3333333333,0.6666666667,0.6666666667,1,0.6666666667,0.6666666667,0.6666666667,0.5,1,1,,,0,0,0,0,0.6666666667,0.6666666667,0.5,1,1,1.5010577,1708,111,0,5,,,0,3,2,2,2,4,4,4,4,2,3,2,2,2,4,4,4,4,2,retrieval,0
+test-46,fixed,comparison,systems_databases,database,answerable,0.1666666667,0,1,1,1,0.5,0.5,0.25,0.75,1,,,0,0,0,0,0.5,0.5,0.25,0.75,1,1.2688026,1473,105,0,5,,,0,2,2,1,1,4,3,4,4,1,2,2,1,1,4,3,4,4,1,answer,1
+test-46,v21,comparison,systems_databases,database,answerable,0.2,0.5,0.5,1,1,0.5,0.5,0.125,1,1,,,0,0,0,0,0,0,0,1,1,0.7972853,402,33,0,2,1,5,0,2,2,1,1,5,5,5,8,1,2,2,0,0,1,1,1,4,0,answer,1
+test-47,v21,numeric,systems_databases,database,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0,0,,,,2.81159,1066,123,1,4,2,6,0,4,4,4,4,4,4,4,4,2,4,4,0,0,0,0,0,0,0,,
+test-47,fixed,numeric,systems_databases,database,answerable,1,1,1,1,1,1,1,0.5,1,1,,,1,0,1,1,0.25,0,0,1,1,1.7862312,1640,127,0,5,,,0,4,4,4,4,4,4,4,4,2,4,4,1,0,2,2,2,2,0,,
+test-48,fixed,unanswerable,systems_databases,database,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.35664,0,,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-48,v21,unanswerable,systems_databases,database,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.1032419,0,,1,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-49,v21,survey,systems_databases,storage,answerable,0.5,0.6666666667,1,1,1,0.3333333333,0.3333333333,0.1666666667,1,1,,,0,0,0,0,0,0,,,,3.1506434,1351,138,1,4,2,8,0,3,3,1,1,6,6,6,6,1,3,3,0,0,0,0,0,0,0,answer,0 1
+test-49,fixed,survey,systems_databases,storage,answerable,0.3333333333,0.6666666667,1,1,1,0,0,0,1,1,,,0,0,0,0,0,0,0,1,1,1.7240871,1875,135,0,5,,,0,3,3,0,0,4,4,4,4,0,3,3,0,0,3,3,3,3,0,answer,0 1 2
+test-50,fixed,fact,systems_databases,storage,answerable,1,1,1,1,1,1,0.5,0.25,1,1,,,0,0,1,0,0,0,0,1,1,1.3887108,1552,121,0,5,,,0,2,2,2,1,4,4,4,4,1,2,2,0,0,1,1,1,1,0,citation,0
+test-50,v21,fact,systems_databases,storage,answerable,0.5,1,1,1,1,1,0.5,0.25,1,1,,,0,0,0,0,0,0,,,,1.5808502,862,62,1,4,2,6,0,2,2,2,1,4,4,4,4,1,2,2,0,0,0,0,0,0,0,citation,0
+test-51,v21,conflict,systems_databases,storage,answerable,0.5,0.5,0.5,1,1,0.5,0.5,0.125,0.8,1,,0,0,0,0,0,0,0,0,0,1,2.1617932,458,98,0,2,1,5,0,2,2,1,1,5,4,5,8,1,2,2,0,0,1,0,1,4,0,answer,1
+test-51,fixed,conflict,systems_databases,storage,answerable,1,0.5,0.5,1,1,0,0,0,0.8,0.8,,0,0,0,1,0,0,0,0,1,1,1.2863621,1672,88,0,5,,,0,2,2,0,0,5,4,4,4,0,2,2,0,0,4,4,4,4,0,answer,0 1
+test-52,fixed,unanswerable,systems_databases,storage,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,0,1,1,1.0417138,1012,49,0,5,,,0,0,0,0,0,2,2,2,2,0,0,0,0,0,2,2,2,2,0,refusal,
+test-52,v21,unanswerable,systems_databases,storage,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,1.4432075,710,58,1,4,2,8,0,0,0,0,0,4,4,4,4,0,0,0,0,0,0,0,0,0,0,refusal,
+test-53,v21,survey,systems_databases,parallel,answerable,0.5,0.5,1,1,1,0.75,0.75,0.4,1,1,,,0,0,0,0,0,0,,,,3.6676011,1345,164,1,4,2,7,0,4,4,3,3,5,5,5,5,2,4,4,0,0,0,0,0,0,0,answer,0
+test-53,fixed,survey,systems_databases,parallel,answerable,1,0.5,0.5,1,0.75,0.5,0.5,0.5,1,1,,,0,0,1,0,0.5,0.5,0.5,1,1,1.2618134,1879,98,0,5,,,0,4,3,2,2,4,4,4,4,2,4,3,2,2,4,4,4,4,2,retrieval,0 1
+test-54,fixed,fact,systems_databases,parallel,answerable,1,0.6666666667,1,1,1,0.6666666667,0.6666666667,0.5,1,1,,,0,0,1,0,0.6666666667,0.6666666667,0.5,1,1,1.7381197,1231,97,0,5,,,0,3,3,2,2,2,2,2,2,1,3,3,2,2,2,2,2,2,1,answer,0
+test-54,v21,fact,systems_databases,parallel,answerable,1,0.6666666667,1,1,1,0.6666666667,0.6666666667,0.25,1,1,,,0,0,1,0,0.6666666667,0.6666666667,0.25,1,1,1.2107818,408,54,0,2,1,5,0,3,3,2,2,5,5,5,8,2,3,3,2,2,1,1,1,4,1,answer,0
+test-55,v21,comparison,systems_databases,parallel,answerable,0.5,1,1,1,1,0,0,0,1,1,,,0,0,0,0,0,0,0,1,1,1.510869,495,67,0,2,1,4,0,2,2,0,0,4,4,4,6,0,2,2,0,0,1,1,1,3,0,answer,0 1
+test-55,fixed,comparison,systems_databases,parallel,answerable,1,0.5,1,1,1,0.5,0.5,0.25,1,1,,,0,0,1,0,0.5,0.5,0.25,1,1,1.2916397,1493,108,0,5,,,0,2,2,1,1,4,4,4,4,1,2,2,1,1,4,4,4,4,1,answer,0
+test-56,fixed,unanswerable,systems_databases,parallel,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.4862388,809,4,0,4,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-56,v21,unanswerable,systems_databases,parallel,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,0.213344,706,4,1,4,2,7,0,0,0,0,0,3,3,3,3,0,0,0,0,0,0,0,0,0,0,refusal,
+test-57,v21,numeric,astronomy,astronomy,answerable,0.25,0.5,0.5,1,0.5,0.5,0,0,1,1,,,0,0,0,0,0,0,,,,2.0456396,1200,82,1,4,2,8,0,2,1,1,0,3,3,3,3,0,2,1,0,0,0,0,0,0,0,retrieval,0 1
+test-57,fixed,numeric,astronomy,astronomy,answerable,1,0.5,0.5,1,0.5,0,0,0,1,1,,,0,0,1,0,0,0,0,1,1,1.2670166,1352,69,0,5,,,0,2,1,0,0,2,2,2,2,0,2,1,0,0,1,1,1,1,0,retrieval,0 1
+test-58,fixed,comparison,astronomy,astronomy,answerable,1,1,1,1,1,0,0,0,1,1,,,0,0,1,0,0,0,0,1,1,1.3031045,1156,74,0,5,,,0,2,2,0,0,3,3,3,3,0,2,2,0,0,2,2,2,2,0,answer,0 1
+test-58,v21,comparison,astronomy,astronomy,answerable,0.1666666667,0,1,1,1,0,0,0,1,1,,,0,0,0,0,0,0,0,1,1,1.2611889,561,52,0,2,1,3,0,2,2,0,0,3,3,3,6,0,2,2,0,0,1,1,1,4,0,answer,0 1
+test-59,v21,survey,astronomy,astronomy,answerable,1,0.6666666667,1,1,1,1,0.3333333333,0.1666666667,1,1,,,0,0,1,0,0,0,,,,4.689218,1405,208,1,4,2,9,0,3,3,3,1,6,6,6,6,1,3,3,0,0,0,0,0,0,0,citation,0 1
+test-59,fixed,survey,astronomy,astronomy,answerable,1,1,1,1,1,1,0.6666666667,0.5,1,1,,,0,0,1,0,1,0.6666666667,0.5,1,1,1.7307584,1702,123,0,5,,,0,3,3,3,2,4,4,4,4,2,3,3,3,2,4,4,4,4,2,citation,1
+test-60,fixed,unanswerable,astronomy,astronomy,unanswerable,,,,,,,,,,,1,,1,1,,,,,,,,0.4594312,892,4,0,4,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,
+test-60,v21,unanswerable,astronomy,astronomy,unanswerable,,,,,,,,0,1,1,0,,0,0,,,,,,,,3.6550827,1135,162,1,4,2,8,0,0,0,0,0,5,5,5,5,0,0,0,0,0,0,0,0,0,0,refusal,

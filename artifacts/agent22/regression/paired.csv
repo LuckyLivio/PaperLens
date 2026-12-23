@@ -1,0 +1,5 @@
+﻿left,right,metric,prefer,paired,mean_delta,wins,ties,losses,n_eff,p_two_sided,clusters,ci_low,ci_high
+fixed,v21,complete,higher,60,0.08333333333,8,49,3,11,0.2265625,15,-0.01666666667,0.1833333333
+fixed,v21,cited_recall,higher,50,0.08166666667,18,22,10,28,0.184933342,15,-0.03911564626,0.2035395408
+fixed,v21,model_cited_recall,higher,50,0.2366666667,26,20,4,30,5.947612226e-05,15,0.119047619,0.3401360544
+fixed,v21,target_precision,higher,51,0.1162288148,29,13,9,38,0.001658052526,15,0.06054461094,0.1721691261
