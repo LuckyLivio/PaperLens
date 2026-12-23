@@ -1,0 +1,351 @@
+{
+  "totals": {
+    "fixed": {
+      "n": 16,
+      "empty": 0,
+      "by_status": {
+        "supported": 53,
+        "partial": 6,
+        "insufficient": 1
+      },
+      "fully_supported_nonempty": 10,
+      "at_least_one_pertinent_supported": 12,
+      "pertinent_supported_per_question": 1.5,
+      "statements": 60,
+      "supported": 53,
+      "relevant": 26,
+      "both": 24
+    },
+    "v21": {
+      "n": 16,
+      "empty": 0,
+      "by_status": {
+        "supported": 82,
+        "partial": 3
+      },
+      "fully_supported_nonempty": 13,
+      "at_least_one_pertinent_supported": 14,
+      "pertinent_supported_per_question": 2.0625,
+      "statements": 85,
+      "supported": 82,
+      "relevant": 36,
+      "both": 33
+    }
+  },
+  "samples": [
+    {
+      "case": "sample-01",
+      "id": "heldout-15",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-02",
+      "id": "heldout-57",
+      "arm": "v21",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-03",
+      "id": "heldout-28",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-04",
+      "id": "heldout-43",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-05",
+      "id": "heldout-61",
+      "arm": "v21",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-06",
+      "id": "heldout-05",
+      "arm": "v21",
+      "statements": 5,
+      "supported": 5,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-07",
+      "id": "heldout-10",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 2,
+      "relevant": 3,
+      "both": 2
+    },
+    {
+      "case": "sample-08",
+      "id": "heldout-10",
+      "arm": "v21",
+      "statements": 5,
+      "supported": 5,
+      "relevant": 4,
+      "both": 4
+    },
+    {
+      "case": "sample-09",
+      "id": "heldout-47",
+      "arm": "v21",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-10",
+      "id": "heldout-20",
+      "arm": "v21",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-11",
+      "id": "heldout-61",
+      "arm": "fixed",
+      "statements": 2,
+      "supported": 2,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-12",
+      "id": "heldout-24",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 3,
+      "both": 3
+    },
+    {
+      "case": "sample-13",
+      "id": "heldout-33",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 4,
+      "both": 4
+    },
+    {
+      "case": "sample-14",
+      "id": "heldout-43",
+      "arm": "v21",
+      "statements": 5,
+      "supported": 4,
+      "relevant": 4,
+      "both": 3
+    },
+    {
+      "case": "sample-15",
+      "id": "heldout-66",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-16",
+      "id": "heldout-24",
+      "arm": "v21",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-17",
+      "id": "heldout-52",
+      "arm": "v21",
+      "statements": 5,
+      "supported": 5,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-18",
+      "id": "heldout-66",
+      "arm": "v21",
+      "statements": 5,
+      "supported": 5,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-19",
+      "id": "heldout-01",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-20",
+      "id": "heldout-70",
+      "arm": "v21",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-21",
+      "id": "heldout-70",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-22",
+      "id": "heldout-38",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-23",
+      "id": "heldout-05",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 4,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-24",
+      "id": "heldout-47",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-25",
+      "id": "heldout-38",
+      "arm": "v21",
+      "statements": 5,
+      "supported": 5,
+      "relevant": 1,
+      "both": 1
+    },
+    {
+      "case": "sample-26",
+      "id": "heldout-28",
+      "arm": "v21",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 2,
+      "both": 2
+    },
+    {
+      "case": "sample-27",
+      "id": "heldout-57",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-28",
+      "id": "heldout-01",
+      "arm": "v21",
+      "statements": 6,
+      "supported": 6,
+      "relevant": 4,
+      "both": 4
+    },
+    {
+      "case": "sample-29",
+      "id": "heldout-52",
+      "arm": "fixed",
+      "statements": 4,
+      "supported": 3,
+      "relevant": 0,
+      "both": 0
+    },
+    {
+      "case": "sample-30",
+      "id": "heldout-15",
+      "arm": "v21",
+      "statements": 7,
+      "supported": 6,
+      "relevant": 4,
+      "both": 3
+    },
+    {
+      "case": "sample-31",
+      "id": "heldout-33",
+      "arm": "v21",
+      "statements": 6,
+      "supported": 5,
+      "relevant": 5,
+      "both": 4
+    },
+    {
+      "case": "sample-32",
+      "id": "heldout-20",
+      "arm": "fixed",
+      "statements": 2,
+      "supported": 1,
+      "relevant": 2,
+      "both": 1
+    }
+  ],
+  "by_origin": {
+    "fixed-extract": {
+      "n": 11,
+      "supported": 11,
+      "both": 5
+    },
+    "fixed-model": {
+      "n": 49,
+      "supported": 42,
+      "both": 19,
+      "partial": 6,
+      "insufficient": 1
+    },
+    "v21-extract": {
+      "n": 82,
+      "supported": 82,
+      "both": 33
+    },
+    "v21-model": {
+      "n": 3,
+      "partial": 3,
+      "both": 0
+    }
+  },
+  "input_sha256": "9cc754adc7bdd8259b259944ef29d9d9df6e7522fedf8e4170ce2ba2086cffe9",
+  "review_sha256": "d1c5d61aaa4c9eb8bad62f4cdf4a362a58c81174faf49dad441132ce1172679d"
+}

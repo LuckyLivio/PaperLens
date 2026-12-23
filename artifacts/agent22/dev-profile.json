@@ -1,0 +1,2246 @@
+{
+  "task": "dev-01",
+  "dedicated_cache": "599f7aa10ecc4492b6f02ddd3d470729.sqlite3",
+  "matches": {
+    "cold": true,
+    "warm": true,
+    "reuse": true
+  },
+  "runs": {
+    "cold": {
+      "topic": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+      "evidence": [
+        {
+          "id": "a8b27bb61d266c0faec9a38f",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Large Language Models (LLMs) have achieved great success in solving difﬁcult tasks across many domains, but such success comes with a high computation cost, and inference latency. As developers and third parties customize these models, the need to provide efﬁcient inference has increased. Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation. However, these techniques either require labeled data, or are time-consuming as they require the compressed model to be retrained to regain accuracy. In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data. An evaluation on the GLUE and SQuAD benchmarks using BERTBASE and DistilBERT illustrates the effectiveness of the proposed approach. By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a 4% accuracy loss across all tasks considered.",
+          "page": 1,
+          "kind": "text",
+          "score": 0.6255967020988464,
+          "cosine": 0.7054079174995422,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 10.31834,
+          "source_rank": 2
+        },
+        {
+          "id": "fa37ee4d3201d839297e3000",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5285096764564514,
+          "cosine": 0.6078342199325562,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 10.00257,
+          "source_rank": 1
+        },
+        {
+          "id": "a85a225574e22a37345baac8",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.6210557818412781,
+          "cosine": 0.7009953260421753,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 8.57658,
+          "source_rank": 1
+        },
+        {
+          "id": "2de3723561b7e5a903dcddc3",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.567305326461792,
+          "cosine": 0.6472845077514648,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 7.69908,
+          "source_rank": 2
+        },
+        {
+          "id": "e3c2d8166bccb8aac242ea0b",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5861908197402954,
+          "cosine": 0.6660623550415039,
+          "slot_ids": [
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 7.94282,
+          "source_rank": 1
+        },
+        {
+          "id": "4e3340fd21a555077721c789",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.573445737361908,
+          "cosine": 0.6530638337135315,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 7.89103,
+          "source_rank": 2
+        },
+        {
+          "id": "4ab0033fd75eaf49399dbdd8",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Table 1. Comparison of the different structured pruning methods studied in this work. , and ✓show if a method has the speciﬁc feature or not. N/A means not applicable. To simplify notation, we show gradient-free with (!∇). Supervision-free indicates not using labeled data.",
+          "page": 4,
+          "kind": "text",
+          "score": 0.5285254120826721,
+          "cosine": 0.6084505319595337,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 7.68988,
+          "source_rank": 2
+        },
+        {
+          "id": "0c2362261c4262c0f71f0a7f",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "provement becomes more noticeable as we increase the target sparsity, with CHITA producing a pruned model with 67.18% accuracy compared to 65.66%, the second-best performance, and previous state-of-the-art.",
+          "page": 9,
+          "kind": "text",
+          "score": 0.5628480911254883,
+          "cosine": 0.6426550149917603,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 7.44027,
+          "source_rank": 1
+        },
+        {
+          "id": "6fd44ce041afcf551dc6cc06",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "A popular class of compression techniques overcomes this challenge by pruning or sparsifying the weights of pretrained networks.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5548744201660156,
+          "cosine": 0.6348261833190918,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 6.66471,
+          "source_rank": 1
+        },
+        {
+          "id": "7d096869a5b310b5362b085a",
+          "paper_id": "ma23b",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "We present Language-Image Value learning (LIV), a unified objective for vision-language representation and reward learning from action-free videos with text annotations.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.4051828980445862,
+          "cosine": 0.4835568964481354,
+          "slot_ids": [
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 4.06251,
+          "source_rank": 3
+        },
+        {
+          "id": "66b8e8e0adbbc8a816165a95",
+          "paper_id": "gadhikar23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Abstract Random masks define surprisingly effective sparse neural network models, as has been shown empirically. The resulting sparse networks can often compete with dense architectures and stateof-the-art lottery ticket pruning algorithms, even though they do not rely on computationally expensive prune-train iterations and can be drawn initially without significant computational overhead. We offer a theoretical explanation of how random masks can approximate arbitrary target networks if they are wider by a logarithmic factor in the inverse sparsity 1/ log(1/sparsity). This overparameterization factor is necessary at least for 3-layer random networks, which elucidates the observed degrading performance of random networks at higher sparsity. At moderate to high sparsity levels, however, our results imply that sparser networks are contained within random source networks so that any dense-to-sparse training scheme can be turned into a computationally more efficient sparse to sparse one by constraining the search to a fixed random mask. We demonstrate the feasibility of this approach in experiments for different pruning methods and propose particularly effective choices of initial layer-wise sparsity ratios of the random source network. As a special case, we show theoretically and experimentally that random source networks also contain strong lottery tickets. Our code is available at https://github.com/ RelationalML/sparse_to_sparse.",
+          "page": 1,
+          "kind": "text",
+          "score": 0.42039692401885986,
+          "cosine": 0.5003003478050232,
+          "slot_ids": [],
+          "fusion": 3.72742,
+          "source_rank": 4
+        },
+        {
+          "id": "7deab25d93f6f1477a4f7427",
+          "paper_id": "zaffran23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "▶Create a proper training set, a calibration set, and keep your test set, by randomly splitting your data set.",
+          "page": 13,
+          "kind": "text",
+          "score": 0.26312941312789917,
+          "cosine": 0.34291714429855347,
+          "slot_ids": [
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 3.76974,
+          "source_rank": 6
+        }
+      ],
+      "insights": [
+        {
+          "id": "01f2d7380765779b0ee7b367",
+          "origin": "extract",
+          "title": "定量结果 · Gradient-Free Structured Pruning with Unlabeled Data",
+          "scope": "Gradient-Free Structured Pruning with Unlabeled Data",
+          "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+          "reason": "改写未通过，保留已定位原句 · 引文的上限、下限或近似条件未保留",
+          "status": "supported",
+          "nli": null,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "nova23a"
+          ],
+          "evidence_ids": [
+            "4e3340fd21a555077721c789"
+          ],
+          "passages": [
+            "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered."
+          ],
+          "locator": true,
+          "fingerprint": "9c9d6cf0d406aeb198b8fbe7",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "atom_id": "6a3203b4564bf6d30c45adf7",
+          "usage": {
+            "input": 157,
+            "output": 30,
+            "batch_seconds": 0.7184
+          },
+          "draft": "Method: Using pre-trained model weights and unlabeled data; result: 40% FLOP reduction with <4% accuracy loss.",
+          "draft_verdict": {
+            "status": "insufficient",
+            "reason": "引文的上限、下限或近似条件未保留",
+            "nli": null
+          }
+        },
+        {
+          "id": "16e6b884e72de3b1734cafbb",
+          "origin": "model",
+          "title": "定量结果 · Fast as CHITA: Neural Network Pruning with Combinatorial O",
+          "scope": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+          "text": "MLPNet with 2% weight retention achieves 63% relative accuracy improvement over state-of-the-art models.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9963849782943726,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "benbaki23a"
+          ],
+          "evidence_ids": [
+            "fa37ee4d3201d839297e3000"
+          ],
+          "passages": [
+            "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art."
+          ],
+          "locator": true,
+          "fingerprint": "7e97cea15869d6e5156173f2",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "atom_id": "fb987f688a1f27a0c0681e4e",
+          "usage": {
+            "input": 133,
+            "output": 25,
+            "batch_seconds": 0.7184
+          }
+        },
+        {
+          "id": "febe9defb3e63a4ac2b3781d",
+          "origin": "model",
+          "title": "方法 · Gradient-Free Structured Pruning with Unlabeled Data",
+          "scope": "Gradient-Free Structured Pruning with Unlabeled Data",
+          "text": "Model compression techniques like pruning and distillation are used to reduce inference cost.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9973142743110657,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "nova23a"
+          ],
+          "evidence_ids": [
+            "a8b27bb61d266c0faec9a38f"
+          ],
+          "passages": [
+            "Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation."
+          ],
+          "locator": true,
+          "fingerprint": "7d91f94b00cd9b8d2316ae21",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "atom_id": "c7a4281f9e4b9fbb366a62c0",
+          "usage": {
+            "input": 118,
+            "output": 16,
+            "batch_seconds": 0.7184
+          }
+        },
+        {
+          "id": "a62d74eab89c3f940a6562f0",
+          "origin": "model",
+          "title": "实验条件 · Fast as CHITA: Neural Network Pruning with Combinatorial O",
+          "scope": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+          "text": "CHITA outperforms competing methods in sparsity-accuracy tradeoffs on a standard benchmark of pretrained models and datasets.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9973199963569641,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "benbaki23a"
+          ],
+          "evidence_ids": [
+            "a85a225574e22a37345baac8"
+          ],
+          "passages": [
+            "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods."
+          ],
+          "locator": true,
+          "fingerprint": "9889cf55b9ea48fe1ebf9e8e",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "atom_id": "25d9a0d14d2fc0a5fc86b6aa",
+          "usage": {
+            "input": 124,
+            "output": 25,
+            "batch_seconds": 0.7184
+          }
+        }
+      ],
+      "budget": {
+        "calls": 5,
+        "max_calls": 64,
+        "tokens": 1557,
+        "max_tokens": 12288,
+        "retries": 0,
+        "elapsed": 11.705349300002126,
+        "completion_tokens": 106
+      },
+      "warnings": [],
+      "slot_plan": {
+        "question": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+        "search": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+        "slots": [
+          {
+            "id": "b5cc8410082593b829139e0a",
+            "query": "CHITA figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "f2202bde0e9f37e89eb9b819",
+            "query": "MLPNet figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "3705548eb112294ae3fd1ff5",
+            "query": "FLOP figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "5eb59e14a10241359bd08cd4",
+            "query": "What figures characterize CHITA on MLPNet"
+          },
+          {
+            "id": "32fdbd8165c38ccfdd4909e2",
+            "query": "gradient-free structured pruning on language models"
+          },
+          {
+            "id": "567448e0095cde82c3d3fffd",
+            "query": "Keep weight retention"
+          }
+        ],
+        "entities": [
+          "CHITA",
+          "MLPNet",
+          "FLOP"
+        ],
+        "numeric": true,
+        "scopes": [],
+        "units": [],
+        "conditions": [],
+        "challenge": false,
+        "refocus": true
+      },
+      "phase": {
+        "ledger": [
+          {
+            "id": "6a3203b4564bf6d30c45adf7",
+            "paper_id": "nova23a",
+            "evidence_id": "4e3340fd21a555077721c789",
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "premise": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "32fdbd8165c38ccfdd4909e2",
+              "567448e0095cde82c3d3fffd"
+            ],
+            "value_hit": true,
+            "contribution": false,
+            "weight": 8.82444,
+            "relevance": 3.0,
+            "order": 0,
+            "fallback": false
+          },
+          {
+            "id": "fb987f688a1f27a0c0681e4e",
+            "paper_id": "benbaki23a",
+            "evidence_id": "fa37ee4d3201d839297e3000",
+            "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+            "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "5eb59e14a10241359bd08cd4",
+              "567448e0095cde82c3d3fffd"
+            ],
+            "value_hit": true,
+            "contribution": true,
+            "weight": 8.54,
+            "relevance": 6.188,
+            "order": 0,
+            "fallback": false
+          },
+          {
+            "id": "c7a4281f9e4b9fbb366a62c0",
+            "paper_id": "nova23a",
+            "evidence_id": "a8b27bb61d266c0faec9a38f",
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "premise": "Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "32fdbd8165c38ccfdd4909e2"
+            ],
+            "value_hit": false,
+            "contribution": false,
+            "weight": 6.12,
+            "relevance": 1.188,
+            "order": 1,
+            "fallback": false
+          },
+          {
+            "id": "25d9a0d14d2fc0a5fc86b6aa",
+            "paper_id": "benbaki23a",
+            "evidence_id": "a85a225574e22a37345baac8",
+            "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+            "premise": "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "5eb59e14a10241359bd08cd4",
+              "32fdbd8165c38ccfdd4909e2"
+            ],
+            "value_hit": false,
+            "contribution": false,
+            "weight": 5.18667,
+            "relevance": 4.938,
+            "order": 1,
+            "fallback": false
+          }
+        ],
+        "picks": [
+          {
+            "digest": "2ad883b60a91e7aaa649476f",
+            "paper_id": "nova23a",
+            "ids": [
+              "6a3203b4564bf6d30c45adf7",
+              "c7a4281f9e4b9fbb366a62c0",
+              "4516c670d8d93042e0678ba6",
+              "d5bb027db7dc81cf75dce1c2",
+              "42f9fec30b707e253aa6169c",
+              "635b31b4ab5017ea32df62c8"
+            ],
+            "reused": false,
+            "index": [
+              0,
+              1
+            ],
+            "usage": {
+              "input": 369,
+              "output": 4,
+              "batch_seconds": 2.6019
+            },
+            "raw": "1,2"
+          },
+          {
+            "digest": "5ccd3f63d7a929ff87b3fbd3",
+            "paper_id": "benbaki23a",
+            "ids": [
+              "fb987f688a1f27a0c0681e4e",
+              "25d9a0d14d2fc0a5fc86b6aa",
+              "a362e6aa342c9235d170ee75",
+              "8033382c36db5a5f93fe22de"
+            ],
+            "reused": false,
+            "index": [
+              0,
+              1
+            ],
+            "usage": {
+              "input": 322,
+              "output": 4,
+              "batch_seconds": 2.6019
+            },
+            "raw": "1,2"
+          },
+          {
+            "digest": "e4da3e4a845f4e0b2a8e91a4",
+            "paper_id": "ma23b",
+            "ids": [
+              "03e6aa4ffaf216235171e859"
+            ],
+            "reused": false,
+            "index": [],
+            "usage": {
+              "input": 228,
+              "output": 2,
+              "batch_seconds": 2.6019
+            },
+            "raw": "0"
+          }
+        ],
+        "warnings": [],
+        "missing": []
+      },
+      "coverage": {
+        "missing": [],
+        "open": [],
+        "covered": 6,
+        "total": 6,
+        "supported": 4,
+        "sources": 2,
+        "evidence": [
+          "4e3340fd21a555077721c789",
+          "fa37ee4d3201d839297e3000",
+          "a8b27bb61d266c0faec9a38f",
+          "a85a225574e22a37345baac8"
+        ],
+        "model": 3
+      },
+      "rounds": [
+        {
+          "covered": 6,
+          "slots": 6,
+          "gaps": [],
+          "uncovered": [],
+          "claims": [
+            {
+              "id": "01f2d7380765779b0ee7b367",
+              "evidence_ids": [
+                "4e3340fd21a555077721c789"
+              ],
+              "digest": "b2ab746457934e391b03f70b",
+              "status": "supported"
+            },
+            {
+              "id": "16e6b884e72de3b1734cafbb",
+              "evidence_ids": [
+                "fa37ee4d3201d839297e3000"
+              ],
+              "digest": "8a4636870bcd195d52842091",
+              "status": "supported"
+            },
+            {
+              "id": "febe9defb3e63a4ac2b3781d",
+              "evidence_ids": [
+                "a8b27bb61d266c0faec9a38f"
+              ],
+              "digest": "d43903259cf1cc3d2309e2e8",
+              "status": "supported"
+            },
+            {
+              "id": "a62d74eab89c3f940a6562f0",
+              "evidence_ids": [
+                "a85a225574e22a37345baac8"
+              ],
+              "digest": "d74e6a43a46658c0ec8a4c72",
+              "status": "supported"
+            }
+          ],
+          "tokens": 1557,
+          "calls": 5
+        }
+      ],
+      "chosen_pointers": [
+        {
+          "digest": "2ad883b60a91e7aaa649476f",
+          "paper_id": "nova23a",
+          "ids": [
+            "6a3203b4564bf6d30c45adf7",
+            "c7a4281f9e4b9fbb366a62c0",
+            "4516c670d8d93042e0678ba6",
+            "d5bb027db7dc81cf75dce1c2",
+            "42f9fec30b707e253aa6169c",
+            "635b31b4ab5017ea32df62c8"
+          ],
+          "reused": false,
+          "index": [
+            0,
+            1
+          ],
+          "usage": {
+            "input": 369,
+            "output": 4,
+            "batch_seconds": 2.6019
+          },
+          "raw": "1,2"
+        },
+        {
+          "digest": "5ccd3f63d7a929ff87b3fbd3",
+          "paper_id": "benbaki23a",
+          "ids": [
+            "fb987f688a1f27a0c0681e4e",
+            "25d9a0d14d2fc0a5fc86b6aa",
+            "a362e6aa342c9235d170ee75",
+            "8033382c36db5a5f93fe22de"
+          ],
+          "reused": false,
+          "index": [
+            0,
+            1
+          ],
+          "usage": {
+            "input": 322,
+            "output": 4,
+            "batch_seconds": 2.6019
+          },
+          "raw": "1,2"
+        },
+        {
+          "digest": "e4da3e4a845f4e0b2a8e91a4",
+          "paper_id": "ma23b",
+          "ids": [
+            "03e6aa4ffaf216235171e859"
+          ],
+          "reused": false,
+          "index": [],
+          "usage": {
+            "input": 228,
+            "output": 2,
+            "batch_seconds": 2.6019
+          },
+          "raw": "0"
+        }
+      ],
+      "local_name": "Qwen3-1.7B",
+      "method": "fixed",
+      "events": [
+        {
+          "node": "planner",
+          "ms": 3.069,
+          "tokens": 0,
+          "detail": "deterministic · 6 项 · paperrank · 6 个事实检索项"
+        },
+        {
+          "node": "retrieval",
+          "ms": 0.003,
+          "tokens": 0,
+          "detail": "仅使用项目内 9 篇文献"
+        },
+        {
+          "node": "evidence_agent",
+          "ms": 7544.368,
+          "tokens": 0,
+          "detail": "全库检索 · 新增 12 条 · 逐项候选 12 条"
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 2683.117,
+          "tokens": 929,
+          "detail": "绑定原文 · 4 条独立事实 · 已复用 0 组选择"
+        },
+        {
+          "node": "writing",
+          "ms": 718.917,
+          "tokens": 628,
+          "detail": "逐事实写作 · 更新 4 条 · 复用 0 条"
+        },
+        {
+          "node": "verification",
+          "ms": 755.864,
+          "tokens": 0,
+          "detail": "已核验 4 条 · 问题词覆盖 6/6 项 · 模型归纳 3 条"
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.003,
+          "tokens": 0,
+          "detail": "停止 · 无待补检索项"
+        },
+        {
+          "node": "visualization",
+          "ms": 0.009,
+          "tokens": 0,
+          "detail": "完成"
+        }
+      ],
+      "seconds": 11.714389400000073,
+      "including_encoder_setup": 13.109720700000253
+    },
+    "warm": {
+      "topic": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+      "evidence": [
+        {
+          "id": "a8b27bb61d266c0faec9a38f",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Large Language Models (LLMs) have achieved great success in solving difﬁcult tasks across many domains, but such success comes with a high computation cost, and inference latency. As developers and third parties customize these models, the need to provide efﬁcient inference has increased. Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation. However, these techniques either require labeled data, or are time-consuming as they require the compressed model to be retrained to regain accuracy. In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data. An evaluation on the GLUE and SQuAD benchmarks using BERTBASE and DistilBERT illustrates the effectiveness of the proposed approach. By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a 4% accuracy loss across all tasks considered.",
+          "page": 1,
+          "kind": "text",
+          "score": 0.6255967020988464,
+          "cosine": 0.7054079174995422,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 10.31834,
+          "source_rank": 2
+        },
+        {
+          "id": "fa37ee4d3201d839297e3000",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5285096764564514,
+          "cosine": 0.6078342199325562,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 10.00257,
+          "source_rank": 1
+        },
+        {
+          "id": "a85a225574e22a37345baac8",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.6210557818412781,
+          "cosine": 0.7009953260421753,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 8.57658,
+          "source_rank": 1
+        },
+        {
+          "id": "2de3723561b7e5a903dcddc3",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.567305326461792,
+          "cosine": 0.6472845077514648,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 7.69908,
+          "source_rank": 2
+        },
+        {
+          "id": "e3c2d8166bccb8aac242ea0b",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5861908197402954,
+          "cosine": 0.6660623550415039,
+          "slot_ids": [
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 7.94282,
+          "source_rank": 1
+        },
+        {
+          "id": "4e3340fd21a555077721c789",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.573445737361908,
+          "cosine": 0.6530638337135315,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 7.89103,
+          "source_rank": 2
+        },
+        {
+          "id": "4ab0033fd75eaf49399dbdd8",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Table 1. Comparison of the different structured pruning methods studied in this work. , and ✓show if a method has the speciﬁc feature or not. N/A means not applicable. To simplify notation, we show gradient-free with (!∇). Supervision-free indicates not using labeled data.",
+          "page": 4,
+          "kind": "text",
+          "score": 0.5285254120826721,
+          "cosine": 0.6084505319595337,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 7.68988,
+          "source_rank": 2
+        },
+        {
+          "id": "0c2362261c4262c0f71f0a7f",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "provement becomes more noticeable as we increase the target sparsity, with CHITA producing a pruned model with 67.18% accuracy compared to 65.66%, the second-best performance, and previous state-of-the-art.",
+          "page": 9,
+          "kind": "text",
+          "score": 0.5628480911254883,
+          "cosine": 0.6426550149917603,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 7.44027,
+          "source_rank": 1
+        },
+        {
+          "id": "6fd44ce041afcf551dc6cc06",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "A popular class of compression techniques overcomes this challenge by pruning or sparsifying the weights of pretrained networks.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5548744201660156,
+          "cosine": 0.6348261833190918,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 6.66471,
+          "source_rank": 1
+        },
+        {
+          "id": "7d096869a5b310b5362b085a",
+          "paper_id": "ma23b",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "We present Language-Image Value learning (LIV), a unified objective for vision-language representation and reward learning from action-free videos with text annotations.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.4051828980445862,
+          "cosine": 0.4835568964481354,
+          "slot_ids": [
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 4.06251,
+          "source_rank": 3
+        },
+        {
+          "id": "66b8e8e0adbbc8a816165a95",
+          "paper_id": "gadhikar23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Abstract Random masks define surprisingly effective sparse neural network models, as has been shown empirically. The resulting sparse networks can often compete with dense architectures and stateof-the-art lottery ticket pruning algorithms, even though they do not rely on computationally expensive prune-train iterations and can be drawn initially without significant computational overhead. We offer a theoretical explanation of how random masks can approximate arbitrary target networks if they are wider by a logarithmic factor in the inverse sparsity 1/ log(1/sparsity). This overparameterization factor is necessary at least for 3-layer random networks, which elucidates the observed degrading performance of random networks at higher sparsity. At moderate to high sparsity levels, however, our results imply that sparser networks are contained within random source networks so that any dense-to-sparse training scheme can be turned into a computationally more efficient sparse to sparse one by constraining the search to a fixed random mask. We demonstrate the feasibility of this approach in experiments for different pruning methods and propose particularly effective choices of initial layer-wise sparsity ratios of the random source network. As a special case, we show theoretically and experimentally that random source networks also contain strong lottery tickets. Our code is available at https://github.com/ RelationalML/sparse_to_sparse.",
+          "page": 1,
+          "kind": "text",
+          "score": 0.42039692401885986,
+          "cosine": 0.5003003478050232,
+          "slot_ids": [],
+          "fusion": 3.72742,
+          "source_rank": 4
+        },
+        {
+          "id": "7deab25d93f6f1477a4f7427",
+          "paper_id": "zaffran23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "▶Create a proper training set, a calibration set, and keep your test set, by randomly splitting your data set.",
+          "page": 13,
+          "kind": "text",
+          "score": 0.26312941312789917,
+          "cosine": 0.34291714429855347,
+          "slot_ids": [
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 3.76974,
+          "source_rank": 6
+        }
+      ],
+      "insights": [
+        {
+          "id": "01f2d7380765779b0ee7b367",
+          "origin": "extract",
+          "title": "定量结果 · Gradient-Free Structured Pruning with Unlabeled Data",
+          "scope": "Gradient-Free Structured Pruning with Unlabeled Data",
+          "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+          "reason": "改写未通过，保留已定位原句 · 引文的上限、下限或近似条件未保留",
+          "status": "supported",
+          "nli": null,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "nova23a"
+          ],
+          "evidence_ids": [
+            "4e3340fd21a555077721c789"
+          ],
+          "passages": [
+            "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered."
+          ],
+          "locator": true,
+          "fingerprint": "9c9d6cf0d406aeb198b8fbe7",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "atom_id": "6a3203b4564bf6d30c45adf7",
+          "usage": {
+            "input": 157,
+            "output": 30,
+            "batch_seconds": 0.7186
+          },
+          "draft": "Method: Using pre-trained model weights and unlabeled data; result: 40% FLOP reduction with <4% accuracy loss.",
+          "draft_verdict": {
+            "status": "insufficient",
+            "reason": "引文的上限、下限或近似条件未保留",
+            "nli": null
+          }
+        },
+        {
+          "id": "16e6b884e72de3b1734cafbb",
+          "origin": "model",
+          "title": "定量结果 · Fast as CHITA: Neural Network Pruning with Combinatorial O",
+          "scope": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+          "text": "MLPNet with 2% weight retention achieves 63% relative accuracy improvement over state-of-the-art models.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9963849782943726,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "benbaki23a"
+          ],
+          "evidence_ids": [
+            "fa37ee4d3201d839297e3000"
+          ],
+          "passages": [
+            "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art."
+          ],
+          "locator": true,
+          "fingerprint": "7e97cea15869d6e5156173f2",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "atom_id": "fb987f688a1f27a0c0681e4e",
+          "usage": {
+            "input": 133,
+            "output": 25,
+            "batch_seconds": 0.7186
+          }
+        },
+        {
+          "id": "febe9defb3e63a4ac2b3781d",
+          "origin": "model",
+          "title": "方法 · Gradient-Free Structured Pruning with Unlabeled Data",
+          "scope": "Gradient-Free Structured Pruning with Unlabeled Data",
+          "text": "Model compression techniques like pruning and distillation are used to reduce inference cost.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9973142743110657,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "nova23a"
+          ],
+          "evidence_ids": [
+            "a8b27bb61d266c0faec9a38f"
+          ],
+          "passages": [
+            "Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation."
+          ],
+          "locator": true,
+          "fingerprint": "7d91f94b00cd9b8d2316ae21",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "atom_id": "c7a4281f9e4b9fbb366a62c0",
+          "usage": {
+            "input": 118,
+            "output": 16,
+            "batch_seconds": 0.7186
+          }
+        },
+        {
+          "id": "a62d74eab89c3f940a6562f0",
+          "origin": "model",
+          "title": "实验条件 · Fast as CHITA: Neural Network Pruning with Combinatorial O",
+          "scope": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+          "text": "CHITA outperforms competing methods in sparsity-accuracy tradeoffs on a standard benchmark of pretrained models and datasets.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9973199963569641,
+          "changed": true,
+          "version": 1,
+          "dependencies": [
+            "benbaki23a"
+          ],
+          "evidence_ids": [
+            "a85a225574e22a37345baac8"
+          ],
+          "passages": [
+            "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods."
+          ],
+          "locator": true,
+          "fingerprint": "9889cf55b9ea48fe1ebf9e8e",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "atom_id": "25d9a0d14d2fc0a5fc86b6aa",
+          "usage": {
+            "input": 124,
+            "output": 25,
+            "batch_seconds": 0.7186
+          }
+        }
+      ],
+      "budget": {
+        "calls": 5,
+        "max_calls": 64,
+        "tokens": 1557,
+        "max_tokens": 12288,
+        "retries": 0,
+        "elapsed": 1.3221822999967117,
+        "completion_tokens": 106
+      },
+      "warnings": [],
+      "slot_plan": {
+        "question": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+        "search": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+        "slots": [
+          {
+            "id": "b5cc8410082593b829139e0a",
+            "query": "CHITA figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "f2202bde0e9f37e89eb9b819",
+            "query": "MLPNet figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "3705548eb112294ae3fd1ff5",
+            "query": "FLOP figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "5eb59e14a10241359bd08cd4",
+            "query": "What figures characterize CHITA on MLPNet"
+          },
+          {
+            "id": "32fdbd8165c38ccfdd4909e2",
+            "query": "gradient-free structured pruning on language models"
+          },
+          {
+            "id": "567448e0095cde82c3d3fffd",
+            "query": "Keep weight retention"
+          }
+        ],
+        "entities": [
+          "CHITA",
+          "MLPNet",
+          "FLOP"
+        ],
+        "numeric": true,
+        "scopes": [],
+        "units": [],
+        "conditions": [],
+        "challenge": false,
+        "refocus": true
+      },
+      "phase": {
+        "ledger": [
+          {
+            "id": "6a3203b4564bf6d30c45adf7",
+            "paper_id": "nova23a",
+            "evidence_id": "4e3340fd21a555077721c789",
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "premise": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "32fdbd8165c38ccfdd4909e2",
+              "567448e0095cde82c3d3fffd"
+            ],
+            "value_hit": true,
+            "contribution": false,
+            "weight": 8.82444,
+            "relevance": 3.0,
+            "order": 0,
+            "fallback": false
+          },
+          {
+            "id": "fb987f688a1f27a0c0681e4e",
+            "paper_id": "benbaki23a",
+            "evidence_id": "fa37ee4d3201d839297e3000",
+            "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+            "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "5eb59e14a10241359bd08cd4",
+              "567448e0095cde82c3d3fffd"
+            ],
+            "value_hit": true,
+            "contribution": true,
+            "weight": 8.54,
+            "relevance": 6.188,
+            "order": 0,
+            "fallback": false
+          },
+          {
+            "id": "c7a4281f9e4b9fbb366a62c0",
+            "paper_id": "nova23a",
+            "evidence_id": "a8b27bb61d266c0faec9a38f",
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "premise": "Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "32fdbd8165c38ccfdd4909e2"
+            ],
+            "value_hit": false,
+            "contribution": false,
+            "weight": 6.12,
+            "relevance": 1.188,
+            "order": 1,
+            "fallback": false
+          },
+          {
+            "id": "25d9a0d14d2fc0a5fc86b6aa",
+            "paper_id": "benbaki23a",
+            "evidence_id": "a85a225574e22a37345baac8",
+            "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+            "premise": "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "5eb59e14a10241359bd08cd4",
+              "32fdbd8165c38ccfdd4909e2"
+            ],
+            "value_hit": false,
+            "contribution": false,
+            "weight": 5.18667,
+            "relevance": 4.938,
+            "order": 1,
+            "fallback": false
+          }
+        ],
+        "picks": [
+          {
+            "digest": "2ad883b60a91e7aaa649476f",
+            "paper_id": "nova23a",
+            "ids": [
+              "6a3203b4564bf6d30c45adf7",
+              "c7a4281f9e4b9fbb366a62c0",
+              "4516c670d8d93042e0678ba6",
+              "d5bb027db7dc81cf75dce1c2",
+              "42f9fec30b707e253aa6169c",
+              "635b31b4ab5017ea32df62c8"
+            ],
+            "reused": false,
+            "index": [
+              0,
+              1
+            ],
+            "usage": {
+              "input": 369,
+              "output": 4,
+              "batch_seconds": 0.1463
+            },
+            "raw": "1,2"
+          },
+          {
+            "digest": "5ccd3f63d7a929ff87b3fbd3",
+            "paper_id": "benbaki23a",
+            "ids": [
+              "fb987f688a1f27a0c0681e4e",
+              "25d9a0d14d2fc0a5fc86b6aa",
+              "a362e6aa342c9235d170ee75",
+              "8033382c36db5a5f93fe22de"
+            ],
+            "reused": false,
+            "index": [
+              0,
+              1
+            ],
+            "usage": {
+              "input": 322,
+              "output": 4,
+              "batch_seconds": 0.1463
+            },
+            "raw": "1,2"
+          },
+          {
+            "digest": "e4da3e4a845f4e0b2a8e91a4",
+            "paper_id": "ma23b",
+            "ids": [
+              "03e6aa4ffaf216235171e859"
+            ],
+            "reused": false,
+            "index": [],
+            "usage": {
+              "input": 228,
+              "output": 2,
+              "batch_seconds": 0.1463
+            },
+            "raw": "0"
+          }
+        ],
+        "warnings": [],
+        "missing": []
+      },
+      "coverage": {
+        "missing": [],
+        "open": [],
+        "covered": 6,
+        "total": 6,
+        "supported": 4,
+        "sources": 2,
+        "evidence": [
+          "4e3340fd21a555077721c789",
+          "fa37ee4d3201d839297e3000",
+          "a8b27bb61d266c0faec9a38f",
+          "a85a225574e22a37345baac8"
+        ],
+        "model": 3
+      },
+      "rounds": [
+        {
+          "covered": 6,
+          "slots": 6,
+          "gaps": [],
+          "uncovered": [],
+          "claims": [
+            {
+              "id": "01f2d7380765779b0ee7b367",
+              "evidence_ids": [
+                "4e3340fd21a555077721c789"
+              ],
+              "digest": "b2ab746457934e391b03f70b",
+              "status": "supported"
+            },
+            {
+              "id": "16e6b884e72de3b1734cafbb",
+              "evidence_ids": [
+                "fa37ee4d3201d839297e3000"
+              ],
+              "digest": "8a4636870bcd195d52842091",
+              "status": "supported"
+            },
+            {
+              "id": "febe9defb3e63a4ac2b3781d",
+              "evidence_ids": [
+                "a8b27bb61d266c0faec9a38f"
+              ],
+              "digest": "d43903259cf1cc3d2309e2e8",
+              "status": "supported"
+            },
+            {
+              "id": "a62d74eab89c3f940a6562f0",
+              "evidence_ids": [
+                "a85a225574e22a37345baac8"
+              ],
+              "digest": "d74e6a43a46658c0ec8a4c72",
+              "status": "supported"
+            }
+          ],
+          "tokens": 1557,
+          "calls": 5
+        }
+      ],
+      "chosen_pointers": [
+        {
+          "digest": "2ad883b60a91e7aaa649476f",
+          "paper_id": "nova23a",
+          "ids": [
+            "6a3203b4564bf6d30c45adf7",
+            "c7a4281f9e4b9fbb366a62c0",
+            "4516c670d8d93042e0678ba6",
+            "d5bb027db7dc81cf75dce1c2",
+            "42f9fec30b707e253aa6169c",
+            "635b31b4ab5017ea32df62c8"
+          ],
+          "reused": false,
+          "index": [
+            0,
+            1
+          ],
+          "usage": {
+            "input": 369,
+            "output": 4,
+            "batch_seconds": 0.1463
+          },
+          "raw": "1,2"
+        },
+        {
+          "digest": "5ccd3f63d7a929ff87b3fbd3",
+          "paper_id": "benbaki23a",
+          "ids": [
+            "fb987f688a1f27a0c0681e4e",
+            "25d9a0d14d2fc0a5fc86b6aa",
+            "a362e6aa342c9235d170ee75",
+            "8033382c36db5a5f93fe22de"
+          ],
+          "reused": false,
+          "index": [
+            0,
+            1
+          ],
+          "usage": {
+            "input": 322,
+            "output": 4,
+            "batch_seconds": 0.1463
+          },
+          "raw": "1,2"
+        },
+        {
+          "digest": "e4da3e4a845f4e0b2a8e91a4",
+          "paper_id": "ma23b",
+          "ids": [
+            "03e6aa4ffaf216235171e859"
+          ],
+          "reused": false,
+          "index": [],
+          "usage": {
+            "input": 228,
+            "output": 2,
+            "batch_seconds": 0.1463
+          },
+          "raw": "0"
+        }
+      ],
+      "local_name": "Qwen3-1.7B",
+      "method": "fixed",
+      "events": [
+        {
+          "node": "planner",
+          "ms": 0.427,
+          "tokens": 0,
+          "detail": "deterministic · 6 项 · paperrank · 6 个事实检索项"
+        },
+        {
+          "node": "retrieval",
+          "ms": 0.002,
+          "tokens": 0,
+          "detail": "仅使用项目内 9 篇文献"
+        },
+        {
+          "node": "evidence_agent",
+          "ms": 269.887,
+          "tokens": 0,
+          "detail": "全库检索 · 新增 12 条 · 逐项候选 12 条"
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 223.393,
+          "tokens": 929,
+          "detail": "绑定原文 · 4 条独立事实 · 已复用 0 组选择"
+        },
+        {
+          "node": "writing",
+          "ms": 719.137,
+          "tokens": 628,
+          "detail": "逐事实写作 · 更新 4 条 · 复用 0 条"
+        },
+        {
+          "node": "verification",
+          "ms": 109.323,
+          "tokens": 0,
+          "detail": "已核验 4 条 · 问题词覆盖 6/6 项 · 模型归纳 3 条"
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.004,
+          "tokens": 0,
+          "detail": "停止 · 无待补检索项"
+        },
+        {
+          "node": "visualization",
+          "ms": 0.01,
+          "tokens": 0,
+          "detail": "完成"
+        }
+      ],
+      "seconds": 1.3274323999994522
+    },
+    "reuse": {
+      "topic": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+      "evidence": [
+        {
+          "id": "a8b27bb61d266c0faec9a38f",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Large Language Models (LLMs) have achieved great success in solving difﬁcult tasks across many domains, but such success comes with a high computation cost, and inference latency. As developers and third parties customize these models, the need to provide efﬁcient inference has increased. Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation. However, these techniques either require labeled data, or are time-consuming as they require the compressed model to be retrained to regain accuracy. In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data. An evaluation on the GLUE and SQuAD benchmarks using BERTBASE and DistilBERT illustrates the effectiveness of the proposed approach. By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a 4% accuracy loss across all tasks considered.",
+          "page": 1,
+          "kind": "text",
+          "score": 0.6255967020988464,
+          "cosine": 0.7054079174995422,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 10.31834,
+          "source_rank": 2
+        },
+        {
+          "id": "fa37ee4d3201d839297e3000",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5285096764564514,
+          "cosine": 0.6078342199325562,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 10.00257,
+          "source_rank": 1
+        },
+        {
+          "id": "a85a225574e22a37345baac8",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.6210557818412781,
+          "cosine": 0.7009953260421753,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 8.57658,
+          "source_rank": 1
+        },
+        {
+          "id": "2de3723561b7e5a903dcddc3",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "In this paper, we propose a gradient-free structured pruning framework that uses only unlabeled data.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.567305326461792,
+          "cosine": 0.6472845077514648,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 7.69908,
+          "source_rank": 2
+        },
+        {
+          "id": "e3c2d8166bccb8aac242ea0b",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Our approach, CHITA, extends the classical Optimal Brain Surgeon framework and results in significant improvements in speed, memory, and performance over existing optimization-based approaches for network pruning.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5861908197402954,
+          "cosine": 0.6660623550415039,
+          "slot_ids": [
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 7.94282,
+          "source_rank": 1
+        },
+        {
+          "id": "4e3340fd21a555077721c789",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.573445737361908,
+          "cosine": 0.6530638337135315,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 7.89103,
+          "source_rank": 2
+        },
+        {
+          "id": "4ab0033fd75eaf49399dbdd8",
+          "paper_id": "nova23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Table 1. Comparison of the different structured pruning methods studied in this work. , and ✓show if a method has the speciﬁc feature or not. N/A means not applicable. To simplify notation, we show gradient-free with (!∇). Supervision-free indicates not using labeled data.",
+          "page": 4,
+          "kind": "text",
+          "score": 0.5285254120826721,
+          "cosine": 0.6084505319595337,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 7.68988,
+          "source_rank": 2
+        },
+        {
+          "id": "0c2362261c4262c0f71f0a7f",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "provement becomes more noticeable as we increase the target sparsity, with CHITA producing a pruned model with 67.18% accuracy compared to 65.66%, the second-best performance, and previous state-of-the-art.",
+          "page": 9,
+          "kind": "text",
+          "score": 0.5628480911254883,
+          "cosine": 0.6426550149917603,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "5eb59e14a10241359bd08cd4"
+          ],
+          "fusion": 7.44027,
+          "source_rank": 1
+        },
+        {
+          "id": "6fd44ce041afcf551dc6cc06",
+          "paper_id": "benbaki23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "A popular class of compression techniques overcomes this challenge by pruning or sparsifying the weights of pretrained networks.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.5548744201660156,
+          "cosine": 0.6348261833190918,
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 6.66471,
+          "source_rank": 1
+        },
+        {
+          "id": "7d096869a5b310b5362b085a",
+          "paper_id": "ma23b",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "We present Language-Image Value learning (LIV), a unified objective for vision-language representation and reward learning from action-free videos with text annotations.",
+          "page": 0,
+          "kind": "abstract",
+          "score": 0.4051828980445862,
+          "cosine": 0.4835568964481354,
+          "slot_ids": [
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "fusion": 4.06251,
+          "source_rank": 3
+        },
+        {
+          "id": "66b8e8e0adbbc8a816165a95",
+          "paper_id": "gadhikar23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "Abstract Random masks define surprisingly effective sparse neural network models, as has been shown empirically. The resulting sparse networks can often compete with dense architectures and stateof-the-art lottery ticket pruning algorithms, even though they do not rely on computationally expensive prune-train iterations and can be drawn initially without significant computational overhead. We offer a theoretical explanation of how random masks can approximate arbitrary target networks if they are wider by a logarithmic factor in the inverse sparsity 1/ log(1/sparsity). This overparameterization factor is necessary at least for 3-layer random networks, which elucidates the observed degrading performance of random networks at higher sparsity. At moderate to high sparsity levels, however, our results imply that sparser networks are contained within random source networks so that any dense-to-sparse training scheme can be turned into a computationally more efficient sparse to sparse one by constraining the search to a fixed random mask. We demonstrate the feasibility of this approach in experiments for different pruning methods and propose particularly effective choices of initial layer-wise sparsity ratios of the random source network. As a special case, we show theoretically and experimentally that random source networks also contain strong lottery tickets. Our code is available at https://github.com/ RelationalML/sparse_to_sparse.",
+          "page": 1,
+          "kind": "text",
+          "score": 0.42039692401885986,
+          "cosine": 0.5003003478050232,
+          "slot_ids": [],
+          "fusion": 3.72742,
+          "source_rank": 4
+        },
+        {
+          "id": "7deab25d93f6f1477a4f7427",
+          "paper_id": "zaffran23a",
+          "version": 1,
+          "publisher_excerpt": true,
+          "text": "▶Create a proper training set, a calibration set, and keep your test set, by randomly splitting your data set.",
+          "page": 13,
+          "kind": "text",
+          "score": 0.26312941312789917,
+          "cosine": 0.34291714429855347,
+          "slot_ids": [
+            "567448e0095cde82c3d3fffd"
+          ],
+          "fusion": 3.76974,
+          "source_rank": 6
+        }
+      ],
+      "insights": [
+        {
+          "id": "01f2d7380765779b0ee7b367",
+          "origin": "extract",
+          "title": "定量结果 · Gradient-Free Structured Pruning with Unlabeled Data",
+          "scope": "Gradient-Free Structured Pruning with Unlabeled Data",
+          "text": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+          "reason": "改写未通过，保留已定位原句 · 引文的上限、下限或近似条件未保留",
+          "status": "supported",
+          "nli": null,
+          "changed": false,
+          "version": 1,
+          "dependencies": [
+            "nova23a"
+          ],
+          "evidence_ids": [
+            "4e3340fd21a555077721c789"
+          ],
+          "passages": [
+            "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered."
+          ],
+          "locator": true,
+          "fingerprint": "9c9d6cf0d406aeb198b8fbe7",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "atom_id": "6a3203b4564bf6d30c45adf7",
+          "usage": {
+            "input": 157,
+            "output": 30,
+            "batch_seconds": 0.7186
+          },
+          "draft": "Method: Using pre-trained model weights and unlabeled data; result: 40% FLOP reduction with <4% accuracy loss.",
+          "draft_verdict": {
+            "status": "insufficient",
+            "reason": "引文的上限、下限或近似条件未保留",
+            "nli": null
+          }
+        },
+        {
+          "id": "16e6b884e72de3b1734cafbb",
+          "origin": "model",
+          "title": "定量结果 · Fast as CHITA: Neural Network Pruning with Combinatorial O",
+          "scope": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+          "text": "MLPNet with 2% weight retention achieves 63% relative accuracy improvement over state-of-the-art models.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9963849782943726,
+          "changed": false,
+          "version": 1,
+          "dependencies": [
+            "benbaki23a"
+          ],
+          "evidence_ids": [
+            "fa37ee4d3201d839297e3000"
+          ],
+          "passages": [
+            "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art."
+          ],
+          "locator": true,
+          "fingerprint": "7e97cea15869d6e5156173f2",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "567448e0095cde82c3d3fffd"
+          ],
+          "atom_id": "fb987f688a1f27a0c0681e4e",
+          "usage": {
+            "input": 133,
+            "output": 25,
+            "batch_seconds": 0.7186
+          }
+        },
+        {
+          "id": "febe9defb3e63a4ac2b3781d",
+          "origin": "model",
+          "title": "方法 · Gradient-Free Structured Pruning with Unlabeled Data",
+          "scope": "Gradient-Free Structured Pruning with Unlabeled Data",
+          "text": "Model compression techniques like pruning and distillation are used to reduce inference cost.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9973142743110657,
+          "changed": false,
+          "version": 1,
+          "dependencies": [
+            "nova23a"
+          ],
+          "evidence_ids": [
+            "a8b27bb61d266c0faec9a38f"
+          ],
+          "passages": [
+            "Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation."
+          ],
+          "locator": true,
+          "fingerprint": "7d91f94b00cd9b8d2316ae21",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "atom_id": "c7a4281f9e4b9fbb366a62c0",
+          "usage": {
+            "input": 118,
+            "output": 16,
+            "batch_seconds": 0.7186
+          }
+        },
+        {
+          "id": "a62d74eab89c3f940a6562f0",
+          "origin": "model",
+          "title": "实验条件 · Fast as CHITA: Neural Network Pruning with Combinatorial O",
+          "scope": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+          "text": "CHITA outperforms competing methods in sparsity-accuracy tradeoffs on a standard benchmark of pretrained models and datasets.",
+          "reason": "来源匹配，整句及各项事实均通过原文语义核验",
+          "status": "supported",
+          "nli": 0.9973199963569641,
+          "changed": false,
+          "version": 1,
+          "dependencies": [
+            "benbaki23a"
+          ],
+          "evidence_ids": [
+            "a85a225574e22a37345baac8"
+          ],
+          "passages": [
+            "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods."
+          ],
+          "locator": true,
+          "fingerprint": "9889cf55b9ea48fe1ebf9e8e",
+          "slot_ids": [
+            "b5cc8410082593b829139e0a",
+            "f2202bde0e9f37e89eb9b819",
+            "3705548eb112294ae3fd1ff5",
+            "5eb59e14a10241359bd08cd4",
+            "32fdbd8165c38ccfdd4909e2"
+          ],
+          "atom_id": "25d9a0d14d2fc0a5fc86b6aa",
+          "usage": {
+            "input": 124,
+            "output": 25,
+            "batch_seconds": 0.7186
+          }
+        }
+      ],
+      "budget": {
+        "calls": 3,
+        "max_calls": 64,
+        "tokens": 0,
+        "max_tokens": 12288,
+        "retries": 0,
+        "elapsed": 0.3328590999972221
+      },
+      "warnings": [],
+      "slot_plan": {
+        "question": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+        "search": "What figures characterize CHITA on MLPNet and gradient-free structured pruning on language models? Keep weight retention, relative accuracy gain and the FLOP reduction distinct.",
+        "slots": [
+          {
+            "id": "b5cc8410082593b829139e0a",
+            "query": "CHITA figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "f2202bde0e9f37e89eb9b819",
+            "query": "MLPNet figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "3705548eb112294ae3fd1ff5",
+            "query": "FLOP figures characterize gradient-free structured pruning language models Keep weight retention relative accuracy gain reduction disti"
+          },
+          {
+            "id": "5eb59e14a10241359bd08cd4",
+            "query": "What figures characterize CHITA on MLPNet"
+          },
+          {
+            "id": "32fdbd8165c38ccfdd4909e2",
+            "query": "gradient-free structured pruning on language models"
+          },
+          {
+            "id": "567448e0095cde82c3d3fffd",
+            "query": "Keep weight retention"
+          }
+        ],
+        "entities": [
+          "CHITA",
+          "MLPNet",
+          "FLOP"
+        ],
+        "numeric": true,
+        "scopes": [],
+        "units": [],
+        "conditions": [],
+        "challenge": false,
+        "refocus": true
+      },
+      "phase": {
+        "ledger": [
+          {
+            "id": "6a3203b4564bf6d30c45adf7",
+            "paper_id": "nova23a",
+            "evidence_id": "4e3340fd21a555077721c789",
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "premise": "By only using the weights of the pre-trained model and unlabeled data, in a matter of a few minutes on a single GPU, up to 40% of the original FLOP count can be reduced with less than a $4%$ accuracy loss across all tasks considered.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "32fdbd8165c38ccfdd4909e2",
+              "567448e0095cde82c3d3fffd"
+            ],
+            "value_hit": true,
+            "contribution": false,
+            "weight": 8.82444,
+            "relevance": 3.0,
+            "order": 0,
+            "fallback": false
+          },
+          {
+            "id": "fb987f688a1f27a0c0681e4e",
+            "paper_id": "benbaki23a",
+            "evidence_id": "fa37ee4d3201d839297e3000",
+            "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+            "premise": "For example, for MLPNet with only 2% of the weights retained, our approach improves the accuracy by 63% relative to the state of the art.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "5eb59e14a10241359bd08cd4",
+              "567448e0095cde82c3d3fffd"
+            ],
+            "value_hit": true,
+            "contribution": true,
+            "weight": 8.54,
+            "relevance": 6.188,
+            "order": 0,
+            "fallback": false
+          },
+          {
+            "id": "c7a4281f9e4b9fbb366a62c0",
+            "paper_id": "nova23a",
+            "evidence_id": "a8b27bb61d266c0faec9a38f",
+            "title": "Gradient-Free Structured Pruning with Unlabeled Data",
+            "premise": "Many efforts have attempted to reduce inference cost through model compression techniques such as pruning and distillation.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "32fdbd8165c38ccfdd4909e2"
+            ],
+            "value_hit": false,
+            "contribution": false,
+            "weight": 6.12,
+            "relevance": 1.188,
+            "order": 1,
+            "fallback": false
+          },
+          {
+            "id": "25d9a0d14d2fc0a5fc86b6aa",
+            "paper_id": "benbaki23a",
+            "evidence_id": "a85a225574e22a37345baac8",
+            "title": "Fast as CHITA: Neural Network Pruning with Combinatorial Optimization",
+            "premise": "On a standard benchmark of pretrained models and datasets, CHITA leads to superior sparsity-accuracy tradeoffs than competing methods.",
+            "version": 1,
+            "slot_ids": [
+              "b5cc8410082593b829139e0a",
+              "f2202bde0e9f37e89eb9b819",
+              "3705548eb112294ae3fd1ff5",
+              "5eb59e14a10241359bd08cd4",
+              "32fdbd8165c38ccfdd4909e2"
+            ],
+            "value_hit": false,
+            "contribution": false,
+            "weight": 5.18667,
+            "relevance": 4.938,
+            "order": 1,
+            "fallback": false
+          }
+        ],
+        "picks": [
+          {
+            "digest": "2ad883b60a91e7aaa649476f",
+            "paper_id": "nova23a",
+            "ids": [
+              "6a3203b4564bf6d30c45adf7",
+              "c7a4281f9e4b9fbb366a62c0",
+              "4516c670d8d93042e0678ba6",
+              "d5bb027db7dc81cf75dce1c2",
+              "42f9fec30b707e253aa6169c",
+              "635b31b4ab5017ea32df62c8"
+            ],
+            "reused": true,
+            "index": [
+              0,
+              1
+            ],
+            "usage": {
+              "input": 369,
+              "output": 4,
+              "batch_seconds": 0.1463
+            },
+            "raw": "1,2"
+          },
+          {
+            "digest": "5ccd3f63d7a929ff87b3fbd3",
+            "paper_id": "benbaki23a",
+            "ids": [
+              "fb987f688a1f27a0c0681e4e",
+              "25d9a0d14d2fc0a5fc86b6aa",
+              "a362e6aa342c9235d170ee75",
+              "8033382c36db5a5f93fe22de"
+            ],
+            "reused": true,
+            "index": [
+              0,
+              1
+            ],
+            "usage": {
+              "input": 322,
+              "output": 4,
+              "batch_seconds": 0.1463
+            },
+            "raw": "1,2"
+          },
+          {
+            "digest": "e4da3e4a845f4e0b2a8e91a4",
+            "paper_id": "ma23b",
+            "ids": [
+              "03e6aa4ffaf216235171e859"
+            ],
+            "reused": true,
+            "index": [],
+            "usage": {
+              "input": 228,
+              "output": 2,
+              "batch_seconds": 0.1463
+            },
+            "raw": "0"
+          }
+        ],
+        "warnings": [],
+        "missing": []
+      },
+      "coverage": {
+        "missing": [],
+        "open": [],
+        "covered": 6,
+        "total": 6,
+        "supported": 4,
+        "sources": 2,
+        "evidence": [
+          "4e3340fd21a555077721c789",
+          "fa37ee4d3201d839297e3000",
+          "a8b27bb61d266c0faec9a38f",
+          "a85a225574e22a37345baac8"
+        ],
+        "model": 3
+      },
+      "rounds": [
+        {
+          "covered": 6,
+          "slots": 6,
+          "gaps": [],
+          "uncovered": [],
+          "claims": [
+            {
+              "id": "01f2d7380765779b0ee7b367",
+              "evidence_ids": [
+                "4e3340fd21a555077721c789"
+              ],
+              "digest": "b2ab746457934e391b03f70b",
+              "status": "supported"
+            },
+            {
+              "id": "16e6b884e72de3b1734cafbb",
+              "evidence_ids": [
+                "fa37ee4d3201d839297e3000"
+              ],
+              "digest": "8a4636870bcd195d52842091",
+              "status": "supported"
+            },
+            {
+              "id": "febe9defb3e63a4ac2b3781d",
+              "evidence_ids": [
+                "a8b27bb61d266c0faec9a38f"
+              ],
+              "digest": "d43903259cf1cc3d2309e2e8",
+              "status": "supported"
+            },
+            {
+              "id": "a62d74eab89c3f940a6562f0",
+              "evidence_ids": [
+                "a85a225574e22a37345baac8"
+              ],
+              "digest": "d74e6a43a46658c0ec8a4c72",
+              "status": "supported"
+            }
+          ],
+          "tokens": 0,
+          "calls": 3
+        }
+      ],
+      "chosen_pointers": [
+        {
+          "digest": "2ad883b60a91e7aaa649476f",
+          "paper_id": "nova23a",
+          "ids": [
+            "6a3203b4564bf6d30c45adf7",
+            "c7a4281f9e4b9fbb366a62c0",
+            "4516c670d8d93042e0678ba6",
+            "d5bb027db7dc81cf75dce1c2",
+            "42f9fec30b707e253aa6169c",
+            "635b31b4ab5017ea32df62c8"
+          ],
+          "reused": true,
+          "index": [
+            0,
+            1
+          ],
+          "usage": {
+            "input": 369,
+            "output": 4,
+            "batch_seconds": 0.1463
+          },
+          "raw": "1,2"
+        },
+        {
+          "digest": "5ccd3f63d7a929ff87b3fbd3",
+          "paper_id": "benbaki23a",
+          "ids": [
+            "fb987f688a1f27a0c0681e4e",
+            "25d9a0d14d2fc0a5fc86b6aa",
+            "a362e6aa342c9235d170ee75",
+            "8033382c36db5a5f93fe22de"
+          ],
+          "reused": true,
+          "index": [
+            0,
+            1
+          ],
+          "usage": {
+            "input": 322,
+            "output": 4,
+            "batch_seconds": 0.1463
+          },
+          "raw": "1,2"
+        },
+        {
+          "digest": "e4da3e4a845f4e0b2a8e91a4",
+          "paper_id": "ma23b",
+          "ids": [
+            "03e6aa4ffaf216235171e859"
+          ],
+          "reused": true,
+          "index": [],
+          "usage": {
+            "input": 228,
+            "output": 2,
+            "batch_seconds": 0.1463
+          },
+          "raw": "0"
+        }
+      ],
+      "local_name": "Qwen3-1.7B",
+      "method": "fixed",
+      "events": [
+        {
+          "node": "planner",
+          "ms": 0.397,
+          "tokens": 0,
+          "detail": "deterministic · 6 项 · paperrank · 6 个事实检索项"
+        },
+        {
+          "node": "retrieval",
+          "ms": 0.002,
+          "tokens": 0,
+          "detail": "仅使用项目内 9 篇文献"
+        },
+        {
+          "node": "evidence_agent",
+          "ms": 256.79,
+          "tokens": 0,
+          "detail": "全库检索 · 新增 12 条 · 逐项候选 12 条"
+        },
+        {
+          "node": "analysis_agent",
+          "ms": 75.288,
+          "tokens": 0,
+          "detail": "绑定原文 · 4 条独立事实 · 已复用 3 组选择"
+        },
+        {
+          "node": "writing",
+          "ms": 0.025,
+          "tokens": 0,
+          "detail": "逐事实写作 · 更新 0 条 · 复用 4 条"
+        },
+        {
+          "node": "verification",
+          "ms": 0.343,
+          "tokens": 0,
+          "detail": "已核验 4 条 · 问题词覆盖 6/6 项 · 模型归纳 3 条"
+        },
+        {
+          "node": "supervisor",
+          "ms": 0.003,
+          "tokens": 0,
+          "detail": "停止 · 无待补检索项"
+        },
+        {
+          "node": "visualization",
+          "ms": 0.011,
+          "tokens": 0,
+          "detail": "完成"
+        }
+      ],
+      "seconds": 0.33749660000103177
+    }
+  }
+}

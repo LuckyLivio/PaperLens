@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-23T10:25:52.0139716Z",
+  "version": "2.2.0",
+  "status": "ok",
+  "research": true,
+  "http": {
+    "reader": 200,
+    "studio": 200
+  },
+  "projects": [
+    {
+      "id": "b59da34691cd4b68b7b8fcaa29e186de",
+      "run": "97c92beb45644c7cbd4c402b705847b9",
+      "status": "completed",
+      "papers": 2,
+      "tokens": 1268
+    },
+    {
+      "id": "0dc11ca9e56d4f4db18b4947bc8e4495",
+      "run": "dbe72d36d13b4bf1b1dc542d7497c1d5",
+      "status": "completed",
+      "papers": 3,
+      "tokens": 356
+    }
+  ],
+  "tests": {
+    "command": ".\\scripts\\test-agent22.ps1 -Live",
+    "agent": "222 passed, 19 warnings in 50.18s",
+    "legacyCommand": ".\\test.ps1",
+    "legacy": "83 passed, 6 warnings in 8.65s",
+    "parser": "Ran 5 tests in 0.114s\r\n\r\nOK",
+    "frontend": "ℹ pass 9\r\nℹ fail 0",
+    "frontendBuild": "built in 536ms",
+    "browser": "studio/acceptance-22/README.md"
+  }
+}
