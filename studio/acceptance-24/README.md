@@ -48,3 +48,35 @@ C1–C4 以首次两篇运行评分。追加后仅对 C5、C6 计新分，复核
 ## 配置及检查
 
 本地英文 PDF、PaperRank、综合写作、逐事实核验、证据矩阵、本地增强。关闭模型规划、分项综述、自适应扩检和联网。检查请求与保存设置，读取后端实际模型与回退原因。若回退，不能把产物算作增强成功。逐项点击矩阵的引用，检查右侧证据来源及页码，每轮每篇打开至少一次 PDF，核对高亮坐标。分开统计原句可定位和语义覆盖。每轮下载 Markdown、PDF、DOCX、CSV 并逐一用本地解析器重开，检查项目、运行、矩阵、引用和关联。验证桌面、移动端、旧项目只读兼容。
+
+## 复现命令
+
+从仓库根打开 PowerShell。运行前应已安装项目依赖、启动本地 2.4 服务、确认本地增强模型可用。原始论文和运行包均写入忽略目录。浏览器测试串行执行，不与其他 GPU 任务同时运行。
+
+```powershell
+.venv-agent/Scripts/python.exe -B -X utf8 studio/tests/fetch_quality24.py
+$env:PAPERLENS_E2E_RUN = 'v24-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$env:PAPERLENS_E2E_QUALITY24 = '1'
+Push-Location studio
+npm.cmd run test:e2e -- quality24.spec.ts
+Pop-Location
+.venv-agent/Scripts/python.exe -B -X utf8 studio/tests/audit_quality23.py $env:PAPERLENS_E2E_RUN --version 24
+.venv-agent/Scripts/python.exe -B -X utf8 studio/tests/verify_exports23.py $env:PAPERLENS_E2E_RUN --version 24
+```
+
+每个运行目录包含逐样本输入和完整响应、带来源的内容、计时、导出文件、截图，以及增量的 `delta.json` 和条件对比的 `audio-conditions.json`。两个离线脚本分别生成 `source-audit.json` 和 `export-checks.json`，不会覆盖已生成的同名文件。原句定位仅做 Unicode 归一化后字母数字匹配，PDF 边界外扩 1 pt。导出检查按 [2.3 第二轮协议](../acceptance-23/README.md)。
+
+若原数据库及对应的历史验收目录还在，下面的命令会只读重开不同版本的项目并记录兼容截图。新环境中仅填写已有的版本目录，缺失数据应报告跳过。
+
+```powershell
+$env:PAPERLENS_E2E_STRONG_VIEW = $env:PAPERLENS_E2E_RUN
+$env:PAPERLENS_E2E_RUN = $env:PAPERLENS_E2E_RUN + '-readonly'
+$env:PAPERLENS_E2E_LEGACY = 'final'
+$env:PAPERLENS_E2E_VIEW = 'v21-final'
+$env:PAPERLENS_E2E_REVIEW_VIEW = 'v21-facet-final'
+$env:PAPERLENS_E2E_OLD22 = 'v22-strict'
+$env:PAPERLENS_E2E_MATRIX_VIEW = 'v23-second'
+Push-Location studio
+npm.cmd run test:e2e -- compat.spec.ts
+Pop-Location
+```

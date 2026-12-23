@@ -326,3 +326,75 @@ test('read-only matrix layout and archived lead comparison',async({page})=>{
   expect(writes).toEqual([])
   expect(errors).toEqual([])
 })
+
+test('reopen enhanced reports, edited drafts and original evidence without writing',async({page})=>{
+  const label=process.env.PAPERLENS_E2E_STRONG_VIEW
+  test.skip(!label,'Requires saved public 2.4 browser cases')
+  const output=process.env.PAPERLENS_E2E_RUN
+  if (!label || !/^[\w-]+$/.test(label) || !output || !/^[\w-]+$/.test(output) || output===label) throw new Error('Invalid run labels')
+  const root=resolve('../.local/agent-browser')
+  const shots=join(root,output)
+  await mkdir(shots,{recursive:true})
+  const writes:string[]=[]
+  const errors:string[]=[]
+  page.on('request',r=>{if(r.method()!=='GET') writes.push(r.method())})
+  page.on('pageerror',e=>errors.push(e.message))
+  const read=async(name:string):Promise<Project>=>JSON.parse(await readFile(join(root,label,name+'.json'),'utf8'))
+  for(const key of ['hypergraph','audio','added']) {
+    const p=await read(key)
+    expect(p.id).toMatch(/^[a-f0-9]{32}$/)
+    await page.setViewportSize({width:1550,height:1120})
+    await page.goto('/research/#project/'+p.id)
+    await expect(page.getByLabel('继续提问或修改范围')).toHaveValue(p.topic)
+    await expect(page.getByLabel('2.4 本地增强')).toBeChecked()
+    await expect(page.locator('.enhancement-result')).toContainText(p.strong!.model)
+    await expect(page.locator('.insight')).toHaveCount(p.insights!.length)
+    const ordered=page.locator('article .ordered')
+    const verified=p.insights!.filter(i=>i.status==='supported' && i.origin!=='gap')
+    if(p.strong!.status==='ready' && verified.length) {
+      await expect(ordered.locator('.insight')).toHaveCount(verified.length)
+      await expect(page.locator('article .synthesis')).toHaveCount(0)
+      await ordered.locator('.page-label').first().click()
+      await expect(page.locator('.inspector .card.selected')).toBeVisible()
+      await page.screenshot({path:join(shots,key+'-report.png'),animations:'disabled'})
+      const editable=ordered.getByRole('button',{name:'人工修订'}).first()
+      if(await editable.count()) {
+        await editable.click()
+        const form=ordered.getByLabel('修订综合结论')
+        const text=await form.inputValue()
+        await form.fill(text.slice(0,500)+' (unsaved)')
+        await ordered.getByRole('button',{name:'取消',exact:true}).click()
+        await expect(ordered).toContainText(text)
+        await expect(ordered).not.toContainText('(unsaved)')
+      }
+    }
+    await page.getByRole('button',{name:'查看证据矩阵'}).click()
+    const grid=page.getByRole('table',{name:'证据矩阵'})
+    await expect(grid.locator('td')).toHaveCount(p.matrix!.cells.length)
+    const refs=grid.locator('button.cite')
+    if(await refs.count()) {
+      await refs.last().click()
+      await expect(page.locator('.inspector .card.selected')).toBeVisible()
+      await grid.evaluate(el=>{
+        el.parentElement?.scrollTo(0,0)
+        el.closest('.matrix')!.scrollIntoView({block:'start'})
+      })
+      await page.screenshot({path:join(shots,key+'-matrix.png'),animations:'disabled'})
+    }
+    if(key==='added') {
+      const initial=await read('continual')
+      expect(initial.id).toBe(p.id)
+      await page.getByRole('button',{name:'研究记忆'}).click()
+      await page.locator('.record').filter({hasText:initial.run_id}).getByRole('button',{name:'查看运行版本'}).click()
+      const archive=page.locator('.archive')
+      await expect(archive.locator('.insight')).toHaveCount(initial.insights!.length)
+      await expect(archive.locator('.enhancement-result')).toContainText(initial.strong!.model)
+      await expect(archive.getByRole('button',{name:'人工修订'})).toHaveCount(0)
+      if(initial.strong?.status==='ready' && initial.insights?.length) {
+        await expect(archive.locator(':scope > p.synthesis')).toHaveCount(0)
+      }
+    }
+  }
+  expect(errors).toEqual([])
+  expect(writes).toEqual([])
+})

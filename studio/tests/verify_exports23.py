@@ -11,6 +11,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import pymupdf
+from audit_quality23 import GROUPS
 from docx import Document
 
 HERE = Path(__file__).resolve().parent
@@ -113,13 +114,13 @@ def verify_csv(data, p):
     }
 
 
-def verify(kind, data, p):
+def verify(kind, data, p, version="23"):
     if kind == "csv":
         return verify_csv(data, p)
     text, counts = report_text(kind, data)
     body = "".join(text.split())
     required = [
-        "PaperLensAgent2.3",
+        "PaperLensAgent2." + version[-1],
         "证据矩阵",
         p["id"],
         p["run_id"],
@@ -149,11 +150,12 @@ def verify(kind, data, p):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run")
+    parser.add_argument("--version", choices=GROUPS, default="23")
     args = parser.parse_args()
     require(re.fullmatch(r"[\w-]+", args.run), "Invalid run label")
     folder = DIRECTORY / args.run
     records = []
-    for case in ("survey", "video", "proof", "added"):
+    for case in GROUPS[args.version]:
         for kind in ("md", "docx", "pdf", "csv"):
             item = {"case": case, "format": kind, "valid": False}
             try:
@@ -162,7 +164,7 @@ def main():
                 item.update(
                     run_id=p["run_id"], sha256=sha256(data).hexdigest(), bytes=len(data)
                 )
-                item.update(**verify(kind, data, p), valid=True)
+                item.update(**verify(kind, data, p, args.version), valid=True)
             # Record every malformed download, even if a third-party reader fails.
             except Exception as exc:  # noqa: BLE001
                 item["error"] = (

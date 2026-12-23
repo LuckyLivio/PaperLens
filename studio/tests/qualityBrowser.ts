@@ -7,7 +7,7 @@ import type { Project, Evidence } from '../src/api'
 
 export type Source = { id:string; title:string; pages:number; sha256:string }
 export const timeout = 650_000
-export function browserFiles(version:'22'|'23') {
+export function browserFiles(version:'22'|'23'|'24') {
   const sources:Source[] = JSON.parse(readFileSync(resolve('tests/quality'+version+'-sources.json'),'utf8'))
   const folder = process.env.PAPERLENS_E2E_RUN || 'v'+version+'-'+Date.now()
   if (!/^[\w-]+$/.test(folder)) throw new Error('Invalid run label')

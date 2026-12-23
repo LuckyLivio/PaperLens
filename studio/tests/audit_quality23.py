@@ -12,14 +12,17 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / ".local" / "agent-browser"
-MANIFEST = Path(__file__).with_name("quality23-sources.json")
+GROUPS = {
+    "23": ("survey", "video", "proof", "added"),
+    "24": ("hypergraph", "audio", "continual", "added"),
+}
 
 
 def norm(text):
     return "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if c.isalnum())
 
 
-def audit(folder, name, sources):
+def audit(folder, name, sources, suite="quality23"):
     raw = (folder / (name + ".json")).read_bytes()
     p = json.loads(raw)
     upload = json.loads((folder / (name + "-input.json")).read_text(encoding="utf8"))
@@ -27,7 +30,7 @@ def audit(folder, name, sources):
     if sorted(d["id"] for d in documents.values()) != sorted(upload["ids"]):
         raise ValueError("Unrecognized input")
     for src in documents.values():
-        path = ROOT / ".local" / "quality23" / (src["id"] + ".pdf")
+        path = ROOT / ".local" / suite / (src["id"] + ".pdf")
         if sha256(path.read_bytes()).hexdigest() != src["sha256"]:
             raise ValueError("PDF checksum mismatch")
     excerpts = []
@@ -37,7 +40,7 @@ def audit(folder, name, sources):
         for eid in item["evidence_ids"]:
             e = ev[eid]
             src = documents[e["paper_id"]]
-            path = ROOT / ".local" / "quality23" / (src["id"] + ".pdf")
+            path = ROOT / ".local" / suite / (src["id"] + ".pdf")
             with pymupdf.open(path) as pdf:
                 if not 0 < e["page"] <= len(pdf):
                     raise ValueError("Expected a full-text page")
@@ -58,6 +61,7 @@ def audit(folder, name, sources):
         case=name, input=upload, project=p["id"], run=p["run_id"], status=p["status"],
         project_sha256=sha256(raw).hexdigest(), settings=p["settings"], provider=p.get("provider"),
         timing=timings, statements=excerpts, summary=p["synthesis"], gaps=p["gaps"],
+        **({"strong": p["strong"]} if "strong" in p else {}),
         matrix=p["matrix"], sections=[dict(id=s["id"], version=s["version"]) for s in p["sections"]],
         evidence_counts={src["id"]: sum(e["paper_id"] == pid for e in ev.values()) for pid, src in documents.items()},
         pdf_views=sorted(src["id"] for src in documents.values()
@@ -69,14 +73,19 @@ def audit(folder, name, sources):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run")
-    parser.add_argument("--cases", nargs="+", choices=["survey", "video", "proof", "added"],
-                        default=["survey", "video", "proof", "added"])
+    parser.add_argument("--version", choices=GROUPS, default="23")
+    parser.add_argument("--cases", nargs="+")
     args = parser.parse_args()
     if not re.fullmatch(r"[\w-]+", args.run):
         raise ValueError("Invalid run label")
-    sources = {s["sha256"]: s for s in json.loads(MANIFEST.read_text(encoding="utf8"))}
+    suite = "quality" + args.version
+    manifest = Path(__file__).with_name(suite + "-sources.json")
+    sources = {s["sha256"]: s for s in json.loads(manifest.read_text(encoding="utf8"))}
     folder = OUTPUT / args.run
-    records = [audit(folder, name, sources) for name in args.cases]
+    cases = args.cases or GROUPS[args.version]
+    if not set(cases) <= set(GROUPS[args.version]):
+        raise ValueError("Unknown browser case")
+    records = [audit(folder, name, sources, suite) for name in cases]
     for record in records:
         rows = [r for item in record["statements"] for r in item["links"]]
         matched = sum(r["in_card"] and r["in_box"] and r["same_paper"] for r in rows)
