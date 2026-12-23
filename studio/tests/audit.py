@@ -81,11 +81,19 @@ def snapshot(name):
         sha256=digest(ROOT / (name + ".json")),
         papers=[{"id": d["id"], "source": d["source"], "access": d["access"]} for d in p["papers"]],
         evidence_count=len(p["evidence"]),
-        insights=[{k: i[k] for k in ("id", "origin", "status", "locator", "nli", "version", "evidence_ids", "text")
-                   if k in i} for i in p["insights"]],
+        insights=[brief(i) for i in p["insights"]],
         steps=[t["detail"] for t in p["trace"] if t["run_id"] == p["run_id"] and
                t["node"] in ("retrieval", "evidence_agent", "writing", "verification", "supervisor")],
     )
+    return result
+
+
+def brief(item):
+    result = {k: item[k] for k in ("id", "origin", "status", "locator", "nli", "version", "evidence_ids") if k in item}
+    if item["origin"] == "extract":
+        result["text_sha256"] = hashlib.sha256(item["text"].encode()).hexdigest()
+    else:
+        result["text"] = item["text"]
     return result
 
 

@@ -5,7 +5,7 @@ import { BarChart, GraphChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
 import { LocateFixed } from '@lucide/vue'
-import { cellTarget, verdicts, type DataPoint, type Paper, type PdfTarget, type Project } from './api'
+import { cellTarget, insightVerdict, verdicts, type DataPoint, type Paper, type PdfTarget, type Project } from './api'
 
 use([BarChart, GraphChart, GridComponent, TooltipComponent, SVGRenderer])
 const props = defineProps<{ project: Project; view: 'charts' | 'graph' }>()
@@ -72,7 +72,7 @@ const graph = computed(() => {
     evidence.map(e => ({ id:e.id, label:'E'+(p.evidence.indexOf(e)+1), text:e.text, eid:e.id, pid:'' })),
     [
       ...claims.map((c,i) => ({ id:c.id, label:overview.value ? 'I'+(i+1) : 'C'+(p.claims.indexOf(c)+1),
-        text:verdicts[c.status]+' · '+c.text, eid:c.evidence_ids.find(id => evidence.some(e => e.id===id)) ?? '', pid:'' })),
+        text:('origin' in c ? insightVerdict(c) : verdicts[c.status])+' · '+c.text, eid:c.evidence_ids.find(id => evidence.some(e => e.id===id)) ?? '', pid:'' })),
       ...figures.map(f => ({ id:f.id, label:'F'+(p.charts.indexOf(f)+1), text:f.title,
         eid:f.values.flatMap(ids).find(id => evidence.some(e => e.id===id))!, pid:'' })),
     ],
@@ -156,7 +156,7 @@ onBeforeUnmount(dispose)
   <div v-if="ready" ref="host" :style="{height:height+'px'}" data-testid="plot"/>
   <template v-if="view==='graph' && overview">
     <div v-for="(item,i) in project.insights" :key="item.id" class="data-row graph-insight">
-      <strong>I{{ i+1 }}</strong><span>{{ item.title }}</span><b class="tag" :class="item.status">{{ verdicts[item.status] }}</b>
+      <strong>I{{ i+1 }}</strong><span>{{ item.title }}</span><b class="tag" :class="item.status">{{ insightVerdict(item) }}</b>
       <template v-for="(e,j) in project.evidence" :key="e.id">
         <button v-if="item.evidence_ids.includes(e.id)" class="cite" @click="emit('select',e.id)">[{{ j+1 }}]</button>
       </template>

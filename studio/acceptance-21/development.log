@@ -1,0 +1,21 @@
+
+> paperlens-research@2.1.0 test:e2e
+> playwright test compat.spec.ts synthesis.spec.ts
+
+
+Running 5 tests using 1 worker
+
+(node:27084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\compat.spec.ts:6:1 › new and legacy projects preserve distinct defaults (4ms)
+  ok 2 tests\compat.spec.ts:18:1 › read archived pre-synthesis project and its citations (676ms)
+before c0964327de1d4a249a453dbbb64f390b f3b6d33eb5434d3a9eaea00ea8e59a20 completed papers 2 insights 2 tokens 219
+retrieved c0964327de1d4a249a453dbbb64f390b d10ee14aa537493cb834407db8e88521 completed papers 3 insights 5 tokens 377
+  ok 3 tests\synthesis.spec.ts:181:1 › cross-paper synthesis from an incomplete collection, public retry and table audit (24.5s)
+translation 35b78f3c3b91450bbd121d9a14e95180 538883e27c1e4fc1a1ec41d5ac19a5f5 completed papers 2 insights 5 tokens 1116
+  ok 4 tests\synthesis.spec.ts:210:1 › cross-domain technical question on translation metrics (7.0s)
+complete 370e5b447f014f38be67d9cc53edb7c2 23e9ee8d31c5478b9fad3491ba8e45f4 completed papers 3 insights 5 tokens 581
+rechecked 370e5b447f014f38be67d9cc53edb7c2 c218eefc7e9149a789c2c1e029c2800a completed papers 2 insights 2 tokens 0
+  ok 5 tests\synthesis.spec.ts:215:1 › a new browser session removes a source, invalidates dependents and rechecks the gap (12.0s)
+
+  5 passed (44.9s)

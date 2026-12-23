@@ -5,7 +5,7 @@ export const states = {
 export const verdicts = {
   supported: '有证据支持', conflict: '存在冲突', insufficient: '证据不足', unchecked: '未核验',
 }
-export const origins = { model: '模型归纳', extract: '原文提取', calculation: '数据计算', gap: '证据缺口' }
+export const origins = { model: '模型归纳', extract: '原文摘录', calculation: '表格复算', gap: '证据缺口' }
 export const access = { metadata: '仅元数据', abstract: '仅摘要', fulltext: '全文' }
 export const sourceNames = { arxiv: 'arXiv', crossref: 'Crossref', pubmed: 'PubMed' }
 export const dimensions = {
@@ -66,6 +66,8 @@ export type Insight = {
     eid: string; scope: string; names: string[]; values: number[]; raw: string[]; rows: number[]; column: number
   }
 }
+export const insightVerdict = (item: Insight) =>
+  item.origin==='extract' && item.status==='supported' ? '引文已核对' : verdicts[item.status]
 export type DataPoint = {
   label: string; value: number; evidence_id: string; evidence_ids?: string[]; row?: number; col?: number
 }

@@ -46,3 +46,41 @@ test('read archived pre-synthesis project and its citations', async ({page}) => 
   expect(errors).toEqual([])
   expect(writes).toEqual([])
 })
+
+test('inspect saved synthesis and translation results without generating new output',async ({page}) => {
+  const label = process.env.PAPERLENS_E2E_VIEW
+  test.skip(!label,'Read-only visual regression requires completed synthesis projects')
+  if (!label || !/^[\w-]+$/.test(label)) throw new Error('Invalid run label')
+  const root = resolve('../.local/agent-browser',label)
+  const errors:string[] = []
+  page.on('request',r => { if (r.method()!=='GET') errors.push(r.method()) })
+  page.on('pageerror',e => errors.push(e.message))
+  for (const key of ['retrieved','translation']) {
+    const p:Project = JSON.parse(await readFile(join(root,key+'.json'),'utf8'))
+    expect(p.id).toMatch(/^[a-f0-9]{32}$/)
+    await page.goto('/research/#project/'+p.id)
+    const count = p.insights?.length ?? 0
+    expect(count).toBeGreaterThan(0)
+    await expect(page.locator('.insight')).toHaveCount(count)
+    for (const [i,item] of p.insights!.entries()) {
+      const card = page.locator('.insight').nth(i)
+      await expect(card).toContainText(item.text)
+      if (item.origin==='extract') {
+        await expect(card.locator('p.quote')).toBeVisible()
+        if (item.status==='supported') await expect(card.locator('.tag')).toHaveText('引文已核对')
+      }
+    }
+    await page.screenshot({path:join(root,key+'-review.png'),animations:'disabled'})
+    if (key==='retrieved') {
+      const original = page.getByTitle('定位单元格与表头').first()
+      await original.click()
+      await expect(page.getByTestId('highlight')).toBeVisible({timeout:180_000})
+      await expect(page.locator('.context-box').first()).toBeVisible()
+      await page.getByRole('button',{name:'关闭原文'}).click()
+    }
+    await page.getByRole('button',{name:'证据图谱'}).click()
+    await expect(page.locator('.graph-insight')).toHaveCount(count)
+    await expect(page.getByTestId('plot').locator('svg')).toBeVisible()
+  }
+  expect(errors).toEqual([])
+})

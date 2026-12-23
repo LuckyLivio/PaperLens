@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { CircleHelp, Combine, LocateFixed } from '@lucide/vue'
-import { api, cellTarget, origins, sourceLink, verdicts, type Insight, type Paper, type PdfTarget, type Project } from './api'
+import { api, cellTarget, insightVerdict, origins, sourceLink, type Insight, type Paper, type PdfTarget, type Project } from './api'
 
 const props = defineProps<{ project: Project; focus?: string; archived?: boolean }>()
 defineEmits<{ select: [string, string?]; pdf: [Paper,PdfTarget] }>()
@@ -29,6 +29,12 @@ const items = computed(() => (props.project.insights ?? []).map(item => ({
   references:[...new Set(item.evidence_ids)].map(id => ({ id, card:evidence.value.get(id) })),
   documents:[...new Set(item.dependencies ?? [])].map(id => ({ id, paper:papers.value.get(id) })),
 })))
+const summary = computed(() => (Object.keys(origins) as Insight['origin'][]).flatMap(origin => {
+  const group = items.value.filter(i => i.origin===origin)
+  if (!group.length) return []
+  if (origin==='gap' || origin==='extract') return [origins[origin]+' '+group.length+' 条']
+  return [origins[origin]+'通过 '+group.filter(i=>i.status==='supported').length+'/'+group.length]
+}).join(' · '))
 function locatorText(item: Insight) {
   const refs = item.evidence_ids.map(id => evidence.value.get(id))
   if (!refs.length) return '无出处'
@@ -44,15 +50,15 @@ function locatorText(item: Insight) {
   <section v-if="items.length || unresolved.length" class="insights" aria-label="综合研究结论">
     <div v-if="items.length" class="head">
       <h2><Combine/>综合结论</h2>
-      <small title="自动核验仍可能有误，请结合原文复核。">自动核验 · {{ items.filter(i => i.status==='supported').length }} / {{ items.length }} 条有证据支持</small>
+      <small title="自动核验仍可能有误，请结合原文复核。">{{ summary }}</small>
     </div>
     <div v-for="(item,k) in items" :key="item.id" class="insight"
       :class="{ chosen: focus && item.evidence_ids.includes(focus) }" :data-insight-id="item.id">
       <div class="head">
         <strong>{{ item.title || '结论 ' + (k+1) }}</strong>
-        <span class="tag" :class="item.status">{{ verdicts[item.status] }}</span>
+        <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span>
       </div>
-      <p>{{ item.text }}
+      <p :class="{ quote:item.origin==='extract' }">{{ item.text }}
         <template v-if="!archived">
           <button class="cite" v-for="{id,card} in item.references" :key="id"
             :class="{ chosen: focus===id }" :disabled="!card"
@@ -112,6 +118,7 @@ function locatorText(item: Insight) {
 .insight .head { align-items:flex-start; font-size:15px }
 .insight strong { overflow-wrap:anywhere }
 .insight p { margin:6px 0; line-height:1.8; white-space:pre-line; font-size:15px }
+.insight p.quote { border-left:3px solid #cbd3ec; padding-left:12px; color:#455576; font-size:14px }
 .boundary,.missing { margin:4px 0; color:#445475; font-size:13px }
 .boundary b,.missing b { margin-right:5px; font-size:12px }
 .missing { color:#8b4d18 }

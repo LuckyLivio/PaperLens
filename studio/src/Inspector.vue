@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowUpRight, BookOpen, LocateFixed, Search, Trash2, X } from '@lucide/vue'
-import { access, sourceLink, verdicts, type Claim, type Evidence, type Paper, type Project, type PdfTarget } from './api'
+import { access, insightVerdict, origins, sourceLink, verdicts, type Claim, type Evidence, type Paper, type Project, type PdfTarget } from './api'
 import SourceTable from './SourceTable.vue'
 const props = defineProps<{ project: Project; locked: boolean; focus: string; paper: string; selection: number }>()
 const emit = defineEmits<{
@@ -81,7 +81,7 @@ watch(() => props.selection, async () => {
           :selection="focus===e.id ? selection : 0" :insights="insights" @pdf="target => emit('pdf',doc!,target)"/>
         <blockquote v-else><component v-for="(part,k) in fragments(e,claims)" :key="k" :is="part.marked ? 'mark' : 'span'">{{ part.text }}</component></blockquote>
         <div v-for="item in insights" :key="item.id" class="caption">
-          <span class="tag" :class="item.status">{{ verdicts[item.status] }}</span> 综合 · {{ item.title }}
+          <span class="tag" :class="item.status">{{ insightVerdict(item) }}</span> {{ origins[item.origin] }} · {{ item.title }}
         </div>
         <div v-for="c in claims" :key="c.id" class="caption"><span class="tag" :class="c.status">{{ c.facet }} {{ verdicts[c.status] }}</span> {{ c.reason }}</div>
         <div class="row" v-if="doc">

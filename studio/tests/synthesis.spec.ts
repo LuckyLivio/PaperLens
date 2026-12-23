@@ -110,6 +110,9 @@ async function inspect(page:Page,p:Project,label:string) {
   for (const [i,item] of insights.entries()) {
     const card = page.locator('.insight').nth(i)
     await expect(card).toContainText(item.text)
+    if (item.origin==='extract' && item.status==='supported') {
+      await expect(card.locator('.tag')).toHaveText('引文已核对')
+    }
     if (typeof item.nli==='number') await expect(card).toContainText('语义支持分 '+item.nli.toFixed(3))
     if (item.status==='supported') expect(item.evidence_ids.length).toBeGreaterThan(0)
     for (const eid of item.evidence_ids) expect(p.evidence.some(e => e.id===eid)).toBe(true)
