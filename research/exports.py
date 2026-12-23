@@ -1,0 +1,310 @@
+"""Render one saved research snapshot without network or filesystem lookups."""
+import csv
+import html
+from io import BytesIO, StringIO
+import re
+from urllib.parse import urlsplit
+
+from .documents import PDF_LOCK
+
+
+FACETS = {"method": "方法", "dataset": "数据集", "result": "结果",
+          "limitation": "局限", "conclusion": "结论"}
+ACCESS = {"abstract": "仅摘要", "metadata": "仅元数据", "fulltext": "全文"}
+STATUS = {"supported": "原文支持", "insufficient": "证据不足", "conflict": "潜在冲突", "unchecked": "未核验"}
+SOURCES = {"doi.org", "arxiv.org", "aclanthology.org", "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov"}
+
+
+def clean(value):
+    return re.sub(r"[\x00-\x08\x0b-\x1f\ud800-\udfff\ufffe\uffff]", "", str(value))
+
+
+def source_url(paper):
+    value = paper.get("url") or ""
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme == "https" and parsed.netloc in SOURCES and not re.search(r"[\s\\<>]", value):
+            return value
+    except ValueError:
+        pass
+    return ""
+
+
+def identity(row):
+    return f"{row['id']}  v{row.get('version', 1)}"
+
+
+def refs(point):
+    return point.get("evidence_ids") or ([point["evidence_id"]] if point.get("evidence_id") else [])
+
+
+def location(e):
+    return f"第 {e['page']} 页" if e.get("page") else "摘要"
+
+
+def blocks(project):
+    papers = {p["id"]: p for p in project.get("papers", [])}
+    claims = {c["id"]: c for c in project.get("claims", [])}
+    evidence = {e["id"]: e for e in project.get("evidence", [])}
+    names = {key: f"P{i}" for i, key in enumerate(papers, 1)}
+    labels = {}
+
+    def cite(eid):
+        if not eid:
+            return "—"
+        if eid not in evidence:
+            return "引用缺失 " + eid
+        return labels.setdefault(eid, f"E{len(labels) + 1}")
+
+    yield "h1", project.get("title") or project["topic"]
+    if project.get("title") and project["title"] != project["topic"]:
+        yield "p", project["topic"]
+    yield "note", f"PaperLens Agent 2.0   项目 {project.get('id', '')}   运行 {project.get('run_id', '')}"
+    if project.get("synthesis"):
+        yield "p", project["synthesis"]
+    if project.get("warnings"):
+        yield "h2", "检索与核验限制"
+        for warning in dict.fromkeys(project["warnings"]):
+            yield "p", warning
+
+    for section in project.get("sections", []):
+        yield "h2", section["title"]
+        yield "note", "章节 " + identity(section)
+        for cid in section["claim_ids"]:
+            if cid not in claims:
+                yield "p", f"缺少结论 {cid}"
+                continue
+            row = claims[cid]
+            cited = [cite(i) for i in refs(row)]
+            status = STATUS.get(row.get("status"), "未核验")
+            if not cited or any(i not in evidence for i in refs(row)):
+                status = "证据不足"
+            yield "p", f"【{status}】{row['text']}  " + " ".join(f"[{label}]" for label in cited)
+            yield "note", f"{row.get('reason', '')}  结论 {identity(row)}"
+
+    if project.get("comparison"):
+        yield "h2", "各研究的对照证据"
+        yield "p", "表中编号指向下方的原文证据。空缺表示当前检索结果没有对应引文。"
+        table = [["文献", *FACETS.values()]]
+        for item in project["comparison"]:
+            table.append([names.get(item["paper_id"], "缺失"), *(cite(item.get(k)) for k in FACETS)])
+        yield "table", table
+
+    for chart in project.get("charts", []):
+        yield "h2", chart["title"]
+        rows = [["项目", f"数值（{chart['unit']}）", "证据"]]
+        for point in chart["values"]:
+            ids = refs(point)
+            valid = ids and all(i in evidence for i in ids)
+            rows.append([point["label"], str(point["value"]) if valid else "缺少出处",
+                         " ".join(cite(i) for i in ids)])
+        yield "table", rows
+        yield "note", "图表数据 " + identity(chart)
+
+    if papers:
+        yield "h2", "文献与访问范围"
+        for pid, p in papers.items():
+            access = ACCESS.get(p.get("access"), "范围未知")
+            yield "p", f"{names[pid]}   {p['title']}  {p.get('year', '')}"
+            if p.get("authors"):
+                yield "note", ", ".join(p["authors"])
+            yield "note", f"{p.get('source', '')}  {access}  {identity(p)}  {p.get('license', '')}"
+            if url := source_url(p):
+                yield "link", url
+
+    if labels:
+        yield "h2", "引用原文与定位"
+        for eid, label in labels.items():
+            e = evidence[eid]
+            source = names.get(e["paper_id"], "文献缺失")
+            yield "h3", f"{label}   {source}  {location(e)}"
+            yield "quote", e["text"]
+            box = " ".join(f"{float(x):.4f}" for x in e.get("bbox", []))
+            yield "note", "证据 " + identity(e) + ("   归一化坐标 " + box if box else "")
+
+
+def markdown(project):
+    # Escape input punctuation before surrounding it with our own formatting.
+    def esc(value):
+        text = html.escape(" ".join(clean(value).split()), quote=False)
+        return re.sub(r"([\\\x60*_\[\]{}()#+!|~$])", r"\\\1", text)
+
+    out = []
+    for kind, value in blocks(project):
+        if kind == "table":
+            lines = ["| " + " | ".join(esc(s) for s in row) + " |" for row in value]
+            lines.insert(1, "|" + "---|" * len(value[0]))
+            out.append("\n".join(lines))
+        elif kind == "link":
+            out.append(f"<{value}>")
+        else:
+            prefix = {"h1": "# ", "h2": "## ", "h3": "### ", "quote": "> "}.get(kind, "")
+            out.append(prefix + esc(value))
+    return ("\n\n".join(out) + "\n").encode()
+
+
+def csv_bytes(project):
+    # Long-form rows keep section, citation and chart joins lossless.
+    stream = StringIO(newline="")
+    fields = ["project_id", "run_id", "type", "id", "version", "paper_id", "text", "status", "reason",
+              "claim_ids", "evidence_ids", "kind", "page", "bbox", "score", "source", "year", "url",
+              "access", *FACETS, "label", "unit", "value"]
+    writer = csv.DictWriter(stream, fieldnames=fields)
+    writer.writeheader()
+
+    def safe(v):
+        if isinstance(v, (float, int)):
+            return v
+        text = clean(v)
+        if re.match(r"^[\s\ufeff]*[=+\-@＝＋－＠]", text) or text.startswith(("\t", "\n")):
+            return "'" + text
+        return text
+
+    def add(kind, row, **more):
+        base = {"project_id": project.get("id", ""), "run_id": project.get("run_id", ""), "type": kind}
+        values = {k: v for k, v in row.items() if k in fields and k not in base}
+        writer.writerow({k: safe(v) for k, v in (base | values | more).items()})
+
+    add("topic", {}, text=project["topic"])
+    add("synthesis", {}, text=project.get("synthesis", ""))
+    for row in project.get("warnings", []):
+        add("warning", {}, text=row)
+    for row in project.get("papers", []):
+        add("paper", row, text=row["title"], url=source_url(row))
+    for row in project.get("sections", []):
+        add("section", row, text=row["title"], claim_ids=" ".join(row["claim_ids"]))
+    for row in project.get("claims", []):
+        add("claim", row, evidence_ids=" ".join(refs(row)))
+    for row in project.get("evidence", []):
+        add("evidence", row)
+    for row in project.get("comparison", []):
+        add("comparison", row)
+    for chart in project.get("charts", []):
+        for point in chart["values"]:
+            add("chart", chart, text=chart["title"], label=point["label"], value=point["value"],
+                evidence_ids=" ".join(refs(point)))
+    return stream.getvalue().encode("utf-8-sig")
+
+
+def word(project):
+    from docx import Document
+    from docx.shared import Pt, Inches, RGBColor
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+
+    doc = Document()
+    section = doc.sections[0]
+    section.page_width, section.page_height = Inches(8.5), Inches(11)
+    section.left_margin = section.right_margin = section.top_margin = section.bottom_margin = Inches(1)
+    footer = section.footer.paragraphs[0]
+    footer.alignment = 1
+    page_no = OxmlElement("w:fldSimple")
+    page_no.set(qn("w:instr"), "PAGE")
+    footer._p.append(page_no)
+    styles = {"h1": "Title", "h2": "Heading 1", "h3": "Heading 2", "note": "Caption"}
+    for name, size in [("Normal", 12), ("Title", 18), ("Heading 1", 15), ("Heading 2", 13), ("Caption", 10)]:
+        style = doc.styles[name]
+        style.font.name, style.font.size = "Times New Roman", Pt(size)
+        style.font.color.rgb = RGBColor.from_string("415471" if name == "Caption" else "161E2C")
+        style.font.italic = False
+        fonts = style.element.rPr.rFonts
+        for attr in list(fonts.attrib):
+            if "theme" in attr.lower():
+                del fonts.attrib[attr]
+        fonts.set(qn("w:eastAsia"), "Microsoft YaHei")
+        style.paragraph_format.space_after = Pt(6)
+        style.paragraph_format.line_spacing = 1.1
+    for border in doc.styles["Title"].element.xpath("./w:pPr/w:pBdr/w:bottom"):
+        border.set(qn("w:val"), "nil")
+    for kind, data in blocks(project):
+        if kind == "table":
+            table = doc.add_table(rows=0, cols=len(data[0]))
+            table.style = "Light Shading Accent 1"
+            if len(data[0]) == 3:
+                table.autofit = False
+                for col, width in zip(table.columns, [3.65, 1.15, 1.7]):
+                    col.width = Inches(width)
+            for i, values in enumerate(data):
+                row = table.add_row()
+                if not i:
+                    row._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+                for cell, value in zip(row.cells, values):
+                    par = cell.paragraphs[0]
+                    par.paragraph_format.keep_with_next = not i
+                    par.add_run(clean(value)).font.size = Pt(10)
+                    par.paragraph_format.space_before = par.paragraph_format.space_after = Pt(3)
+        elif kind == "link":
+            par = doc.add_paragraph()
+            link = OxmlElement("w:hyperlink")
+            link.set(qn("r:id"), par.part.relate_to(data, RT.HYPERLINK, is_external=True))
+            run = par.add_run(data)
+            run.font.size, run.font.underline = Pt(10), True
+            link.append(run._r)
+            par._p.append(link)
+        else:
+            par = doc.add_paragraph(clean(data), style=styles.get(kind, "Normal"))
+            if kind == "quote":
+                par.paragraph_format.left_indent = Inches(0.15)
+    stream = BytesIO()
+    doc.save(stream)
+    return stream.getvalue()
+
+
+CSS = """
+body { font-family:sans-serif; font-size:10.5pt; line-height:1.42; color:#24334a; margin:0 }
+h1 { font-size:19pt; color:#142f54; margin:0 0 10pt }
+h2 { font-size:14pt; color:#1c3967; margin:15pt 0 6pt }
+h3 { font-size:11pt; color:#27436e; margin:10pt 0 4pt }
+p { margin:3pt 0 7pt }
+.note { color:#536982; font-size:8.8pt }
+.quote { margin-left:10pt; font-size:10pt }
+a { color:#24589a; font-size:9pt }
+table { width:100%; border-collapse:collapse; font-size:9pt }
+td, th { border:0.5pt solid #c7d0dd; padding:4pt }
+th { text-align:left; color:#1c3967 }
+"""
+
+
+def pdf(project):
+    import pymupdf as fitz
+
+    def esc(text):
+        # Permit wrapping long identifiers/URLs without treating text as HTML.
+        return html.escape(re.sub(r"([!-~]{48})(?=[!-~])", "\\1\u200b", clean(text)))
+
+    parts = []
+    for kind, data in blocks(project):
+        if kind == "table":
+            parts.append("<table>")
+            for i, row in enumerate(data):
+                tag = "td" if i else "th"
+                parts.append("<tr>" + "".join(f"<{tag}>{esc(s)}</{tag}>" for s in row) + "</tr>")
+            parts.append("</table>")
+        elif kind == "link":
+            parts.append(f'<p><a href="{html.escape(data)}">{esc(data)}</a></p>')
+        elif kind in {"note", "quote"}:
+            parts.append(f'<p class="{kind}">{esc(data)}</p>')
+        else:
+            parts.append(f"<{kind}>{esc(data)}</{kind}>")
+
+    def rectfn(index, previous):
+        if index >= 300:
+            raise ValueError("PDF 超过 300 页，请缩小研究范围")
+        return fitz.Rect(0, 0, 595, 842), fitz.Rect(52, 54, 543, 784), None
+
+    with PDF_LOCK:
+        story = fitz.Story("".join(parts), user_css=CSS)
+        with story.write_with_links(rectfn) as document:
+            for page in document:
+                page.insert_text((52, 814), f"PaperLens Agent   /   {page.number + 1} of {len(document)}",
+                                 fontsize=8, color=(0.31, 0.41, 0.55))
+            document.subset_fonts()
+            return document.tobytes(garbage=4, deflate=True)
+
+
+def render(project: dict, fmt: str) -> bytes:
+    exporters = {"md": markdown, "csv": csv_bytes, "pdf": pdf, "docx": word}
+    if fmt not in exporters:
+        raise ValueError("Unsupported report format")
+    return exporters[fmt](project)
