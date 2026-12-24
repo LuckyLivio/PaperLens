@@ -54,7 +54,7 @@ test('built workbench submits the selected profile and clears it when local enha
   await expect(profile.locator('option[value="accuracy-40c"]')).toHaveCount(1)
   await expect(profile.locator('option[value="accuracy-40d"]')).toHaveCount(1)
   await expect(profile.locator('option[value="accuracy-40g"]')).toHaveCount(1)
-  await expect(profile.locator('option[value="accuracy-40h"]')).toHaveCount(1)
+  await expect(profile.locator('option[value="accuracy-40i"]')).toHaveCount(1)
   await expect(profile.locator('option[value="accuracy-40e"],option[value="accuracy-40f"]')).toHaveCount(0)
   await page.getByRole('button', { name:'开始研究' }).click()
   await expect.poll(() => runs[0]?.accuracy_profile).toBe('accuracy-40d')
