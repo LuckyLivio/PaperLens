@@ -1,0 +1,399 @@
+{
+  "mini": {
+    "base": {
+      "total": {
+        "questions": 6,
+        "complete": 2,
+        "legacy": 2,
+        "refs": 18,
+        "hits": 14,
+        "calculations": 4,
+        "correct_calculations": 2,
+        "published": 38,
+        "failures": 0
+      },
+      "answerable": {
+        "questions": 6,
+        "complete": 2,
+        "legacy": 2,
+        "refs": 18,
+        "hits": 14,
+        "calculations": 4,
+        "correct_calculations": 2,
+        "published": 38,
+        "failures": 0
+      },
+      "types": {
+        "comparison": {
+          "questions": 1,
+          "complete": 0,
+          "legacy": 0,
+          "refs": 4,
+          "hits": 3,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 6,
+          "failures": 0
+        },
+        "numeric": {
+          "questions": 3,
+          "complete": 2,
+          "legacy": 2,
+          "refs": 7,
+          "hits": 7,
+          "calculations": 4,
+          "correct_calculations": 2,
+          "published": 17,
+          "failures": 0
+        },
+        "survey": {
+          "questions": 2,
+          "complete": 0,
+          "legacy": 0,
+          "refs": 7,
+          "hits": 4,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 15,
+          "failures": 0
+        }
+      },
+      "mean_seconds": 44.29
+    },
+    "lora": {
+      "total": {
+        "questions": 6,
+        "complete": 3,
+        "legacy": 4,
+        "refs": 18,
+        "hits": 14,
+        "calculations": 4,
+        "correct_calculations": 2,
+        "published": 34,
+        "failures": 0
+      },
+      "answerable": {
+        "questions": 6,
+        "complete": 3,
+        "legacy": 4,
+        "refs": 18,
+        "hits": 14,
+        "calculations": 4,
+        "correct_calculations": 2,
+        "published": 34,
+        "failures": 0
+      },
+      "types": {
+        "comparison": {
+          "questions": 1,
+          "complete": 1,
+          "legacy": 1,
+          "refs": 4,
+          "hits": 4,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 4,
+          "failures": 0
+        },
+        "numeric": {
+          "questions": 3,
+          "complete": 2,
+          "legacy": 3,
+          "refs": 7,
+          "hits": 7,
+          "calculations": 4,
+          "correct_calculations": 2,
+          "published": 17,
+          "failures": 0
+        },
+        "survey": {
+          "questions": 2,
+          "complete": 0,
+          "legacy": 0,
+          "refs": 7,
+          "hits": 3,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 13,
+          "failures": 0
+        }
+      },
+      "mean_seconds": 40.503
+    },
+    "paired": {
+      "wins": [
+        "dev25-02"
+      ],
+      "losses": [],
+      "ties": [
+        "dev24-01",
+        "dev24-02",
+        "dev25-01",
+        "dev26-01",
+        "dev26-02"
+      ]
+    }
+  },
+  "pilot": {
+    "base": {
+      "total": {
+        "questions": 16,
+        "complete": 6,
+        "legacy": 5,
+        "refs": 49,
+        "hits": 35,
+        "calculations": 8,
+        "correct_calculations": 4,
+        "published": 101,
+        "failures": 0
+      },
+      "answerable": {
+        "questions": 16,
+        "complete": 6,
+        "legacy": 5,
+        "refs": 49,
+        "hits": 35,
+        "calculations": 8,
+        "correct_calculations": 4,
+        "published": 101,
+        "failures": 0
+      },
+      "types": {
+        "comparison": {
+          "questions": 3,
+          "complete": 1,
+          "legacy": 1,
+          "refs": 10,
+          "hits": 5,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 19,
+          "failures": 0
+        },
+        "conflict": {
+          "questions": 2,
+          "complete": 1,
+          "legacy": 1,
+          "refs": 4,
+          "hits": 2,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 10,
+          "failures": 0
+        },
+        "numeric": {
+          "questions": 6,
+          "complete": 3,
+          "legacy": 2,
+          "refs": 16,
+          "hits": 16,
+          "calculations": 8,
+          "correct_calculations": 4,
+          "published": 36,
+          "failures": 0
+        },
+        "survey": {
+          "questions": 5,
+          "complete": 1,
+          "legacy": 1,
+          "refs": 19,
+          "hits": 12,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 36,
+          "failures": 0
+        }
+      },
+      "mean_seconds": 43.831
+    },
+    "lora": {
+      "total": {
+        "questions": 16,
+        "complete": 6,
+        "legacy": 6,
+        "refs": 49,
+        "hits": 33,
+        "calculations": 8,
+        "correct_calculations": 4,
+        "published": 84,
+        "failures": 0
+      },
+      "answerable": {
+        "questions": 16,
+        "complete": 6,
+        "legacy": 6,
+        "refs": 49,
+        "hits": 33,
+        "calculations": 8,
+        "correct_calculations": 4,
+        "published": 84,
+        "failures": 0
+      },
+      "types": {
+        "comparison": {
+          "questions": 3,
+          "complete": 2,
+          "legacy": 2,
+          "refs": 10,
+          "hits": 6,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 12,
+          "failures": 0
+        },
+        "conflict": {
+          "questions": 2,
+          "complete": 1,
+          "legacy": 1,
+          "refs": 4,
+          "hits": 2,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 9,
+          "failures": 0
+        },
+        "numeric": {
+          "questions": 6,
+          "complete": 3,
+          "legacy": 3,
+          "refs": 16,
+          "hits": 16,
+          "calculations": 8,
+          "correct_calculations": 4,
+          "published": 30,
+          "failures": 0
+        },
+        "survey": {
+          "questions": 5,
+          "complete": 0,
+          "legacy": 0,
+          "refs": 19,
+          "hits": 9,
+          "calculations": 0,
+          "correct_calculations": 0,
+          "published": 33,
+          "failures": 0
+        }
+      },
+      "mean_seconds": 41.248
+    },
+    "paired": {
+      "wins": [
+        "dev25-02"
+      ],
+      "losses": [
+        "dev25-04"
+      ],
+      "ties": [
+        "dev24-01",
+        "dev24-02",
+        "dev24-03",
+        "dev24-04",
+        "dev25-01",
+        "dev25-03",
+        "dev26-01",
+        "dev26-02",
+        "dev26-03",
+        "dev26-04",
+        "dev26-05",
+        "dev26-06",
+        "dev26-07",
+        "dev26-08"
+      ]
+    }
+  },
+  "numeric": {
+    "base": {
+      "total": {
+        "questions": 10,
+        "complete": 4,
+        "legacy": 3,
+        "refs": 28,
+        "hits": 27,
+        "calculations": 15,
+        "correct_calculations": 6,
+        "published": 58,
+        "failures": 0
+      },
+      "answerable": {
+        "questions": 10,
+        "complete": 4,
+        "legacy": 3,
+        "refs": 28,
+        "hits": 27,
+        "calculations": 15,
+        "correct_calculations": 6,
+        "published": 58,
+        "failures": 0
+      },
+      "types": {
+        "numeric": {
+          "questions": 10,
+          "complete": 4,
+          "legacy": 3,
+          "refs": 28,
+          "hits": 27,
+          "calculations": 15,
+          "correct_calculations": 6,
+          "published": 58,
+          "failures": 0
+        }
+      },
+      "mean_seconds": 41.393
+    },
+    "lora": {
+      "total": {
+        "questions": 10,
+        "complete": 4,
+        "legacy": 5,
+        "refs": 28,
+        "hits": 27,
+        "calculations": 15,
+        "correct_calculations": 6,
+        "published": 55,
+        "failures": 0
+      },
+      "answerable": {
+        "questions": 10,
+        "complete": 4,
+        "legacy": 5,
+        "refs": 28,
+        "hits": 27,
+        "calculations": 15,
+        "correct_calculations": 6,
+        "published": 55,
+        "failures": 0
+      },
+      "types": {
+        "numeric": {
+          "questions": 10,
+          "complete": 4,
+          "legacy": 5,
+          "refs": 28,
+          "hits": 27,
+          "calculations": 15,
+          "correct_calculations": 6,
+          "published": 55,
+          "failures": 0
+        }
+      },
+      "mean_seconds": 42.507
+    },
+    "paired": {
+      "wins": [],
+      "losses": [],
+      "ties": [
+        "dev26-01",
+        "dev26-02",
+        "dev26-03",
+        "dev26-07",
+        "dev26-08",
+        "dev26-13",
+        "dev26-14",
+        "dev26-19",
+        "dev26-20",
+        "dev26-21"
+      ]
+    }
+  }
+}

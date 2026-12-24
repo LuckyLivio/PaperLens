@@ -1,0 +1,173 @@
+{
+  "all_controlled": true,
+  "rows": [
+    {
+      "id": "dev24-01",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev24-02",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev24-03",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev24-04",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev25-01",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev25-02",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev25-03",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev25-04",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-01",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-02",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-03",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-04",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-05",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-06",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-07",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-08",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-13",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-14",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-19",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-20",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    },
+    {
+      "id": "dev26-21",
+      "same_cross_inputs": true,
+      "same_queries": true,
+      "same_pool": true,
+      "same_profile": true,
+      "different_weights": true
+    }
+  ]
+}

@@ -373,6 +373,14 @@ class Index:
             orders["reranked"] = ranked(signals["reranked"], cross_order)
             device["cross_pairs"] = sum(len(ids) for _, ids in searches)
             device["cross_revision"] = neural.fingerprint()["revision"]
+            device["cross_fingerprint"] = neural.fingerprint()
+            from hashlib import sha256
+            import json
+
+            device["cross_inputs_sha256"] = sha256(json.dumps(
+                [(clean(q, 1100), [clean(self.rows[i]["text"], 4200) for i in sorted(ids, key=lambda i: len(self.rows[i]["text"]))])
+                 for q, ids in searches], ensure_ascii=False, separators=(",", ":")
+            ).encode("utf8")).hexdigest()
         else:
             signals["reranked"] = hybrid
             orders["reranked"] = orders["hybrid"]

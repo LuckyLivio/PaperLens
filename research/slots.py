@@ -75,7 +75,9 @@ def plan(topic, queries=()):
 def reranker():
     from paperlens.ranking.cross_encoder import REVISION, QwenReranker
 
-    return QwenReranker(ranking.CACHE / "models" / ("Qwen3-Reranker-0.6B-" + REVISION))
+    import os
+
+    return QwenReranker(os.environ.get("PAPERLENS_RERANKER_DIR") or ranking.CACHE / "models" / ("Qwen3-Reranker-0.6B-" + REVISION))
 
 
 def shortfall(plan, rows):
