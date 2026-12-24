@@ -22,16 +22,23 @@ ARMS = (
     "accuracy-40f",
     "accuracy-40g",
     "accuracy-40h",
+    "accuracy-40i",
 )
 
 
+READING = "a4513e3cc5ecff3f79679c84a3ba2def9d3dbb24eff24b22198d80310a053685"
 VALUES = "cc6ef42e5f009cd175cf0bc46c328b42b006cb578f98e48e5af6efc038b41a46"
 FIELD = "4651a2124c85c41cf1f706c380dffc430aea9ce1db23d94653ad8b5c68d4023c"
 TRANSFER = "4f4e1c1db730b8aa4dbb5526f25dfe25e6b81399b83e993ad31f4f4a19531a2d"
 
 
 def development_root(cohort):
-    frozen = {"transfer": TRANSFER, "field": FIELD, "values": VALUES}
+    frozen = {
+        "transfer": TRANSFER,
+        "field": FIELD,
+        "values": VALUES,
+        "reading": READING,
+    }
     if cohort in frozen:
         root = HOME / cohort
         if ledger.sha(root / "manifest.json") != frozen[cohort]:
@@ -118,7 +125,7 @@ def run(tag, cohort, profile, resume=False):
         role="development",
         resume=resume,
         options={"accuracy_profile": profile},
-        paper_count=2 if cohort in ("field", "values") else 3,
+        paper_count=2 if cohort in ("field", "values", "reading") else 3,
     )
 
 
@@ -127,7 +134,15 @@ if __name__ == "__main__":
     parser.add_argument("tag")
     parser.add_argument(
         "cohort",
-        choices=["pilot", "extension", "development", "transfer", "field", "values"],
+        choices=[
+            "pilot",
+            "extension",
+            "development",
+            "transfer",
+            "field",
+            "values",
+            "reading",
+        ],
     )
     parser.add_argument("profile", choices=ARMS)
     parser.add_argument("--resume", action="store_true")

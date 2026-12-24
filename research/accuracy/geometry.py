@@ -256,8 +256,12 @@ def _cells(frame, grid, mode):
     return cells, panel_parts
 
 
-def _parse(page, pid, version, mode, *, paired=False):
+def _parse(page, pid, version, mode, *, paired=False, bands=False):
     def candidates(view):
+        if bands:
+            from .bands40 import candidates as expanded
+
+            return expanded(view)
         if paired:
             from .pairs40 import resolve
 
@@ -277,6 +281,10 @@ def _parse(page, pid, version, mode, *, paired=False):
         ):
             continue
         cells, panel = _cells(frame, candidate, mode)
+        if bands and cells:
+            from .row_bands40 import enrich
+
+            cells = enrich(frame, candidate, cells)
         if not cells:
             continue
         occupied.append(rect)
@@ -307,9 +315,9 @@ def _parse(page, pid, version, mode, *, paired=False):
     return sorted(results, key=lambda item: (item["bbox"][1], item["bbox"][0]))
 
 
-def tables(page, pid, version=1, *, paired=False):
+def tables(page, pid, version=1, *, paired=False, bands=False):
     """Extract numeric tables. r and c are zero-based within a physical panel."""
-    return _parse(page, pid, version, "candidate", paired=paired)
+    return _parse(page, pid, version, "candidate", paired=paired, bands=bands)
 
 
 def development(page, pid, variant):

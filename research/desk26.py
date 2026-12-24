@@ -24,6 +24,7 @@ from .accuracy import (
     verify,
 )
 from .accuracy.policy import (
+    BANDS,
     MATRIX,
     MODERN,
     PAIRED,
@@ -129,6 +130,8 @@ def evidence(s):
     by_paper, notes = pipeline.corpus(s["id"], papers, policy)
     if any(by_paper.values()):
         plan, stages, issues = pipeline.prepare(topic, papers, policy)
+        if policy.revision == BANDS and plan.get("kind") == "measurement":
+            by_paper, notes = pipeline.corpus(s["id"], papers, policy, read_tables=True)
         notes += issues
     else:
         plan, stages = requests.automatic(topic, papers), []
@@ -215,7 +218,10 @@ def write(s):
             "provider": "未调用",
         }
     plan = s["slot_plan"]["requirements"]
-    groups, _ = pipeline.corpus(s["id"], s["papers"], policy)
+    if policy.revision == BANDS and plan.get("kind") == "measurement":
+        groups, _ = pipeline.corpus(s["id"], s["papers"], policy, read_tables=True)
+    else:
+        groups, _ = pipeline.corpus(s["id"], s["papers"], policy)
     all_rows = [e for group in groups.values() for e in group]
     stages = []
     kept = s["kept26"]
@@ -394,7 +400,7 @@ def check(s):
                         prose,
                         s["evidence"],
                         s["papers"],
-                        precise=policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED, PAIRED),
+                        precise=policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED, PAIRED, BANDS),
                     )
                 except (RuntimeError, ValueError, OSError, ImportError) as exc:
                     notes.append(
@@ -403,8 +409,8 @@ def check(s):
                     )
                     audit["nli_error"] = type(exc).__name__
                 else:
-                    if policy.revision in (SCOPED, QUOTED, PAIRED):
-                        if policy.revision in (QUOTED, PAIRED):
+                    if policy.revision in (SCOPED, QUOTED, PAIRED, BANDS):
+                        if policy.revision in (QUOTED, PAIRED, BANDS):
                             from .accuracy.quote40 import retry
                         else:
                             from .accuracy.retake40 import retry

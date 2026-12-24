@@ -254,6 +254,7 @@ def recover(
     separate_refs=False,
     mark_refs=False,
     paired=False,
+    bands=False,
 ):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
@@ -261,10 +262,10 @@ def recover(
     else:
         from .tables40 import tables
 
-        if paired:
+        if paired or bands:
             from functools import partial
 
-            tables = partial(tables, paired=True)
+            tables = partial(tables, paired=paired, bands=bands)
 
     if scoped:
         from .table_scope40 import scoped_views as render_views
@@ -380,6 +381,7 @@ def passages(
     separate_refs=False,
     mark_refs=False,
     paired=False,
+    bands=False,
 ):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
@@ -392,6 +394,7 @@ def passages(
             separate_refs=separate_refs,
             mark_refs=mark_refs,
             paired=paired,
+            bands=bands,
         )
     else:
         views, notes = recover(project, paper) if structured else ([], [])

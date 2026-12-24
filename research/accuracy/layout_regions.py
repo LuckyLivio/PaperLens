@@ -343,7 +343,10 @@ def _candidates(frame):
 
 
 def regions(frame):
-    candidates = list(_candidates(frame))
+    yield from nearby(list(_candidates(frame)))
+
+
+def nearby(candidates):
     direct = [
         g for g in candidates if g.distance <= 42 or g.sections and g.distance < 90
     ]
