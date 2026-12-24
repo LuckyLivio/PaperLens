@@ -1,0 +1,50 @@
+{
+  "run": "26-EXTERNAL40",
+  "git": "f387b9cfa71dd5020c9a7c2e65fdda6e40189e14",
+  "code": "d433694d276b3ad59816614f8b3bb1b42399d3e187e1852e41b57ae8d8d983e7",
+  "profile": "accuracy-40i",
+  "manifest_sha256": "79c0aa22838044cd2c0cb8ba0df2580c0b4312e3cdddce244c11321f0be284d4",
+  "input": "960bc68d0b2a9cb4384c1630c91245f72f0720230d3bad4e09c0d03ed798f581",
+  "pdfs": "b8c753cf706825288487de453902e348c938f335503b4152e5b94fa1c79acebc",
+  "archive_sha256": "34a71ae6990a08797c6427898895be1abdd5d675b002d6d968d407f4854c08f9",
+  "lock": "6e49f62b514b1c8daedf6ffdd200fe1bd17940acbf17dcc2bc3cf7dc2973fb7d",
+  "review_sha256": "da774a386f011df40097c1a2aa148e6156e638c15a219681d1405b598d4f1a60",
+  "scoring": {
+    "__init__.py": "417c036ef8792ff10b4e5725a3a97fba4372baae4cd60bd4e4a1c152dfdc6504",
+    "api.py": "06a3431124020cb32c12ef028bc8df560c958f97cca0b1bfdcf105189109bded",
+    "axes.py": "d241e70b476c7b6446a0dbb2aac6dc28051bf51028c5740442ed442ca611a391",
+    "check_dev.py": "4cdc5d73459b4f81bcd6eb907202192c118b2754f2c2169cd238fe04ac2756af",
+    "numbers.py": "e6030285dcb812f45237bf708a56ce01ad09174ab66d945cd07ffa73e92a9b5d",
+    "source.py": "2f792cd2981cb8c8f238e0b44e9201d9b63dc1a60568baf3a7bb0c2fe93d3dfa"
+  },
+  "total": {
+    "questions": 8,
+    "complete": 2,
+    "legacy": 3,
+    "refs": 17,
+    "hits": 8,
+    "calculations": 1,
+    "correct_calculations": 0,
+    "published": 22,
+    "failures": 0
+  },
+  "mean_seconds": 41.116,
+  "peak_MiB": 11960,
+  "fallbacks": 0,
+  "both": 2,
+  "extra_errors": 4,
+  "semantic": {
+    "complete": 4,
+    "supported": 18,
+    "claims": 22,
+    "false_rejections": 2
+  },
+  "stages": {
+    "shortlist_hits": 9,
+    "initial_context_hits": 10,
+    "context_hits": 10,
+    "draft_hits": 5,
+    "lost_at_review": 0,
+    "rejected": 3
+  }
+}
