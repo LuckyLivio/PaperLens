@@ -28,6 +28,7 @@ from .accuracy.policy import (
     MODERN,
     PROGRAM_V3,
     PROGRAM_V4,
+    PREMISE,
     RECHECK,
     SCOPED,
     TARGETED,
@@ -391,7 +392,7 @@ def check(s):
                         prose,
                         s["evidence"],
                         s["papers"],
-                        precise=policy.revision in (TARGETED, RECHECK, SCOPED),
+                        precise=policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE),
                     )
                 except (RuntimeError, ValueError, OSError, ImportError) as exc:
                     notes.append(

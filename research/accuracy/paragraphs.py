@@ -46,11 +46,12 @@ def split(text, target=740):
         yield begin, len(text)
 
 
-def paragraphs(page, paper, section, seen):
+def paragraphs(page, paper, section, seen, *, citations=None):
     from .sources import in_page, valid_box
+    from .superscript40 import blocks
 
     items = []
-    for b in page.get_text("blocks", sort=True):
+    for b in blocks(page, citations):
         if b[6] != 0:
             continue
         body = " ".join(
@@ -71,6 +72,13 @@ def paragraphs(page, paper, section, seen):
         if not heading and (len(body) < 25 or body in seen):
             continue
         seen.add(body)
+        metadata = {}
+        if citations is not None and citations.owner is page.parent:
+            from dataclasses import asdict
+
+            marks = citations.marks.get((page.number + 1, b[5]), ())
+            if marks:
+                metadata["paragraph_reference_marks"] = [asdict(m) for m in marks]
         items.append(
             card(
                 paper["id"],
@@ -80,6 +88,7 @@ def paragraphs(page, paper, section, seen):
                 "text",
                 paper.get("version", 1),
                 heading=heading,
+                **metadata,
             )
         )
     output = []
@@ -108,6 +117,11 @@ def paragraphs(page, paper, section, seen):
                     parts=len(chunks),
                     span=[offset, offset + len(text)],
                     source_format="paragraph40",
+                    **(
+                        {"paragraph_reference_marks": item["paragraph_reference_marks"]}
+                        if "paragraph_reference_marks" in item
+                        else {}
+                    ),
                 )
             )
     return output, section

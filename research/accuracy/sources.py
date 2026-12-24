@@ -67,7 +67,11 @@ def matrix_text(cells, code=None):
         suffix = (
             f" {x['unit']}" if x.get("unit") and x["unit"] not in x["value"] else ""
         )
-        return (("[" + code(x) + "] ") if code else "") + x.get("display_value", x["value"]) + suffix
+        return (
+            (("[" + code(x) + "] ") if code else "")
+            + x.get("display_value", x["value"])
+            + suffix
+        )
 
     if regular:
         ids = sorted(cols)
@@ -240,7 +244,9 @@ def physical(e):
     return data
 
 
-def recover(project, paper, *, narrative=None, focus=False, scoped=False):
+def recover(
+    project, paper, *, narrative=None, focus=False, scoped=False, separate_refs=False
+):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
         from .geometry import tables
@@ -267,12 +273,22 @@ def recover(project, paper, *, narrative=None, focus=False, scoped=False):
     with documents.PDF_LOCK, pymupdf.open(path) as doc:
         if doc.needs_pass or not 1 <= len(doc) <= 150:
             raise ValueError("Invalid PDF")
+        citations = None
+        if separate_refs and narrative is not None:
+            from .superscript40 import index
+
+            try:
+                citations = index(doc)
+            except (RuntimeError, ValueError, KeyError, IndexError, ArithmeticError):
+                notes.append("上标引文位置不确定，保留原始文字。")
         section, seen = "", set()
         for page in doc:
             if narrative is not None:
                 from .paragraphs import paragraphs
 
-                parts, section = paragraphs(page, paper, section, seen)
+                parts, section = paragraphs(
+                    page, paper, section, seen, citations=citations
+                )
                 narrative.extend(parts)
                 if len(narrative) > MAX_CARDS:
                     raise ValueError("Too many paragraphs")
@@ -341,12 +357,24 @@ def in_page(rows):
 
 
 def passages(
-    project, paper, *, structured=True, semantic_blocks=False, focus=False, scoped=False
+    project,
+    paper,
+    *,
+    structured=True,
+    semantic_blocks=False,
+    focus=False,
+    scoped=False,
+    separate_refs=False,
 ):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
         views, notes = recover(
-            project, paper, narrative=narrative, focus=focus, scoped=scoped
+            project,
+            paper,
+            narrative=narrative,
+            focus=focus,
+            scoped=scoped,
+            separate_refs=separate_refs,
         )
     else:
         views, notes = recover(project, paper) if structured else ([], [])

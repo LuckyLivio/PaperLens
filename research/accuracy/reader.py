@@ -275,6 +275,11 @@ For a multi-study comparison, answer each requested item with a separate claim p
     if context.plan.get("targeted40") and context.plan.get("chinese") and not numbers:
         role += """
 Use Chinese technical terminology specific to the field. Keep an ambiguous technical term in its English form when its translation is uncertain. Stop as soon as the requested items have been answered. Omit peripheral tools, examples and background."""
+    if context.plan.get("premise40"):
+        from . import premise40
+
+        body = premise40.describe(topic, context)
+        role += premise40.ROLE
     if numbers:
         role += "\n" + MATH
         body += "\nCalculator records:\n" + clean(
@@ -325,6 +330,11 @@ def complete_gaps(client, topic, ctx, rows, result, numbers, budget):
     if not codes:
         return ctx, result
     role = TASK + "\n" + ADD
+    if ctx.plan.get("premise40"):
+        from .premise40 import ROLE
+
+        role += ROLE
+        missing = [f | {"condition": ""} for f in missing]
     prompt = (
         "Question: "
         + clean(topic, 1500)
