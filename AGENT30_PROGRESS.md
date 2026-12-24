@@ -16,9 +16,19 @@
 - 评分命令：`.venv-agent/Scripts/python.exe -B -X utf8 -m eval26.development_scores 26-NATIVE30A`。原始归档与逐题评分为 `artifacts/agent26/26-NATIVE30A.jsonl.gz`、`26-NATIVE30A-scores.jsonl`。这些是开发集自动评分，不是独立测试或人工语义验收。
 - 定向引用/数值接入35项通过；补充物理条件负例后的算术/布局/接入64项通过；新增配置回归后 `tests/test_agent30_alignment.py` 共10项通过。上述测试存在重叠，不相加计数。
 
-## 当前恢复入口
+## 操作数声明重选（NUMERIC30B）
 
-`26-PILOT30A` 与 `26-NUMERIC30A` 均完成且已评分，无执行失败：
+- `accuracy-30a` 现校验计算表达式操作数是否同时存在于所选 `values` 与可寻址物理单元格簿；若不一致，向选择器反馈缺失 V 码并只允许一次完整替换选择。
+- `26-NUMERIC30B`：10题、执行失败0、完整4/10、事实27/28、派生量6/15、发布58条。相对 NUMERIC30A：事实25→27；答全4→4；正确派生量6→6。
+- dev26-01 中选择器最初只声明 V39、计算引用 V47；重选后两项 readings 均入选，恢复遗漏事实。确定性执行器仍以 `Different measurement contexts` 拒绝两种派生式，属于正确保留的硬条件，不为得分放宽。
+- `tests/test_agent30_alignment.py` 11项；联合 numeric_alignment/arithmetic/reader 共73项通过。回归及逐题评分已归档到 artifacts/agent26/26-NUMERIC30B*，实验账已更新。
+- 阶段提交 `2b89821765f240bbe72845da05096299396aaa54` 已推送并核对远程。
+
+## LoRA GPU smoke 状态
+
+PEFT 0.17.1 与 Accelerate 1.10.1 已安装到 `.venv-rank`。已知本地基础模型、QASPER train/validation index；此前训练脚本尚未落盘。本阶段正在补最小真实 GPU smoke，未启动正式训练、未读旧 test 或历史108题。数据筛选文档 `docs/agent30-data-sources.md` 说明了候选集合的许可和标签局限；扩大到10,000独立问题仍未达成。
+
+当前产品仍是 PaperRank2.6与冻结Qwen重排；新LoRA未完成验收和同条件A/B，不允许切成默认。`26-PILOT30A` 与 `26-NUMERIC30A` 均完成且已评分，无执行失败：
 
 | 产品回归 | 答全 | 事实命中 | 派生量 |
 |---|---:|---:|---:|
