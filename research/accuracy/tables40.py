@@ -230,9 +230,9 @@ def _fallback(frame, paper_id, version, original):
         }
 
 
-def tables(page, paper_id, version=1):
+def tables(page, paper_id, version=1, *, paired=False):
     """Extract the same schema as geometry.tables without touching the PDF."""
-    result = geometry.tables(page, paper_id, version)
+    result = geometry.tables(page, paper_id, version, paired=paired)
     if not result or (
         len(result) == 1
         and not result[0]["panel"]

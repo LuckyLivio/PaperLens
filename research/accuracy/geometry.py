@@ -256,11 +256,18 @@ def _cells(frame, grid, mode):
     return cells, panel_parts
 
 
-def _parse(page, pid, version, mode):
+def _parse(page, pid, version, mode, *, paired=False):
+    def candidates(view):
+        if paired:
+            from .pairs40 import resolve
+
+            return resolve(regions(view))
+        return regions(view)
+
     results = []
     occupied = []
     for candidate, frame in sorted(
-        ((region, view) for view in frames(page) for region in regions(view)),
+        ((region, view) for view in frames(page) for region in candidates(view)),
         key=lambda pair: pair[0].distance,
     ):
         rect = frame.source(candidate.area)
@@ -300,9 +307,9 @@ def _parse(page, pid, version, mode):
     return sorted(results, key=lambda item: (item["bbox"][1], item["bbox"][0]))
 
 
-def tables(page, pid, version=1):
+def tables(page, pid, version=1, *, paired=False):
     """Extract numeric tables. r and c are zero-based within a physical panel."""
-    return _parse(page, pid, version, "candidate")
+    return _parse(page, pid, version, "candidate", paired=paired)
 
 
 def development(page, pid, variant):

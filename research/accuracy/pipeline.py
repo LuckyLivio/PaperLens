@@ -25,6 +25,7 @@ from .policy import (
     MATRIX,
     MODERN,
     NAME,
+    PAIRED,
     PREMISE,
     PREVIOUS,
     PROGRAM_V2,
@@ -39,6 +40,7 @@ from .policy import (
 
 STAGES = {
     "requirements": "问题分解",
+    "answer form": "核对所需读数",
     "locate passages": "确认要点原文",
     "locate cells": "表格定位",
     "check cells": "操作数复核",
@@ -89,6 +91,10 @@ def prepare(topic, papers, policy):
                     "模型分解未完成，回退到原问题的子句检索 · " + type(e).__name__
                 )
                 plan = requests.automatic(topic, papers) | {"source": "fallback"}
+            if policy.revision == PAIRED:
+                from .pairs40 import check_form
+
+                check_form(client, topic, plan)
     elif policy.plan == "plain":
         plan = retrieval.primary(topic)
     else:
@@ -97,14 +103,14 @@ def prepare(topic, papers, policy):
         plan["matrix40"] = True
     if policy.revision in WITH_PARENTS:
         plan["focus40"] = True
-    if policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED):
+    if policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED, PAIRED):
         plan["targeted40"] = True
-    if policy.revision in (RECHECK, SCOPED, PREMISE, QUOTED):
+    if policy.revision in (RECHECK, SCOPED, PREMISE, QUOTED, PAIRED):
         plan["recheck40"] = True
     if plan.get("kind") == "correction":
         if policy.revision == PREMISE:
             plan["premise40"] = True
-        elif policy.revision == QUOTED:
+        elif policy.revision in (QUOTED, PAIRED):
             from .premise40 import isolate
 
             isolate(topic, plan)
@@ -123,7 +129,8 @@ def corpus(project, papers, policy):
             focus=policy.revision in WITH_PARENTS,
             scoped=policy.revision == SCOPED,
             separate_refs=policy.revision == PREMISE,
-            mark_refs=policy.revision == QUOTED,
+            mark_refs=policy.revision in (QUOTED, PAIRED),
+            paired=policy.revision == PAIRED,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)

@@ -253,12 +253,18 @@ def recover(
     scoped=False,
     separate_refs=False,
     mark_refs=False,
+    paired=False,
 ):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
         from .geometry import tables
     else:
         from .tables40 import tables
+
+        if paired:
+            from functools import partial
+
+            tables = partial(tables, paired=True)
 
     if scoped:
         from .table_scope40 import scoped_views as render_views
@@ -373,6 +379,7 @@ def passages(
     scoped=False,
     separate_refs=False,
     mark_refs=False,
+    paired=False,
 ):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
@@ -384,6 +391,7 @@ def passages(
             scoped=scoped,
             separate_refs=separate_refs,
             mark_refs=mark_refs,
+            paired=paired,
         )
     else:
         views, notes = recover(project, paper) if structured else ([], [])

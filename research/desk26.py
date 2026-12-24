@@ -26,6 +26,7 @@ from .accuracy import (
 from .accuracy.policy import (
     MATRIX,
     MODERN,
+    PAIRED,
     PREMISE,
     PROGRAM_V3,
     PROGRAM_V4,
@@ -393,7 +394,7 @@ def check(s):
                         prose,
                         s["evidence"],
                         s["papers"],
-                        precise=policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED),
+                        precise=policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED, PAIRED),
                     )
                 except (RuntimeError, ValueError, OSError, ImportError) as exc:
                     notes.append(
@@ -402,8 +403,8 @@ def check(s):
                     )
                     audit["nli_error"] = type(exc).__name__
                 else:
-                    if policy.revision in (SCOPED, QUOTED):
-                        if policy.revision == QUOTED:
+                    if policy.revision in (SCOPED, QUOTED, PAIRED):
+                        if policy.revision in (QUOTED, PAIRED):
                             from .accuracy.quote40 import retry
                         else:
                             from .accuracy.retake40 import retry

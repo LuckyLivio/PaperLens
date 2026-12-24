@@ -28,9 +28,10 @@ export const accuracyProfiles = {
   'accuracy-40b': '父段恢复与复算 · 40B',
   'accuracy-40c': '跨篇取证与复算 · 40C',
   'accuracy-40d': '默认 · 跨篇取证与原句复核 · 40D',
+  'accuracy-40g': '前提核对与原文引证 · 40G',
 }
 type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
-  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r' | 'accuracy-40e' | 'accuracy-40f' | 'accuracy-40g'
+  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r' | 'accuracy-40e' | 'accuracy-40f' | 'accuracy-40h'
 export type StageUsage = {
   name:string; input:number; output:number; final_tokens:number; reasoning_tokens?:number
   seconds:number; finish:string
