@@ -304,11 +304,21 @@ def evaluate(
     resume=False,
     options=None,
     seal=None,
+    paper_count=3,
 ):
     if not re.fullmatch(r"26-[a-zA-Z0-9_-]+", tag) or version not in ("2.5", "2.6"):
         raise ValueError("Unexpected arm")
+    if paper_count != 3 and not (
+        role == "development"
+        and seal is None
+        and namespace == "dev-" + tag.lower()
+        and paper_count in (1, 2)
+    ):
+        raise ValueError("Variable paper counts require isolated development inputs")
     if any(
-        set(req) != {"id", "topic", "paper_ids"} or len(set(req["paper_ids"])) != 3
+        set(req) != {"id", "topic", "paper_ids"}
+        or len(req["paper_ids"]) != paper_count
+        or len(set(req["paper_ids"])) != paper_count
         for req in requests
     ):
         raise ValueError("Input contract violation")

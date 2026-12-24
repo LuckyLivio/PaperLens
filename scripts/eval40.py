@@ -116,6 +116,7 @@ def run(tag, cohort, profile, resume=False):
         role="development",
         resume=resume,
         options={"accuracy_profile": profile},
+        paper_count=2 if cohort == "field" else 3,
     )
 
 
