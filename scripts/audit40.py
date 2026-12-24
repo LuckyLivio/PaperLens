@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 
@@ -10,6 +11,27 @@ from eval26 import ledger, native
 from eval26.development_scores import aggregate, label, score_engine, scoring_version
 from eval26.scoring import Scorer, with_geometry
 from scripts.eval40 import HOME, inputs
+
+# The first development publications predate scoring-material digests. A
+# retrospective check must use their original frozen manifests, even if a
+# replacement answer key would happen to give the same aggregate result.
+LEGACY_MANIFESTS = {
+    "pilot": "e0c64c09d668a4a7455fc72b245ef371c002ed02e40c601cd68465ece2cecd67",
+    "development": "a378b3c2b65c16ea2fd42028c0d4ad9e4cb81ce07dc16c37437bd8f0c4b458af",
+}
+
+
+def materials_digest(root):
+    """Verify each input actually read by the scorer, including geometry and aliases."""
+    raw = (root / "manifest.json").read_bytes()
+    frozen = json.loads(raw)
+    files = ("prompts", "sources", "papers", "questions", "locators")
+    if frozen.get("role") != "development" or any(
+        frozen["sha256"].get(name + ".jsonl") != ledger.sha(root / (name + ".jsonl"))
+        for name in files
+    ):
+        raise ValueError("Development scoring materials differ from the manifest")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def engine(root):
@@ -22,6 +44,83 @@ def engine(root):
         geometry,
         ledger.read(root / "locators.jsonl"),
     )
+
+
+def development(tag, rows, manifest, input_digest, pdfs, *, legacy=False):
+    cohort = manifest["cohort"]
+    if cohort not in ("pilot", "extension", "development") or manifest["tag"] != tag:
+        raise ValueError("Not a development cohort")
+    root = HOME / "dev" / ("pilot" if cohort == "pilot" else "")
+    digest = materials_digest(root)
+    if legacy and digest != LEGACY_MANIFESTS.get(cohort):
+        raise ValueError("Original development manifest required for legacy scores")
+    prompts, files = inputs(root)
+    if cohort == "extension":
+        pilot, _ = inputs(root / "pilot")
+        if prompts[: len(pilot)] != pilot:
+            raise ValueError("Changed development prefix")
+        prompts = prompts[len(pilot) :]
+    if (
+        native.digest(prompts) != input_digest
+        or manifest["input"] != input_digest
+        or manifest["files"] != {k: v[1] for k, v in files.items()}
+        or native.digest(sorted(manifest["files"].items())) != pdfs
+        or [r["id"] for r in rows] != [p["id"] for p in prompts]
+    ):
+        raise ValueError("Archived development inputs do not match the frozen cohort")
+    judge = engine(root)
+    if materials_digest(root) != digest:
+        raise ValueError("Development scoring materials changed during loading")
+    for row in rows:
+        q = judge.questions[row["id"]]
+        if q["topic"] != row["topic"] or q["paper_ids"] != list(
+            row["mapping"].values()
+        ):
+            raise ValueError("Question changed")
+    return judge, digest
+
+
+def regrade_legacy(run):
+    """Re-score saved publications locally, without a model, database or output file."""
+    tag = run["run"]
+    if not re.fullmatch(r"26-DEV40-[A-Z0-9]+", tag):
+        raise ValueError("Only development publications may be rechecked")
+    runs = HOME / "runs"
+    manifest = json.loads((runs / (tag + "-manifest.json")).read_bytes())
+    if manifest["cohort"] not in LEGACY_MANIFESTS:
+        raise ValueError("No frozen legacy development cohort")
+    archive = runs / (tag + ".jsonl.gz")
+    previous = json.loads((runs / (tag + "-audit.json")).read_bytes())
+    summary = run["summary"]
+    if (
+        summary != previous["summary"]
+        or summary["archive_sha256"] != ledger.sha(archive)
+        or summary["scoring"] != scoring_version()
+        or manifest["profile"] != run["policy"]["revision"]
+    ):
+        raise ValueError("Archived publication, audit or scorer changed")
+    rows = ledger.read(archive)
+    judge, digest = development(
+        tag, rows, manifest, run["input"], run["pdfs"], legacy=True
+    )
+    for row, old, public in zip(rows, previous["items"], run["records"], strict=True):
+        fresh = label(row, judge)
+        if old["run_id"] != row["run_id"] or any(old[k] != v for k, v in fresh.items()):
+            raise ValueError(f"Local grading mismatch for {row['id']}")
+        exported = {
+            "id": fresh["id"],
+            "kind": fresh["kind"],
+            "complete": fresh["complete"],
+            "facts": fresh["facts"],
+            "hits": len(fresh["hits"]),
+            "calculations": fresh["n_calc"],
+            "calculation_hits": len(fresh["calculation_hits"]),
+            "failure": bool(fresh["error"]),
+            "seconds": fresh["seconds"],
+        }
+        if any(public[k] != v for k, v in exported.items()):
+            raise ValueError(f"Exported counts mismatch for {row['id']}")
+    return digest
 
 
 def audit(row, judge, graph):
@@ -97,18 +196,15 @@ def run(tag):
     ):
         raise ValueError("Incomplete or non-development run")
     manifest = runs / (tag + "-manifest.json")
-    if manifest.exists():
-        cohort = json.loads(manifest.read_bytes())["cohort"]
-        if cohort not in ("pilot", "extension", "development"):
-            raise ValueError("Not a development cohort")
-        root = HOME / "dev" / ("pilot" if cohort == "pilot" else "")
-        judge = engine(root)
-        for row in rows:
-            q = judge.questions[row["id"]]
-            if q["topic"] != row["topic"] or q["paper_ids"] != list(
-                row["mapping"].values()
-            ):
-                raise ValueError("Question changed")
+    digest = None
+    if manifest.exists() or tag.startswith("26-DEV40-"):
+        judge, digest = development(
+            tag,
+            rows,
+            json.loads(manifest.read_bytes()),
+            meta["config"]["input_digest"],
+            meta["config"]["pdfs"],
+        )
     else:
         judge = score_engine()
     home = native.configure(meta["config"]["namespace"], "2.6")
@@ -147,6 +243,14 @@ def run(tag):
         print(x["id"], x["complete"], x["hits"], x["calculation_hits"], x["reasons"])
     print(summary["total"], summary["mean_seconds"])
     path = runs / f"{tag}-audit.json"
+    if digest:
+        if path.exists() and json.loads(path.read_bytes()) == {
+            "summary": summary,
+            "items": labels,
+        }:
+            # An identical pre-digest audit stays byte-for-byte unchanged.
+            return
+        summary["scoring_materials_sha256"] = digest
     payload = ledger.pack({"summary": summary, "items": labels})
     if path.exists() and path.read_text("utf8") == payload:
         return

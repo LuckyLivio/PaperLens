@@ -1,4 +1,4 @@
-"""Pair completed development publications without loading questions or answer keys."""
+"""Pair development counts. Re-grade pre-digest archives locally before comparison."""
 
 from __future__ import annotations
 
@@ -40,6 +40,18 @@ def load(tag):
     ]
 
 
+def materials(run):
+    summary = run["summary"]
+    if "scoring_materials_sha256" not in summary:
+        from scripts.audit40 import regrade_legacy
+
+        return regrade_legacy(run)
+    digest = summary["scoring_materials_sha256"]
+    if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("Invalid scoring materials digest")
+    return digest
+
+
 def compare(before, after):
     base, a = load(before)
     candidate, b = load(after)
@@ -51,6 +63,9 @@ def compare(before, after):
     for x, y in zip(a, b, strict=True):
         if any(x[k] != y[k] for k in ("id", "kind", "facts", "calculations")):
             raise ValueError("Unpaired questions or changed denominators")
+    digest = materials(base)
+    if digest != materials(candidate):
+        raise ValueError("Development scoring materials differ")
 
     def counts(rows):
         return {
@@ -92,6 +107,12 @@ def compare(before, after):
     return {
         "before": before,
         "after": after,
+        "scoring_materials_sha256": digest,
+        "regraded": [
+            r["run"]
+            for r in (base, candidate)
+            if "scoring_materials_sha256" not in r["summary"]
+        ],
         "total": report(pairs),
         "by_kind": {
             k: report([pair for pair in pairs if pair[0]["kind"] == k])
