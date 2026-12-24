@@ -31,6 +31,7 @@ def load(tag):
         row
         | {
             "reviewed": mark["complete"],
+            "both": int(bool(row["complete"] and mark["complete"])),
             "claims": mark["claims"],
             "supported": mark["supported"],
             "extra_errors": mark["extra_errors"],
@@ -67,6 +68,16 @@ def compare(before, after):
     if digest != materials(candidate):
         raise ValueError("Development scoring materials differ")
 
+    # A paired strategy comparison may change the implementation, not the model
+    # or its context, search and inference budgets.
+    def controls(run):
+        values = dict(run["policy"])
+        values.pop("revision")
+        return values
+
+    if controls(base) != controls(candidate):
+        raise ValueError("Different model or runtime controls")
+
     def counts(rows):
         return {
             "n": len(rows),
@@ -75,6 +86,7 @@ def compare(before, after):
                 for k in (
                     "complete",
                     "reviewed",
+                    "both",
                     "hits",
                     "facts",
                     "calculation_hits",
@@ -101,6 +113,7 @@ def compare(before, after):
             "after": counts([y for _, y in pairs]),
             "strict": change(pairs, "complete"),
             "semantic": change(pairs, "reviewed"),
+            "both": change(pairs, "both"),
         }
 
     pairs = list(zip(a, b, strict=True))

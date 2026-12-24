@@ -88,3 +88,21 @@ def test_legacy_recheck_detects_swapped_fact_ids_even_if_hit_count_matches(
     monkeypatch.setattr(audit40, "label", lambda row, judge: {"hits": [0]})
     with pytest.raises(ValueError, match="Local grading mismatch"):
         audit40.regrade_legacy(run)
+
+
+def test_pair_requires_fixed_reader_controls(monkeypatch):
+    def counts(tag):
+        return {
+            "input": "same",
+            "pdfs": "same",
+            "summary": {"scoring": {}, "scoring_materials_sha256": "a" * 64},
+            "policy": {
+                "revision": tag,
+                "model": "fixed",
+                "budget": 1200 if tag == "B" else 9800,
+            },
+        }, []
+
+    monkeypatch.setattr(compare40, "load", counts)
+    with pytest.raises(ValueError, match="runtime controls"):
+        compare40.compare("A", "B")
