@@ -255,6 +255,7 @@ def recover(
     mark_refs=False,
     paired=False,
     bands=False,
+    segmented=False,
 ):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
@@ -310,6 +311,10 @@ def recover(
                 continue
             try:
                 grids = tables(page, paper["id"], paper.get("version", 1))
+                if segmented and not grids:
+                    from . import grid40
+
+                    grids = grid40.recover(page, paper["id"], paper.get("version", 1))
                 for grid in grids:
                     remaining -= len(grid["cells"])
                     if remaining < 0:
@@ -382,6 +387,7 @@ def passages(
     mark_refs=False,
     paired=False,
     bands=False,
+    segmented=False,
 ):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
@@ -395,6 +401,7 @@ def passages(
             mark_refs=mark_refs,
             paired=paired,
             bands=bands,
+            segmented=segmented,
         )
     else:
         views, notes = recover(project, paper) if structured else ([], [])

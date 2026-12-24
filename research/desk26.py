@@ -29,7 +29,6 @@ from .accuracy.policy import (
     PROGRAM_V3,
     PROGRAM_V4,
     SCOPED,
-    WITH_BANDS,
     WITH_PARENTS,
     WITH_QUOTES,
     WITH_TARGETS,
@@ -127,8 +126,9 @@ def evidence(s):
     by_paper, notes = pipeline.corpus(s["id"], papers, policy)
     if any(by_paper.values()):
         plan, stages, issues = pipeline.prepare(topic, papers, policy)
-        if policy.revision in WITH_BANDS and plan.get("kind") == "measurement":
-            by_paper, notes = pipeline.corpus(s["id"], papers, policy, read_tables=True)
+        options = pipeline.table_options(policy, plan)
+        if any(options.values()):
+            by_paper, notes = pipeline.corpus(s["id"], papers, policy, **options)
         notes += issues
     else:
         plan, stages = requests.automatic(topic, papers), []
@@ -215,10 +215,9 @@ def write(s):
             "provider": "未调用",
         }
     plan = s["slot_plan"]["requirements"]
-    if policy.revision in WITH_BANDS and plan.get("kind") == "measurement":
-        groups, _ = pipeline.corpus(s["id"], s["papers"], policy, read_tables=True)
-    else:
-        groups, _ = pipeline.corpus(s["id"], s["papers"], policy)
+    groups, _ = pipeline.corpus(
+        s["id"], s["papers"], policy, **pipeline.table_options(policy, plan)
+    )
     all_rows = [e for group in groups.values() for e in group]
     stages = []
     kept = s["kept26"]

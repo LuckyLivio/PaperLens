@@ -24,6 +24,8 @@ ARMS = (
     "accuracy-40h",
     "accuracy-40i",
     "accuracy-40j",
+    "accuracy-40k",
+    "accuracy-40l",
 )
 
 

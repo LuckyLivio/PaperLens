@@ -21,8 +21,10 @@ from . import (
     verify,
 )
 from .policy import (
+    ATTRIBUTION,
     BYLINE,
     COVERAGE,
+    GRID,
     MATRIX,
     MODERN,
     NAME,
@@ -105,6 +107,13 @@ def prepare(topic, papers, policy):
         plan = retrieval.primary(topic)
     else:
         plan = requests.automatic(topic, papers)
+    if policy.revision == ATTRIBUTION and plan.get("kind") not in (
+        "measurement", "calculation"
+    ):
+        from .bylines40 import labels
+
+        if authors := labels(topic, papers):
+            plan["bylines40"] = authors
     if policy.revision in (MATRIX, *WITH_PARENTS):
         plan["matrix40"] = True
     if policy.revision in WITH_PARENTS:
@@ -123,7 +132,15 @@ def prepare(topic, papers, policy):
     return plan, steps, notes
 
 
-def corpus(project, papers, policy, *, read_tables=False):
+def table_options(policy, plan):
+    kind = plan.get("kind")
+    return {
+        "read_tables": policy.revision in WITH_BANDS and kind == "measurement",
+        "segmented": policy.revision == GRID and kind in ("measurement", "calculation"),
+    }
+
+
+def corpus(project, papers, policy, *, read_tables=False, segmented=False):
     by_paper = {}
     notes = []
     for p in papers:
@@ -138,6 +155,7 @@ def corpus(project, papers, policy, *, read_tables=False):
             mark_refs=policy.revision in WITH_QUOTES,
             paired=policy.revision in WITH_PAIRS,
             bands=policy.revision in WITH_BANDS and read_tables,
+            segmented=segmented,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)
