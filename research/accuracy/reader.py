@@ -219,6 +219,14 @@ def parse_direct(text, topic, context, writer):
 def draft(client, topic, context, *, numbers=(), retained=(), cap=2900):
     body = context.describe(topic)
     role = TASK
+    if context.plan.get("matrix40"):
+        from .coverage import grid
+
+        body += "\nStudy and requirement index (candidate links only):\n" + grid(
+            context
+        )
+        role += """
+Cite only the one or two most specific E codes for each individual fact. Use at most five codes for a multi-study conclusion. Never list all similar passages. Use the index to locate support. Validate each entry against source text, including study identity and edition. Answer each requested aspect in turn. For a contrast, cite evidence from each compared study, or split it into separately sourced facts. Prefer concise statements matching the paper's technical terminology, with specific experimental conditions. Use exact method names and exact short technical phrases where useful. Preserve numeric notation and units. Include the requested comparison or conclusion in a separate claim with both sides cited. Do not add background or rephrase a point twice. In aspects list only the D codes actually answered. Never do new arithmetic. Report all relevant original values even if a derived quantity is unavailable."""
     if numbers:
         role += "\n" + MATH
         body += "\nCalculator records:\n" + clean(
@@ -230,8 +238,79 @@ def draft(client, topic, context, *, numbers=(), retained=(), cap=2900):
             "\n".join(i["text"] for i in retained), 2000
         )
     stage = "answer missing parts" if retained else "answer from evidence"
-    obj = req.complete(client, stage, role, body, DRAFT, cap)
+    schema = DRAFT
+    if context.plan.get("matrix40"):
+        # Constrain the decoder to the same link budget enforced by Context.resolve.
+        item = ITEM | {
+            "properties": ITEM["properties"]
+            | {"evidence": req.array(req.TEXT) | {"minItems": 1, "maxItems": 5}}
+        }
+        schema = req.record(claims=req.array(item), missing=req.array(req.TEXT))
+    obj = req.complete(client, stage, role, body, schema, cap)
     return assemble(obj, topic, context, client.name) | {"raw": obj}
+
+
+def complete_gaps(client, topic, ctx, rows, result, numbers, budget):
+    """One scoped search and one additive draft. Unanswered items stay visible."""
+    from .context import Context
+    from .coverage import additional, gaps
+    from .requests import messages, summary
+
+    missing = gaps(ctx.plan, result["drafts"])
+    audit = {
+        "initial_context": list(ctx.codes),
+        "unanswered": [f["id"] for f in missing],
+    }
+    result["audit40"] = audit
+    if not missing or numbers or ctx.plan.get("kind") in ("calculation", "measurement"):
+        return ctx, result
+    additions = additional(rows, ctx, missing)
+    extra = Context(ctx.papers, ctx.cards + additions, ctx.plan)
+    active = set(audit["unanswered"])
+    codes = [
+        c for c, r in extra.book.items() if active.intersection(r.get("facets", ()))
+    ]
+    if not codes:
+        return ctx, result
+    role = TASK + "\n" + ADD
+    prompt = (
+        "Question: "
+        + clean(topic, 1500)
+        + "\nOnly these needs:\n"
+        + summary({"facets": missing}, ctx.papers)
+        + "\nAlready answered:\n"
+        + clean(" ".join(i["text"] for i in result["drafts"]), 1400)
+    )
+    while codes:
+        body = prompt + "\nEvidence:\n" + extra.render(codes)
+        if client.count(messages(role, body)) <= budget:
+            break
+        codes.pop()
+    if not codes:
+        return ctx, result
+    try:
+        obj = req.complete(client, "answer missing parts", role, body, DRAFT, 1500)
+        patch = assemble(obj, topic, extra, client.name)
+    except (ValueError, TypeError) as exc:
+        audit["supplement_error"] = type(exc).__name__
+        return ctx, result
+    audit["supplement"] = obj
+    audit["supplement_cards"] = [extra.book[c]["id"] for c in codes]
+    included = set(audit["supplement_cards"])
+    known = {i["text"].casefold() for i in result["drafts"]}
+    for item in patch["drafts"]:
+        if (
+            active.intersection(item["dimension_ids"])
+            and set(item["evidence_ids"]) <= included
+            and item["text"].casefold() not in known
+        ):
+            result["drafts"].append(item)
+            known.add(item["text"].casefold())
+    # E codes for the original draft are unchanged. Omit any unused trailing additions.
+    ctx = Context(
+        ctx.papers, ctx.cards + [e for e in additions if e["id"] in included], ctx.plan
+    )
+    return ctx, result
 
 
 OBLIGATIONS = req.record(

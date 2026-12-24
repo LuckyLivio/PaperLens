@@ -36,3 +36,22 @@
 .venv-agent/Scripts/python.exe -B -X utf8 -u -m scripts.eval40 26-DEV40-31D development accuracy-31d
 .venv-agent/Scripts/python.exe -B -X utf8 -m scripts.audit40 26-DEV40-31D
 ```
+
+## 31D 在新论文上的对照
+
+真实工作台 `26-DEV40-31D` 全部 12 题完成，无回退。严格答全 2/12，事实 24/41，确定性计算 0/3，均时 40.685 秒，峰值 9956 MiB。37 项进入候选与上下文，初稿匹配 26 项，核验后又损失 2 项。初稿统计使用绑定后的内容，故原始输出的格式或引文错误也会形成损失。独立审阅者对照各断言自身引文，判定 3/12 答全，22/29 断言得到完整支持，10 条被误拒（含重复和可复算项），3 条额外错误。审查由独立代理执行，未使用留出数据。[自动计数](eval40/26-DEV40-31D.json) 与 [语义计数](eval40/26-DEV40-31D-review.json) 分列。
+
+## 第一轮实现与对照
+
+实现名与上方设计对应为 A = `accuracy-31d`、P = `accuracy-40p`、R = `accuracy-40r`、G = `accuracy-40a`。P 含正文句界、表格物理边界和行列名绑定，效果按整组解释。R 额外进行按论文和实验条件拆分与交叉重排。G 额外引入证据矩阵、补检、二次重绑、归属检查和操作提示。三个新配置均已接入真实工作台，默认配置保持不变。独立分析表格格点的本地记录位于 `.local/agent40/dev/table-coverage-40b.json`。新 9 篇 207 页上可定位格点从 4/6 到 6/6，表格数从 23 到 24，单元格从 596 到 790。旧 14 篇 351 页的表格数量与格数保持 121 和 10746。
+
+```powershell
+.venv-agent/Scripts/python.exe -B -X utf8 -m scripts.metrics40 26-DEV40-31D
+.venv-agent/Scripts/python.exe -B -X utf8 -m scripts.review40 26-DEV40-31D
+.venv-agent/Scripts/python.exe -B -X utf8 -u -m scripts.eval40 26-DEV40-A development accuracy-40a
+.venv-agent/Scripts/python.exe -B -X utf8 -m scripts.audit40 26-DEV40-A
+.venv-agent/Scripts/python.exe -B -X utf8 -m scripts.oracle40 --check
+.venv-agent/Scripts/python.exe -B -X utf8 -u -m scripts.oracle40
+```
+
+开发诊断仅给阅读器看定位包含的完整 PDF 段落和论文标题，不提供标准答案。CPU 预检为 9 道非数值题、18 个原段、35/35 项来源可定位。该诊断跳过检索和核验，单独记录。

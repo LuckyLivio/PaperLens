@@ -10,7 +10,7 @@ from research.documents import key
 
 from . import arithmetic, claims, programs
 from . import requests as req
-from .policy import PROGRAM_V3, PROGRAM_V4, selected
+from .policy import MODERN, PROGRAM_V3, PROGRAM_V4, selected
 from .retrieval import lexical
 
 
@@ -562,7 +562,7 @@ def update(project):
             project.get("matrix"),
             comparison_topic=project["topic"]
             if selected(project.get("settings", {})).revision
-            in (PROGRAM_V3, PROGRAM_V4)
+            in (PROGRAM_V3, PROGRAM_V4, *MODERN)
             else "",
             answer_gaps=gaps,
         )

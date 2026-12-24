@@ -281,12 +281,16 @@ class Index:
             )
         return features.T
 
-    def search(self, plan, *, cross=True, limit=54, ranker="rank26", semantic=True):
+    def search(
+        self, plan, *, cross=True, limit=54, ranker="rank26", semantic=True, cover=False
+    ):
         query = plan["query"]
         queries = [query]
         scopes = [list(self.groups)]
+        dimensions = []
         for item in plan.get("facets", [])[:8]:
-            if item.get("query") and item["query"] not in queries:
+            if item.get("query") and (cover or item["query"] not in queries):
+                dimensions.append(item["id"] if cover else "")
                 queries.append(item["query"])
                 scopes.append(
                     [pid for pid in item.get("papers", []) if pid in self.groups]
@@ -297,6 +301,7 @@ class Index:
         mix = np.zeros(len(self.rows))
         seed = np.zeros(len(self.rows))
         checks = []
+        scoped = []
         for j, (part, vector, scope) in enumerate(
             zip(queries, encoded, scopes, strict=True)
         ):
@@ -330,12 +335,18 @@ class Index:
                 local = np.zeros_like(blend)
                 local[allowed] = blend[allowed]
                 mix = np.maximum(mix, local)
-                checks.append(
-                    (
-                        part,
-                        ranked(local, allowed)[: min(8, max(2, limit // len(queries)))],
+                k = min(8, max(2, limit // len(queries)))
+                best = ranked(local, allowed)
+                if cover:
+                    # Preserve an exact phrase or sparse header even when dense scores are weak.
+                    exact = ranked(lex, allowed)
+                    best = list(
+                        dict.fromkeys(
+                            best[:k] + [i for i in exact[:3] if lex[i] > 0] + best
+                        )
                     )
-                )
+                    scoped.append(best[: max(k + 3, 12)])
+                checks.append((part, best[: k + 3 if cover else k]))
             else:
                 seed = blend
         hybrid = seed if not checks else 0.51 * seed + 0.49 * mix
@@ -349,6 +360,12 @@ class Index:
             "ranker": ranker,
             "cross": cross,
         }
+        facet_orders = {}
+        if cover:
+            facet_orders = {
+                d: list(map(int, ids))
+                for d, ids in zip(dimensions, scoped, strict=True)
+            }
         if cross:
             neural = slots.reranker()
             ranking_candidates = balanced(
@@ -366,6 +383,12 @@ class Index:
                 scored = neural.score(clean(q, 1100), passages)
                 values = np.asarray(scored, dtype=np.float64) - (0.65 if j else 0.0)
                 logits[selected] = np.maximum(logits[selected], values)
+                if j and cover:
+                    name = dimensions[j - 1]
+                    reranked = [int(selected[n]) for n in ranked(values)]
+                    facet_orders[name] = list(
+                        dict.fromkeys(reranked + facet_orders[name])
+                    )
             cross_order = ranked(logits, np.flatnonzero(logits > -1e3))
             orders["cross"] = cross_order
             signals["cross"] = logits
@@ -377,11 +400,29 @@ class Index:
             from hashlib import sha256
             import json
 
-            device["cross_inputs_sha256"] = sha256(json.dumps(
-                [(clean(q, 1100), [clean(self.rows[i]["text"], 4200) for i in sorted(ids, key=lambda i: len(self.rows[i]["text"]))])
-                 for q, ids in searches], ensure_ascii=False, separators=(",", ":")
-            ).encode("utf8")).hexdigest()
+            device["cross_inputs_sha256"] = sha256(
+                json.dumps(
+                    [
+                        (
+                            clean(q, 1100),
+                            [
+                                clean(self.rows[i]["text"], 4200)
+                                for i in sorted(
+                                    ids, key=lambda i: len(self.rows[i]["text"])
+                                )
+                            ],
+                        )
+                        for q, ids in searches
+                    ],
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ).encode("utf8")
+            ).hexdigest()
         else:
             signals["reranked"] = hybrid
             orders["reranked"] = orders["hybrid"]
+        if cover:
+            device["by_facet"] = {
+                k: [self.rows[i]["id"] for i in ids] for k, ids in facet_orders.items()
+            }
         return Ranking(self.rows, orders, signals, queries, device)

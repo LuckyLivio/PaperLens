@@ -23,7 +23,7 @@ from .accuracy import (
     requests,
     verify,
 )
-from .accuracy.policy import PROGRAM_V3, PROGRAM_V4, selected
+from .accuracy.policy import MATRIX, MODERN, PROGRAM_V3, PROGRAM_V4, selected
 from .documents import key
 
 
@@ -228,6 +228,7 @@ def write(s):
         notes.append("阅读器未给出可用的有据陈述或明确缺口。")
     debug = s["audit26"] | {
         "context": [e["id"] for e in ctx.cards],
+        **draft.get("audit40", {}),
         "numbers": {
             k: v for k, v in numbers.items() if k not in ("evidence", "insights")
         },
@@ -355,6 +356,10 @@ def check(s):
         items = strong_project.merge(s["kept26"], numeric + prose + gaps)
     else:
         items = s["insights"]
+    if policy.revision == MATRIX:
+        from .accuracy.citations40 import guard
+
+        items, audit["citation_conflicts"] = guard(items, s["evidence"])
     if policy.revision == "accuracy-31e":
         items = [i for i in items if i.get("writer") != "completeness-31e"]
         items, rejected = verify.guard_entity_roles(items, s["evidence"])
@@ -485,7 +490,7 @@ def finish(s):
         s["evidence"],
         s["previous_matrix"],
         comparison_topic=s["topic"]
-        if selected(s.get("settings", {})).revision in (PROGRAM_V3, PROGRAM_V4)
+        if selected(s.get("settings", {})).revision in (PROGRAM_V3, PROGRAM_V4, *MODERN)
         else "",
         answer_gaps=report.answer_gaps(
             s["topic"], s.get("audit26", {}).get("completeness", {})

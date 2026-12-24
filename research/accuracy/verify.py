@@ -267,11 +267,16 @@ def quantities(text):
     return results
 
 
-def flags(item, cards, papers):
+def flags(item, cards, papers, *, normalize=False):
     """Hard flags for missing quantities, soft diagnostics for scope-sensitive relations."""
     by_id = {p["id"]: p["title"] for p in papers}
     source = " ".join(e["text"] for e in cards)
     statement = item["text"]
+    if normalize:
+        from .citations40 import normalize_units
+
+        source = normalize_units(claims.norm(source).replace("−", "-"))
+        statement = normalize_units(claims.norm(statement).replace("−", "-"))
     values = quantities(source)
     hard = []
     soft = []
@@ -336,7 +341,9 @@ def describe(items, context, *, allow_repair):
 
 
 def marked(item, cards, context, status, issue, **extras):
-    rule = flags(item, cards, context.papers)
+    rule = flags(
+        item, cards, context.papers, normalize=context.plan.get("matrix40", False)
+    )
     message = (
         NAMES[issue] if issue != "none" or status == "SUPPORTED" else NAMES["other"]
     )
@@ -370,6 +377,20 @@ def validate(record, item, context, block, allow_repair):
             return initial, None
     patch = record.get("repair")
     if (
+        allow_repair
+        and context.plan.get("matrix40")
+        and status == "SUPPORTED"
+        and issue == "none"
+        and not patch
+    ):
+        # A changed vote must use the allowed pool and keep every study. The
+        # fresh binding must pass quantity checks and a second, independent pass.
+        voted = context.resolve(record.get("evidence"))
+        if set(voted) != set(block["current"]) and {
+            context.book[c]["paper_id"] for c in voted
+        } == set(item["dependencies"]):
+            patch = item["text"]
+    if (
         not allow_repair
         or not isinstance(patch, str)
         or not patch.strip()
@@ -393,7 +414,15 @@ def validate(record, item, context, block, allow_repair):
             condition=item.get("condition", ""),
             reason="补证后待再次核验",
         )
-        if new["id"] == item["id"] or flags(new, cards, context.papers)["hard"]:
+        if (
+            new["id"] == item["id"]
+            or flags(
+                new,
+                cards,
+                context.papers,
+                normalize=context.plan.get("matrix40", False),
+            )["hard"]
+        ):
             return initial, None
     except (TypeError, ValueError):
         return initial, None
@@ -501,9 +530,22 @@ def premise(cards, item, titles):
         lines = sentences(e["text"])
         budget = 1080 // len(cards)
         if len(e["text"]) > budget and lines:
-            chosen = max(
-                range(len(lines)), key=lambda i: len(set(lexical(lines[i])) & words)
-            )
+            if e.get("source_format") == "paragraph40":
+                # Prefer complete numeric anchors when neighboring sentences describe
+                # similarly named measurements at different settings.
+                needed = set(quantities(item["text"]))
+
+                def match(line):
+                    return (
+                        len(needed & set(quantities(line))),
+                        len(set(lexical(line)) & words),
+                    )
+
+                chosen = max(range(len(lines)), key=lambda i: match(lines[i]))
+            else:
+                chosen = max(
+                    range(len(lines)), key=lambda i: len(set(lexical(lines[i])) & words)
+                )
             indices = [chosen]
             size = len(lines[chosen])
             for j in [chosen - 1, chosen + 1]:

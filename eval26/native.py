@@ -362,6 +362,7 @@ def evaluate(
         policy.PROGRAM_V2,
         policy.PROGRAM_V3,
         policy.PROGRAM_V4,
+        *policy.MODERN,
     ):
         from paperlens.ranking.cross_encoder import REVISION
 
@@ -394,7 +395,7 @@ def evaluate(
                 "research/slots.py",
                 *(
                     ("research/accuracy/report.py",)
-                    if profile.get("revision") in (policy.PROGRAM_V3, policy.PROGRAM_V4)
+                    if profile.get("revision") in (policy.PROGRAM_V3, policy.PROGRAM_V4, *policy.MODERN)
                     else ()
                 ),
                 *(
@@ -490,6 +491,9 @@ if __name__ == "__main__":
             "accuracy-31b",
             "accuracy-31c",
             "accuracy-31d",
+            "accuracy-40p",
+            "accuracy-40r",
+            "accuracy-40a",
         ],
         help="Select an explicit 2.6 workbench policy (uses the verified original reranker)",
     )

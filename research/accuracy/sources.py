@@ -240,9 +240,12 @@ def physical(e):
     return data
 
 
-def recover(project, paper):
+def recover(project, paper, *, narrative=None):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
-    from .geometry import tables
+    if narrative is None:
+        from .geometry import tables
+    else:
+        from .tables40 import tables
 
     if not paper.get("has_pdf") or not paper.get("digest"):
         return [], []
@@ -259,7 +262,15 @@ def recover(project, paper):
     with documents.PDF_LOCK, pymupdf.open(path) as doc:
         if doc.needs_pass or not 1 <= len(doc) <= 150:
             raise ValueError("Invalid PDF")
+        section, seen = "", set()
         for page in doc:
+            if narrative is not None:
+                from .paragraphs import paragraphs
+
+                parts, section = paragraphs(page, paper, section, seen)
+                narrative.extend(parts)
+                if len(narrative) > MAX_CARDS:
+                    raise ValueError("Too many paragraphs")
             try:
                 grids = tables(page, paper["id"], paper.get("version", 1))
                 for grid in grids:
@@ -268,7 +279,10 @@ def recover(project, paper):
                         return rows, notes + [
                             "结构化表格达到容量上限，后续页面仅使用正文。"
                         ]
-                    rows.extend(cell_views(grid))
+                    for view in cell_views(grid):
+                        if narrative is not None:
+                            view["axis_version"] = 40
+                        rows.append(view)
             except (
                 ValueError,
                 RuntimeError,
@@ -318,11 +332,17 @@ def in_page(rows):
     return result + sorted(region, key=lane)
 
 
-def passages(project, paper, *, structured=True):
-    views, notes = recover(project, paper) if structured else ([], [])
+def passages(project, paper, *, structured=True, semantic_blocks=False):
+    narrative = [] if semantic_blocks and structured else None
+    if narrative is not None:
+        views, notes = recover(project, paper, narrative=narrative)
+    else:
+        views, notes = recover(project, paper) if structured else ([], [])
     replaced = {(e["page"], e["table_number"]) for e in views}
     pages = defaultdict(list)
     blocks = paper.get("blocks") or documents.abstract_cards(paper)
+    if narrative and not notes:
+        blocks = narrative + [e for e in blocks if e["kind"] != "text"]
     for e in blocks:
         if e["paper_id"] != paper["id"] or e.get("version", 1) != paper.get(
             "version", 1

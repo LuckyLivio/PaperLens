@@ -43,6 +43,12 @@ def adjacent(rows):
                 if j < 0 or j >= len(group):
                     continue
                 other = group[j]
+                if (
+                    row.get("section")
+                    and other.get("section")
+                    and row["section"] != other["section"]
+                ):
+                    continue
                 if abs(row["page"] - other["page"]) > 1:
                     continue
                 if row["page"] == other["page"]:
@@ -104,12 +110,18 @@ class Context:
             if code not in selected:
                 continue
             page = "p." + str(e["page"]) if e.get("page") else "abstract"
-            by_paper[e["paper_id"]].append(f"[{code}] {page} | {pack_text(e['text'])}")
+            section = " / " + clean(e["section"], 110) if e.get("section") else ""
+            by_paper[e["paper_id"]].append(
+                f"[{code}] {page}{section} | {pack_text(e['text'])}"
+            )
         sections = []
         for p in self.papers:
             pid = p["id"]
             if pid in by_paper:
-                head = f"Study {self.sources[pid]} — {clean(p['title'], 250)}"
+                title = (
+                    req.display_title(p) if self.plan.get("matrix40") else p["title"]
+                )
+                head = f"Study {self.sources[pid]} — {clean(title, 250)}"
                 sections.append(head + "\n" + "\n".join(by_paper[pid]))
         return "\n\n".join(sections)
 
@@ -155,7 +167,17 @@ def pack(client, topic, papers, rows, centers, plan, *, target=9800, neighbors=6
             seen.add(item["id"])
             ordered.append(item)
     if neighbors:
-        ordered.extend(expand(rows, ordered, neighbors))
+        adjacent_rows = expand(rows, ordered, neighbors)
+        if any(row.get("paragraph_id") for row in ordered):
+            # Insert siblings of strong hits ahead of the tail, while keeping the facet quota.
+            parents = {
+                c.get("paragraph_id") for c in ordered[:10] if c.get("paragraph_id")
+            }
+            siblings = [r for r in adjacent_rows if r.get("paragraph_id") in parents]
+            ordered[12:12] = siblings
+            ordered.extend(r for r in adjacent_rows if r not in siblings)
+        else:
+            ordered.extend(adjacent_rows)
     # Bound processing of an unusually large PDF before tokenization.
     while len(ordered) > 1 and sum(len(e["text"]) for e in ordered) > 55000:
         ordered.pop()

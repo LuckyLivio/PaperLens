@@ -367,6 +367,11 @@ def alternative_headers(topic, entry, metric):
                 if len(p) == len(chosen)
                 and all(label(p[i]) == label(chosen[i]) for i in range(level))
             }
+            if entry.view.get("axis_version") == 40:
+                from .axes40 import REFERENCE
+
+                alternatives = {REFERENCE.sub("", x) for x in alternatives}
+                own = REFERENCE.sub("", own)
             selected = {
                 label(x)
                 for x in alternatives
@@ -471,6 +476,11 @@ def source_metric(metric, entry):
                 and matches(other[-1])
             ):
                 return False
+    if entry.view.get("axis_version") == 40:
+        from .axes40 import metric_matches
+
+        if metric_matches(metric, path(entry, "row")[-1], path(entry, "column")):
+            return True
     return matches(
         " / ".join(
             [
@@ -533,7 +543,12 @@ def same_table(entries, topic, alias):
         if len(changed) != 1:
             continue
         i = changed[0]
-        names = variants_requested([p[i] for p in varied], topic, alias)
+        labels = [p[i] for p in varied]
+        if all(e.view.get("axis_version") == 40 for e in entries):
+            from .axes40 import variants
+
+            labels = variants(labels, topic)
+        names = variants_requested(labels, topic, alias)
         if names is None:
             continue
         return {
@@ -788,6 +803,34 @@ def requested_operation(topic, op, names):
         return True
     cue = REQUEST_CUES.get(operation_family(op))
     return bool(cue and re.search(cue, q))
+
+
+def retry_hints(topic, proposal):
+    """Explain operation/scale errors without substituting a program or an operand."""
+    hints = []
+    for group in proposal.get("groups", []):
+        if not isinstance(group, dict):
+            continue
+        for raw in group.get("operations") or ():
+            if not isinstance(raw, dict):
+                continue
+            op, unit = raw.get("op"), raw.get("unit")
+            if op == "divide" and unit == "%":
+                hints.append(
+                    "divide returns a factor (x). For a percentage share use "
+                    "percentage(part, reference) with unit %. For signed percent "
+                    "change use relative_change(new, baseline) with unit %. "
+                    "Choose only what the original question explicitly requests."
+                )
+            elif PP.search(topic) and op in ("percentage", "relative_change"):
+                hints.append(
+                    "Percentage points require percentage_points(new, old) with unit pp."
+                )
+            elif op == "percentage" and RELATIVE.search(topic):
+                hints.append(
+                    "A signed percent change requires relative_change(new, baseline), unit %."
+                )
+    return tuple(dict.fromkeys(hints))
 
 
 def requested_operation_metric(topic, op, metric, names):

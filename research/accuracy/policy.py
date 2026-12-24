@@ -13,6 +13,10 @@ NAME = "accuracy-31a"
 PROGRAM_V2 = "accuracy-31b"
 PROGRAM_V3 = "accuracy-31c"
 PROGRAM_V4 = "accuracy-31d"
+PARAGRAPHS = "accuracy-40p"
+COVERAGE = "accuracy-40r"
+MATRIX = "accuracy-40a"
+MODERN = (PARAGRAPHS, COVERAGE, MATRIX)
 PREVIOUS = "accuracy-30a"
 LEGACY = "accuracy-26a"
 RANK_HOME = ROOT / ".local/agent26/rank/full"
@@ -49,6 +53,7 @@ class Policy:
             PROGRAM_V2,
             PROGRAM_V3,
             PROGRAM_V4,
+            *MODERN,
             PREVIOUS,
             LEGACY,
         ):

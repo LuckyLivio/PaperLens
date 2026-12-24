@@ -80,6 +80,22 @@ def intro(paper):
     return clean(" ".join(statements), 670)
 
 
+def display_title(paper):
+    title = paper.get("title", "").strip()
+    if title.casefold() not in ("", "untitled", "document", "unknown"):
+        return title
+    return next(
+        (
+            e["text"]
+            for e in paper.get("blocks", [])
+            if e.get("kind") == "text"
+            and e.get("page") == 1
+            and 20 <= len(e["text"]) <= 260
+        ),
+        title,
+    )
+
+
 def catalog(papers, *, include_intro=False):
     return "\n".join(
         f"P{j} | {clean(p['title'], 230)}" + (" | " + intro(p) if include_intro else "")
@@ -114,9 +130,15 @@ def automatic(topic, papers):
     }
 
 
-def from_model(client, topic, papers):
+def from_model(client, topic, papers, *, atomic=False):
+    if atomic:
+        papers = [p | {"title": display_title(p)} for p in papers]
     body = f"Question: {clean(topic, 1500)}\nCatalog:\n{catalog(papers, include_intro=len(papers) <= 10)}\nEnd catalog. Question: {clean(topic, 1500)}"
-    obj = complete(client, "requirements", PLAN_ROLE, body, PLAN, 1800)
+    role = PLAN_ROLE
+    if atomic:
+        role += """
+For comparisons, reviews and compound questions use ONE search facet per (paper, necessary result, condition). Separate protocol from outcomes, assumptions from mechanisms, and each requested quantity from other metrics. Never assign all requested concepts to every study. Use precise, short phrases likely to be in the original PDF. A question involving several papers may need evidence from more than one paragraph of each. Do not combine separate settings in one facet. For similar editions use the study's own date, title and identifier, not a passing reference. Never assume an answer."""
+    obj = complete(client, "requirements", role, body, PLAN, 1800)
     query = line(obj.get("query"), 1250)
     if not query or not isinstance(obj.get("facets"), list):
         raise ValueError("No retrieval plan")

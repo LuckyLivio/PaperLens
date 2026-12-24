@@ -20,7 +20,16 @@ from . import (
     sources,
     verify,
 )
-from .policy import NAME, PREVIOUS, PROGRAM_V2, PROGRAM_V3, PROGRAM_V4
+from .policy import (
+    COVERAGE,
+    MATRIX,
+    MODERN,
+    NAME,
+    PREVIOUS,
+    PROGRAM_V2,
+    PROGRAM_V3,
+    PROGRAM_V4,
+)
 
 STAGES = {
     "requirements": "问题分解",
@@ -64,7 +73,10 @@ def prepare(topic, papers, policy):
     if policy.plan == "model" and papers:
         with local(policy, steps) as client:
             try:
-                plan = requests.from_model(client, topic, papers)
+                if policy.revision in (COVERAGE, MATRIX):
+                    plan = requests.from_model(client, topic, papers, atomic=True)
+                else:
+                    plan = requests.from_model(client, topic, papers)
             except (ValueError, TypeError) as e:
                 notes.append(
                     "模型分解未完成，回退到原问题的子句检索 · " + type(e).__name__
@@ -74,6 +86,8 @@ def prepare(topic, papers, policy):
         plan = retrieval.primary(topic)
     else:
         plan = requests.automatic(topic, papers)
+    if policy.revision == MATRIX:
+        plan["matrix40"] = True
     return plan, steps, notes
 
 
@@ -81,7 +95,12 @@ def corpus(project, papers, policy):
     by_paper = {}
     notes = []
     for p in papers:
-        group, alerts = sources.passages(project, p, structured=policy.table_layout)
+        group, alerts = sources.passages(
+            project,
+            p,
+            structured=policy.table_layout,
+            semantic_blocks=policy.revision in MODERN,
+        )
         by_paper[p["id"]] = group
         notes.extend(alerts)
     return by_paper, notes
@@ -106,9 +125,18 @@ def rank(plan, papers, by_paper, policy):
             papers, by_paper, "full" if policy.ranker == "rank26" else "v2b"
         )
         result = index.search(
-            plan, cross=policy.cross, ranker=policy.ranker, semantic=policy.semantic
+            plan,
+            cross=policy.cross,
+            ranker=policy.ranker,
+            semantic=policy.semantic,
+            cover=policy.revision in (COVERAGE, MATRIX),
         )
-        chosen = result.choose(limit=policy.top)
+        if policy.revision in (COVERAGE, MATRIX):
+            from .coverage import select
+
+            chosen = select(result, plan, policy.top)
+        else:
+            chosen = result.choose(limit=policy.top)
         trace = result.trace()
         # Compact, lossless orders for the trained head and its controls. IDs only, no text.
         trace["pool"] = [row["id"] for row in result.rows]
@@ -143,7 +171,7 @@ def select_numbers(client, topic, papers, rows, plan, policy):
         return report
     trials = []
     try:
-        if policy.revision in (NAME, PROGRAM_V2, PROGRAM_V3, PROGRAM_V4):
+        if policy.revision in (NAME, PROGRAM_V2, PROGRAM_V3, PROGRAM_V4, *MODERN):
             body += programs.source_hints(papers, book)
             return select_program(
                 client,
@@ -155,7 +183,8 @@ def select_numbers(client, topic, papers, rows, plan, policy):
                 book,
                 v2=policy.revision in (PROGRAM_V2, PROGRAM_V3),
                 v3=policy.revision == PROGRAM_V3,
-                v4=policy.revision == PROGRAM_V4,
+                v4=policy.revision in (PROGRAM_V4, *MODERN),
+                targeted=policy.revision == MATRIX,
             )
         choice = compute.pick(client, body)
         trials.append(choice)
@@ -191,7 +220,18 @@ def select_numbers(client, topic, papers, rows, plan, policy):
 
 
 def select_program(
-    client, topic, papers, rows, plan, body, book, *, v2=False, v3=False, v4=False
+    client,
+    topic,
+    papers,
+    rows,
+    plan,
+    body,
+    book,
+    *,
+    v2=False,
+    v3=False,
+    v4=False,
+    targeted=False,
 ):
     trials, attempts = [], []
     previous, best, feedback = None, None, ()
@@ -231,6 +271,9 @@ def select_program(
             attempts.append({"issues": list(feedback), "alignment": None})
             continue
         feedback = tuple(out["issues"])
+        if targeted and feedback:
+            # Only offer a diagnosis. The next selection still has to pass every compiler check.
+            feedback += programs.retry_hints(topic, previous)
         attempts.append({"issues": list(feedback), "alignment": out["alignment"]})
 
         def quality(report):
@@ -286,6 +329,12 @@ def generate(client, topic, papers, rows, centers, plan, policy, *, retained=())
     result = reader.draft(
         client, topic, ctx, numbers=numbers["insights"], retained=retained
     )
+    if plan.get("matrix40"):
+        from .reader import complete_gaps
+
+        ctx, result = complete_gaps(
+            client, topic, ctx, rows, result, numbers["insights"], policy.budget
+        )
     return ctx, numbers, result
 
 
