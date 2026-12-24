@@ -80,6 +80,10 @@ class Unavailable(ValueError):
     """The supplied sources are insufficient or incommensurate."""
 
 
+class OutputUnitUnavailable(Unavailable):
+    """The requested result unit, not the source operands, failed validation."""
+
+
 def mentioned_units(text):
     """Literal unit cues for retrieval only. They cannot assign a unit to an unlabeled cell."""
     text = unicodedata.normalize("NFKC", text)
@@ -191,8 +195,12 @@ def calculate(op, operands, *, output_unit="", digits=None, lower_is_better=Fals
     if op not in OPS:
         raise Unavailable("Unknown operation")
     if op == "convert":
-        if len(operands) != 1 or not output_unit:
+        if len(operands) != 1:
             raise Unavailable("Conversion requires a target and exactly one source")
+        if not output_unit:
+            raise OutputUnitUnavailable(
+                "Conversion requires a target and exactly one source"
+            )
     elif op in ("mean", "minimum", "maximum", "rank"):
         if len(operands) < 2:
             raise Unavailable("Need at least two observations")
@@ -202,7 +210,10 @@ def calculate(op, operands, *, output_unit="", digits=None, lower_is_better=Fals
         context.prec = 100
         original = checked(operands, op)
         units = [unit(x.unit) for x in operands]
-        requested = unit(output_unit)
+        try:
+            requested = unit(output_unit)
+        except Unavailable as exc:
+            raise OutputUnitUnavailable(str(exc)) from exc
         use = units[0]
         if op == "multiply":
             if all(units):
@@ -258,7 +269,7 @@ def calculate(op, operands, *, output_unit="", digits=None, lower_is_better=Fals
             answer = first
         else:
             if requested:
-                raise Unavailable("A rank is unitless")
+                raise OutputUnitUnavailable("A rank is unitless")
             # Competition ranking with equal positions for tied observations.
             result = {
                 x.key: 1 + sum(v * increasing > n * increasing for v in values)
@@ -271,7 +282,10 @@ def calculate(op, operands, *, output_unit="", digits=None, lower_is_better=Fals
                 "lower_is_better": lower_is_better,
             }
         if requested and requested != use:
-            answer = convert(answer, use, requested)
+            try:
+                answer = convert(answer, use, requested)
+            except Unavailable as exc:
+                raise OutputUnitUnavailable(str(exc)) from exc
             use = requested
         if abs(answer.adjusted()) > 80:
             raise Unavailable("Result out of bounds")

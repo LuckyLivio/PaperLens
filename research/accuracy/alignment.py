@@ -3,7 +3,8 @@
 import re
 from copy import deepcopy
 
-def shared_setting(topic, entries, picks):
+
+def shared_setting(topic, entries, picks, *, hierarchical=False):
     from .arithmetic import normalized as norm
 
     if len(entries) != 2 or len({e.id for e in entries}) != 2:
@@ -19,15 +20,33 @@ def shared_setting(topic, entries, picks):
         return None
     for moving, fixed, coord in [("row", "column", "c"), ("column", "row", "r")]:
         left, right = (path(e, moving) for e in entries)
-        if not left or not right or left[:-1] != right[:-1] or left[-1] == right[-1]:
+        if not left or not right:
             continue
+        if hierarchical:
+            if len(left) != len(right):
+                continue
+            changed = [i for i, (x, y) in enumerate(zip(left, right)) if x != y]
+            if len(changed) != 1:
+                continue
+            axis_index = changed[0]
+        else:
+            if left[:-1] != right[:-1] or left[-1] == right[-1]:
+                continue
+            axis_index = -1
         if (
             not path(a, fixed)
             or path(a, fixed) != path(b, fixed)
             or a.cell[coord] != b.cell[coord]
         ):
             continue
-        terms = [re.sub(r"\s*\([^)]*\)$", "", x[-1]).strip() for x in (left, right)]
+        if hierarchical:
+            # Only author aliases are annotations; numeric schedules are conditions.
+            terms = [
+                re.sub(r"\s*\(ours\)$", "", x[axis_index]).strip()
+                for x in (left, right)
+            ]
+        else:
+            terms = [re.sub(r"\s*\([^)]*\)$", "", x[-1]).strip() for x in (left, right)]
         if any(not x for x in terms) or len(set(terms)) != 2:
             continue
         target = norm(topic)
@@ -41,7 +60,10 @@ def shared_setting(topic, entries, picks):
             continue
         residuals = []
         for pick, pat in zip(picks, pats):
-            remain, n = pat.subn("", norm(pick["setting"]))
+            setting_text = norm(pick["setting"])
+            if hierarchical:
+                setting_text = re.sub(r"\s*\(ours\)", "", setting_text)
+            remain, n = pat.subn("", setting_text)
             if n != 1:
                 break
             residuals.append(
@@ -54,7 +76,7 @@ def shared_setting(topic, entries, picks):
         if moving == "row":
             family = path(a, "column")[:-1]
 
-            def controls(entry):
+            def controls(entry, family=family):
                 return {
                     (str(c["column"]), str(c["value"]))
                     for c in entry.context
@@ -68,7 +90,7 @@ def shared_setting(topic, entries, picks):
     return None
 
 
-def candidate(topic, book, choice):
+def candidate(topic, book, choice, *, hierarchical=False):
     from .compute import normalize_code
 
     out = deepcopy(choice)
@@ -81,7 +103,10 @@ def candidate(topic, book, choice):
         ):
             continue
         setting = shared_setting(
-            topic, [book[c] for c in codes], [picks[c] for c in codes]
+            topic,
+            [book[c] for c in codes],
+            [picks[c] for c in codes],
+            hierarchical=hierarchical,
         )
         if setting:
             for code in codes:
@@ -90,4 +115,3 @@ def candidate(topic, book, choice):
         if len(options) == 1:
             picks[code]["setting"] = next(iter(options))
     return out
-

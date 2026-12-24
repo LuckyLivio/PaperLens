@@ -27,6 +27,7 @@ def run_arm(arm):
     evaluate('26-AB30-' + arm.upper(), '2.6', list(prompts.values()), base_files(),
              namespace='dev-ab30-' + arm, role='development',
              resume=(ROOT / '.local/agent26' / ('26-AB30-' + arm.upper() + '.json')).exists(),
+             options={'accuracy_profile': 'accuracy-30a'},
              seal={'reranker': fingerprint, 'design': 'same-code-same-prompts-reranker-only-v1'})
 
 

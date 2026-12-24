@@ -38,6 +38,7 @@ class Run(Body):
     online: bool = False
     adaptive: bool = False
     ranker: Literal["paperrank", "v2b", "bm25"] = "paperrank"
+    accuracy_profile: Literal["accuracy-26a", "accuracy-30a", "accuracy-31a", "accuracy-31b", "accuracy-31c", "accuracy-31d"] | None = None
     sources: list[Literal["arxiv", "crossref", "pubmed"]] = Field(
         default=["arxiv", "crossref", "pubmed"], max_length=3
     )
@@ -173,7 +174,7 @@ def install(app):
                 evidence=[],
                 charts=[],
                 warnings=[],
-                settings=Run().model_dump(),
+                settings=Run().model_dump(exclude={"accuracy_profile"}),
                 budget=dict(calls=0, max_calls=64, tokens=0, max_tokens=2048, retries=0),
             )
         )
@@ -207,7 +208,7 @@ def install(app):
             p.update(
                 run_id=uuid4().hex,
                 topic=opts.topic or p["topic"],
-                settings=opts.model_dump(exclude={"topic"}),
+                settings=opts.model_dump(exclude={"topic", "accuracy_profile"} if opts.accuracy_profile is None else {"topic"}),
                 error="",
                 warnings=[],
                 plan=[],
@@ -228,6 +229,8 @@ def install(app):
                     from .desk25 import policy_name
 
                     p["settings"].update(composer="2.5", reading=policy_name())
+            if opts.accuracy_profile and p["settings"].get("composer") != "2.6":
+                raise HTTPException(422, "仅 2.6 工作台支持指定复现配置")
             if opts.ranker == "v2b" and p["settings"].get("composer") != "2.6":
                 raise HTTPException(422, "单独选择 V2-B 仅用于 2.6 本地增强")
             if (

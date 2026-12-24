@@ -122,6 +122,59 @@ def snapshot(store, project, version):
     return result
 
 
+def verify_run_profile(project, version, options):
+    settings = project["settings"]
+    if settings.get("composer") != version:
+        raise ValueError("Unexpected evaluation composer")
+    if version == "2.6":
+        from research.accuracy import policy
+
+        expected = policy.selected(options).payload()
+        if settings.get("reading") != expected["revision"] or settings.get(
+            "profile26"
+        ) not in (None, expected):
+            raise ValueError(
+                "Saved evaluation profile does not match requested profile; use a new run tag"
+            )
+        if settings.get("profile26") is None and settings.get(
+            "ranker", "paperrank"
+        ) != options.get("ranker", "paperrank"):
+            raise ValueError("Saved evaluation ranker does not match requested profile")
+
+
+def original_reranker(directory):
+    from paperlens.ranking.cross_encoder import (
+        INFERENCE_FILES,
+        MODEL_ID,
+        REVISION,
+        SOURCE,
+        QwenReranker,
+    )
+
+    official = json.loads(SOURCE.read_bytes())
+    hashes = {name: official["files"][name]["sha256"] for name in INFERENCE_FILES}
+    if (directory / "paperrank_finetune.json").exists():
+        raise ValueError(
+            "Original reranker directory cannot contain a fine-tune manifest"
+        )
+    fingerprint = QwenReranker(directory).fingerprint()
+    if (
+        official["id"] != MODEL_ID
+        or official["revision"] != REVISION
+        or fingerprint["model"] != MODEL_ID
+        or fingerprint["revision"] != REVISION
+        or fingerprint["files_sha256"] != hashes
+    ):
+        raise ValueError(
+            "Development replay requires the pinned official reranker weights"
+        )
+    return {
+        "reranker": fingerprint,
+        "upstream_manifest_sha256": sha(SOURCE),
+        "design": "versioned-numeric-program-original-reranker",
+    }
+
+
 def project_for(client, store, req, files, receipt, version, options):
     """Persist the project ID before a run. Recovery never resubmits a saved answer."""
     if receipt.exists():
@@ -141,6 +194,10 @@ def project_for(client, store, req, files, receipt, version, options):
         pid = project["id"]
         with receipt.open("x", encoding="utf8") as f:
             f.write(pack({"id": req["id"], "project": pid, "version": version}))
+    if project["run_id"]:
+        verify_run_profile(project, version, options)
+        if len(project["papers"]) != len(req["paper_ids"]):
+            raise ValueError("Changed document set in a saved run")
     route = PROJECTS + "/" + pid
     for index, source in enumerate(req["paper_ids"]):
         path, digest = files[source]
@@ -255,7 +312,40 @@ def evaluate(
         for req in requests
     ):
         raise ValueError("Input contract violation")
-    options = SUBMIT | dict(options or {})
+    supplied = dict(options or {})
+    if "profile26" in supplied:
+        raise ValueError(
+            "Use an explicit accuracy_profile, not an internal policy payload"
+        )
+    if version != "2.6" and supplied.get("accuracy_profile"):
+        raise ValueError("Accuracy profiles require the 2.6 workbench")
+    if supplied.get("accuracy_profile") in (
+        "accuracy-31a",
+        "accuracy-31b",
+        "accuracy-31c",
+        "accuracy-31d",
+    ) and (
+        role != "development"
+        or namespace != "dev-" + tag.lower()
+        or not re.fullmatch(r"26-[A-Z0-9_-]*31[A-Z0-9_-]*", tag)
+        or supplied.get("ranker", "paperrank") != "paperrank"
+    ):
+        raise ValueError(
+            "31-series evaluation requires an isolated dev namespace and original PaperRank"
+        )
+    if supplied.get("accuracy_profile") == "accuracy-31b" and not tag.endswith("31B"):
+        raise ValueError(
+            "The v2 numeric program requires a new development run tag ending in 31B"
+        )
+    if supplied.get("accuracy_profile") == "accuracy-31c" and not tag.endswith("31C"):
+        raise ValueError(
+            "The v3 numeric program requires a new development run tag ending in 31C"
+        )
+    if supplied.get("accuracy_profile") == "accuracy-31d" and not tag.endswith("31D"):
+        raise ValueError(
+            "The v4 numeric program requires a new development run tag ending in 31D"
+        )
+    options = SUBMIT | supplied
     home = configure(namespace, version)
     from research import strong_runtime as rt
     from research.accuracy import policy
@@ -265,6 +355,19 @@ def evaluate(
         if version == "2.6"
         else {"model": rt.MODEL, "reading": "core", "context": 16384, "effort": "low"}
     )
+    if version == "2.6":
+        options["accuracy_profile"] = profile["revision"]
+    if profile.get("revision") in (
+        policy.NAME,
+        policy.PROGRAM_V2,
+        policy.PROGRAM_V3,
+        policy.PROGRAM_V4,
+    ):
+        from paperlens.ranking.cross_encoder import REVISION
+
+        directory = ROOT / ".local/cache/models" / ("Qwen3-Reranker-0.6B-" + REVISION)
+        seal = original_reranker(directory)
+        os.environ["PAPERLENS_RERANKER_DIR"] = str(directory)
     cfg = {
         "arm": version,
         "role": role,
@@ -287,6 +390,29 @@ def evaluate(
                 "research/desk26.py",
                 "eval26/native.py",
                 "eval26/gpu.py",
+                "paperlens/ranking/cross_encoder.py",
+                "research/slots.py",
+                *(
+                    ("research/accuracy/report.py",)
+                    if profile.get("revision") in (policy.PROGRAM_V3, policy.PROGRAM_V4)
+                    else ()
+                ),
+                *(
+                    (
+                        f"research/accuracy/{m}.py"
+                        for m in (
+                            "programs",
+                            "compute",
+                            "arithmetic",
+                            "values",
+                            "alignment",
+                            "pipeline",
+                            "policy",
+                        )
+                    )
+                    if version == "2.6"
+                    else ()
+                ),
             )
         },
     }
@@ -317,8 +443,7 @@ def evaluate(
                 project = wait(store, pid)
             elapsed = monotonic() - start
             measurements = gpu.measure(start)
-            if project["settings"].get("composer") != version:
-                raise ValueError("Unexpected composer")
+            verify_run_profile(project, version, options)
             row = collect(project, version, store, capture)
             mapping = {
                 p["id"]: k
@@ -356,8 +481,25 @@ if __name__ == "__main__":
     p.add_argument(
         "--ranker", choices=["paperrank", "v2b", "bm25"], default="paperrank"
     )
+    p.add_argument(
+        "--profile",
+        choices=[
+            "accuracy-26a",
+            "accuracy-30a",
+            "accuracy-31a",
+            "accuracy-31b",
+            "accuracy-31c",
+            "accuracy-31d",
+        ],
+        help="Select an explicit 2.6 workbench policy (uses the verified original reranker)",
+    )
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
+    options = {"ranker": args.ranker}
+    if args.profile:
+        if args.arm != "2.6" or args.ranker != "paperrank":
+            p.error("Explicit profiles require the original PaperRank workbench")
+        options["accuracy_profile"] = args.profile
     evaluate(
         args.tag,
         args.arm,
@@ -366,5 +508,5 @@ if __name__ == "__main__":
         namespace="dev-" + args.tag.lower(),
         role="development",
         resume=args.resume,
-        options={"ranker": args.ranker},
+        options=options,
     )

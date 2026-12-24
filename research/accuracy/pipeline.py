@@ -12,6 +12,7 @@ from . import (
     claims,
     compute,
     context,
+    programs,
     reader,
     requests,
     retrieval,
@@ -19,6 +20,7 @@ from . import (
     sources,
     verify,
 )
+from .policy import NAME, PREVIOUS, PROGRAM_V2, PROGRAM_V3, PROGRAM_V4
 
 STAGES = {
     "requirements": "问题分解",
@@ -141,18 +143,33 @@ def select_numbers(client, topic, papers, rows, plan, policy):
         return report
     trials = []
     try:
+        if policy.revision in (NAME, PROGRAM_V2, PROGRAM_V3, PROGRAM_V4):
+            body += programs.source_hints(papers, book)
+            return select_program(
+                client,
+                topic,
+                papers,
+                rows,
+                plan,
+                body,
+                book,
+                v2=policy.revision in (PROGRAM_V2, PROGRAM_V3),
+                v3=policy.revision == PROGRAM_V3,
+                v4=policy.revision == PROGRAM_V4,
+            )
         choice = compute.pick(client, body)
         trials.append(choice)
         if policy.cell_review:
             choice = compute.pick(client, body, previous=choice)
             trials.append(choice)
-        if policy.revision == "accuracy-30a":
+        if policy.revision == PREVIOUS:
             original = choice
             missing = compute.invalid_codes(choice, book)
             if missing:
                 repaired = compute.pick(
                     client,
-                    body + "\nThe proposed calculation referenced undeclared or unavailable codes: "
+                    body
+                    + "\nThe proposed calculation referenced undeclared or unavailable codes: "
                     + ", ".join(missing)
                     + ". Return a complete replacement selection using only declared V codes.",
                     previous=choice,
@@ -171,6 +188,87 @@ def select_numbers(client, topic, papers, rows, plan, policy):
     report["trials"] = trials
     report["addresses"] = {k: v.id for k, v in book.items()}
     return report
+
+
+def select_program(
+    client, topic, papers, rows, plan, body, book, *, v2=False, v3=False, v4=False
+):
+    trials, attempts = [], []
+    previous, best, feedback = None, None, ()
+    for _ in range(2):
+        try:
+            previous = programs.plan(
+                client,
+                body,
+                previous=previous,
+                feedback=feedback,
+                **(
+                    {"v4": True}
+                    if v4
+                    else {"v3": True}
+                    if v3
+                    else {"v2": True}
+                    if v2
+                    else {}
+                ),
+            )
+            trials.append(previous)
+            out = programs.run(
+                topic,
+                papers,
+                book,
+                previous,
+                client.name,
+                rows=rows,
+                query=plan.get("query", ""),
+                expected_calculation=plan.get("kind") == "calculation",
+                v2=v2,
+                v3=v3,
+                v4=v4,
+            )
+        except (ValueError, TypeError, ArithmeticError) as exc:
+            feedback = ("Invalid structured plan: " + type(exc).__name__,)
+            attempts.append({"issues": list(feedback), "alignment": None})
+            continue
+        feedback = tuple(out["issues"])
+        attempts.append({"issues": list(feedback), "alignment": out["alignment"]})
+
+        def quality(report):
+            # Unsolicited arithmetic does not add coverage; compiler issues are
+            # explicit. Prefer a complete valid proposal before partial plans.
+            return (
+                not report["issues"] and not report["missing"],
+                bool(
+                    report["computed"]
+                    if plan.get("kind") == "calculation"
+                    else report["readings"]
+                ),
+                -len(report["issues"]),
+                not report["missing"],
+            )
+
+        if best is None or quality(out) >= quality(best):
+            best = out
+        if not feedback and not out["missing"]:
+            break
+        if out["missing"] and not feedback:
+            feedback = (
+                "Recheck whether the stated gap can be answered by the available exact source coordinates.",
+            )
+    if best is None:
+        best = {
+            "insights": [],
+            "evidence": [],
+            "issues": list(feedback),
+            "missing": "",
+            "readings": 0,
+            "computed": 0,
+        }
+    return best | {
+        "trials": trials,
+        "attempts": attempts,
+        "addresses": {k: v.id for k, v in book.items()},
+    }
 
 
 def generate(client, topic, papers, rows, centers, plan, policy, *, retained=()):

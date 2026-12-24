@@ -87,6 +87,7 @@ def test_saved_legacy_profile_remains_explicitly_reproducible():
     from research.accuracy.policy import selected
     old = Policy(revision="accuracy-26a").payload()
     assert selected({"profile26": old}).payload() == old
+    assert selected({"accuracy_profile": "accuracy-30a"}).revision == "accuracy-30a"
     assert selected({}).revision == "accuracy-30a"
 
 

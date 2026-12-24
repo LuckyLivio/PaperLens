@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
 from . import arithmetic, claims, values
 from . import requests as req
@@ -207,7 +208,7 @@ def _evaluate(raw, obs, cn):
     return codes, expr, statement
 
 
-def execute(topic, papers, book, choice, writer):
+def execute(topic, papers, book, choice, writer, *, structured=False, source_rows=()):
     """Validate every address and preserve supported observations even if a calculation fails."""
     cn = req.zh(topic)
     picks = choice.get("values")
@@ -287,30 +288,62 @@ def execute(topic, papers, book, choice, writer):
         obs[code] = observed
         cards[code] = view
     formulas = []
+    context_sources = {r["id"]: r for r in source_rows} if structured else {}
     seen = set()
     for program in programs:
         try:
-            codes, expr, statement = _evaluate(program, obs, cn)
+            binding = program.get("binding") if structured else None
+            if structured and not binding:
+                raise arithmetic.Unavailable("Missing verified operation binding")
+            arguments = obs
+            if binding:
+                arguments = {
+                    c: replace(
+                        obs[c], metric=binding["metric"], setting=binding["setting"]
+                    )
+                    for c in binding["codes"]
+                    if c in obs
+                }
+            codes, expr, statement = _evaluate(program, arguments, cn)
             token = expr["op"], tuple(codes)
+            if structured:
+                token += (
+                    expr["unit"],
+                    expr["digits"],
+                    expr.get("lower_is_better"),
+                    binding["metric"],
+                    binding["setting"],
+                )
             if token in seen:
                 continue
             taken = [cards[c] for c in codes]
+            quotes = [book[k].cell["value"] for k in codes]
+            if binding:
+                expr["binding"] = binding
+                for ref in binding.get("scope_sources", []):
+                    if ref not in context_sources:
+                        raise arithmetic.Unavailable(
+                            "Unresolved source for the shared experimental scope"
+                        )
+                    taken.append(context_sources[ref])
+                    quotes.append(context_sources[ref]["text"])
+                    cards[ref] = context_sources[ref]
             formula = claims.bind(
                 topic,
                 papers,
                 statement,
                 taken,
-                quotes=[book[k].cell["value"] for k in codes],
+                quotes=quotes,
                 kind="calculation",
                 status="SUPPORTED",
                 reason="已核对操作数来源、条件标记、单位与计算方向，数值由 Decimal 复算。",
                 origin="calculation",
                 writer=writer,
                 numbers=expr,
-                condition=obs[codes[0]].setting,
+                condition=arguments[codes[0]].setting,
             )
             seen.add(token)
-            formulas.append(formula | {"metric": obs[codes[0]].metric})
+            formulas.append(formula | {"metric": arguments[codes[0]].metric})
         except arithmetic.Unavailable as exc:
             issues.append(str(exc))
         except (ValueError, ArithmeticError):

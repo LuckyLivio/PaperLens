@@ -9,14 +9,18 @@ from research import ROOT
 
 from .runtime import GEMMA, GPT, available
 
-NAME = "accuracy-30a"
+NAME = "accuracy-31a"
+PROGRAM_V2 = "accuracy-31b"
+PROGRAM_V3 = "accuracy-31c"
+PROGRAM_V4 = "accuracy-31d"
+PREVIOUS = "accuracy-30a"
 LEGACY = "accuracy-26a"
 RANK_HOME = ROOT / ".local/agent26/rank/full"
 
 
 @dataclass(frozen=True)
 class Policy:
-    revision: str = NAME
+    revision: str = PREVIOUS
     model: str = GEMMA
     effort: str = "off"
     context: int = 16384
@@ -40,7 +44,14 @@ class Policy:
         return asdict(self)
 
     def __post_init__(self):
-        if self.revision not in (NAME, LEGACY):
+        if self.revision not in (
+            NAME,
+            PROGRAM_V2,
+            PROGRAM_V3,
+            PROGRAM_V4,
+            PREVIOUS,
+            LEGACY,
+        ):
             raise ValueError("Incompatible run profile")
         if not (
             self.model == GEMMA
@@ -69,12 +80,13 @@ class Policy:
 def selected(settings):
     if settings.get("profile26"):
         return Policy(**settings["profile26"])
+    revision = settings.get("accuracy_profile") or PREVIOUS
     choice = settings.get("ranker", "paperrank")
     if choice == "bm25":
-        return Policy(ranker="bm25", cross=False)
+        return Policy(revision=revision, ranker="bm25", cross=False)
     if choice == "v2b":
-        return Policy(ranker="v2b")
-    return Policy()
+        return Policy(revision=revision, ranker="v2b")
+    return Policy(revision=revision)
 
 
 def fitted():
@@ -104,7 +116,7 @@ def capability():
         "available": ready,
         "default": ready,
         "composer": "2.6",
-        "reading": NAME,
+        "reading": p.revision,
         "info": detail,
     }
 

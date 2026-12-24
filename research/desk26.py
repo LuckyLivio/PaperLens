@@ -13,8 +13,17 @@ from . import (
     quality,
     strong_project,
 )
-from .accuracy import claims, context, pipeline, report, requests
-from .accuracy.policy import selected
+from .accuracy import (
+    claims,
+    completeness,
+    context,
+    pipeline,
+    reader,
+    report,
+    requests,
+    verify,
+)
+from .accuracy.policy import PROGRAM_V3, PROGRAM_V4, selected
 from .documents import key
 
 
@@ -243,6 +252,16 @@ def publication(s, items, budget, stages, elapsed, notes, audit):
     ordinary = report.checked(items, s["evidence"], s["papers"])
     linked, coverage = report.assemble(s["topic"], s["slot_plan"], ordinary)
     missing = [r["reason"] for r in linked if r["status"] != "supported"]
+    if policy.revision == "accuracy-31e":
+        ledger = audit.get("completeness", {})
+        gaps = report.answer_gaps(s["topic"], ledger)
+        missing.extend(gaps)
+        coverage = coverage | {
+            "answer_obligations": ledger.get("tasks", []),
+            "answer_complete": bool(ledger.get("complete")),
+        }
+    else:
+        ledger = None
     if not coverage["supported"] and any(r["origin"] != "gap" for r in linked):
         notes.append("没有陈述通过核验。请展开未通过项核对条件与原文。")
     usage = {
@@ -275,9 +294,13 @@ def publication(s, items, budget, stages, elapsed, notes, audit):
         "plan": s["slot_plan"]["requirements"],
         "profile": policy.payload(),
         "order": [p["id"] for p in s["papers"]],
-        "complete": bool(linked) and not audit.get("invalid"),
+        "complete": bool(ledger.get("complete"))
+        if ledger is not None
+        else bool(linked) and not audit.get("invalid"),
         "limitations": list(dict.fromkeys(notes)),
     }
+    if ledger is not None:
+        memo["obligations"] = ledger
     return {
         "insights": linked,
         "coverage": coverage,
@@ -332,6 +355,98 @@ def check(s):
         items = strong_project.merge(s["kept26"], numeric + prose + gaps)
     else:
         items = s["insights"]
+    if policy.revision == "accuracy-31e":
+        items = [i for i in items if i.get("writer") != "completeness-31e"]
+        items, rejected = verify.guard_entity_roles(items, s["evidence"])
+        audit["entity_roles"] = rejected
+        prior = s.get("accuracy26", {}).get("obligations", {}) if s["reuse26"] else {}
+        proposal = prior.get("proposal", {})
+        intent = audit.get("numbers", {}).get("intent") or prior.get("intent")
+        reviews = list(prior.get("witnesses", []))
+        if not s["reuse26"] and s["shortlist"]:
+            try:
+                with pipeline.local(policy, stages) as client:
+                    draft_obligations = reader.obligations(client, s["topic"])
+                    audit["obligation_draft"] = draft_obligations
+                    proposal = reader.review_obligations(
+                        client, s["topic"], draft_obligations
+                    )
+                    tasks, issues = completeness.grounded(s["topic"], proposal)
+                    prelim = completeness.assess(
+                        s["topic"],
+                        tasks,
+                        items,
+                        s["evidence"],
+                        s["papers"],
+                        intent=intent,
+                        issues=issues,
+                    )
+                    missing_tasks = [
+                        t
+                        for t in prelim["tasks"]
+                        if t["status"] == "missing" and t["kind"] == "fact"
+                    ][:6]
+                    if missing_tasks:
+                        patch = reader.supplement(
+                            client, s["topic"], ctx, missing_tasks
+                        )
+                        review = pipeline.examine(client, ctx, patch["drafts"], policy)
+                        eligible, rejected = verify.guard_entity_roles(
+                            review["items"], s["evidence"]
+                        )
+                        audit["entity_roles"].extend(rejected)
+                        audit["supplement"] = {
+                            "invalid": patch["invalid"],
+                            "review": review,
+                        }
+                    else:
+                        eligible = []
+                    for task in missing_tasks:
+                        candidates = report.checked(
+                            eligible + items, s["evidence"], s["papers"]
+                        )
+                        candidates = [
+                            i for i in candidates if i["status"] == "supported"
+                        ]
+                        matched, witness = verify.check_obligation(
+                            client, ctx, task, candidates
+                        )
+                        if matched:
+                            reviews.append(
+                                witness
+                                | {
+                                    "task_id": task["id"],
+                                    "span": task["span"],
+                                    "fingerprint": matched[0]["fingerprint"],
+                                }
+                            )
+                            items = strong_project.merge(items, matched)
+                    audit["obligation_witnesses"] = reviews
+            except (TypeError, ValueError, RuntimeError) as exc:
+                audit["obligation_error"] = str(exc)[:240]
+        tasks, issues = completeness.grounded(s["topic"], proposal)
+        if audit.get("obligation_error"):
+            issues.append(audit["obligation_error"])
+        ledger = completeness.assess(
+            s["topic"],
+            tasks,
+            items,
+            s["evidence"],
+            s["papers"],
+            intent=intent,
+            issues=issues,
+            semantic=lambda t, valid: completeness.witnesses_for(
+                t, valid, s["evidence"], reviews
+            ),
+        )
+        for conclusion in ledger.pop("conclusions"):
+            if not any(i["id"] == conclusion["id"] for i in items):
+                items.append(conclusion)
+        audit["completeness"] = ledger | {
+            "proposal": proposal,
+            "intent": intent,
+            "witnesses": reviews,
+        }
     elapsed = s["seconds26"] + perf_counter() - started
     budget = pipeline.charge(s["budget"], stages)
     return base | publication(
@@ -364,7 +479,19 @@ def route(s):
 
 def finish(s):
     out = report.materialize(
-        s["slot_plan"], s["papers"], s["insights"], s["evidence"], s["previous_matrix"]
+        s["slot_plan"],
+        s["papers"],
+        s["insights"],
+        s["evidence"],
+        s["previous_matrix"],
+        comparison_topic=s["topic"]
+        if selected(s.get("settings", {})).revision in (PROGRAM_V3, PROGRAM_V4)
+        else "",
+        answer_gaps=report.answer_gaps(
+            s["topic"], s.get("audit26", {}).get("completeness", {})
+        )
+        if selected(s.get("settings", {})).revision == "accuracy-31e"
+        else (),
     )
     charts = list(report.charts(s["insights"]))
     charts.extend(checks.figures(s["papers"], s["evidence"], s["claims"], s["charts"]))
