@@ -69,7 +69,23 @@ def validate_input(profile):
         files[pid] = (pdf, doc["sha256"])
     if len(files) != len(docs) or len(files) != manifest["n_papers"]:
         raise ValueError("Duplicate or missing document")
+    projected(manifest, files)
     return manifest, files
+
+
+def projected(manifest, files):
+    requests = read_lines(INPUTS / "prompts.jsonl")
+    if len(requests) != manifest["n"] or any(
+        set(q) != {"id", "topic", "paper_ids"}
+        or q["id"] != f"blind40-{i:02d}"
+        or not 0 < len(q["topic"]) <= 512
+        or len(q["paper_ids"]) != 3
+        or len(set(q["paper_ids"])) != 3
+        or not set(q["paper_ids"]) <= set(files)
+        for i, q in enumerate(requests, 1)
+    ):
+        raise ValueError("Input projection failed")
+    return requests
 
 
 def code_seal(profile):
@@ -117,7 +133,8 @@ def weight_seal():
         for path in sorted(folder.iterdir()):
             if path.suffix in {".safetensors", ".json", ".pt"}:
                 checks[path.relative_to(ROOT).as_posix()] = sha(path)
-    for path in (ROOT / ".local/agent24").rglob("llama-server.exe"):
+    binary = ROOT / ".local/agent24/bin/llama-server.exe"
+    for path in [binary, *sorted(binary.parent.glob("*.dll"))]:
         checks[path.relative_to(ROOT).as_posix()] = sha(path)
     return checks
 
@@ -162,10 +179,13 @@ def durable_experiment(ledger, inputs):
                 nonlocal index
                 if row["id"] != keys[index] or row["topic"] != inputs[index]["topic"]:
                     raise ValueError("Unexpected native answer")
-                with path(index).open("xb") as out:
+                pending = rows / (keys[index] + ".pending")
+                with pending.open("wb") as out:
                     out.write(ledger.pack(row).encode("utf8"))
                     out.flush()
                     os.fsync(out.fileno())
+                # Atomic, with no replacement of a finished row on Windows.
+                pending.rename(path(index))
                 save(row)
                 index += 1
 
@@ -241,6 +261,7 @@ def record_pages(collect):
 def replay(profile, manifest, files, *, resume, expect=None):
     from eval26 import database, lab, ledger, native
 
+    requests = projected(manifest, files)
     archive = ARCHIVE / f"{TAG}.jsonl.gz"
     if (RUN / "finished.json").exists() or (not resume and archive.exists()):
         raise FileExistsError("A completed holdout can never be submitted again")
@@ -268,17 +289,6 @@ def replay(profile, manifest, files, *, resume, expect=None):
                 raise ValueError("Final evaluation schema already exists")
         with lock.open("x", encoding="utf8") as stream:
             json.dump(seal, stream, sort_keys=True, indent=2)
-    requests = read_lines(INPUTS / "prompts.jsonl")
-    if len(requests) != manifest["n"] or any(
-        set(q) != {"id", "topic", "paper_ids"}
-        or q["id"] != f"blind40-{i:02d}"
-        or not 0 < len(q["topic"]) <= 512
-        or len(q["paper_ids"]) != 3
-        or len(set(q["paper_ids"])) != 3
-        or not set(q["paper_ids"]) <= set(files)
-        for i, q in enumerate(requests, 1)
-    ):
-        raise ValueError("Input projection failed")
     ARCHIVE.mkdir(exist_ok=True)
     # Keep the already-configured loopback PG server and frozen weight cache.
     # All per-attempt paths are process-local and outside tracked directories.
