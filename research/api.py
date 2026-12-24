@@ -38,7 +38,7 @@ class Run(Body):
     online: bool = False
     adaptive: bool = False
     ranker: Literal["paperrank", "v2b", "bm25"] = "paperrank"
-    accuracy_profile: Literal["accuracy-26a", "accuracy-30a", "accuracy-31a", "accuracy-31b", "accuracy-31c", "accuracy-31d", "accuracy-40p", "accuracy-40r", "accuracy-40a", "accuracy-40b", "accuracy-40c", "accuracy-40d", "accuracy-40e", "accuracy-40f", "accuracy-40g", "accuracy-40h", "accuracy-40i", "accuracy-40j", "accuracy-40k", "accuracy-40l", "accuracy-40m", "accuracy-40n"] | None = None
+    accuracy_profile: Literal["accuracy-26a", "accuracy-30a", "accuracy-31a", "accuracy-31b", "accuracy-31c", "accuracy-31d", "accuracy-40p", "accuracy-40r", "accuracy-40a", "accuracy-40b", "accuracy-40c", "accuracy-40d", "accuracy-40e", "accuracy-40f", "accuracy-40g", "accuracy-40h", "accuracy-40i", "accuracy-40j", "accuracy-40k", "accuracy-40l", "accuracy-40m", "accuracy-40n", "accuracy-40o"] | None = None
     sources: list[Literal["arxiv", "crossref", "pubmed"]] = Field(
         default=["arxiv", "crossref", "pubmed"], max_length=3
     )

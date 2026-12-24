@@ -394,3 +394,13 @@ foreach ($g in "AI","AK") {
 ```powershell
 & .venv-agent/Scripts/python.exe -B -X utf8 -m scripts.verify_witness40 26-DEV40-ZI 26-DEV40-ZM
 ```
+
+## 数值路径同文异问复验和 40O 接入
+
+[CI](eval40/26-DEV40-CI.json) → [CN](eval40/26-DEV40-CN.json) 自动、语义和同时通过均为 2/4。原有两道读数题保留，自动定位 6/8，独立审查原值 8/8，所问计算 0/2，支持 8/8 → 16/16，误拒 2，附加错误 0。均时 34.613 → 39.001 秒。三题重复展示了原值。年度比较未定位到所问的列。另一题的两次运算分别对原值作减法和除法，发布差值与倍数，缺少以差值作分子的相对变化。两项正确的文字计算均在核验阶段被拦下。两个新比较轴均未触发，无法据此证明计算泛化。
+
+按预注册门槛，M 和 N 在各自首组有提升，同文异问均保持原有指标。合并策略 40O 同时开启 M 的核验与 N 的表格比较，只把读数或计算问题送入补表路径。使用同一个原版重排器与本地阅读模型。已开始 SO 对 SM 六题和 AO 对 AN 四题配对，选版前不开放菜单。
+
+```powershell
+& .venv-agent/Scripts/python.exe -B -X utf8 -m scripts.verify_contrast40 26-DEV40-CI 26-DEV40-CN
+```

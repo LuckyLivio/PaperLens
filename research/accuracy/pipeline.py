@@ -23,6 +23,7 @@ from . import (
 from .policy import (
     ATTRIBUTION,
     BYLINE,
+    COMBINED,
     CONTRAST,
     COVERAGE,
     GRID,
@@ -125,7 +126,7 @@ def prepare(topic, papers, policy):
         plan["targeted40"] = True
     if policy.revision in WITH_RECHECK:
         plan["recheck40"] = True
-    if policy.revision == WITNESS:
+    if policy.revision in (WITNESS, COMBINED):
         plan["witness40"] = True
     if plan.get("kind") == "correction":
         if policy.revision == PREMISE:
@@ -141,7 +142,7 @@ def table_options(policy, plan):
     kind = plan.get("kind")
     return {
         "read_tables": policy.revision in WITH_BANDS and kind == "measurement",
-        "segmented": policy.revision in (GRID, CONTRAST)
+        "segmented": policy.revision in (GRID, CONTRAST, COMBINED)
         and kind in ("measurement", "calculation"),
     }
 
@@ -162,7 +163,7 @@ def corpus(project, papers, policy, *, read_tables=False, segmented=False):
             paired=policy.revision in WITH_PAIRS,
             bands=policy.revision in WITH_BANDS and read_tables,
             segmented=segmented,
-            contrast=segmented and policy.revision == CONTRAST,
+            contrast=segmented and policy.revision in (CONTRAST, COMBINED),
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)

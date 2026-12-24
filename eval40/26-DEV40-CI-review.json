@@ -1,0 +1,46 @@
+{
+  "run": "26-DEV40-CI",
+  "review_sha256": "05b3ffc74e97bfe0b2e1bb27fd806e727371ee40d115e024f477592627ad138d",
+  "questions": 4,
+  "totals": {
+    "complete": 2,
+    "claims": 8,
+    "supported": 8,
+    "false_rejections": 2,
+    "extra_errors": 0
+  },
+  "records": [
+    {
+      "id": "dev50-01",
+      "complete": 1,
+      "claims": 2,
+      "supported": 2,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev50-02",
+      "complete": 1,
+      "claims": 2,
+      "supported": 2,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev50-03",
+      "complete": 0,
+      "claims": 2,
+      "supported": 2,
+      "false_rejections": 1,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev50-04",
+      "complete": 0,
+      "claims": 2,
+      "supported": 2,
+      "false_rejections": 1,
+      "extra_errors": 0
+    }
+  ]
+}

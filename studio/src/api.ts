@@ -32,7 +32,7 @@ export const accuracyProfiles = {
   'accuracy-40i': '分表定位与多级表头读数 · 40I',
 }
 type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
-  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r' | 'accuracy-40e' | 'accuracy-40f' | 'accuracy-40h' | 'accuracy-40j' | 'accuracy-40k' | 'accuracy-40l' | 'accuracy-40m' | 'accuracy-40n'
+  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r' | 'accuracy-40e' | 'accuracy-40f' | 'accuracy-40h' | 'accuracy-40j' | 'accuracy-40k' | 'accuracy-40l' | 'accuracy-40m' | 'accuracy-40n' | 'accuracy-40o'
 export type StageUsage = {
   name:string; input:number; output:number; final_tokens:number; reasoning_tokens?:number
   seconds:number; finish:string
