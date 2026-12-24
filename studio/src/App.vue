@@ -43,12 +43,13 @@ async function route() {
 }
 onMounted(() => {
   window.addEventListener('hashchange', route)
-  document.addEventListener('pointerdown',outsideMenu)
+  // Closing the inline settings on pointerdown moves the Run button before its click.
+  document.addEventListener('click',outsideMenu)
   route()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', route)
-  document.removeEventListener('pointerdown',outsideMenu)
+  document.removeEventListener('click',outsideMenu)
 })
 
 // SSE is an invalidation signal. On reconnect always fetch the canonical snapshot.

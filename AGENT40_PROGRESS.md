@@ -55,3 +55,12 @@
 ```
 
 开发诊断仅给阅读器看定位包含的完整 PDF 段落和论文标题，不提供标准答案。CPU 预检为 9 道非数值题、18 个原段、35/35 项来源可定位。该诊断跳过检索和核验，单独记录。
+
+## 工作台选择与单次留出运行器
+
+2.6 本地增强的问答策略可选 30A、31D 与 40A，旧项目保留已有选择。关闭本地增强后移除不兼容策略。Chrome 生产构建交互验证包含保存、重开、关闭增强和请求体，3 项通过，拦截了 API，仅用于界面检查。`scripts.blind40` 支持独立的代码与权重预检。20 题 25 篇的单次留出清单 SHA256 为 `c458a2755592253ad55b7fe71d7404b2c81a680898c240ff06aa9737c1b1b0a0`，按题保存输出与传输错误。输入、答案键、评审包与原始日志仅本机持有。
+
+```powershell
+npm.cmd --prefix studio run build
+npm.cmd --prefix studio run test:e2e -- accuracy.spec.ts compat.spec.ts --grep "restore the saved profile|built workbench|new and legacy projects" --output="../.local/agent40/ui-check"
+```

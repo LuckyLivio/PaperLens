@@ -21,6 +21,13 @@ export const nodeName = (name: string) => ({
 export type Status = keyof typeof states
 export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
 export type Enhancement = { available:boolean; model:string; info:string; default:boolean; composer?:string }
+export const accuracyProfiles = {
+  'accuracy-30a': '默认 · 30A',
+  'accuracy-31d': '表格计算 · 31D',
+  'accuracy-40a': '多要点覆盖 · 40A',
+}
+type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
+  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r'
 export type StageUsage = {
   name:string; input:number; output:number; final_tokens:number; reasoning_tokens?:number
   seconds:number; finish:string
@@ -39,6 +46,7 @@ export type Settings = {
   quality: boolean
   matrix: boolean
   strong: boolean
+  accuracy_profile?: AccuracyProfile
   review: boolean
   ranker: 'paperrank' | 'v2b' | 'bm25'
   sources: (keyof typeof sourceNames)[]
@@ -136,9 +144,18 @@ export type Project = Summary & {
   warnings: string[]; synthesis?: string; active_node?: string; provider?: string; attempted?: string[]
 }
 
+export function syncComposer(settings:Settings, composer?:string): Settings {
+  if (settings.strong && composer==='2.6') settings.accuracy_profile ??= 'accuracy-30a'
+  else {
+    delete settings.accuracy_profile
+    if (settings.ranker==='v2b') settings.ranker='paperrank'
+  }
+  return settings
+}
 export function defaults(enhancement?:Enhancement): Settings {
   const strong = enhancement?.available===true && enhancement.default===true
-  return { online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true, strong, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }
+  return syncComposer({ online: false, adaptive: false, model:false, generative:true, quality:true, matrix:true,
+    strong, review:false, ranker:'paperrank', sources:['arxiv','crossref','pubmed'] }, enhancement?.composer)
 }
 export const orderedSynthesis = (p:Project) => p.strong?.status==='ready' && !!p.insights?.length
 export function canReread(p:Project,i:Insight) {
@@ -151,15 +168,15 @@ export function canReread(p:Project,i:Insight) {
   return !!source && source.paper_id===i.dependencies[0] && source.text.includes(i.passages[0])
     && p.papers.some(paper=>paper.id===source.paper_id)
 }
-export function settingsFor(p: { settings?: Partial<Settings> }): Settings {
+export function settingsFor(p: { settings?: Partial<Project['settings']> }, enhancement?:Enhancement): Settings {
   const { online, adaptive, model, ranker, sources } = { ...defaults(), ...p.settings }
   // Older projects retain their original run mode until explicitly upgraded.
   const generative = p.settings?.generative === true
   const quality = generative && p.settings?.quality === true
   const matrix = quality && p.settings?.matrix === true
-  return { online, adaptive, model, ranker, sources:[...sources], generative, quality, matrix,
-    strong:matrix && p.settings?.strong===true,
-    review:generative && !quality && p.settings?.review===true }
+  return syncComposer({ online, adaptive, model, ranker, sources:[...sources], generative, quality, matrix,
+    strong:matrix && p.settings?.strong===true, accuracy_profile:p.settings?.accuracy_profile,
+    review:generative && !quality && p.settings?.review===true }, enhancement ? enhancement.composer : p.settings?.composer)
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)
 export const isLocked = (s: Status) => inFlight(s) || s === 'paused'

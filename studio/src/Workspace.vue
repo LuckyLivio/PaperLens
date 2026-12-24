@@ -22,10 +22,11 @@ const id = props.project.id
 const active = computed(() => inFlight(props.project.status))
 const locked = computed(() => isLocked(props.project.status) || props.busy)
 const topic = ref(props.project.topic)
-const options = ref(settingsFor(props.project))
+const savedOptions = () => settingsFor(props.project, props.enhancement)
+const options = ref(savedOptions())
 watch(() => props.project.run_id, () => {
   topic.value = props.project.topic
-  options.value = settingsFor(props.project)
+  options.value = savedOptions()
 })
 const full = ref(false)
 const panel = ref<'left' | 'right' | ''>('')
@@ -59,7 +60,7 @@ function select(evidenceId = '', paperId = '') {
 }
 function run(section?: string) {
   const args = section
-    ? { ...settingsFor(props.project), topic: props.project.topic, section }
+    ? { ...savedOptions(), topic: props.project.topic, section }
     : { ...options.value, topic: topic.value.trim(), full: full.value }
   props.save('正在启动任务', () => api.run(id, args)).then(ok => {
     if (ok) { full.value = false; go('report') }

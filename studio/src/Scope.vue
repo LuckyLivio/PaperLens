@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Globe2, HardDrive, NotebookPen, SlidersHorizontal } from '@lucide/vue'
-import { sourceNames, type Settings, type Enhancement } from './api'
-defineProps<{enhancement:Enhancement}>()
+import { accuracyProfiles, sourceNames, syncComposer, type Settings, type Enhancement } from './api'
+const props = defineProps<{enhancement:Enhancement}>()
 const settings = defineModel<Settings>({ required: true })
 function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'strong') {
   const s = settings.value
@@ -14,7 +14,7 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'st
     else s.matrix = false
   }
   if (!s.matrix) s.strong=false
-  if (!s.strong && s.ranker==='v2b') s.ranker='paperrank'
+  syncComposer(s, props.enhancement.composer)
 }
 </script>
 
@@ -43,6 +43,13 @@ function syncWritingOptions(changed:'generative'|'review'|'quality'|'matrix'|'st
               <option value="paperrank">{{ settings.strong && enhancement.composer==='2.6' ? 'PaperRank 2.6' : 'PaperRank' }}</option>
               <option v-if="settings.strong && enhancement.composer==='2.6'" value="v2b">PaperRank V2-B</option>
               <option value="bm25">BM25</option>
+            </select>
+          </label>
+          <label v-if="settings.strong && enhancement.composer==='2.6'">问答策略
+            <select v-model="settings.accuracy_profile">
+              <option v-if="settings.accuracy_profile && !(settings.accuracy_profile in accuracyProfiles)"
+                :value="settings.accuracy_profile" disabled>历史 · {{ settings.accuracy_profile.split('-').at(-1)?.toUpperCase() }}</option>
+              <option v-for="(label, id) in accuracyProfiles" :key="id" :value="id">{{ label }}</option>
             </select>
           </label>
           <label><input type="checkbox" v-model="settings.model"/>本地模型规划</label>
