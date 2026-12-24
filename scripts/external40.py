@@ -178,6 +178,16 @@ def run(manifest, profile, *, resume=False, batch=ORIGINAL):
     )
 
 
+def review_digest(row):
+    """Failed jobs can terminate before any answer is written."""
+    answer = row["synthesis"]
+    if answer is None and row["error"]:
+        answer = ""
+    if not isinstance(answer, str):
+        raise TypeError("Missing publication for successful job")
+    return hashlib.sha256(answer.encode()).hexdigest()
+
+
 def check(batch=ORIGINAL):
     protocol = json.loads(batch.protocol.read_bytes())
     publication = json.loads((batch.run / "publication.json").read_bytes())
@@ -204,8 +214,7 @@ def check(batch=ORIGINAL):
         if (
             mark["id"] != row["id"]
             or mark["run_id"] != row["run_id"]
-            or mark["synthesis_sha256"]
-            != hashlib.sha256(row["synthesis"].encode()).hexdigest()
+            or mark["synthesis_sha256"] != review_digest(row)
         ):
             raise ValueError("Review belongs to another answer")
         claims = [i for i in row["insights"] if i["status"] == "supported"]
@@ -296,6 +305,12 @@ def score(batch=ORIGINAL):
         "stages": {k: sum(len(x[k]) for x in labels) for k in stages},
     }
     if batch == PROSPECTIVE:
+        report["stages"].update(
+            {
+                name: sum(len(x.get(name, ())) for x in labels)
+                for name in ("draft_context_hits", "missing_in_context", "not_in_draft")
+            }
+        )
         report["by_kind"] = {}
         for kind, counts in totals["types"].items():
             pairs = [
