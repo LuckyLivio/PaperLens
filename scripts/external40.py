@@ -7,18 +7,75 @@ import hashlib
 import json
 import re
 import subprocess
+from collections import Counter
+from dataclasses import dataclass
 
 from eval26 import ledger, native
 from scripts.eval40 import HOME, inputs
 
-TAG = "26-EXTERNAL40"
-SPACE = "external40-final"
-BASE = HOME / "external"
-RUN = BASE / "run"
-RAW = RUN / (TAG + ".jsonl.gz")
-PROTOCOL = RUN / "lock.json"
-REVIEWS = RUN / "review.jsonl"
-PUBLIC = ledger.ROOT / "eval40" / (TAG + ".json")
+
+@dataclass(frozen=True)
+class Batch:
+    folder: str
+    prefix: str
+    families: int
+    per_family: int
+
+    @property
+    def tag(self):
+        return "26-" + self.folder.upper() + "40"
+
+    @property
+    def space(self):
+        return self.folder + "40-final"
+
+    @property
+    def base(self):
+        return HOME / self.folder
+
+    @property
+    def run(self):
+        return self.base / "run"
+
+    @property
+    def raw(self):
+        return self.run / (self.tag + ".jsonl.gz")
+
+    @property
+    def protocol(self):
+        return self.run / "lock.json"
+
+    @property
+    def reviews(self):
+        return self.run / "review.jsonl"
+
+    @property
+    def public(self):
+        return ledger.ROOT / "eval40" / (self.tag + ".json")
+
+    def identifiers(self):
+        return [
+            f"{self.prefix}-{i:02d}"
+            for i in range(1, self.families * self.per_family + 1)
+        ]
+
+    def validate(self, prompts, files):
+        families = Counter(frozenset(q["paper_ids"]) for q in prompts)
+        if (
+            [q["id"] for q in prompts] != self.identifiers()
+            or any(len(q["paper_ids"]) != 3 for q in prompts)
+            or len(families) != self.families
+            or any(len(ids) != 3 or n != self.per_family for ids, n in families.items())
+            or len(files) != 3 * self.families
+            or set().union(*families) != set(files)
+        ):
+            raise ValueError(
+                "Expected disjoint groups of three PDFs and a complete question list"
+            )
+
+
+ORIGINAL = Batch("external", "dev45", 1, 8)
+PROSPECTIVE = Batch("prospective", "dev51", 3, 4)
 
 
 def write(path, data):
@@ -49,33 +106,30 @@ def source():
     )
 
 
-def material(expected, names):
-    path = BASE / "manifest.json"
+def material(expected, names, batch):
+    path = batch.base / "manifest.json"
     if not re.fullmatch("[a-f0-9]{64}", expected) or ledger.sha(path) != expected:
         raise ValueError("Unexpected external cohort")
     manifest = json.loads(path.read_bytes())
     if manifest["role"] != "external" or any(
-        ledger.sha(BASE / (key + ".jsonl")) != manifest["sha256"][key + ".jsonl"]
+        ledger.sha(batch.base / (key + ".jsonl")) != manifest["sha256"][key + ".jsonl"]
         for key in names
     ):
         raise ValueError("Changed materials")
 
 
-def run(manifest, profile, *, resume=False):
-    material(manifest, ("prompts", "sources"))
-    if PUBLIC.exists() or REVIEWS.exists():
+def run(manifest, profile, *, resume=False, batch=ORIGINAL):
+    material(manifest, ("prompts", "sources"), batch)
+    if batch.public.exists() or batch.reviews.exists():
         raise FileExistsError("Already evaluated")
-    prompts, files = inputs(BASE)
-    ids = [f"dev45-{i:02d}" for i in range(1, 9)]
-    if (
-        len(files) != 3
-        or [q["id"] for q in prompts] != ids
-        or any(
-            len(q["paper_ids"]) != 3 or set(q["paper_ids"]) != files.keys()
-            for q in prompts
-        )
+    prompts, files = inputs(batch.base)
+    batch.validate(prompts, files)
+    if profile not in (
+        ("accuracy-40h", "accuracy-40i")
+        if batch == ORIGINAL
+        else ("accuracy-40i", "accuracy-40m", "accuracy-40n", "accuracy-40o")
     ):
-        raise ValueError("Need the same three PDFs for every question")
+        raise ValueError("Profile does not belong to this batch")
     if subprocess.call(
         [
             "git",
@@ -92,7 +146,7 @@ def run(manifest, profile, *, resume=False):
     ):
         raise ValueError("Commit the implementation before freezing")
     protocol = {
-        "run": TAG,
+        "run": batch.tag,
         "git": ledger.revision(),
         "code": source(),
         "profile": profile,
@@ -100,50 +154,51 @@ def run(manifest, profile, *, resume=False):
         "input": native.digest(prompts),
         "pdfs": native.digest(sorted((k, v[1]) for k, v in files.items())),
     }
-    RUN.mkdir(exist_ok=True)
+    batch.run.mkdir(exist_ok=True)
     if resume:
-        if protocol != json.loads(PROTOCOL.read_bytes()):
+        if protocol != json.loads(batch.protocol.read_bytes()):
             raise ValueError("The frozen run changed")
     else:
-        write(PROTOCOL, protocol)
-    ledger.OUT = ledger.LOCAL = native.LOCAL = RUN
-    ledger.LOG = RUN / "events.jsonl"
+        write(batch.protocol, protocol)
+    ledger.OUT = ledger.LOCAL = native.LOCAL = batch.run
+    ledger.LOG = batch.run / "events.jsonl"
     native.evaluate(
-        TAG,
+        batch.tag,
         "2.6",
         prompts,
         files,
-        namespace=SPACE,
+        namespace=batch.space,
         role="external",
         resume=resume,
         options={"accuracy_profile": profile},
     )
     write(
-        RUN / "publication.json",
-        {"archive_sha256": ledger.sha(RAW), "lock": ledger.sha(PROTOCOL)},
+        batch.run / "publication.json",
+        {"archive_sha256": ledger.sha(batch.raw), "lock": ledger.sha(batch.protocol)},
     )
 
 
-def check():
-    protocol = json.loads(PROTOCOL.read_bytes())
-    publication = json.loads((RUN / "publication.json").read_bytes())
+def check(batch=ORIGINAL):
+    protocol = json.loads(batch.protocol.read_bytes())
+    publication = json.loads((batch.run / "publication.json").read_bytes())
     if (
-        publication != {"archive_sha256": ledger.sha(RAW), "lock": ledger.sha(PROTOCOL)}
+        publication
+        != {"archive_sha256": ledger.sha(batch.raw), "lock": ledger.sha(batch.protocol)}
         or source() != protocol["code"]
     ):
         raise ValueError("Different publication or implementation")
-    meta = json.loads((RUN / (TAG + ".json")).read_bytes())["config"]
+    meta = json.loads((batch.run / (batch.tag + ".json")).read_bytes())["config"]
     if (
         meta["profile"]["revision"] != protocol["profile"]
-        or meta["namespace"] != SPACE
+        or meta["namespace"] != batch.space
         or meta["role"] != "external"
         or meta["input_digest"] != protocol["input"]
         or meta["pdfs"] != protocol["pdfs"]
     ):
         raise ValueError("Run differs from commitment")
-    rows = ledger.read(RAW)
-    marks = ledger.read(REVIEWS)
-    if len(rows) != 8 or len(marks) != 8:
+    rows = ledger.read(batch.raw)
+    marks = ledger.read(batch.reviews)
+    if [r["id"] for r in rows] != batch.identifiers() or len(marks) != len(rows):
         raise ValueError("Missing review")
     for row, mark in zip(rows, marks, strict=True):
         if (
@@ -175,19 +230,23 @@ def check():
             and (mark["extra_errors"] or support != len(claims) or row["error"])
         ):
             raise ValueError("Inconsistent review")
-    return protocol | publication | {"review_sha256": ledger.sha(REVIEWS)}, rows, marks
+    return (
+        protocol | publication | {"review_sha256": ledger.sha(batch.reviews)},
+        rows,
+        marks,
+    )
 
 
-def score():
+def score(batch=ORIGINAL):
     from langgraph.checkpoint.postgres import PostgresSaver
 
     from eval26.development_scores import aggregate, scoring_version
     from scripts.audit40 import audit, engine
 
-    protocol, rows, marks = check()
-    if PUBLIC.exists():
+    protocol, rows, marks = check(batch)
+    if batch.public.exists():
         raise FileExistsError("Results already sealed")
-    home = native.configure(SPACE, "2.6")
+    home = native.configure(batch.space, "2.6")
     from research import desk26
 
     with (
@@ -195,12 +254,13 @@ def score():
         PostgresSaver.from_conn_string(store.url) as saver,
     ):
         graph = desk26.workflow(saver)
-        write(RUN / "review-lock.json", protocol)
+        write(batch.run / "review-lock.json", protocol)
         material(
             protocol["manifest_sha256"],
             ("papers", "locators", "questions", "prompts", "sources"),
+            batch,
         )
-        judge = engine(BASE)
+        judge = engine(batch.base)
         if any(
             judge.questions[r["id"]]["topic"] != r["topic"]
             or judge.questions[r["id"]]["paper_ids"] != list(r["mapping"].values())
@@ -208,7 +268,7 @@ def score():
         ):
             raise ValueError("Question mapping changed")
         labels = [audit(r, judge, graph) for r in rows]
-    write(RUN / "audit.json", labels)
+    write(batch.run / "audit.json", labels)
     totals = aggregate(labels)
     stages = (
         "shortlist_hits",
@@ -235,23 +295,37 @@ def score():
         },
         "stages": {k: sum(len(x[k]) for x in labels) for k in stages},
     }
-    write(PUBLIC, report)
+    if batch == PROSPECTIVE:
+        report["by_kind"] = {}
+        for kind, counts in totals["types"].items():
+            pairs = [
+                (r, m) for r, m in zip(labels, marks, strict=True) if r["kind"] == kind
+            ]
+            report["by_kind"][kind] = counts | {
+                "both": sum(
+                    int(bool(r["complete"] and m["complete"])) for r, m in pairs
+                ),
+                "semantic": sum(m["complete"] for _, m in pairs),
+            }
+    write(batch.public, report)
     print(report["total"], report["semantic"], "both", report["both"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prospective", action="store_true")
     cmd = parser.add_subparsers(required=True, dest="action")
     execute = cmd.add_parser("run")
     execute.add_argument("manifest")
-    execute.add_argument("profile", choices=("accuracy-40h", "accuracy-40i"))
+    execute.add_argument("profile")
     execute.add_argument("--resume", action="store_true")
     cmd.add_parser("check")
     cmd.add_parser("score")
     args = parser.parse_args()
+    batch = PROSPECTIVE if args.prospective else ORIGINAL
     if args.action == "run":
-        run(args.manifest, args.profile, resume=args.resume)
+        run(args.manifest, args.profile, resume=args.resume, batch=batch)
     elif args.action == "check":
-        print(check()[0]["review_sha256"])
+        print(check(batch)[0]["review_sha256"])
     else:
-        score()
+        score(batch)
