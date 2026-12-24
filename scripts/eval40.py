@@ -41,22 +41,23 @@ VALUES = "cc6ef42e5f009cd175cf0bc46c328b42b006cb578f98e48e5af6efc038b41a46"
 FIELD = "4651a2124c85c41cf1f706c380dffc430aea9ce1db23d94653ad8b5c68d4023c"
 TRANSFER = "4f4e1c1db730b8aa4dbb5526f25dfe25e6b81399b83e993ad31f4f4a19531a2d"
 
+FROZEN = {
+    "transfer": TRANSFER,
+    "field": FIELD,
+    "values": VALUES,
+    "reading": READING,
+    "byline": BYLINE,
+    "arithmetic": ARITHMETIC,
+    "scope": SCOPE,
+    "reviewdev": REVIEWDEV,
+    "contrastdev": CONTRASTDEV,
+}
+
 
 def development_root(cohort):
-    frozen = {
-        "transfer": TRANSFER,
-        "field": FIELD,
-        "values": VALUES,
-        "reading": READING,
-        "byline": BYLINE,
-        "arithmetic": ARITHMETIC,
-        "scope": SCOPE,
-        "reviewdev": REVIEWDEV,
-        "contrastdev": CONTRASTDEV,
-    }
-    if cohort in frozen:
+    if cohort in FROZEN:
         root = HOME / cohort
-        if ledger.sha(root / "manifest.json") != frozen[cohort]:
+        if ledger.sha(root / "manifest.json") != FROZEN[cohort]:
             raise ValueError("Changed development cohort")
         digests = json.loads((root / "manifest.json").read_bytes())["sha256"]
         for name in ("prompts.jsonl", "sources.jsonl"):
@@ -152,18 +153,7 @@ if __name__ == "__main__":
     parser.add_argument("tag")
     parser.add_argument(
         "cohort",
-        choices=[
-            "pilot",
-            "extension",
-            "development",
-            "transfer",
-            "field",
-            "values",
-            "reading",
-            "byline",
-            "arithmetic",
-            "scope",
-        ],
+        choices=["pilot", "extension", "development", *FROZEN],
     )
     parser.add_argument("profile", choices=ARMS)
     parser.add_argument("--resume", action="store_true")
