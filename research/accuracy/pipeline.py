@@ -148,6 +148,17 @@ def select_numbers(client, topic, papers, rows, plan, policy):
             trials.append(choice)
         if policy.revision == "accuracy-30a":
             original = choice
+            missing = compute.invalid_codes(choice, book)
+            if missing:
+                repaired = compute.pick(
+                    client,
+                    body + "\nThe proposed calculation referenced undeclared or unavailable codes: "
+                    + ", ".join(missing)
+                    + ". Return a complete replacement selection using only declared V codes.",
+                    previous=choice,
+                )
+                trials.append(repaired)
+                choice = repaired
             choice = alignment.candidate(topic, book, choice)
             report["alignment"] = {
                 "version": "physical-axis-v1",

@@ -64,6 +64,19 @@ def make_input(topic, papers, rows, *, plan=None, limit=96, preferred=()):
     return prompt, book
 
 
+def invalid_codes(choice, book):
+    """Return calculation operand codes absent from the selected measurements."""
+    declared = {str(item.get("code", "")).strip() for item in choice.get("values", [])}
+    present = set(book)
+    missing = []
+    for expr in choice.get("calculations", []):
+        for code in expr.get("codes", []):
+            code = normalize_code(code)
+            if code not in declared or code not in present:
+                missing.append(code)
+    return tuple(dict.fromkeys(missing))
+
+
 def pick(client, prompt, *, previous=None):
     role = PICK
     if previous is not None:

@@ -69,6 +69,11 @@ def test_does_not_invent_missing_operand():
     }, choice) == choice
 
 
+def test_invalid_codes_detects_undeclared_operands():
+    from research.accuracy.compute import invalid_codes
+    choice = proposal()
+    choice["values"] = [{"code": "V1", "metric": "runtime", "setting": "Alpha"}]
+    assert invalid_codes(choice, {"V1": entry("Alpha"), "V2": entry("Beta")}) == ("V2",)
 def test_profile_change_invalidates_workbench_fingerprint():
     from research.desk26 import identity
     state = {"topic": "Compare methods", "settings": {"model": False, "adaptive": False}}
