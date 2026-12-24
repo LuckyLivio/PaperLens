@@ -336,3 +336,15 @@ I 与 J 的成对结果表明，使用作者提示改写问题规划会改变多
 核对 `scripts.verify_byline40`，RL 2 题、BL 4 题启用署名。8 题的去标签计划、交叉编码器输入摘要、选中项、初次和初稿上下文完全一致。
 
 [SI → SL](eval40/26-DEV40-SL-review.json) 实际触发 3/6，六题上述五项输入全同。自动、语义、同时通过均保持 3/6，事实 16/21，误拒 4，附加错误 1。均时 39.686 → 38.876 秒。支持 16/17 → 14/15，比例下降 0.78 个百分点。错句仍然是年份归属错。没有通过预设的支持比例门槛。L 保留为对照，不进菜单。
+
+## 40M 与 40N 接入
+
+两条独立策略已进入同一工作台的配置和审计路径。对 40M，`scripts.verify_witness40` 核查规划、候选、初稿、模型票据是否一致，并区分恢复编号和人数的发布增量。40N 的 `scripts.verify_filled40` 核对 32 篇 703 页，原 164 张表 12,478 格不变，新增三张表 46 格，删除线段或更改内容的 18 个反例都被拒绝。工作台结果另列。
+
+按项目环境拆分回归。首次在问答环境运行全部测试时 `test_parser.py` 有一项缺少 `nh3`，该依赖锁在解析环境。分别运行后，问答环境 996 通过，3 跳过，解析环境 5 通过。未改动两个环境。
+
+```powershell
+& .venv-agent/Scripts/python.exe -B -X utf8 -m pytest tests --ignore=tests/test_parser.py -q
+& .venv-parser/Scripts/python.exe -B -X utf8 -m unittest discover -s tests -p test_parser.py -q
+& .venv-agent/Scripts/python.exe -B -X utf8 -m scripts.verify_filled40
+```

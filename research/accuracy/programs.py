@@ -1016,6 +1016,16 @@ def bind_operation(
 ):
     if len(set(codes)) != len(codes) or not codes:
         raise arithmetic.Unavailable("Duplicate or missing operand")
+    measured = None
+    if v4 and len(codes) == 2 and all(book[c].view.get("contrast40") for c in codes):
+        from .conditions40 import method_axis, percent_axis
+
+        pair = [book[c] for c in codes]
+        measured = percent_axis(topic, pair, metric, raw) or method_axis(
+            topic, pair, raw, rows
+        )
+        if measured and "measure" in measured:
+            metric = measured["measure"]
     entries, wanted, controls = _prepare(
         topic, book, codes, metric, component=raw.get("op") == "add", v2=v2, v3=v3
     )
@@ -1062,7 +1072,7 @@ def bind_operation(
             next((p for p in papers if p["id"] == entries[0].paper), None)
         )
         compiled = operation(raw, codes, topic, v2=v2, check_request=False)
-        binding = same_table(entries, topic, alias)
+        binding = measured or same_table(entries, topic, alias)
         if binding is None and compiled["op"] in {"mean", "minimum", "maximum", "rank"}:
             binding = caption_axis(entries, topic)
         if compiled["op"] == "add":
@@ -1077,7 +1087,14 @@ def bind_operation(
             raise arithmetic.Unavailable(
                 "No matching fixed axes or supported varying dimension: " + actual
             )
-        compiled = operation(raw, codes, topic, binding.get("variants", []), v2=v2)
+        compiled = operation(
+            raw,
+            codes,
+            topic,
+            binding.get("variants", []),
+            v2=v2,
+            check_request=not (measured and binding["axis"] == "table"),
+        )
         if v2 and not requested_operation_metric(
             topic, compiled["op"], metric, binding.get("variants", [])
         ):
@@ -1351,7 +1368,11 @@ def compile_groups(
                                 ),
                             },
                         )
-                if v3 and audit["axis"] == "cost_component" and len(computations) < 12:
+                if (
+                    v3
+                    and (audit["axis"] == "cost_component" or "measure" in audit)
+                    and len(computations) < 12
+                ):
                     component_codes.update(codes)
                 computations.append(program)
                 audits.append(audit)
@@ -1370,8 +1391,8 @@ def compile_groups(
                     )
                 else:
                     issues.append(str(exc))
-        # A duplicate request for a component already emitted by this validated
-        # total is not a separate full-experiment lookup. Other lookups are.
+        # Validated components and condition columns already have their own
+        # observation. Do not re-tag them with the group-level label.
         for code in deferred:
             if code in component_codes:
                 continue

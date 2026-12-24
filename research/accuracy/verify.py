@@ -89,7 +89,7 @@ ENTITY = r"[A-Za-z0-9][A-Za-z0-9_.+→-]*"
 ROLE_PAIR = re.compile(
     rf"\b(?P<before>{ROLE})\s+(?P<right>{ENTITY})|\b(?!(?:the|a|an|this|that|each|both)\b)(?P<left>{ENTITY})\s+(?:(?:is|was|as)\s+(?:an?\s+|the\s+)?)?(?P<after>{ROLE})\b|"
     rf"(?P<zhleft>{ENTITY})\s*(?:是(?:一种|一个|一项)?|作为|的)?\s*(?P<zhtype>方法|算法|数据集|指标|条件|设置)",
-    re.I,
+    re.IGNORECASE,
 )
 ROLE_WORDS = {
     "a",
@@ -152,7 +152,7 @@ def entity_roles(item, cards):
             if re.search(
                 r"\b(?:not|never|neither|unlike|rather than)\b|不是|并非|而非|不属于",
                 sentence,
-                re.I,
+                re.IGNORECASE,
             ):
                 continue
             witnessed.update(entity_pairs(sentence))
@@ -163,7 +163,7 @@ def entity_roles(item, cards):
                 if re.search(
                     rf"(?<![\w-]){re.escape(entity)}\s+(?:is|was|as)\s+(?:an?\s+|the\s+)?(?:{names})\b",
                     sentence,
-                    re.I,
+                    re.IGNORECASE,
                 ):
                     witnessed.add((entity, role))
         table = card.get("cells") or []
@@ -267,7 +267,9 @@ def quantities(text):
     return results
 
 
-def flags(item, cards, papers, *, normalize=False, focus=False, recheck=False):
+def flags(
+    item, cards, papers, *, normalize=False, focus=False, recheck=False, witness=False
+):
     """Hard flags for missing quantities, soft diagnostics for scope-sensitive relations."""
     by_id = {p["id"]: p["title"] for p in papers}
     source = " ".join(e["text"] for e in cards)
@@ -289,6 +291,7 @@ def flags(item, cards, papers, *, normalize=False, focus=False, recheck=False):
         if mismatch:
             hard.append("date")
     values = quantities(source)
+    word_count = False
     soft = []
     for x, pct in quantities(statement):
         # A normalized percentage may be printed as a fraction or use a unit in a header.
@@ -298,6 +301,11 @@ def flags(item, cards, papers, *, normalize=False, focus=False, recheck=False):
             or (pct and not p and v == x / 100)
             for v, p in values
         )
+        if not present and witness and not pct and item["kind"] == "reported":
+            from .count40 import count_match
+
+            present = count_match(item["text"], cards, x)
+            word_count |= present
         if not present:
             hard.append("quantity")
         elif pct and "%" not in source and "percent" not in source.lower():
@@ -323,7 +331,8 @@ def flags(item, cards, papers, *, normalize=False, focus=False, recheck=False):
         soft.append("direction")
     if item["kind"] == "joint" and len({e["paper_id"] for e in cards}) < 2:
         soft.append("attribution")
-    return {"hard": sorted(set(hard)), "check": sorted(set(soft))}
+    checks = {"hard": sorted(set(hard)), "check": sorted(set(soft))}
+    return checks | {"count_witness": True} if word_count else checks
 
 
 def references(item, context):
@@ -358,6 +367,7 @@ def marked(item, cards, context, status, issue, **extras):
         normalize=context.plan.get("matrix40", False),
         focus=context.plan.get("focus40", False),
         recheck=context.plan.get("recheck40", False),
+        witness=context.plan.get("witness40", False),
     )
     message = (
         NAMES[issue] if issue != "none" or status == "SUPPORTED" else NAMES["other"]
@@ -449,12 +459,29 @@ def validate(record, item, context, block, allow_repair):
                 normalize=context.plan.get("matrix40", False),
                 focus=context.plan.get("focus40", False),
                 recheck=context.plan.get("recheck40", False),
+                witness=context.plan.get("witness40", False),
             )["hard"]
         ):
             return initial, None
     except (TypeError, ValueError):
         return initial, None
     return initial, new
+
+
+def review_keys(block, records):
+    """Resolve a batch of echoed statements only when the mapping is bijective."""
+    if len(records) != len(block):
+        return {}
+    literal = {v["statement"]: code for code, v in block.items()}
+    if len(literal) != len(block) or literal.keys() & block.keys():
+        return {}
+    aliases = {}
+    for r in records:
+        key = r.get("claim") if isinstance(r, dict) else None
+        if not isinstance(key, str) or key not in literal:
+            return {}
+        aliases[key] = literal[key]
+    return aliases if len(aliases) == len(block) else {}
 
 
 def review_batch(client, context, items, *, repair):
@@ -474,14 +501,19 @@ def review_batch(client, context, items, *, repair):
     records = obj.get("reviews")
     if not isinstance(records, list):
         raise TypeError("Missing review list")
+    # Keep the original votes in the audit. Do not infer links by position.
+    aliases = review_keys(block, records) if context.plan.get("witness40") else {}
     original = []
     changes = []
     for code, it in zip(block, items, strict=True):
-        entries = [r for r in records if isinstance(r, dict) and r.get("claim") == code]
+        key = block[code]["statement"] if aliases else code
+        entries = [r for r in records if isinstance(r, dict) and r.get("claim") == key]
         try:
             if len(entries) != 1:
                 raise ValueError("Missing or repeated review identifier")
             result, edit = validate(entries[0], it, context, block[code], repair)
+            if aliases:
+                result["review_binding"] = "exact_statement"
         except (TypeError, ValueError) as error:
             result = claims.verdict(
                 it, "INSUFFICIENT", "无法解析核验结果", diagnostic=str(error)
@@ -567,7 +599,7 @@ def premise(cards, item, titles):
                 # similarly named measurements at different settings.
                 needed = set(quantities(item["text"]))
 
-                def match(line):
+                def match(line, needed=needed):
                     return (
                         len(needed & set(quantities(line))),
                         len(set(lexical(line)) & words),

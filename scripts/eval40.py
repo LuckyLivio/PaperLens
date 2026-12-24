@@ -26,10 +26,14 @@ ARMS = (
     "accuracy-40j",
     "accuracy-40k",
     "accuracy-40l",
+    "accuracy-40m",
+    "accuracy-40n",
 )
 
 
 ARITHMETIC = "f476813da12f5094482abf0636b5a1b173085cc2e26394bf422dab268c7a3ad5"
+CONTRASTDEV = "59eff74febb3612722d30b467b00ee81b04b392e22045d86cba6fb19e96fed6b"
+REVIEWDEV = "b605cbbbc16f40286b3f7fd947f3d58edd60d75b4a0bae970f5504fcfd02466c"
 SCOPE = "e550406616a4e1a772a00193d97b4db85ae03a8f5f960fed4c4d9da86dabf646"
 BYLINE = "c501848dab9f48b31d536b0a92cb0dbce513ba4905af3b75b7d2bf02a734e908"
 READING = "a4513e3cc5ecff3f79679c84a3ba2def9d3dbb24eff24b22198d80310a053685"
@@ -47,6 +51,8 @@ def development_root(cohort):
         "byline": BYLINE,
         "arithmetic": ARITHMETIC,
         "scope": SCOPE,
+        "reviewdev": REVIEWDEV,
+        "contrastdev": CONTRASTDEV,
     }
     if cohort in frozen:
         root = HOME / cohort
@@ -135,7 +141,8 @@ def run(tag, cohort, profile, resume=False):
         resume=resume,
         options={"accuracy_profile": profile},
         paper_count=2
-        if cohort in ("field", "values", "reading", "byline", "arithmetic")
+        if cohort
+        in ("field", "values", "reading", "byline", "arithmetic", "contrastdev")
         else 3,
     )
 

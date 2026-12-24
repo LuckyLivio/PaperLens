@@ -256,6 +256,7 @@ def recover(
     paired=False,
     bands=False,
     segmented=False,
+    contrast=False,
 ):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
@@ -311,11 +312,22 @@ def recover(
                 continue
             try:
                 grids = tables(page, paper["id"], paper.get("version", 1))
-                if segmented and not grids:
+                extra = segmented and not grids
+                if extra:
                     from . import grid40
 
                     grids = grid40.recover(page, paper["id"], paper.get("version", 1))
+                    if contrast and not grids:
+                        from . import filled40
+
+                        grids = filled40.recover(
+                            page, paper["id"], paper.get("version", 1)
+                        )
                 for grid in grids:
+                    if contrast and extra:
+                        from .conditions40 import percent_scale
+
+                        percent_scale(grid)
                     remaining -= len(grid["cells"])
                     if remaining < 0:
                         notes.append("结构化表格达到容量上限，后续页面仅使用正文。")
@@ -325,6 +337,8 @@ def recover(
                     for view in render_views(grid):
                         if narrative is not None:
                             view["axis_version"] = 41 if focus else 40
+                        if contrast and extra:
+                            view["contrast40"] = True
                         rows.append(view)
             except (
                 ValueError,
@@ -388,6 +402,7 @@ def passages(
     paired=False,
     bands=False,
     segmented=False,
+    contrast=False,
 ):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
@@ -402,6 +417,7 @@ def passages(
             paired=paired,
             bands=bands,
             segmented=segmented,
+            contrast=contrast,
         )
     else:
         views, notes = recover(project, paper) if structured else ([], [])

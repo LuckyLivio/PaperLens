@@ -23,6 +23,7 @@ from . import (
 from .policy import (
     ATTRIBUTION,
     BYLINE,
+    CONTRAST,
     COVERAGE,
     GRID,
     MATRIX,
@@ -40,6 +41,7 @@ from .policy import (
     WITH_QUOTES,
     WITH_RECHECK,
     WITH_TARGETS,
+    WITNESS,
 )
 
 STAGES = {
@@ -108,7 +110,8 @@ def prepare(topic, papers, policy):
     else:
         plan = requests.automatic(topic, papers)
     if policy.revision == ATTRIBUTION and plan.get("kind") not in (
-        "measurement", "calculation"
+        "measurement",
+        "calculation",
     ):
         from .bylines40 import labels
 
@@ -122,6 +125,8 @@ def prepare(topic, papers, policy):
         plan["targeted40"] = True
     if policy.revision in WITH_RECHECK:
         plan["recheck40"] = True
+    if policy.revision == WITNESS:
+        plan["witness40"] = True
     if plan.get("kind") == "correction":
         if policy.revision == PREMISE:
             plan["premise40"] = True
@@ -136,7 +141,8 @@ def table_options(policy, plan):
     kind = plan.get("kind")
     return {
         "read_tables": policy.revision in WITH_BANDS and kind == "measurement",
-        "segmented": policy.revision == GRID and kind in ("measurement", "calculation"),
+        "segmented": policy.revision in (GRID, CONTRAST)
+        and kind in ("measurement", "calculation"),
     }
 
 
@@ -156,6 +162,7 @@ def corpus(project, papers, policy, *, read_tables=False, segmented=False):
             paired=policy.revision in WITH_PAIRS,
             bands=policy.revision in WITH_BANDS and read_tables,
             segmented=segmented,
+            contrast=segmented and policy.revision == CONTRAST,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)
