@@ -20,17 +20,24 @@ ARMS = (
     "accuracy-40d",
     "accuracy-40e",
     "accuracy-40f",
+    "accuracy-40g",
 )
 
 
+FIELD = "4651a2124c85c41cf1f706c380dffc430aea9ce1db23d94653ad8b5c68d4023c"
 TRANSFER = "4f4e1c1db730b8aa4dbb5526f25dfe25e6b81399b83e993ad31f4f4a19531a2d"
 
 
 def development_root(cohort):
-    if cohort == "transfer":
-        root = HOME / "transfer"
-        if ledger.sha(root / "manifest.json") != TRANSFER:
-            raise ValueError("Changed transfer cohort")
+    frozen = {"transfer": TRANSFER, "field": FIELD}
+    if cohort in frozen:
+        root = HOME / cohort
+        if ledger.sha(root / "manifest.json") != frozen[cohort]:
+            raise ValueError("Changed development cohort")
+        digests = json.loads((root / "manifest.json").read_bytes())["sha256"]
+        for name in ("prompts.jsonl", "sources.jsonl"):
+            if ledger.sha(root / name) != digests[name]:
+                raise ValueError("Changed development input")
         return root
     if cohort not in ("development", "extension", "pilot"):
         raise ValueError("Choose a development cohort")
@@ -115,7 +122,9 @@ def run(tag, cohort, profile, resume=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("tag")
-    parser.add_argument("cohort", choices=["pilot", "extension", "development", "transfer"])
+    parser.add_argument(
+        "cohort", choices=["pilot", "extension", "development", "transfer", "field"]
+    )
     parser.add_argument("profile", choices=ARMS)
     parser.add_argument("--resume", action="store_true")
     run(**vars(parser.parse_args()))

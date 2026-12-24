@@ -10,6 +10,9 @@ test('restore the saved profile only for compatible runs', () => {
   const settings = { ...defaults(config), composer:'2.6', ranker:'v2b' as const, accuracy_profile:'accuracy-31d' as const }
   expect(settingsFor({settings}, config).accuracy_profile).toBe('accuracy-31d')
   expect(settingsFor({settings:{ ...settings, accuracy_profile:'accuracy-31c' }}, config).accuracy_profile).toBe('accuracy-31c')
+  for (const accuracy_profile of ['accuracy-40e','accuracy-40f','accuracy-40g'] as const) {
+    expect(settingsFor({settings:{ ...settings, accuracy_profile }}, config).accuracy_profile).toBe(accuracy_profile)
+  }
   for (const options of [
     settingsFor({settings}, { ...config, composer:'2.5' }),
     settingsFor({settings:{ ...settings, matrix:false }}, config),
@@ -50,6 +53,7 @@ test('built workbench submits the selected profile and clears it when local enha
   await expect(profile.locator('option[value="accuracy-40b"]')).toHaveCount(1)
   await expect(profile.locator('option[value="accuracy-40c"]')).toHaveCount(1)
   await expect(profile.locator('option[value="accuracy-40d"]')).toHaveCount(1)
+  await expect(profile.locator('option[value="accuracy-40e"],option[value="accuracy-40f"]')).toHaveCount(0)
   await page.getByRole('button', { name:'开始研究' }).click()
   await expect.poll(() => runs[0]?.accuracy_profile).toBe('accuracy-40d')
   await page.locator('.planner .options summary').click()

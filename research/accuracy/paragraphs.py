@@ -46,21 +46,20 @@ def split(text, target=740):
         yield begin, len(text)
 
 
-def paragraphs(page, paper, section, seen, *, citations=None):
+def normalize_block(text):
+    text = unicodedata.normalize("NFKC", text.replace("\x00", " "))
+    return " ".join(re.sub(r"(?<=\w)-\n(?=[a-z])", "", text).split())
+
+
+def paragraphs(page, paper, section, seen, *, citations=None, preserve=False):
     from .sources import in_page, valid_box
     from .superscript40 import blocks
 
     items = []
-    for b in blocks(page, citations):
+    for b in blocks(page, None if preserve else citations):
         if b[6] != 0:
             continue
-        body = " ".join(
-            re.sub(
-                r"(?<=\w)-\n(?=[a-z])",
-                "",
-                unicodedata.normalize("NFKC", b[4].replace("\x00", " ")),
-            ).split()
-        )
+        body = normalize_block(b[4])
         rect = box(page, b[:4])
         if not valid_box(rect) or not body:
             continue
@@ -78,7 +77,16 @@ def paragraphs(page, paper, section, seen, *, citations=None):
 
             marks = citations.marks.get((page.number + 1, b[5]), ())
             if marks:
-                metadata["paragraph_reference_marks"] = [asdict(m) for m in marks]
+                refs = [asdict(m) for m in marks]
+                if preserve:
+                    for ref in refs:
+                        # Offsets in MuPDF's block include line breaks and ligatures.
+                        prefix = normalize_block(b[4][: ref["offset"]])
+                        if prefix.endswith(ref["name"]) and body.startswith(
+                            prefix + ref["digits"]
+                        ):
+                            ref["body_offset"] = len(prefix)
+                metadata["paragraph_reference_marks"] = refs
         items.append(
             card(
                 paper["id"],

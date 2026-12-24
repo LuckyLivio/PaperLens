@@ -144,13 +144,13 @@ def locate(client, ctx, topic):
         if facts[d]["papers"] and source["paper_id"] not in facts[d]["papers"]:
             bad += 1
             continue
-        if quote not in normalized(source["text"]):
+        if quote not in normalized(context.reading_text(source)):
             # A copied excerpt can resolve an E-code slip within the same paper only.
             unique = [
                 e
                 for e in ctx.cards
                 if e["paper_id"] == source["paper_id"]
-                and quote in normalized(e["text"])
+                and quote in normalized(context.reading_text(e))
             ]
             if len(unique) != 1:
                 bad += 1

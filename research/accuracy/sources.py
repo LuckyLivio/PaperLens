@@ -245,7 +245,14 @@ def physical(e):
 
 
 def recover(
-    project, paper, *, narrative=None, focus=False, scoped=False, separate_refs=False
+    project,
+    paper,
+    *,
+    narrative=None,
+    focus=False,
+    scoped=False,
+    separate_refs=False,
+    mark_refs=False,
 ):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
@@ -274,7 +281,7 @@ def recover(
         if doc.needs_pass or not 1 <= len(doc) <= 150:
             raise ValueError("Invalid PDF")
         citations = None
-        if separate_refs and narrative is not None:
+        if (separate_refs or mark_refs) and narrative is not None:
             from .superscript40 import index
 
             try:
@@ -287,7 +294,7 @@ def recover(
                 from .paragraphs import paragraphs
 
                 parts, section = paragraphs(
-                    page, paper, section, seen, citations=citations
+                    page, paper, section, seen, citations=citations, preserve=mark_refs
                 )
                 narrative.extend(parts)
                 if len(narrative) > MAX_CARDS:
@@ -365,6 +372,7 @@ def passages(
     focus=False,
     scoped=False,
     separate_refs=False,
+    mark_refs=False,
 ):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
@@ -375,6 +383,7 @@ def passages(
             focus=focus,
             scoped=scoped,
             separate_refs=separate_refs,
+            mark_refs=mark_refs,
         )
     else:
         views, notes = recover(project, paper) if structured else ([], [])

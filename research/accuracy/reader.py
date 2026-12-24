@@ -334,7 +334,8 @@ def complete_gaps(client, topic, ctx, rows, result, numbers, budget):
         from .premise40 import ROLE
 
         role += ROLE
-        missing = [f | {"condition": ""} for f in missing]
+        stated = ctx.plan.get("stated40", {})
+        missing = [f | {"condition": stated.get(f["id"], "")} for f in missing]
     prompt = (
         "Question: "
         + clean(topic, 1500)

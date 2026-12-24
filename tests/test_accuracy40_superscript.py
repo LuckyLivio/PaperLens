@@ -180,3 +180,39 @@ def test_correction_keeps_source_but_drops_speculative_planner_condition():
     assert source["text"] in body and "D1 | P1 E1" in body
     assert facet["condition"] not in body and facet["query"] not in body
     assert ctx.plan["facets"][0]["condition"] == "unverified condition"
+
+
+def test_prompt_omits_verified_references_but_citation_identity_survives():
+    from research.accuracy import claims, context, paragraphs
+
+    with fixture(
+        host="We took measurements with a BandPass",
+        tail=(" as well as another BandPass", ("3", 7, 3.5), "."),
+    ) as doc:
+        idx = sup.index(doc)
+        page = doc[0]
+        paper = {"id": "p", "title": "Field survey"}
+        raw, _ = paragraphs.paragraphs(page, paper, "", set())
+        rows, _ = paragraphs.paragraphs(
+            page, paper, "", set(), citations=idx, preserve=True
+        )
+        [original] = raw
+        [source] = rows
+        assert all(source[k] == original[k] for k in original)
+        ctx = context.Context([paper], rows, {})
+        assert ctx.render().count("BandPass") == 2
+        assert "BandPass3" not in ctx.render()
+        assert source["text"].count("BandPass3") == 2
+        bound = claims.bind(
+            "Which filter?", [paper], "BandPass", rows, status="SUPPORTED"
+        )
+        assert bound["supporting_quote"] == original["text"]
+        assert claims.intact(bound, {original["id"]: original}, [paper])
+        start = source["text"].index("as well")
+        second = source | {
+            "span": [start, len(source["text"])],
+            "text": source["text"][start:],
+        }
+        assert context.reading_text(second) == "as well as another BandPass."
+        stale = second | {"text": second["text"].replace("3", "4")}
+        assert context.reading_text(stale) == stale["text"]

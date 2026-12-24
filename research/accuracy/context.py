@@ -87,6 +87,20 @@ def pack_text(rows):
     return "\n".join(clean(s, 6800) for s in rows.splitlines() if s.strip())
 
 
+def reading_text(card):
+    """Suppress proven citation suffixes in prompts only. Keep the PDF card intact."""
+    text = card["text"]
+    for ref in reversed(card.get("paragraph_reference_marks", ())):
+        if "body_offset" not in ref or "span" not in card:
+            continue
+        pos = ref["body_offset"] - card["span"][0]
+        name, digits = ref["name"], ref["digits"]
+        end = pos + len(digits)
+        if pos >= len(name) and text[pos - len(name) : end] == name + digits:
+            text = text[:pos] + text[end:]
+    return text
+
+
 @dataclass
 class Context:
     papers: list
@@ -120,7 +134,7 @@ class Context:
                 if pairs:
                     section += " / sentence continues across " + ", ".join(pairs)
             by_paper[e["paper_id"]].append(
-                f"[{code}] {page}{section} | {pack_text(e['text'])}"
+                f"[{code}] {page}{section} | {pack_text(reading_text(e))}"
             )
         sections = []
         for p in self.papers:

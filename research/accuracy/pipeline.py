@@ -22,18 +22,19 @@ from . import (
 )
 from .policy import (
     COVERAGE,
-    PREMISE,
-    RECHECK,
-    SCOPED,
-    TARGETED,
-    WITH_PARENTS,
     MATRIX,
     MODERN,
     NAME,
+    PREMISE,
     PREVIOUS,
     PROGRAM_V2,
     PROGRAM_V3,
     PROGRAM_V4,
+    QUOTED,
+    RECHECK,
+    SCOPED,
+    TARGETED,
+    WITH_PARENTS,
 )
 
 STAGES = {
@@ -96,12 +97,17 @@ def prepare(topic, papers, policy):
         plan["matrix40"] = True
     if policy.revision in WITH_PARENTS:
         plan["focus40"] = True
-    if policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE):
+    if policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED):
         plan["targeted40"] = True
-    if policy.revision in (RECHECK, SCOPED, PREMISE):
+    if policy.revision in (RECHECK, SCOPED, PREMISE, QUOTED):
         plan["recheck40"] = True
-    if policy.revision == PREMISE and plan.get("kind") == "correction":
-        plan["premise40"] = True
+    if plan.get("kind") == "correction":
+        if policy.revision == PREMISE:
+            plan["premise40"] = True
+        elif policy.revision == QUOTED:
+            from .premise40 import isolate
+
+            isolate(topic, plan)
     return plan, steps, notes
 
 
@@ -117,6 +123,7 @@ def corpus(project, papers, policy):
             focus=policy.revision in WITH_PARENTS,
             scoped=policy.revision == SCOPED,
             separate_refs=policy.revision == PREMISE,
+            mark_refs=policy.revision == QUOTED,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)
