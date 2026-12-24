@@ -22,12 +22,12 @@ export type Status = keyof typeof states
 export type Control = 'pause' | 'cancel' | 'retry' | 'resume'
 export type Enhancement = { available:boolean; model:string; info:string; default:boolean; composer?:string }
 export const accuracyProfiles = {
-  'accuracy-30a': '默认 · 30A',
+  'accuracy-30a': '历史 · 30A',
   'accuracy-31d': '表格计算 · 31D',
   'accuracy-40a': '多要点覆盖 · 40A',
   'accuracy-40b': '父段恢复与复算 · 40B',
   'accuracy-40c': '跨篇取证与复算 · 40C',
-  'accuracy-40d': '跨篇取证与原句复核 · 40D',
+  'accuracy-40d': '默认 · 跨篇取证与原句复核 · 40D',
 }
 type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
   'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r'
@@ -148,7 +148,7 @@ export type Project = Summary & {
 }
 
 export function syncComposer(settings:Settings, composer?:string): Settings {
-  if (settings.strong && composer==='2.6') settings.accuracy_profile ??= 'accuracy-30a'
+  if (settings.strong && composer==='2.6') settings.accuracy_profile ??= 'accuracy-40d'
   else {
     delete settings.accuracy_profile
     if (settings.ranker==='v2b') settings.ranker='paperrank'
@@ -178,7 +178,7 @@ export function settingsFor(p: { settings?: Partial<Project['settings']> }, enha
   const quality = generative && p.settings?.quality === true
   const matrix = quality && p.settings?.matrix === true
   return syncComposer({ online, adaptive, model, ranker, sources:[...sources], generative, quality, matrix,
-    strong:matrix && p.settings?.strong===true, accuracy_profile:p.settings?.accuracy_profile,
+    strong:matrix && p.settings?.strong===true, accuracy_profile:p.settings?.accuracy_profile ?? 'accuracy-30a',
     review:generative && !quality && p.settings?.review===true }, enhancement ? enhancement.composer : p.settings?.composer)
 }
 export const inFlight = (s: Status) => ['queued', 'running', 'pausing'].includes(s)

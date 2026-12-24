@@ -5,6 +5,8 @@ import { defaults, settingsFor, type Run } from '../src/api'
 const config = { available:true, default:true, composer:'2.6', model:'', info:'' }
 
 test('restore the saved profile only for compatible runs', () => {
+  expect(defaults(config).accuracy_profile).toBe('accuracy-40d')
+  expect(settingsFor({settings:{ ...defaults(config), accuracy_profile:undefined }}, config).accuracy_profile).toBe('accuracy-30a')
   const settings = { ...defaults(config), composer:'2.6', ranker:'v2b' as const, accuracy_profile:'accuracy-31d' as const }
   expect(settingsFor({settings}, config).accuracy_profile).toBe('accuracy-31d')
   expect(settingsFor({settings:{ ...settings, accuracy_profile:'accuracy-31c' }}, config).accuracy_profile).toBe('accuracy-31c')
@@ -43,18 +45,19 @@ test('built workbench submits the selected profile and clears it when local enha
   await page.getByLabel('研究问题').fill(project.topic)
   await page.getByLabel('联网检索').check()
   await menu.click()
-  await expect(profile).toHaveValue('accuracy-30a')
+  await expect(profile).toHaveValue('accuracy-40d')
   await expect(profile.locator('option[value="accuracy-40a"]')).toHaveCount(1)
   await expect(profile.locator('option[value="accuracy-40b"]')).toHaveCount(1)
-  await profile.selectOption('accuracy-40c')
+  await expect(profile.locator('option[value="accuracy-40c"]')).toHaveCount(1)
+  await expect(profile.locator('option[value="accuracy-40d"]')).toHaveCount(1)
   await page.getByRole('button', { name:'开始研究' }).click()
-  await expect.poll(() => runs[0]?.accuracy_profile).toBe('accuracy-40c')
+  await expect.poll(() => runs[0]?.accuracy_profile).toBe('accuracy-40d')
   await page.locator('.planner .options summary').click()
-  await expect(profile).toHaveValue('accuracy-40c')
+  await expect(profile).toHaveValue('accuracy-40d')
   await page.getByLabel('2.3 证据矩阵').uncheck()
   await expect(profile).toHaveCount(0)
   await page.getByLabel('本地增强').check()
-  await expect(profile).toHaveValue('accuracy-30a')
+  await expect(profile).toHaveValue('accuracy-40d')
   await profile.selectOption('accuracy-31d')
   const run = page.getByRole('button', { name:'运行研究' })
   await run.click()
