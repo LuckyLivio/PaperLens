@@ -1,0 +1,110 @@
+{
+  "run": "26-DEV40-B",
+  "review_sha256": "630143a7b3d3064e178395a82362e1eaa7c31a9c1584c65496c101eab697fc76",
+  "questions": 12,
+  "totals": {
+    "complete": 8,
+    "claims": 47,
+    "supported": 43,
+    "false_rejections": 7,
+    "extra_errors": 1
+  },
+  "records": [
+    {
+      "id": "dev40-01",
+      "complete": 1,
+      "claims": 4,
+      "supported": 4,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-02",
+      "complete": 1,
+      "claims": 2,
+      "supported": 2,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-03",
+      "complete": 1,
+      "claims": 3,
+      "supported": 3,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-04",
+      "complete": 1,
+      "claims": 5,
+      "supported": 5,
+      "false_rejections": 1,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-05",
+      "complete": 1,
+      "claims": 4,
+      "supported": 4,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-06",
+      "complete": 0,
+      "claims": 4,
+      "supported": 4,
+      "false_rejections": 3,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-07",
+      "complete": 0,
+      "claims": 5,
+      "supported": 4,
+      "false_rejections": 1,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-08",
+      "complete": 1,
+      "claims": 6,
+      "supported": 6,
+      "false_rejections": 1,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-09",
+      "complete": 1,
+      "claims": 2,
+      "supported": 2,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-10",
+      "complete": 1,
+      "claims": 5,
+      "supported": 5,
+      "false_rejections": 1,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-11",
+      "complete": 0,
+      "claims": 3,
+      "supported": 1,
+      "false_rejections": 0,
+      "extra_errors": 0
+    },
+    {
+      "id": "dev40-12",
+      "complete": 0,
+      "claims": 4,
+      "supported": 3,
+      "false_rejections": 0,
+      "extra_errors": 1
+    }
+  ]
+}
