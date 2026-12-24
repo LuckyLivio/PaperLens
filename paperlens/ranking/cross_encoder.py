@@ -54,26 +54,48 @@ class QwenReranker:
     def fingerprint(self):
         """The deployed revision, tokenizer, template and numerics, without loading weights into GPU memory."""
         try:
-            manifest = json.loads(SOURCE.read_text(encoding="utf8"))
-            if manifest["id"] != MODEL_ID or manifest["revision"] != REVISION:
-                raise ValueError("Source manifest revision mismatch")
+            finetune_manifest = self.model_dir / "paperrank_finetune.json"
+            if finetune_manifest.is_file():
+                deployed = json.loads(finetune_manifest.read_text(encoding="utf8"))
+                if deployed.get("base_model") != MODEL_ID or deployed.get("base_revision") != REVISION:
+                    raise ValueError("Fine-tuned model base revision mismatch")
+                expected_files = deployed["files"]
+                if not set(INFERENCE_FILES).issubset(expected_files):
+                    raise ValueError("Fine-tuned manifest is missing inference file hashes")
+                model_identity = deployed["model_id"]
+            else:
+                manifest = json.loads(SOURCE.read_text(encoding="utf8"))
+                if manifest["id"] != MODEL_ID or manifest["revision"] != REVISION:
+                    raise ValueError("Source manifest revision mismatch")
+                expected_files = {name: {"bytes": manifest["files"][name]["bytes"],
+                                         "sha256": manifest["files"][name]["sha256"]}
+                                  for name in INFERENCE_FILES}
+                model_identity = MODEL_ID
             hashes = {}
             for name in INFERENCE_FILES:
                 path = self.model_dir / name
                 info = path.stat()
-                expected = manifest["files"][name]
+                expected = expected_files[name]
                 if info.st_size != expected["bytes"]:
                     raise ValueError(f"Incorrect file size: {name}")
                 digest = _file_hash(path, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
                 if digest != expected["sha256"]:
                     raise ValueError(f"SHA-256 mismatch: {name}")
                 hashes[name] = digest
+            if finetune_manifest.is_file():
+                for name, spec in expected_files.items():
+                    path = self.model_dir / name
+                    if name in hashes:
+                        continue
+                    info = path.stat()
+                    if info.st_size != spec["bytes"] or _file_hash(path, info.st_size, info.st_mtime_ns, info.st_ctime_ns) != spec["sha256"]:
+                        raise ValueError(f"Fine-tuned file integrity check failed: {name}")
         except (OSError, KeyError, ValueError) as exc:
             raise RerankerUnavailable(
                 f"Qwen3-Reranker-0.6B local files are missing or invalid ({exc}). "
                 "Run scripts/fetch_v4_reranker.py or select an existing ranking method."
             ) from exc
-        return {"model": MODEL_ID, "revision": REVISION, "files_sha256": hashes,
+        return {"model": model_identity, "revision": REVISION, "files_sha256": hashes,
                 "template_sha256": sha256((PREFIX + PAIR_FORMAT + SUFFIX).encode()).hexdigest(),
                 "max_length": self.max_length, "batch_size": self.batch_size, "padding": "left",
                 "attention": "sdpa", "dtype": str(self.dtype), "device": self.device,

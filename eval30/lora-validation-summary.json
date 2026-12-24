@@ -1,0 +1,35 @@
+{
+  "model": "PaperLens/Qwen3-Reranker-0.6B-QASPER-LoRA-v1",
+  "base_model": "Qwen/Qwen3-Reranker-0.6B",
+  "base_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "training": {
+    "source": "QASPER train split",
+    "training_pairs": 3588,
+    "epochs": 1,
+    "optimizer_steps": 449,
+    "max_length": 512,
+    "effective_batch_pairs": 8,
+    "elapsed_seconds": 540.34,
+    "peak_cuda_allocated_bytes": 1913620480,
+    "peak_cuda_reserved_bytes": 3170893824
+  },
+  "paired_validation": {
+    "source": "frozen QASPER validation split",
+    "pairs": 256,
+    "base_pair_accuracy": 0.66796875,
+    "lora_pair_accuracy": 0.8671875,
+    "absolute_delta": 0.19921875
+  },
+  "product_smoke": {
+    "environment_override": "PAPERLENS_RERANKER_DIR",
+    "manifest_integrity_check": "passed",
+    "relevant_evidence_ranked_first": true,
+    "example_scores": [2.375, -6.5625]
+  },
+  "limitations": [
+    "Pair accuracy on QASPER is not end-to-end answer accuracy.",
+    "Only 3,588 supervised pairs are currently available; the 10,000 independent-question target is unmet.",
+    "No local 4B reranker weights were available.",
+    "No full workload accuracy or latency benchmark was run."
+  ]
+}
