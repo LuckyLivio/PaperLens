@@ -69,6 +69,8 @@ def bind(
     ):
         raise ValueError("Missing or duplicated source")
     text = norm(statement)
+    if not text or len(text) > 1800 or INVALID.search(text):
+        raise ValueError("Unsafe normalized statement")
     deps = list(dict.fromkeys(e["paper_id"] for e in evidence))
     if any(p not in titles for p in deps):
         raise ValueError("Unknown paper")

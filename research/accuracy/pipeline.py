@@ -22,6 +22,7 @@ from . import (
 )
 from .policy import (
     COVERAGE,
+    RECHECK,
     TARGETED,
     WITH_PARENTS,
     MATRIX,
@@ -93,8 +94,10 @@ def prepare(topic, papers, policy):
         plan["matrix40"] = True
     if policy.revision in WITH_PARENTS:
         plan["focus40"] = True
-    if policy.revision == TARGETED:
+    if policy.revision in (TARGETED, RECHECK):
         plan["targeted40"] = True
+    if policy.revision == RECHECK:
+        plan["recheck40"] = True
     return plan, steps, notes
 
 

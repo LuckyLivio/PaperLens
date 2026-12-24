@@ -395,7 +395,10 @@ def materialize(
         for pid in docs:
             cid = key("cell26", d["id"], pid)
             before = previous.get(cid, {})
-            pairs = groups[d["id"], pid]
+            # Keep the full comparison in the synthesis, but only show this
+            # dimension's own studies in the matrix.
+            related = not d["scope"] or pid in d["scope"]
+            pairs = groups[d["id"], pid] if related else ()
             member = [item for item, _ in pairs]
             ids = [i["id"] for i in member]
             context = list(
@@ -406,7 +409,6 @@ def materialize(
                 )
             )
             eid = list(dict.fromkeys(e for _, references in pairs for e in references))
-            related = not d["scope"] or pid in d["scope"]
             reason = " / ".join(dict.fromkeys(i["reason"] for i in member)) or (
                 "尚无本项直接证据" if related else "此项定位到其他论文"
             )

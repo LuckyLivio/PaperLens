@@ -27,6 +27,7 @@ export const accuracyProfiles = {
   'accuracy-40a': '多要点覆盖 · 40A',
   'accuracy-40b': '父段恢复与复算 · 40B',
   'accuracy-40c': '跨篇取证与复算 · 40C',
+  'accuracy-40d': '跨篇取证与原句复核 · 40D',
 }
 type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
   'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r'

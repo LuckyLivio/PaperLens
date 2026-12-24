@@ -267,7 +267,7 @@ def quantities(text):
     return results
 
 
-def flags(item, cards, papers, *, normalize=False, focus=False):
+def flags(item, cards, papers, *, normalize=False, focus=False, recheck=False):
     """Hard flags for missing quantities, soft diagnostics for scope-sensitive relations."""
     by_id = {p["id"]: p["title"] for p in papers}
     source = " ".join(e["text"] for e in cards)
@@ -281,8 +281,14 @@ def flags(item, cards, papers, *, normalize=False, focus=False):
 
         source = normalize_units(claims.norm(source).replace("−", "-"))
         statement = normalize_units(claims.norm(statement).replace("−", "-"))
-    values = quantities(source)
     hard = []
+    if recheck:
+        from .recheck40 import align_dates
+
+        source, statement, mismatch = align_dates(source, statement)
+        if mismatch:
+            hard.append("date")
+    values = quantities(source)
     soft = []
     for x, pct in quantities(statement):
         # A normalized percentage may be printed as a fraction or use a unit in a header.
@@ -351,6 +357,7 @@ def marked(item, cards, context, status, issue, **extras):
         context.papers,
         normalize=context.plan.get("matrix40", False),
         focus=context.plan.get("focus40", False),
+        recheck=context.plan.get("recheck40", False),
     )
     message = (
         NAMES[issue] if issue != "none" or status == "SUPPORTED" else NAMES["other"]
@@ -411,6 +418,17 @@ def validate(record, item, context, block, allow_repair):
             allowed=set(block["current"] + block["alternatives"]),
         )
         cards = [context.book[c] for c in selected]
+        if (
+            context.plan.get("recheck40")
+            and issue == "quantity"
+            and status in ("PARTIALLY_SUPPORTED", "INSUFFICIENT")
+            and not initial["checks"]["hard"]
+            and claims.norm(patch) == item["text"]
+            and set(selected) == set(block["current"])
+        ):
+            from .recheck40 import unique_measurement
+
+            cards = unique_measurement(cards, item) or cards
         new = claims.bind(
             item["question"],
             context.papers,
@@ -430,6 +448,7 @@ def validate(record, item, context, block, allow_repair):
                 context.papers,
                 normalize=context.plan.get("matrix40", False),
                 focus=context.plan.get("focus40", False),
+                recheck=context.plan.get("recheck40", False),
             )["hard"]
         ):
             return initial, None
@@ -508,6 +527,10 @@ def inspect(client, context, drafts, *, batch=5, repair=True):
     before = list(items)
     edits = []
     if repair and any(proposals):
+        if context.plan.get("recheck40"):
+            from .recheck40 import bridge
+
+            proposals = [bridge(p, items, context) for p in proposals]
         targets = [i for i, x in enumerate(proposals) if x]
         edits = run([proposals[i] for i in targets], False)
         for i, new in zip(targets, edits, strict=True):

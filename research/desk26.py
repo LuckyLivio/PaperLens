@@ -28,6 +28,7 @@ from .accuracy.policy import (
     MODERN,
     PROGRAM_V3,
     PROGRAM_V4,
+    RECHECK,
     TARGETED,
     WITH_PARENTS,
     selected,
@@ -258,9 +259,42 @@ def write(s):
     }
 
 
+def resolved_supplement_gaps(items, facets, audit):
+    """Follow one source rebinding and one verified edit back to the supplement."""
+    rebound = {r["before"]: r["after"] for r in audit.get("scope_repairs", [])}
+    supplements = {rebound.get(cid, cid) for cid in audit["supplement_added"]}
+    covered = {}
+    for item in items:
+        if (
+            item["origin"] == "model"
+            and item["status"] == "supported"
+            and item.get("repaired_from", item["id"]) in supplements
+        ):
+            for d in item["dimension_ids"]:
+                covered.setdefault(d, set()).update(item["dependencies"])
+    accepted = {
+        f["id"]
+        for f in facets
+        if f["id"] in covered and set(f["papers"]) <= covered[f["id"]]
+    }
+    return {
+        i["id"]
+        for i in items
+        if i["origin"] == "gap"
+        and i["dimension_ids"]
+        and set(i["dimension_ids"]) <= accepted
+    }
+
+
 def publication(s, items, budget, stages, elapsed, notes, audit):
     policy = selected(s["settings"])
     ordinary = report.checked(items, s["evidence"], s["papers"])
+    if policy.revision in WITH_PARENTS and audit.get("supplement_added"):
+        resolved = resolved_supplement_gaps(
+            ordinary, s["slot_plan"]["requirements"]["facets"], audit
+        )
+        audit["resolved_gaps"] = sorted(resolved)
+        ordinary = [i for i in ordinary if i["id"] not in resolved]
     linked, coverage = report.assemble(s["topic"], s["slot_plan"], ordinary)
     missing = [r["reason"] for r in linked if r["status"] != "supported"]
     if policy.revision == "accuracy-31e":
@@ -356,7 +390,7 @@ def check(s):
                         prose,
                         s["evidence"],
                         s["papers"],
-                        precise=policy.revision == TARGETED,
+                        precise=policy.revision in (TARGETED, RECHECK),
                     )
                 except (RuntimeError, ValueError, OSError, ImportError) as exc:
                     notes.append(
@@ -375,21 +409,6 @@ def check(s):
         from .accuracy.citations40 import guard
 
         items, audit["citation_conflicts"] = guard(items, s["evidence"])
-        if policy.revision in WITH_PARENTS and audit.get("supplement_added"):
-            accepted = {
-                d
-                for i in items
-                if i["status"] == "supported" and i["id"] in audit["supplement_added"]
-                for d in i["dimension_ids"]
-            }
-            resolved = {
-                i["id"]
-                for i in items
-                if i["origin"] == "gap"
-                if i["dimension_ids"] and set(i["dimension_ids"]) <= accepted
-            }
-            audit["resolved_gaps"] = sorted(resolved)
-            items = [g for g in items if g["id"] not in resolved]
     if policy.revision == "accuracy-31e":
         items = [i for i in items if i.get("writer") != "completeness-31e"]
         items, rejected = verify.guard_entity_roles(items, s["evidence"])

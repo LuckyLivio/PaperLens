@@ -132,6 +132,10 @@ def assemble(obj, topic, context, writer):
             if not isinstance(record, dict) or not isinstance(record.get("text"), str):
                 raise TypeError("Invalid statement")
             raw = record["text"]
+            if context.plan.get("targeted40"):
+                raw = raw.translate(
+                    str.maketrans("［］Ｅｅ０１２３４５６７８９", "[]Ee0123456789")
+                )
             if context.plan.get("focus40"):
                 # Normalize a trailing code touching punctuation. The full set must
                 # still agree with the structured field, with no embedded codes.

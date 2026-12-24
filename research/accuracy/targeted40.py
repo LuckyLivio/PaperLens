@@ -190,17 +190,21 @@ def balance(ctx, drafts):
         if not set(item["dependencies"]) <= {e["paper_id"] for e in selected}:
             output.append(item)
             continue
-        new = claims.bind(
-            item["question"],
-            ctx.papers,
-            item["text"],
-            selected,
-            kind=item["kind"],
-            writer=item["writer"],
-            dimensions=item["dimension_ids"],
-            condition=item["condition"],
-            reason="补全比较各方引文后待核验",
-        )
+        try:
+            new = claims.bind(
+                item["question"],
+                ctx.papers,
+                item["text"],
+                selected,
+                kind=item["kind"],
+                writer=item["writer"],
+                dimensions=item["dimension_ids"],
+                condition=item["condition"],
+                reason="补全比较各方引文后待核验",
+            )
+        except (TypeError, ValueError):
+            output.append(item)
+            continue
         changes.append(
             {"before": item["id"], "after": new["id"], "evidence": new["evidence_ids"]}
         )
