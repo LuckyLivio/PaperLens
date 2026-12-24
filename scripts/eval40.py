@@ -21,6 +21,20 @@ ARMS = (
 )
 
 
+TRANSFER = "4f4e1c1db730b8aa4dbb5526f25dfe25e6b81399b83e993ad31f4f4a19531a2d"
+
+
+def development_root(cohort):
+    if cohort == "transfer":
+        root = HOME / "transfer"
+        if ledger.sha(root / "manifest.json") != TRANSFER:
+            raise ValueError("Changed transfer cohort")
+        return root
+    if cohort not in ("development", "extension", "pilot"):
+        raise ValueError("Choose a development cohort")
+    return HOME / "dev" / ("pilot" if cohort == "pilot" else "")
+
+
 def inputs(root):
     rows = ledger.read(root / "prompts.jsonl")
     manifest = root / "sources.jsonl"
@@ -48,7 +62,7 @@ def run(tag, cohort, profile, resume=False):
         raise ValueError("Invalid run name")
     if cohort == "blind":
         raise ValueError("Use the separate sealed final evaluation")
-    root = HOME / "dev" / ("pilot" if cohort == "pilot" else "")
+    root = development_root(cohort)
     rows, files = inputs(root)
     if cohort == "extension":
         pilot, _ = inputs(root / "pilot")
@@ -99,7 +113,7 @@ def run(tag, cohort, profile, resume=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("tag")
-    parser.add_argument("cohort", choices=["pilot", "extension", "development"])
+    parser.add_argument("cohort", choices=["pilot", "extension", "development", "transfer"])
     parser.add_argument("profile", choices=ARMS)
     parser.add_argument("--resume", action="store_true")
     run(**vars(parser.parse_args()))

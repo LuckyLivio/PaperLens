@@ -10,7 +10,7 @@ import re
 from eval26 import ledger, native
 from eval26.development_scores import aggregate, label, score_engine, scoring_version
 from eval26.scoring import Scorer, with_geometry
-from scripts.eval40 import HOME, inputs
+from scripts.eval40 import HOME, development_root, inputs
 
 # The first development publications predate scoring-material digests. A
 # retrospective check must use their original frozen manifests, even if a
@@ -48,9 +48,9 @@ def engine(root):
 
 def development(tag, rows, manifest, input_digest, pdfs, *, legacy=False):
     cohort = manifest["cohort"]
-    if cohort not in ("pilot", "extension", "development") or manifest["tag"] != tag:
+    if manifest["tag"] != tag:
         raise ValueError("Not a development cohort")
-    root = HOME / "dev" / ("pilot" if cohort == "pilot" else "")
+    root = development_root(cohort)
     digest = materials_digest(root)
     if legacy and digest != LEGACY_MANIFESTS.get(cohort):
         raise ValueError("Original development manifest required for legacy scores")
