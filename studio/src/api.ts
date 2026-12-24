@@ -25,7 +25,8 @@ export const accuracyProfiles = {
   'accuracy-30a': '默认 · 30A',
   'accuracy-31d': '表格计算 · 31D',
   'accuracy-40a': '多要点覆盖 · 40A',
-  'accuracy-40b': '原文定位与复算 · 40B',
+  'accuracy-40b': '父段恢复与复算 · 40B',
+  'accuracy-40c': '跨篇取证与复算 · 40C',
 }
 type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
   'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r'

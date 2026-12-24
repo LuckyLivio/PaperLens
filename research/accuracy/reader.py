@@ -265,6 +265,12 @@ Cite only the one or two most specific E codes for each individual fact. Use at 
             + """
 Use the paper-by-aspect index as a search aid only. Prefer the primary study's own abstract, results or protocol over another paper's description. Use one most specific citation per fact when sufficient. Include the cited work's original term for each technical label in the answer. Prefer precise, short factual sentences. Never add unrequested examples, explanations or computed values. Use explicit subjects and preserve the technical meaning of ambiguous terms in context. A correction must state the correct alternative and its evidence in the same claim as the denial. When a sentence continues across two E codes, use both. A list of complementary facts may itself show a contrast. Do not repeat it with a generalization. If asked for a combined conclusion, comparison winner or ordering, give it explicitly with direct source citations for all sides. Avoid overprecision and do not confuse single observations with ranges or different periods. When asked a yes/no question, state Yes, No or Uncertain as appropriate and give the evidence for each study separately. For unanswerable requirements, put the corresponding D identifiers in missing. If the index missed part of the question, describe that gap precisely instead."""
         )
+    if context.plan.get("targeted40") and context.plan.get("kind") == "comparison":
+        role += """
+For a multi-study comparison, answer each requested item with a separate claim per study first. Use one citation from that study for each finding, or two when a condition spans blocks. Reserve a separate claim for the requested relation, citing one direct passage per participating study. When asked for point estimates report the estimates with their units and time basis. Do not append other values such as uncertainty ranges unless requested. Use only the required results, never incidental examples or comparison values from other editions."""
+    if context.plan.get("targeted40") and context.plan.get("chinese") and not numbers:
+        role += """
+Use Chinese technical terminology specific to the field. Keep an ambiguous technical term in its English form when its translation is uncertain. Stop as soon as the requested items have been answered. Omit peripheral tools, examples and background."""
     if numbers:
         role += "\n" + MATH
         body += "\nCalculator records:\n" + clean(

@@ -10,7 +10,14 @@ from pathlib import Path
 from eval26 import ledger, native
 
 HOME = ledger.ROOT / ".local/agent40"
-ARMS = ("accuracy-31d", "accuracy-40p", "accuracy-40r", "accuracy-40a", "accuracy-40b")
+ARMS = (
+    "accuracy-31d",
+    "accuracy-40p",
+    "accuracy-40r",
+    "accuracy-40a",
+    "accuracy-40b",
+    "accuracy-40c",
+)
 
 
 def inputs(root):

@@ -22,7 +22,8 @@ from . import (
 )
 from .policy import (
     COVERAGE,
-    FOCUSED,
+    TARGETED,
+    WITH_PARENTS,
     MATRIX,
     MODERN,
     NAME,
@@ -75,7 +76,7 @@ def prepare(topic, papers, policy):
     if policy.plan == "model" and papers:
         with local(policy, steps) as client:
             try:
-                if policy.revision in (COVERAGE, MATRIX, FOCUSED):
+                if policy.revision in (COVERAGE, MATRIX, *WITH_PARENTS):
                     plan = requests.from_model(client, topic, papers, atomic=True)
                 else:
                     plan = requests.from_model(client, topic, papers)
@@ -88,10 +89,12 @@ def prepare(topic, papers, policy):
         plan = retrieval.primary(topic)
     else:
         plan = requests.automatic(topic, papers)
-    if policy.revision in (MATRIX, FOCUSED):
+    if policy.revision in (MATRIX, *WITH_PARENTS):
         plan["matrix40"] = True
-    if policy.revision == FOCUSED:
+    if policy.revision in WITH_PARENTS:
         plan["focus40"] = True
+    if policy.revision == TARGETED:
+        plan["targeted40"] = True
     return plan, steps, notes
 
 
@@ -104,7 +107,7 @@ def corpus(project, papers, policy):
             p,
             structured=policy.table_layout,
             semantic_blocks=policy.revision in MODERN,
-            focus=policy.revision == FOCUSED,
+            focus=policy.revision in WITH_PARENTS,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)
@@ -134,9 +137,9 @@ def rank(plan, papers, by_paper, policy):
             cross=policy.cross,
             ranker=policy.ranker,
             semantic=policy.semantic,
-            cover=policy.revision in (COVERAGE, MATRIX, FOCUSED),
+            cover=policy.revision in (COVERAGE, MATRIX, *WITH_PARENTS),
         )
-        if policy.revision in (COVERAGE, MATRIX, FOCUSED):
+        if policy.revision in (COVERAGE, MATRIX, *WITH_PARENTS):
             from .coverage import select
 
             chosen = select(result, plan, policy.top)
@@ -189,7 +192,7 @@ def select_numbers(client, topic, papers, rows, plan, policy):
                 v2=policy.revision in (PROGRAM_V2, PROGRAM_V3),
                 v3=policy.revision == PROGRAM_V3,
                 v4=policy.revision in (PROGRAM_V4, *MODERN),
-                targeted=policy.revision in (MATRIX, FOCUSED),
+                targeted=policy.revision in (MATRIX, *WITH_PARENTS),
             )
         choice = compute.pick(client, body)
         trials.append(choice)
@@ -343,9 +346,18 @@ def generate(client, topic, papers, rows, centers, plan, policy, *, retained=())
         and plan.get("facets")
         and plan.get("kind") not in ("measurement", "calculation")
     ):
-        from .focus40 import narrow
+        if plan.get("targeted40"):
+            from .targeted40 import enrich
 
-        ctx, audit = narrow(client, topic, ctx, rows, policy.budget)
+            ctx = enrich(client, topic, ctx, rows, policy.budget)
+            audit = {
+                "initial_context": list(original.codes),
+                "added_sources": [k for k in ctx.codes if k not in original.codes],
+            }
+        else:
+            from .focus40 import narrow
+
+            ctx, audit = narrow(client, topic, ctx, rows, policy.budget)
     result = reader.draft(
         client, topic, ctx, numbers=numbers["insights"], retained=retained
     )
@@ -358,6 +370,10 @@ def generate(client, topic, papers, rows, centers, plan, policy, *, retained=())
         ctx, result = complete_gaps(
             client, topic, ctx, rows, result, numbers["insights"], policy.budget
         )
+    if plan.get("targeted40"):
+        from .targeted40 import balance
+
+        result["drafts"], audit["scope_repairs"] = balance(ctx, result["drafts"])
     if audit:
         result["audit40"].update(audit)
         result["initial_cards"] = original.cards
@@ -368,9 +384,11 @@ def examine(client, ctx, items, policy):
     return verify.inspect(client, ctx, items, batch=policy.batch, repair=policy.repair)
 
 
-def independent(items, evidence, papers):
+def independent(items, evidence, papers, *, precise=False):
     with ranking.gpu:
-        scores = verify.nli(items, {e["id"]: e for e in evidence}, papers)
+        scores = verify.nli(
+            items, {e["id"]: e for e in evidence}, papers, precise=precise
+        )
     output = []
     for item in scores:
         checked = verify.hybrid(item)

@@ -568,11 +568,22 @@ def premise(cards, item, titles):
     return "\n".join(parts)
 
 
-def nli(items, lookup, papers):
+def nli(items, lookup, papers, *, precise=False):
     """Annotate prose decisions with independent scores, never reinterpret as probabilities."""
     if not items:
         return []
     titles = {p["id"]: p["title"] for p in papers}
+
+    def source(item):
+        cards = [lookup[eid] for eid in item["evidence_ids"]]
+        if precise:
+            from .targeted40 import measurement_window
+
+            window = measurement_window(cards, item)
+            if window:
+                return titles[cards[0]["paper_id"]][:98] + " — " + window
+        return premise(cards, item, titles)
+
     scores = {}
     for cross in (False, True):
         indices = [
@@ -582,9 +593,7 @@ def nli(items, lookup, papers):
         ]
         pairs = [
             (
-                premise(
-                    [lookup[eid] for eid in items[j]["evidence_ids"]], items[j], titles
-                ),
+                source(items[j]),
                 items[j]["text"][:460],
             )
             for j in indices

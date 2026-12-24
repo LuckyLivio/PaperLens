@@ -23,7 +23,15 @@ from .accuracy import (
     requests,
     verify,
 )
-from .accuracy.policy import FOCUSED, MATRIX, MODERN, PROGRAM_V3, PROGRAM_V4, selected
+from .accuracy.policy import (
+    MATRIX,
+    MODERN,
+    PROGRAM_V3,
+    PROGRAM_V4,
+    TARGETED,
+    WITH_PARENTS,
+    selected,
+)
 from .documents import key
 
 
@@ -220,7 +228,7 @@ def write(s):
     lookup = {x["id"]: x for x in s["evidence"]}
     for row in ctx.cards + numbers["evidence"] + draft.get("initial_cards", []):
         lookup.setdefault(row["id"], row)
-    if policy.revision == FOCUSED:
+    if policy.revision in WITH_PARENTS:
         lookup.update({e["id"]: e for e in ctx.cards})
     notes = list(s["warnings"]) + numbers["issues"]
     if draft["invalid"]:
@@ -344,7 +352,12 @@ def check(s):
             prose = verdicts["items"]
             if policy.nli:
                 try:
-                    prose = pipeline.independent(prose, s["evidence"], s["papers"])
+                    prose = pipeline.independent(
+                        prose,
+                        s["evidence"],
+                        s["papers"],
+                        precise=policy.revision == TARGETED,
+                    )
                 except (RuntimeError, ValueError, OSError, ImportError) as exc:
                     notes.append(
                         "独立语义模型不可用，保留逐项原文核验结果 · "
@@ -358,11 +371,11 @@ def check(s):
         items = strong_project.merge(s["kept26"], numeric + prose + gaps)
     else:
         items = s["insights"]
-    if policy.revision in (MATRIX, FOCUSED):
+    if policy.revision in (MATRIX, *WITH_PARENTS):
         from .accuracy.citations40 import guard
 
         items, audit["citation_conflicts"] = guard(items, s["evidence"])
-        if policy.revision == FOCUSED and audit.get("supplement_added"):
+        if policy.revision in WITH_PARENTS and audit.get("supplement_added"):
             accepted = {
                 d
                 for i in items
