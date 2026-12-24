@@ -67,7 +67,7 @@ def matrix_text(cells, code=None):
         suffix = (
             f" {x['unit']}" if x.get("unit") and x["unit"] not in x["value"] else ""
         )
-        return (("[" + code(x) + "] ") if code else "") + x["value"] + suffix
+        return (("[" + code(x) + "] ") if code else "") + x.get("display_value", x["value"]) + suffix
 
     if regular:
         ids = sorted(cols)
@@ -240,12 +240,17 @@ def physical(e):
     return data
 
 
-def recover(project, paper, *, narrative=None, focus=False):
+def recover(project, paper, *, narrative=None, focus=False, scoped=False):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
         from .geometry import tables
     else:
         from .tables40 import tables
+
+    if scoped:
+        from .table_scope40 import scoped_views as render_views
+    else:
+        render_views = cell_views
 
     if not paper.get("has_pdf") or not paper.get("digest"):
         return [], []
@@ -282,7 +287,7 @@ def recover(project, paper, *, narrative=None, focus=False):
                         if focus:
                             break
                         return rows, notes
-                    for view in cell_views(grid):
+                    for view in render_views(grid):
                         if narrative is not None:
                             view["axis_version"] = 41 if focus else 40
                         rows.append(view)
@@ -335,10 +340,14 @@ def in_page(rows):
     return result + sorted(region, key=lane)
 
 
-def passages(project, paper, *, structured=True, semantic_blocks=False, focus=False):
+def passages(
+    project, paper, *, structured=True, semantic_blocks=False, focus=False, scoped=False
+):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
-        views, notes = recover(project, paper, narrative=narrative, focus=focus)
+        views, notes = recover(
+            project, paper, narrative=narrative, focus=focus, scoped=scoped
+        )
     else:
         views, notes = recover(project, paper) if structured else ([], [])
     replaced = {(e["page"], e["table_number"]) for e in views}

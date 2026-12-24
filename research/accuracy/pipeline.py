@@ -23,6 +23,7 @@ from . import (
 from .policy import (
     COVERAGE,
     RECHECK,
+    SCOPED,
     TARGETED,
     WITH_PARENTS,
     MATRIX,
@@ -94,9 +95,9 @@ def prepare(topic, papers, policy):
         plan["matrix40"] = True
     if policy.revision in WITH_PARENTS:
         plan["focus40"] = True
-    if policy.revision in (TARGETED, RECHECK):
+    if policy.revision in (TARGETED, RECHECK, SCOPED):
         plan["targeted40"] = True
-    if policy.revision == RECHECK:
+    if policy.revision in (RECHECK, SCOPED):
         plan["recheck40"] = True
     return plan, steps, notes
 
@@ -111,6 +112,7 @@ def corpus(project, papers, policy):
             structured=policy.table_layout,
             semantic_blocks=policy.revision in MODERN,
             focus=policy.revision in WITH_PARENTS,
+            scoped=policy.revision == SCOPED,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)

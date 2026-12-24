@@ -132,7 +132,7 @@ def _surface(value):
 
 
 def printed(cell):
-    value = _surface(cell["value"])
+    value = _surface(cell.get("display_value", cell["value"]))
     u = cell.get("unit", "")
     return value + (" " + u if u and u not in value else "")
 

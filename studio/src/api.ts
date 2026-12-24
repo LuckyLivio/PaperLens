@@ -30,7 +30,7 @@ export const accuracyProfiles = {
   'accuracy-40d': '默认 · 跨篇取证与原句复核 · 40D',
 }
 type AccuracyProfile = keyof typeof accuracyProfiles | 'accuracy-26a' | 'accuracy-31a' | 'accuracy-31b' |
-  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r'
+  'accuracy-31c' | 'accuracy-40p' | 'accuracy-40r' | 'accuracy-40e'
 export type StageUsage = {
   name:string; input:number; output:number; final_tokens:number; reasoning_tokens?:number
   seconds:number; finish:string

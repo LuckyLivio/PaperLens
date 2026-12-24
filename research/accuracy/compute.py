@@ -250,7 +250,7 @@ def execute(topic, papers, book, choice, writer, *, structured=False, source_row
                 papers,
                 statement,
                 [view],
-                quotes=[cell["value"]],
+                quotes=[cell.get("display_value", cell["value"])],
                 kind="measurement",
                 status="SUPPORTED",
                 reason="按原表题注、行列和数值框定位。条件匹配仍需复核。",
@@ -317,7 +317,9 @@ def execute(topic, papers, book, choice, writer, *, structured=False, source_row
             if token in seen:
                 continue
             taken = [cards[c] for c in codes]
-            quotes = [book[k].cell["value"] for k in codes]
+            quotes = [
+                book[k].cell.get("display_value", book[k].cell["value"]) for k in codes
+            ]
             if binding:
                 expr["binding"] = binding
                 for ref in binding.get("scope_sources", []):
