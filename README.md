@@ -1,4 +1,10 @@
-# PaperLens Agent 2.5
+# PaperLens 4.0 准确率实验分支
+
+本地研究工作台接收一篇或多篇英文 PDF，可用中文或英文提问。启用 2.6 本地增强后，展开 PaperRank 设置，在「问答策略」中选择版本。新建增强项目默认 40D，历史项目保留原策略。先核对每项结论的引文，再查看证据矩阵和原文坐标。对多篇综述尤其要检查是否漏答。
+
+[浏览器操作与本机复现](docs/agent40-demo.md) · [算法、流程图与公式](docs/agent40-methods.md) · [真实评测与局限](docs/agent40-evaluation.md) · [开发接力](AGENT40_PROGRESS.md)
+
+## 2.5 及历史版本资料
 
 [English](README.en.md) · [单篇工作台说明](README-v1.md) · [架构与复试讲解](docs/AGENT21.md) · [浏览器演示](studio/README.md) · [跨领域实验](general_eval/RESULTS21.md) · [2.0 架构](docs/AGENT.md)
 

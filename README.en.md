@@ -1,4 +1,10 @@
-# PaperLens Agent 2.5
+# PaperLens 4.0 accuracy experiments
+
+The local research workbench accepts one or more English PDFs. Ask in English or Chinese, inspect the cited passages and review the evidence matrix for missing items. With the 2.6 local reader enabled, new projects default to 40D. Existing projects retain their saved settings.
+
+[Local walkthrough](docs/agent40-demo.md) · [Methods](docs/agent40-methods.md) · [Evaluation and limitations](docs/agent40-evaluation.md) · [Experiment log](AGENT40_PROGRESS.md). These pages are in Chinese.
+
+## 2.5 and earlier releases
 
 A local workbench for comparing English papers with traceable model summaries, excerpts and matched measurements. [Chinese guide](README.md) · [Setup](docs/AGENT-SETUP.md) · [Browser walkthrough](studio/README.md) · [2.1 evaluation](artifacts/agent21/test/report.md) · [2.0 experiments](agent_eval/RESULTS.md)
 
