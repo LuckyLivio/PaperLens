@@ -367,7 +367,7 @@ def alternative_headers(topic, entry, metric):
                 if len(p) == len(chosen)
                 and all(label(p[i]) == label(chosen[i]) for i in range(level))
             }
-            if entry.view.get("axis_version") == 40:
+            if entry.view.get("axis_version") in (40, 41):
                 from .axes40 import REFERENCE
 
                 alternatives = {REFERENCE.sub("", x) for x in alternatives}
@@ -456,6 +456,18 @@ def requested_metric(topic, metric, entry):
 
 
 def source_metric(metric, entry):
+    if entry.view.get("axis_version") == 41:
+        from .axes40 import split_unit_matches
+
+        matched = split_unit_matches(
+            metric,
+            path(entry, "row")[-1],
+            path(entry, "column"),
+            entry.cell.get("unit", ""),
+        )
+        if matched is not None:
+            return matched
+
     def matches(text):
         return phrase(metric, text) or (time_label(metric) and time_label(text))
 
@@ -476,7 +488,7 @@ def source_metric(metric, entry):
                 and matches(other[-1])
             ):
                 return False
-    if entry.view.get("axis_version") == 40:
+    if entry.view.get("axis_version") in (40, 41):
         from .axes40 import metric_matches
 
         if metric_matches(metric, path(entry, "row")[-1], path(entry, "column")):
@@ -544,10 +556,16 @@ def same_table(entries, topic, alias):
             continue
         i = changed[0]
         labels = [p[i] for p in varied]
-        if all(e.view.get("axis_version") == 40 for e in entries):
+        if all(e.view.get("axis_version") in (40, 41) for e in entries):
             from .axes40 import variants
 
-            labels = variants(labels, topic)
+            # A sentence stop following a year is not its decimal separator.
+            dated = (
+                re.sub(r"(?<=\d)\.(?=\s|$)", " ", topic)
+                if all(e.view.get("axis_version") == 41 for e in entries)
+                else topic
+            )
+            labels = variants(labels, dated)
         names = variants_requested(labels, topic, alias)
         if names is None:
             continue
@@ -1137,6 +1155,55 @@ def bind_operation(
     return compiled | {"binding": audit}, audit
 
 
+def count_metric(topic, book, group, metric, verified):
+    """Recover a captioned count when a proposal repeats one validated column name."""
+    from .axes40 import count_label
+
+    if len(group["operations"]) != 1:
+        return metric
+    raw = group["operations"][0]
+    if not isinstance(raw, dict) or not isinstance(raw.get("codes"), list):
+        return metric
+    codes = [compute.normalize_code(c) for c in raw["codes"]]
+    if (
+        len(codes) != 2
+        or len(set(codes)) != 2
+        or not set(codes) <= verified
+        or any(compute.normalize_code(c) not in codes for c in group["lookup_codes"])
+    ):
+        return metric
+    a, b = (book[c] for c in codes)
+    left, right = path(a, "column"), path(b, "column")
+    names = (left[-1], right[-1])
+    if (
+        scope(a) != scope(b)
+        or a.cell["r"] != b.cell["r"]
+        or a.cell["c"] == b.cell["c"]
+        or path(a, "row") != path(b, "row")
+        or left[:-1] != right[:-1]
+        or label(names[0]) == label(names[1])
+        or label(metric) not in map(label, names)
+        or not all(phrase(name, topic) for name in (*names, path(a, "row")[-1]))
+        or explicit_metrics(" ".join(names))
+        or time_label(" ".join(names))
+        or any(
+            e.cell.get("unit") or not re.fullmatch(r"\d+", e.cell["number_text"])
+            for e in (a, b)
+        )
+    ):
+        return metric
+    match = count_label(caption(a))
+    if (
+        match
+        and caption(a) == caption(b)
+        and phrase(match[1], topic)
+        and not any(phrase(match[1], n) for n in names)
+        and re.search(r"\b(?:how many|number|counts?)\b|数量|多少", NORM(topic))
+    ):
+        return match[0]
+    return metric
+
+
 def compile_groups(
     topic,
     book,
@@ -1155,6 +1222,10 @@ def compile_groups(
     if not isinstance(groups, list) or len(groups) > 16:
         raise ValueError("Malformed measurement groups")
     picks, computations, issues, audits = {}, [], [], []
+    check_tags = (
+        v4 and book and all(e.view.get("axis_version") == 41 for e in book.values())
+    )
+    verified_columns = set()
     for gi, group in enumerate(groups):
         lookups = "lookup_codes" if v2 else "observations"
         source = "source_metric" if v2 else "metric"
@@ -1167,7 +1238,22 @@ def compile_groups(
         ):
             issues.append("Invalid measurement group")
             continue
-        metric = req.line(group.get(source), 120)
+        metric = req.line(group.get(source), 121 if check_tags else 120)
+        if check_tags:
+            from .axes40 import checked_metric
+
+            try:
+                if len(metric) > 120:
+                    raise arithmetic.Unavailable("Excessive source metric length")
+                metric, tag = checked_metric(metric, group, book)
+                if tag and not source_metric(metric, book[tag]):
+                    raise arithmetic.Unavailable(
+                        "Invalid metric at the tagged coordinate"
+                    )
+                metric = count_metric(topic, book, group, metric, verified_columns)
+            except arithmetic.Unavailable as exc:
+                issues.append(f"groups[{gi}].{source}: {exc}")
+                continue
         if not metric:
             issues.append("Missing requested metric")
             continue
@@ -1292,6 +1378,13 @@ def compile_groups(
             try:
                 entries, _, _ = _prepare(topic, book, [code], metric, v2=True, v3=True)
                 entry = entries[0]
+                if (
+                    check_tags
+                    and not group["operations"]
+                    and len(group[lookups]) == 1
+                    and label(metric) == label(path(entry, "column")[-1])
+                ):
+                    verified_columns.add(code)
                 picks.setdefault(
                     code,
                     {

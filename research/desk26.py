@@ -23,7 +23,7 @@ from .accuracy import (
     requests,
     verify,
 )
-from .accuracy.policy import MATRIX, MODERN, PROGRAM_V3, PROGRAM_V4, selected
+from .accuracy.policy import FOCUSED, MATRIX, MODERN, PROGRAM_V3, PROGRAM_V4, selected
 from .documents import key
 
 
@@ -218,8 +218,10 @@ def write(s):
             retained=[i for i in kept if i["status"] == "supported"],
         )
     lookup = {x["id"]: x for x in s["evidence"]}
-    for row in ctx.cards + numbers["evidence"]:
+    for row in ctx.cards + numbers["evidence"] + draft.get("initial_cards", []):
         lookup.setdefault(row["id"], row)
+    if policy.revision == FOCUSED:
+        lookup.update({e["id"]: e for e in ctx.cards})
     notes = list(s["warnings"]) + numbers["issues"]
     if draft["invalid"]:
         notes.append(f"有 {len(draft['invalid'])} 项未能安全地绑定到原文，已排除。")
@@ -356,10 +358,25 @@ def check(s):
         items = strong_project.merge(s["kept26"], numeric + prose + gaps)
     else:
         items = s["insights"]
-    if policy.revision == MATRIX:
+    if policy.revision in (MATRIX, FOCUSED):
         from .accuracy.citations40 import guard
 
         items, audit["citation_conflicts"] = guard(items, s["evidence"])
+        if policy.revision == FOCUSED and audit.get("supplement_added"):
+            accepted = {
+                d
+                for i in items
+                if i["status"] == "supported" and i["id"] in audit["supplement_added"]
+                for d in i["dimension_ids"]
+            }
+            resolved = {
+                i["id"]
+                for i in items
+                if i["origin"] == "gap"
+                if i["dimension_ids"] and set(i["dimension_ids"]) <= accepted
+            }
+            audit["resolved_gaps"] = sorted(resolved)
+            items = [g for g in items if g["id"] not in resolved]
     if policy.revision == "accuracy-31e":
         items = [i for i in items if i.get("writer") != "completeness-31e"]
         items, rejected = verify.guard_entity_roles(items, s["evidence"])

@@ -494,6 +494,7 @@ if __name__ == "__main__":
             "accuracy-40p",
             "accuracy-40r",
             "accuracy-40a",
+            "accuracy-40b",
         ],
         help="Select an explicit 2.6 workbench policy (uses the verified original reranker)",
     )

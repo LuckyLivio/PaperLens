@@ -22,6 +22,7 @@ from . import (
 )
 from .policy import (
     COVERAGE,
+    FOCUSED,
     MATRIX,
     MODERN,
     NAME,
@@ -33,6 +34,7 @@ from .policy import (
 
 STAGES = {
     "requirements": "问题分解",
+    "locate passages": "确认要点原文",
     "locate cells": "表格定位",
     "check cells": "操作数复核",
     "answer from evidence": "逐项作答",
@@ -73,7 +75,7 @@ def prepare(topic, papers, policy):
     if policy.plan == "model" and papers:
         with local(policy, steps) as client:
             try:
-                if policy.revision in (COVERAGE, MATRIX):
+                if policy.revision in (COVERAGE, MATRIX, FOCUSED):
                     plan = requests.from_model(client, topic, papers, atomic=True)
                 else:
                     plan = requests.from_model(client, topic, papers)
@@ -86,8 +88,10 @@ def prepare(topic, papers, policy):
         plan = retrieval.primary(topic)
     else:
         plan = requests.automatic(topic, papers)
-    if policy.revision == MATRIX:
+    if policy.revision in (MATRIX, FOCUSED):
         plan["matrix40"] = True
+    if policy.revision == FOCUSED:
+        plan["focus40"] = True
     return plan, steps, notes
 
 
@@ -100,6 +104,7 @@ def corpus(project, papers, policy):
             p,
             structured=policy.table_layout,
             semantic_blocks=policy.revision in MODERN,
+            focus=policy.revision == FOCUSED,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)
@@ -129,9 +134,9 @@ def rank(plan, papers, by_paper, policy):
             cross=policy.cross,
             ranker=policy.ranker,
             semantic=policy.semantic,
-            cover=policy.revision in (COVERAGE, MATRIX),
+            cover=policy.revision in (COVERAGE, MATRIX, FOCUSED),
         )
-        if policy.revision in (COVERAGE, MATRIX):
+        if policy.revision in (COVERAGE, MATRIX, FOCUSED):
             from .coverage import select
 
             chosen = select(result, plan, policy.top)
@@ -184,7 +189,7 @@ def select_numbers(client, topic, papers, rows, plan, policy):
                 v2=policy.revision in (PROGRAM_V2, PROGRAM_V3),
                 v3=policy.revision == PROGRAM_V3,
                 v4=policy.revision in (PROGRAM_V4, *MODERN),
-                targeted=policy.revision == MATRIX,
+                targeted=policy.revision in (MATRIX, FOCUSED),
             )
         choice = compute.pick(client, body)
         trials.append(choice)
@@ -315,6 +320,10 @@ def select_program(
 
 
 def generate(client, topic, papers, rows, centers, plan, policy, *, retained=()):
+    if plan.get("focus40"):
+        from .focus40 import parents
+
+        rows, centers = parents(rows, centers, plan)
     ctx = context.pack(
         client,
         topic,
@@ -326,15 +335,32 @@ def generate(client, topic, papers, rows, centers, plan, policy, *, retained=())
         neighbors=policy.neighbors,
     )
     numbers = select_numbers(client, topic, papers, rows, plan, policy)
+    audit = {}
+    original = ctx
+    if (
+        plan.get("focus40")
+        and not numbers["insights"]
+        and plan.get("facets")
+        and plan.get("kind") not in ("measurement", "calculation")
+    ):
+        from .focus40 import narrow
+
+        ctx, audit = narrow(client, topic, ctx, rows, policy.budget)
     result = reader.draft(
         client, topic, ctx, numbers=numbers["insights"], retained=retained
     )
+    if plan.get("focus40"):
+        audit["draft_context"] = list(ctx.codes)
+        audit["narrowed"] = ctx is not original
     if plan.get("matrix40"):
         from .reader import complete_gaps
 
         ctx, result = complete_gaps(
             client, topic, ctx, rows, result, numbers["insights"], policy.budget
         )
+    if audit:
+        result["audit40"].update(audit)
+        result["initial_cards"] = original.cards
     return ctx, numbers, result
 
 

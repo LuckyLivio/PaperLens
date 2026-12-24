@@ -131,8 +131,19 @@ def assemble(obj, topic, context, writer):
         try:
             if not isinstance(record, dict) or not isinstance(record.get("text"), str):
                 raise TypeError("Invalid statement")
+            raw = record["text"]
+            if context.plan.get("focus40"):
+                # Normalize a trailing code touching punctuation. The full set must
+                # still agree with the structured field, with no embedded codes.
+                raw = re.sub(
+                    rf"(?<=\S)({EDGE}[.!?。！？]?)$",
+                    r" \1",
+                    raw,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
             statement, codes = cited_statement(
-                record["text"], citation_codes(record.get("evidence"))
+                raw, citation_codes(record.get("evidence"))
             )
             codes = context.resolve(codes)
             kind = record.get("kind")
@@ -163,7 +174,16 @@ def assemble(obj, topic, context, writer):
             invalid.append(str(error))
     for text in obj["missing"][:8]:
         try:
+            dimension = None
+            if context.plan.get("focus40"):
+                dimension = next(
+                    (f for f in context.plan["facets"] if f["id"] == text), None
+                )
+                if dimension:
+                    text = dimension["need"]
             item = gap(topic, context.papers, text, writer)
+            if dimension:
+                item["dimension_ids"] = [dimension["id"]]
             if item["id"] not in seen:
                 missing.append(item)
                 seen.add(item["id"])
@@ -216,6 +236,18 @@ def parse_direct(text, topic, context, writer):
     return result | {"raw": text}
 
 
+def grounded_schema(codes, aspects):
+    """Bind generated identifiers to precisely the evidence shown for this call."""
+    props = ITEM["properties"] | {
+        "evidence": req.array(req.choice(*codes)) | {"minItems": 1, "maxItems": 5}
+    }
+    if aspects:
+        props["aspects"] = req.array(req.choice(*aspects))
+    return req.record(
+        claims=req.array(ITEM | {"properties": props}), missing=req.array(req.TEXT)
+    )
+
+
 def draft(client, topic, context, *, numbers=(), retained=(), cap=2900):
     body = context.describe(topic)
     role = TASK
@@ -227,6 +259,12 @@ def draft(client, topic, context, *, numbers=(), retained=(), cap=2900):
         )
         role += """
 Cite only the one or two most specific E codes for each individual fact. Use at most five codes for a multi-study conclusion. Never list all similar passages. Use the index to locate support. Validate each entry against source text, including study identity and edition. Answer each requested aspect in turn. For a contrast, cite evidence from each compared study, or split it into separately sourced facts. Prefer concise statements matching the paper's technical terminology, with specific experimental conditions. Use exact method names and exact short technical phrases where useful. Preserve numeric notation and units. Include the requested comparison or conclusion in a separate claim with both sides cited. Do not add background or rephrase a point twice. In aspects list only the D codes actually answered. Never do new arithmetic. Report all relevant original values even if a derived quantity is unavailable."""
+    if context.plan.get("focus40"):
+        role = (
+            TASK
+            + """
+Use the paper-by-aspect index as a search aid only. Prefer the primary study's own abstract, results or protocol over another paper's description. Use one most specific citation per fact when sufficient. Include the cited work's original term for each technical label in the answer. Prefer precise, short factual sentences. Never add unrequested examples, explanations or computed values. Use explicit subjects and preserve the technical meaning of ambiguous terms in context. A correction must state the correct alternative and its evidence in the same claim as the denial. When a sentence continues across two E codes, use both. A list of complementary facts may itself show a contrast. Do not repeat it with a generalization. If asked for a combined conclusion, comparison winner or ordering, give it explicitly with direct source citations for all sides. Avoid overprecision and do not confuse single observations with ranges or different periods. When asked a yes/no question, state Yes, No or Uncertain as appropriate and give the evidence for each study separately. For unanswerable requirements, put the corresponding D identifiers in missing. If the index missed part of the question, describe that gap precisely instead."""
+        )
     if numbers:
         role += "\n" + MATH
         body += "\nCalculator records:\n" + clean(
@@ -246,6 +284,10 @@ Cite only the one or two most specific E codes for each individual fact. Use at 
             | {"evidence": req.array(req.TEXT) | {"minItems": 1, "maxItems": 5}}
         }
         schema = req.record(claims=req.array(item), missing=req.array(req.TEXT))
+    if context.plan.get("focus40") and context.book:
+        schema = grounded_schema(
+            list(context.book), [f["id"] for f in context.plan["facets"]]
+        )
     obj = req.complete(client, stage, role, body, schema, cap)
     return assemble(obj, topic, context, client.name) | {"raw": obj}
 
@@ -289,22 +331,38 @@ def complete_gaps(client, topic, ctx, rows, result, numbers, budget):
     if not codes:
         return ctx, result
     try:
-        obj = req.complete(client, "answer missing parts", role, body, DRAFT, 1500)
+        schema = (
+            grounded_schema(codes, sorted(active)) if ctx.plan.get("focus40") else DRAFT
+        )
+        obj = req.complete(client, "answer missing parts", role, body, schema, 1500)
         patch = assemble(obj, topic, extra, client.name)
     except (ValueError, TypeError) as exc:
         audit["supplement_error"] = type(exc).__name__
         return ctx, result
     audit["supplement"] = obj
+    if ctx.plan.get("focus40"):
+        audit["supplement_invalid"] = patch["invalid"]
+        audit["supplement_gaps"] = [i["id"] for i in patch["gaps"]]
+        audit["supplement_added"] = []
     audit["supplement_cards"] = [extra.book[c]["id"] for c in codes]
     included = set(audit["supplement_cards"])
     known = {i["text"].casefold() for i in result["drafts"]}
     for item in patch["drafts"]:
+        if ctx.plan.get("focus40") and any(
+            f["id"] in item["dimension_ids"]
+            and f["papers"]
+            and not set(f["papers"]).intersection(item["dependencies"])
+            for f in missing
+        ):
+            continue
         if (
             active.intersection(item["dimension_ids"])
             and set(item["evidence_ids"]) <= included
             and item["text"].casefold() not in known
         ):
             result["drafts"].append(item)
+            if ctx.plan.get("focus40"):
+                audit["supplement_added"].append(item["id"])
             known.add(item["text"].casefold())
     # E codes for the original draft are unchanged. Omit any unused trailing additions.
     ctx = Context(

@@ -45,6 +45,11 @@ def export(tag):
                         "rejected",
                     )
                 },
+                **(
+                    {"draft_context_hits": len(x["draft_context_hits"])}
+                    if "draft_context_hits" in x
+                    else {}
+                ),
                 "seconds": x["seconds"],
                 "device_MiB": x["device_MiB"],
                 "fallback": x["fallback"],

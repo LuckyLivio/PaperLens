@@ -240,7 +240,7 @@ def physical(e):
     return data
 
 
-def recover(project, paper, *, narrative=None):
+def recover(project, paper, *, narrative=None, focus=False):
     """Recreate a structured view from the exact bytes owned by this project, on demand."""
     if narrative is None:
         from .geometry import tables
@@ -271,17 +271,20 @@ def recover(project, paper, *, narrative=None):
                 narrative.extend(parts)
                 if len(narrative) > MAX_CARDS:
                     raise ValueError("Too many paragraphs")
+            if focus and remaining < 0:
+                continue
             try:
                 grids = tables(page, paper["id"], paper.get("version", 1))
                 for grid in grids:
                     remaining -= len(grid["cells"])
                     if remaining < 0:
-                        return rows, notes + [
-                            "结构化表格达到容量上限，后续页面仅使用正文。"
-                        ]
+                        notes.append("结构化表格达到容量上限，后续页面仅使用正文。")
+                        if focus:
+                            break
+                        return rows, notes
                     for view in cell_views(grid):
                         if narrative is not None:
-                            view["axis_version"] = 40
+                            view["axis_version"] = 41 if focus else 40
                         rows.append(view)
             except (
                 ValueError,
@@ -332,16 +335,21 @@ def in_page(rows):
     return result + sorted(region, key=lane)
 
 
-def passages(project, paper, *, structured=True, semantic_blocks=False):
+def passages(project, paper, *, structured=True, semantic_blocks=False, focus=False):
     narrative = [] if semantic_blocks and structured else None
     if narrative is not None:
-        views, notes = recover(project, paper, narrative=narrative)
+        views, notes = recover(project, paper, narrative=narrative, focus=focus)
     else:
         views, notes = recover(project, paper) if structured else ([], [])
     replaced = {(e["page"], e["table_number"]) for e in views}
     pages = defaultdict(list)
     blocks = paper.get("blocks") or documents.abstract_cards(paper)
-    if narrative and not notes:
+    if focus and narrative:
+        from .focus40 import running_matter
+
+        dropped = running_matter(narrative)
+        narrative = [r for r in narrative if r["id"] not in dropped]
+    if narrative and (focus or not notes):
         blocks = narrative + [e for e in blocks if e["kind"] != "text"]
     for e in blocks:
         if e["paper_id"] != paper["id"] or e.get("version", 1) != paper.get(

@@ -111,6 +111,14 @@ class Context:
                 continue
             page = "p." + str(e["page"]) if e.get("page") else "abstract"
             section = " / " + clean(e["section"], 110) if e.get("section") else ""
+            if self.plan.get("focus40") and e.get("continues"):
+                pairs = [
+                    self.codes[k]
+                    for k in e["continues"]
+                    if self.codes.get(k) in selected
+                ]
+                if pairs:
+                    section += " / sentence continues across " + ", ".join(pairs)
             by_paper[e["paper_id"]].append(
                 f"[{code}] {page}{section} | {pack_text(e['text'])}"
             )

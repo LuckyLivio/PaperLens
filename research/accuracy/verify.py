@@ -267,11 +267,15 @@ def quantities(text):
     return results
 
 
-def flags(item, cards, papers, *, normalize=False):
+def flags(item, cards, papers, *, normalize=False, focus=False):
     """Hard flags for missing quantities, soft diagnostics for scope-sensitive relations."""
     by_id = {p["id"]: p["title"] for p in papers}
     source = " ".join(e["text"] for e in cards)
     statement = item["text"]
+    if focus:
+        from .focus40 import without_title_dates
+
+        statement = without_title_dates(statement, cards, papers)
     if normalize:
         from .citations40 import normalize_units
 
@@ -342,7 +346,11 @@ def describe(items, context, *, allow_repair):
 
 def marked(item, cards, context, status, issue, **extras):
     rule = flags(
-        item, cards, context.papers, normalize=context.plan.get("matrix40", False)
+        item,
+        cards,
+        context.papers,
+        normalize=context.plan.get("matrix40", False),
+        focus=context.plan.get("focus40", False),
     )
     message = (
         NAMES[issue] if issue != "none" or status == "SUPPORTED" else NAMES["other"]
@@ -421,6 +429,7 @@ def validate(record, item, context, block, allow_repair):
                 cards,
                 context.papers,
                 normalize=context.plan.get("matrix40", False),
+                focus=context.plan.get("focus40", False),
             )["hard"]
         ):
             return initial, None

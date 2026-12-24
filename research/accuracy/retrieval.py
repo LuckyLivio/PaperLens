@@ -290,6 +290,12 @@ class Index:
         dimensions = []
         for item in plan.get("facets", [])[:8]:
             if item.get("query") and (cover or item["query"] not in queries):
+                if (
+                    plan.get("focus40")
+                    and item.get("papers")
+                    and not any(pid in self.groups for pid in item["papers"])
+                ):
+                    continue
                 dimensions.append(item["id"] if cover else "")
                 queries.append(item["query"])
                 scopes.append(

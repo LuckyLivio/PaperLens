@@ -44,6 +44,7 @@ def audit(row, judge, graph):
     shortlist = hits(trace.get("rank", {}).get("selected", []))
     context = hits(trace.get("context", []))
     initial = hits(trace.get("initial_context", trace.get("context", [])))
+    drafting = hits(trace.get("draft_context", trace.get("context", [])))
     before = []
     if writing:
         before = [
@@ -56,6 +57,7 @@ def audit(row, judge, graph):
         "shortlist_hits": shortlist,
         "initial_context_hits": initial,
         "context_hits": context,
+        **({"draft_context_hits": drafting} if "draft_context" in trace else {}),
         "draft_hits": draft["hits"],
         "draft_complete": draft["complete"],
         "missing_in_context": missing(range(result["facts"]), context),
@@ -131,6 +133,10 @@ def run(tag):
             )
         }
     )
+    if any("draft_context_hits" in x for x in labels):
+        summary["draft_context_hits"] = sum(
+            len(x.get("draft_context_hits", x["context_hits"])) for x in labels
+        )
     summary.update(
         peak_MiB=max(x["device_MiB"] for x in labels),
         fallbacks=sum(x["fallback"] for x in labels),
