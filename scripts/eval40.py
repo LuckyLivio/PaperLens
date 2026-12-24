@@ -23,9 +23,13 @@ ARMS = (
     "accuracy-40g",
     "accuracy-40h",
     "accuracy-40i",
+    "accuracy-40j",
 )
 
 
+ARITHMETIC = "f476813da12f5094482abf0636b5a1b173085cc2e26394bf422dab268c7a3ad5"
+SCOPE = "e550406616a4e1a772a00193d97b4db85ae03a8f5f960fed4c4d9da86dabf646"
+BYLINE = "c501848dab9f48b31d536b0a92cb0dbce513ba4905af3b75b7d2bf02a734e908"
 READING = "a4513e3cc5ecff3f79679c84a3ba2def9d3dbb24eff24b22198d80310a053685"
 VALUES = "cc6ef42e5f009cd175cf0bc46c328b42b006cb578f98e48e5af6efc038b41a46"
 FIELD = "4651a2124c85c41cf1f706c380dffc430aea9ce1db23d94653ad8b5c68d4023c"
@@ -38,6 +42,9 @@ def development_root(cohort):
         "field": FIELD,
         "values": VALUES,
         "reading": READING,
+        "byline": BYLINE,
+        "arithmetic": ARITHMETIC,
+        "scope": SCOPE,
     }
     if cohort in frozen:
         root = HOME / cohort
@@ -125,7 +132,9 @@ def run(tag, cohort, profile, resume=False):
         role="development",
         resume=resume,
         options={"accuracy_profile": profile},
-        paper_count=2 if cohort in ("field", "values", "reading") else 3,
+        paper_count=2
+        if cohort in ("field", "values", "reading", "byline", "arithmetic")
+        else 3,
     )
 
 
@@ -142,6 +151,9 @@ if __name__ == "__main__":
             "field",
             "values",
             "reading",
+            "byline",
+            "arithmetic",
+            "scope",
         ],
     )
     parser.add_argument("profile", choices=ARMS)

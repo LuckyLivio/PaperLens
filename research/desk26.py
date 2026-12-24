@@ -24,18 +24,15 @@ from .accuracy import (
     verify,
 )
 from .accuracy.policy import (
-    BANDS,
     MATRIX,
     MODERN,
-    PAIRED,
-    PREMISE,
     PROGRAM_V3,
     PROGRAM_V4,
-    QUOTED,
-    RECHECK,
     SCOPED,
-    TARGETED,
+    WITH_BANDS,
     WITH_PARENTS,
+    WITH_QUOTES,
+    WITH_TARGETS,
     selected,
 )
 from .documents import key
@@ -130,7 +127,7 @@ def evidence(s):
     by_paper, notes = pipeline.corpus(s["id"], papers, policy)
     if any(by_paper.values()):
         plan, stages, issues = pipeline.prepare(topic, papers, policy)
-        if policy.revision == BANDS and plan.get("kind") == "measurement":
+        if policy.revision in WITH_BANDS and plan.get("kind") == "measurement":
             by_paper, notes = pipeline.corpus(s["id"], papers, policy, read_tables=True)
         notes += issues
     else:
@@ -218,7 +215,7 @@ def write(s):
             "provider": "未调用",
         }
     plan = s["slot_plan"]["requirements"]
-    if policy.revision == BANDS and plan.get("kind") == "measurement":
+    if policy.revision in WITH_BANDS and plan.get("kind") == "measurement":
         groups, _ = pipeline.corpus(s["id"], s["papers"], policy, read_tables=True)
     else:
         groups, _ = pipeline.corpus(s["id"], s["papers"], policy)
@@ -400,7 +397,7 @@ def check(s):
                         prose,
                         s["evidence"],
                         s["papers"],
-                        precise=policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED, PAIRED, BANDS),
+                        precise=policy.revision in WITH_TARGETS,
                     )
                 except (RuntimeError, ValueError, OSError, ImportError) as exc:
                     notes.append(
@@ -409,8 +406,8 @@ def check(s):
                     )
                     audit["nli_error"] = type(exc).__name__
                 else:
-                    if policy.revision in (SCOPED, QUOTED, PAIRED, BANDS):
-                        if policy.revision in (QUOTED, PAIRED, BANDS):
+                    if policy.revision in (SCOPED, *WITH_QUOTES):
+                        if policy.revision in WITH_QUOTES:
                             from .accuracy.quote40 import retry
                         else:
                             from .accuracy.retake40 import retry

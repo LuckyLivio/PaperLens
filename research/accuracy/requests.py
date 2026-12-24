@@ -130,11 +130,24 @@ def automatic(topic, papers):
     }
 
 
-def from_model(client, topic, papers, *, atomic=False):
+def from_model(client, topic, papers, *, atomic=False, byline=False):
     if atomic:
         papers = [p | {"title": display_title(p)} for p in papers]
-    body = f"Question: {clean(topic, 1500)}\nCatalog:\n{catalog(papers, include_intro=len(papers) <= 10)}\nEnd catalog. Question: {clean(topic, 1500)}"
     role = PLAN_ROLE
+    aliases = {}
+    if byline:
+        from . import bylines40
+
+        aliases = bylines40.labels(topic, papers)
+        if aliases:
+            papers = [
+                p | {"title": aliases[p["id"]] + " | " + p["title"]}
+                if p["id"] in aliases
+                else p
+                for p in papers
+            ]
+            role += bylines40.PLAN
+    body = f"Question: {clean(topic, 1500)}\nCatalog:\n{catalog(papers, include_intro=len(papers) <= 10)}\nEnd catalog. Question: {clean(topic, 1500)}"
     if atomic:
         role += """
 For comparisons, reviews and compound questions use ONE search facet per (paper, necessary result, condition). Separate protocol from outcomes, assumptions from mechanisms, and each requested quantity from other metrics. Never assign all requested concepts to every study. Use precise, short phrases likely to be in the original PDF. A question involving several papers may need evidence from more than one paragraph of each. Do not combine separate settings in one facet. For similar editions use the study's own date, title and identifier, not a passing reference. Never assume an answer."""
@@ -177,6 +190,7 @@ For comparisons, reviews and compound questions use ONE search facet per (paper,
         ),
         "chinese": zh(topic),
         "source": "model",
+        **({"bylines40": aliases} if aliases else {}),
     }
 
 

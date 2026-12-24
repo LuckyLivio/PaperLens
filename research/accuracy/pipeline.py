@@ -21,22 +21,23 @@ from . import (
     verify,
 )
 from .policy import (
-    BANDS,
+    BYLINE,
     COVERAGE,
     MATRIX,
     MODERN,
     NAME,
-    PAIRED,
     PREMISE,
     PREVIOUS,
     PROGRAM_V2,
     PROGRAM_V3,
     PROGRAM_V4,
-    QUOTED,
-    RECHECK,
     SCOPED,
-    TARGETED,
+    WITH_BANDS,
+    WITH_PAIRS,
     WITH_PARENTS,
+    WITH_QUOTES,
+    WITH_RECHECK,
+    WITH_TARGETS,
 )
 
 STAGES = {
@@ -83,7 +84,11 @@ def prepare(topic, papers, policy):
     if policy.plan == "model" and papers:
         with local(policy, steps) as client:
             try:
-                if policy.revision in (COVERAGE, MATRIX, *WITH_PARENTS):
+                if policy.revision == BYLINE:
+                    plan = requests.from_model(
+                        client, topic, papers, atomic=True, byline=True
+                    )
+                elif policy.revision in (COVERAGE, MATRIX, *WITH_PARENTS):
                     plan = requests.from_model(client, topic, papers, atomic=True)
                 else:
                     plan = requests.from_model(client, topic, papers)
@@ -92,7 +97,7 @@ def prepare(topic, papers, policy):
                     "模型分解未完成，回退到原问题的子句检索 · " + type(e).__name__
                 )
                 plan = requests.automatic(topic, papers) | {"source": "fallback"}
-            if policy.revision in (PAIRED, BANDS):
+            if policy.revision in WITH_PAIRS:
                 from .pairs40 import check_form
 
                 check_form(client, topic, plan)
@@ -104,14 +109,14 @@ def prepare(topic, papers, policy):
         plan["matrix40"] = True
     if policy.revision in WITH_PARENTS:
         plan["focus40"] = True
-    if policy.revision in (TARGETED, RECHECK, SCOPED, PREMISE, QUOTED, PAIRED, BANDS):
+    if policy.revision in WITH_TARGETS:
         plan["targeted40"] = True
-    if policy.revision in (RECHECK, SCOPED, PREMISE, QUOTED, PAIRED, BANDS):
+    if policy.revision in WITH_RECHECK:
         plan["recheck40"] = True
     if plan.get("kind") == "correction":
         if policy.revision == PREMISE:
             plan["premise40"] = True
-        elif policy.revision in (QUOTED, PAIRED, BANDS):
+        elif policy.revision in WITH_QUOTES:
             from .premise40 import isolate
 
             isolate(topic, plan)
@@ -130,9 +135,9 @@ def corpus(project, papers, policy, *, read_tables=False):
             focus=policy.revision in WITH_PARENTS,
             scoped=policy.revision == SCOPED,
             separate_refs=policy.revision == PREMISE,
-            mark_refs=policy.revision in (QUOTED, PAIRED, BANDS),
-            paired=policy.revision in (PAIRED, BANDS),
-            bands=policy.revision == BANDS and read_tables,
+            mark_refs=policy.revision in WITH_QUOTES,
+            paired=policy.revision in WITH_PAIRS,
+            bands=policy.revision in WITH_BANDS and read_tables,
         )
         by_paper[p["id"]] = group
         notes.extend(alerts)

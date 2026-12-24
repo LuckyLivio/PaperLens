@@ -144,6 +144,8 @@ class Context:
                     req.display_title(p) if self.plan.get("matrix40") else p["title"]
                 )
                 head = f"Study {self.sources[pid]} — {clean(title, 250)}"
+                if label := self.plan.get("bylines40", {}).get(pid):
+                    head += " | " + clean(label, 250)
                 sections.append(head + "\n" + "\n".join(by_paper[pid]))
         return "\n\n".join(sections)
 
