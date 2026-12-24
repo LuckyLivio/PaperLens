@@ -1,0 +1,97 @@
+"""Replay a frozen, local PDF cohort through native HTTP. Never load answer keys here."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+from eval26 import ledger, native
+
+HOME = ledger.ROOT / ".local/agent40"
+ARMS = ("accuracy-31d", "accuracy-40p", "accuracy-40r", "accuracy-40a")
+
+
+def inputs(root):
+    rows = ledger.read(root / "prompts.jsonl")
+    manifest = root / "sources.jsonl"
+    docs = ledger.read(manifest if manifest.exists() else root / "papers.jsonl")
+    files = {}
+    for p in docs:
+        key = p["id"]
+        if not re.fullmatch(r"[a-zA-Z0-9._-]{1,120}", key) or key in files:
+            raise ValueError("Bad document key")
+        pdf = root / (key + ".pdf")
+        if pdf.resolve().parent != root.resolve() or ledger.sha(pdf) != p["sha256"]:
+            raise ValueError("Document changed")
+        files[key] = (pdf, p["sha256"])
+    if not rows or any(
+        set(q) != {"id", "topic", "paper_ids"}
+        or not set(q["paper_ids"]) <= files.keys()
+        for q in rows
+    ):
+        raise ValueError("Malformed inputs")
+    return rows, files
+
+
+def run(tag, cohort, profile, resume=False):
+    if not re.fullmatch("26-[A-Z0-9_-]{1,24}", tag):
+        raise ValueError("Invalid run name")
+    if cohort == "blind":
+        raise ValueError("Use the separate sealed final evaluation")
+    root = HOME / "dev" / ("pilot" if cohort == "pilot" else "")
+    rows, files = inputs(root)
+    if cohort == "extension":
+        pilot, _ = inputs(root / "pilot")
+        if rows[: len(pilot)] != pilot or len(rows) <= len(pilot):
+            raise ValueError("Cohort prefix changed")
+        rows = rows[len(pilot) :]
+    runs = HOME / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    # Isolate the journal and archive from the published 2.6 experiment registry.
+    ledger.LOG, ledger.OUT = runs / "events.jsonl", runs
+    src = ledger.ROOT / "research"
+    provenance = {
+        "cohort": cohort,
+        "profile": profile,
+        "tag": tag,
+        "input": native.digest(rows),
+        "files": {k: v[1] for k, v in files.items()},
+        "code": {
+            p.relative_to(ledger.ROOT).as_posix(): ledger.sha(p)
+            for p in [
+                *sorted((src / "accuracy").glob("*.py")),
+                src / "desk26.py",
+                src / "documents.py",
+                Path(native.__file__),
+                Path(__file__).resolve(),
+            ]
+        },
+    }
+    record = runs / f"{tag}-manifest.json"
+    if resume:
+        if json.loads(record.read_bytes()) != provenance:
+            raise ValueError("Changed cohort, policy or implementation")
+    else:
+        with record.open("x", encoding="utf8") as stream:
+            stream.write(ledger.pack(provenance))
+    native.evaluate(
+        tag,
+        "2.6",
+        rows,
+        files,
+        namespace="dev-" + tag.lower(),
+        role="development",
+        resume=resume,
+        options={"accuracy_profile": profile},
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("tag")
+    parser.add_argument("cohort", choices=["pilot", "extension", "development"])
+    parser.add_argument("profile", choices=ARMS)
+    parser.add_argument("--resume", action="store_true")
+    run(**vars(parser.parse_args()))
